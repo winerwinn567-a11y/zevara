@@ -4218,6 +4218,8 @@ document.addEventListener('DOMContentLoaded',function(){
 
     // Keep the original Zevara editorial cards visible in the Hybrid Guides view.
     // The legacy section remains the source; clones avoid deleting or restyling it.
+    // Rebuild the Guides list on every visit so back-and-forth navigation never duplicates cards.
+    grid.innerHTML='';
     const legacyArticles=document.querySelectorAll('#blog article');
     legacyArticles.forEach((article)=>grid.appendChild(article.cloneNode(true)));
 
