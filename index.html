@@ -4225,9 +4225,28 @@ document.addEventListener('DOMContentLoaded',function(){
     const home=document.getElementById('hybrid-home'); (home?.parentElement||document.body).appendChild(host); return host;
   }
   async function loadArticles(){
-    const host=mountArticles(), status=host.querySelector('.hybrid-articles-status'), grid=host.querySelector('.hybrid-articles-grid'), main=document.getElementById('main-content'); document.body.classList.add('hybrid-legacy-open'); if(main)main.querySelectorAll(':scope > *').forEach((node)=>{node.style.display=node===host?'block':'none';}); host.hidden=false; document.getElementById('hybrid-home')?.setAttribute('hidden','');
-    try{ const response=await fetch('/api/articles'); if(!response.ok)throw new Error('unavailable'); const payload=await response.json(); const articles=payload.articles||[]; status.textContent=articles.length?'Published articles':'No published articles yet.'; grid.innerHTML=articles.map((article)=>'<article class="hybrid-article-card"><div class="hybrid-article-image"'+(article.image_url?' style="background-image:url(\''+encodeURI(article.image_url)+'\')"':'')+'></div><div><span>'+escapeHtml(article.category||'Guide')+'</span><h3><a href="#article/'+encodeURIComponent(article.slug)+'">'+escapeHtml(article.title)+'</a></h3><small>'+formatDate(article.published_at)+'</small><p>'+escapeHtml(article.excerpt||'')+'</p></div></article>').join(''); }
-    catch{ status.textContent='Published articles are temporarily unavailable in this preview. Please try again shortly.'; grid.innerHTML=''; }
+    const host=mountArticles(), status=host.querySelector('.hybrid-articles-status'), grid=host.querySelector('.hybrid-articles-grid'), main=document.getElementById('main-content');
+    document.body.classList.add('hybrid-legacy-open');
+    if(main)main.querySelectorAll(':scope > *').forEach((node)=>{node.style.display=node===host?'block':'none';});
+    host.hidden=false;
+    document.getElementById('hybrid-home')?.setAttribute('hidden','');
+
+    // Keep the original Zevara editorial cards visible in the Hybrid Guides view.
+    // The legacy section remains the source; clones avoid deleting or restyling it.
+    const legacyArticles=document.querySelectorAll('#blog article');
+    legacyArticles.forEach((article)=>grid.appendChild(article.cloneNode(true)));
+
+    try{
+      const response=await fetch('/api/articles');
+      if(!response.ok)throw new Error('unavailable');
+      const payload=await response.json();
+      const articles=Array.isArray(payload.articles)?payload.articles:[];
+      const publishedMarkup=articles.map((article)=>'<article class="hybrid-article-card"><div class="hybrid-article-image"'+(article.image_url?' style="background-image:url(\\''+encodeURI(article.image_url)+'\\')"' : '')+'></div><div><span>'+escapeHtml(article.category||'Guide')+'</span><h3><a href="#article/'+encodeURIComponent(article.slug)+'">'+escapeHtml(article.title)+'</a></h3><small>'+formatDate(article.published_at)+'</small><p>'+escapeHtml(article.excerpt||'')+'</p></div></article>').join('');
+      if(publishedMarkup)grid.insertAdjacentHTML('beforeend',publishedMarkup);
+      status.textContent=articles.length?'Latest published articles, plus existing Zevara guides':(grid.children.length?'Existing Zevara guides':'No published articles yet.');
+    }catch{
+      status.textContent=grid.children.length?'Existing Zevara guides are shown. New articles are temporarily unavailable.':'Published articles are temporarily unavailable. Please try again shortly.';
+    }
   }
   async function loadArticle(slug){
     const host=mountArticles(), main=document.getElementById('main-content'); document.body.classList.add('hybrid-legacy-open'); if(main)main.querySelectorAll(':scope > *').forEach((node)=>{node.style.display=node===host?'block':'none';}); host.hidden=false; document.getElementById('hybrid-home')?.setAttribute('hidden',''); const status=host.querySelector('.hybrid-articles-status'), grid=host.querySelector('.hybrid-articles-grid');
