@@ -4203,6 +4203,7 @@ document.addEventListener('DOMContentLoaded',function(){
 (function(){
   const escapeHtml=(value)=>String(value??'').replace(/[&<>\"']/g,(char)=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[char]));
   const formatDate=(value)=>value?new Intl.DateTimeFormat('en',{dateStyle:'medium'}).format(new Date(value)):'Unpublished';
+  let articleLoadInProgress=false;
   function mountArticles(){
     if(document.getElementById('zevara-articles-app'))return document.getElementById('zevara-articles-app');
     const host=document.createElement('section'); host.id='zevara-articles-app'; host.className='hybrid-articles-view'; host.hidden=true;
@@ -4210,6 +4211,9 @@ document.addEventListener('DOMContentLoaded',function(){
     const home=document.getElementById('hybrid-home'); (home?.parentElement||document.body).appendChild(host); return host;
   }
   async function loadArticles(){
+    if(articleLoadInProgress)return;
+    articleLoadInProgress=true;
+    try{
     const host=mountArticles(), status=host.querySelector('.hybrid-articles-status'), grid=host.querySelector('.hybrid-articles-grid'), main=document.getElementById('main-content');
     document.body.classList.add('hybrid-legacy-open');
     if(main)main.querySelectorAll(':scope > *').forEach((node)=>{node.style.display=node===host?'block':'none';});
@@ -4234,6 +4238,7 @@ document.addEventListener('DOMContentLoaded',function(){
     }catch{
       status.textContent=grid.children.length?'Existing Zevara guides are shown. New articles are temporarily unavailable.':'Published articles are temporarily unavailable. Please try again shortly.';
     }
+    }finally{articleLoadInProgress=false;}
   }
   async function loadArticle(slug){
     const host=mountArticles(), main=document.getElementById('main-content'); document.body.classList.add('hybrid-legacy-open'); if(main)main.querySelectorAll(':scope > *').forEach((node)=>{node.style.display=node===host?'block':'none';}); host.hidden=false; document.getElementById('hybrid-home')?.setAttribute('hidden',''); const status=host.querySelector('.hybrid-articles-status'), grid=host.querySelector('.hybrid-articles-grid');
