@@ -3946,35 +3946,6 @@ document.addEventListener('DOMContentLoaded', function(){
   
   // (legacy onclick shim dihapus)
   
-  // 4. Chat fix
-  window.sendZevaraChat = function(){
-    var input = document.getElementById('chat-input-s');
-    var msgs = document.getElementById('chat-messages-sparkle');
-    if (!input || !msgs) {
-      console.warn('Chat elements not found');
-      return;
-    }
-    var msg = input.value.trim();
-    if (!msg) return;
-    var u = document.createElement('div');
-    u.className = 'msg-user-s';
-    u.textContent = msg;
-    u.style.cssText = 'background:#7c3aed; color:#fff; padding:8px 12px; border-radius:12px; margin:4px; align-self:flex-end;';
-    msgs.appendChild(u);
-    input.value = '';
-    msgs.scrollTop = msgs.scrollHeight;
-    setTimeout(function(){
-      var r = document.createElement('div');
-      r.className = 'msg-ai-s';
-      r.innerHTML = '<div style="background:#f9f8ff; padding:8px 12px; border-radius:12px; margin:4px;">Type a category: email, CRM, project ✨</div>';
-      if (window.getZevaraReply) {
-        try { r.innerHTML = window.getZevaraReply(msg.toLowerCase()); } catch(e){}
-      }
-      msgs.appendChild(r);
-      msgs.scrollTop = msgs.scrollHeight;
-    }, 400);
-  };
-  
   // 5. Newsletter fix
   window.subscribeNurture = function(){
     var emailInput = document.getElementById('nurture-email');
