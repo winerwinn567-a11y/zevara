@@ -691,29 +691,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
 @media(max-width:1100px){.hybrid-links{gap:10px}.hybrid-links a:nth-child(n+6){display:none}.hybrid-score{position:relative;top:auto;right:auto;width:auto;margin:0 3.2% 16px}.hybrid-grid,.hybrid-lower{grid-template-columns:1fr 1fr}.latest{grid-column:span 2}}
 @media(max-width:700px){.hybrid-utility{padding:0 16px}.hybrid-utility nav a{display:none}.hybrid-nav{height:auto;padding:12px 16px;flex-wrap:wrap;gap:12px}.hybrid-brand{min-width:145px}.hybrid-brand strong{font-size:22px}.hybrid-links{order:3;overflow-x:auto;width:100%;flex-basis:100%;padding-bottom:3px}.hybrid-links a{font-size:11px}.hybrid-links a.active{padding:7px 0;border:0}.hybrid-actions{margin-left:auto}.hybrid-search{width:150px}.hybrid-actions button{font-size:0;padding:11px}.hybrid-actions button:first-letter{font-size:16px}.hybrid-hero{margin:12px 16px;display:block;min-height:420px}.hybrid-hero-copy{padding:24px 20px}.hybrid-hero h1{font-size:34px}.hybrid-hero-photo{height:155px;min-height:0}.hybrid-score{margin:0 16px 14px;padding:18px}.hybrid-categories{margin:0 16px 14px;overflow-x:auto;justify-content:flex-start}.hybrid-categories h2{min-width:115px}.hybrid-categories>a{min-width:92px}.hybrid-grid,.hybrid-lower{margin:0 16px 14px;display:block}.hybrid-panel,.hybrid-feature-card,.hybrid-newsletter{margin-bottom:14px}.latest{grid-column:auto}.hybrid-footer{display:block;padding:24px 16px}.hybrid-footer nav{flex-wrap:wrap;gap:12px;margin:18px 0}.hybrid-footer>span{display:block}.hybrid-score blockquote{position:static;width:auto;margin:14px 0 0;padding:10px;background:#eef4ff;border-radius:8px}}
 </style>
-<style id="hybrid-legacy-visibility">#main-content{display:block!important}body:not(.hybrid-legacy-open) #main-content>:not(#hybrid-home){display:none!important}#root{display:none!important}body>#nurture-banner,body>#newsletter-banner{display:none!important}</style><script>document.addEventListener('DOMContentLoaded',function(){const home=document.getElementById('hybrid-home'),legacy=document.getElementById('main-content');function openLegacy(id){if(!legacy)return;document.body.classList.add('hybrid-legacy-open');home.style.display='none';legacy.style.display='block';legacy.querySelectorAll(':scope > *').forEach(function(child){child.style.display='none';});const target=[...legacy.querySelectorAll('[id]')].find(function(el){return el.id===id&&!el.closest('#hybrid-home');});const page=target&&(target.closest('section,article')||target.parentElement);if(page){page.style.display='block';if(!page.querySelector('.hybrid-back-home')){const back=document.createElement('button');back.type='button';back.className='hybrid-back-home';back.textContent='← Back to Home';back.addEventListener('click',function(){document.body.classList.remove('hybrid-legacy-open');legacy.querySelectorAll(':scope > *').forEach(function(child){child.style.display=child===home?'block':'';});home.hidden=false;home.removeAttribute('hidden');home.style.display='block';home.scrollIntoView({behavior:'smooth',block:'start'});});page.prepend(back);}page.scrollIntoView({behavior:'smooth',block:'start'});}}document.querySelectorAll('[data-hybrid-old-compare]').forEach(function(el){el.addEventListener('click',function(e){e.preventDefault();openLegacy('compare');});});document.querySelectorAll('.hybrid-categories a').forEach(function(el){el.addEventListener('click',function(e){e.preventDefault();openLegacy('browse');});});document.querySelectorAll('[data-hybrid-quiz]').forEach(function(el){el.addEventListener('click',function(){const target=legacy&&[...legacy.querySelectorAll('button')].find(function(b){return /quiz|matcher/i.test(b.textContent)});if(target){openLegacy('quiz');target.click();}});});const search=document.querySelector('.hybrid-search input');if(search)search.addEventListener('focus',function(){openLegacy('browse');const old=legacy&&legacy.querySelector('input[type="search"],input[placeholder*="Search"]');if(old)old.focus();});});</script><script>
-document.addEventListener('DOMContentLoaded',function(){
-  const home=document.getElementById('hybrid-home'), legacy=document.getElementById('main-content');
-  if(!home||!legacy)return;
-  function showHome(){document.body.classList.remove('hybrid-legacy-open');legacy.style.display='block';legacy.querySelectorAll(':scope > *').forEach(function(child){child.style.display=child===home?'block':'';});home.hidden=false;home.removeAttribute('hidden');home.style.display='block';home.scrollIntoView({behavior:'smooth',block:'start'});}
-  function showLegacy(target){
-    document.body.classList.add('hybrid-legacy-open'); home.style.display='none'; legacy.style.display='block';
-    legacy.querySelectorAll(':scope > *').forEach(function(child){child.style.display='none';});
-    const page=target&&(target.closest('section,article')||target.parentElement);
-    if(page){page.style.display='block';if(!page.querySelector('.hybrid-back-home')){const back=document.createElement('button');back.type='button';back.className='hybrid-back-home';back.textContent='← Back to Home';back.addEventListener('click',showHome);page.prepend(back);}page.scrollIntoView({behavior:'smooth',block:'start'});}
-  }
-  document.querySelectorAll('.hybrid-links a').forEach(function(link){
-    link.addEventListener('click',function(e){
-      const id=(link.getAttribute('href')||'').slice(1);
-      if(id==='hybrid-home'){e.preventDefault();showHome();return;}
-      const target=[...legacy.querySelectorAll('[id]')].find(function(el){return el.id===id && !el.closest('#hybrid-home');});
-      if(!target) return;
-      e.preventDefault(); showLegacy(target);
-    });
-  });
-  document.querySelectorAll('#main-content a[href="#hybrid-home"],#main-content [data-back-home]').forEach(function(link){link.addEventListener('click',function(e){e.preventDefault();showHome();});});
-});
-</script><style id="hybrid-asset-fidelity">
+<style id="hybrid-legacy-visibility">#main-content{display:block!important}body:not(.hybrid-legacy-open) #main-content>:not(#hybrid-home){display:none!important}#root{display:none!important}body>#nurture-banner,body>#newsletter-banner{display:none!important}</style><style id="hybrid-asset-fidelity">
 .hybrid-page,.hybrid-page *{font-family:Arial,Helvetica,sans-serif}.hybrid-brand>*{display:none!important}.hybrid-brand{font-size:0;background:url('https://zevara-nine.vercel.app/hybrid/01_Zevara_Logo_Header.png') left center/contain no-repeat;width:205px;height:52px}.hybrid-footer .hybrid-mark{display:none}.hybrid-footer .hybrid-brand{background-image:url('https://zevara-nine.vercel.app/hybrid/02_Zevara_Logo_Footer.png');width:205px;height:52px}.hybrid-categories>a{font-size:0!important;background-position:center;background-repeat:no-repeat;background-size:contain}.hybrid-categories>a:nth-of-type(1){background-image:url('https://zevara-nine.vercel.app/hybrid/05_Category_CRM.png')}.hybrid-categories>a:nth-of-type(2){background-image:url('https://zevara-nine.vercel.app/hybrid/06_Category_Marketing.png')}.hybrid-categories>a:nth-of-type(3){background-image:url('https://zevara-nine.vercel.app/hybrid/07_Category_Productivity.png')}.hybrid-categories>a:nth-of-type(4){background-image:url('https://zevara-nine.vercel.app/hybrid/08_Category_AI_Tools.png')}.hybrid-categories>a:nth-of-type(5){background-image:url('https://zevara-nine.vercel.app/hybrid/09_Category_Finance.png')}.hybrid-categories>a:nth-of-type(6){background-image:url('https://zevara-nine.vercel.app/hybrid/10_Category_Ecommerce.png')}.hybrid-categories>a:nth-of-type(7){background-image:url('https://zevara-nine.vercel.app/hybrid/11_Category_Analytics.png')}.hybrid-categories>a:nth-of-type(8){background-image:url('https://zevara-nine.vercel.app/hybrid/12_Category_Business.png')}.hybrid-categories>a b{visibility:hidden}.trending .mini-logo{background-size:cover;background-position:center;color:transparent}.trending li:nth-child(1) .mini-logo{background-image:url('https://zevara-nine.vercel.app/hybrid/13_Trending_ChatGPT_Thumbnail.png')}.trending li:nth-child(2) .mini-logo{background-image:url('https://zevara-nine.vercel.app/hybrid/14_Trending_Canva_Thumbnail.png')}.trending li:nth-child(3) .mini-logo{background-image:url('https://zevara-nine.vercel.app/hybrid/15_Trending_Notion_Thumbnail.png')}.trending li:nth-child(4) .mini-logo{background-image:url('https://zevara-nine.vercel.app/hybrid/16_Trending_Shopify_Thumbnail.png')}.comparison-cards a:first-child{background:url('https://zevara-nine.vercel.app/hybrid/21_Comparison_Hub_HubSpot_vs_Salesforce.png') center/cover;font-size:0}.comparison-cards a:nth-child(2){background:url('https://zevara-nine.vercel.app/hybrid/22_Comparison_Hub_Notion_vs_Obsidian.png') center/cover;font-size:0}.comparison-cards a b,.comparison-cards a span{visibility:hidden}.hybrid-newsletter{background:linear-gradient(90deg,rgba(16,32,81,.9),rgba(39,111,214,.25)),url('https://zevara-nine.vercel.app/hybrid/23_Newsletter_Rocket_Artwork.png') right center/cover no-repeat}.hybrid-newsletter form{position:relative;z-index:2}
 </style><style id="hybrid-pixel-refinement">
 #hybrid-home{font-family:Arial,Helvetica,sans-serif}#hybrid-home main{position:relative;width:calc(100% - 84px);max-width:1452px;margin:0 auto}.hybrid-nav{height:64px;padding:0 42px;gap:28px}.hybrid-brand{min-width:205px}.hybrid-hero{width:calc(100% - 376px);margin:18px 376px 16px 0;min-height:320px;grid-template-columns:1fr 1.25fr}.hybrid-hero-copy{padding:34px 56px}.hybrid-hero h1{font-size:47px;line-height:.96;letter-spacing:-1.8px}.hybrid-hero-photo{background-position:center center;background-size:cover}.hybrid-score{position:absolute;top:18px;right:0;width:360px;height:320px;margin:0;padding:26px 22px;box-sizing:border-box}.hybrid-categories{margin:0 0 14px;height:78px}.hybrid-grid{grid-template-columns:1fr 1.2fr .9fr;gap:16px}.hybrid-panel,.hybrid-feature-card{min-height:274px}.hybrid-lower{grid-template-columns:1.1fr .85fr 1.1fr;gap:16px}.hybrid-lower .hybrid-panel,.hybrid-newsletter{min-height:138px}.hybrid-newsletter{min-height:138px}.hybrid-footer{padding:14px 50px}
@@ -4272,137 +4250,84 @@ document.addEventListener('DOMContentLoaded',function(){
   var legacy=document.getElementById('main-content');
   if(!home||!legacy)return;
 
-  var aliases={
-    guides:'articles',blog:'articles',comparisons:'compare',
-    tools:'browse',reviews:'browse'
-  };
-  var legacyRoutes=new Set([
-    'browse','compare','quiz','alternatives','how-it-works',
-    'pricing','newsletter','about','disclosure','decision-os'
-  ]);
-  var categoryMap={
-    'CRM':'CRM','Marketing':'SEO & Marketing','Productivity':'Productivity',
-    'AI Tools':'AI Tools','Finance':'Accounting','E-commerce':'Ecommerce',
-    'Analytics':'Analytics','Business':'all'
-  };
+  var aliases={guides:'articles',blog:'articles',comparisons:'compare',tools:'browse',reviews:'browse'};
+  var legacyRoutes=new Set(['browse','compare','quiz','alternatives','how-it-works','pricing','newsletter','about','disclosure','decision-os']);
+  var categoryMap={'CRM':'CRM','Marketing':'SEO & Marketing','Productivity':'Productivity','AI Tools':'AI Tools','Finance':'Accounting','E-commerce':'Ecommerce','Analytics':'Analytics','Business':'all'};
 
   function showHome(){
-    document.body.classList.remove('hybrid-decision-open');
-    document.body.classList.remove('hybrid-legacy-open');
+    document.body.classList.remove('hybrid-decision-open','hybrid-legacy-open');
     legacy.style.display='block';
-    legacy.querySelectorAll(':scope > *').forEach(function(child){
-      child.style.display=child===home?'block':'';
-    });
-    home.hidden=false;
-    home.removeAttribute('hidden');
-    home.style.display='block';
+    legacy.querySelectorAll(':scope > *').forEach(function(child){child.style.display=child===home?'block':'';});
+    home.hidden=false;home.removeAttribute('hidden');home.style.display='block';
     var articleView=document.getElementById('zevara-articles-app');
     if(articleView)articleView.hidden=true;
     home.scrollIntoView({behavior:'smooth',block:'start'});
   }
-
   function showLegacyPage(id){
-    var target=[...legacy.querySelectorAll('[id]')].find(function(el){
-      return el.id===id && !el.closest('#hybrid-home');
-    });
+    var target=Array.from(legacy.querySelectorAll('[id]')).find(function(el){return el.id===id&&!el.closest('#hybrid-home');});
     if(!target)return false;
     var page=target.closest('section,article')||target.parentElement;
+    if(!page||!Array.from(legacy.children).includes(page))return false;
     document.body.classList.remove('hybrid-decision-open');
     if(id==='decision-os')document.body.classList.add('hybrid-decision-open');
     document.body.classList.add('hybrid-legacy-open');
-    home.hidden=true;
-    home.style.display='none';
-    legacy.style.display='block';
-    legacy.querySelectorAll(':scope > *').forEach(function(child){
-      child.style.display=child===page?'block':'none';
-    });
+    home.hidden=true;home.style.display='none';legacy.style.display='block';
+    legacy.querySelectorAll(':scope > *').forEach(function(child){child.style.display=child===page?'block':'none';});
     page.hidden=false;
     if(!page.querySelector('.hybrid-back-home')){
-      var back=document.createElement('button');
-      back.type='button';
-      back.className='hybrid-back-home';
-      back.textContent='← Back to Home';
-      back.addEventListener('click',showHome);
-      page.prepend(back);
+      var back=document.createElement('button');back.type='button';back.className='hybrid-back-home';back.textContent='← Back to Home';back.addEventListener('click',showHome);page.prepend(back);
     }
-    page.scrollIntoView({behavior:'smooth',block:'start'});
-    return true;
+    page.scrollIntoView({behavior:'smooth',block:'start'});return true;
   }
-
   function openArticles(hash){
     var next='#'+hash;
-    if(location.hash===next)window.dispatchEvent(new Event('hashchange'));
-    else location.hash=next;
+    if(location.hash===next)window.dispatchEvent(new Event('hashchange'));else location.hash=next;
   }
-
   function openModal(id){
-    var modal=document.getElementById(id);
-    if(!modal)return false;
-    modal.style.display='flex';
-    modal.setAttribute('aria-hidden','false');
-    return true;
+    var modal=document.getElementById(id);if(!modal)return false;
+    modal.style.display='flex';modal.setAttribute('aria-hidden','false');return true;
   }
 
   document.addEventListener('click',function(event){
     var chatLink=event.target.closest&&event.target.closest('#hybrid-home a[href="#zevara-chat-sparkle"]');
-    if(chatLink){
-      event.preventDefault();event.stopImmediatePropagation();
-      var star=document.getElementById('zevara-star-btn');
-      if(star)star.click();
-      return;
-    }
+    if(chatLink){event.preventDefault();event.stopImmediatePropagation();var star=document.getElementById('zevara-star-btn');if(star)star.click();return;}
+
+    var matcher=event.target.closest&&event.target.closest('#hybrid-home [data-hybrid-quiz]');
+    if(matcher){event.preventDefault();event.stopImmediatePropagation();showLegacyPage('quiz');return;}
 
     var featuredCompare=event.target.closest&&event.target.closest('#hybrid-home [data-hybrid-old-compare]');
-    if(featuredCompare){
-      event.preventDefault();event.stopImmediatePropagation();
-      showLegacyPage('compare');
-      if(typeof window.setComparison==='function')window.setComparison('activecampaign','mailchimp');
-      return;
-    }
+    if(featuredCompare){event.preventDefault();event.stopImmediatePropagation();showLegacyPage('compare');if(typeof window.setComparison==='function')window.setComparison('activecampaign','mailchimp');return;}
 
     var categoryLink=event.target.closest&&event.target.closest('#hybrid-home .hybrid-categories a');
     if(categoryLink){
       var label=(categoryLink.innerText||categoryLink.textContent||'').replace(/[^A-Za-z &-]/g,'').trim();
       var category=categoryMap[label];
-      if(category){
-        event.preventDefault();event.stopImmediatePropagation();
-        showLegacyPage('browse');
-        if(typeof window.filterTools==='function')window.filterTools(category);
-        return;
-      }
+      if(category){event.preventDefault();event.stopImmediatePropagation();showLegacyPage('browse');if(typeof window.filterTools==='function')window.filterTools(category);return;}
     }
 
     var link=event.target.closest&&event.target.closest('#hybrid-home a[href^="#"]');
     if(!link)return;
     var raw=(link.getAttribute('href')||'').slice(1);
     if(!raw||raw==='hybrid-home')return;
-
-    if(raw.indexOf('modal-')===0){
-      event.preventDefault();event.stopImmediatePropagation();
-      openModal(raw);
-      return;
-    }
-
+    if(raw.indexOf('modal-')===0){event.preventDefault();event.stopImmediatePropagation();openModal(raw);return;}
     var id=aliases[raw]||raw;
-    if(id==='articles'||id.indexOf('article/')===0){
-      event.preventDefault();event.stopImmediatePropagation();
-      openArticles(id);
-      return;
-    }
+    if(id==='articles'||id.indexOf('article/')===0){event.preventDefault();event.stopImmediatePropagation();openArticles(id);return;}
     if(!legacyRoutes.has(id))return;
-    event.preventDefault();event.stopImmediatePropagation();
-    showLegacyPage(id);
+    event.preventDefault();event.stopImmediatePropagation();showLegacyPage(id);
   },true);
+
+  var hybridSearch=home.querySelector('.hybrid-search input');
+  if(hybridSearch)hybridSearch.addEventListener('focus',function(){
+    if(!showLegacyPage('browse'))return;
+    var old=legacy.querySelector('#browse input[type="search"],#browse input[placeholder*="Search"],#browse input[aria-label*="Search"]');
+    if(old)old.focus();
+  });
 
   document.addEventListener('submit',function(event){
     if(!event.target.closest('#hybrid-home .hybrid-newsletter form'))return;
-    event.preventDefault();event.stopImmediatePropagation();
-    showLegacyPage('newsletter');
+    event.preventDefault();event.stopImmediatePropagation();showLegacyPage('newsletter');
   },true);
-
-  window.addEventListener('hashchange',function(){
-    if(location.hash==='#hybrid-home')showHome();
-  });
+  window.addEventListener('hashchange',function(){if(location.hash==='#hybrid-home')showHome();});
   window.zevaraHybridShowHome=showHome;
 })();
 </script>
