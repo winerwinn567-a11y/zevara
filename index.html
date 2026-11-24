@@ -853,7 +853,7 @@ document.addEventListener('DOMContentLoaded', function(){
     <section class="hybrid-grid" id="reviews"><article class="hybrid-panel trending"><header><h2>🔥 Trending Now</h2><a href="#tools">See all trending →</a></header><ol><li><b>1</b><span class="mini-logo dark">◎</span><strong>ChatGPT Review 2026:<br>Is It Still the Best AI Assistant?</strong></li><li><b>2</b><span class="mini-logo blue">C</span><strong>Canva vs Adobe Express 2026:<br>Which One is Better?</strong></li><li><b>3</b><span class="mini-logo white">N</span><strong>Notion Review 2026:<br>The All-in-One Workspace</strong></li><li><b>4</b><span class="mini-logo green">S</span><strong>Shopify Review 2026:<br>Build Your Online Store</strong></li></ol></article><article class="hybrid-feature-card" id="comparisons"><span class="hybrid-kicker">Comparison</span><div class="versus"><b>ActiveCampaign</b><span>VS</span><b>Mailchimp</b></div><h2>ActiveCampaign vs Mailchimp 2026:<br>Which Email Marketing Tool is Right for You?</h2><p>Compare features, pricing, and performance to find the best choice for your business.</p><button type="button" data-hybrid-old-compare>Read Full Review →</button></article><article class="hybrid-panel latest" id="guides"><header><h2>▣ Latest Articles</h2><a href="#articles">See all articles →</a></header><div class="article-row"><span class="article-thumb email"></span><strong>Best Email Marketing Tools 2026:<br>Top 10 Picks<small>Oct 28, 2026 · 7 min read</small></strong></div><div class="article-row"><span class="article-thumb crm"></span><strong>Best CRM Tools 2026:<br>Grow Your Business<small>Oct 27, 2026 · 8 min read</small></strong></div><div class="article-row"><span class="article-thumb person"></span><strong>How to Choose the Right SaaS Tool in 2026<small>Oct 26, 2026 · 6 min read</small></strong></div></article></section>
     <section class="hybrid-lower"><article class="hybrid-panel comparison-hub" id="alternatives"><header><h2>⚖ SaaS Comparison Hub</h2><a href="#comparisons">View all comparisons →</a></header><div class="comparison-cards"><a href="#comparisons"><b>HubSpot</b><span>VS</span><b>Salesforce</b></a><a href="#comparisons"><b>Notion</b><span>VS</span><b>Obsidian</b></a></div></article><article class="hybrid-panel guide-list"><header><h2>▮ Popular Guides</h2><a href="#articles">See all guides →</a></header><a href="#guides">● The Ultimate Guide to Email Marketing →</a><a href="#guides">● How to Choose the Best CRM →</a><a href="#guides">● SaaS Pricing Guide 2026 ���</a></article><article class="hybrid-newsletter" id="newsletter"><div><h2>Get the Latest<br>SaaS Insights</h2><p>Get practical SaaS insights, honest comparisons, and useful tool updates.</p><form><input type="email" aria-label="Your email address" placeholder="Your email address" /><button type="submit">Subscribe Free →</button></form></div></article></section>
   </main>
-  <footer class="hybrid-footer" id="about"><a class="hybrid-brand" href="#hybrid-home"><span class="hybrid-mark">Z</span><span><strong>Zevara</strong><small>Better Tools. Better Decisions.</small></span></a><nav><a href="#about">About</a><a href="mailto:hello@zevara.app">Contact</a><a href="#modal-privacy" onclick="document.getElementById('modal-privacy').style.display='flex';return false;">Privacy Policy</a><a href="#modal-terms" onclick="document.getElementById('modal-terms').style.display='flex';return false;">Terms of Service</a><a href="#modal-disclosure" onclick="document.getElementById('modal-disclosure').style.display='flex';return false;">Affiliate Disclosure</a></nav><span>↗ Smarter Tools. A Better Tomorrow.</span></footer>
+  <footer class="hybrid-footer" id="about"><a class="hybrid-brand" href="#hybrid-home"><span class="hybrid-mark">Z</span><span><strong>Zevara</strong><small>Better Tools. Better Decisions.</small></span></a><nav><a href="#about">About</a><a href="#pricing">Pricing</a><a href="#modal-methodology" onclick="document.getElementById('modal-methodology').style.display='flex';return false;">Methodology</a><a href="mailto:hello@zevara.app">Contact</a><a href="#modal-privacy" onclick="document.getElementById('modal-privacy').style.display='flex';return false;">Privacy Policy</a><a href="#modal-terms" onclick="document.getElementById('modal-terms').style.display='flex';return false;">Terms of Service</a><a href="#modal-disclosure" onclick="document.getElementById('modal-disclosure').style.display='flex';return false;">Affiliate Disclosure</a></nav><span>↗ Smarter Tools. A Better Tomorrow.</span></footer>
 </div>
 
   
@@ -4256,11 +4256,24 @@ document.addEventListener('DOMContentLoaded',function(){
   var home=document.getElementById('hybrid-home');
   var legacy=document.getElementById('main-content');
   if(!home||!legacy)return;
-
   var aliases={guides:'articles',comparisons:'compare',blog:'articles'};
-  var legacyRoutes=new Set(['browse','compare','quiz','alternatives','how-it-works','pricing','newsletter','about']);
+  var legacyRoutes=new Set(['browse','compare','quiz','alternatives','how-it-works','pricing','newsletter','about','disclosure']);
 
-  function showLegacyPage(id, initialEmail){
+  function showHome(){
+    document.body.classList.remove('hybrid-legacy-open');
+    legacy.style.display='block';
+    legacy.querySelectorAll(':scope > *').forEach(function(child){
+      child.style.display=child===home?'block':'';
+    });
+    home.hidden=false;
+    home.removeAttribute('hidden');
+    home.style.display='block';
+    var articleView=document.getElementById('zevara-articles-app');
+    if(articleView)articleView.hidden=true;
+    home.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+
+  function showLegacyPage(id){
     var target=[...legacy.querySelectorAll('[id]')].find(function(el){
       return el.id===id && !el.closest('#hybrid-home');
     });
@@ -4273,40 +4286,42 @@ document.addEventListener('DOMContentLoaded',function(){
     legacy.querySelectorAll(':scope > *').forEach(function(child){
       child.style.display=child===page?'block':'none';
     });
+    page.hidden=false;
     if(!page.querySelector('.hybrid-back-home')){
       var back=document.createElement('button');
       back.type='button';
       back.className='hybrid-back-home';
       back.textContent='← Back to Home';
-      back.addEventListener('click',function(){
-        document.body.classList.remove('hybrid-legacy-open');
-        legacy.querySelectorAll(':scope > *').forEach(function(child){
-          child.style.display=child===home?'block':'';
-        });
-        home.hidden=false;
-        home.removeAttribute('hidden');
-        home.style.display='block';
-        home.scrollIntoView({behavior:'smooth',block:'start'});
-      });
+      back.addEventListener('click',showHome);
       page.prepend(back);
     }
-    if(id==='newsletter'&&initialEmail){var emailField=document.getElementById('nurture-email');if(emailField)emailField.value=initialEmail;}
     page.scrollIntoView({behavior:'smooth',block:'start'});
     return true;
   }
 
+  function openArticles(hash){
+    var next='#'+hash;
+    if(location.hash===next)window.dispatchEvent(new Event('hashchange'));
+    else location.hash=next;
+  }
+
   document.addEventListener('click',function(event){
-    var link=event.target.closest && event.target.closest('#hybrid-home a[href^="#"]');
-    if(!link)return;
-    var raw=(link.getAttribute('href')||'').slice(1);
-    if(!raw || raw.indexOf('modal-')===0 || raw==='hybrid-home')return;
-    var id=aliases[raw]||raw;
-    if(id==='articles' || id.indexOf('article/')===0){
+    var articleBack=event.target.closest&&event.target.closest('#zevara-articles-app a[href="#hybrid-home"]');
+    if(articleBack){
       event.preventDefault();
       event.stopImmediatePropagation();
-      var next='#'+id;
-      if(location.hash===next)window.dispatchEvent(new Event('hashchange'));
-      else location.hash=next;
+      showHome();
+      return;
+    }
+    var link=event.target.closest&&event.target.closest('#hybrid-home a[href^="#"]');
+    if(!link)return;
+    var raw=(link.getAttribute('href')||'').slice(1);
+    if(!raw||raw.indexOf('modal-')===0||raw==='hybrid-home')return;
+    var id=aliases[raw]||raw;
+    if(id==='articles'||id.indexOf('article/')===0){
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      openArticles(id);
       return;
     }
     if(!legacyRoutes.has(id))return;
@@ -4315,25 +4330,17 @@ document.addEventListener('DOMContentLoaded',function(){
     showLegacyPage(id);
   },true);
 
-  window.zevaraOpenLegacyPage=showLegacyPage;
-  document.addEventListener('DOMContentLoaded',function(){
-    var search=document.querySelector('#hybrid-home .hybrid-search input');
-    if(search)search.addEventListener('keydown',function(event){
-      if(event.key!=='Enter')return;
-      event.preventDefault();
-      var query=search.value.trim();
-      showLegacyPage('browse');
-      document.dispatchEvent(new CustomEvent('zevara:search',{detail:{query:query}}));
-    });
-  });
   document.addEventListener('submit',function(event){
-    var form=event.target.closest('#hybrid-home .hybrid-newsletter form');
-    if(!form)return;
+    if(!event.target.closest('#hybrid-home .hybrid-newsletter form'))return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    var email=form.querySelector('input[type="email"]');
-    showLegacyPage('newsletter',email?email.value.trim():'');
+    showLegacyPage('newsletter');
   },true);
+
+  window.addEventListener('hashchange',function(){
+    if(location.hash==='#hybrid-home')showHome();
+  });
+  window.zevaraHybridShowHome=showHome;
 })();
 </script>
 
