@@ -4332,6 +4332,14 @@ document.addEventListener('DOMContentLoaded',function(){
       return;
     }
 
+    var featuredCompare=event.target.closest&&event.target.closest('#hybrid-home [data-hybrid-old-compare]');
+    if(featuredCompare){
+      event.preventDefault();event.stopImmediatePropagation();
+      showLegacyPage('compare');
+      if(typeof window.setComparison==='function')window.setComparison('activecampaign','mailchimp');
+      return;
+    }
+
     var categoryLink=event.target.closest&&event.target.closest('#hybrid-home .hybrid-categories a');
     if(categoryLink){
       var label=(categoryLink.innerText||categoryLink.textContent||'').replace(/[^A-Za-z &-]/g,'').trim();
