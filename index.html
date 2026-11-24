@@ -1552,7 +1552,8 @@ function showAlternatives() {
 }
 </script>
 
-<!-- ZEVARA SCORE EXPLANATION -->\n<section id="zevara-score" style="padding:40px 16px;background:#f9f8ff;font-family:inherit;border-top:1px solid #e5e7eb;">
+<!-- ZEVARA SCORE EXPLANATION -->
+<section id="zevara-score" style="padding:40px 16px;background:#f9f8ff;font-family:inherit;border-top:1px solid #e5e7eb;">
   <div style="max-width:800px;margin:0 auto;text-align:center;">
     <div style="font-size:12px;font-weight:700;color:#7c3aed;letter-spacing:2px;margin-bottom:12px;">ZEVARA SCORE™</div>
     <h3 style="font-size:22px;font-weight:800;color:#1e1b4b;margin-bottom:8px;">How We Score Tools</h3>
@@ -4319,7 +4320,8 @@ document.addEventListener('DOMContentLoaded',function(){
     var raw=(link.getAttribute('href')||'').slice(1);
     if(!raw||raw==='hybrid-home')return;
     if(raw.indexOf('modal-')===0){event.preventDefault();event.stopImmediatePropagation();openModal(raw);return;}
-    var id=aliases[raw]||raw; if(raw==='activecampaign'){event.preventDefault();event.stopImmediatePropagation();if(showLegacyPage('browse'))document.dispatchEvent(new CustomEvent('zevara:search',{detail:{query:'ActiveCampaign'}}));return;}\n    if(id==='articles'||id.indexOf('article/')===0){event.preventDefault();event.stopImmediatePropagation();openArticles(id);return;}
+    var id=aliases[raw]||raw; if(raw==='activecampaign'){event.preventDefault();event.stopImmediatePropagation();if(showLegacyPage('browse'))document.dispatchEvent(new CustomEvent('zevara:search',{detail:{query:'ActiveCampaign'}}));return;}
+    if(id==='articles'||id.indexOf('article/')===0){event.preventDefault();event.stopImmediatePropagation();openArticles(id);return;}
     if(!legacyRoutes.has(id))return;
     event.preventDefault();event.stopImmediatePropagation();showLegacyPage(id);
   },true);
