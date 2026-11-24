@@ -4199,13 +4199,10 @@ document.addEventListener('DOMContentLoaded', function(){
 <script>
 document.addEventListener('DOMContentLoaded',function(){
   const hybridSearch=document.querySelector('.hybrid-search input');
-  const legacy=document.getElementById('main-content');
-  const oldSearch=legacy&&legacy.querySelector('input[type="search"],input[placeholder*="Search"]');
-  if(hybridSearch&&oldSearch){
-    hybridSearch.addEventListener('input',function(){
-      legacy.style.display='block'; oldSearch.value=hybridSearch.value; oldSearch.dispatchEvent(new Event('input',{bubbles:true}));
-    });
-  }
+  if(!hybridSearch)return;
+  hybridSearch.addEventListener('input',function(){
+    document.dispatchEvent(new CustomEvent('zevara:search',{detail:{query:hybridSearch.value}}));
+  });
 });
 </script><script>
 (function(){
