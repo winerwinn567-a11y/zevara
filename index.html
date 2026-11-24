@@ -4228,7 +4228,7 @@ document.addEventListener('DOMContentLoaded',function(){
       if(!response.ok)throw new Error('unavailable');
       const payload=await response.json();
       const articles=Array.isArray(payload.articles)?payload.articles:[];
-      const publishedMarkup=articles.map((article)=>'<article class="hybrid-article-card"><div class="hybrid-article-image"'+(article.image_url?' style="background-image:url(\\''+encodeURI(article.image_url)+'\\')"' : '')+'></div><div><span>'+escapeHtml(article.category||'Guide')+'</span><h3><a href="#article/'+encodeURIComponent(article.slug)+'">'+escapeHtml(article.title)+'</a></h3><small>'+formatDate(article.published_at)+'</small><p>'+escapeHtml(article.excerpt||'')+'</p></div></article>').join('');
+      const publishedMarkup=articles.map((article)=>'<article class="hybrid-article-card"><div class="hybrid-article-image"'+(article.image_url?' style="background-image:url(&quot;'+encodeURI(article.image_url)+'&quot;)"' : '')+'></div><div><span>'+escapeHtml(article.category||'Guide')+'</span><h3><a href="#article/'+encodeURIComponent(article.slug)+'">'+escapeHtml(article.title)+'</a></h3><small>'+formatDate(article.published_at)+'</small><p>'+escapeHtml(article.excerpt||'')+'</p></div></article>').join('');
       if(publishedMarkup)grid.insertAdjacentHTML('beforeend',publishedMarkup);
       status.textContent=articles.length?'Latest published articles, plus existing Zevara guides':(grid.children.length?'Existing Zevara guides':'No published articles yet.');
     }catch{
