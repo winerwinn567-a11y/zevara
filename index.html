@@ -4256,5 +4256,79 @@ document.addEventListener('DOMContentLoaded',function(){
   function route(){const hash=location.hash.slice(1); if(hash==='articles')loadArticles(); else if(hash.indexOf('article/')===0)loadArticle(decodeURIComponent(hash.slice(8)));}
   document.addEventListener('DOMContentLoaded',function(){const style=document.createElement('style');style.textContent='.hybrid-articles-view{max-width:1452px;margin:24px auto;padding:32px 42px;background:#fff}.hybrid-articles-head{display:flex;justify-content:space-between;gap:24px;align-items:end}.hybrid-articles-head h2{margin:8px 0;font-size:38px}.hybrid-articles-head a,.hybrid-article-card a{color:#5d35e6}.hybrid-articles-status{margin:24px 0;color:#666}.hybrid-articles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.hybrid-article-card{border:1px solid #e6e1f5;border-radius:18px;overflow:hidden;background:#fff}.hybrid-article-image{height:150px;background:#edeaff center/cover no-repeat}.hybrid-article-card>div:last-child{padding:18px}.hybrid-article-card h3{margin:8px 0}.hybrid-article-card p{color:#656070}.hybrid-article-detail{max-width:760px;margin:auto}.hybrid-article-detail>span{display:block;color:#653fe6;margin-top:28px}.hybrid-article-detail h1{font-size:48px;line-height:1.05;margin:12px 0}.hybrid-article-content{margin-top:28px;font-size:18px;line-height:1.75}.hybrid-disclosure{margin-top:32px;padding:16px;background:#f6f4ff;border-radius:12px}@media(max-width:700px){.hybrid-articles-view{padding:24px 16px;margin:12px 0}.hybrid-articles-head{display:block}.hybrid-articles-head h2{font-size:30px}.hybrid-articles-grid{grid-template-columns:1fr}.hybrid-article-detail h1{font-size:36px}}';document.head.appendChild(style);route();}); window.addEventListener('hashchange',route);
 })();
-</script><script>document.addEventListener('DOMContentLoaded',function(){const link=document.querySelector('.hybrid-chat-link');if(link)link.addEventListener('click',function(e){e.preventDefault();const btn=document.getElementById('zevara-star-btn');if(btn)btn.click();});});</script></body>
+</script><script>document.addEventListener('DOMContentLoaded',function(){const link=document.querySelector('.hybrid-chat-link');if(link)link.addEventListener('click',function(e){e.preventDefault();const btn=document.getElementById('zevara-star-btn');if(btn)btn.click();});});</script>
+<!-- ZEVARA HYBRID LEGACY ROUTE BRIDGE -->
+<script>
+(function(){
+  var home=document.getElementById('hybrid-home');
+  var legacy=document.getElementById('main-content');
+  if(!home||!legacy)return;
+
+  var aliases={guides:'articles',comparisons:'compare',blog:'articles'};
+  var legacyRoutes=new Set(['browse','compare','quiz','alternatives','how-it-works','pricing','newsletter','about']);
+
+  function showLegacyPage(id){
+    var target=[...legacy.querySelectorAll('[id]')].find(function(el){
+      return el.id===id && !el.closest('#hybrid-home');
+    });
+    if(!target)return false;
+    var page=target.closest('section,article')||target.parentElement;
+    document.body.classList.add('hybrid-legacy-open');
+    home.hidden=true;
+    home.style.display='none';
+    legacy.style.display='block';
+    legacy.querySelectorAll(':scope > *').forEach(function(child){
+      child.style.display=child===page?'block':'none';
+    });
+    if(!page.querySelector('.hybrid-back-home')){
+      var back=document.createElement('button');
+      back.type='button';
+      back.className='hybrid-back-home';
+      back.textContent='← Back to Home';
+      back.addEventListener('click',function(){
+        document.body.classList.remove('hybrid-legacy-open');
+        legacy.querySelectorAll(':scope > *').forEach(function(child){
+          child.style.display=child===home?'block':'';
+        });
+        home.hidden=false;
+        home.removeAttribute('hidden');
+        home.style.display='block';
+        home.scrollIntoView({behavior:'smooth',block:'start'});
+      });
+      page.prepend(back);
+    }
+    page.scrollIntoView({behavior:'smooth',block:'start'});
+    return true;
+  }
+
+  document.addEventListener('click',function(event){
+    var link=event.target.closest && event.target.closest('#hybrid-home a[href^="#"]');
+    if(!link)return;
+    var raw=(link.getAttribute('href')||'').slice(1);
+    if(!raw || raw.indexOf('modal-')===0 || raw==='hybrid-home')return;
+    var id=aliases[raw]||raw;
+    if(id==='articles' || id.indexOf('article/')===0){
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      var next='#'+id;
+      if(location.hash===next)window.dispatchEvent(new Event('hashchange'));
+      else location.hash=next;
+      return;
+    }
+    if(!legacyRoutes.has(id))return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    showLegacyPage(id);
+  },true);
+
+  document.addEventListener('submit',function(event){
+    if(!event.target.closest('#hybrid-home .hybrid-newsletter form'))return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    showLegacyPage('newsletter');
+  },true);
+})();
+</script>
+
+</body>
 </html>
