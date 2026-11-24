@@ -4287,6 +4287,9 @@ document.addEventListener('DOMContentLoaded',function(){
   }
   function openModal(id){
     var modal=document.getElementById(id);if(!modal)return false;
+    // Legal overlays live inside #main-content, whose homepage state hides legacy siblings.
+    // Move the active overlay to body so its own inline display style is not suppressed.
+    if(modal.parentElement!==document.body)document.body.appendChild(modal);
     modal.style.display='flex';modal.setAttribute('aria-hidden','false');return true;
   }
 
