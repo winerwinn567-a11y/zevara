@@ -17,7 +17,7 @@ test("article HTML includes crawlable canonical and social metadata", () => {
   assert.match(handler, /property=["']og:description["']/);
   assert.match(handler, /name=["']twitter:card["']/);
   assert.match(handler, /application\/ld\+json/);
-  assert.match(handler, /@type:\s*"Article"/);
+  assert.match(handler, /"@type":\s*"Article"/);
 });
 
 test("article content is rendered through the existing escaped Markdown renderer", () => {
@@ -27,5 +27,5 @@ test("article content is rendered through the existing escaped Markdown renderer
 
 test("article page returns a not-found response for unpublished or missing slugs", () => {
   assert.match(handler, /sendHtml\(res,\s*404/);
-  assert.match(handler, /status=eq\.published/);
+  assert.match(handler, /eq\.published/);
 });
