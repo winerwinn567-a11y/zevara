@@ -11,7 +11,7 @@ test("creates clean article URLs for published rows", () => {
   assert.doesNotMatch(xml, /#article/);
 });
 
-test("escapes XML-sensitive slugs and skips invalid rows", () => {
+test("rejects invalid slugs and skips invalid rows", () => {
   const xml = buildSitemap([
     { slug: "safe-article", published_at: "2026-11-27T10:00:00.000Z" },
     { slug: "", published_at: "not-a-date" },
