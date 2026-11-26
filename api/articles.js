@@ -1,6 +1,7 @@
 const SUPABASE_URL = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
 const PUBLIC_KEY = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 const WEBHOOK_SECRET = process.env.ARTICLE_WEBHOOK_SECRET;
+const SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
 const LIST_FIELDS = "slug,title,excerpt,category,image_url,published_at,affiliate_disclosure,seo_title,seo_description";
 const DETAIL_FIELDS = LIST_FIELDS + ",content";
@@ -87,6 +88,9 @@ export default async function handler(req, res) {
     if (!WEBHOOK_SECRET || typeof supplied !== "string" || supplied !== WEBHOOK_SECRET) {
       return sendJson(res, 401, { error: "Unauthorized article publisher." });
     }
+    if (!SERVICE_ROLE_KEY) {
+      return sendJson(res, 503, { error: "Private article publisher storage is not configured." });
+    }
 
     let body = req.body;
     if (typeof body === "string") {
@@ -101,8 +105,8 @@ export default async function handler(req, res) {
       const response = await fetch(url.toString(), {
         method: "POST",
         headers: {
-          apikey: PUBLIC_KEY,
-          Authorization: "Bearer " + PUBLIC_KEY,
+          apikey: SERVICE_ROLE_KEY,
+          Authorization: "Bearer " + SERVICE_ROLE_KEY,
           "Content-Type": "application/json",
           Prefer: "return=representation"
         },
