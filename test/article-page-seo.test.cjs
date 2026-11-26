@@ -16,6 +16,7 @@ test("article HTML includes crawlable canonical and social metadata", () => {
   assert.match(handler, /property=["']og:title["']/);
   assert.match(handler, /property=["']og:description["']/);
   assert.match(handler, /name=["']twitter:card["']/);
+  assert.match(handler, /_vercel\/insights\/script\.js/);
   assert.match(handler, /application\/ld\+json/);
   assert.match(handler, /"@type":\s*"Article"/);
 });
