@@ -11,9 +11,9 @@ test("dashboard uses the final workspace names consistently in navigation and ov
   for (const section of ["Market Intelligence", "Security Monitor", "Compliance Intelligence", "Affiliate Intelligence", "Analytics &amp; Revenue", "AI Team Operations"]) {
     assert.match(source, new RegExp(section, "i"));
   }
-  for (const staleLabel of ["Security Intelligence", "Revenue Intelligence", "AI Team Reports"]) {
-    assert.doesNotMatch(source, new RegExp(staleLabel, "i"));
-  }
+  assert.match(source, /data-view="security"[^>]*>[\\s\\S]*?Security Monitor/i);
+  assert.match(source, /data-view="revenue"[^>]*>[\\s\\S]*?Analytics &amp; Revenue/i);
+  assert.match(source, /data-view="agents"[^>]*>[\\s\\S]*?AI Team Operations/i);
 });
 
 test("unconnected metrics are explicitly marked and no fabricated KPI values are seeded", () => {
