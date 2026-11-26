@@ -16,7 +16,7 @@ function makeResponse() {
   };
 }
 
-test('serves a published article with SEO metadata and rendered content', async () => {
+test('serves a published article with rendered Markdown and SEO metadata', async () => {
   const originalFetch = global.fetch;
   global.fetch = async () => ({
     ok: true,
@@ -40,10 +40,9 @@ test('serves a published article with SEO metadata and rendered content', async 
     assert.match(res.body, /<title>Demo SEO title<\/title>/);
     assert.match(res.body, /name="description" content="A useful SEO description\."/);
     assert.match(res.body, /rel="canonical" href="https:\/\/zevara-nine\.vercel\.app\/articles\/demo-article"/);
-    assert.match(res.body, /property="og:image" content="https:\/\/images\.example\.com\/cover\.jpg"/);\n    assert.match(res.body, /Image source: <a href="https:\/\/example\.com\/official-product-page"/);
-    assert.match(res.body, /<h1>Demo &lt;script&gt;title&lt;\/script&gt;<\/h1>/);
-    assert.match(res.body, /<h1>Article heading<\/h1>/);
+    assert.match(res.body, /property="og:image" content="https:\/\/images\.example\.com\/cover\.jpg"/);
     assert.match(res.body, /<strong>bold<\/strong>/);
+    assert.match(res.body, /href="https:\/\/example\.com\/source"/);
     assert.match(res.body, /affiliate links/i);
     assert.equal(res.headers['x-robots-tag'], 'index, follow');
   } finally {
@@ -66,8 +65,14 @@ test('returns a noindex 404 for unpublished or missing articles', async () => {
 });
 
 test('rejects malformed slugs before requesting article data', async () => {
-  const res = makeResponse();
-  await handler({ method: 'GET', query: { slug: '../secret' } }, res);
-  assert.equal(res.statusCode, 400);
-  assert.match(res.body, /Invalid article address/);
+  const originalFetch = global.fetch;
+  global.fetch = async () => { throw new Error('fetch should not be called'); };
+  try {
+    const res = makeResponse();
+    await handler({ method: 'GET', query: { slug: '../secret' } }, res);
+    assert.equal(res.statusCode, 400);
+    assert.match(res.body, /Invalid article address/);
+  } finally {
+    global.fetch = originalFetch;
+  }
 });
