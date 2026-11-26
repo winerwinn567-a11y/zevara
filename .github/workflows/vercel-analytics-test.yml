@@ -1,0 +1,31 @@
+name: Vercel Analytics checks
+
+on:
+  pull_request:
+    paths:
+      - "index.html"
+      - "test/vercel-analytics.test.cjs"
+      - ".github/workflows/vercel-analytics-test.yml"
+  push:
+    branches:
+      - "fix/vercel-analytics-integration"
+    paths:
+      - "index.html"
+      - "test/vercel-analytics.test.cjs"
+      - ".github/workflows/vercel-analytics-test.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  vercel-analytics-source-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run Vercel Analytics source tests
+        run: node --test test/vercel-analytics.test.cjs
