@@ -6,7 +6,7 @@ const vm = require('node:vm');
 
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 const escapeLine = html.match(/^  const escapeHtml=.*;$/m);
-const renderer = html.match(/^  function renderMarkdown\(source\)\{[\s\S]*?^\s{2}\}$/m);
+const renderer = html.match(/^  function renderMarkdown\(source\)\{[\s\S]*?^  \}$/m);
 if (!escapeLine || !renderer) throw new Error('The article Markdown renderer was not found in index.html');
 
 function render(source) {
