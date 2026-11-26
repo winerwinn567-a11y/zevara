@@ -1,0 +1,120 @@
+const SUPABASE_URL = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+const PUBLIC_KEY = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+const renderMarkdown = require("../markdown-renderer.js");
+
+const SITE_URL = "https://zevara-nine.vercel.app";
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[char]);
+}
+
+function safeImageUrl(value) {
+  try {
+    const url = new URL(String(value || ""));
+    return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+
+function sendHtml(res, status, html) {
+  res.setHeader("Content-Type", "text/html; charset=utf-8");
+  res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  return res.status(status).send(html);
+}
+
+function renderArticlePage(article) {
+  const slug = encodeURIComponent(article.slug);
+  const canonical = SITE_URL + "/article/" + slug;
+  const title = article.seo_title || article.title + " | Zevara";
+  const description = String(article.seo_description || article.excerpt || article.title).slice(0, 300);
+  const image = safeImageUrl(article.image_url);
+  const publishedAt = article.published_at && !Number.isNaN(Date.parse(article.published_at))
+    ? new Date(article.published_at).toISOString()
+    : "";
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description,
+    image: image ? [image] : undefined,
+    datePublished: publishedAt || undefined,
+    mainEntityOfPage: canonical,
+    author: { "@type": "Organization", name: "Zevara" },
+    publisher: { "@type": "Organization", name: "Zevara" }
+  };
+  const schemaJson = JSON.stringify(articleSchema).replace(/</g, "\\u003c");
+  const body = renderMarkdown(article.content);
+  const disclosure = article.affiliate_disclosure
+    ? '<aside class="disclosure">Some links in this article may be affiliate links. Zevara may earn a commission at no extra cost to you. This does not determine our editorial assessments.</aside>'
+    : "";
+  const imageMarkup = image
+    ? '<img class="hero-image" src="' + escapeHtml(image) + '" alt="' + escapeHtml(article.title) + '" loading="eager">'
+    : "";
+  const dateMarkup = publishedAt
+    ? '<time datetime="' + escapeHtml(publishedAt) + '">' + escapeHtml(new Date(publishedAt).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })) + '</time>'
+    : "";
+  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<title>' + escapeHtml(title) + '</title>' +
+    '<meta name="description" content="' + escapeHtml(description) + '">' +
+    '<meta name="robots" content="index,follow,max-image-preview:large">' +
+    '<link rel="canonical" href="' + escapeHtml(canonical) + '">' +
+    '<meta property="og:type" content="article"><meta property="og:title" content="' + escapeHtml(title) + '">' +
+    '<meta property="og:description" content="' + escapeHtml(description) + '">' +
+    '<meta property="og:url" content="' + escapeHtml(canonical) + '">' +
+    (image ? '<meta property="og:image" content="' + escapeHtml(image) + '">' : "") +
+    '<meta name="twitter:card" content="' + (image ? "summary_large_image" : "summary") + '">' +
+    '<meta name="twitter:title" content="' + escapeHtml(title) + '">' +
+    '<meta name="twitter:description" content="' + escapeHtml(description) + '">' +
+    '<script type="application/ld+json">' + schemaJson + '</script>' +
+    '<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#172033;font:17px/1.75 Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.top{border-bottom:1px solid #e2e8f0;padding:18px max(22px,calc((100% - 900px)/2));display:flex;justify-content:space-between;align-items:center}.brand{font-size:22px;font-weight:800;color:#0f172a;text-decoration:none}.back{color:#2563eb;text-decoration:none;font-weight:650}main{max-width:820px;margin:0 auto;padding:52px 24px 80px}.eyebrow{font-size:13px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:#64748b}h1{font-size:clamp(34px,5vw,52px);line-height:1.12;letter-spacing:-.035em;margin:14px 0 18px;color:#0f172a}time{color:#64748b;font-size:14px}.hero-image{display:block;width:100%;max-height:440px;object-fit:cover;border-radius:16px;margin:28px 0 36px}.article-body{color:#334155}.article-body h2,.article-body h3{line-height:1.25;color:#0f172a;margin:2em 0 .65em}.article-body h2{font-size:30px}.article-body h3{font-size:23px}.article-body a{color:#2563eb;text-decoration:underline}.article-body p{margin:1.15em 0}.article-body ul,.article-body ol{padding-left:1.5em}.article-body blockquote{margin:1.5em 0;padding:12px 20px;border-left:4px solid #93c5fd;background:#f8fafc}.article-body pre{overflow:auto;padding:18px;border-radius:10px;background:#0f172a;color:#f8fafc}.article-body code{font-family:ui-monospace,SFMono-Regular,monospace}.article-table-wrap{overflow:auto}.article-body table{border-collapse:collapse;width:100%;min-width:480px}.article-body th,.article-body td{border:1px solid #e2e8f0;padding:10px;text-align:left}.disclosure{padding:14px 18px;margin:28px 0;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;color:#475569;font-size:14px}footer{border-top:1px solid #e2e8f0;padding:28px 24px;text-align:center;color:#64748b;font-size:14px}@media(max-width:600px){main{padding:34px 20px 60px}body{font-size:16px}.top{padding:15px 20px}h1{font-size:36px}}</style>' +
+    '</head><body><header class="top"><a class="brand" href="/">Zevara</a><a class="back" href="/#articles">All articles</a></header>' +
+    '<main><div class="eyebrow">' + escapeHtml(article.category || "Guide") + '</div><h1>' + escapeHtml(article.title) + '</h1>' +
+    dateMarkup + imageMarkup + disclosure + '<article class="article-body">' + body + '</article></main>' +
+    '<footer>© ' + new Date().getFullYear() + ' Zevara · Independent SaaS research and comparisons</footer></body></html>';
+}
+
+export default async function handler(req, res) {
+  if (req.method !== "GET") {
+    res.setHeader("Allow", "GET");
+    return sendHtml(res, 405, "<!doctype html><html lang=\"en\"><title>Method not allowed</title><h1>Method not allowed</h1></html>");
+  }
+  if (!SUPABASE_URL || !PUBLIC_KEY) {
+    return sendHtml(res, 503, "<!doctype html><html lang=\"en\"><title>Temporarily unavailable</title><h1>Article service temporarily unavailable</h1></html>");
+  }
+
+  const slug = String(req.query?.slug || "").trim().toLowerCase();
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+    return sendHtml(res, 404, "<!doctype html><html lang=\"en\"><title>Article not found</title><h1>Article not found</h1></html>");
+  }
+
+  const url = new URL("/rest/v1/articles", SUPABASE_URL);
+  url.searchParams.set("select", "slug,title,excerpt,content,category,image_url,published_at,affiliate_disclosure,seo_title,seo_description");
+  url.searchParams.set("status", "eq.published");
+  url.searchParams.set("slug", "eq." + slug);
+  url.searchParams.set("limit", "1");
+
+  try {
+    const response = await fetch(url.toString(), {
+      headers: {
+        apikey: PUBLIC_KEY,
+        Authorization: "Bearer " + PUBLIC_KEY,
+        Accept: "application/json"
+      }
+    });
+    if (!response.ok) {
+      return sendHtml(res, 502, "<!doctype html><html lang=\"en\"><title>Temporarily unavailable</title><h1>Article service temporarily unavailable</h1></html>");
+    }
+    const rows = await response.json();
+    const article = Array.isArray(rows) ? rows[0] : null;
+    if (!article) {
+      return sendHtml(res, 404, "<!doctype html><html lang=\"en\"><title>Article not found | Zevara</title><h1>Article not found</h1><p><a href=\"/#articles\">Browse articles</a></p></html>");
+    }
+    return sendHtml(res, 200, renderArticlePage(article));
+  } catch {
+    return sendHtml(res, 502, "<!doctype html><html lang=\"en\"><title>Temporarily unavailable</title><h1>Article service temporarily unavailable</h1></html>");
+  }
+}
