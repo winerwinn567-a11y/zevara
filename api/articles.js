@@ -24,8 +24,11 @@ function normalizeArticle(body) {
     image_url: cleanString(body?.image_url, 2000) || null,
     published_at: status === 'published' ? (body?.published_at || new Date().toISOString()) : null,
     status,
-    source: 'make',
-    source_id: cleanString(body?.source_id, 240) || null,
+    source_url: cleanString(body?.source_url, 2000) || null,
+    metadata: {
+      source: 'make',
+      source_id: cleanString(body?.source_id, 240) || null,
+    },
     affiliate_disclosure: Boolean(body?.affiliate_disclosure),
     seo_title: cleanString(body?.seo_title, 240),
     seo_description: cleanString(body?.seo_description, 500),
