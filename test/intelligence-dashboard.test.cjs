@@ -51,7 +51,7 @@ test("market and security evidence panels link to their recorded Notion sources"
 
 test("dashboard typography remains readable on desktop and mobile", () => {
   const source = html();
-  assert.match(source, /font:16px\\/1\\.65 Inter,system-ui,sans-serif/);
+  assert.ok(source.includes("font:16px/1.65 Inter,system-ui,sans-serif"));
   assert.match(source, /font-size:12px/);
   assert.match(source, /min-width:600px;border-collapse:collapse/);
   assert.match(source, /@media\\(max-width:680px\\)/);
