@@ -1,0 +1,31 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const root = path.join(__dirname, "..");
+const route = JSON.parse(fs.readFileSync(path.join(root, "vercel.json"), "utf8"));
+const handler = fs.readFileSync(path.join(root, "api", "article-page.js"), "utf8");
+
+test("clean article URLs are rewritten to a server-rendered article handler", () => {
+  assert.ok(route.rewrites.some((item) => item.source === "/article/:slug" && item.destination === "/api/article-page?slug=:slug"));
+});
+
+test("article HTML includes crawlable canonical and social metadata", () => {
+  assert.match(handler, /rel=["']canonical["']/);
+  assert.match(handler, /property=["']og:title["']/);
+  assert.match(handler, /property=["']og:description["']/);
+  assert.match(handler, /name=["']twitter:card["']/);
+  assert.match(handler, /application\/ld\+json/);
+  assert.match(handler, /"@type":\s*"Article"/);
+});
+
+test("article content is rendered through the existing escaped Markdown renderer", () => {
+  assert.match(handler, /require\(["']\.\.\/markdown-renderer\.js["']\)/);
+  assert.match(handler, /renderMarkdown\(article\.content\)/);
+});
+
+test("article page returns a not-found response for unpublished or missing slugs", () => {
+  assert.match(handler, /status\(404\)/);
+  assert.match(handler, /status=eq\.published/);
+});
