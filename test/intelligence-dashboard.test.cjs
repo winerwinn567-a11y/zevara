@@ -1,0 +1,34 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const dashboardPath = path.join(__dirname, "..", "internal", "intelligence.html");
+const html = () => fs.readFileSync(dashboardPath, "utf8");
+
+test("dashboard contains all four intelligence workspaces", () => {
+  const source = html();
+  for (const section of ["Market Intelligence", "Security Intelligence", "Compliance Intelligence", "Revenue Intelligence"]) {
+    assert.match(source, new RegExp(section, "i"));
+  }
+});
+
+test("unconnected metrics are explicitly marked and no fabricated KPI values are seeded", () => {
+  const source = html();
+  assert.match(source, /Not connected|Belum terhubung/i);
+  assert.match(source, /Waiting for verified data|Menunggu data/i);
+  assert.doesNotMatch(source, /\$\s?\d[\d,.]*\s?(?:M|K|million)|\b\d+(?:\.\d+)?%\s*(?:CTR|conversion|growth)/i);
+});
+
+test("dashboard is non-indexable and has no privileged API endpoint", () => {
+  const source = html();
+  assert.match(source, /name=["']robots["'][^>]*noindex/i);
+  assert.doesNotMatch(source, /https?:\/\/[^\s"']+\/api\/(?:admin|security|revenue)/i);
+});
+
+test("dashboard is a preview shell, not an authentication implementation", () => {
+  const source = html();
+  assert.match(source, /Preview mode/i);
+  assert.match(source, /authentication|auth/i);
+  assert.match(source, /SSO|deployment protection/i);
+});
