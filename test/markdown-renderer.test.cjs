@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const renderMarkdown = require("../markdown-renderer.cjs");
+const renderMarkdown = require("../markdown-renderer.js");
 
 test("renders headings and paragraphs as semantic HTML", () => {
   const html = renderMarkdown("# Article title\n\nA useful introduction.");
