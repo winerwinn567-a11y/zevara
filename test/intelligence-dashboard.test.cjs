@@ -8,7 +8,7 @@ const html = () => fs.readFileSync(dashboardPath, "utf8");
 
 test("dashboard contains all four intelligence workspaces", () => {
   const source = html();
-  for (const section of ["Market Intelligence", "Security Intelligence", "Compliance Intelligence", "Revenue Intelligence"]) {
+  for (const section of ["Market Intelligence", "Security Intelligence", "Compliance Intelligence", "Affiliate Intelligence", "Revenue Intelligence", "AI Team Reports"]) {
     assert.match(source, new RegExp(section, "i"));
   }
 });
@@ -78,10 +78,10 @@ test("mobile navigation exposes every workspace and reload control performs a re
   const end = source.indexOf("</nav>", start);
   assert.ok(start >= 0 && end > start, "mobile navigation exists");
   const mobile = source.slice(start, end);
-  for (const view of ["overview", "market", "security", "compliance", "revenue", "agents", "sources"]) {
+  for (const view of ["overview", "market", "security", "compliance", "affiliate", "revenue", "agents", "sources"]) {
     assert.ok(mobile.includes('data-view="' + view + '"'), view + " is available on mobile");
   }
-  assert.ok(source.includes("grid-template-columns:repeat(7,minmax(74px,1fr))"));
+  assert.ok(source.includes("grid-template-columns:repeat(8,minmax(74px,1fr))"));
   assert.ok(source.includes('addEventListener("click",()=>window.location.reload())'));
 });
 
