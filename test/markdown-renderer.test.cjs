@@ -14,6 +14,11 @@ test("renders safe external links and inline emphasis", () => {
   assert.match(html, /<a href="https:\/\/example\.com\/docs" target="_blank" rel="noopener noreferrer">official docs<\/a>/);
 });
 
+test("auto-links plain HTTP and HTTPS source URLs", () => {
+  const html = renderMarkdown("Official source: https://example.com/pricing");
+  assert.match(html, /<a href="https:\/\/example\.com\/pricing" target="_blank" rel="noopener noreferrer">https:\/\/example\.com\/pricing<\/a>/);
+});
+
 test("renders unordered and ordered lists", () => {
   const html = renderMarkdown("- First\n- Second\n\n1. One\n2. Two");
   assert.match(html, /<ul>[\s\S]*<li>First<\/li>[\s\S]*<li>Second<\/li>[\s\S]*<\/ul>/);
