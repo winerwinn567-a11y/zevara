@@ -54,5 +54,5 @@ test("dashboard typography remains readable on desktop and mobile", () => {
   assert.ok(source.includes("font:16px/1.65 Inter,system-ui,sans-serif"));
   assert.match(source, /font-size:12px/);
   assert.match(source, /min-width:600px;border-collapse:collapse/);
-  assert.match(source, /@media\(max-width:680px\)/);
+  assert.ok(source.includes("@media(max-width:680px)"));
 });
