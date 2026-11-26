@@ -84,3 +84,17 @@ test("mobile navigation exposes every workspace and reload control performs a re
   assert.ok(source.includes("grid-template-columns:repeat(7,minmax(74px,1fr))"));
   assert.ok(source.includes('addEventListener("click",()=>window.location.reload())'));
 });
+
+
+test("static dashboard exposes no client secrets, storage access, or untrusted external scripts", () => {
+  const source = html();
+  assert.doesNotMatch(source, /(?:sk-[A-Za-z0-9]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|Bearer\\s+[A-Za-z0-9._-]{16,}|api[_-]?key\\s*[:=])/i);
+  assert.doesNotMatch(source, /localStorage|sessionStorage|document\\.cookie|fetch\\s*\\(|XMLHttpRequest|WebSocket/i);
+  assert.doesNotMatch(source, /<script\\b[^>]*\\bsrc\\s*=/i);
+  const externalLinks = [...source.matchAll(/<a\\b[^>]*href=["']https?:\\/\\/[^"']+["'][^>]*>/gi)].map(match => match[0]);
+  for (const link of externalLinks) {
+    if (/target=["']_blank/i.test(link)) {
+      assert.match(link, /rel=["'][^"']*noopener[^"']*["']/i);
+    }
+  }
+});
