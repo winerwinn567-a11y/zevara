@@ -32,3 +32,11 @@ test("dashboard is a preview shell, not an authentication implementation", () =>
   assert.match(source, /authentication|auth/i);
   assert.match(source, /SSO|deployment protection/i);
 });
+
+test("dashboard uses a bright white theme for eye comfort", () => {
+  const source = html();
+  assert.match(source, /color-scheme:light/);
+  assert.match(source, /--bg:#f7f9fc/);
+  assert.match(source, /background:#fff/);
+  assert.doesNotMatch(source, /color-scheme:dark|background:#0b1020|background:#11182a/);
+});
