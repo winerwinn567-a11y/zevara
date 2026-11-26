@@ -25,4 +25,6 @@ test("the database migration removes anonymous write access", () => {
   assert.match(migration, /revoke\s+(?:insert|all)[\s\S]*?from\s+anon/i);
   assert.match(migration, /revoke\s+(?:insert|all)[\s\S]*?from\s+authenticated/i);
   assert.match(migration, /grant\s+select[\s\S]*?to\s+anon/i);
+  assert.match(migration, /drop policy if exists ["\']Service role full access["\']/i);
+  assert.match(migration, /drop index if exists public\\.articles_category_idx/i);
 });
