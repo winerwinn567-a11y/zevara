@@ -40,3 +40,11 @@ test("dashboard uses a bright white theme for eye comfort", () => {
   assert.match(source, /background:#fff/);
   assert.doesNotMatch(source, /color-scheme:dark|background:#0b1020|background:#11182a/);
 });
+
+
+test("market and security evidence panels link to their recorded Notion sources", () => {
+  const source = html();
+  assert.match(source, /https:\/\/app\.notion\.com\/p\/41ae7886d6b681e18856d14a5c984790/);
+  assert.match(source, /https:\/\/app\.notion\.com\/p\/41ae7886d6b6817d9f9bd992034d883d/);
+  assert.match(source, /17 Nov 2026/);
+});
