@@ -70,3 +70,15 @@ test("dashboard supports keyboard navigation, skip link, and reduced motion", ()
   assert.match(source, /aria-current/);
   assert.match(source, /for="agentSearch"/);
 });
+
+
+test("mobile navigation exposes every workspace and reload control performs a real reload", () => {
+  const source = html();
+  const mobile = source.match(/<nav class="mobile"[^>]*>([\\s\\S]*?)<\\/nav>/);
+  assert.ok(mobile, "mobile navigation exists");
+  for (const view of ["overview", "market", "security", "compliance", "revenue", "agents", "sources"]) {
+    assert.match(mobile[1], new RegExp('data-view="' + view + '"'));
+  }
+  assert.match(source, /grid-template-columns:repeat\\(7,minmax\\(74px,1fr\\)\\)/);
+  assert.match(source, /addEventListener\\("click",\\(\\)=>window\\.location\\.reload\\(\\)\\)/);
+});
