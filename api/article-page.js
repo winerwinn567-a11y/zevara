@@ -8,7 +8,7 @@ function escapeHtml(value) {
     return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[char];
   });
 }
-function sendPage(res, status, title, description, body) {
+function sendPage(res, status, title, description, body, meta = {}) {
   res.setHeader("content-type", "text/html; charset=utf-8");
   res.setHeader("cache-control", status === 200 ? "s-maxage=60, stale-while-revalidate=300" : "no-store");
   return res.status(status).send([
@@ -17,6 +17,11 @@ function sendPage(res, status, title, description, body) {
     '<meta name="robots" content="' + (status === 200 ? "index,follow" : "noindex,follow") + '">',
     "<title>" + escapeHtml(title) + "</title>",
     '<meta name="description" content="' + escapeHtml(description) + '">',
+    meta.canonical ? '<link rel="canonical" href="' + escapeHtml(meta.canonical) + '">' : '',
+    '<meta property="og:type" content="' + (meta.image ? 'article' : 'website') + '"><meta property="og:title" content="' + escapeHtml(title) + '"><meta property="og:description" content="' + escapeHtml(description) + '">',
+    meta.image ? '<meta property="og:image" content="' + escapeHtml(meta.image) + '">' : '',
+    '<meta name="twitter:card" content="' + (meta.image ? 'summary_large_image' : 'summary') + '"><meta name="twitter:title" content="' + escapeHtml(title) + '"><meta name="twitter:description" content="' + escapeHtml(description) + '">',
+    meta.image ? '<meta name="twitter:image" content="' + escapeHtml(meta.image) + '">' : '',
     '<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">',
     '<style>*{box-sizing:border-box}body{margin:0;background:#f8fafc;color:#0f172a;font:16px/1.65 Inter,system-ui,sans-serif}.top{background:#fff;border-bottom:1px solid #e2e8f0}.top-inner{max-width:1120px;margin:auto;padding:18px 24px;display:flex;justify-content:space-between;align-items:center}.brand{font-weight:800;font-size:21px;color:#0f172a;text-decoration:none;letter-spacing:-.04em}.brand span{color:#2563eb}.top a.back{color:#2563eb;text-decoration:none;font-weight:600;font-size:14px}.wrap{max-width:860px;margin:48px auto;padding:0 24px 80px}.crumb{font-size:13px;color:#64748b;margin-bottom:18px}.crumb a{color:#2563eb;text-decoration:none}.eyebrow{color:#2563eb;text-transform:uppercase;font-size:12px;font-weight:800;letter-spacing:.12em}.article h1{font-size:clamp(34px,6vw,54px);line-height:1.08;letter-spacing:-.045em;margin:12px 0 16px}.meta{color:#64748b;font-size:13px;margin-bottom:24px}.hero{width:100%;max-height:440px;object-fit:cover;border-radius:18px;margin:26px 0}.content{font-size:17px;line-height:1.8;overflow-wrap:anywhere}.content h1{font-size:34px;margin:34px 0 12px}.content h2{font-size:28px;line-height:1.2;margin:38px 0 14px;letter-spacing:-.025em}.content h3{font-size:21px;margin:28px 0 10px}.content p{margin:0 0 18px}.content ul,.content ol{padding-left:26px;margin:0 0 22px}.content li{padding-left:4px;margin:6px 0}.content a{color:#2563eb;text-decoration:underline;text-underline-offset:3px}.content table{display:block;width:100%;overflow-x:auto;border-collapse:collapse;margin:24px 0;font-size:14px}.content th,.content td{padding:11px 13px;border:1px solid #e2e8f0;text-align:left;vertical-align:top}.content th{background:#f1f5f9;font-weight:700}.content blockquote{margin:22px 0;padding:14px 20px;border-left:3px solid #2563eb;background:#eff6ff;color:#334155}.content hr{border:0;border-top:1px solid #e2e8f0;margin:32px 0}.disclosure{margin-top:34px;padding:16px 18px;background:#eff6ff;border:1px solid #dbeafe;border-radius:12px;font-size:13px;color:#334155}.footer{border-top:1px solid #e2e8f0;padding-top:24px;margin-top:48px;color:#64748b;font-size:13px}.footer a{color:#2563eb;text-decoration:none}@media(max-width:600px){.wrap{margin:28px auto;padding:0 18px 56px}.content{font-size:16px}.top-inner{padding:15px 18px}}</style>',
     "</head><body>",
@@ -78,10 +83,9 @@ module.exports = async function handler(req, res) {
       '<div class="meta">Updated ' + escapeHtml(article.published_at ? new Date(article.published_at).toLocaleDateString("en-US", {year:"numeric",month:"long",day:"numeric"}) : "recently") + ' · Zevara Editorial</div>' +
       hero + '<div class="content">' + renderMarkdown(article.content || "") + '</div>' + disclosure + '</article>' +
       '<script type="application/ld+json">' + jsonLd + '</script>';
-    const page = sendPage(res, 200, title, description, body);
     res.setHeader("link", '<' + canonical + '>; rel="canonical"');
     res.setHeader("x-robots-tag", "index, follow");
-    return page;
+    return sendPage(res, 200, title, description, body, { canonical: canonical, image: image });
   } catch {
     return sendPage(res, 502, "Article temporarily unavailable | Zevara", "We could not retrieve this article right now.", "<h1>Article temporarily unavailable</h1><p>Please try again shortly.</p>");
   }
