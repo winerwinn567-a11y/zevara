@@ -990,9 +990,11 @@ if(/^\/blog\/[^/]+/.test(path)){
 document.addEventListener('DOMContentLoaded',function(){loadArts(1);});
 function renderArt(slug){
   document.body.innerHTML='<div style="display:flex;align-items:center;justify-content:center;min-height:100vh;font-family:system-ui,sans-serif;color:#6b7280;font-size:16px;">Loading article...</div>';
-  fetch('/api/article?slug='+encodeURIComponent(slug))
-    .then(function(r){if(r.status===404)throw new Error('nf');if(!r.ok)throw new Error('err');return r.json();})
-    .then(function(a){
+  fetch('/api/articles?slug='+encodeURIComponent(slug))
+    .then(function(r){if(!r.ok)throw new Error('err');return r.json();})
+    .then(function(payload){
+      var a=(payload.articles||[])[0];
+      if(!a)throw new Error('nf');
       document.title=(a.seo_title||a.title)+' | Zevara';
       var md=document.querySelector('meta[name="description"]');
       if(md)md.setAttribute('content',a.seo_description||a.excerpt||'');
