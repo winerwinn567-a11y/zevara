@@ -29,7 +29,7 @@ function normalizeArticle(body) {
       source: 'make',
       source_id: cleanString(body?.source_id, 240) || null,
     },
-    affiliate_disclosure: Boolean(body?.affiliate_disclosure),
+    affiliate_disclosure: body?.affiliate_disclosure === true || body?.affiliate_disclosure === 'true' || body?.affiliate_disclosure === 1,
     seo_title: cleanString(body?.seo_title, 240),
     seo_description: cleanString(body?.seo_description, 500),
   };
@@ -59,6 +59,7 @@ function publicationIssues(article) {
   if (!article.seo_title || article.seo_title.length < 20) issues.push('SEO title is required (at least 20 characters)');
   if (!article.seo_description || article.seo_description.length < 70) issues.push('SEO description is required (at least 70 characters)');
   if (!article.affiliate_disclosure) issues.push('affiliate disclosure must be confirmed before publication');
+  if (!/affiliate|commission|compensation|may earn/i.test(article.content)) issues.push('article must contain a clear affiliate disclosure statement');
   return issues;
 }
 
