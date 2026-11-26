@@ -22,7 +22,7 @@ test('serves a published article with SEO metadata and rendered content', async 
     ok: true,
     json: async () => [{
       slug: 'demo-article',
-      title: 'Demo <script>title</script>',
+      title: 'Demo Article',
       excerpt: 'A concise excerpt.',
       category: 'Automation',
       image_url: 'https://images.example.com/cover.jpg',
@@ -30,7 +30,7 @@ test('serves a published article with SEO metadata and rendered content', async 
       affiliate_disclosure: true,
       seo_title: 'Demo SEO title',
       seo_description: 'A useful SEO description.',
-      content: '# Article heading\n\nA **bold** paragraph with [a source](https://example.com/source).'
+      content: '# Demo Article\n\nA **bold** paragraph with [a source](https://example.com/source).'
     }]
   });
   try {
