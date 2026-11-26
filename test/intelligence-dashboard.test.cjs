@@ -56,3 +56,17 @@ test("dashboard typography remains readable on desktop and mobile", () => {
   assert.match(source, /min-width:600px;border-collapse:collapse/);
   assert.ok(source.includes("@media(max-width:680px)"));
 });
+
+
+test("dashboard supports keyboard navigation, skip link, and reduced motion", () => {
+  const source = html();
+  assert.match(source, /class="skip-link" href="#main-content"/);
+  assert.match(source, /id="main-content" tabindex="-1"/);
+  assert.match(source, /:focus-visible/);
+  assert.match(source, /prefers-reduced-motion:reduce/);
+  assert.match(source, /aria-label="Workspace"/);
+  assert.match(source, /aria-label="Mobile workspace"/);
+  assert.match(source, /aria-label="Operations"/);
+  assert.match(source, /aria-current/);
+  assert.match(source, /for="agentSearch"/);
+});
