@@ -4245,14 +4245,14 @@ document.addEventListener('DOMContentLoaded',function(){
     const description=article.seo_description||article.excerpt||'';
     const canonical=window.location.origin+'/article/'+encodeURIComponent(article.slug);
     document.title=title;
-    const setMeta=(selector,attribute,value)=>{let node=document.querySelector(selector);if(!node){node=document.createElement('meta');if(selector.startsWith('meta[name='))node.name=selector.match(/meta\\[name="([^"]+)/)[1];else node.setAttribute('property',selector.match(/meta\\[property="([^"]+)/)[1]);document.head.appendChild(node);}node.setAttribute(attribute,value||'');};
-    setMeta('meta[name="description"]','content',description);
-    setMeta('meta[property="og:title"]','content',title);
-    setMeta('meta[property="og:description"]','content',description);
-    setMeta('meta[property="og:url"]','content',canonical);
-    if(article.image_url)setMeta('meta[property="og:image"]','content',article.image_url);
-    setMeta('meta[name="twitter:title"]','content',title);
-    setMeta('meta[name="twitter:description"]','content',description);
+    const setMeta=(kind,key,value)=>{let node=document.querySelector('meta['+kind+'="'+key+'"]');if(!node){node=document.createElement('meta');node.setAttribute(kind,key);document.head.appendChild(node);}node.setAttribute('content',value||'');};
+    setMeta('name','description',description);
+    setMeta('property','og:title',title);
+    setMeta('property','og:description',description);
+    setMeta('property','og:url',canonical);
+    if(article.image_url)setMeta('property','og:image',article.image_url);
+    setMeta('name','twitter:title',title);
+    setMeta('name','twitter:description',description);
     const canonicalLink=document.querySelector('link[rel="canonical"]');if(canonicalLink)canonicalLink.href=canonical;
     let schema=document.getElementById('zevara-article-schema');if(!schema){schema=document.createElement('script');schema.id='zevara-article-schema';schema.type='application/ld+json';document.head.appendChild(schema);}
     schema.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Article','headline':article.title,'description':description,'image':article.image_url?[article.image_url]:undefined,'datePublished':article.published_at||undefined,'mainEntityOfPage':canonical,'publisher':{'@type':'Organization','name':'Zevara'}});
