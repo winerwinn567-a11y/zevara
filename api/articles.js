@@ -39,7 +39,7 @@ function corsHeaders() {
   return {
     'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, Authorization, x-webhook-secret',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization, x-webhook-secret, x-article-webhook-secret',
   };
 }
 
@@ -72,14 +72,20 @@ async function handleGet(req, res) {
   const offset = (page - 1) * limit;
   const category = req.query.category || null;
   const status = req.query.status || 'published';
+  const slug = typeof req.query.slug === 'string' ? cleanString(req.query.slug, 180) : '';
 
-  // Build Supabase query
-  let url = `${SUPABASE_URL}/rest/v1/articles?select=slug,title,excerpt,category,image_url,published_at,seo_title,seo_description`;
+  // Article detail requests must fetch the full published record by its exact slug.
+  // Listing requests intentionally omit the long-form content field.
+  const selectedFields = slug ? ARTICLE_FIELDS : 'slug,title,excerpt,category,image_url,published_at,seo_title,seo_description';
+  let url = `${SUPABASE_URL}/rest/v1/articles?select=${selectedFields}`;
   url += `&status=eq.${encodeURIComponent(status)}`;
+  if (slug) {
+    url += `&slug=eq.${encodeURIComponent(slug)}`;
+  }
   if (category) {
     url += `&category=eq.${encodeURIComponent(category)}`;
   }
-  url += `&order=published_at.desc`;
+  url += slug ? '&limit=1' : '&order=published_at.desc';
   url += `&limit=${limit}&offset=${offset}`;
 
   // Also get total count
@@ -130,7 +136,7 @@ async function handleGet(req, res) {
 async function handlePost(req, res) {
   // Authenticate webhook
   if (WEBHOOK_SECRET) {
-    const incoming = req.headers['x-webhook-secret'] || '';
+    const incoming = req.headers['x-article-webhook-secret'] || req.headers['x-webhook-secret'] || '';
     if (incoming !== WEBHOOK_SECRET) {
       // Try service key auth as fallback
       const authHeader = req.headers['authorization'] || '';
