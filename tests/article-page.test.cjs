@@ -40,7 +40,7 @@ test('serves a published article with SEO metadata and rendered content', async 
     assert.match(res.body, /<title>Demo SEO title<\/title>/);
     assert.match(res.body, /name="description" content="A useful SEO description\."/);
     assert.match(res.body, /rel="canonical" href="https:\/\/zevara-nine\.vercel\.app\/articles\/demo-article"/);
-    assert.match(res.body, /property="og:image" content="https:\/\/images\.example\.com\/cover\.jpg"/);
+    assert.match(res.body, /property="og:image" content="https:\/\/images\.example\.com\/cover\.jpg"/);\n    assert.match(res.body, /Image source: <a href="https:\/\/example\.com\/official-product-page"/);
     assert.match(res.body, /<h1>Demo &lt;script&gt;title&lt;\/script&gt;<\/h1>/);
     assert.match(res.body, /<h1>Article heading<\/h1>/);
     assert.match(res.body, /<strong>bold<\/strong>/);
