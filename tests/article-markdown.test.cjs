@@ -1,23 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const vm = require('node:vm');
-
-const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-const escapeLine = html.match(/^  const escapeHtml=.*;$/m);
-const renderer = html.match(/^  function renderMarkdown\(source\)\{[\s\S]*?^  \}$/m);
-if (!escapeLine || !renderer) throw new Error('The article Markdown renderer was not found in index.html');
-
-function render(source) {
-  const context = {};
-  vm.runInNewContext(
-    escapeLine[0].replace('const escapeHtml=', 'globalThis.escapeHtml=') +
-    '\n' + renderer[0] + '\nglobalThis.renderMarkdown=renderMarkdown;',
-    context
-  );
-  return context.renderMarkdown(source);
-}
+const render = require('../article-markdown.js');
 
 test('renders article headings, paragraphs and emphasis', () => {
   const html = render('# Article title\n\nA **clear** and *measured* explanation.');
