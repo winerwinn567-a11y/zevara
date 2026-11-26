@@ -4199,7 +4199,7 @@ document.addEventListener('DOMContentLoaded',function(){
     document.dispatchEvent(new CustomEvent('zevara:search',{detail:{query:hybridSearch.value}}));
   });
 });
-</script><script>
+</script><script src="/markdown-renderer.js"></script><script>
 (function(){
   const escapeHtml=(value)=>String(value??'').replace(/[&<>\"']/g,(char)=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[char]));
   const formatDate=(value)=>value?new Intl.DateTimeFormat('en',{dateStyle:'medium'}).format(new Date(value)):'Unpublished';
@@ -4242,7 +4242,7 @@ document.addEventListener('DOMContentLoaded',function(){
   }
   async function loadArticle(slug){
     const host=mountArticles(), main=document.getElementById('main-content'); document.body.classList.add('hybrid-legacy-open'); if(main)main.querySelectorAll(':scope > *').forEach((node)=>{node.style.display=node===host?'block':'none';}); host.hidden=false; document.getElementById('hybrid-home')?.setAttribute('hidden',''); const status=host.querySelector('.hybrid-articles-status'), grid=host.querySelector('.hybrid-articles-grid');
-    try{const response=await fetch('/api/articles?slug='+encodeURIComponent(slug)); if(!response.ok)throw new Error('unavailable'); const article=(await response.json()).articles?.[0]; if(!article)throw new Error('missing'); status.textContent=''; const safeBody=escapeHtml(article.content).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>').replace(/\n/g,'<br>');
+    try{const response=await fetch('/api/articles?slug='+encodeURIComponent(slug)); if(!response.ok)throw new Error('unavailable'); const article=(await response.json()).articles?.[0]; if(!article)throw new Error('missing'); status.textContent=''; const safeBody=window.zevaraRenderMarkdown?window.zevaraRenderMarkdown(article.content):escapeHtml(article.content).replace(/\n/g,'<br>');
       const hero=article.image_url?'<img class="hybrid-article-hero" src="'+escapeHtml(article.image_url)+'" alt="'+escapeHtml(article.title)+'" loading="lazy">':'';
       grid.innerHTML='<article class="hybrid-article-detail"><a href="#articles">← All articles</a><span>'+escapeHtml(article.category||'Guide')+'</span><h1>'+escapeHtml(article.title)+'</h1><small>'+formatDate(article.published_at)+'</small>'+hero+'<div class="hybrid-article-content">'+safeBody+'</div>'+(article.affiliate_disclosure?'<p class="hybrid-disclosure">This article may contain affiliate links. Recommendations are editorially independent.</p>':'')+'</article>';}
     catch{status.textContent='This article is not available or has not been published.';grid.innerHTML='';}
