@@ -8,6 +8,15 @@ function escapeHtml(value) {
     return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[char];
   });
 }
+function removeDuplicateTitleHeading(content, title) {
+  const lines = String(content || "").replace(/\r\n?/g, "\n").split("\n");
+  const first = lines.findIndex(function(line) { return line.trim().length > 0; });
+  if (first >= 0) {
+    const heading = lines[first].trim().match(/^#\s+(.+)$/);
+    if (heading && heading[1].trim().toLowerCase() === String(title || "").trim().toLowerCase()) lines.splice(first, 1);
+  }
+  return lines.join("\n").replace(/^\n+/, "");
+}
 function sendPage(res, status, title, description, body, meta = {}) {
   res.setHeader("content-type", "text/html; charset=utf-8");
   res.setHeader("cache-control", status === 200 ? "s-maxage=60, stale-while-revalidate=300" : "no-store");
@@ -81,7 +90,7 @@ module.exports = async function handler(req, res) {
     const body = '<article class="article"><div class="crumb"><a href="/">Home</a> / <a href="/#articles">Articles</a> / ' + escapeHtml(article.category || "Guide") + '</div>' +
       '<div class="eyebrow">' + escapeHtml(article.category || "Guide") + '</div><h1>' + escapeHtml(article.title) + '</h1>' +
       '<div class="meta">Updated ' + escapeHtml(article.published_at ? new Date(article.published_at).toLocaleDateString("en-US", {year:"numeric",month:"long",day:"numeric"}) : "recently") + ' · Zevara Editorial</div>' +
-      hero + '<div class="content">' + renderMarkdown(article.content || "") + '</div>' + disclosure + '</article>' +
+      hero + '<div class="content">' + renderMarkdown(removeDuplicateTitleHeading(article.content || "", article.title)) + '</div>' + disclosure + '</article>' +
       '<script type="application/ld+json">' + jsonLd + '</script>';
     res.setHeader("link", '<' + canonical + '>; rel="canonical"');
     res.setHeader("x-robots-tag", "index, follow");
