@@ -1,0 +1,33 @@
+name: Server-rendered article SEO tests
+
+on:
+  pull_request:
+    paths:
+      - "api/article-page.js"
+      - "vercel.json"
+      - "test/article-page-seo.test.cjs"
+      - ".github/workflows/article-page-seo-test.yml"
+  push:
+    branches:
+      - "fix/server-rendered-article-seo"
+    paths:
+      - "api/article-page.js"
+      - "vercel.json"
+      - "test/article-page-seo.test.cjs"
+      - ".github/workflows/article-page-seo-test.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  article-page-seo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run complete Node test suite
+        run: node --test test/*.test.cjs
