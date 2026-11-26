@@ -74,11 +74,13 @@ test("dashboard supports keyboard navigation, skip link, and reduced motion", ()
 
 test("mobile navigation exposes every workspace and reload control performs a real reload", () => {
   const source = html();
-  const mobile = source.match(/<nav class="mobile"[^>]*>([\\s\\S]*?)<\\/nav>/);
-  assert.ok(mobile, "mobile navigation exists");
+  const start = source.indexOf('<nav class="mobile"');
+  const end = source.indexOf("</nav>", start);
+  assert.ok(start >= 0 && end > start, "mobile navigation exists");
+  const mobile = source.slice(start, end);
   for (const view of ["overview", "market", "security", "compliance", "revenue", "agents", "sources"]) {
-    assert.match(mobile[1], new RegExp('data-view="' + view + '"'));
+    assert.ok(mobile.includes('data-view="' + view + '"'), view + " is available on mobile");
   }
-  assert.match(source, /grid-template-columns:repeat\\(7,minmax\\(74px,1fr\\)\\)/);
-  assert.match(source, /addEventListener\\("click",\\(\\)=>window\\.location\\.reload\\(\\)\\)/);
+  assert.ok(source.includes("grid-template-columns:repeat(7,minmax(74px,1fr))"));
+  assert.ok(source.includes('addEventListener("click",()=>window.location.reload())'));
 });
