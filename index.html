@@ -4232,7 +4232,7 @@ document.addEventListener('DOMContentLoaded',function(){
       if(!response.ok)throw new Error('unavailable');
       const payload=await response.json();
       const articles=Array.isArray(payload.articles)?payload.articles:[];
-      const publishedMarkup=articles.map((article)=>'<article class="hybrid-article-card"><div class="hybrid-article-image"'+(article.image_url?' style="background-image:url(&quot;'+encodeURI(article.image_url)+'&quot;)"' : '')+'></div><div><span>'+escapeHtml(article.category||'Guide')+'</span><h3><a href="#article/'+encodeURIComponent(article.slug)+'">'+escapeHtml(article.title)+'</a></h3><small>'+formatDate(article.published_at)+'</small><p>'+escapeHtml(article.excerpt||'')+'</p></div></article>').join('');
+      const publishedMarkup=articles.map((article)=>'<article class="hybrid-article-card"><div class="hybrid-article-image"'+(article.image_url?' style="background-image:url(&quot;'+encodeURI(article.image_url)+'&quot;)"' : '')+'></div><div><span>'+escapeHtml(article.category||'Guide')+'</span><h3><a href="/article/'+encodeURIComponent(article.slug)+'">'+escapeHtml(article.title)+'</a></h3><small>'+formatDate(article.published_at)+'</small><p>'+escapeHtml(article.excerpt||'')+'</p></div></article>').join('');
       if(publishedMarkup)grid.insertAdjacentHTML('beforeend',publishedMarkup);
       status.textContent=articles.length?'Latest published articles, plus existing Zevara guides':(grid.children.length?'Existing Zevara guides':'No published articles yet.');
     }catch{
@@ -4240,14 +4240,31 @@ document.addEventListener('DOMContentLoaded',function(){
     }
     }finally{articleLoadInProgress=false;}
   }
+  function setArticleMetadata(article){
+    const title=article.seo_title||article.title+' | Zevara';
+    const description=article.seo_description||article.excerpt||'';
+    const canonical=window.location.origin+'/article/'+encodeURIComponent(article.slug);
+    document.title=title;
+    const setMeta=(kind,key,value)=>{let node=document.querySelector('meta['+kind+'="'+key+'"]');if(!node){node=document.createElement('meta');node.setAttribute(kind,key);document.head.appendChild(node);}node.setAttribute('content',value||'');};
+    setMeta('name','description',description);
+    setMeta('property','og:title',title);
+    setMeta('property','og:description',description);
+    setMeta('property','og:url',canonical);
+    if(article.image_url)setMeta('property','og:image',article.image_url);
+    setMeta('name','twitter:title',title);
+    setMeta('name','twitter:description',description);
+    const canonicalLink=document.querySelector('link[rel="canonical"]');if(canonicalLink)canonicalLink.href=canonical;
+    let schema=document.getElementById('zevara-article-schema');if(!schema){schema=document.createElement('script');schema.id='zevara-article-schema';schema.type='application/ld+json';document.head.appendChild(schema);}
+    schema.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Article','headline':article.title,'description':description,'image':article.image_url?[article.image_url]:undefined,'datePublished':article.published_at||undefined,'mainEntityOfPage':canonical,'publisher':{'@type':'Organization','name':'Zevara'}});
+  }
   async function loadArticle(slug){
     const host=mountArticles(), main=document.getElementById('main-content'); document.body.classList.add('hybrid-legacy-open'); if(main)main.querySelectorAll(':scope > *').forEach((node)=>{node.style.display=node===host?'block':'none';}); host.hidden=false; document.getElementById('hybrid-home')?.setAttribute('hidden',''); const status=host.querySelector('.hybrid-articles-status'), grid=host.querySelector('.hybrid-articles-grid');
-    try{const response=await fetch('/api/articles?slug='+encodeURIComponent(slug)); if(!response.ok)throw new Error('unavailable'); const article=(await response.json()).articles?.[0]; if(!article)throw new Error('missing'); status.textContent=''; const safeBody=window.zevaraRenderMarkdown?window.zevaraRenderMarkdown(article.content):escapeHtml(article.content).replace(/\n/g,'<br>');
+    try{const response=await fetch('/api/articles?slug='+encodeURIComponent(slug)); if(!response.ok)throw new Error('unavailable'); const article=(await response.json()).articles?.[0]; if(!article)throw new Error('missing'); setArticleMetadata(article); status.textContent=''; const safeBody=window.zevaraRenderMarkdown?window.zevaraRenderMarkdown(article.content):escapeHtml(article.content).replace(/\n/g,'<br>');
       const hero=article.image_url?'<img class="hybrid-article-hero" src="'+escapeHtml(article.image_url)+'" alt="'+escapeHtml(article.title)+'" loading="lazy">':'';
-      grid.innerHTML='<article class="hybrid-article-detail"><a href="#articles">← All articles</a><span>'+escapeHtml(article.category||'Guide')+'</span><h1>'+escapeHtml(article.title)+'</h1><small>'+formatDate(article.published_at)+'</small>'+hero+'<div class="hybrid-article-content">'+safeBody+'</div>'+(article.affiliate_disclosure?'<p class="hybrid-disclosure">This article may contain affiliate links. Recommendations are editorially independent.</p>':'')+'</article>';}
+      grid.innerHTML='<article class="hybrid-article-detail"><a href="/#articles">← All articles</a><span>'+escapeHtml(article.category||'Guide')+'</span><h1>'+escapeHtml(article.title)+'</h1><small>'+formatDate(article.published_at)+'</small>'+hero+'<div class="hybrid-article-content">'+safeBody+'</div>'+(article.affiliate_disclosure?'<p class="hybrid-disclosure">This article may contain affiliate links. Recommendations are editorially independent.</p>':'')+'</article>';}
     catch{status.textContent='This article is not available or has not been published.';grid.innerHTML='';}
   }
-  function route(){const hash=location.hash.slice(1); if(hash==='articles')loadArticles(); else if(hash.indexOf('article/')===0)loadArticle(decodeURIComponent(hash.slice(8)));}
+  function route(){const path=location.pathname; if(path.indexOf('/article/')===0){loadArticle(decodeURIComponent(path.slice(9)));return;} const hash=location.hash.slice(1); if(hash==='articles')loadArticles(); else if(hash.indexOf('article/')===0)loadArticle(decodeURIComponent(hash.slice(8)));}
   document.addEventListener('DOMContentLoaded',function(){const style=document.createElement('style');style.textContent='.hybrid-articles-view{max-width:1452px;margin:24px auto;padding:32px 42px;background:#fff}.hybrid-articles-head{display:flex;justify-content:space-between;gap:24px;align-items:end}.hybrid-articles-head h2{margin:8px 0;font-size:38px}.hybrid-articles-head a,.hybrid-article-card a{color:#5d35e6}.hybrid-articles-status{margin:24px 0;color:#666}.hybrid-articles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.hybrid-article-card{border:1px solid #e6e1f5;border-radius:18px;overflow:hidden;background:#fff}.hybrid-article-image{height:150px;background:#edeaff center/cover no-repeat}.hybrid-article-card>div:last-child{padding:18px}.hybrid-article-card h3{margin:8px 0}.hybrid-article-card p{color:#656070}.hybrid-article-detail{max-width:760px;margin:auto}.hybrid-article-detail>span{display:block;color:#653fe6;margin-top:28px}.hybrid-article-detail h1{font-size:48px;line-height:1.05;margin:12px 0}.hybrid-article-hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:16px;margin:24px 0}.hybrid-article-content{margin-top:28px;font-size:18px;line-height:1.75;overflow-wrap:anywhere}.hybrid-article-content a{color:#2563eb;text-decoration:underline;text-underline-offset:3px}.hybrid-disclosure{margin-top:32px;padding:16px;background:#f6f4ff;border-radius:12px}@media(max-width:700px){.hybrid-articles-view{padding:24px 16px;margin:12px 0}.hybrid-articles-head{display:block}.hybrid-articles-head h2{font-size:30px}.hybrid-articles-grid{grid-template-columns:1fr}.hybrid-article-detail h1{font-size:36px}}';document.head.appendChild(style);route();}); window.addEventListener('hashchange',route);
 })();
 </script><script>document.addEventListener('DOMContentLoaded',function(){const link=document.querySelector('.hybrid-chat-link');if(link)link.addEventListener('click',function(e){e.preventDefault();const btn=document.getElementById('zevara-star-btn');if(btn)btn.click();});});</script>
