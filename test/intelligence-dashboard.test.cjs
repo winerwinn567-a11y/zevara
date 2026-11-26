@@ -48,3 +48,11 @@ test("market and security evidence panels link to their recorded Notion sources"
   assert.match(source, /https:\/\/app\.notion\.com\/p\/41ae7886d6b6817d9f9bd992034d883d/);
   assert.match(source, /17 Nov 2026/);
 });
+
+test("dashboard typography remains readable on desktop and mobile", () => {
+  const source = html();
+  assert.match(source, /font:16px\\/1\\.65 Inter,system-ui,sans-serif/);
+  assert.match(source, /font-size:12px/);
+  assert.match(source, /min-width:600px;border-collapse:collapse/);
+  assert.match(source, /@media\\(max-width:680px\\)/);
+});
