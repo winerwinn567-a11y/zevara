@@ -6,10 +6,13 @@ const path = require("node:path");
 const dashboardPath = path.join(__dirname, "..", "internal", "intelligence.html");
 const html = () => fs.readFileSync(dashboardPath, "utf8");
 
-test("dashboard contains all four intelligence workspaces", () => {
+test("dashboard uses the final workspace names consistently in navigation and overview", () => {
   const source = html();
-  for (const section of ["Market Intelligence", "Security Intelligence", "Compliance Intelligence", "Affiliate Intelligence", "Revenue Intelligence", "AI Team Reports"]) {
+  for (const section of ["Market Intelligence", "Security Monitor", "Compliance Intelligence", "Affiliate Intelligence", "Analytics &amp; Revenue", "AI Team Operations"]) {
     assert.match(source, new RegExp(section, "i"));
+  }
+  for (const staleLabel of ["Security Intelligence", "Revenue Intelligence", "AI Team Reports"]) {
+    assert.doesNotMatch(source, new RegExp(staleLabel, "i"));
   }
 });
 
