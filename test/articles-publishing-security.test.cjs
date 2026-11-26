@@ -22,8 +22,7 @@ test("the database migration removes anonymous write access", () => {
   const migrationPath = path.join(__dirname, "..", "supabase", "migrations", "20261127000000_secure_article_publishing.sql");
   const migration = fs.readFileSync(migrationPath, "utf8");
   assert.match(migration, /drop policy if exists ["']allow_anon_insert["']/i);
-  assert.match(migration, /revoke\s+(?:insert|all)[\s\S]*?from\s+anon/i);
-  assert.match(migration, /revoke\s+(?:insert|all)[\s\S]*?from\s+authenticated/i);
+  assert.match(migration, /revoke\s+all\s+privileges[\s\S]*?from\s+anon,\s*authenticated/i);
   assert.match(migration, /grant\s+select[\s\S]*?to\s+anon/i);
   assert.match(migration, /drop policy if exists ["\']Service role full access["\']/i);
   assert.match(migration, /drop index if exists public\\.articles_category_idx/i);
