@@ -43,13 +43,16 @@ function validatePublication(article) {
     String(source.accessed_at || "").trim() &&
     String(source.supports_claim || "").trim()
   );
-  if (validSources.length < 2) {
-    reasons.push("At least two complete, direct, HTTPS source records are required (title, publisher, URL, access date, and supported claim).");
+  if (validSources.length !== sources.length) {
+    reasons.push("Every source record must include a valid HTTPS URL, title, publisher, access date, and supported claim.");
   }
 
   const validSourceUrls = new Set(validSources.map((source) => {
     try { return new URL(source.url).href; } catch { return ""; }
   }));
+  if (validSourceUrls.size < 2) {
+    reasons.push("At least two distinct, complete source records are required.");
+  }
   const claimMap = Array.isArray(metadata.claim_source_map) ? metadata.claim_source_map : [];
   const validClaims = claimMap.filter((entry) =>
     entry &&
