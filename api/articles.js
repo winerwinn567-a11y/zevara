@@ -4,7 +4,7 @@ const WEBHOOK_SECRET = process.env.ARTICLE_WEBHOOK_SECRET;
 const SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;\nconst { validatePublication } = require("../article-publication-gate.cjs");
 
 const LIST_FIELDS = "slug,title,excerpt,category,image_url,published_at,affiliate_disclosure,seo_title,seo_description";
-const DETAIL_FIELDS = LIST_FIELDS + ",content";
+const DETAIL_FIELDS = LIST_FIELDS + ",content,metadata";
 
 function cleanString(value, maxLength) {
   if (typeof value !== "string") return "";
