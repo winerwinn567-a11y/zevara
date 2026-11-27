@@ -4476,5 +4476,56 @@ document.addEventListener('DOMContentLoaded',function(){
   #hybrid-home .hybrid-categories>*{flex-shrink:0}
 }
 </style>
+
+<style id="hybrid-homepage-layout-fix">
+/* Match the supplied Hybrid composition: laptop hero and score card side by side. */
+#hybrid-home main{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(260px,24%);
+  align-items:stretch;
+  column-gap:16px;
+  padding:0 3.2%;
+  box-sizing:border-box;
+}
+#hybrid-home .hybrid-hero{
+  grid-column:1;
+  min-width:0;
+  margin:18px 0 16px;
+  min-height:320px;
+}
+#hybrid-home .hybrid-score{
+  grid-column:2;
+  position:relative;
+  top:auto;
+  right:auto;
+  width:auto;
+  min-width:0;
+  min-height:320px;
+  margin:18px 0 16px;
+  background:#fff;
+}
+#hybrid-home .hybrid-categories,
+#hybrid-home .hybrid-grid,
+#hybrid-home .hybrid-lower{
+  grid-column:1 / -1;
+  margin-left:0;
+  margin-right:0;
+}
+@media(max-width:1100px){
+  #hybrid-home main{grid-template-columns:minmax(0,1fr);padding:0 3.2%}
+  #hybrid-home .hybrid-hero,
+  #hybrid-home .hybrid-score{grid-column:1;width:auto}
+  #hybrid-home .hybrid-hero{margin:18px 0 16px}
+  #hybrid-home .hybrid-score{min-height:250px;margin:0 0 16px}
+}
+@media(max-width:700px){
+  #hybrid-home main{padding:0 12px}
+  #hybrid-home .hybrid-hero{min-height:280px}
+  #hybrid-home .hybrid-hero h1{font-size:clamp(28px,8vw,38px)}
+  #hybrid-home .hybrid-score{padding:18px;min-height:245px}
+  #hybrid-home .hybrid-categories{margin-bottom:14px}
+}
+</style>
+
 </body>
 </html>
