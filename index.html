@@ -1388,52 +1388,67 @@ function quizAnswer(q, answer) {
 }
 
 function showQuizResult() {
-  if(typeof ZEVARA_TOOLS === 'undefined') return;
-  var need = quizAnswers.q1;
-  var size = quizAnswers.q2;
-  var budget = quizAnswers.q3;
-  
+  if (typeof ZEVARA_TOOLS === 'undefined') return;
+  var need = quizAnswers.q1, size = quizAnswers.q2, budget = quizAnswers.q3;
+  var ease = quizAnswers.q4, priority = quizAnswers.q5;
   var catMap = {email:'Email Marketing', crm:'CRM', project:'Project Management', design:'Design', ecommerce:'Ecommerce'};
   var targetCat = catMap[need] || 'Email Marketing';
-  
-  var filtered = ZEVARA_TOOLS.filter(function(t) {
-    if(t.cat !== targetCat) return false;
-    if(budget === 'free' && !t.priceFree) return false;
-    if(budget === 'low' && t.price > 25) return false;
+  var categoryTools = ZEVARA_TOOLS.filter(function(t) { return t.cat === targetCat; });
+  var filtered = categoryTools.filter(function(t) {
+    if (budget === 'free' && !t.priceFree) return false;
+    if (budget === 'low' && t.price > 25) return false;
+    if (budget === 'mid' && t.price > 100) return false;
     return true;
-  }).sort(function(a,b) { return b.zevaraScore - a.zevaraScore; }).slice(0,3);
-  
-  if(filtered.length === 0) {
-    filtered = ZEVARA_TOOLS.filter(function(t) { return t.cat === targetCat; }).sort(function(a,b) { return b.zevaraScore - a.zevaraScore; }).slice(0,3);
+  });
+  var budgetFallback = filtered.length === 0;
+  if (budgetFallback) filtered = categoryTools.slice();
+  function matchScore(t) {
+    var score = Number(t.zevaraScore) || 0;
+    var profile = [t.bestFor || '', t.desc || ''].concat(t.pros || [], t.cons || []).join(' ').toLowerCase();
+    if (size === 'solo' && /(solo|freelanc|creator|beginner|individual)/.test(profile)) score += 12;
+    if (size === 'small' && /(small|smb|startup|growing|small team)/.test(profile)) score += 10;
+    if (size === 'medium' && /(team|business|workflow|collaboration)/.test(profile)) score += 6;
+    if (size === 'large' && /(enterprise|scale|large|advanced|organization)/.test(profile)) score += 12;
+    if (ease === 'easy') {
+      if (/(easy|simple|beginner|intuitive|user-friendly|no-code)/.test(profile)) score += 10;
+      if (/(learning curve|complex|steep|overwhelm|technical)/.test(profile)) score -= 8;
+    } else if (ease === 'power') {
+      if (/(advanced|powerful|automation|customiz|integrat|feature-rich|scalable)/.test(profile)) score += 10;
+    }
+    if (priority === 'price') {
+      if (t.priceFree) score += 14;
+      else if (t.price <= 15) score += 8;
+      else if (t.price <= 25) score += 4;
+    } else if (priority === 'features') {
+      score += (Number(t.zevaraScore) || 0) * 0.15;
+      if (/(advanced|powerful|automation|customiz|integrat|feature-rich)/.test(profile)) score += 6;
+    } else if (priority === 'support') {
+      score += (Number(t.rating) || 0) * 4;
+      if (/(support|customer service|help center|onboarding)/.test(profile)) score += 5;
+    } else if (priority === 'integrations') {
+      if (/(integrat|connect|api|workflow|sync)/.test(profile)) score += 12;
+    }
+    return score;
   }
-  
+  filtered.sort(function(a,b) { return matchScore(b) - matchScore(a); });
+  filtered = filtered.slice(0,3);
   var html = '<div style="margin-bottom:16px;padding:14px;background:rgba(124,58,237,0.2);border-radius:12px;color:#e9d5ff;font-size:13px;">' +
-    '✅ Based on your answers: <strong>' + targetCat + '</strong> tool for a <strong>' + size + '</strong> team with <strong>' + budget + '</strong> budget.' +
-  '</div>';
-  
+    '✅ Based on all 5 answers: <strong>' + targetCat + '</strong>; team: <strong>' + size + '</strong>; budget: <strong>' + budget + '</strong>; ease: <strong>' + ease + '</strong>; priority: <strong>' + priority + '</strong>.' +
+    (budgetFallback ? '<br><br>We could not find an exact budget match, so these are the closest options in this category.' : '') + '</div>';
   filtered.forEach(function(t, i) {
     html += '<div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:14px;padding:20px;margin-bottom:12px;">' +
-      '<div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:10px;">' +
-        '<div>' +
-          '<span style="font-size:11px;color:#a78bfa;font-weight:700;">' + (i===0 ? '🏆 TOP PICK' : i===1 ? '🥈 RUNNER UP' : '🥉 ALSO CONSIDER') + '</span>' +
-          '<div style="font-size:18px;font-weight:800;color:#fff;margin-top:4px;">' + t.name + (t.affiliate ? ' <span style="font-size:11px;background:#7c3aed;color:#fff;padding:2px 6px;border-radius:4px;">[Ad]</span>' : '') + '</div>' +
-          '<div style="font-size:12px;color:rgba(255,255,255,0.6);">' + t.bestFor + ' | ' + (t.priceFree ? 'Free tier' : 'From $'+t.price+'/mo') + '</div>' +
-        '</div>' +
-        '<div style="font-size:20px;font-weight:900;color:#7c3aed;">' + (Number(t.zevaraScore)>0?t.zevaraScore+'/100':'Not rated') + '</div>' +
-      '</div>' +
+      '<div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:10px;"><div>' +
+      '<span style="font-size:11px;color:#a78bfa;font-weight:700;">' + (i===0 ? '🏆 TOP PICK' : i===1 ? '🥈 RUNNER UP' : '🥉 ALSO CONSIDER') + '</span>' +
+      '<div style="font-size:18px;font-weight:800;color:#fff;margin-top:4px;">' + t.name + (t.affiliate ? ' <span style="font-size:11px;background:#7c3aed;color:#fff;padding:2px 6px;border-radius:4px;">[Ad]</span>' : '') + '</div>' +
+      '<div style="font-size:12px;color:rgba(255,255,255,0.6);">' + t.bestFor + ' | ' + (t.priceFree ? 'Free tier' : 'From $'+t.price+'/mo') + '</div></div>' +
+      '<div style="font-size:20px;font-weight:900;color:#7c3aed;">' + (Number(t.zevaraScore)>0?t.zevaraScore+'/100':'Not rated') + '</div></div>' +
       '<div style="font-size:13px;color:rgba(255,255,255,0.8);margin-bottom:12px;">' + t.desc + '</div>' +
-      '<a href="' + t.affiliateUrl + '" target="_blank" rel="nofollow' + (t.affiliate ? ' sponsored' : '') + '" ' +
-        'style="display:inline-block;background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;padding:8px 18px;border-radius:10px;font-size:12px;font-weight:700;text-decoration:none;">' +
-        'Try ' + t.name + (t.affiliate ? ' [Ad]' : '') + ' Free →' +
-      '</a>' +
-    '</div>';
+      '<a href="' + t.affiliateUrl + '" target="_blank" rel="nofollow' + (t.affiliate ? ' sponsored' : '') + ' noopener" style="display:inline-block;background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;padding:8px 18px;border-radius:10px;font-size:12px;font-weight:700;text-decoration:none;">Try ' + t.name + (t.affiliate ? ' [Ad]' : '') + ' →</a></div>';
   });
-  
-  document.getElementById('quiz-result-content').innerHTML = html;
-  document.getElementById('quiz-result').style.display = 'block';
-}
-
-function resetQuiz() {
+  var resultContent = document.getElementById('quiz-result-content');
+  var resultPanel = document.getElementById('quiz-result');
+  if (resultContent && resultPanel) { resultContent.innerHTML = html; resultPanel.style.display = 'block'; }
+}function resetQuiz() {
   quizAnswers = {};
   for(var i=1; i<=5; i++) { document.getElementById('quiz-question-'+i).style.display = i===1?'block':'none'; }
   document.getElementById('quiz-result').style.display = 'none';
