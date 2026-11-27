@@ -78,3 +78,39 @@ test("Tool Matcher recommendations respond to the ease and priority answers", ()
   assert.ok(easyPrice.indexOf("Simple Mail") < easyPrice.indexOf("Connect Mail"));
   assert.ok(powerIntegrations.indexOf("Connect Mail") < powerIntegrations.indexOf("Simple Mail"));
 });
+
+
+test("Zevara Assistant inserts user messages as text, not executable HTML", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  const start = html.indexOf("function sendZevaraChat()");
+  const end = html.indexOf("\\nfunction getZevaraReply", start);
+  assert.ok(start >= 0 && end > start, "Zevara Assistant handler must exist");
+  const source = html.slice(start, end);
+  const input = { value: "<img src=x onerror=alert(1)>" };
+  const children = [];
+  const messages = {
+    scrollTop: 0,
+    scrollHeight: 10,
+    appendChild(node) { children.push(node); }
+  };
+  const context = {
+    document: {
+      getElementById(id) {
+        if (id === "chat-input") return input;
+        if (id === "chat-messages") return messages;
+        return null;
+      },
+      createElement() {
+        return { style: {}, textContent: "", innerHTML: "" };
+      }
+    },
+    getZevaraReply() { return "<strong>Safe canned reply</strong>"; },
+    setTimeout(fn) { fn(); }
+  };
+  vm.runInNewContext(source + "\\nsendZevaraChat();", context);
+  assert.equal(children.length, 2);
+  assert.equal(children[0].textContent, "<img src=x onerror=alert(1)>");
+  assert.equal(children[0].innerHTML, "");
+  assert.equal(children[1].innerHTML, "<strong>Safe canned reply</strong>");
+  assert.equal(input.value, "");
+});
