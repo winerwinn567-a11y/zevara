@@ -1882,22 +1882,27 @@ var CHAT_KB = {
 
 function sendZevaraChat() {
   var input = document.getElementById('chat-input');
-  var msg = input.value.trim();
-  if(!msg) return;
+  var msg = input ? input.value.trim() : '';
+  if (!msg) return;
   var msgs = document.getElementById('chat-messages');
-  
-  var safeMsg = String(msg).replace(/[&<>\"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]; });
-  msgs.innerHTML += '<div style="background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;border-radius:10px 10px 3px 10px;padding:8px 12px;font-size:12px;max-width:85%;align-self:flex-end;margin-left:auto;">' + safeMsg + '</div>';
+  if (!msgs) return;
+
+  var userBubble = document.createElement('div');
+  userBubble.style.cssText = 'background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;border-radius:10px 10px 3px 10px;padding:8px 12px;font-size:12px;max-width:85%;align-self:flex-end;margin-left:auto;';
+  userBubble.textContent = msg;
+  msgs.appendChild(userBubble);
   input.value = '';
   msgs.scrollTop = msgs.scrollHeight;
-  
+
   setTimeout(function() {
     var reply = getZevaraReply(msg.toLowerCase());
-    msgs.innerHTML += '<div style="background:#f5f3ff;border-radius:10px 10px 10px 3px;padding:10px 12px;font-size:12px;color:#1e1b4b;max-width:92%;line-height:1.6;">' + reply + '</div>';
+    var replyBubble = document.createElement('div');
+    replyBubble.style.cssText = 'background:#f5f3ff;border-radius:10px 10px 10px 3px;padding:10px 12px;font-size:12px;color:#1e1b4b;max-width:92%;line-height:1.6;';
+    replyBubble.innerHTML = reply;
+    msgs.appendChild(replyBubble);
     msgs.scrollTop = msgs.scrollHeight;
   }, 400);
 }
-
 function getZevaraReply(msg) {
   var matched = null;
   for(var cat in CHAT_KB.keywords) {
