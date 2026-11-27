@@ -4151,9 +4151,9 @@ document.addEventListener('DOMContentLoaded', function(){
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
   var COLORS=['#7c3aed','#06b6d4','#1e1b4b','#f59e0b','#10b981','#ef4444'];
   var counts={}; T.forEach(function(t){counts[t.cat]=(counts[t.cat]||0)+1;});
-  function bucket(t){return counts[t.cat]>=2?t.cat:'Other';}
-  var cats=['All'].concat(Object.keys(counts).filter(function(k){return counts[k]>=2;}).sort(function(a,b){return counts[b]-counts[a]||a.localeCompare(b);}));
-  if(T.some(function(t){return counts[t.cat]<2;})) cats.push('Other');
+  function bucket(t){return t.cat||'Other';}
+  var cats=['All'].concat(Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]||a.localeCompare(b);}));
+  
   function link(u,txt){return (u&&/^https?:/.test(u))?'<a href="'+esc(u)+'" target="_blank" rel="nofollow noopener noreferrer" style="color:#7c3aed;text-decoration:none;font-weight:600;">'+txt+'</a>':'';}
   function card(t){
     var aff=!!t.affiliate, col=COLORS[t.name.charCodeAt(0)%COLORS.length];
@@ -4162,7 +4162,7 @@ document.addEventListener('DOMContentLoaded', function(){
     var src=[link(t.g2Link,'G2'),link(t.capterraLink,'Capterra'),link(t.pricingLink,'Pricing')].filter(Boolean).join(' · ');
     var cta=aff?'<a href="'+esc(t.affiliateUrl)+'" target="_blank" rel="nofollow sponsored noopener" style="background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;padding:8px 14px;border-radius:10px;font-size:12px;font-weight:700;text-decoration:none;">Try Free [Ad] →</a>'
       :'<a href="'+esc(t.affiliateUrl)+'" target="_blank" rel="nofollow noopener noreferrer" style="background:#f5f3ff;color:#7c3aed;padding:8px 14px;border-radius:10px;font-size:12px;font-weight:700;text-decoration:none;border:1px solid #7c3aed;">Learn More →</a>';
-    return '<div class="tool-card" data-category="'+esc(bucket(t))+'" style="background:#fff;border:'+(aff?'2px solid #7c3aed':'1px solid #e5e7eb')+';border-radius:20px;overflow:hidden;">'
+    return '<div class="tool-card" id="'+esc(t.slug)+'" data-category="'+esc(bucket(t))+'" style="background:#fff;border:'+(aff?'2px solid #7c3aed':'1px solid #e5e7eb')+';border-radius:20px;overflow:hidden;">'
      +'<div style="background:#f9f8ff;padding:16px;display:flex;justify-content:space-between;align-items:center;"><div style="display:flex;align-items:center;gap:10px;">'
      +'<div style="width:44px;height:44px;background:'+col+';border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:18px;">'+esc(t.name.charAt(0))+'</div>'
      +'<div><div style="font-weight:800;font-size:15px;color:#1e1b4b;">'+esc(t.name)+'</div><div style="font-size:11px;color:#6b7280;font-weight:600;">'+esc(t.cat)+'</div></div></div>'
