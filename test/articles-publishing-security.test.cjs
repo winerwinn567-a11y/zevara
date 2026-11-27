@@ -157,3 +157,20 @@ test("affiliate migration adds only approved tracked links to existing published
 test("article publisher source contains no escaped newline artifacts", () => {
   assert.equal(api.includes(String.fromCharCode(92) + "n"), false);
 });
+
+test("publication gate holds known referral URLs that are missing from affiliate metadata", () => {
+  const article = structuredClone(validPublication);
+  article.content = article.content + "\\n\\n[Partner](https://try.activecampaign.com/gapqf4o50ecc)";
+  article.metadata.affiliate_links = [];
+  const result = validatePublication(article);
+  assert.equal(result.allowed, false);
+  assert.ok(result.reasons.some((reason) => /known affiliate\\/referral URL/i.test(reason)));
+});
+
+test("publication gate accepts a declared known referral URL with disclosure", () => {
+  const article = structuredClone(validPublication);
+  article.content = article.content + "\\n\\n[Partner](https://try.activecampaign.com/gapqf4o50ecc)";
+  article.metadata.affiliate_links = ["https://try.activecampaign.com/gapqf4o50ecc"];
+  const result = validatePublication(article);
+  assert.deepEqual(result, { allowed: true, reasons: [] });
+});
