@@ -47,9 +47,10 @@ function renderArticlePage(article) {
     publisher: { "@type": "Organization", name: "Zevara" }
   };
   const schemaJson = JSON.stringify(articleSchema).replace(/</g, "\\u003c");
-  const body = renderMarkdown(article.content);
-  const disclosure = article.affiliate_disclosure
-    ? '<aside class="disclosure">Some links in this article may be affiliate links. Zevara may earn a commission at no extra cost to you. This does not determine our editorial assessments.</aside>'
+  const affiliateLinks = Array.isArray(article.metadata?.affiliate_links) ? article.metadata.affiliate_links : [];
+  const body = renderMarkdown(article.content, { affiliateUrls: affiliateLinks });
+  const disclosure = article.affiliate_disclosure || affiliateLinks.length > 0
+    ? '<aside class="disclosure">Affiliate disclosure: Zevara may earn a commission if you purchase through links in this article. This does not affect our editorial assessments.</aside>'
     : "";
   const imageMarkup = image
     ? '<img class="hero-image" src="' + escapeHtml(image) + '" alt="' + escapeHtml(article.title) + '" loading="eager">'
@@ -94,7 +95,7 @@ export default async function handler(req, res) {
   }
 
   const url = new URL("/rest/v1/articles", SUPABASE_URL);
-  url.searchParams.set("select", "slug,title,excerpt,content,category,image_url,published_at,affiliate_disclosure,seo_title,seo_description");
+  url.searchParams.set("select", "slug,title,excerpt,content,category,image_url,published_at,affiliate_disclosure,seo_title,seo_description,metadata");
   url.searchParams.set("status", "eq.published");
   url.searchParams.set("slug", "eq." + slug);
   url.searchParams.set("limit", "1");
