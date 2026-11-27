@@ -38,3 +38,11 @@ test("article pages use declared affiliate metadata to mark paid links", () => {
   assert.match(handler, /affiliateUrls:\s*affiliateLinks/);
   assert.match(handler, /Affiliate disclosure: Zevara may earn a commission/);
 });
+
+
+test("article pages render source_url references as safe source links", () => {
+  assert.match(handler, /sourceCandidates/);
+  assert.match(handler, /Sources and further reading/);
+  assert.match(handler, /url\.protocol === "https:"/);
+  assert.match(handler, /rel="noopener noreferrer"/);
+});
