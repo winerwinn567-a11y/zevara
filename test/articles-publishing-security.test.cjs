@@ -113,3 +113,24 @@ test("publication gate rejects invalid or non-HTTPS source URLs", () => {
   assert.equal(result.allowed, false);
   assert.ok(result.reasons.some((reason) => /valid HTTPS URL/i.test(reason)));
 });
+
+
+const siteHtml = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
+
+test("affiliate disclosure identifies the actual affiliate relationships used on the site", () => {
+  assert.match(siteHtml, /Current affiliate partners used on this site:[\\s\\S]*?ActiveCampaign[\\s\\S]*?Systeme\\.io/);
+  assert.match(siteHtml, /Links marked \\[Ad\\] earn us commission at no extra cost/);
+});
+
+test("privacy notice matches the current newsletter and analytics implementation", () => {
+  assert.match(siteHtml, /Newsletter sign-up is not connected yet; your email will not be sent or stored/);
+  assert.match(siteHtml, /browser storage|local storage/i);
+  assert.match(siteHtml, /does not currently load Google Analytics, Hotjar, or advertising pixels/i);
+});
+
+test("privacy notice does not present a fake analytics-cookie consent choice", () => {
+  assert.match(siteHtml, /Got it/);
+  assert.doesNotMatch(siteHtml, /Accept All/);
+  assert.doesNotMatch(siteHtml, /Essential Only/);
+  assert.match(siteHtml, /Australia.*ACCC|ACCC.*Australia/);
+});
