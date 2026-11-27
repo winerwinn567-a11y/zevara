@@ -47,7 +47,7 @@ test('the Hybrid hero and Zevara Score use a stable side-by-side desktop layout'
   assert.match(html, /#hybrid-home \.hybrid-hero\s*\{[^}]*grid-column\s*:\s*1/s);
   assert.match(html, /#hybrid-home \.hybrid-score\s*\{[^}]*grid-column\s*:\s*2/s);
   assert.doesNotMatch(html, /#hybrid-home \.hybrid-hero\s*\{[^}]*margin\s*:\s*18px\s+29%/s);
-  assert.match(html, /@media\s*\(max-width:\s*1100px\)[\s\S]*?#hybrid-home main\s*\{[^}]*grid-template-columns\s*:\s*1fr/s);
+  assert.match(html, /@media\s*\(max-width:\s*1100px\)[\s\S]*?#hybrid-home main\s*\{[^}]*grid-template-columns\s*:\s*minmax\(0,1fr\)/s);
 });
 
 test('legacy features open inside the Hybrid content slot rather than below the homepage', () => {
