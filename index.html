@@ -4307,6 +4307,14 @@ document.addEventListener('DOMContentLoaded',function(){
     hybridMain.appendChild(slot);
   }
 
+  // Preserve each legacy tool card's design while restoring touch-swipe browsing on phones.
+  if(!document.getElementById('hybrid-legacy-mobile-swipe')){
+    var swipeStyle=document.createElement('style');
+    swipeStyle.id='hybrid-legacy-mobile-swipe';
+    swipeStyle.textContent='@media(max-width:700px){body.hybrid-legacy-open #browse #browse-grid{display:flex!important;flex-wrap:nowrap!important;gap:14px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:4px 2px 18px!important;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}body.hybrid-legacy-open #browse #browse-grid>.tool-card{display:block;flex:0 0 min(82vw,320px)!important;width:min(82vw,320px)!important;max-width:min(82vw,320px)!important;scroll-snap-align:start}body.hybrid-legacy-open #browse #browse-grid::-webkit-scrollbar{display:none}}';
+    document.head.appendChild(swipeStyle);
+  }
+
   var aliases={guides:'articles',blog:'articles',comparisons:'compare',tools:'browse',reviews:'articles'};
   var legacyRoutes=new Set(['browse','compare','quiz','alternatives','how-it-works','pricing','newsletter','about','disclosure','decision-os','zevara-score']);
   var categoryMap={'CRM':'CRM','Marketing':'SEO & Marketing','Productivity':'Productivity','AI Tools':'AI Tools','Finance':'Accounting','E-commerce':'Ecommerce','Analytics':'Analytics','Business':'all'};
