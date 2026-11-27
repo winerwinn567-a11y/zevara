@@ -27,3 +27,82 @@ test("the database migration removes anonymous write access", () => {
   assert.match(migration, /drop policy if exists ["\']Service role full access["\']/i);
   assert.match(migration, /drop index if exists public\.articles_category_idx/i);
 });
+
+
+const { validatePublication } = require("../article-publication-gate.cjs");
+
+const validPublication = {
+  title: "A detailed SaaS comparison",
+  excerpt: "A useful summary for buyers comparing software.",
+  seo_title: "A Detailed SaaS Comparison",
+  seo_description: "Compare current pricing, features, limits, and alternatives.",
+  content: "A".repeat(1800),
+  affiliate_disclosure: true,
+  metadata: {
+    language: "English",
+    publish_approval: "approved",
+    sources: [
+      {
+        title: "Official pricing documentation",
+        publisher: "Vendor",
+        url: "https://vendor.example/pricing",
+        accessed_at: "2026-11-27",
+        supports_claim: "Current plan pricing and billing terms"
+      },
+      {
+        title: "Official feature documentation",
+        publisher: "Vendor",
+        url: "https://vendor.example/features",
+        accessed_at: "2026-11-27",
+        supports_claim: "Feature availability and plan limits"
+      }
+    ],
+    claim_source_map: [
+      { claim: "Pricing differs by billing period", source_urls: ["https://vendor.example/pricing"] },
+      { claim: "Feature availability varies by plan", source_urls: ["https://vendor.example/features"] },
+      { claim: "The entry plan has usage limits", source_urls: ["https://vendor.example/limits"] }
+    ],
+    affiliate_links: ["https://partner.example/ref/zevara"]
+  }
+};
+
+test("publication gate holds articles without structured, claim-linked sources", () => {
+  const article = structuredClone(validPublication);
+  delete article.metadata.sources;
+  delete article.metadata.claim_source_map;
+  const result = validatePublication(article);
+  assert.equal(result.allowed, false);
+  assert.ok(result.reasons.some((reason) => /sources/i.test(reason)));
+  assert.ok(result.reasons.some((reason) => /claim/i.test(reason)));
+});
+
+test("publication gate requires explicit editorial approval and English metadata", () => {
+  const article = structuredClone(validPublication);
+  article.metadata.publish_approval = "pending";
+  article.metadata.language = "Indonesian";
+  const result = validatePublication(article);
+  assert.equal(result.allowed, false);
+  assert.ok(result.reasons.some((reason) => /approval/i.test(reason)));
+  assert.ok(result.reasons.some((reason) => /English/i.test(reason)));
+});
+
+test("publication gate accepts a fully evidenced and approved article", () => {
+  const result = validatePublication(validPublication);
+  assert.deepEqual(result, { allowed: true, reasons: [] });
+});
+
+test("publication gate requires affiliate disclosure when affiliate links are declared", () => {
+  const article = structuredClone(validPublication);
+  article.affiliate_disclosure = false;
+  const result = validatePublication(article);
+  assert.equal(result.allowed, false);
+  assert.ok(result.reasons.some((reason) => /disclosure/i.test(reason)));
+});
+
+test("publication gate rejects invalid or non-HTTPS source URLs", () => {
+  const article = structuredClone(validPublication);
+  article.metadata.sources[0].url = "javascript:alert(1)";
+  const result = validatePublication(article);
+  assert.equal(result.allowed, false);
+  assert.ok(result.reasons.some((reason) => /valid HTTPS URL/i.test(reason)));
+});
