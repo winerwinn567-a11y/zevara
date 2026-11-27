@@ -17,3 +17,10 @@ test('all 23 Hybrid image references are routed through the original asset pack'
 test('the mobile category strip is swipe-scrollable without changing its visual design', () => {
   assert.match(html, /#hybrid-home \.hybrid-categories\s*\{[^}]*overflow-x\s*:\s*auto/s);
 });
+
+
+test('legacy feature pages retain their original colors and component styling', () => {
+  assert.doesNotMatch(html, /body\.hybrid-legacy-open #main-content>section:not\(#hybrid-home\)\s*\{[^}]*background\s*:/s);
+  assert.doesNotMatch(html, /body\.hybrid-legacy-open #main-content>section:not\(#hybrid-home\) h[1-3][^{]*\{[^}]*color\s*:/s);
+  assert.doesNotMatch(html, /body\.hybrid-legacy-open #browse \.tool-card\s*\{[^}]*border-radius\s*:/s);
+});
