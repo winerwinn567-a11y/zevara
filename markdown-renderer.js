@@ -15,7 +15,7 @@
       const normalizedHref = href.replace(/&amp;/g, "&");
       let isAffiliate = false;
       try { isAffiliate = affiliateUrls.has(new URL(normalizedHref).href); } catch {}
-      const visibleLabel = isAffiliate && !/\\[Ad\\]\\s*$/i.test(label) ? label + " [Ad]" : label;
+      const visibleLabel = isAffiliate && !/\[Ad\]\s*$/i.test(label) ? label + " [Ad]" : label;
       const rel = isAffiliate ? "nofollow sponsored noopener noreferrer" : "noopener noreferrer";
       return '<a href="' + href + '" target="_blank" rel="' + rel + '">' + visibleLabel + "</a>";
     };
