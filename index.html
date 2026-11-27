@@ -1238,7 +1238,9 @@ function runComparison() {
   var t2 = ZEVARA_TOOLS.find(t => t.slug === s2);
   if(!t1 || !t2) return;
   
-  var winner = t1.zevaraScore == null ? (t2.zevaraScore == null ? null : t2) : (t2.zevaraScore == null ? t1 : (t1.zevaraScore > t2.zevaraScore ? t1 : t2));
+  var score1 = Number(t1.zevaraScore) > 0 ? Number(t1.zevaraScore) : null;
+  var score2 = Number(t2.zevaraScore) > 0 ? Number(t2.zevaraScore) : null;
+  var winner = score1 == null ? (score2 == null ? null : t2) : (score2 == null ? t1 : (score1 > score2 ? t1 : t2));
   
   // Header
   document.getElementById('compare-header').innerHTML = 
@@ -1258,7 +1260,7 @@ function runComparison() {
   var rows = [
     ['Zevara Score™', scoreBar(t1.zevaraScore), scoreBar(t2.zevaraScore)],
     ['Starting Price', t1.priceFree ? '<span style="color:#16a34a;font-weight:700;">Free available</span>' : '<strong>$'+t1.price+'/mo</strong>', t2.priceFree ? '<span style="color:#16a34a;font-weight:700;">Free available</span>' : '<strong>$'+t2.price+'/mo</strong>'],
-    ['Rating (approx.)', t1.rating == null ? 'Not rated' : '⭐ ' + t1.rating + '/5', t2.rating == null ? 'Not rated' : '⭐ ' + t2.rating + '/5'],
+    ['Rating (approx.)', !(Number(t1.rating)>0) ? 'Not rated' : '⭐ ' + t1.rating + '/5', !(Number(t2.rating)>0) ? 'Not rated' : '⭐ ' + t2.rating + '/5'],
     ['Best For', t1.bestFor, t2.bestFor],
     ['Risk Level', riskBadge(t1.risk), riskBadge(t2.risk)],
     ['Category', t1.cat, t2.cat],
@@ -1284,7 +1286,7 @@ function runComparison() {
 }
 
 function scoreBar(score) {
-  if (score == null || !Number.isFinite(Number(score))) return '<span style="font-size:12px;color:#6b7280;font-weight:600;">Not rated</span>';
+  if (score == null || !Number.isFinite(Number(score)) || Number(score) <= 0) return '<span style="font-size:12px;color:#6b7280;font-weight:600;">Not rated</span>';
   score = Math.max(0, Math.min(100, Number(score)));
   var color = score >= 90 ? '#16a34a' : score >= 80 ? '#7c3aed' : score >= 70 ? '#f59e0b' : '#ef4444';
   return '<div style="display:flex;align-items:center;gap:8px;">' +
@@ -1447,7 +1449,7 @@ function showQuizResult() {
           '<div style="font-size:18px;font-weight:800;color:#fff;margin-top:4px;">' + t.name + (t.affiliate ? ' <span style="font-size:11px;background:#7c3aed;color:#fff;padding:2px 6px;border-radius:4px;">[Ad]</span>' : '') + '</div>' +
           '<div style="font-size:12px;color:rgba(255,255,255,0.6);">' + t.bestFor + ' | ' + (t.priceFree ? 'Free tier' : 'From $'+t.price+'/mo') + '</div>' +
         '</div>' +
-        '<div style="font-size:20px;font-weight:900;color:#7c3aed;">' + t.zevaraScore + '</div>' +
+        '<div style="font-size:20px;font-weight:900;color:#7c3aed;">' + (Number(t.zevaraScore)>0?t.zevaraScore+'/100':'Not rated') + '</div>' +
       '</div>' +
       '<div style="font-size:13px;color:rgba(255,255,255,0.8);margin-bottom:12px;">' + t.desc + '</div>' +
       '<a href="' + t.affiliateUrl + '" target="_blank" rel="nofollow' + (t.affiliate ? ' sponsored' : '') + '" ' +
@@ -1534,7 +1536,7 @@ function showAlternatives() {
   '</div>' +
   '<div style="background:#f9f8ff;border-radius:16px;padding:20px;margin-bottom:20px;border:1px solid #e5e7eb;">' +
     '<div style="font-size:13px;color:#6b7280;margin-bottom:4px;">You are looking for an alternative to:</div>' +
-    '<div style="font-size:20px;font-weight:800;color:#1e1b4b;">' + tool.name + ' ($' + (tool.priceFree ? '0+ /mo' : tool.price + '/mo') + ' | ' + tool.rating + '★)</div>' +
+    '<div style="font-size:20px;font-weight:800;color:#1e1b4b;">' + tool.name + ' ($' + (tool.priceFree ? '0+ /mo' : tool.price + '/mo') + ' | ' + (Number(tool.rating)>0?'⭐ '+tool.rating+'/5':'Rating not available') + ')</div>' +
     '<div style="font-size:13px;color:#6b7280;margin-top:4px;">Common reasons to switch: ' + tool.cons.join(' · ') + '</div>' +
   '</div>' +
   '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;">';
@@ -1543,7 +1545,7 @@ function showAlternatives() {
     html += '<div style="background:#fff;border:' + (alt.zevaraScore > tool.zevaraScore ? '2px solid #7c3aed' : '1px solid #e5e7eb') + ';border-radius:16px;padding:20px;">' +
       (alt.zevaraScore > tool.zevaraScore ? '<div style="font-size:11px;background:#7c3aed;color:#fff;padding:2px 10px;border-radius:100px;display:inline-block;margin-bottom:8px;">⭐ BETTER SCORE</div>' : '') +
       '<div style="font-size:16px;font-weight:800;color:#1e1b4b;margin-bottom:4px;">' + alt.name + (alt.affiliate ? ' <span style="font-size:10px;background:#ede9fe;color:#7c3aed;padding:1px 6px;border-radius:4px;">[Ad]</span>' : '') + '</div>' +
-      '<div style="font-size:12px;color:#6b7280;margin-bottom:8px;">' + (alt.priceFree ? '🆓 Free tier' : 'From $'+alt.price+'/mo') + ' | ' + alt.rating + '★</div>' +
+      '<div style="font-size:12px;color:#6b7280;margin-bottom:8px;">' + (alt.priceFree ? '🆓 Free tier' : 'From $'+alt.price+'/mo') + ' | ' + (Number(alt.rating)>0?'⭐ '+alt.rating+'/5':'Rating not available') + '</div>' +
       '<div style="font-size:12px;color:#4b5563;margin-bottom:12px;">' + alt.desc + '</div>' +
       '<a href="' + alt.affiliateUrl + '" target="_blank" rel="nofollow' + (alt.affiliate ? ' sponsored' : '') + '" ' +
         'style="display:block;text-align:center;background:' + (alt.affiliate ? 'linear-gradient(135deg,#7c3aed,#06b6d4)' : '#f5f3ff') + ';color:' + (alt.affiliate ? '#fff' : '#7c3aed') + ';padding:8px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;' + (alt.affiliate ? '' : 'border:1px solid #7c3aed;') + '">' +
@@ -4168,9 +4170,9 @@ document.addEventListener('DOMContentLoaded', function(){
      +'<div style="background:#f9f8ff;padding:16px;display:flex;justify-content:space-between;align-items:center;"><div style="display:flex;align-items:center;gap:10px;">'
      +'<div style="width:44px;height:44px;background:'+col+';border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:18px;">'+esc(t.name.charAt(0))+'</div>'
      +'<div><div style="font-weight:800;font-size:15px;color:#1e1b4b;">'+esc(t.name)+'</div><div style="font-size:11px;color:#6b7280;font-weight:600;">'+esc(t.cat)+'</div></div></div>'
-     +'<div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;"><span style="background:#f0fdf4;color:#16a34a;padding:3px 8px;border-radius:100px;font-size:11px;font-weight:700;">'+esc(t.rating==null?'N/A':t.rating)+(t.rating==null?'':' ★')+'</span>'+(aff?'<span style="background:#7c3aed;color:#fff;padding:2px 8px;border-radius:100px;font-size:10px;font-weight:700;">[Ad]</span>':'')+'</div></div>'
+     +'<div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;"><span style="background:#f0fdf4;color:#16a34a;padding:3px 8px;border-radius:100px;font-size:11px;font-weight:700;">'+esc(Number(t.rating)>0?t.rating+' ★':'N/A')+'</span>'+(aff?'<span style="background:#7c3aed;color:#fff;padding:2px 8px;border-radius:100px;font-size:10px;font-weight:700;">[Ad]</span>':'')+'</div></div>'
      +'<div style="padding:16px;"><div style="font-size:13px;color:#6b7280;margin-bottom:10px;">'+esc(t.desc)+'</div>'
-     +'<div style="font-size:11px;color:#7c3aed;font-weight:700;margin-bottom:10px;">Best for: '+esc(t.bestFor)+' · Zevara Score '+esc(t.zevaraScore==null?'Not rated':t.zevaraScore+'/100')+'</div>'
+     +'<div style="font-size:11px;color:#7c3aed;font-weight:700;margin-bottom:10px;">Best for: '+esc(t.bestFor)+' · Zevara Score '+esc(Number(t.zevaraScore)>0?t.zevaraScore+'/100':'Not rated')+'</div>'
      +'<div style="margin-bottom:8px;"><div style="font-size:11px;font-weight:700;color:#16a34a;margin-bottom:4px;">✅ PROS</div>'+li(t.pros)+'</div>'
      +'<div style="margin-bottom:12px;"><div style="font-size:11px;font-weight:700;color:#ef4444;margin-bottom:4px;">❌ CONS</div>'+li(t.cons)+'</div>'
      +'<div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid #f3f4f6;"><div style="font-size:14px;font-weight:800;color:#1e1b4b;">'+esc(price)+'</div>'+cta+'</div>'
