@@ -24,3 +24,21 @@ test('legacy feature pages retain their original colors and component styling', 
   assert.doesNotMatch(html, /body\.hybrid-legacy-open #main-content>section:not\(#hybrid-home\) h[1-3][^{]*\{[^}]*color\s*:/s);
   assert.doesNotMatch(html, /body\.hybrid-legacy-open #browse \.tool-card\s*\{[^}]*border-radius\s*:/s);
 });
+
+test('the Hybrid homepage keeps the original Manus navigation order and removes the extra More/Chatbot nav items', () => {
+  const nav = html.match(/<nav class="hybrid-links" aria-label="Primary navigation">([\\s\\S]*?)<\\/nav>/)?.[1] || '';
+  const labels = [...nav.matchAll(/<a[^>]*>([^<]+)/g)].map(match => match[1].trim());
+  const summaries = [...nav.matchAll(/<summary>([^<]+)/g)].map(match => match[1].trim());
+  const visible = [labels[0], labels[1], labels[2], summaries[0], summaries[1], labels[3]].filter(Boolean);
+  assert.deepEqual(visible, ['Home', 'Discover', 'SaaS Reviews', 'Comparisons', 'Alternatives', 'Guides']);
+  assert.doesNotMatch(nav, /<summary>More/);
+  assert.doesNotMatch(nav, /AI Chatbot/);
+});
+
+test('the Hybrid homepage uses evidence-qualified score copy and live published article content', () => {
+  const home = html.slice(html.indexOf('<div id="hybrid-home"'), html.indexOf('<!-- LEGACY DECISION OS'));
+  assert.match(home, /Evidence-led/);
+  assert.match(home, /Pending/);
+  assert.doesNotMatch(home, /9\\.6\\s*<small>\\/10/);
+  assert.match(home, /hybrid-latest-articles/);
+});
