@@ -144,16 +144,16 @@ const affiliateMigration = fs.readFileSync(
 );
 
 test("affiliate migration only annotates existing referral links and never appends CTAs", () => {
-  assert.match(affiliateMigration, /a\\.status = 'published'/);
-  assert.match(affiliateMigration, /'affiliate_links'/);
-  assert.match(affiliateMigration, /try\\.getresponsetoday\\.com/);
-  assert.match(affiliateMigration, /try\\.activecampaign\\.com/);
-  assert.match(affiliateMigration, /PENDING_FINAL_AFFILIATE_QA/);
-  assert.match(affiliateMigration, /'affiliate_links_verified', false/);
-  assert.match(affiliateMigration, /position\\(link\\.value/);
+  assert.ok(affiliateMigration.includes("a.status = 'published'"));
+  assert.ok(affiliateMigration.includes("'affiliate_links'"));
+  assert.ok(affiliateMigration.includes("try.getresponsetoday.com"));
+  assert.ok(affiliateMigration.includes("try.activecampaign.com"));
+  assert.ok(affiliateMigration.includes("PENDING_FINAL_AFFILIATE_QA"));
+  assert.ok(affiliateMigration.includes("'affiliate_links_verified', false"));
+  assert.ok(affiliateMigration.includes("position(link.value"));
   assert.doesNotMatch(affiliateMigration, /set content =/i);
-  assert.doesNotMatch(affiliateMigration, /concat\\(rtrim/i);
-  assert.match(affiliateMigration, /2026-11-27/);
+  assert.doesNotMatch(affiliateMigration, /concat/i);
+  assert.ok(affiliateMigration.includes("2026-11-27"));
 });
 
 
@@ -163,16 +163,16 @@ test("article publisher source contains no escaped newline artifacts", () => {
 
 test("publication gate holds known referral URLs that are missing from affiliate metadata", () => {
   const article = structuredClone(validPublication);
-  article.content = article.content + "\\n\\n[Partner](https://try.activecampaign.com/gapqf4o50ecc)";
+  article.content = article.content + "\n\n[Partner](https://try.activecampaign.com/gapqf4o50ecc)";
   article.metadata.affiliate_links = [];
   const result = validatePublication(article);
   assert.equal(result.allowed, false);
-  assert.ok(result.reasons.some((reason) => /known affiliate\\/referral URL/i.test(reason)));
+  assert.ok(result.reasons.some((reason) => reason.includes("known affiliate/referral URL")));
 });
 
 test("publication gate accepts a declared known referral URL with disclosure", () => {
   const article = structuredClone(validPublication);
-  article.content = article.content + "\\n\\n[Partner](https://try.activecampaign.com/gapqf4o50ecc)";
+  article.content = article.content + "\n\n[Partner](https://try.activecampaign.com/gapqf4o50ecc)";
   article.metadata.affiliate_links = ["https://try.activecampaign.com/gapqf4o50ecc"];
   const result = validatePublication(article);
   assert.deepEqual(result, { allowed: true, reasons: [] });
