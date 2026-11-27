@@ -22,7 +22,7 @@ function loadMatcher() {
     },
     ZEVARA_TOOLS: [
       { name: "Automation Suite", cat: "Email Marketing", zevaraScore: 88, rating: 4.2, price: 49, priceFree: false, bestFor: "large enterprise", desc: "advanced complex workflows", pros: [], cons: [] },
-      { name: "Simple Mail", cat: "Email Marketing", zevaraScore: 70, rating: 4.5, price: 10, priceFree: false, bestFor: "solo beginner", desc: "easy simple intuitive email", pros: [], cons: [] },
+      { name: "Simple Mail", cat: "Email Marketing", zevaraScore: 80, rating: 4.5, price: 10, priceFree: false, bestFor: "solo beginner", desc: "easy simple intuitive email", pros: [], cons: [] },
       { name: "Connect Mail", cat: "Email Marketing", zevaraScore: 76, rating: 4.9, price: 19, priceFree: false, bestFor: "small team", desc: "advanced integrations and API", pros: [], cons: [] }
     ],
     document: {
@@ -53,7 +53,7 @@ test("Tool Matcher recommendations respond to the ease and priority answers", ()
   assert.ok(start >= 0 && end > start);
   const source = html.slice(start, end);
   const tools = [
-    { name: "Simple Mail", cat: "Email Marketing", zevaraScore: 70, rating: 4.5, price: 10, priceFree: false, bestFor: "solo beginner", desc: "easy simple intuitive email", pros: [], cons: [] },
+    { name: "Simple Mail", cat: "Email Marketing", zevaraScore: 80, rating: 4.5, price: 10, priceFree: false, bestFor: "solo beginner", desc: "easy simple intuitive email", pros: [], cons: [] },
     { name: "Connect Mail", cat: "Email Marketing", zevaraScore: 76, rating: 4.9, price: 19, priceFree: false, bestFor: "small team", desc: "advanced integrations and API", pros: [], cons: [] },
     { name: "Automation Suite", cat: "Email Marketing", zevaraScore: 88, rating: 4.2, price: 49, priceFree: false, bestFor: "large enterprise", desc: "advanced complex workflows", pros: [], cons: [] }
   ];
