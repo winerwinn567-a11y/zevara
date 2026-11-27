@@ -8,7 +8,7 @@ const vm = require("node:vm");
 function loadMatcher() {
   const html = fs.readFileSync("index.html", "utf8");
   const start = html.indexOf("function showQuizResult()");
-  const end = html.indexOf("\nfunction resetQuiz()", start);
+  const end = html.indexOf("function resetQuiz()", start);
   assert.ok(start >= 0 && end > start, "Tool Matcher result function must exist");
   const source = html.slice(start, end);
   const output = { html: "", display: "" };
@@ -49,7 +49,7 @@ test("Tool Matcher uses team size, ease of use, and priority in its recommendati
 test("Tool Matcher recommendations respond to the ease and priority answers", () => {
   const html = fs.readFileSync("index.html", "utf8");
   const start = html.indexOf("function showQuizResult()");
-  const end = html.indexOf("\nfunction resetQuiz()", start);
+  const end = html.indexOf("function resetQuiz()", start);
   assert.ok(start >= 0 && end > start);
   const source = html.slice(start, end);
   const tools = [
