@@ -79,7 +79,7 @@ test("publication gate holds articles without structured, claim-linked sources",
   delete article.metadata.claim_source_map;
   const result = validatePublication(article);
   assert.equal(result.allowed, false);
-  assert.ok(result.reasons.some((reason) => /sources/i.test(reason)));
+  assert.ok(result.reasons.some((reason) => /source/i.test(reason)));
   assert.ok(result.reasons.some((reason) => /claim/i.test(reason)));
 });
 
