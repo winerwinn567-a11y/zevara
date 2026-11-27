@@ -38,3 +38,30 @@ test("escapes HTML and refuses javascript links", () => {
   assert.match(html, /&lt;script&gt;/);
   assert.doesNotMatch(html, /href="javascript:/);
 });
+
+
+test("marks only declared affiliate links as sponsored and labels them [Ad]", () => {
+  const affiliateUrl = "https://try.getresponsetoday.com/2px2rphprzsk";
+  const html = renderMarkdown(
+    "[Try GetResponse](https://try.getresponsetoday.com/2px2rphprzsk) and [official pricing](https://getresponse.com/pricing).",
+    { affiliateUrls: [affiliateUrl] }
+  );
+  assert.match(html, /href="https:\/\/try\.getresponsetoday\.com\/2px2rphprzsk"[^>]*rel="nofollow sponsored noopener noreferrer"[^>]*>Try GetResponse \[Ad\]<\/a>/);
+  assert.match(html, /href="https:\/\/getresponse\.com\/pricing"[^>]*rel="noopener noreferrer"[^>]*>official pricing<\/a>/);
+});
+
+test("marks plain-text affiliate URLs as sponsored when explicitly declared", () => {
+  const affiliateUrl = "https://try.activecampaign.com/gapqf4o50ecc";
+  const html = renderMarkdown(affiliateUrl, { affiliateUrls: [affiliateUrl] });
+  assert.match(html, /rel="nofollow sponsored noopener noreferrer"/);
+  assert.match(html, /\[Ad\]<\/a>/);
+});
+
+test("automatically marks known referral links as sponsored even when legacy metadata is missing", () => {
+  const html = renderMarkdown(
+    "[ActiveCampaign](https://try.activecampaign.com/gapqf4o50ecc) and [Systeme.io](https://systeme.io/?sa=partner123) with [official docs](https://systeme.io/pricing)."
+  );
+  assert.ok(html.includes('rel="nofollow sponsored noopener noreferrer">ActiveCampaign [Ad]</a>'));
+  assert.ok(html.includes('rel="nofollow sponsored noopener noreferrer">Systeme.io [Ad]</a>'));
+  assert.ok(html.includes('href="https://systeme.io/pricing" target="_blank" rel="noopener noreferrer">official docs</a>'));
+});
