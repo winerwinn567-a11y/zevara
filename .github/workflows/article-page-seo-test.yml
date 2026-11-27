@@ -1,5 +1,5 @@
 name: Server-rendered article SEO tests
-# Re-run the full suite whenever the article handler or routing changes.
+# Re-run the full suite whenever the article handler, homepage article list, or routing changes.
 
 on:
   pull_request:
@@ -14,6 +14,8 @@ on:
     branches:
       - "fix/server-rendered-article-seo"
     paths:
+      - "index.html"
+      - "test/published-article-list.test.cjs"
       - "api/article-page.js"
       - "vercel.json"
       - "test/article-page-seo.test.cjs"
