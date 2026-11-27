@@ -55,6 +55,13 @@ const validPublication = {
         url: "https://vendor.example/features",
         accessed_at: "2026-11-27",
         supports_claim: "Feature availability and plan limits"
+      },
+      {
+        title: "Official usage limits",
+        publisher: "Vendor",
+        url: "https://vendor.example/limits",
+        accessed_at: "2026-11-27",
+        supports_claim: "Usage limits by subscription tier"
       }
     ],
     claim_source_map: [
