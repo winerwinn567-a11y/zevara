@@ -38,3 +38,21 @@ test("escapes HTML and refuses javascript links", () => {
   assert.match(html, /&lt;script&gt;/);
   assert.doesNotMatch(html, /href="javascript:/);
 });
+
+
+test("marks only declared affiliate links as sponsored and labels them [Ad]", () => {
+  const affiliateUrl = "https://try.getresponsetoday.com/2px2rphprzsk";
+  const html = renderMarkdown(
+    "[Try GetResponse](https://try.getresponsetoday.com/2px2rphprzsk) and [official pricing](https://getresponse.com/pricing).",
+    { affiliateUrls: [affiliateUrl] }
+  );
+  assert.match(html, /href="https:\/\/try\.getresponsetoday\.com\/2px2rphprzsk"[^>]*rel="nofollow sponsored noopener noreferrer"[^>]*>Try GetResponse \[Ad\]<\/a>/);
+  assert.match(html, /href="https:\/\/getresponse\.com\/pricing"[^>]*rel="noopener noreferrer"[^>]*>official pricing<\/a>/);
+});
+
+test("marks plain-text affiliate URLs as sponsored when explicitly declared", () => {
+  const affiliateUrl = "https://try.activecampaign.com/gapqf4o50ecc";
+  const html = renderMarkdown(affiliateUrl, { affiliateUrls: [affiliateUrl] });
+  assert.match(html, /rel="nofollow sponsored noopener noreferrer"/);
+  assert.match(html, /\[Ad\]<\/a>/);
+});
