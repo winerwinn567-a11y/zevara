@@ -41,7 +41,8 @@ test("article pages use declared affiliate metadata to mark paid links", () => {
 
 
 test("article pages render source_url references as safe source links", () => {
-  assert.match(handler, /sourceCandidates/);
+  assert.match(handler, /sourceUrls/);
+  assert.match(handler, /parseSourceUrls\(article\.source_url\)/);
   assert.match(handler, /seo_description,source_url,metadata/);
   assert.match(handler, /Sources and further reading/);
   assert.match(handler, /url\.protocol === "https:"/);
