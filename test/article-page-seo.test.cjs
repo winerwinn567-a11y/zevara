@@ -24,7 +24,7 @@ test("article HTML includes crawlable canonical and social metadata", () => {
 
 test("article content is rendered through the existing escaped Markdown renderer", () => {
   assert.match(handler, /require\(["']\.\.\/markdown-renderer\.js["']\)/);
-  assert.match(handler, /renderMarkdown\(article\.content\)/);
+  assert.match(handler, /renderMarkdown\(article\.content,\s*\{\s*affiliateUrls/);
 });
 
 test("article page returns a not-found response for unpublished or missing slugs", () => {
