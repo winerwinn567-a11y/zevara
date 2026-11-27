@@ -56,6 +56,6 @@ test('legacy features open inside the Hybrid content slot rather than below the 
   assert.match(html, /slot\.appendChild\(page\)/);
   assert.match(html, /function showHome\(\)/);
   for (const id of ['browse','compare','quiz','alternatives','decision-os','zevara-score','about','newsletter']) {
-    assert.match(html, new RegExp("['"]" + id + "['"]"));
+    assert.ok(html.includes("'" + id + "'") || html.includes('"' + id + '"'), 'missing legacy route: ' + id);
   }
 });
