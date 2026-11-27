@@ -27,10 +27,10 @@ test('legacy feature pages retain their original colors and component styling', 
 
 test('the Hybrid homepage keeps the original Manus navigation order and removes the extra More/Chatbot nav items', () => {
   const nav = html.match(/<nav class="hybrid-links" aria-label="Primary navigation">([\\s\\S]*?)<\\/nav>/)?.[1] || '';
-  const labels = [...nav.matchAll(/<a[^>]*>([^<]+)/g)].map(match => match[1].trim());
-  const summaries = [...nav.matchAll(/<summary>([^<]+)/g)].map(match => match[1].trim());
-  const visible = [labels[0], labels[1], labels[2], summaries[0], summaries[1], labels[3]].filter(Boolean);
-  assert.deepEqual(visible, ['Home', 'Discover', 'SaaS Reviews', 'Comparisons', 'Alternatives', 'Guides']);
+  const anchors = ['<a class="active" href="#hybrid-home">Home', '<a href="#browse">Discover', '<a href="#articles">SaaS Reviews', '<summary>Comparisons', '<summary>Alternatives', '<a href="#articles">Guides'];
+  const positions = anchors.map(token => nav.indexOf(token));
+  assert.ok(positions.every(position => position >= 0), 'missing a primary navigation item');
+  assert.deepEqual(positions, [...positions].sort((a, b) => a - b), 'primary navigation order differs from the Hybrid design');
   assert.doesNotMatch(nav, /<summary>More/);
   assert.doesNotMatch(nav, /AI Chatbot/);
 });
