@@ -110,7 +110,7 @@ export default async function handler(req, res) {
   }
 
   const url = new URL("/rest/v1/articles", SUPABASE_URL);
-  url.searchParams.set("select", "slug,title,excerpt,content,category,image_url,published_at,affiliate_disclosure,seo_title,seo_description,metadata");
+  url.searchParams.set("select", "slug,title,excerpt,content,category,image_url,published_at,affiliate_disclosure,seo_title,seo_description,source_url,metadata");
   url.searchParams.set("status", "eq.published");
   url.searchParams.set("slug", "eq." + slug);
   url.searchParams.set("limit", "1");
