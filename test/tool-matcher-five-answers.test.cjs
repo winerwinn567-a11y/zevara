@@ -83,7 +83,7 @@ test("Tool Matcher recommendations respond to the ease and priority answers", ()
 test("Zevara Assistant inserts user messages as text, not executable HTML", () => {
   const html = fs.readFileSync("index.html", "utf8");
   const start = html.indexOf("function sendZevaraChat()");
-  const end = html.indexOf("\\nfunction getZevaraReply", start);
+  const end = html.indexOf("\nfunction getZevaraReply", start);
   assert.ok(start >= 0 && end > start, "Zevara Assistant handler must exist");
   const source = html.slice(start, end);
   const input = { value: "<img src=x onerror=alert(1)>" };
@@ -107,7 +107,7 @@ test("Zevara Assistant inserts user messages as text, not executable HTML", () =
     getZevaraReply() { return "<strong>Safe canned reply</strong>"; },
     setTimeout(fn) { fn(); }
   };
-  vm.runInNewContext(source + "\\nsendZevaraChat();", context);
+  vm.runInNewContext(source + "\nsendZevaraChat();", context);
   assert.equal(children.length, 2);
   assert.equal(children[0].textContent, "<img src=x onerror=alert(1)>");
   assert.equal(children[0].innerHTML, "");
