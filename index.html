@@ -4212,7 +4212,8 @@ document.addEventListener('DOMContentLoaded',function(){
     articleLoadInProgress=true;
     try{
     const host=mountArticles(), status=host.querySelector('.hybrid-articles-status'), grid=host.querySelector('.hybrid-articles-grid'), slot=document.getElementById('hybrid-legacy-slot');
-    if(slot)slot.style.display='block';
+    if(window.zevaraHybridShowArticleView)window.zevaraHybridShowArticleView();
+    else if(slot)slot.style.display='block';
     document.getElementById('hybrid-home')?.removeAttribute('hidden');
     host.hidden=false;
 
@@ -4254,7 +4255,7 @@ document.addEventListener('DOMContentLoaded',function(){
     schema.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Article','headline':article.title,'description':description,'image':article.image_url?[article.image_url]:undefined,'datePublished':article.published_at||undefined,'mainEntityOfPage':canonical,'publisher':{'@type':'Organization','name':'Zevara'}});
   }
   async function loadArticle(slug){
-    const host=mountArticles(), slot=document.getElementById('hybrid-legacy-slot'); if(slot)slot.style.display='block'; document.getElementById('hybrid-home')?.removeAttribute('hidden'); host.hidden=false; const status=host.querySelector('.hybrid-articles-status'), grid=host.querySelector('.hybrid-articles-grid');
+    const host=mountArticles(), slot=document.getElementById('hybrid-legacy-slot'); if(window.zevaraHybridShowArticleView)window.zevaraHybridShowArticleView();else if(slot)slot.style.display='block'; document.getElementById('hybrid-home')?.removeAttribute('hidden'); host.hidden=false; const status=host.querySelector('.hybrid-articles-status'), grid=host.querySelector('.hybrid-articles-grid');
     try{const response=await fetch('/api/articles?slug='+encodeURIComponent(slug)); if(!response.ok)throw new Error('unavailable'); const article=(await response.json()).articles?.[0]; if(!article)throw new Error('missing'); setArticleMetadata(article); status.textContent=''; const safeBody=window.zevaraRenderMarkdown?window.zevaraRenderMarkdown(article.content):escapeHtml(article.content).replace(/\n/g,'<br>');
       const hero=article.image_url?'<img class="hybrid-article-hero" src="'+escapeHtml(article.image_url)+'" alt="'+escapeHtml(article.title)+'" loading="lazy">':'';
       grid.innerHTML='<article class="hybrid-article-detail"><a href="/#articles">← All articles</a><span>'+escapeHtml(article.category||'Guide')+'</span><h1>'+escapeHtml(article.title)+'</h1><small>'+formatDate(article.published_at)+'</small>'+hero+'<div class="hybrid-article-content">'+safeBody+'</div>'+(article.affiliate_disclosure?'<p class="hybrid-disclosure">This article may contain affiliate links. Recommendations are editorially independent.</p>':'')+'</article>';}
@@ -4457,6 +4458,12 @@ document.addEventListener('DOMContentLoaded',function(){
   window.addEventListener('hashchange',function(){if(location.hash==='#hybrid-home')showHome();});
   window.zevaraHybridShowHome=showHome;
   window.zevaraHybridShowLegacy=showLegacyPage;
+  window.zevaraHybridShowArticleView=function(){
+    home.hidden=false;home.removeAttribute('hidden');home.style.display='block';
+    legacy.style.display='block';
+    document.body.classList.add('hybrid-legacy-open');
+    setHybridContentView(true);
+  };
 })();
 </script>
 
