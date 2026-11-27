@@ -38,3 +38,12 @@ test("escapes HTML and refuses javascript links", () => {
   assert.match(html, /&lt;script&gt;/);
   assert.doesNotMatch(html, /href="javascript:/);
 });
+
+test("automatically marks known legacy referral URLs as sponsored", () => {
+  const html = renderMarkdown(
+    "[ActiveCampaign](https://try.activecampaign.com/gapqf4o50ecc) and [Systeme.io](https://systeme.io/?sa=partner123) with [official docs](https://systeme.io/pricing)."
+  );
+  assert.match(html, /try\\.activecampaign\\.com[^>]*rel="nofollow sponsored noopener noreferrer"[^>]*>ActiveCampaign \\[Ad\\]<\\/a>/);
+  assert.match(html, /systeme\\.io[^>]*rel="nofollow sponsored noopener noreferrer"[^>]*>Systeme\\.io \\[Ad\\]<\\/a>/);
+  assert.match(html, /href="https:\\/\\/systeme\\.io\\/pricing"[^>]*rel="noopener noreferrer">official docs<\\/a>/);
+});
