@@ -48,6 +48,21 @@ function renderArticlePage(article) {
   };
   const schemaJson = JSON.stringify(articleSchema).replace(/</g, "\\u003c");
   const affiliateLinks = Array.isArray(article.metadata?.affiliate_links) ? article.metadata.affiliate_links : [];
+  const sourceCandidates = typeof article.source_url === "string" ? article.source_url.split(/[;\\n]+/) : [];
+  const sourceUrls = [...new Set(sourceCandidates.map((candidate) => {
+    try {
+      const url = new URL(candidate.trim());
+      return url.protocol === "https:" ? url.href : "";
+    } catch {
+      return "";
+    }
+  }).filter(Boolean))];
+  const sourcesMarkup = sourceUrls.length
+    ? '<aside class="sources"><h2>Sources and further reading</h2><ul>' + sourceUrls.map((source) => {
+        const url = new URL(source);
+        return '<li><a href="' + escapeHtml(source) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(url.hostname.replace(/^www\\./, "")) + '</a></li>';
+      }).join("") + '</ul><p>Source links are provided for readers to verify vendor information. Prices and plan details may change.</p></aside>'
+    : "";
   const body = renderMarkdown(article.content, { affiliateUrls: affiliateLinks });
   const disclosure = article.affiliate_disclosure || affiliateLinks.length > 0
     ? '<aside class="disclosure">Affiliate disclosure: Zevara may earn a commission if you purchase through links in this article. This does not affect our editorial assessments.</aside>'
@@ -73,10 +88,10 @@ function renderArticlePage(article) {
     '<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>' +
     '<script defer src="/_vercel/insights/script.js"></script>' +
     '<script type="application/ld+json">' + schemaJson + '</script>' +
-    '<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#172033;font:17px/1.75 Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.top{border-bottom:1px solid #e2e8f0;padding:18px max(22px,calc((100% - 900px)/2));display:flex;justify-content:space-between;align-items:center}.brand{font-size:22px;font-weight:800;color:#0f172a;text-decoration:none}.back{color:#2563eb;text-decoration:none;font-weight:650}main{max-width:820px;margin:0 auto;padding:52px 24px 80px}.eyebrow{font-size:13px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:#64748b}h1{font-size:clamp(34px,5vw,52px);line-height:1.12;letter-spacing:-.035em;margin:14px 0 18px;color:#0f172a}time{color:#64748b;font-size:14px}.hero-image{display:block;width:100%;max-height:440px;object-fit:cover;border-radius:16px;margin:28px 0 36px}.article-body{color:#334155}.article-body h2,.article-body h3{line-height:1.25;color:#0f172a;margin:2em 0 .65em}.article-body h2{font-size:30px}.article-body h3{font-size:23px}.article-body a{color:#2563eb;text-decoration:underline}.article-body p{margin:1.15em 0}.article-body ul,.article-body ol{padding-left:1.5em}.article-body blockquote{margin:1.5em 0;padding:12px 20px;border-left:4px solid #93c5fd;background:#f8fafc}.article-body pre{overflow:auto;padding:18px;border-radius:10px;background:#0f172a;color:#f8fafc}.article-body code{font-family:ui-monospace,SFMono-Regular,monospace}.article-table-wrap{overflow:auto}.article-body table{border-collapse:collapse;width:100%;min-width:480px}.article-body th,.article-body td{border:1px solid #e2e8f0;padding:10px;text-align:left}.disclosure{padding:14px 18px;margin:28px 0;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;color:#475569;font-size:14px}footer{border-top:1px solid #e2e8f0;padding:28px 24px;text-align:center;color:#64748b;font-size:14px}@media(max-width:600px){main{padding:34px 20px 60px}body{font-size:16px}.top{padding:15px 20px}h1{font-size:36px}}</style>' +
+    '<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#172033;font:17px/1.75 Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.top{border-bottom:1px solid #e2e8f0;padding:18px max(22px,calc((100% - 900px)/2));display:flex;justify-content:space-between;align-items:center}.brand{font-size:22px;font-weight:800;color:#0f172a;text-decoration:none}.back{color:#2563eb;text-decoration:none;font-weight:650}main{max-width:820px;margin:0 auto;padding:52px 24px 80px}.eyebrow{font-size:13px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:#64748b}h1{font-size:clamp(34px,5vw,52px);line-height:1.12;letter-spacing:-.035em;margin:14px 0 18px;color:#0f172a}time{color:#64748b;font-size:14px}.hero-image{display:block;width:100%;max-height:440px;object-fit:cover;border-radius:16px;margin:28px 0 36px}.article-body{color:#334155}.article-body h2,.article-body h3{line-height:1.25;color:#0f172a;margin:2em 0 .65em}.article-body h2{font-size:30px}.article-body h3{font-size:23px}.article-body a{color:#2563eb;text-decoration:underline}.article-body p{margin:1.15em 0}.article-body ul,.article-body ol{padding-left:1.5em}.article-body blockquote{margin:1.5em 0;padding:12px 20px;border-left:4px solid #93c5fd;background:#f8fafc}.article-body pre{overflow:auto;padding:18px;border-radius:10px;background:#0f172a;color:#f8fafc}.article-body code{font-family:ui-monospace,SFMono-Regular,monospace}.article-table-wrap{overflow:auto}.article-body table{border-collapse:collapse;width:100%;min-width:480px}.article-body th,.article-body td{border:1px solid #e2e8f0;padding:10px;text-align:left}.disclosure{padding:14px 18px;margin:28px 0;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;color:#475569;font-size:14px}.sources{margin:42px 0 0;padding:22px 24px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px}.sources h2{font-size:22px;margin:0 0 12px}.sources ul{padding-left:20px;margin:0}.sources a{color:#2563eb;overflow-wrap:anywhere}.sources p{font-size:13px;color:#64748b;margin:14px 0 0}footer{border-top:1px solid #e2e8f0;padding:28px 24px;text-align:center;color:#64748b;font-size:14px}@media(max-width:600px){main{padding:34px 20px 60px}body{font-size:16px}.top{padding:15px 20px}h1{font-size:36px}}</style>' +
     '</head><body><header class="top"><a class="brand" href="/">Zevara</a><a class="back" href="/#articles">All articles</a></header>' +
     '<main><div class="eyebrow">' + escapeHtml(article.category || "Guide") + '</div><h1>' + escapeHtml(article.title) + '</h1>' +
-    dateMarkup + imageMarkup + disclosure + '<article class="article-body">' + body + '</article></main>' +
+    dateMarkup + imageMarkup + disclosure + '<article class="article-body">' + body + '</article>' + sourcesMarkup + '</main>' +
     '<footer>© ' + new Date().getFullYear() + ' Zevara · Independent SaaS research and comparisons</footer></body></html>';
 }
 
