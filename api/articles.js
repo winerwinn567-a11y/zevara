@@ -1,7 +1,7 @@
 const SUPABASE_URL = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
 const PUBLIC_KEY = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 const WEBHOOK_SECRET = process.env.ARTICLE_WEBHOOK_SECRET;
-const SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;\nconst { validatePublication } = require("../article-publication-gate.cjs");
 
 const LIST_FIELDS = "slug,title,excerpt,category,image_url,published_at,affiliate_disclosure,seo_title,seo_description";
 const DETAIL_FIELDS = LIST_FIELDS + ",content";
@@ -97,7 +97,7 @@ export default async function handler(req, res) {
       try { body = JSON.parse(body); } catch { body = null; }
     }
     const article = normalizeArticle(body || {});
-    if (!article) return sendJson(res, 400, { error: "A valid title, slug and article content are required." });
+    if (!article) return sendJson(res, 400, { error: "A valid title, slug and article content are required." });\n\n    if (article.status === "published") {\n      const gate = validatePublication(article);\n      if (!gate.allowed) {\n        return sendJson(res, 422, {\n          error: "Article is not approved for publication.",\n          publication_gate: "hold",\n          reasons: gate.reasons\n        });\n      }\n    }
 
     const url = new URL("/rest/v1/articles", SUPABASE_URL);
     url.searchParams.set("select", "id,slug,title,status,published_at");
