@@ -152,3 +152,8 @@ test("affiliate migration adds only approved tracked links to existing published
   assert.match(affiliateMigration, /DISCLOSURE_BEFORE_CONTENT/);
   assert.match(affiliateMigration, /2026-11-27/);
 });
+
+
+test("article publisher source contains no escaped newline artifacts", () => {
+  assert.doesNotMatch(api, /\\\\n/);
+});
