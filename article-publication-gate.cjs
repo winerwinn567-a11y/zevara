@@ -75,7 +75,7 @@ function validatePublication(article) {
   const declaredAffiliateUrls = new Set(affiliateLinks.map((value) => {
     try { return new URL(String(value)).href; } catch { return ""; }
   }));
-  const contentUrls = String(article.content || "").match(/https?:\\/\\/[^\\s<>)\\]]+/g) || [];
+  const contentUrls = String(article.content || "").match(/https?:\/\/[^\s<>)\]]+/g) || [];
   const likelyAffiliateUrls = contentUrls.filter((value) => {
     try {
       const url = new URL(value.replace(/[.,;:!?]+$/, ""));
