@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 
+// Keep route and HTML contract checks in the full regression suite.
 const root = path.join(__dirname, "..");
 const route = JSON.parse(fs.readFileSync(path.join(root, "vercel.json"), "utf8"));
 const handler = fs.readFileSync(path.join(root, "api", "article-page.js"), "utf8");
