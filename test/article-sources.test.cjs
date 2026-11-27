@@ -30,5 +30,6 @@ test("deduplicates valid HTTPS URLs and rejects malformed or non-HTTPS sources",
 test("detects an existing Markdown Sources section to avoid duplicating it", () => {
   assert.equal(hasInlineSourcesHeading("Article body\n\n## Sources\n- [Official pricing](https://example.com/pricing)"), true);
   assert.equal(hasInlineSourcesHeading("Article body\n\n### Sources and further reading\n- Link"), true);
+  assert.equal(hasInlineSourcesHeading("Article body\n\n## Official sources and further reading\n- Link"), true);
   assert.equal(hasInlineSourcesHeading("Article body\n\n## Source notes\n- Link"), false);
 });
