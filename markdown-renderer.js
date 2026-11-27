@@ -9,8 +9,16 @@
     })[char]);
   }
 
-  function renderInline(value) {
+  function renderInline(value, affiliateUrls) {
     let text = escapeHtml(value);
+    const makeLink = (href, label) => {
+      const normalizedHref = href.replace(/&amp;/g, "&");
+      let isAffiliate = false;
+      try { isAffiliate = affiliateUrls.has(new URL(normalizedHref).href); } catch {}
+      const visibleLabel = isAffiliate && !/\[Ad\]\s*$/i.test(label) ? label + " [Ad]" : label;
+      const rel = isAffiliate ? "nofollow sponsored noopener noreferrer" : "noopener noreferrer";
+      return '<a href="' + href + '" target="_blank" rel="' + rel + '">' + visibleLabel + "</a>";
+    };
     const code = [];
     text = text.replace(/`([^`]+)`/g, (_, body) => {
       const token = `\u0000CODE${code.length}\u0000`;
@@ -18,9 +26,9 @@
       return token;
     });
     text = text.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
-      '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+      (_, label, href) => makeLink(href, label));
     text = text.replace(/(^|[\s(])((?:https?):\/\/[^\s<]+)/g,
-      '$1<a href="$2" target="_blank" rel="noopener noreferrer">$2</a>');
+      (_, prefix, href) => prefix + makeLink(href, href));
     text = text.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
     text = text.replace(/~~(.+?)~~/g, "<del>$1</del>");
     text = text.replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, "$1<em>$2</em>");
@@ -36,7 +44,15 @@
     return line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((cell) => cell.trim());
   }
 
-  function renderMarkdown(markdown) {
+  function renderMarkdown(markdown, options) {
+    const affiliateUrls = new Set();
+    const declaredAffiliateUrls = Array.isArray(options?.affiliateUrls) ? options.affiliateUrls : [];
+    declaredAffiliateUrls.forEach((value) => {
+      try {
+        const url = new URL(String(value || ""));
+        if (url.protocol === "https:") affiliateUrls.add(url.href);
+      } catch {}
+    });
     const lines = String(markdown || "").replace(/\r\n?/g, "\n").split("\n");
     const output = [];
     let i = 0;
@@ -62,9 +78,9 @@
         const rows = [];
         while (i < lines.length && lines[i].includes("|") && lines[i].trim()) rows.push(splitTableRow(lines[i++]));
         output.push('<div class="article-table-wrap"><table><thead><tr>' +
-          headers.map((cell) => `<th>${renderInline(cell)}</th>`).join("") +
+          headers.map((cell) => `<th>${renderInline(cell, affiliateUrls)}</th>`).join("") +
           "</tr></thead><tbody>" +
-          rows.map((row) => "<tr>" + headers.map((_, index) => `<td>${renderInline(row[index] || "")}</td>`).join("") + "</tr>").join("") +
+          rows.map((row) => "<tr>" + headers.map((_, index) => `<td>${renderInline(row[index] || "", affiliateUrls)}</td>`).join("") + "</tr>").join("") +
           "</tbody></table></div>");
         continue;
       }
@@ -72,7 +88,7 @@
       const heading = line.match(/^\s*(#{1,6})\s+(.+?)\s*#*\s*$/);
       if (heading) {
         const level = heading[1].length;
-        output.push(`<h${level}>${renderInline(heading[2])}</h${level}>`);
+        output.push(`<h${level}>${renderInline(heading[2], affiliateUrls)}</h${level}>`);
         i += 1;
         continue;
       }
@@ -86,7 +102,7 @@
       if (/^\s*>/.test(line)) {
         const quote = [];
         while (i < lines.length && /^\s*>/.test(lines[i])) quote.push(lines[i++].replace(/^\s*>\s?/, ""));
-        output.push(`<blockquote><p>${renderInline(quote.join(" "))}</p></blockquote>`);
+        output.push(`<blockquote><p>${renderInline(quote.join(" "), affiliateUrls)}</p></blockquote>`);
         continue;
       }
 
@@ -100,7 +116,7 @@
         while (i < lines.length) {
           const match = lines[i].match(pattern);
           if (!match) break;
-          items.push(`<li>${renderInline(match[1])}</li>`);
+          items.push(`<li>${renderInline(match[1], affiliateUrls)}</li>`);
           i += 1;
         }
         output.push(`<${tag}>${items.join("")}</${tag}>`);
@@ -114,7 +130,7 @@
         paragraph.push(lines[i]);
         i += 1;
       }
-      if (paragraph.length) output.push(`<p>${renderInline(paragraph.join(" "))}</p>`);
+      if (paragraph.length) output.push(`<p>${renderInline(paragraph.join(" "), affiliateUrls)}</p>`);
     }
 
     return output.join("\n");
