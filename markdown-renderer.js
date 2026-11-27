@@ -9,13 +9,26 @@
     })[char]);
   }
 
+  function isLikelyAffiliateUrl(value) {
+    try {
+      const url = new URL(String(value || "").replace(/&amp;/g, "&"));
+      if (url.protocol !== "https:") return false;
+      const host = url.hostname.toLowerCase();
+      if (host === "try.activecampaign.com" || host === "try.getresponsetoday.com") return true;
+      return host === "systeme.io" && url.searchParams.has("sa");
+    } catch {
+      return false;
+    }
+  }
+
   function renderInline(value, affiliateUrls) {
     let text = escapeHtml(value);
     const makeLink = (href, label) => {
       const normalizedHref = href.replace(/&amp;/g, "&");
       let isAffiliate = false;
       try { isAffiliate = affiliateUrls.has(new URL(normalizedHref).href); } catch {}
-      const visibleLabel = isAffiliate && !/\[Ad\]\s*$/i.test(label) ? label + " [Ad]" : label;
+      isAffiliate = isAffiliate || isLikelyAffiliateUrl(normalizedHref);
+      const visibleLabel = isAffiliate && !/\\[Ad\\]\\s*$/i.test(label) ? label + " [Ad]" : label;
       const rel = isAffiliate ? "nofollow sponsored noopener noreferrer" : "noopener noreferrer";
       return '<a href="' + href + '" target="_blank" rel="' + rel + '">' + visibleLabel + "</a>";
     };
