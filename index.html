@@ -873,7 +873,7 @@ document.addEventListener('DOMContentLoaded', function(){
   </noscript>
   <div id="hybrid-home" aria-label="Zevara editorial homepage">
   <div class="hybrid-utility"><span>⚡ Smarter Tools. Better Decisions.</span><nav><a href="#newsletter">Newsletter</a><a href="mailto:hello@zevara.app">Contact</a><span>◎ EN⌄</span></nav></div>
-  <header class="hybrid-nav"><a class="hybrid-brand" href="#hybrid-home"><span class="hybrid-mark">Z</span><span><strong>Zevara</strong><small>Better Tools. Better Decisions.</small></span></a><nav class="hybrid-links" aria-label="Primary navigation"><a class="active" href="#hybrid-home">Home</a><a href="#browse">Discover <span aria-hidden="true">⌄</span></a><a href="#articles">SaaS Reviews <span aria-hidden="true">⌄</span></a><a href="#compare">Comparisons <span aria-hidden="true">⌄</span></a><a href="#alternatives">Alternatives <span aria-hidden="true">⌄</span></a><a href="#browse">Tools <span aria-hidden="true">⌄</span></a><a href="#articles">Guides <span aria-hidden="true">⌄</span></a><a href="#how-it-works">Zevara <span aria-hidden="true">⌄</span></a><details class="hybrid-more"><summary>More <span aria-hidden="true">⌄</span></summary><div class="hybrid-more-menu"><a href="#decision-os">Decision OS &amp; Saved Stacks</a><a href="#pricing">Pricing</a><a href="#zevara-score">Zevara Score</a><a href="#about">About Zevara</a><a href="#newsletter">Newsletter</a><a href="#activecampaign">ActiveCampaign</a></div></details></nav><div class="hybrid-actions"><label class="hybrid-search"><span>⌕</span><input aria-label="Search SaaS tools" placeholder="Search 51 SaaS tools..." /></label><a class="hybrid-chat-link" href="#zevara-chat-sparkle">AI Chatbot</a><button type="button" data-hybrid-quiz>✦ Tool Matcher</button></div></header>
+  <header class="hybrid-nav"><a class="hybrid-brand" href="#hybrid-home"><span class="hybrid-mark">Z</span><span><strong>Zevara</strong><small>Better Tools. Better Decisions.</small></span></a><nav class="hybrid-links" aria-label="Primary navigation"><a class="active" href="#hybrid-home">Home</a><a href="#discover">Discover</a><a href="#articles">SaaS Reviews</a><a href="#articles">Guides</a><details class="hybrid-more hybrid-tools-menu"><summary>Tools <span aria-hidden="true">⌄</span></summary><div class="hybrid-more-menu"><a href="#browse">Browse SaaS Tools</a><a href="#compare">Compare Tools</a><a href="#quiz">Tool Matcher</a><a href="#alternatives">Find Alternatives</a><a href="#decision-os">Decision OS &amp; Saved Stacks</a><a href="#zevara-score">Zevara Score</a></div></details><details class="hybrid-more hybrid-zevara-menu"><summary>Zevara <span aria-hidden="true">⌄</span></summary><div class="hybrid-more-menu"><a href="#how-it-works">How Zevara Works</a><a href="#pricing">Pricing</a><a href="#about">About Zevara</a></div></details><details class="hybrid-more"><summary>More <span aria-hidden="true">⌄</span></summary><div class="hybrid-more-menu"><a href="#newsletter">Newsletter</a><a href="#activecampaign">ActiveCampaign</a><a href="#modal-methodology">Methodology</a><a href="#modal-privacy">Privacy Policy</a><a href="#modal-terms">Terms of Service</a><a href="#modal-disclosure">Affiliate Disclosure</a></div></details></nav><div class="hybrid-actions"><label class="hybrid-search"><span>⌕</span><input aria-label="Search SaaS tools" placeholder="Search 51 SaaS tools..." /></label><a class="hybrid-chat-link" href="#zevara-chat-sparkle">AI Chatbot</a><button type="button" data-hybrid-quiz>✦ Tool Matcher</button></div></header>
   <main>
     <section class="hybrid-hero" id="discover"><article class="hybrid-hero-copy"><span class="hybrid-kicker">FEATURED ARTICLE</span><h1>Find the Perfect<br>SaaS Tool for Your <em>Business</em></h1><p>In-depth reviews, honest comparisons, and expert recommendations — all in one place.</p><a href="#articles" class="hybrid-primary">Explore Reviews →</a><div class="hybrid-meta"><span>▣ Oct 31, 2026</span><span>◷ 8 min read</span></div></article><div class="hybrid-hero-photo" role="img" aria-label="Laptop on a modern workspace"></div><div class="hybrid-slider">‹ <b>1 / 5</b> • • • ›</div></section>
     <aside class="hybrid-score"><div class="score-title">↗ Zevara Score™</div><div class="score-number">Pending <small>review</small></div><strong class="score-pill">Evidence-led</strong><p>Tool scores require traceable ratings, pricing, feature checks, and source records.</p><ul><li>Real user reviews</li><li>Updated pricing</li><li>Independent analysis</li></ul><a href="#about">About Zevara Score →</a><blockquote>“Your trusted guide in the SaaS world.”<small>— Zevara Team</small></blockquote></aside>
@@ -4304,7 +4304,30 @@ document.addEventListener('DOMContentLoaded',function(){
     slot.className='hybrid-legacy-slot';
     slot.setAttribute('aria-live','polite');
     slot.style.cssText='display:none;width:100%;box-sizing:border-box;';
-    hybridMain.appendChild(slot);
+    hybridMain.insertBefore(slot,hybridMain.firstChild);
+  }
+  // Keep the Hybrid header/footer visible; selected legacy features replace
+  // the homepage content viewport instead of appearing beneath the homepage.
+  var hybridContentState=null;
+  function setHybridContentView(showLegacy){
+    if(showLegacy){
+      if(!hybridContentState){
+        hybridContentState=Array.from(hybridMain.children).filter(function(child){return child!==slot;}).map(function(child){
+          return {node:child,style:child.getAttribute('style'),hidden:child.hasAttribute('hidden')};
+        });
+      }
+      hybridContentState.forEach(function(item){item.node.hidden=true;item.node.style.display='none';});
+      slot.style.display='block';
+    }else{
+      if(hybridContentState){
+        hybridContentState.forEach(function(item){
+          if(item.style===null)item.node.removeAttribute('style');else item.node.setAttribute('style',item.style);
+          if(item.hidden)item.node.setAttribute('hidden','');else item.node.removeAttribute('hidden');
+        });
+        hybridContentState=null;
+      }
+      slot.style.display='none';
+    }
   }
 
   // Preserve each legacy tool card's design while restoring touch-swipe browsing on phones.
@@ -4340,6 +4363,7 @@ document.addEventListener('DOMContentLoaded',function(){
   function showHome(){
     document.body.classList.remove('hybrid-decision-open','hybrid-legacy-open');
     restoreMountedPage();
+    setHybridContentView(false);
     legacy.style.display='block';
     legacy.querySelectorAll(':scope > *').forEach(function(child){child.style.display=child===home?'block':'';});
     home.hidden=false;home.removeAttribute('hidden');home.style.display='block';
@@ -4364,7 +4388,7 @@ document.addEventListener('DOMContentLoaded',function(){
     document.body.classList.add('hybrid-legacy-open');
     home.hidden=false;home.removeAttribute('hidden');home.style.display='block';
     legacy.style.display='block';
-    slot.style.display='block';
+    setHybridContentView(true);
     page.hidden=false;
     page.style.display='block';
     var back=document.createElement('button');
