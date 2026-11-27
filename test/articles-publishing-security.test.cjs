@@ -134,5 +134,5 @@ test("privacy notice does not present a fake analytics-cookie consent choice", (
   assert.match(siteHtml, /Got it/);
   assert.doesNotMatch(siteHtml, /Accept All/);
   assert.doesNotMatch(siteHtml, /Essential Only/);
-  assert.match(siteHtml, /Australia.*ACCC|ACCC.*Australia/);
+  assert.ok(siteHtml.includes("Australia ACCC"));
 });
