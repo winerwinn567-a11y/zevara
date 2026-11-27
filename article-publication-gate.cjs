@@ -72,6 +72,29 @@ function validatePublication(article) {
   if (affiliateLinks.some((url) => !isHttpsUrl(url))) {
     reasons.push("Every declared affiliate URL must use HTTPS.");
   }
+  const declaredAffiliateUrls = new Set(affiliateLinks.map((value) => {
+    try { return new URL(String(value)).href; } catch { return ""; }
+  }));
+  const contentUrls = String(article.content || "").match(/https?:\\/\\/[^\\s<>)\\]]+/g) || [];
+  const likelyAffiliateUrls = contentUrls.filter((value) => {
+    try {
+      const url = new URL(value.replace(/[.,;:!?]+$/, ""));
+      const host = url.hostname.toLowerCase();
+      return url.protocol === "https:" && (
+        host === "try.activecampaign.com" ||
+        host === "try.getresponsetoday.com" ||
+        (host === "systeme.io" && url.searchParams.has("sa"))
+      );
+    } catch {
+      return false;
+    }
+  });
+  if (likelyAffiliateUrls.some((value) => {
+    try { return !declaredAffiliateUrls.has(new URL(value.replace(/[.,;:!?]+$/, "")).href); }
+    catch { return true; }
+  })) {
+    reasons.push("Every known affiliate/referral URL in the article must be declared in metadata.affiliate_links.");
+  }
   if (affiliateLinks.length > 0 && article.affiliate_disclosure !== true) {
     reasons.push("Affiliate disclosure must be enabled when affiliate links are present.");
   }
