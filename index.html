@@ -4205,17 +4205,16 @@ document.addEventListener('DOMContentLoaded',function(){
     if(document.getElementById('zevara-articles-app'))return document.getElementById('zevara-articles-app');
     const host=document.createElement('section'); host.id='zevara-articles-app'; host.className='hybrid-articles-view'; host.hidden=true;
     host.innerHTML='<div class="hybrid-articles-head"><div><span class="hybrid-kicker">ZEVARA JOURNAL</span><h2>Guides for better tool decisions</h2><p>Articles published from the verified Zevara catalog.</p></div><a href="#hybrid-home">Back to Home</a></div><div class="hybrid-articles-status" role="status">Loading published articles…</div><div class="hybrid-articles-grid"></div>';
-    const home=document.getElementById('hybrid-home'); (home?.parentElement||document.body).appendChild(host); return host;
+    const home=document.getElementById('hybrid-home'); const slot=document.getElementById('hybrid-legacy-slot')||home?.querySelector('main')||home?.parentElement||document.body; slot.appendChild(host); return host;
   }
   async function loadArticles(){
     if(articleLoadInProgress)return;
     articleLoadInProgress=true;
     try{
-    const host=mountArticles(), status=host.querySelector('.hybrid-articles-status'), grid=host.querySelector('.hybrid-articles-grid'), main=document.getElementById('main-content');
-    document.body.classList.add('hybrid-legacy-open');
-    if(main)main.querySelectorAll(':scope > *').forEach((node)=>{node.style.display=node===host?'block':'none';});
+    const host=mountArticles(), status=host.querySelector('.hybrid-articles-status'), grid=host.querySelector('.hybrid-articles-grid'), slot=document.getElementById('hybrid-legacy-slot');
+    if(slot)slot.style.display='block';
+    document.getElementById('hybrid-home')?.removeAttribute('hidden');
     host.hidden=false;
-    document.getElementById('hybrid-home')?.setAttribute('hidden','');
 
     // Keep the original Zevara editorial cards visible in the Hybrid Guides view.
     // The legacy section remains the source; clones avoid deleting or restyling it.
@@ -4255,7 +4254,7 @@ document.addEventListener('DOMContentLoaded',function(){
     schema.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Article','headline':article.title,'description':description,'image':article.image_url?[article.image_url]:undefined,'datePublished':article.published_at||undefined,'mainEntityOfPage':canonical,'publisher':{'@type':'Organization','name':'Zevara'}});
   }
   async function loadArticle(slug){
-    const host=mountArticles(), main=document.getElementById('main-content'); document.body.classList.add('hybrid-legacy-open'); if(main)main.querySelectorAll(':scope > *').forEach((node)=>{node.style.display=node===host?'block':'none';}); host.hidden=false; document.getElementById('hybrid-home')?.setAttribute('hidden',''); const status=host.querySelector('.hybrid-articles-status'), grid=host.querySelector('.hybrid-articles-grid');
+    const host=mountArticles(), slot=document.getElementById('hybrid-legacy-slot'); if(slot)slot.style.display='block'; document.getElementById('hybrid-home')?.removeAttribute('hidden'); host.hidden=false; const status=host.querySelector('.hybrid-articles-status'), grid=host.querySelector('.hybrid-articles-grid');
     try{const response=await fetch('/api/articles?slug='+encodeURIComponent(slug)); if(!response.ok)throw new Error('unavailable'); const article=(await response.json()).articles?.[0]; if(!article)throw new Error('missing'); setArticleMetadata(article); status.textContent=''; const safeBody=window.zevaraRenderMarkdown?window.zevaraRenderMarkdown(article.content):escapeHtml(article.content).replace(/\n/g,'<br>');
       const hero=article.image_url?'<img class="hybrid-article-hero" src="'+escapeHtml(article.image_url)+'" alt="'+escapeHtml(article.title)+'" loading="lazy">':'';
       grid.innerHTML='<article class="hybrid-article-detail"><a href="/#articles">← All articles</a><span>'+escapeHtml(article.category||'Guide')+'</span><h1>'+escapeHtml(article.title)+'</h1><small>'+formatDate(article.published_at)+'</small>'+hero+'<div class="hybrid-article-content">'+safeBody+'</div>'+(article.affiliate_disclosure?'<p class="hybrid-disclosure">This article may contain affiliate links. Recommendations are editorially independent.</p>':'')+'</article>';}
@@ -4337,7 +4336,7 @@ document.addEventListener('DOMContentLoaded',function(){
     legacy.querySelectorAll(':scope > *').forEach(function(child){child.style.display=child===home?'block':'';});
     home.hidden=false;home.removeAttribute('hidden');home.style.display='block';
     var articleView=document.getElementById('zevara-articles-app');
-    if(articleView)articleView.hidden=true;
+    if(articleView){articleView.hidden=true;slot.style.display='none';}
     home.scrollIntoView({behavior:'smooth',block:'start'});
   }
 
