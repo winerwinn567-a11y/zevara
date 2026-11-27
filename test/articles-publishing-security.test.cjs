@@ -143,13 +143,16 @@ const affiliateMigration = fs.readFileSync(
   "utf8"
 );
 
-test("affiliate migration adds only approved tracked links to existing published articles", () => {
-  assert.match(affiliateMigration, /a\.status = 'published'/);
+test("affiliate migration only annotates existing referral links and never appends CTAs", () => {
+  assert.match(affiliateMigration, /a\\.status = 'published'/);
   assert.match(affiliateMigration, /'affiliate_links'/);
-  assert.match(affiliateMigration, /try\.getresponsetoday\.com/);
-  assert.match(affiliateMigration, /try\.activecampaign\.com/);
-  assert.match(affiliateMigration, /REL_SPONSORED/);
-  assert.match(affiliateMigration, /DISCLOSURE_BEFORE_CONTENT/);
+  assert.match(affiliateMigration, /try\\.getresponsetoday\\.com/);
+  assert.match(affiliateMigration, /try\\.activecampaign\\.com/);
+  assert.match(affiliateMigration, /PENDING_FINAL_AFFILIATE_QA/);
+  assert.match(affiliateMigration, /'affiliate_links_verified', false/);
+  assert.match(affiliateMigration, /position\\(link\\.value/);
+  assert.doesNotMatch(affiliateMigration, /set content =/i);
+  assert.doesNotMatch(affiliateMigration, /concat\\(rtrim/i);
   assert.match(affiliateMigration, /2026-11-27/);
 });
 
