@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 
+// Regression coverage includes the publication gate, affiliate URL declaration, and non-invasive metadata migration.
 const api = fs.readFileSync(path.join(__dirname, "..", "api", "articles.js"), "utf8");
 
 test("article writes require a private Supabase service-role key", () => {
