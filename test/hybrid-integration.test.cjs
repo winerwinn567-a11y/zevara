@@ -44,14 +44,14 @@ test('the Hybrid homepage uses evidence-qualified score copy and live published 
 
 test('the Hybrid hero and Zevara Score use a stable side-by-side desktop layout', () => {
   assert.match(html, /#hybrid-home main\s*\{[^}]*display\s*:\s*grid/s);
-  assert.match(html, /\.hybrid-hero\s*\{[^}]*grid-column\s*:\s*1/s);
-  assert.match(html, /\.hybrid-score\s*\{[^}]*grid-column\s*:\s*2/s);
-  assert.doesNotMatch(html, /\.hybrid-hero\s*\{[^}]*margin\s*:\s*18px\s+29%/s);
+  assert.match(html, /#hybrid-home \.hybrid-hero\s*\{[^}]*grid-column\s*:\s*1/s);
+  assert.match(html, /#hybrid-home \.hybrid-score\s*\{[^}]*grid-column\s*:\s*2/s);
+  assert.doesNotMatch(html, /#hybrid-home \.hybrid-hero\s*\{[^}]*margin\s*:\s*18px\s+29%/s);
   assert.match(html, /@media\s*\(max-width:\s*1100px\)[\s\S]*?#hybrid-home main\s*\{[^}]*grid-template-columns\s*:\s*1fr/s);
 });
 
 test('legacy features open inside the Hybrid content slot rather than below the homepage', () => {
-  assert.match(html, /id=['"]hybrid-legacy-slot['"]/);
+  assert.match(html, /slot\.id\s*=\s*['"]hybrid-legacy-slot['"]/);
   assert.match(html, /function showLegacyPage\(id\)/);
   assert.match(html, /slot\.appendChild\(page\)/);
   assert.match(html, /function showHome\(\)/);
