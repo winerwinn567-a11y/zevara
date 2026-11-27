@@ -1,7 +1,7 @@
 const SUPABASE_URL = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
 const PUBLIC_KEY = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 const renderMarkdown = require("../markdown-renderer.js");
-const { parseSourceUrls } = require("../lib/article-sources.js");
+const { parseSourceUrls, hasInlineSourcesHeading } = require("../lib/article-sources.js");
 
 const SITE_URL = "https://zevara-nine.vercel.app";
 
@@ -50,7 +50,7 @@ function renderArticlePage(article) {
   const schemaJson = JSON.stringify(articleSchema).replace(/</g, "\\u003c");
   const affiliateLinks = Array.isArray(article.metadata?.affiliate_links) ? article.metadata.affiliate_links : [];
   const sourceUrls = parseSourceUrls(article.source_url);
-  const hasInlineSources = /(^|\\r?\\n)#{1,3}\\s+sources(?:\\s|$)/i.test(String(article.content || ""));
+  const hasInlineSources = hasInlineSourcesHeading(article.content);
   const sourcesMarkup = !hasInlineSources && sourceUrls.length
     ? '<aside class="sources"><h2>Sources and further reading</h2><ul>' + sourceUrls.map((source) => {
         const url = new URL(source);
