@@ -155,5 +155,5 @@ test("affiliate migration adds only approved tracked links to existing published
 
 
 test("article publisher source contains no escaped newline artifacts", () => {
-  assert.doesNotMatch(api, /\\\\n/);
+  assert.equal(api.includes(String.fromCharCode(92) + "n"), false);
 });
