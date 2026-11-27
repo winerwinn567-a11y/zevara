@@ -32,7 +32,7 @@ function renderArticlePage(article) {
   const canonical = SITE_URL + "/article/" + slug;
   const title = article.seo_title || article.title + " | Zevara";
   const description = String(article.seo_description || article.excerpt || article.title).slice(0, 300);
-  const image = safeImageUrl(article.image_url);
+  const image = safeImageUrl(article.image_url) || (SITE_URL + "/api/article-cover?slug=" + encodeURIComponent(article.slug));
   const publishedAt = article.published_at && !Number.isNaN(Date.parse(article.published_at))
     ? new Date(article.published_at).toISOString()
     : "";

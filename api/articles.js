@@ -3,6 +3,7 @@ const PUBLIC_KEY = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBL
 const WEBHOOK_SECRET = process.env.ARTICLE_WEBHOOK_SECRET;
 const SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
+const SITE_URL = "https://zevara-nine.vercel.app";
 const LIST_FIELDS = "slug,title,excerpt,category,image_url,published_at,affiliate_disclosure,seo_title,seo_description";
 const DETAIL_FIELDS = LIST_FIELDS + ",content";
 
@@ -77,7 +78,7 @@ export default async function handler(req, res) {
       });
       const rows = await response.json();
       if (!response.ok) return sendJson(res, response.status, { error: "Could not load published articles." });
-      return sendJson(res, 200, { articles: Array.isArray(rows) ? rows : [] });
+      return sendJson(res, 200, { articles: Array.isArray(rows) ? rows.map((row) => ({ ...row, image_url: cleanString(row?.image_url, 2000) || (SITE_URL + "/api/article-cover?slug=" + encodeURIComponent(row.slug)) })) : [] });
     } catch {
       return sendJson(res, 502, { error: "Article storage is temporarily unavailable." });
     }
