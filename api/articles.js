@@ -64,7 +64,7 @@ export default async function handler(req, res) {
     url.searchParams.set("select", slug ? DETAIL_FIELDS : LIST_FIELDS);
     url.searchParams.set("status", "eq.published");
     url.searchParams.set("order", "published_at.desc");
-    url.searchParams.set("limit", slug ? "1" : "60");
+    url.searchParams.set("limit", slug ? "1" : "200");
     if (slug) url.searchParams.set("slug", "eq." + slug);
 
     try {
