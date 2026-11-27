@@ -136,3 +136,19 @@ test("privacy notice does not present a fake analytics-cookie consent choice", (
   assert.doesNotMatch(siteHtml, /Essential Only/);
   assert.ok(siteHtml.includes("Australia ACCC"));
 });
+
+
+const affiliateMigration = fs.readFileSync(
+  path.join(__dirname, "..", "supabase", "migrations", "20261127000001_add_verified_affiliate_ctas.sql"),
+  "utf8"
+);
+
+test("affiliate migration adds only approved tracked links to existing published articles", () => {
+  assert.match(affiliateMigration, /a\.status = 'published'/);
+  assert.match(affiliateMigration, /'affiliate_links'/);
+  assert.match(affiliateMigration, /try\.getresponsetoday\.com/);
+  assert.match(affiliateMigration, /try\.activecampaign\.com/);
+  assert.match(affiliateMigration, /REL_SPONSORED/);
+  assert.match(affiliateMigration, /DISCLOSURE_BEFORE_CONTENT/);
+  assert.match(affiliateMigration, /2026-11-27/);
+});
