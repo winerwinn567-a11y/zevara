@@ -18,7 +18,6 @@ test('the mobile category strip is swipe-scrollable without changing its visual 
   assert.match(html, /#hybrid-home \.hybrid-categories\s*\{[^}]*overflow-x\s*:\s*auto/s);
 });
 
-
 test('legacy feature pages retain their original colors and component styling', () => {
   assert.doesNotMatch(html, /body\.hybrid-legacy-open #main-content>section:not\(#hybrid-home\)\s*\{[^}]*background\s*:/s);
   assert.doesNotMatch(html, /body\.hybrid-legacy-open #main-content>section:not\(#hybrid-home\) h[1-3][^{]*\{[^}]*color\s*:/s);
@@ -26,7 +25,7 @@ test('legacy feature pages retain their original colors and component styling', 
 });
 
 test('the Hybrid homepage keeps the original Manus navigation order and removes the extra More/Chatbot nav items', () => {
-  const nav = html.match(/<nav class="hybrid-links" aria-label="Primary navigation">([\\s\\S]*?)<\\/nav>/)?.[1] || '';
+  const nav = html.match(/<nav class="hybrid-links" aria-label="Primary navigation">([\s\S]*?)<\/nav>/)?.[1] || '';
   const anchors = ['<a class="active" href="#hybrid-home">Home', '<a href="#browse">Discover', '<a href="#articles">SaaS Reviews', '<summary>Comparisons', '<summary>Alternatives', '<a href="#articles">Guides'];
   const positions = anchors.map(token => nav.indexOf(token));
   assert.ok(positions.every(position => position >= 0), 'missing a primary navigation item');
@@ -39,6 +38,6 @@ test('the Hybrid homepage uses evidence-qualified score copy and live published 
   const home = html.slice(html.indexOf('<div id="hybrid-home"'), html.indexOf('<!-- LEGACY DECISION OS'));
   assert.match(home, /Evidence-led/);
   assert.match(home, /Pending/);
-  assert.doesNotMatch(home, /9\\.6\\s*<small>\\/10/);
+  assert.doesNotMatch(home, /9\.6\s*<small>\/10/);
   assert.match(home, /hybrid-latest-articles/);
 });
