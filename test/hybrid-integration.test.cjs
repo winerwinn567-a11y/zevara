@@ -234,3 +234,14 @@ test('every Legacy vendor has a five-source verification record and methodology 
   assert.equal(checks['systeme-io'].productHunt.status, 'not_found');
   assert.match(checks['systeme-io'].trustRadius.note, /\$27\/month/);
 });
+
+
+test('privacy and storage notices reflect the actual Vercel Analytics, localStorage, and newsletter setup', () => {
+  assert.match(html, /Vercel Web Analytics uses cookieless, aggregated page-view measurement/);
+  assert.doesNotMatch(html, /Analytics cookies require your consent|Accept All|Essential Only/);
+  assert.match(html, /Vercel says its analytics does not use cookies/);
+  assert.match(html, /request-derived visitor hash that is discarded after 24 hours/);
+  assert.match(html, /Saved Stacks and certain site preferences are stored in browser localStorage/);
+  assert.match(html, /newsletter signup is currently disconnected/);
+  assert.match(html, /Email addresses entered in the form are not transmitted or saved/);
+});
