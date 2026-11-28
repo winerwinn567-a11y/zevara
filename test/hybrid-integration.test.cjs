@@ -131,3 +131,16 @@ test('affiliate disclosure and FAQ structured data identify every affiliate vend
     assert.ok(faq.includes(name), 'structured FAQ disclosure omits ' + name);
   }
 });
+
+
+test('affiliate disclosure distinguishes target-market advertising rules from email-marketing laws', () => {
+  const start = html.indexOf('id="modal-disclosure"');
+  const end = html.indexOf('id="modal-privacy"', start);
+  const disclosure = html.slice(start, end);
+  assert.match(disclosure, /FTC Endorsement Guides/);
+  assert.match(disclosure, /UK CAP Code \/ ASA/);
+  assert.match(disclosure, /Competition Act \/ Competition Bureau/);
+  assert.match(disclosure, /Australian Consumer Law/);
+  assert.match(disclosure, /Email-marketing rules such as CASL are handled separately/);
+  assert.doesNotMatch(disclosure, /🇯🇵 #PR JFTC/);
+});
