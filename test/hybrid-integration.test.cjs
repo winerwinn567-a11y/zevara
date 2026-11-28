@@ -180,3 +180,13 @@ test('Legacy affiliate links are qualified for search and external new-tab links
   assert.match(html, /alt\.affiliate \? ' sponsored' : ''\) \+ ' noopener noreferrer"/);
   assert.match(html, /rel="nofollow sponsored noopener"/);
 });
+
+
+test('newsletter copy does not imply the disabled signup is collecting emails or sending mail', () => {
+  assert.match(html, /Newsletter is not connected yet; email is not saved/);
+  assert.doesNotMatch(html, /No spam\. Unsubscribe anytime/);
+  assert.match(html, /US CAN-SPAM/);
+  assert.match(html, /Canada CASL/);
+  assert.match(html, /UK PECR/);
+  assert.match(html, /Australia’s Spam Act 2003/);
+});
