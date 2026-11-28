@@ -232,7 +232,10 @@ test('every Legacy vendor has a five-source verification record and methodology 
   assert.match(html, /245\/255 checks verified/);
   assert.match(html, /245 verified · 10 not found · 0 needs review/);
   assert.equal(checks['systeme-io'].productHunt.status, 'not_found');
-  assert.match(checks['systeme-io'].trustRadius.note, /\$27\/month/);\n  assert.equal(checks.intercom.g2.status, 'not_found');\n  assert.equal(checks.intercom.trustRadius.status, 'verified');\n  assert.equal(Object.values(checks).flatMap(sources => Object.values(sources)).filter(source => source.status === 'needs_review').length, 0);
+  assert.match(checks['systeme-io'].trustRadius.note, /\$27\/month/);
+  assert.equal(checks.intercom.g2.status, 'not_found');
+  assert.equal(checks.intercom.trustRadius.status, 'verified');
+  assert.equal(Object.values(checks).flatMap(sources => Object.values(sources)).filter(source => source.status === 'needs_review').length, 0);
 });
 
 
