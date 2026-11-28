@@ -77,7 +77,7 @@ Audit target: the Vercel production alias zevara-nine.vercel.app, resolved to th
 - Privacy Policy currently names hello@zevara.com; the footer contact uses hello@zevara.app. The correct public contact must be confirmed and made consistent.
 - The Privacy Policy does not yet identify the legal operator/controller or fully document purposes, lawful bases, categories, retention, recipients/processors, transfers, rights by jurisdiction, and complaint routes. Do not invent the operator's legal name or address.
 - The cookie notice offers “Accept All” and “Essential Only” and stores a choice in local storage, but there is no clearly visible preference/reopen control after dismissal. Review this against current UK PECR requirements for control and withdrawal. The site currently loads Vercel Web Analytics; Vercel describes its analytics as using a request-derived hash rather than cookies, so the notice should describe the actual technology accurately.
-- Terms and Methodology contain claims about monthly pricing verification and source-check counts. Keep them only while evidence and update logs support them.
+- Unsupported fixed monthly/quarterly update promises in the FAQ, Terms, and Methodology were removed in PR #12; listing-level last-checked timestamps still need to be added so freshness can be audited.
 
 ### Current disposition
 
