@@ -228,11 +228,11 @@ test('every Legacy vendor has a five-source verification record and methodology 
   for (const sources of Object.values(checks)) {
     for (const source of Object.values(sources)) counts[source.status] = (counts[source.status] || 0) + 1;
   }
-  assert.deepEqual(counts, { verified: 239, not_found: 9, needs_review: 7 });
-  assert.match(html, /239\/255 checks verified/);
-  assert.match(html, /239 verified · 9 not found · 7 needs review/);
+  assert.deepEqual(counts, { verified: 245, not_found: 10 });
+  assert.match(html, /245\/255 checks verified/);
+  assert.match(html, /245 verified · 10 not found · 0 needs review/);
   assert.equal(checks['systeme-io'].productHunt.status, 'not_found');
-  assert.match(checks['systeme-io'].trustRadius.note, /\$27\/month/);
+  assert.match(checks['systeme-io'].trustRadius.note, /\$27\/month/);\n  assert.equal(checks.intercom.g2.status, 'not_found');\n  assert.equal(checks.intercom.trustRadius.status, 'verified');\n  assert.equal(Object.values(checks).flatMap(sources => Object.values(sources)).filter(source => source.status === 'needs_review').length, 0);
 });
 
 
