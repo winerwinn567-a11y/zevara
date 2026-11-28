@@ -190,3 +190,47 @@ test('newsletter copy does not imply the disabled signup is collecting emails or
   assert.match(html, /UK PECR/);
   assert.match(html, /Australia’s Spam Act 2003/);
 });
+
+
+function extractJsonObjectAfter(marker) {
+  const markerIndex = html.indexOf(marker);
+  assert.ok(markerIndex >= 0, 'missing object declaration: ' + marker);
+  const start = html.indexOf('{', markerIndex + marker.length);
+  assert.ok(start >= 0, 'missing object after ' + marker);
+  let depth = 0;
+  let inString = false;
+  let escaped = false;
+  for (let index = start; index < html.length; index += 1) {
+    const character = html[index];
+    if (inString) {
+      if (escaped) escaped = false;
+      else if (character.charCodeAt(0) === 92) escaped = true;
+      else if (character === '"') inString = false;
+      continue;
+    }
+    if (character === '"') inString = true;
+    else if (character === '{') depth += 1;
+    else if (character === '}') {
+      depth -= 1;
+      if (depth === 0) return JSON.parse(html.slice(start, index + 1));
+    }
+  }
+  assert.fail('unterminated JSON object after ' + marker);
+}
+
+test('every Legacy vendor has a five-source verification record and methodology counts match', () => {
+  const checks = extractJsonObjectAfter('VERIFIED_SOURCE_CHECKS =');
+  assert.equal(Object.keys(checks).length, 51, 'all Legacy vendors must have a source-check record');
+  for (const [vendor, sources] of Object.entries(checks)) {
+    assert.equal(Object.keys(sources).length, 5, vendor + ' must have five source slots');
+  }
+  const counts = {};
+  for (const sources of Object.values(checks)) {
+    for (const source of Object.values(sources)) counts[source.status] = (counts[source.status] || 0) + 1;
+  }
+  assert.deepEqual(counts, { verified: 239, not_found: 9, needs_review: 7 });
+  assert.match(html, /239\/255 checks verified/);
+  assert.match(html, /239 verified · 9 not found · 7 needs review/);
+  assert.equal(checks['systeme-io'].productHunt.status, 'not_found');
+  assert.match(checks['systeme-io'].trustRadius.note, /\$27\/month/);
+});
