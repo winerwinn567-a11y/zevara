@@ -41,3 +41,44 @@ Rule: migrate behavior and data, not the legacy page layout or styling. Do not a
 5. Existing article cards remain available and the article area can display Make output without manual HTML editing.
 6. Affiliate labels/disclosures and editorial/source-status claims remain accurate.
 7. No production/main deployment occurs until preview checks and user review are complete.
+
+
+## Production source audit — 2026-11-28
+
+Audit target: the Vercel production alias zevara-nine.vercel.app, resolved to the main branch at commit 1c5029e3cd77f11f0da198039930d6264f449fbd. This confirms the source currently deployed; it does not by itself prove every interaction works in a real browser.
+
+### Catalog parity
+
+- Legacy ZEVARA_TOOLS: 51 records.
+- Hybrid rn catalog: 53 records.
+- All 51 Legacy records were matched into Hybrid by stable slug; no Legacy vendor was missing.
+- The important fields were preserved: category, pricing, free-plan flag, ratings/review counts, best-for, descriptions, pros/cons, affiliate flag/URL, Zevara score, risk, alternatives, and G2/Capterra/pricing/features URLs.
+- Five value differences were found and reviewed: three equivalent risk-label normalizations (med to medium) and Systeme.io's unrated rating/score values (0 to null). These are intentional semantic normalizations, not missing vendor records.
+- Hybrid adds Linear and Superhuman; these are not Legacy losses.
+
+### Source verification coverage
+
+- VERIFIED_SOURCE_CHECKS contains 250 checks across 50 vendors: 235 verified, 8 not found, and 7 needing review.
+- Systeme.io is in the 51-vendor Legacy catalog but has no corresponding entry in VERIFIED_SOURCE_CHECKS. Its catalog record therefore still needs independent source verification before it can carry a verified-source claim.
+- Do not describe all 51 vendors as fully source-verified until this gap is resolved and the 7 review items are dispositioned.
+
+### Feature presence and operating limits
+
+- Decision OS and Saved Stacks are present; Saved Stacks currently use browser localStorage, not a server-backed account sync or backup.
+- The five-answer Legacy Tool Matcher, Compare Tools, Browse filters, and Alternatives logic remain in the source.
+- Zevara Assistant remains keyword/lookup based, not a connected generative AI assistant. Keep that limitation visible in the UI.
+- Newsletter intentionally fails closed because webhookUrl is empty; it must not claim a subscription succeeded or store the email until a real endpoint and consent/unsubscribe flow are configured.
+- Privacy, Terms, Affiliate Disclosure, and Methodology are present as legal modals. Their presence is not proof that the text is complete or legally sufficient.
+
+### Legal and trust blockers
+
+- The catalog contains affiliate links for ActiveCampaign and Systeme.io. The Affiliate Disclosure modal names both, but the FAQ structured data previously named only ActiveCampaign. A regression test and correction are included in PR #12.
+- The disclosure's jurisdiction line was corrected in the PR to distinguish affiliate-advertising frameworks (US FTC Endorsement Guides, UK CAP Code/ASA, Canada's Competition Act, Australia's Australian Consumer Law) from email-marketing rules such as CASL.
+- Privacy Policy currently names hello@zevara.com; the footer contact uses hello@zevara.app. The correct public contact must be confirmed and made consistent.
+- The Privacy Policy does not yet identify the legal operator/controller or fully document purposes, lawful bases, categories, retention, recipients/processors, transfers, rights by jurisdiction, and complaint routes. Do not invent the operator's legal name or address.
+- The cookie notice offers “Accept All” and “Essential Only” and stores a choice in local storage, but there is no clearly visible preference/reopen control after dismissal. Review this against current UK PECR requirements for control and withdrawal. The site currently loads Vercel Web Analytics; Vercel describes its analytics as using a request-derived hash rather than cookies, so the notice should describe the actual technology accurately.
+- Terms and Methodology contain claims about monthly pricing verification and source-check counts. Keep them only while evidence and update logs support them.
+
+### Current disposition
+
+Catalog data parity is verified by source inspection. Feature presence is verified statically, but browser-level behavior, mobile accessibility, cookie-consent withdrawal, the article view, and full legal sufficiency remain open. This migration must not be marked complete until those checks pass. No production deployment is authorized by this audit.
