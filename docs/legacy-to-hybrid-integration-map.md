@@ -58,10 +58,10 @@ Audit target: the Vercel production alias zevara-nine.vercel.app, resolved to th
 
 ### Source verification coverage
 
-- VERIFIED_SOURCE_CHECKS now contains 255 checks across all 51 Legacy vendors: 239 verified, 9 not found, and 7 needing review.
-- Systeme.io now has five source records: official vendor, G2, Capterra, TrustRadius, and Product Hunt. Product Hunt is marked not_found after a site-restricted search; the other four are verified as product/source matches.
+- VERIFIED_SOURCE_CHECKS now contains 255 checks across all 51 Legacy vendors: 245 verified and 10 not found; no records remain in needs_review.
+- Systeme.io has five source records: official vendor, G2, Capterra, TrustRadius, and Product Hunt. Product Hunt is marked not_found after a site-restricted search; the other four are verified as product/source matches.
 - TrustRadius displays a $27/month starting price while the official Systeme.io pricing page and Capterra/G2 show a $17 Startup plan. Use the official vendor page for pricing and treat TrustRadius pricing as potentially stale.
-- The 7 needs_review items still require disposition before describing every source check as fully verified.
+- The 10 not_found records are explicit source gaps, not failed catalog records. In particular, G2's old Intercom URL now resolves to Fin, a separate AI agent; the catalog G2 link was changed to a search page rather than misattributing Fin reviews to Intercom. TrustRadius has a confirmed Intercom platform listing.
 
 ### Feature presence and operating limits
 
