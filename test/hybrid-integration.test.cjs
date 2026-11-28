@@ -173,3 +173,10 @@ test('public pricing copy does not promise an unsupported fixed update cadence',
   assert.doesNotMatch(html, /Pricing updated monthly|Pricing monthly, ratings quarterly|verify pricing monthly/i);
   assert.match(html, /do not guarantee real-time or fixed monthly updates/);
 });
+
+
+test('Legacy affiliate links are qualified for search and external new-tab links are isolated', () => {
+  assert.match(html, /t\.affiliate \? ' sponsored' : ''\) \+ ' noopener"/);
+  assert.match(html, /alt\.affiliate \? ' sponsored' : ''\) \+ ' noopener noreferrer"/);
+  assert.match(html, /rel="nofollow sponsored noopener"/);
+});
