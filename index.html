@@ -1789,13 +1789,15 @@ function subscribeNurture(){
 <div id="modal-privacy" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:99999;align-items:center;justify-content:center;padding:16px;">
   <div style="max-width:600px;width:100%;background:#fff;border-radius:20px;padding:32px;max-height:90vh;overflow:auto;">
     <h2 style="font-size:22px;font-weight:800;margin-bottom:16px;">🔒 Privacy Policy</h2>
-    <p style="font-size:13px;color:#9ca3af;margin-bottom:16px;">Last updated: October 2026 | written with GDPR, CCPA and CASL in mind</p>
+    <p style="font-size:13px;color:#9ca3af;margin-bottom:16px;">Last updated: 28 November 2026</p>
     <div style="display:flex;flex-direction:column;gap:16px;font-size:14px;color:#4b5563;line-height:1.7;">
-      <div><strong>Data We Collect:</strong> Analytics (pageviews, clicks) via privacy-respecting tools. Email if you subscribe. We do NOT collect personal data without consent.</div>
-      <div><strong>How We Use It:</strong> To improve content and send newsletters (with explicit consent). We never sell your data.</div>
-      <div><strong>Cookies:</strong> Essential cookies only by default. Analytics cookies require consent (GDPR). You can decline via cookie banner.</div>
-      <div><strong>Your Rights (GDPR/CCPA):</strong> Access, correct, or delete your data anytime. Email: hello@zevara.com</div>
-      <div><strong>Canada (CASL):</strong> We only email with explicit opt-in consent. Unsubscribe link in every email.</div>
+      <div><strong>Analytics:</strong> This site loads Vercel Web Analytics for aggregated page-view reporting. Vercel says its analytics does not use cookies and uses a request-derived visitor hash that is discarded after 24 hours. Analytics may include page URLs, referrers, approximate location, and device/browser categories. Vercel may separately process technical request data to host and secure this site. Read the <a href="https://vercel.com/docs/analytics/privacy-policy" target="_blank" rel="noopener noreferrer">Vercel Analytics privacy information</a> and <a href="https://vercel.com/legal/privacy-notice" target="_blank" rel="noopener noreferrer">Vercel Privacy Notice</a>.</div>
+      <div><strong>Browser Storage:</strong> Decision OS Saved Stacks and certain site preferences are stored in browser localStorage on your device. They are not synced to a Zevara account or stored in a Zevara user profile. Clearing this site's browser storage removes them.</div>
+      <div><strong>Newsletter:</strong> The newsletter signup is currently disconnected. Email addresses entered in the form are not transmitted or saved, and Zevara does not currently send newsletter emails.</div>
+      <div><strong>How We Use Information:</strong> We use aggregated traffic information to understand site usage and browser storage to provide features requested by visitors. We do not sell personal data.</div>
+      <div><strong>Cookies and Similar Technologies:</strong> Vercel Web Analytics does not use cookies. This site uses browser localStorage for requested features and preferences. If non-essential cookies or storage technologies are introduced, we will request consent where required before using them.</div>
+      <div><strong>Your Rights:</strong> Depending on where you live, you may have rights to access, correct, delete, or object to certain processing of personal data. Privacy requests: hello@zevara.com.</div>
+      <div><strong>Email Marketing:</strong> No newsletter emails are currently sent. If the service is activated, the signup, sender identification, consent, and unsubscribe process will be designed for applicable requirements, including US CAN-SPAM, Canada's CASL, UK PECR, and Australia's Spam Act 2003.</div>
     </div>
     <button type="button" onclick="document.getElementById('modal-privacy').style.display='none'" style="background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;border:none;padding:10px 24px;border-radius:10px;cursor:pointer;font-weight:700;margin-top:20px;">Close</button>
   </div>
@@ -1832,11 +1834,8 @@ function subscribeNurture(){
 
 <!-- GDPR COOKIE BANNER -->
 <div id="cookie-banner" style="position:fixed;bottom:0;left:0;right:0;background:#1a1a2e;color:#fff;padding:12px 20px;z-index:9998;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:inherit;font-size:13px;">
-  <span>🍪 We use essential cookies only. Analytics cookies require your consent. <a href="#" onclick="document.getElementById('modal-privacy').style.display='flex';return false;" style="color:#a78bfa;">Privacy Policy</a></span>
-  <div style="display:flex;gap:8px;">
-    <button type="button" onclick="document.getElementById('cookie-banner').style.display='none';localStorage.setItem('zevara-cookie','accepted');" style="background:#7c3aed;color:#fff;border:none;padding:6px 16px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:700;">Accept All</button>
-    <button type="button" onclick="document.getElementById('cookie-banner').style.display='none';localStorage.setItem('zevara-cookie','essential');" style="background:transparent;color:#a78bfa;border:1px solid #a78bfa;padding:6px 16px;border-radius:6px;cursor:pointer;font-size:12px;">Essential Only</button>
-  </div>
+  <span>We use browser localStorage for requested features such as Saved Stacks. Vercel Web Analytics uses cookieless, aggregated page-view measurement. <a href="#" onclick="document.getElementById('modal-privacy').style.display='flex';return false;" style="color:#a78bfa;">Privacy Policy</a></span>
+  <button type="button" onclick="document.getElementById('cookie-banner').style.display='none';localStorage.setItem('zevara-cookie','notice-dismissed');" style="background:#7c3aed;color:#fff;border:none;padding:6px 16px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:700;">Got it</button>
 </div>
 <script>if(localStorage.getItem("zevara-cookie"))document.getElementById("cookie-banner").style.display="none";</script>
 
