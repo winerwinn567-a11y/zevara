@@ -32,7 +32,9 @@ function renderArticlePage(article) {
   const canonical = SITE_URL + "/article/" + slug;
   const title = article.seo_title || article.title + " | Zevara";
   const description = String(article.seo_description || article.excerpt || article.title).slice(0, 300);
-  const image = safeImageUrl(article.image_url) || (SITE_URL + "/api/article-cover?slug=" + encodeURIComponent(article.slug));
+  const articleImage = safeImageUrl(article.image_url);
+  const image = articleImage || (SITE_URL + "/api/article-cover?slug=" + encodeURIComponent(article.slug));
+  const socialImage = articleImage && !/\.svg(?:$|[?#])/i.test(articleImage) ? articleImage : (SITE_URL + "/og-image.png");
   const publishedAt = article.published_at && !Number.isNaN(Date.parse(article.published_at))
     ? new Date(article.published_at).toISOString()
     : "";
@@ -41,7 +43,7 @@ function renderArticlePage(article) {
     "@type": "Article",
     headline: article.title,
     description,
-    image: image ? [image] : undefined,
+    image: socialImage ? [socialImage] : undefined,
     datePublished: publishedAt || undefined,
     mainEntityOfPage: canonical,
     author: { "@type": "Organization", name: "Zevara" },
@@ -75,10 +77,11 @@ function renderArticlePage(article) {
     '<meta property="og:type" content="article"><meta property="og:title" content="' + escapeHtml(title) + '">' +
     '<meta property="og:description" content="' + escapeHtml(description) + '">' +
     '<meta property="og:url" content="' + escapeHtml(canonical) + '">' +
-    (image ? '<meta property="og:image" content="' + escapeHtml(image) + '">' : "") +
+    (image ? '<meta property="og:image" content="' + escapeHtml(socialImage) + '">' : "") +
     '<meta name="twitter:card" content="' + (image ? "summary_large_image" : "summary") + '">' +
     '<meta name="twitter:title" content="' + escapeHtml(title) + '">' +
     '<meta name="twitter:description" content="' + escapeHtml(description) + '">' +
+    (socialImage ? '<meta name="twitter:image" content="' + escapeHtml(socialImage) + '">' : "") +
     '<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>' +
     '<script defer src="/_vercel/insights/script.js"></script>' +
     '<script type="application/ld+json">' + schemaJson + '</script>' +
