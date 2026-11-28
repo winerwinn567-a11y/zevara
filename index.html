@@ -508,7 +508,7 @@ document.addEventListener('DOMContentLoaded', function(){
     document.querySelectorAll('[id^="modal-"]').forEach(function(m){ m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true'); });
   document.addEventListener('keydown', function(e){
     if(e.key==='Escape'){
-      document.querySelectorAll('[id^="modal-"]').forEach(function(m){ m.style.display='none'; });
+      document.querySelectorAll('[id^="modal-"]').forEach(function(m){ if(m.style.display!=='none')window.zevaraCloseModal(m.id); });
       var chat=document.getElementById('zevara-chat-sparkle'); if(chat) chat.classList.remove('show');
     }
   });
@@ -1782,7 +1782,7 @@ function subscribeNurture(){
     <p style="font-size:14px;color:#6b7280;line-height:1.7;margin-bottom:12px;"><strong>Our Commitment:</strong> Affiliate relationships NEVER influence our rankings, reviews, or recommendations. We report honestly regardless — including negative reviews of products we earn commission from.</p>
     <p style="font-size:14px;color:#6b7280;line-height:1.7;margin-bottom:12px;"><strong>Affiliate links currently identified on this site:</strong> ActiveCampaign (via PartnerStack) and Systeme.io. Program approval, attribution, and current terms should be confirmed with each provider; this statement does not imply verified commission eligibility.</p>
     <p style="font-size:14px;color:#6b7280;line-height:1.7;margin-bottom:20px;"><strong>Country Compliance:</strong> 🇺🇸 FTC | 🇬🇧 UK ASA "Ad" labeled | 🇯🇵 #PR JFTC | 🇨🇦 CASL</p>
-    <button type="button" onclick="document.getElementById('modal-disclosure').style.display='none'" style="background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;border:none;padding:10px 24px;border-radius:10px;cursor:pointer;font-weight:700;">Close</button>
+    <button type="button" onclick="window.zevaraCloseModal('modal-disclosure')" style="background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;border:none;padding:10px 24px;border-radius:10px;cursor:pointer;font-weight:700;">Close</button>
   </div>
 </div>
 
@@ -1797,7 +1797,7 @@ function subscribeNurture(){
       <div><strong>Your Rights (GDPR/CCPA):</strong> Access, correct, or delete your data anytime. Email: hello@zevara.com</div>
       <div><strong>Canada (CASL):</strong> We only email with explicit opt-in consent. Unsubscribe link in every email.</div>
     </div>
-    <button type="button" onclick="document.getElementById('modal-privacy').style.display='none'" style="background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;border:none;padding:10px 24px;border-radius:10px;cursor:pointer;font-weight:700;margin-top:20px;">Close</button>
+    <button type="button" onclick="window.zevaraCloseModal('modal-privacy')" style="background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;border:none;padding:10px 24px;border-radius:10px;cursor:pointer;font-weight:700;margin-top:20px;">Close</button>
   </div>
 </div>
 
@@ -1811,7 +1811,7 @@ function subscribeNurture(){
       <div><strong>Trademarks:</strong> Zevara is not affiliated with Notion, HubSpot, Monday.com, ActiveCampaign, Figma, Stripe, or any other brand. All trademarks belong to respective owners.</div>
       <div><strong>Limitation of Liability:</strong> Zevara is not liable for purchasing decisions made based on our content. Always do your own research.</div>
     </div>
-    <button type="button" onclick="document.getElementById('modal-terms').style.display='none'" style="background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;border:none;padding:10px 24px;border-radius:10px;cursor:pointer;font-weight:700;margin-top:20px;">Close</button>
+    <button type="button" onclick="window.zevaraCloseModal('modal-terms')" style="background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;border:none;padding:10px 24px;border-radius:10px;cursor:pointer;font-weight:700;margin-top:20px;">Close</button>
   </div>
 </div>
 
@@ -1826,7 +1826,7 @@ function subscribeNurture(){
       <div style="background:#f9f8ff;border-radius:10px;padding:14px;"><strong>Verification Status</strong><br><span style="color:#6b7280;">235 verified · 8 not found · 7 needs review. Zevara Scores are editorial and are not calculated from these source checks.</span></div>
       <div style="background:#f9f8ff;border-radius:10px;padding:14px;"><strong>Affiliate Impact</strong><br><span style="color:#6b7280;">Affiliate commissions may be earned; they do not determine editorial scores or organic rankings. Paid placements are labeled Sponsored.</span></div>
     </div>
-    <button type="button" onclick="document.getElementById('modal-methodology').style.display='none'" style="background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;border:none;padding:10px 24px;border-radius:10px;cursor:pointer;font-weight:700;margin-top:20px;">Close</button>
+    <button type="button" onclick="window.zevaraCloseModal('modal-methodology')" style="background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;border:none;padding:10px 24px;border-radius:10px;cursor:pointer;font-weight:700;margin-top:20px;">Close</button>
   </div>
 </div>
 
@@ -3968,8 +3968,7 @@ var SCORE_CRITERIA = {};
 document.addEventListener('keydown', function(e){
   if (e.key === 'Escape') {
     ['disclosure','privacy','terms','methodology'].forEach(function(id){
-      var m = document.getElementById('modal-' + id);
-      if (m) m.style.display = 'none';
+      if(window.zevaraCloseModal)window.zevaraCloseModal('modal-' + id);
     });
     var chat = document.getElementById('zevara-chat-sparkle');
     if (chat) chat.classList.remove('show');
@@ -4262,7 +4261,7 @@ document.addEventListener('DOMContentLoaded',function(){
       grid.innerHTML='<article class="hybrid-article-detail"><a href="/#articles">← All articles</a><span>'+escapeHtml(article.category||'Guide')+'</span><h1>'+escapeHtml(article.title)+'</h1><small>'+formatDate(article.published_at)+'</small>'+hero+'<div class="hybrid-article-content">'+safeBody+'</div>'+(article.affiliate_disclosure?'<p class="hybrid-disclosure">This article may contain affiliate links. Recommendations are editorially independent.</p>':'')+'</article>';}
     catch{status.textContent='This article is not available or has not been published.';grid.innerHTML='';}
   }
-  function route(){const path=location.pathname; if(path.indexOf('/article/')===0){loadArticle(decodeURIComponent(path.slice(9)));return;} const hash=location.hash.slice(1); if(hash==='articles')loadArticles(); else if(hash.indexOf('article/')===0)loadArticle(decodeURIComponent(hash.slice(8)));}
+  function route(){const path=location.pathname; if(path.indexOf('/article/')===0){loadArticle(decodeURIComponent(path.slice(9)));return;} const hash=location.hash.slice(1); if(hash.indexOf('modal-')===0&&typeof window.zevaraOpenModal==='function'){window.zevaraOpenModal(hash);return;} if(hash==='articles')loadArticles(); else if(hash.indexOf('article/')===0)loadArticle(decodeURIComponent(hash.slice(8)));}
   document.addEventListener('DOMContentLoaded',function(){
   const latest=document.getElementById('hybrid-latest-articles');
   if(latest){
@@ -4410,11 +4409,37 @@ document.addEventListener('DOMContentLoaded',function(){
     if(location.hash===next)window.dispatchEvent(new Event('hashchange'));else location.hash=next;
   }
 
+  var modalPreviousFocus=null;
   function openModal(id){
     var modal=document.getElementById(id);if(!modal)return false;
     if(modal.parentElement!==document.body)document.body.appendChild(modal);
-    modal.style.display='flex';modal.setAttribute('aria-hidden','false');return true;
+    modalPreviousFocus=document.activeElement;
+    modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');
+    modal.setAttribute('aria-hidden','false');modal.style.display='flex';
+    var focusable=modal.querySelector('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])');
+    if(focusable)focusable.focus();else{modal.setAttribute('tabindex','-1');modal.focus();}
+    return true;
   }
+  function closeModal(id){
+    var modal=document.getElementById(id);if(!modal)return false;
+    modal.style.display='none';modal.setAttribute('aria-hidden','true');
+    if(modalPreviousFocus&&document.contains(modalPreviousFocus))modalPreviousFocus.focus();
+    modalPreviousFocus=null;return true;
+  }
+  window.zevaraOpenModal=openModal;
+  window.zevaraCloseModal=closeModal;
+  document.addEventListener('keydown',function(event){
+    var modal=Array.from(document.querySelectorAll('[id^="modal-"]')).find(function(item){return item.style.display==='flex'&&item.getAttribute('aria-hidden')==='false';});
+    if(!modal)return;
+    if(event.key==='Escape'){event.preventDefault();closeModal(modal.id);return;}
+    if(event.key==='Tab'){
+      var items=Array.from(modal.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(function(item){return item.offsetParent!==null;});
+      if(!items.length){event.preventDefault();modal.focus();return;}
+      var first=items[0],last=items[items.length-1];
+      if(event.shiftKey&&(document.activeElement===first||!modal.contains(document.activeElement))){event.preventDefault();last.focus();}
+      else if(!event.shiftKey&&(document.activeElement===last||!modal.contains(document.activeElement))){event.preventDefault();first.focus();}
+    }
+  });
 
   document.addEventListener('click',function(event){
     var chatLink=event.target.closest&&event.target.closest('#hybrid-home a[href="#zevara-chat-sparkle"]');
