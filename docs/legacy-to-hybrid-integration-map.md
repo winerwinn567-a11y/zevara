@@ -41,3 +41,45 @@ Rule: migrate behavior and data, not the legacy page layout or styling. Do not a
 5. Existing article cards remain available and the article area can display Make output without manual HTML editing.
 6. Affiliate labels/disclosures and editorial/source-status claims remain accurate.
 7. No production/main deployment occurs until preview checks and user review are complete.
+
+
+## Production source audit — 2026-11-28
+
+Audit target: the Vercel production alias zevara-nine.vercel.app, resolved to the main branch at commit 1c5029e3cd77f11f0da198039930d6264f449fbd. This confirms the source currently deployed; it does not by itself prove every interaction works in a real browser.
+
+### Catalog parity
+
+- Legacy ZEVARA_TOOLS: 51 records.
+- Hybrid rn catalog: 53 records.
+- All 51 Legacy records were matched into Hybrid by stable slug; no Legacy vendor was missing.
+- The important fields were preserved: category, pricing, free-plan flag, ratings/review counts, best-for, descriptions, pros/cons, affiliate flag/URL, Zevara score, risk, alternatives, and G2/Capterra/pricing/features URLs.
+- Five value differences were found and reviewed: three equivalent risk-label normalizations (med to medium) and Systeme.io's unrated rating/score values (0 to null). These are intentional semantic normalizations, not missing vendor records.
+- Hybrid adds Linear and Superhuman; these are not Legacy losses.
+
+### Source verification coverage
+
+- VERIFIED_SOURCE_CHECKS now contains 255 checks across all 51 Legacy vendors: 245 verified and 10 not found; no records remain in needs_review.
+- Systeme.io has five source records: official vendor, G2, Capterra, TrustRadius, and Product Hunt. Product Hunt is marked not_found after a site-restricted search; the other four are verified as product/source matches.
+- TrustRadius displays a $27/month starting price while the official Systeme.io pricing page and Capterra/G2 show a $17 Startup plan. Use the official vendor page for pricing and treat TrustRadius pricing as potentially stale.
+- The 10 not_found records are explicit source gaps, not failed catalog records. In particular, G2's old Intercom URL now resolves to Fin, a separate AI agent; the catalog G2 link was changed to a search page rather than misattributing Fin reviews to Intercom. TrustRadius has a confirmed Intercom platform listing.
+
+### Feature presence and operating limits
+
+- Decision OS and Saved Stacks are present; Saved Stacks currently use browser localStorage, not a server-backed account sync or backup.
+- The five-answer Legacy Tool Matcher, Compare Tools, Browse filters, and Alternatives logic remain in the source.
+- Zevara Assistant remains keyword/lookup based, not a connected generative AI assistant. Keep that limitation visible in the UI.
+- Newsletter intentionally fails closed because webhookUrl is empty; it must not claim a subscription succeeded or store the email until a real endpoint and consent/unsubscribe flow are configured.
+- Privacy, Terms, Affiliate Disclosure, and Methodology are present as legal modals. Their presence is not proof that the text is complete or legally sufficient.
+
+### Legal and trust blockers
+
+- The catalog contains affiliate links for ActiveCampaign and Systeme.io. The Affiliate Disclosure modal names both, but the FAQ structured data previously named only ActiveCampaign. A regression test and correction are included in PR #12.
+- The disclosure's jurisdiction line was corrected in the PR to distinguish affiliate-advertising frameworks (US FTC Endorsement Guides, UK CAP Code/ASA, Canada's Competition Act, Australia's Australian Consumer Law) from email-marketing rules such as CASL.
+- Privacy Policy currently names hello@zevara.com; the footer contact uses hello@zevara.app. The correct public contact must be confirmed and made consistent.
+- The Privacy Policy was updated in PR #12 to identify Vercel Web Analytics, its cookieless request-derived daily hash, browser localStorage for Saved Stacks, and the disconnected newsletter form. It still does not identify the legal operator/controller or fully document lawful bases, retention, processors, transfers, rights by jurisdiction, and complaint routes. Do not invent the operator's legal name or address.
+- The old “Accept All / Essential Only” cookie banner was replaced with a factual notice because the current page uses Vercel Web Analytics (which Vercel documents as cookieless) and browser localStorage for requested features. If non-essential device storage or tracking is added later, implement valid prior consent and an equally easy withdrawal mechanism before loading it.
+- Unsupported fixed monthly/quarterly update promises in the FAQ, Terms, and Methodology were removed in PR #12; listing-level last-checked timestamps still need to be added so freshness can be audited.
+
+### Current disposition
+
+Catalog data parity is verified by source inspection. Feature presence is verified statically, but browser-level behavior, mobile accessibility, cookie-consent withdrawal, the article view, and full legal sufficiency remain open. This migration must not be marked complete until those checks pass. No production deployment is authorized by this audit.
