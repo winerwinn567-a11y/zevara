@@ -66,3 +66,68 @@ test('Saved Stacks has a direct Tools menu route into the preserved Decision OS 
   assert.match(html, /window\.addEventListener\("zevara:open-saved-stacks"/);
   assert.match(html, /n\("saved"\)/);
 });
+
+
+function extractJsonArrayAfter(marker) {
+  const markerIndex = html.indexOf(marker);
+  assert.ok(markerIndex >= 0, 'missing data declaration: ' + marker);
+  const start = html.indexOf('[', markerIndex + marker.length);
+  assert.ok(start >= 0, 'missing array after ' + marker);
+  let depth = 0;
+  let inString = false;
+  let escaped = false;
+  for (let index = start; index < html.length; index += 1) {
+    const character = html[index];
+    if (inString) {
+      if (escaped) escaped = false;
+      else if (character === '\\\\') escaped = true;
+      else if (character === '"') inString = false;
+      continue;
+    }
+    if (character === '"') inString = true;
+    else if (character === '[') depth += 1;
+    else if (character === ']') {
+      depth -= 1;
+      if (depth === 0) return JSON.parse(html.slice(start, index + 1));
+    }
+  }
+  assert.fail('unterminated JSON array after ' + marker);
+}
+
+test('every Legacy vendor record and its meaningful data fields are preserved in the Hybrid catalog', () => {
+  const legacyTools = extractJsonArrayAfter('var ZEVARA_TOOLS =');
+  const hybridTools = extractJsonArrayAfter('var rn=');
+  assert.equal(legacyTools.length, 51, 'Legacy source catalog count changed; review intentionally');
+  const hybridBySlug = new Map(hybridTools.map(tool => [tool.slug, tool]));
+  const fields = ['name','cat','category','price','priceFree','rating','reviews','bestFor','desc','pros','cons','affiliate','affiliateUrl','zevaraScore','risk','alternatives','g2Link','capterraLink','pricingLink','featuresLink'];
+  for (const legacy of legacyTools) {
+    const hybrid = hybridBySlug.get(legacy.slug);
+    assert.ok(hybrid, 'Legacy tool missing from Hybrid: ' + legacy.name);
+    for (const field of fields) {
+      assert.notEqual(hybrid[field], undefined, legacy.name + ' lost field ' + field);
+    }
+    for (const field of fields) {
+      let oldValue = legacy[field];
+      let newValue = hybrid[field];
+      if ((field === 'rating' || field === 'zevaraScore') && oldValue === 0 && newValue === null) continue;
+      if (field === 'risk' && oldValue === 'med' && newValue === 'medium') continue;
+      assert.deepEqual(newValue, oldValue, legacy.name + ' changed ' + field);
+    }
+  }
+});
+
+test('affiliate disclosure and FAQ structured data identify every affiliate vendor present in the catalog', () => {
+  const legacyTools = extractJsonArrayAfter('var ZEVARA_TOOLS =');
+  const hybridTools = extractJsonArrayAfter('var rn=');
+  const affiliateNames = [...new Set([...legacyTools, ...hybridTools].filter(tool => tool.affiliate && tool.affiliateUrl).map(tool => tool.name))];
+  const disclosureStart = html.indexOf('id="modal-disclosure"');
+  const disclosureEnd = html.indexOf('</div>\\n\\n<div id="modal-privacy"', disclosureStart);
+  const disclosure = html.slice(disclosureStart, disclosureEnd);
+  const faqStart = html.indexOf('"name": "How does Zevara make money?"');
+  const faqEnd = html.indexOf('},', faqStart);
+  const faq = html.slice(faqStart, faqEnd);
+  for (const name of affiliateNames) {
+    assert.ok(disclosure.includes(name), 'Affiliate Disclosure omits ' + name);
+    assert.ok(faq.includes(name), 'structured FAQ disclosure omits ' + name);
+  }
+});
