@@ -58,9 +58,10 @@ Audit target: the Vercel production alias zevara-nine.vercel.app, resolved to th
 
 ### Source verification coverage
 
-- VERIFIED_SOURCE_CHECKS contains 250 checks across 50 vendors: 235 verified, 8 not found, and 7 needing review.
-- Systeme.io is in the 51-vendor Legacy catalog but has no corresponding entry in VERIFIED_SOURCE_CHECKS. Its catalog record therefore still needs independent source verification before it can carry a verified-source claim.
-- Do not describe all 51 vendors as fully source-verified until this gap is resolved and the 7 review items are dispositioned.
+- VERIFIED_SOURCE_CHECKS now contains 255 checks across all 51 Legacy vendors: 239 verified, 9 not found, and 7 needing review.
+- Systeme.io now has five source records: official vendor, G2, Capterra, TrustRadius, and Product Hunt. Product Hunt is marked not_found after a site-restricted search; the other four are verified as product/source matches.
+- TrustRadius displays a $27/month starting price while the official Systeme.io pricing page and Capterra/G2 show a $17 Startup plan. Use the official vendor page for pricing and treat TrustRadius pricing as potentially stale.
+- The 7 needs_review items still require disposition before describing every source check as fully verified.
 
 ### Feature presence and operating limits
 
