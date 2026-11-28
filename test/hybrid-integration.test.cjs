@@ -144,3 +144,26 @@ test('affiliate disclosure distinguishes target-market advertising rules from em
   assert.match(disclosure, /Email-marketing rules such as CASL are handled separately/);
   assert.doesNotMatch(disclosure, /🇯🇵 #PR JFTC/);
 });
+
+
+test('all preserved Legacy sections have explicit Hybrid routes or documented aliases', () => {
+  const routeMatch = html.match(/var legacyRoutes=new Set\(\[([^\]]+)\]\)/);
+  assert.ok(routeMatch, 'missing Legacy route registry');
+  const routes = new Set([...routeMatch[1].matchAll(/'([^']+)'/g)].map(match => match[1]));
+  for (const id of ['browse','compare','quiz','alternatives','how-it-works','pricing','newsletter','about','decision-os','zevara-score']) {
+    assert.ok(routes.has(id), 'Legacy section has no Hybrid route: ' + id);
+  }
+  assert.match(html, /var aliases=\{guides:'articles',blog:'articles',comparisons:'compare',tools:'browse',reviews:'articles'\}/);
+  assert.match(html, /if\(raw==='saved-stacks'\)[\s\S]*showLegacyPage\('decision-os'\)[\s\S]*zevara:open-saved-stacks/);
+  assert.match(html, /if\(id==='articles'\|\|id\.indexOf\('article\/'\)===0\)[\s\S]*openArticles\(id\)/);
+});
+
+test('Hybrid Assistant and newsletter entry points preserve truthful fallback behavior', () => {
+  assert.match(html, /id="zevara-star-btn"/);
+  assert.match(html, /function sendZevaraChat\(\)/);
+  assert.match(html, /function getZevaraReply\(msg\)/);
+  assert.match(html, /Zevara assistant \(keyword-based\)/);
+  assert.match(html, /function subscribeNurture\(\)/);
+  assert.match(html, /var webhookUrl = ''/);
+  assert.match(html, /Newsletter is not connected yet\. Email was not saved\./);
+});
