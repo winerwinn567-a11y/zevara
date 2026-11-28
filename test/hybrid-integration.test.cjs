@@ -167,3 +167,9 @@ test('Hybrid Assistant and newsletter entry points preserve truthful fallback be
   assert.match(html, /var webhookUrl = ''/);
   assert.match(html, /Newsletter is not connected yet\. Email was not saved\./);
 });
+
+
+test('public pricing copy does not promise an unsupported fixed update cadence', () => {
+  assert.doesNotMatch(html, /Pricing updated monthly|Pricing monthly, ratings quarterly|verify pricing monthly/i);
+  assert.match(html, /do not guarantee real-time or fixed monthly updates/);
+});
