@@ -80,7 +80,7 @@ function extractJsonArrayAfter(marker) {
     const character = html[index];
     if (inString) {
       if (escaped) escaped = false;
-      else if (character === '\\\\') escaped = true;
+      else if (character.charCodeAt(0) === 92) escaped = true;
       else if (character === '"') inString = false;
       continue;
     }
@@ -121,7 +121,7 @@ test('affiliate disclosure and FAQ structured data identify every affiliate vend
   const hybridTools = extractJsonArrayAfter('var rn=');
   const affiliateNames = [...new Set([...legacyTools, ...hybridTools].filter(tool => tool.affiliate && tool.affiliateUrl).map(tool => tool.name))];
   const disclosureStart = html.indexOf('id="modal-disclosure"');
-  const disclosureEnd = html.indexOf('</div>\\n\\n<div id="modal-privacy"', disclosureStart);
+  const disclosureEnd = html.indexOf('id="modal-privacy"', disclosureStart);
   const disclosure = html.slice(disclosureStart, disclosureEnd);
   const faqStart = html.indexOf('"name": "How does Zevara make money?"');
   const faqEnd = html.indexOf('},', faqStart);
