@@ -31,3 +31,25 @@ test('mascot has visible multi-layer 3D depth, lighting and motion', () => {
 test('motion effects respect reduced-motion preferences', () => {
   assert.ok(immersive.includes('prefers-reduced-motion:reduce'));
 });
+
+test('expression controller initializes after the deferred mascot library is ready', () => {
+  const init = html.slice(html.indexOf('<script id="zevara-mascot-expression-init">'));
+  assert.ok(init.includes('function initMascotExpressions'));
+  assert.ok(init.includes('window.ZevaraHeroMascot'));
+  assert.ok(init.includes('setTimeout(initMascotExpressions'));
+});
+
+test('mascot has automatic expression cycling and visible text speech', () => {
+  const init = html.slice(html.indexOf('<script id="zevara-mascot-expression-init">'));
+  assert.ok(init.includes('setInterval'));
+  assert.ok(init.includes('speechQueue'));
+  assert.ok(init.includes('message.textContent'));
+  assert.ok(init.includes('mascot.set'));
+});
+
+test('mascot motion and face overlay are explicitly animated and visible', () => {
+  assert.ok(html.includes('#zevara-mascot .zm-character{'));
+  assert.ok(html.includes('.zm-face{'));
+  assert.ok(html.includes('animation:zm-idle-breathe'));
+  assert.ok(html.includes('animation:zm-expression-bob'));
+});
