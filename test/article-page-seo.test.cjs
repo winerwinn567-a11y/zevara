@@ -36,7 +36,7 @@ test("article page returns a not-found response for unpublished or missing slugs
 test("article pages use declared affiliate metadata to mark paid links", () => {
   assert.match(handler, /seo_description,source_url,metadata/);
   assert.match(handler, /affiliateUrls:\s*affiliateLinks/);
-  assert.match(handler, /Ad \/ Affiliate disclosure: Zevara may receive a commission/);
+  assert.match(handler, /Advertising \/ Affiliate disclosure: This article contains commercial links marked/);
 });
 
 
