@@ -48,3 +48,8 @@ test("article pages render source_url references as safe source links", () => {
   assert.match(handler, /url\.protocol === "https:"/);
   assert.match(handler, /rel="noopener noreferrer"/);
 });
+
+test("affiliate disclosure is visible before the hero image so it is not pushed below the fold", () => {
+  assert.match(handler, /dateMarkup \\+ disclosure \\+ imageMarkup \\+ '<article class="article-body">'/);
+  assert.match(handler, /at no additional cost to you/);
+});
