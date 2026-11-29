@@ -62,3 +62,13 @@ test('expression controller never paints white masks over the mascot original ey
   assert.ok(!mascotJs.includes('zmBlinkCover'));
   assert.ok(!mascotJs.includes('zmCover'));
 });
+
+test('mascot has two visible animated arms with a waving motion', () => {
+  const armStyle = html.slice(html.indexOf('<style id="zevara-mascot-arm-motion-v1">'));
+  assert.ok(armStyle.includes('#zevara-mascot .zm-stage::before'));
+  assert.ok(armStyle.includes('#zevara-mascot .zm-stage::after'));
+  assert.ok(armStyle.includes('@keyframes zm-arm-wave-left'));
+  assert.ok(armStyle.includes('@keyframes zm-arm-wave-right'));
+  assert.ok(armStyle.includes('transform-origin'));
+  assert.ok(armStyle.includes('prefers-reduced-motion:reduce'));
+});
