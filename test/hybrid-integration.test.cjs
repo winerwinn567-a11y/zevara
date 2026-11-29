@@ -25,7 +25,9 @@ test('legacy feature pages retain their original colors and component styling', 
 });
 
 test('the Hybrid navigation preserves the approved grouped menus and exposes all core destinations', () => {
-  const nav = html.match(/<nav class="hybrid-links" aria-label="Primary navigation">([\\s\\S]*?)<\\/nav>/)?.[1] || '';
+  const navStart = html.indexOf('<nav class="hybrid-links" aria-label="Primary navigation">');
+  const navEnd = html.indexOf('</nav>', navStart);
+  const nav = navStart >= 0 && navEnd > navStart ? html.slice(navStart, navEnd) : '';
   const groups = ['Home', 'Discover', 'SaaS Reviews', 'Compare', 'Tools', 'Resources', 'About'];
   const positions = groups.map((label, index) => index === 0 ? nav.indexOf('>Home</a>') : nav.indexOf('<summary>' + label));
   assert.ok(positions.every(position => position >= 0), 'a primary navigation group is missing');
@@ -33,7 +35,7 @@ test('the Hybrid navigation preserves the approved grouped menus and exposes all
   for (const label of ['Browse All SaaS Tools', 'Browse by Category', 'Compare Tools', 'Tool Matcher', 'Decision OS', 'Saved Stacks', 'Zevara Score', 'Free Buyer Checklist', 'SaaS Cost Calculator', 'SaaS Evaluation Scorecard', 'Newsletter', 'About Zevara', 'Research Methodology', 'Privacy Policy', 'Terms of Service']) {
     assert.ok(nav.includes(label), 'missing menu destination: ' + label);
   }
-  assert.match(nav, /<a href="#saved-stacks">Saved Stacks<\\/a>/);
+  assert.ok(nav.includes('<a href="#saved-stacks">Saved Stacks</a>'));
   assert.doesNotMatch(nav, /AI Chatbot/);
 });
 
