@@ -29,14 +29,14 @@
     let text = escapeHtml(value);
     const makeLink = (href, label) => {
       const normalizedHref = href.replace(/&amp;/g, "&");
-      const isExternal = /^https?:\\/\\//i.test(normalizedHref);
+      const isExternal = /^https?:\/\//i.test(normalizedHref);
       let isAffiliate = false;
       try {
         const parsedUrl = new URL(normalizedHref, "https://zevara.invalid");
         isAffiliate = isExternal && affiliateUrls.has(parsedUrl.href);
       } catch {}
       isAffiliate = isAffiliate || isLikelyAffiliateUrl(normalizedHref);
-      const visibleLabel = isAffiliate && !/\\[Ad\\]\\s*$/i.test(label) ? label + " [Ad]" : label;
+      const visibleLabel = isAffiliate && !/\[Ad\]\s*$/i.test(label) ? label + " [Ad]" : label;
       const rel = isAffiliate ? "nofollow sponsored noopener noreferrer" : "noopener noreferrer";
       const target = isExternal ? ' target="_blank"' : "";
       return '<a href="' + href + '"' + target + (isExternal ? ' rel="' + rel + '"' : "") + '>' + visibleLabel + "</a>";
@@ -47,7 +47,7 @@
       code.push(`<code>${body}</code>`);
       return token;
     });
-    text = text.replace(/\\[([^\\]]+)\\]\\(((?:https?:\\/\\/|\\/(?!\\/))[^\\s)]+)\\)/g,
+    text = text.replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/(?!\/))[^\s)]+)\)/g,
       (_, label, href) => makeLink(href, label));
     text = text.replace(/(^|[\s(])((?:https?):\/\/[^\s<]+)/g,
       (_, prefix, href) => prefix + makeLink(href, href));
