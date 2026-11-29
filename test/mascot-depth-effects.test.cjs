@@ -55,12 +55,13 @@ test('mascot motion and face overlay are explicitly animated and visible', () =>
   assert.ok(html.includes('zm-expression-bob 6.2s ease-in-out infinite'));
 });
 
-test('expression controller never paints white masks over the mascot original eyes or mouth', () => {
+test('expression controller draws transparent facial details without rectangular masks', () => {
   const mascotJs = fs.readFileSync(path.join(__dirname, '..', 'assets', 'zevara-hero-mascot.js'), 'utf8');
   assert.ok(mascotJs.includes('function render(svg, name)'));
-  assert.ok(mascotJs.includes("svg.innerHTML = '';"));
+  assert.match(mascotJs, /svg\.innerHTML\s*=\s*\(state\.eyes/);
   assert.ok(!mascotJs.includes('zmBlinkCover'));
   assert.ok(!mascotJs.includes('zmCover'));
+  assert.doesNotMatch(mascotJs, /<rect/);
 });
 
 test('mascot keeps Claude’s original artwork and never fabricates replacement arms', () => {
