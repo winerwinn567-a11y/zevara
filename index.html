@@ -1038,12 +1038,53 @@ document.addEventListener('DOMContentLoaded', function(){
 </ol></article><article class="hybrid-feature-card" id="comparisons"><span class="hybrid-kicker">Comparison</span><div class="versus"><b>ActiveCampaign</b><span>VS</span><b>Mailchimp</b></div><h2>ActiveCampaign vs Mailchimp 2026:<br>Which Email Marketing Tool is Right for You?</h2><p>Compare published features, pricing, and plan limits to decide which platform fits your business.</p><button type="button" data-hybrid-old-compare>Read Full Review →</button></article><article class="hybrid-panel latest" id="guides"><header><h2>▣ Latest Articles</h2><a href="#zevara-published-articles">See all articles →</a></header><div id="hybrid-latest-articles" aria-live="polite"><p>Loading latest published articles…</p></div></article></section>
     <section class="hybrid-lower"><article class="hybrid-panel comparison-hub" id="hybrid-alternatives-card"><header><h2>⚖ SaaS Comparison Hub</h2><a href="#zevara-published-articles">View published comparisons →</a></header><div class="comparison-cards"><a href="/article/hubspot-vs-pipedrive-2026-crm-comparison-small-business"><b>HubSpot</b><span>VS</span><b>Pipedrive</b></a><a href="/article/notion-vs-clickup-2026-honest-side-by-side-97"><b>Notion</b><span>VS</span><b>ClickUp</b></a></div></article><article class="hybrid-panel guide-list"><header><h2>▮ Popular Guides</h2><a href="#zevara-published-articles">See all guides →</a></header><a href="/article/best-email-marketing-tools-2026-comparison">● Best Email Marketing Tools in 2026 →</a><a href="/article/hubspot-vs-pipedrive-2026-crm-comparison-small-business">● HubSpot vs. Pipedrive in 2026 →</a><a href="/article/saas-total-cost-of-ownership-three-year-cost-calculator">● SaaS Total Cost of Ownership Calculator →</a></article><article class="hybrid-newsletter" id="hybrid-newsletter"><div><h2>Get the Latest<br/>SaaS Insights</h2><p>Newsletter sign-ups are not open yet. We are configuring email delivery before collecting addresses.</p><a href="mailto:winerwinn567@gmail.com" style="display:inline-block;background:#683beb;color:#fff;padding:9px 14px;border-radius:18px;font-size:11px;font-weight:800;text-decoration:none;">Contact Zevara</a></div></article></section>
   </main>
-  <footer class="hybrid-footer" id="hybrid-footer"><a class="hybrid-brand" href="#hybrid-home"><span class="hybrid-mark">Z</span><span><strong>Zevara</strong><small>Better Tools. Better Decisions.</small></span></a><nav><a href="#decision-os">Decision OS</a><a href="#about">About</a><a href="#pricing">Pricing</a><a href="#modal-methodology" onclick="document.getElementById('modal-methodology').style.display='flex';return false;">Methodology</a><a href="mailto:winerwinn567@gmail.com">Contact</a><a href="#modal-privacy" onclick="document.getElementById('modal-privacy').style.display='flex';return false;">Privacy Policy</a><a href="#modal-terms" onclick="document.getElementById('modal-terms').style.display='flex';return false;">Terms of Service</a><a href="#modal-disclosure" onclick="document.getElementById('modal-disclosure').style.display='flex';return false;">Affiliate Disclosure</a></nav><span>↗ Smarter Tools. A Better Tomorrow.</span></footer>
+  <footer class="hybrid-footer" id="hybrid-footer"><a class="hybrid-brand" href="#hybrid-home"><span class="hybrid-mark">Z</span><span><strong>Zevara</strong><small>Better Tools. Better Decisions.</small></span></a><nav><a href="#decision-os">Decision OS</a><a href="#about">About</a><a href="#pricing">Pricing</a><a href="#modal-methodology" onclick="document.getElementById('modal-methodology').style.display='flex';return false;">Methodology</a><a href="mailto:winerwinn567@gmail.com">Contact</a><a href="#modal-privacy" onclick="document.getElementById('modal-privacy').style.display='flex';return false;">Privacy Policy</a><a href="#modal-terms" onclick="document.getElementById('modal-terms').style.display='flex';return false;">Terms of Service</a><a href="#modal-disclosure" onclick="document.getElementById('modal-disclosure').style.display='flex';return false;">Affiliate Disclosure</a></nav><span>↗ Smarter Tools. A Better Tomorrow.</span><div style="width:100%;display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;margin-top:12px;font-size:12px;"><a href="/privacy" style="color:#a5a0bc;text-decoration:underline;text-underline-offset:3px;">Privacy</a><a href="/terms" style="color:#a5a0bc;text-decoration:underline;text-underline-offset:3px;">Terms</a><a href="/affiliate-disclosure" style="color:#a5a0bc;text-decoration:underline;text-underline-offset:3px;">Affiliate Disclosure</a><a href="/methodology" style="color:#a5a0bc;text-decoration:underline;text-underline-offset:3px;">Methodology</a><a href="/cookies" style="color:#a5a0bc;text-decoration:underline;text-underline-offset:3px;">Cookie Policy</a></div></footer>
 </div>
 
   
   
-  <script>(function(){function m(a){var h=a.getAttribute("href");if(!h)return;try{var u=new URL(h,document.baseURI);if((u.protocol==="http:"||u.protocol==="https:")&&u.host!==location.host){a.target="_blank";var rel=new Set((a.getAttribute("rel")||"").split(/\s+/).filter(Boolean));rel.add("noopener");rel.add("noreferrer");var affiliate=(u.hostname==="try.activecampaign.com")||(u.hostname==="try.getresponsetoday.com")||(u.hostname==="systeme.io"&&u.searchParams.has("sa"));if(affiliate){rel.add("sponsored");rel.add("nofollow");}a.setAttribute("rel",Array.from(rel).join(" "));}}catch(e){}}function s(){document.querySelectorAll("a[href]").forEach(m);}if(document.readyState!=="loading"){s();}else{document.addEventListener("DOMContentLoaded",s);}document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(a){m(a);}},true);})();</script>
+  <script>(function(){
+function isAffiliate(u){
+  var host=u.hostname.toLowerCase();
+  if(host==="try.activecampaign.com"||host==="try.getresponsetoday.com")return true;
+  if(host==="systeme.io"&&u.searchParams.has("sa"))return true;
+  var params=["sa","aff","aff_id","affiliate","affiliate_id","partner_id","irclickid","clickid","via"];
+  if(params.some(function(name){return u.searchParams.has(name);}))return true;
+  if(/affiliate|partner|referral/i.test(u.pathname)&&u.pathname!=="/")return true;
+  return /^(affiliate|partner)$/i.test(u.searchParams.get("utm_medium")||"");
+}
+function m(a){
+  var h=a.getAttribute("href");if(!h)return;
+  try{
+    var u=new URL(h,document.baseURI);
+    if((u.protocol==="http:"||u.protocol==="https:")&&u.host!==location.host){
+      a.target="_blank";
+      var rel=new Set((a.getAttribute("rel")||"").split(/\s+/).filter(Boolean));
+      rel.add("noopener");rel.add("noreferrer");
+      var affiliate=isAffiliate(u);
+      if(affiliate){
+        rel.add("sponsored");rel.add("nofollow");
+        var next=a.nextElementSibling;
+        if(!/\[Ad\]/i.test(a.textContent||"")&&!(next&&next.getAttribute&&next.getAttribute("data-zevara-ad-mark")==="1")){
+          var badge=document.createElement("span");
+          badge.setAttribute("data-zevara-ad-mark","1");
+          badge.setAttribute("aria-label","Affiliate or advertising link");
+          badge.textContent="[Ad]";
+          badge.style.cssText="display:inline-block;margin:0 0 0 5px;padding:2px 5px;border-radius:4px;background:#ede9fe;color:#5b21b6;font-size:10px;font-weight:800;line-height:1.4;vertical-align:middle;";
+          a.insertAdjacentElement("afterend",badge);
+        }
+      }
+      a.setAttribute("rel",Array.from(rel).join(" "));
+    }
+  }catch(e){}
+}
+function scan(){document.querySelectorAll("a[href]").forEach(m);}
+if(document.readyState!=="loading"){scan();}else{document.addEventListener("DOMContentLoaded",scan);}
+if(typeof MutationObserver!=="undefined"){
+  new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});
+}
+document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(a)m(a);},true);
+})();</script>>
   <script type="application/json" data-clippy-inline-media-manifest="1">{"version":1,"slots":[]}</script>
 
 
@@ -1964,6 +2005,7 @@ function subscribeNurture(){
     <div style="display:flex;flex-direction:column;gap:12px;font-size:14px;color:#374151;line-height:1.7;">
       <p><strong>Purpose:</strong> Help readers compare business software using traceable public information, clear trade-offs, and practical use-case analysis. We do not claim one product is best for every buyer.</p>
       <p><strong>Sources:</strong> We prioritise official vendor pricing pages, product documentation, terms, and security materials. Independent review platforms and reputable sources may be used for context. Each article should identify the material sources actually consulted; coverage varies by product and claim.</p>
+      <p><strong>Image rights and attribution:</strong> Published article images must be original Zevara artwork, public-domain material, licensed assets, or vendor media used under documented permission and applicable brand terms. We record the image source, license or permission, and required credit. If rights cannot be verified, the page uses an original Zevara cover illustration instead. Product names and trademarks identify products and do not imply endorsement.</p>
       <p><strong>Verification:</strong> A source check means a cited page or document was reviewed; it is not a certification or endorsement. We distinguish vendor statements from independent commentary and note uncertainty where sources conflict or are incomplete.</p>
       <p><strong>Hands-on testing:</strong> Reviewing documentation is not product testing. We claim hands-on tests, interviews, surveys, or original measurements only when they actually occurred and their scope and limitations are described.</p>
       <p><strong>Comparisons:</strong> We compare relevant plan limits, features, pricing structure, integrations, use cases, and trade-offs. Recommendations should explain who may benefit and who may not. Alternatives are considered even when no affiliate commission is available.</p>
