@@ -66,3 +66,16 @@ test('Saved Stacks has a direct Tools menu route into the preserved Decision OS 
   assert.match(html, /window\.addEventListener\("zevara:open-saved-stacks"/);
   assert.match(html, /n\("saved"\)/);
 });
+
+test('the hero uses Claude’s original mascot artwork and expression engine, not the CSS placeholder', () => {
+  assert.match(html, /src=["']\\/assets\\/zevara-mascot-hero\\.jpg["']/);
+  assert.doesNotMatch(html, /<span class="zm-body">/);
+  assert.match(html, /src=["']\\/assets\\/zevara-hero-mascot\\.js["']/);
+  const mascotScript = fs.readFileSync(path.join(__dirname, '..', 'assets', 'zevara-hero-mascot.js'), 'utf8');
+  for (const state of ['welcome','happy','excited','curious','surprised','thinking','sad','sleepy','angry','celebrating']) {
+    assert.match(mascotScript, new RegExp(state + ':'));
+  }
+  for (const asset of ['zevara-mascot-hero.jpg','zevara-mascot-icon.jpg']) {
+    assert.ok(fs.statSync(path.join(__dirname, '..', 'assets', asset)).size > 1000, asset + ' should be present as a real image');
+  }
+});

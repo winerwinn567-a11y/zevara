@@ -1019,11 +1019,7 @@ document.addEventListener('DOMContentLoaded', function(){
   <main>
     <section class="hybrid-hero" id="discover"><article class="hybrid-hero-copy"><span class="hybrid-kicker">INDEPENDENT SAAS RESEARCH</span><h1>Find the Right SaaS Tools for Your <em>Business</em></h1><p>Compare software with clear pricing research, practical feature breakdowns, and side-by-side analysis.</p><a href="#zevara-published-articles" class="hybrid-primary">Explore Reviews →</a><div class="hybrid-meta"><span>Independent research</span><span>Affiliate links disclosed</span></div></article><div class="hybrid-hero-photo" aria-label="Zevara mascot">
   <div id="zevara-mascot" aria-live="polite">
-    <button class="zm-character" type="button" aria-label="Say hello to Zevara's mascot">
-      <span class="zm-ear left"></span><span class="zm-ear right"></span>
-      <span class="zm-body"><span class="zm-eye left"></span><span class="zm-eye right"></span><span class="zm-cheek left"></span><span class="zm-cheek right"></span><span class="zm-mouth"></span></span>
-      <span class="zm-foot left"></span><span class="zm-foot right"></span>
-    </button>
+    <button class="zm-character" type="button" aria-label="Say hello to Zevara's mascot"><span class="zm-stage"><img src="/assets/zevara-mascot-hero.jpg" alt="Zevara mascot, a soft colorful fantasy character" width="320" height="340" fetchpriority="high"></span></button>
     <div class="zm-speech" hidden><span class="zm-message"></span><button class="zm-close" type="button" aria-label="Dismiss greeting">×</button></div>
   </div>
 </div><div class="hybrid-slider">‹ <b>1 / 5</b> • • • ›</div></section>
@@ -4831,6 +4827,38 @@ document.addEventListener('DOMContentLoaded',function(){
  #hybrid-home .hybrid-hero-photo #zevara-mascot .zm-foot.right{right:38px!important}
 }
 </style>
+
+
+<script src="/assets/zevara-hero-mascot.js" defer></script>
+<script id="zevara-mascot-expression-init">
+(function(){
+  var root=document.getElementById('zevara-mascot');
+  var button=root&&root.querySelector('.zm-character');
+  if(!button||!window.ZevaraHeroMascot||button.dataset.expressionReady)return;
+  button.dataset.expressionReady='1';
+  var mascot=window.ZevaraHeroMascot.create(button,{start:'welcome',base:'welcome'});
+  var order=['happy','excited','curious','surprised','thinking','sad','sleepy','angry','celebrating','welcome'];
+  var index=0;
+  button.addEventListener('click',function(){mascot.set(order[index%order.length],2200);index++;});
+  document.addEventListener('click',function(event){
+    var link=event.target&&event.target.closest?event.target.closest('a[rel~="sponsored"],a[data-affiliate="true"]'):null;
+    if(link)mascot.set('celebrating',4200);
+  },true);
+  document.addEventListener('zevara:search',function(){
+    setTimeout(function(){
+      var grid=document.getElementById('browse-grid');
+      if(!grid)return;
+      var empty=!!grid.querySelector('p')&&/No tools match|No tools in this category/i.test(grid.textContent);
+      mascot.set(empty?'sad':'curious',empty?2800:1500);
+    },0);
+  });
+  document.addEventListener('zevara:loading',function(event){
+    var active=!!(event.detail&&event.detail.active);
+    if(active){clearTimeout(window.__zevaraLoadingTimer);window.__zevaraLoadingTimer=setTimeout(function(){mascot.set('thinking');},1200);}
+    else{clearTimeout(window.__zevaraLoadingTimer);mascot.set('welcome');}
+  });
+})();
+</script>
 
 </body>
 </html>
