@@ -92,3 +92,34 @@ Catalog data parity is verified by source inspection. Feature presence is verifi
 - PR #12 now identifies Zevara as an independent website operated by this individual in Indonesia; it does not invent a company registration or street address.
 - All previous `hello@zevara.com` and `hello@zevara.app` occurrences in the PR #12 homepage source were replaced. A regression test prevents either old address from returning.
 - This resolves only the operator/contact identity blocker. It does not complete the full privacy-law assessment or establish all processor, retention, legal-basis, transfer, and complaint-route details.
+
+
+### Privacy-policy source review — 2026-11-30
+
+The PR #12 Privacy Policy draft was expanded with facts supported by the deployed source and Vercel's published documentation:
+
+- Vercel Web Analytics uses a request-derived visitor hash and states that it is automatically discarded after 24 hours; the policy now distinguishes this from provider-held aggregated analytics and infrastructure/security logs.
+- Vercel's DPA states its primary processing facilities are in the United States and that processing may occur in other countries where Vercel or subprocessors operate. The policy links to Vercel's current DPA and privacy notice instead of inventing a fixed list of all subprocessor countries or claiming Zevara independently negotiated transfer safeguards.
+- The policy clarifies that browser localStorage values remain on the visitor's device and that third-party vendor/affiliate destinations operate under their own privacy terms.
+- The policy now gives conditional regulator routes for the UK, EU/EEA, Canada, Australia, and California/US states, and explains how to submit a request to the confirmed Zevara contact.
+- Regression tests assert these statements and links are present.
+
+Official references reviewed:
+- GDPR Article 13: https://eur-lex.europa.eu/eli/reg/2016/679/
+- UK ICO right to be informed: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/individual-rights/right-to-be-informed/
+- UK ICO required privacy information: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/the-right-to-be-informed/what-privacy-information-should-we-provide/
+- Canada OPC PIPEDA principles: https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/p_principle/
+- Australia OAIC APP 1: https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-1-app-1-open-and-transparent-management-of-personal-information
+- California DOJ CCPA notice at collection: https://oag.ca.gov/privacy/ccpa
+- Vercel Analytics privacy: https://vercel.com/docs/analytics/privacy-policy
+- Vercel DPA: https://vercel.com/legal/dpa
+- Vercel Privacy Notice: https://vercel.com/legal/privacy-notice
+
+### Remaining legal release blockers — do not mark compliant
+
+1. The operator must determine and document the lawful basis for each UK/EU personal-data processing purpose (including whether a legitimate-interests assessment is appropriate) before claiming UK/EU GDPR compliance. The privacy notice must then state the actual basis and, where relevant, the specific legitimate interests.
+2. Confirm the actual Vercel account/service plan, DPA applicability, enabled subprocessors and transfer safeguards for this project; public DPA language alone does not prove project-specific configuration or contractual status.
+3. Confirm Vercel retention settings and any hosting/security-log retention applicable to this project. Do not publish an invented fixed period.
+4. Determine whether Zevara meets the thresholds and definitions for each US state privacy statute and California CCPA/CPRA before promising rights or claiming an exemption. Keep rights wording conditional.
+5. Confirm whether localStorage is strictly necessary for the visitor-requested Saved Stacks/preferences in each relevant jurisdiction; do not introduce non-essential tracking without required consent.
+6. This is a source-backed drafting improvement, not a legal opinion or certification. No production deployment or PR merge is authorized by this update.
