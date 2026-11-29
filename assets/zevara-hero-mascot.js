@@ -8,11 +8,11 @@
   // Covers the baked-in eyes and mouth so the overlay can draw new ones.
   var COVER =
     '<radialGradient id="zmCover" cx="50%" cy="45%" r="60%">' +
-    '<stop offset="0" stop-color="#f6f8ff"/><stop offset="1" stop-color="#e2e9ff"/></radialGradient>' +
+    '<stop offset="0" stop-color="#f3f6ff"/><stop offset="0.8" stop-color="#e6ecff"/><stop offset="1" stop-color="#dde5ff"/></radialGradient>' +
     '<radialGradient id="zmEye" cx="45%" cy="40%" r="60%">' +
     '<stop offset="0" stop-color="#7d5cd6"/><stop offset="1" stop-color="#2a1d63"/></radialGradient>' +
-    '<ellipse cx="' + EYE_L.x + '" cy="' + Y + '" rx="80" ry="86" fill="url(#zmCover)"/>' +
-    '<ellipse cx="' + EYE_R.x + '" cy="' + Y + '" rx="80" ry="86" fill="url(#zmCover)"/>' +
+    '<ellipse cx="' + EYE_L.x + '" cy="' + Y + '" rx="74" ry="80" fill="url(#zmCover)"/>' +
+    '<ellipse cx="' + EYE_R.x + '" cy="' + Y + '" rx="74" ry="80" fill="url(#zmCover)"/>' +
     '<ellipse cx="' + MOUTH.x + '" cy="' + MOUTH.y + '" rx="62" ry="48" fill="url(#zmCover)"/>';
 
   function openEye(cx, dx, dy, rx, ry, pupilR) {
@@ -93,7 +93,8 @@
     var current = null, timer = null;
 
     function set(name, ms) {
-      var s = render(svg, name);
+      if (name === 'welcome') { svg.innerHTML = ''; return STATES.welcome; } // original pose, no overlay
+    var s = render(svg, name);
       stage.className = 'zm-stage ' + s.cls + (name === current ? '' : '');
       stage.setAttribute('data-state', name);
       current = name;
