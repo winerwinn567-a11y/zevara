@@ -964,6 +964,56 @@ body.hybrid-legacy-open #compare-result{overflow-x:auto!important}
 #hybrid-home .guide-topic-media{width:58px;height:43px;display:grid;place-items:center;overflow:hidden;border-radius:8px;background:linear-gradient(135deg,#28204d,#7654d6);color:#fff;font-size:12px;font-weight:900;box-shadow:0 3px 10px rgba(45,29,91,.12)}
 #hybrid-home .guide-topic-media img{width:100%;height:100%;display:block;object-fit:cover}
 #hybrid-home .guide-topic-media span[hidden]{display:none}
+
+<style id="zevara-mascot-arm-motion-v1">
+/* Soft, body-matched arms: a gentle alternating wave, without a card or frame. */
+#hybrid-home .hybrid-hero-photo #zevara-mascot .zm-stage::before,
+#hybrid-home .hybrid-hero-photo #zevara-mascot .zm-stage::after{
+  content:"";
+  position:absolute;
+  z-index:3;
+  top:51%;
+  width:22%;
+  height:31%;
+  border-radius:58% 54% 62% 58%;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 34% 24%,rgba(255,255,255,.78) 0 8%,transparent 32%),
+    linear-gradient(145deg,#79e7f3 0%,#8fc9f8 38%,#b5a0f4 72%,#e9a9df 100%);
+  box-shadow:inset -7px -9px 15px rgba(78,68,155,.16),inset 5px 5px 12px rgba(255,255,255,.36),0 9px 18px rgba(42,30,93,.16);
+  transform-style:preserve-3d;
+  will-change:transform;
+}
+#hybrid-home .hybrid-hero-photo #zevara-mascot .zm-stage::before{
+  left:3%;
+  transform:rotate(28deg);
+  transform-origin:82% 17%;
+  animation:zm-arm-wave-left 2.8s ease-in-out infinite;
+}
+#hybrid-home .hybrid-hero-photo #zevara-mascot .zm-stage::after{
+  right:3%;
+  transform:rotate(-28deg);
+  transform-origin:18% 17%;
+  animation:zm-arm-wave-right 3.1s ease-in-out infinite;
+}
+@keyframes zm-arm-wave-left{
+  0%,100%{transform:rotate(28deg) translateY(0)}
+  18%,54%{transform:rotate(-24deg) translateY(-5px)}
+  36%,72%{transform:rotate(12deg) translateY(-2px)}
+}
+@keyframes zm-arm-wave-right{
+  0%,100%{transform:rotate(-28deg) translateY(0)}
+  22%,58%{transform:rotate(23deg) translateY(-5px)}
+  40%,76%{transform:rotate(-12deg) translateY(-2px)}
+}
+@media(prefers-reduced-motion:reduce){
+  #hybrid-home .hybrid-hero-photo #zevara-mascot .zm-stage::before,
+  #hybrid-home .hybrid-hero-photo #zevara-mascot .zm-stage::after{
+    animation:none!important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div class="aurora-orb aurora-orb-1"></div>
