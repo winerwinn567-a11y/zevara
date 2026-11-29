@@ -4,12 +4,21 @@ const WEBHOOK_SECRET = process.env.ARTICLE_WEBHOOK_SECRET;
 const SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
 const SITE_URL = "https://zevara-nine.vercel.app";
-const LIST_FIELDS = "slug,title,excerpt,category,image_url,published_at,affiliate_disclosure,seo_title,seo_description";
-const DETAIL_FIELDS = LIST_FIELDS + ",content";
+const LIST_FIELDS = "slug,title,excerpt,category,image_url,image_alt,image_rights_status,published_at,affiliate_disclosure,seo_title,seo_description";
+const DETAIL_FIELDS = LIST_FIELDS + ",content,image_source_url,image_license,image_attribution";
 
 function cleanString(value, maxLength) {
   if (typeof value !== "string") return "";
   return value.trim().slice(0, maxLength);
+}
+
+function safeHttpsUrl(value, maxLength = 2000) {
+  const raw = cleanString(value, maxLength);
+  try {
+    const url = new URL(raw);
+    if (url.protocol !== "https:" || url.username || url.password) return "";
+    return url.href;
+  } catch { return ""; }
 }
 
 function normalizeArticle(body) {
@@ -22,6 +31,13 @@ function normalizeArticle(body) {
   const metadata = body?.metadata && typeof body.metadata === "object" && !Array.isArray(body.metadata)
     ? body.metadata
     : {};
+  const affiliateLinks = Array.isArray(metadata.affiliate_links) ? metadata.affiliate_links : [];
+  const hasKnownAffiliateUrl = /https:\/\/(?:try\.activecampaign\.com|try\.getresponsetoday\.com)(?:[/?#]|$)|https:\/\/systeme\.io\/[^\s)"<>]*[?&]sa=/i.test(content);
+  const affiliateDisclosure = Boolean(body?.affiliate_disclosure || affiliateLinks.length > 0 || hasKnownAffiliateUrl);
+  const requestedImageStatus = ["original", "licensed", "vendor-permitted", "public-domain"].includes(body?.image_rights_status) ? body.image_rights_status : "unverified";
+  const imageSourceUrl = safeHttpsUrl(body?.image_source_url, 2000) || null;
+  const imageLicense = cleanString(body?.image_license, 240) || null;
+  const imageRightsStatus = requestedImageStatus === "original" || (requestedImageStatus !== "unverified" && imageSourceUrl && imageLicense) ? requestedImageStatus : "unverified";
 
   return {
     slug,
@@ -29,14 +45,19 @@ function normalizeArticle(body) {
     content,
     excerpt: cleanString(body?.excerpt, 500) || null,
     category: cleanString(body?.category, 100) || "Guide",
-    image_url: cleanString(body?.image_url, 2000) || null,
+    image_url: safeHttpsUrl(body?.image_url, 2000) || null,
+    image_alt: cleanString(body?.image_alt, 240) || null,
+    image_source_url: imageSourceUrl,
+    image_license: imageLicense,
+    image_attribution: cleanString(body?.image_attribution, 300) || null,
+    image_rights_status: imageRightsStatus,
     published_at: status === "published" ? (body?.published_at || new Date().toISOString()) : null,
     status,
     seo_title: cleanString(body?.seo_title, 240) || null,
     seo_description: cleanString(body?.seo_description, 500) || null,
     seo_keywords: cleanString(body?.seo_keywords, 1000) || null,
     source_url: cleanString(body?.source_url, 2000) || null,
-    affiliate_disclosure: Boolean(body?.affiliate_disclosure),
+    affiliate_disclosure: affiliateDisclosure,
     tool_name: cleanString(body?.tool_name, 160) || null,
     article_type: cleanString(body?.article_type, 100) || null,
     notes: cleanString(body?.notes, 5000) || null,
@@ -78,7 +99,8 @@ export default async function handler(req, res) {
       });
       const rows = await response.json();
       if (!response.ok) return sendJson(res, response.status, { error: "Could not load published articles." });
-      return sendJson(res, 200, { articles: Array.isArray(rows) ? rows.map((row) => ({ ...row, image_url: cleanString(row?.image_url, 2000) || (SITE_URL + "/api/article-cover?slug=" + encodeURIComponent(row.slug)) })) : [] });
+      const clearedStatuses = new Set(["original", "licensed", "vendor-permitted", "public-domain"]);
+      return sendJson(res, 200, { articles: Array.isArray(rows) ? rows.map((row) => ({ ...row, image_url: clearedStatuses.has(row?.image_rights_status) && safeHttpsUrl(row?.image_url) ? safeHttpsUrl(row.image_url) : (SITE_URL + "/api/article-cover?slug=" + encodeURIComponent(row.slug)) })) : [] });
     } catch {
       return sendJson(res, 502, { error: "Article storage is temporarily unavailable." });
     }
