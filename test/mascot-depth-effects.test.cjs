@@ -71,3 +71,13 @@ test('mascot keeps Claude’s original artwork and never fabricates replacement 
   assert.ok(!html.includes('.zm-stage::before'));
   assert.ok(!html.includes('.zm-stage::after'));
 });
+
+test('mascot artwork itself moves while its surrounding hero panel stays invisible', () => {
+  const live = html.slice(html.indexOf('<style id="zevara-mascot-direct-artwork-motion">'));
+  assert.ok(live.includes('.zm-stage img'));
+  assert.ok(live.includes('animation:zevara-artwork-float'));
+  assert.ok(live.includes('@keyframes zevara-artwork-float'));
+  assert.ok(live.includes('.hybrid-hero-photo{background:transparent!important'));
+  assert.ok(live.includes('.hybrid-hero-photo:before,.hybrid-hero-photo:after{display:none!important'));
+  assert.ok(live.includes('.zm-character{animation:none!important'));
+});
