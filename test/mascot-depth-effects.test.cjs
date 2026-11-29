@@ -36,7 +36,8 @@ test('expression controller initializes after the deferred mascot library is rea
   const init = html.slice(html.indexOf('<script id="zevara-mascot-expression-init">'));
   assert.ok(init.includes('function initMascotExpressions'));
   assert.ok(init.includes('window.ZevaraHeroMascot'));
-  assert.ok(init.includes('function waitForMascotLibrary'));\n  assert.ok(init.includes('setTimeout(waitForMascotLibrary,100)'));
+  assert.ok(init.includes('function waitForMascotLibrary'));
+  assert.ok(init.includes('setTimeout(waitForMascotLibrary,100)'));
 });
 
 test('mascot has automatic expression cycling and visible text speech', () => {
