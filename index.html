@@ -4967,3 +4967,163 @@ document.addEventListener('DOMContentLoaded',function(){
   }
 }
 </style>
+
+
+<style id="zevara-mascot-immersive-depth-v2">
+/* Large, borderless mascot presentation: preserve the supplied artwork and expression SVG. */
+#hybrid-home .hybrid-hero{overflow:visible!important}
+#hybrid-home .hybrid-hero-photo{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:520px!important;
+  height:auto!important;
+  overflow:visible!important;
+  isolation:isolate;
+  perspective:1400px;
+  transform-style:preserve-3d;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+#hybrid-home .hybrid-hero-photo:before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  width:min(100%,520px);
+  aspect-ratio:1;
+  left:50%;top:50%;
+  transform:translate(-50%,-50%) translateZ(-90px);
+  border-radius:50%;
+  background:
+    radial-gradient(circle,rgba(210,185,255,.42) 0%,rgba(155,137,255,.25) 34%,rgba(87,220,255,.17) 54%,transparent 73%);
+  filter:blur(28px);
+  pointer-events:none;
+}
+#hybrid-home .hybrid-hero-photo:after{
+  content:"✦";
+  position:absolute;
+  z-index:1;
+  top:15%;right:12%;
+  color:#d9c4ff;
+  font-size:34px;
+  text-shadow:0 0 24px rgba(165,146,255,.9);
+  animation:zm-orbit-glint 4.5s ease-in-out infinite;
+  pointer-events:none;
+}
+#hybrid-home .hybrid-hero-photo #zevara-mascot{
+  position:relative!important;
+  inset:auto!important;left:auto!important;bottom:auto!important;
+  z-index:2;
+  display:flex!important;
+  flex-direction:column-reverse!important;
+  align-items:center!important;
+  justify-content:center;
+  gap:0;
+  width:100%;
+  pointer-events:none;
+  transform-style:preserve-3d;
+}
+#hybrid-home .hybrid-hero-photo #zevara-mascot .zm-character{
+  display:block;
+  width:min(46vw,540px)!important;
+  height:auto!important;
+  aspect-ratio:1/1;
+  position:relative;
+  flex:0 0 auto;
+  overflow:visible!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  padding:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  cursor:pointer;
+  pointer-events:auto;
+  transform-style:preserve-3d;
+  backface-visibility:visible;
+  filter:drop-shadow(0 38px 30px rgba(5,5,35,.42)) drop-shadow(0 0 38px rgba(177,157,255,.42))!important;
+  animation:zm-immersive-float-v2 6s ease-in-out infinite!important;
+  transition:filter .45s ease;
+}
+#hybrid-home .hybrid-hero-photo #zevara-mascot .zm-stage{
+  display:block!important;
+  position:relative;
+  width:100%!important;height:100%!important;
+  overflow:visible!important;
+  transform:translateZ(48px);
+  transform-style:preserve-3d;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  filter:drop-shadow(0 12px 12px rgba(17,9,54,.18));
+}
+#hybrid-home .hybrid-hero-photo #zevara-mascot .zm-stage img{
+  display:block;
+  width:100%!important;height:100%!important;
+  object-fit:contain;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  transform:translateZ(30px) scale(1.06);
+  filter:drop-shadow(0 0 18px rgba(205,184,255,.25));
+}
+#hybrid-home .hybrid-hero-photo #zevara-mascot .zm-face{
+  position:absolute;
+  inset:0;
+  width:100%;height:100%;
+  overflow:visible;
+  transform:translateZ(64px);
+  pointer-events:none;
+}
+#hybrid-home .hybrid-hero-photo #zevara-mascot .zm-speech{
+  position:relative;z-index:5;
+  max-width:min(320px,85vw)!important;
+  margin:0 0 12px!important;
+  transform:translateZ(90px);
+  border:1px solid rgba(231,218,255,.8);
+  background:rgba(255,255,255,.94);
+  box-shadow:0 18px 44px rgba(15,7,45,.24);
+  backdrop-filter:blur(20px);
+}
+@keyframes zm-immersive-float-v2{
+  0%,100%{transform:translate3d(0,4px,18px) rotateX(-2deg) rotateY(-5deg) rotateZ(-1deg) scale(1)}
+  25%{transform:translate3d(0,-12px,38px) rotateX(3deg) rotateY(4deg) rotateZ(0deg) scale(1.025)}
+  50%{transform:translate3d(0,-22px,58px) rotateX(0deg) rotateY(7deg) rotateZ(1deg) scale(1.045)}
+  75%{transform:translate3d(0,-10px,34px) rotateX(-3deg) rotateY(-3deg) rotateZ(0deg) scale(1.02)}
+}
+@keyframes zm-orbit-glint{
+  0%,100%{transform:translate3d(0,0,35px) rotate(0deg) scale(.8);opacity:.55}
+  50%{transform:translate3d(-18px,-20px,85px) rotate(35deg) scale(1.25);opacity:1}
+}
+@media(max-width:700px){
+  #hybrid-home .hybrid-hero{overflow:visible!important}
+  #hybrid-home .hybrid-hero-photo{
+    min-height:420px!important;height:auto!important;
+    overflow:visible!important;
+  }
+  #hybrid-home .hybrid-hero-photo #zevara-mascot .zm-character{
+    width:min(88vw,420px)!important;
+  }
+  #hybrid-home .hybrid-hero-photo:before{width:min(100%,410px)}
+  #hybrid-home .hybrid-hero-photo:after{top:10%;right:9%;font-size:27px}
+}
+@media(hover:hover) and (pointer:fine){
+  #hybrid-home .hybrid-hero-photo #zevara-mascot .zm-character:hover{
+    animation-play-state:paused!important;
+    transform:translate3d(0,-16px,80px) rotateX(5deg) rotateY(-10deg) scale(1.065)!important;
+    filter:drop-shadow(0 48px 38px rgba(5,5,35,.48)) drop-shadow(0 0 52px rgba(190,165,255,.58))!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #hybrid-home .hybrid-hero-photo:after,
+  #hybrid-home .hybrid-hero-photo #zevara-mascot .zm-character{
+    animation:none!important;
+  }
+  #hybrid-home .hybrid-hero-photo #zevara-mascot .zm-character{transition:none!important}
+}
+</style>
