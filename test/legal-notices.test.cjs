@@ -19,7 +19,8 @@ test('a public Cookie and Browser Storage Policy is linked from navigation and f
   assert.match(html, /Cookie &amp; Storage Policy/);
   assert.match(html, /third-party website or affiliate network/);
   assert.match(html, /does not currently send newsletter emails/);
-  assert.ok((html.match(/#modal-cookies/g) || []).length >= 3);
+  assert.ok((html.match(/#modal-cookies/g) || []).length >= 2);
+  assert.match(html, /onclick="document\.getElementById\('modal-cookies'\)/);
   assert.match(articlePage, /#modal-cookies/);
 });
 
