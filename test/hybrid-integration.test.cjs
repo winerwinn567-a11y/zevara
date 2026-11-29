@@ -79,3 +79,25 @@ test('the hero uses Claude’s original mascot artwork and expression engine, no
     assert.ok(fs.statSync(path.join(__dirname, '..', 'assets', asset)).size > 1000, asset + ' should be present as a real image');
   }
 });
+
+
+test('the homepage uses eight consistent vector category icons instead of emoji placeholders', () => {
+  const categories = html.match(/class="hybrid-category-icon"/g) || [];
+  assert.equal(categories.length, 8);
+  assert.match(html, /Browse<br>by Category/);
+  assert.match(html, /#hybrid-home \.hybrid-category-icon\s*\{/);
+});
+
+test('affiliate program brands are shown with identifiable marks and clear trademark disclosure', () => {
+  assert.match(html, /aria-label="Affiliate program brands"/);
+  assert.match(html, /domain=activecampaign\.com/);
+  assert.match(html, /domain=systeme\.io/);
+  assert.match(html, /Brand marks are used only to identify products/);
+  assert.match(html, /Affiliate links are labeled \[Ad\] where used/);
+});
+
+test('every published article card has a relevant generated-cover fallback', () => {
+  assert.match(html, /\/api\/article-cover\?slug=/);
+  assert.match(html, /Zevara editorial cover/);
+  assert.match(html, /article\.image_url/);
+});
