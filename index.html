@@ -946,7 +946,25 @@ body.hybrid-legacy-open #compare-result{overflow-x:auto!important}
   #hybrid-home .hybrid-hero:after{transition:none!important}
 }
 </style>
-<style id="zevara-hero-motion">@keyframes zm-hero-bob{0%,100%{transform:translateY(0) scale(1,1)}25%{transform:translateY(-6px) scale(1.01,.99)}50%{transform:translateY(-10px) scale(.99,1.01)}75%{transform:translateY(-4px) scale(1,1)}}@keyframes zm-hero-wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}#zevara-mascot .zm-hero-img{animation:zm-hero-bob 3.2s ease-in-out infinite;transform-origin:50% 90%;will-change:transform}#zevara-mascot.wiggle .zm-hero-img{animation:zm-hero-wiggle .5s ease-in-out 2}@media(prefers-reduced-motion:reduce){#zevara-mascot .zm-hero-img,#zevara-mascot.wiggle .zm-hero-img{animation:none!important}}</style>
+<style id="zevara-hero-motion">
+#zevara-mascot .zm-stage{position:relative;display:block;width:100%;height:100%;transform-origin:50% 90%;will-change:transform}
+#zevara-mascot .zm-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+#zevara-mascot .zm-face{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#zevara-mascot .zm-stage.bob{animation:zm-bob 3.2s ease-in-out infinite}
+#zevara-mascot .zm-stage.slow{animation-duration:5s}
+#zevara-mascot .zm-stage.bounce{animation:zm-bounce .7s ease-in-out infinite}
+#zevara-mascot .zm-stage.tilt{animation:zm-tilt 1.8s ease-in-out infinite}
+#zevara-mascot .zm-stage.squash{animation:zm-squash 1.2s ease-in-out infinite}
+#zevara-mascot .zm-stage.droop{animation:zm-droop 3s ease-in-out infinite}
+#zevara-mascot .zm-stage.shake{animation:zm-shake 1.2s linear infinite}
+@keyframes zm-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes zm-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px) scale(1.02)}}
+@keyframes zm-tilt{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes zm-squash{0%,100%{transform:scale(1,1)}50%{transform:scale(1.04,.94)}}
+@keyframes zm-droop{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(4px) rotate(-3deg)}}
+@keyframes zm-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@media(prefers-reduced-motion:reduce){#zevara-mascot .zm-stage{animation:none!important}}
+</style>
 </head>
 <body>
 <div class="aurora-orb aurora-orb-1"></div>
@@ -1020,7 +1038,7 @@ document.addEventListener('DOMContentLoaded', function(){
   <main>
     <section class="hybrid-hero" id="discover"><article class="hybrid-hero-copy"><span class="hybrid-kicker">INDEPENDENT SAAS RESEARCH</span><h1>Find the Right SaaS Tools for Your <em>Business</em></h1><p>Compare software with clear pricing research, practical feature breakdowns, and side-by-side analysis.</p><a href="#zevara-published-articles" class="hybrid-primary">Explore Reviews →</a><div class="hybrid-meta"><span>Independent research</span><span>Affiliate links disclosed</span></div></article><div class="hybrid-hero-photo" aria-label="Zevara mascot">
   <div id="zevara-mascot" aria-live="polite">
-    <button class="zm-character" type="button" aria-label="Say hello to Zevara's mascot"><img class="zm-hero-img" src="assets/zevara-mascot-hero.jpg" alt="" width="320" height="340" style="width:100%;height:100%;object-fit:contain;display:block"></button>
+    <button class="zm-character" type="button" aria-label="Say hello to Zevara's mascot"><span class="zm-stage"><img src="assets/zevara-mascot-hero.jpg" alt="" width="320" height="340"></span></button>
     <div class="zm-speech" hidden><span class="zm-message"></span><button class="zm-close" type="button" aria-label="Dismiss greeting">×</button></div>
   </div>
 </div><div class="hybrid-slider">‹ <b>1 / 5</b> • • • ›</div></section>
@@ -4789,6 +4807,8 @@ document.addEventListener('DOMContentLoaded',function(){
 }
 </style>
 
+<script src="assets/zevara-hero-mascot.js"></script>
+<script>(function(){var b=document.querySelector('#zevara-mascot .zm-character');if(!b||!window.ZevaraHeroMascot)return;var m=ZevaraHeroMascot.create(b,{start:'welcome',base:'welcome'});var order=['excited','happy','curious','surprised','thinking','celebrating','sleepy','welcome'],i=0;b.addEventListener('click',function(){m.set(order[i%order.length],2200);i++;});})();</script>
 </body>
 </html>
 
