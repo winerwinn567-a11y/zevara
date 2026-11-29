@@ -101,3 +101,15 @@ test('every published article card has a relevant generated-cover fallback', () 
   assert.match(html, /Zevara editorial cover/);
   assert.match(html, /article\.image_url/);
 });
+
+
+test('Featured Guides use matching article cover images instead of generic topic symbols', () => {
+  const featured = html.slice(html.indexOf('<ol>'), html.indexOf('</ol>', html.indexOf('<ol>')));
+  assert.equal((featured.match(/class="guide-topic-media"/g) || []).length, 4);
+  for (const slug of [
+    'best-email-marketing-tools-2026-comparison',
+    'hubspot-vs-pipedrive-2026-crm-comparison-small-business',
+    'crm-data-migration-checklist',
+    'systeme-io-review-2026-pricing-funnels-email'
+  ]) assert.ok(featured.includes('/api/article-cover?slug=' + slug), 'missing featured cover for ' + slug);
+});
