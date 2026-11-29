@@ -36,7 +36,7 @@ test("article page returns a not-found response for unpublished or missing slugs
 test("article pages use declared affiliate metadata to mark paid links", () => {
   assert.match(handler, /seo_description,source_url,metadata/);
   assert.match(handler, /affiliateUrls:\s*affiliateLinks/);
-  assert.match(handler, /Affiliate disclosure: Zevara may earn a commission/);
+  assert.match(handler, /Affiliate disclosure: Zevara may receive a commission/);
 });
 
 
@@ -50,6 +50,6 @@ test("article pages render source_url references as safe source links", () => {
 });
 
 test("affiliate disclosure is visible before the hero image so it is not pushed below the fold", () => {
-  assert.match(handler, /dateMarkup \\+ disclosure \\+ imageMarkup \\+ '<article class="article-body">'/);
+  assert.match(handler, /dateMarkup \+ disclosure \+ imageMarkup \+ '<article class="article-body">'/);
   assert.match(handler, /at no additional cost to you/);
 });
