@@ -55,6 +55,6 @@ test("unknown expression names safely fall back to the welcome face", () => {
   const { api, stage, svgNodes } = loadMascot();
   const mascot = api.create({ querySelector: () => stage }, { start: "welcome" });
   mascot.set("not-a-real-expression");
-  assert.equal(stage.attributes["data-state"], "not-a-real-expression");
+  assert.equal(stage.attributes["data-state"], "welcome");
   assert.match(svgNodes[0].innerHTML, /<path|<ellipse/);
 });
