@@ -18,3 +18,10 @@ test('legacy feature markup is present only once so routes and controls target a
     assert.equal(counts.get(id), 1, 'expected exactly one #' + id);
   }
 });
+
+test('the HTML document has one opening and one closing body/html element', () => {
+  assert.equal((html.match(/<html\b/gi) || []).length, 1);
+  assert.equal((html.match(/<\/html>/gi) || []).length, 1);
+  assert.equal((html.match(/<body\b/gi) || []).length, 1);
+  assert.equal((html.match(/<\/body>/gi) || []).length, 1);
+});
