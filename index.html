@@ -1478,7 +1478,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 function comparisonSourceLink(url, label) {
-  if (typeof url !== 'string' || !/^https:\/\/[a-z0-9.-]+(?::\\d+)?(?:\/[^\\s"'<>]*)?$/i.test(url)) return 'Not available';
+  if (typeof url !== 'string' || !/^https:\/\/[a-z0-9.-]+(?::\d+)?(?:\/[^\s"'<>]*)?$/i.test(url)) return 'Not available';
   var safeUrl = url.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
   return '<a href="' + safeUrl + '" target="_blank" rel="noopener noreferrer">' + label + '</a>';
 }
