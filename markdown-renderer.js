@@ -15,7 +15,11 @@
       if (url.protocol !== "https:") return false;
       const host = url.hostname.toLowerCase();
       if (host === "try.activecampaign.com" || host === "try.getresponsetoday.com") return true;
-      return host === "systeme.io" && url.searchParams.has("sa");
+      if (host === "systeme.io" && url.searchParams.has("sa")) return true;
+      const affiliateParams = ["sa", "aff", "aff_id", "affiliate", "affiliate_id", "partner_id", "irclickid", "clickid", "via"];
+      if (affiliateParams.some((name) => url.searchParams.has(name))) return true;
+      if (/affiliate|partner|referral/i.test(url.pathname) && url.pathname !== "/") return true;
+      return /^(affiliate|partner)$/i.test(url.searchParams.get("utm_medium") || "");
     } catch {
       return false;
     }
