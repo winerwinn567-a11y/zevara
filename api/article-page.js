@@ -55,7 +55,7 @@ function renderArticlePage(article) {
   };
   const schemaJson = JSON.stringify(articleSchema).replace(/</g, "\\u003c");
   const affiliateLinks = Array.isArray(article.metadata?.affiliate_links) ? article.metadata.affiliate_links : [];
-  const hasKnownAffiliateUrl = /https:\/\/(?:try\.activecampaign\.com|try\.getresponsetoday\.com)(?:[/?#]|$)|https:\/\/systeme\.io\/[^\s)"<>]*[?&]sa=/i.test(String(article.content || ""));
+  const hasKnownAffiliateUrl = /https:\/\/(?:try\.activecampaign\.com|try\.getresponsetoday\.com)(?:[/?#]|$)|https:\/\/[^\s)"<>]*(?:[?&](?:sa|aff|aff_id|affiliate|affiliate_id|partner_id|irclickid|clickid|via)=|[?&]utm_medium=(?:affiliate|partner)(?:[&#]|$)|\/(?:affiliate|partner|referral)(?:\/|[?#]|$))/i.test(String(article.content || ""));
   const hasAffiliateDisclosure = Boolean(article.affiliate_disclosure || affiliateLinks.length > 0 || hasKnownAffiliateUrl);
   const sourceUrls = parseSourceUrls(article.source_url);
   const hasInlineSources = hasInlineSourcesHeading(article.content);
