@@ -93,8 +93,8 @@ function renderArticlePage(article) {
 }
 
 export default async function handler(req, res) {
-  if (req.method !== "GET") {
-    res.setHeader("Allow", "GET");
+  if (req.method !== "GET" && req.method !== "HEAD") {
+    res.setHeader("Allow", "GET, HEAD");
     return sendHtml(res, 405, "<!doctype html><html lang=\"en\"><title>Method not allowed</title><h1>Method not allowed</h1></html>");
   }
   if (!SUPABASE_URL || !PUBLIC_KEY) {
