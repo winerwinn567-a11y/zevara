@@ -32,7 +32,7 @@ function normalizeArticle(body) {
     ? body.metadata
     : {};
   const affiliateLinks = Array.isArray(metadata.affiliate_links) ? metadata.affiliate_links : [];
-  const hasKnownAffiliateUrl = /https:\/\/(?:try\.activecampaign\.com|try\.getresponsetoday\.com)(?:[/?#]|$)|https:\/\/systeme\.io\/[^\s)"<>]*[?&]sa=/i.test(content);
+  const hasKnownAffiliateUrl = /https:\/\/(?:try\.activecampaign\.com|try\.getresponsetoday\.com)(?:[/?#]|$)|https:\/\/[^\s)"<>]*(?:[?&](?:sa|aff|aff_id|affiliate|affiliate_id|partner_id|irclickid|clickid|via)=|[?&]utm_medium=(?:affiliate|partner)(?:[&#]|$)|\/(?:affiliate|partner|referral)(?:\/|[?#]|$))/i.test(content);
   const affiliateDisclosure = Boolean(body?.affiliate_disclosure || affiliateLinks.length > 0 || hasKnownAffiliateUrl);
   const requestedImageStatus = ["original", "licensed", "vendor-permitted", "public-domain"].includes(body?.image_rights_status) ? body.image_rights_status : "unverified";
   const imageSourceUrl = safeHttpsUrl(body?.image_source_url, 2000) || null;
