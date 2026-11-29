@@ -50,6 +50,8 @@ test("article pages render source_url references as safe source links", () => {
 });
 
 test("affiliate disclosure is visible before the hero image so it is not pushed below the fold", () => {
-  assert.match(handler, /dateMarkup \+ disclosure \+ imageMarkup \+ '<article class="article-body">'/);
+  assert.match(handler, /'<main>' \+ disclosure \+ '<div class="eyebrow">'/);
+  assert.match(handler, /Ad \/ Affiliate disclosure: Zevara may receive a commission/);
+  assert.doesNotMatch(handler, /dateMarkup \+ disclosure \+ imageMarkup/);
   assert.match(handler, /at no additional cost to you/);
 });
