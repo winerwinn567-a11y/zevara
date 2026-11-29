@@ -76,10 +76,12 @@
     confetti: '<rect x="420" y="520" width="26" height="12" fill="#ff8fb1" transform="rotate(20 420 520)"/><rect x="1080" y="470" width="26" height="12" fill="#ffd54a" transform="rotate(-30 1080 470)"/><circle cx="1020" cy="420" r="10" fill="#6fd4ff"/><circle cx="500" cy="450" r="10" fill="#b48cff"/>'
   };
 
+  var BLINK = '<defs><radialGradient id="zmBlinkCover" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#f3f6ff"/><stop offset="0.8" stop-color="#e6ecff"/><stop offset="1" stop-color="#dde5ff"/></radialGradient></defs>' +
+    '<g class="zm-blink" aria-hidden="true"><ellipse cx="' + EYE_L.x + '" cy="' + Y + '" rx="68" ry="75" fill="url(#zmBlinkCover)"/><ellipse cx="' + EYE_R.x + '" cy="' + Y + '" rx="68" ry="75" fill="url(#zmBlinkCover)"/></g>';
   function render(svg, name) {
     var s = STATES[name] || STATES.welcome;
-    // welcome is the original pose: no overlay
-    svg.innerHTML = name === 'welcome' ? '' : COVER + s.eyes + s.mouth + (EXTRAS[s.extra] || '');
+    // Preserve the original welcome artwork; blink lids are a subtle overlay.
+    svg.innerHTML = (name === 'welcome' ? '' : COVER + s.eyes + s.mouth + (EXTRAS[s.extra] || '')) + BLINK;
     return s;
   }
 
