@@ -4856,31 +4856,80 @@ document.addEventListener('DOMContentLoaded',function(){
 <script src="/assets/zevara-hero-mascot.js" defer></script>
 <script id="zevara-mascot-expression-init">
 (function(){
-  var root=document.getElementById('zevara-mascot');
-  var button=root&&root.querySelector('.zm-character');
-  if(!button||!window.ZevaraHeroMascot||button.dataset.expressionReady)return;
-  button.dataset.expressionReady='1';
-  var mascot=window.ZevaraHeroMascot.create(button,{start:'welcome',base:'welcome'});
-  var order=['happy','excited','curious','surprised','thinking','sad','sleepy','angry','celebrating','welcome'];
-  var index=0;
-  button.addEventListener('click',function(){mascot.set(order[index%order.length],2200);index++;});
-  document.addEventListener('click',function(event){
-    var link=event.target&&event.target.closest?event.target.closest('a[rel~="sponsored"],a[data-affiliate="true"]'):null;
-    if(link)mascot.set('celebrating',4200);
-  },true);
-  document.addEventListener('zevara:search',function(){
-    setTimeout(function(){
-      var grid=document.getElementById('browse-grid');
-      if(!grid)return;
-      var empty=!!grid.querySelector('p')&&/No tools match|No tools in this category/i.test(grid.textContent);
-      mascot.set(empty?'sad':'curious',empty?2800:1500);
-    },0);
-  });
-  document.addEventListener('zevara:loading',function(event){
-    var active=!!(event.detail&&event.detail.active);
-    if(active){clearTimeout(window.__zevaraLoadingTimer);window.__zevaraLoadingTimer=setTimeout(function(){mascot.set('thinking');},1200);}
-    else{clearTimeout(window.__zevaraLoadingTimer);mascot.set('welcome');}
-  });
+  function initMascotExpressions(){
+    var root=document.getElementById('zevara-mascot');
+    var button=root&&root.querySelector('.zm-character');
+    if(!root||!button)return false;
+    if(!window.ZevaraHeroMascot||typeof window.ZevaraHeroMascot.create!=='function')return false;
+    if(root.dataset.expressionReady==='1')return true;
+    root.dataset.expressionReady='1';
+    var bubble=root.querySelector('.zm-speech');
+    var message=root.querySelector('.zm-message');
+    var mascot=window.ZevaraHeroMascot.create(button,{start:'welcome',base:'welcome'});
+    var expressions=['happy','curious','excited','thinking','surprised','sleepy','celebrating','welcome'];
+    var speechQueue=[
+      {text:'Hi! I’m Zevara’s little guide. Welcome! ✨',face:'happy'},
+      {text:'Looking for the right software? Let’s find your best fit.',face:'curious'},
+      {text:'I can help you compare tools, features, and pricing.',face:'thinking'},
+      {text:'Tap me anytime and I’ll share a tip! 💜',face:'excited'}
+    ];
+    var speechIndex=0, expressionIndex=0, speechTimer;
+    function speech(text,face,duration){
+      if(message)message.textContent=text;
+      if(bubble)bubble.hidden=false;
+      root.classList.remove('celebrate','sad','surprised');
+      if(face==='celebrating')root.classList.add('celebrate');
+      if(face==='sad')root.classList.add('sad');
+      if(face==='surprised')root.classList.add('surprised');
+      mascot.set(face||'welcome',duration||3200);
+      clearTimeout(speechTimer);
+      if(duration!==0)speechTimer=setTimeout(function(){if(bubble)bubble.hidden=true;},duration||5200);
+    }
+    var close=root.querySelector('.zm-close');
+    if(close)close.addEventListener('click',function(e){e.stopPropagation();if(bubble)bubble.hidden=true;});
+    button.addEventListener('click',function(){
+      var item=speechQueue[speechIndex%speechQueue.length];speechIndex++;
+      speech(item.text,item.face,6000);
+    });
+    document.addEventListener('click',function(event){
+      var link=event.target&&event.target.closest?event.target.closest('a[rel~="sponsored"],a[data-affiliate="true"]'):null;
+      if(link)speech('Yay! Thanks for supporting Zevara! 💙','celebrating',4500);
+    },true);
+    document.addEventListener('zevara:search',function(){
+      setTimeout(function(){
+        var grid=document.getElementById('browse-grid');
+        if(!grid)return;
+        var empty=/No tools match|No tools in this category/i.test(grid.textContent||'');
+        speech(empty?'Hmm, no matches yet. Try another filter.':'Ooh, let’s explore these matches!',empty?'sad':'curious',3500);
+      },0);
+    });
+    document.addEventListener('zevara:loading',function(event){
+      var active=!!(event.detail&&event.detail.active);
+      if(active)mascot.set('thinking');
+      else mascot.set('welcome');
+    });
+    window.addEventListener('offline',function(){speech('Connection paused. I’ll be right here when you’re back.','sad',6000);});
+    window.addEventListener('online',function(){speech('You’re back! Let’s keep exploring! 💫','celebrating',4000);});
+    window.setInterval(function(){
+      if(document.hidden|| (bubble&& !bubble.hidden))return;
+      mascot.set(expressions[expressionIndex%expressions.length],2200);
+      expressionIndex++;
+    },4200);
+    window.setInterval(function(){
+      if(document.hidden|| (bubble&& !bubble.hidden))return;
+      var item=speechQueue[speechIndex%speechQueue.length];speechIndex++;
+      speech(item.text,item.face,4800);
+    },14500);
+    window.setTimeout(function(){speech('Hey there! Welcome to Zevara! ✨','happy',6500);},900);
+    return true;
+  }
+  var attempts=0;
+  (function waitForMascotLibrary(){
+    if(initMascotExpressions())return;
+    attempts++;
+    if(attempts<80)window.setTimeout(waitForMascotLibrary,100);
+  })();
+  window.initZevaraMascotExpressions=initMascotExpressions;
 })();
 </script>
 
@@ -5125,5 +5174,104 @@ document.addEventListener('DOMContentLoaded',function(){
     animation:none!important;
   }
   #hybrid-home .hybrid-hero-photo #zevara-mascot .zm-character{transition:none!important}
+}
+</style>
+
+
+<style id="zevara-mascot-live-behavior-v3">
+/* Make the hero mascot visibly alive; keep its original artwork intact. */
+#hybrid-home .hybrid-hero-photo #zevara-mascot{
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column-reverse!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  width:100%!important;
+  overflow:visible!important;
+  pointer-events:none!important;
+  z-index:8!important;
+}
+#hybrid-home .hybrid-hero-photo #zevara-mascot .zm-character{
+  position:relative!important;
+  display:block!important;
+  width:min(48vw,560px)!important;
+  height:auto!important;
+  aspect-ratio:320/340!important;
+  flex:0 0 auto!important;
+  padding:0!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+  pointer-events:auto!important;
+  cursor:pointer;
+  transform-origin:50% 80%;
+  transform-style:preserve-3d!important;
+  animation:zm-idle-breathe 3.6s ease-in-out infinite,zm-expression-bob 6.2s ease-in-out infinite!important;
+  filter:drop-shadow(0 28px 24px rgba(12,8,44,.36)) drop-shadow(0 0 34px rgba(177,157,255,.42))!important;
+}
+#hybrid-home .hybrid-hero-photo #zevara-mascot .zm-stage{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;height:100%!important;
+  overflow:visible!important;
+  transform:translateZ(45px);
+  transform-style:preserve-3d!important;
+  background:transparent!important;border:0!important;border-radius:0!important;
+}
+#hybrid-home .hybrid-hero-photo #zevara-mascot .zm-stage img{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:contain!important;background:transparent!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+#hybrid-home .hybrid-hero-photo #zevara-mascot .zm-face{
+  position:absolute!important;inset:0!important;
+  display:block!important;width:100%!important;height:100%!important;
+  overflow:visible!important;pointer-events:none!important;
+  z-index:3!important;transform:translateZ(70px);
+}
+#hybrid-home .hybrid-hero-photo #zevara-mascot .zm-speech{
+  display:block!important;
+  position:relative!important;z-index:12!important;
+  max-width:min(360px,88vw)!important;
+  min-height:42px;padding:13px 18px!important;
+  margin:0 0 10px!important;
+  border:1px solid rgba(219,205,255,.95)!important;
+  border-radius:20px 20px 20px 5px!important;
+  background:rgba(255,255,255,.96)!important;
+  color:#292044!important;
+  box-shadow:0 16px 42px rgba(19,10,57,.24),0 0 24px rgba(180,157,255,.25)!important;
+  font-size:clamp(13px,1.3vw,17px)!important;
+  line-height:1.45!important;
+  pointer-events:auto!important;
+  animation:zm-speech-pop-v3 .35s cubic-bezier(.2,.8,.2,1) both;
+}
+#hybrid-home .hybrid-hero-photo #zevara-mascot .zm-speech[hidden]{display:none!important}
+#hybrid-home .hybrid-hero-photo #zevara-mascot .zm-close{
+  cursor:pointer;font-size:18px!important;padding:0 0 0 8px!important;
+}
+@keyframes zm-idle-breathe{
+  0%,100%{transform:translate3d(0,3px,20px) rotateY(-3deg) rotateZ(-.8deg) scale(1)}
+  50%{transform:translate3d(0,-13px,48px) rotateY(3deg) rotateZ(.8deg) scale(1.035)}
+}
+@keyframes zm-expression-bob{
+  0%,100%{margin-top:0}
+  35%{margin-top:-5px}
+  70%{margin-top:2px}
+}
+@keyframes zm-speech-pop-v3{
+  from{opacity:0;transform:translate3d(0,12px,65px) scale(.92)}
+  to{opacity:1;transform:translate3d(0,0,65px) scale(1)}
+}
+@media(max-width:700px){
+  #hybrid-home .hybrid-hero-photo #zevara-mascot .zm-character{width:min(88vw,430px)!important}
+  #hybrid-home .hybrid-hero-photo #zevara-mascot .zm-speech{max-width:88vw!important;font-size:13px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #hybrid-home .hybrid-hero-photo #zevara-mascot .zm-character{animation:none!important}
+  #hybrid-home .hybrid-hero-photo #zevara-mascot .zm-speech{animation:none!important}
 }
 </style>
