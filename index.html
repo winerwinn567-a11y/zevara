@@ -4018,85 +4018,105 @@ var SCORE_CRITERIA = {};
 (function(){
   const btn=document.getElementById('zevara-star-btn');
   const chat=document.getElementById('zevara-chat-sparkle');
-  if(btn && btn.parentElement !== document.body) document.body.appendChild(btn);
-  if(chat && chat.parentElement !== document.body) document.body.appendChild(chat);
+  if(!btn||!chat)return;
+  if(btn.parentElement!==document.body)document.body.appendChild(btn);
+  if(chat.parentElement!==document.body)document.body.appendChild(chat);
   const close=document.getElementById('zevara-sparkle-close');
   const header=document.getElementById('zevara-sparkle-header');
-  let bDragging=false,bMoved=false,bSX,bSY,bOX,bOY;
-  let cDragging=false,cSX,cSY,cOX,cOY;
-  let dragFrame=0,lastPX=0,lastPY=0;
+  if(!header)return;
 
-  function renderDrag(){
-    dragFrame=0;
-    if(bDragging){
-      const dx=lastPX-bSX, dy=lastPY-bSY;
-      if(Math.abs(dx)>5||Math.abs(dy)>5) bMoved=true;
-      if(bMoved){
-        const nl=Math.max(8,Math.min(innerWidth-btn.offsetWidth-8,bOX+dx));
-        const nt=Math.max(8,Math.min(innerHeight-btn.offsetHeight-8,bOY+dy));
-        btn.style.left=nl+'px'; btn.style.top=nt+'px'; btn.style.right='auto'; btn.style.bottom='auto';
-      }
+  let bDragging=false,bMoved=false,bSX=0,bSY=0,bOX=0,bOY=0;
+  let cDragging=false,cMoved=false,cSX=0,cSY=0,cOX=0,cOY=0;
+  let activePointerId=null,dragFrame=0,lastPX=0,lastPY=0,suppressClick=false;
+
+  function clamp(value,min,max){return Math.max(min,Math.max(min,Math.min(max,value)));}
+  function applyPosition(){
+    if(bDragging&&bMoved){
+      const left=clamp(bOX+(lastPX-bSX),8,window.innerWidth-btn.offsetWidth-8);
+      const top=clamp(bOY+(lastPY-bSY),8,window.innerHeight-btn.offsetHeight-8);
+      btn.style.left=left+'px';btn.style.top=top+'px';btn.style.right='auto';btn.style.bottom='auto';
     }
-    if(cDragging){
-      const nl=Math.max(8,Math.min(innerWidth-chat.offsetWidth-8,cOX+(lastPX-cSX)));
-      const nt=Math.max(8,Math.min(innerHeight-chat.offsetHeight-8,cOY+(lastPY-cSY)));
-      chat.style.left=nl+'px'; chat.style.top=nt+'px'; chat.style.right='auto'; chat.style.bottom='auto';
+    if(cDragging&&cMoved){
+      const left=clamp(cOX+(lastPX-cSX),8,window.innerWidth-chat.offsetWidth-8);
+      const top=clamp(cOY+(lastPY-cSY),8,window.innerHeight-chat.offsetHeight-8);
+      chat.style.left=left+'px';chat.style.top=top+'px';chat.style.right='auto';chat.style.bottom='auto';
     }
   }
+  function onPointerMove(e){
+    if(activePointerId===null||e.pointerId!==activePointerId||(!bDragging&&!cDragging))return;
+    lastPX=e.clientX;lastPY=e.clientY;
+    if(bDragging&&Math.hypot(lastPX-bSX,lastPY-bSY)>6)bMoved=true;
+    if(cDragging&&Math.hypot(lastPX-cSX,lastPY-cSY)>6)cMoved=true;
+    if(!dragFrame)dragFrame=requestAnimationFrame(function(){dragFrame=0;applyPosition();});
+  }
+  function finishPointer(e){
+    if(activePointerId!==null&&e.pointerId!==activePointerId)return;
+    if(dragFrame){cancelAnimationFrame(dragFrame);dragFrame=0;}
+    applyPosition();
+    const moved=bMoved||cMoved;
+    bDragging=false;cDragging=false;activePointerId=null;
+    if(moved){
+      suppressClick=true;
+      setTimeout(function(){suppressClick=false;bMoved=false;cMoved=false;},300);
+    }else{bMoved=false;cMoved=false;}
+  }
 
-  // BTN - pointer events (fix HP)
-  btn.addEventListener('pointerdown', e=>{
-    bDragging=true; bMoved=false; bSX=e.clientX; bSY=e.clientY;
-    const r=btn.getBoundingClientRect(); bOX=r.left; bOY=r.top;
-    btn.setPointerCapture(e.pointerId);
+  btn.addEventListener('pointerdown',function(e){
+    if(e.button!==undefined&&e.button!==0)return;
+    activePointerId=e.pointerId;bDragging=true;bMoved=false;
+    bSX=lastPX=e.clientX;bSY=lastPY=e.clientY;
+    const r=btn.getBoundingClientRect();bOX=r.left;bOY=r.top;
+    if(btn.setPointerCapture)btn.setPointerCapture(e.pointerId);
   });
-  window.addEventListener('pointermove', e=>{
-    if(!bDragging&&!cDragging) return;
-    lastPX=e.clientX; lastPY=e.clientY;
-    if(!dragFrame) dragFrame=requestAnimationFrame(renderDrag);
-  }, {passive:true});
-  window.addEventListener('pointerup', e=>{
-    if(bDragging){ bDragging=false; setTimeout(()=>{ bMoved=false; },120); }
-    cDragging=false;
+  header.addEventListener('pointerdown',function(e){
+    if(e.target&&e.target.closest&&e.target.closest('#zevara-sparkle-close'))return;
+    if(e.button!==undefined&&e.button!==0)return;
+    activePointerId=e.pointerId;cDragging=true;cMoved=false;
+    cSX=lastPX=e.clientX;cSY=lastPY=e.clientY;
+    const r=chat.getBoundingClientRect();cOX=r.left;cOY=r.top;
+    if(header.setPointerCapture)header.setPointerCapture(e.pointerId);
+  });
+  window.addEventListener('pointermove',onPointerMove,{passive:true});
+  window.addEventListener('pointerup',finishPointer);
+  window.addEventListener('pointercancel',finishPointer);
+  window.addEventListener('blur',function(){
+    if(activePointerId!==null)finishPointer({pointerId:activePointerId});
   });
 
-  // header drag
-  header.addEventListener('pointerdown', e=>{
-    cDragging=true; cSX=e.clientX; cSY=e.clientY;
-    const r=chat.getBoundingClientRect(); cOX=r.left; cOY=r.top;
-    header.setPointerCapture(e.pointerId);
-  });
-
-  // CLICK - MUST CHECK MOVED
-  btn.addEventListener('click', e=>{
-    if(bMoved){ e.preventDefault(); e.stopPropagation(); console.log('blocked because dragged'); return; }
-    console.log('open chat');
+  btn.addEventListener('click',function(e){
+    if(suppressClick||bMoved){e.preventDefault();e.stopPropagation();suppressClick=false;return;}
     chat.classList.toggle('show');
   });
-  close.addEventListener('click', ()=>chat.classList.remove('show'));
+  if(close)close.addEventListener('click',function(){chat.classList.remove('show');});
 
-  // simple chat
   const input=document.getElementById('chat-input-s');
   const send=document.getElementById('chat-send-s');
   const msgs=document.getElementById('chat-messages-sparkle');
-  function escapeHTML(t){const d=document.createElement('div');d.textContent=String(t);return d.innerHTML;}
-  function addMsg(t,c,trusted){const d=document.createElement('div');d.className=c;d.innerHTML=trusted?t:escapeHTML(t);msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
-  function qChat(q){
-    if(!q) return;
-    addMsg(q,'msg-user-s',false); input.value=''; input.disabled=true; send.disabled=true;
-    let rep='';
-    const kw=q.toLowerCase();
-    if(typeof getZevaraReply==='function'){
-      try { rep=getZevaraReply(kw); } catch(e) { rep='I can help with email, CRM, project management, design, ecommerce, accounting, automation, security, analytics, or video tools.'; }
-    }
-    if(typeof ZEVARA_TOOLS!=='undefined' && (kw.includes('find')||kw.includes('recommend')||kw.includes('best'))){
-      const f=ZEVARA_TOOLS.filter(t=>t.name.toLowerCase().includes(kw)||t.cat.toLowerCase().includes(kw)).slice(0,3);
-      if(f.length) rep='Found '+f.length+' matching tools:<br>'+f.map(t=>'<b>'+escapeHTML(t.name)+'</b> — '+escapeHTML(t.priceFree?'Free':'$'+t.price+'/mo')).join('<br>');
-    }
-    setTimeout(()=>{addMsg(rep,'msg-ai-s',true);input.disabled=false;send.disabled=false;input.focus();},250);
+  function escapeHTML(value){const d=document.createElement('div');d.textContent=String(value);return d.innerHTML;}
+  function addMsg(value,className,trusted){
+    if(!msgs)return;
+    const node=document.createElement('div');node.className=className;
+    node.innerHTML=trusted?value:escapeHTML(value);
+    msgs.appendChild(node);msgs.scrollTop=msgs.scrollHeight;
   }
-  send.addEventListener('click',()=>qChat(input.value.trim()));
-  input.addEventListener('keydown',e=>{ if(e.isComposing||e.keyCode===229)return; if(e.key==='Enter') qChat(input.value.trim()); });
+  function qChat(question){
+    if(!input||!send||!msgs||!question)return;
+    addMsg(question,'msg-user-s',false);input.value='';input.disabled=true;send.disabled=true;
+    let reply='';
+    const keyword=question.toLowerCase();
+    if(typeof getZevaraReply==='function'){
+      try{reply=getZevaraReply(keyword);}catch(error){reply='I can help with email, CRM, project management, design, ecommerce, accounting, automation, security, analytics, or video tools.';}
+    }
+    if(typeof ZEVARA_TOOLS!=='undefined'&&(keyword.includes('find')||keyword.includes('recommend')||keyword.includes('best'))){
+      const found=ZEVARA_TOOLS.filter(tool=>tool.name.toLowerCase().includes(keyword)||tool.cat.toLowerCase().includes(keyword)).slice(0,3);
+      if(found.length)reply='Found '+found.length+' matching tools:<br>'+found.map(tool=>'<b>'+escapeHTML(tool.name)+'</b> — '+escapeHTML(tool.priceFree?'Free':'$'+tool.price+'/mo')).join('<br>');
+    }
+    setTimeout(function(){addMsg(reply,'msg-ai-s',true);input.disabled=false;send.disabled=false;input.focus();},250);
+  }
+  if(send&&input){
+    send.addEventListener('click',function(){qChat(input.value.trim());});
+    input.addEventListener('keydown',function(e){if(e.isComposing||e.keyCode===229)return;if(e.key==='Enter')qChat(input.value.trim());});
+  }
 })();
 </script>
 
