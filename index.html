@@ -946,6 +946,34 @@ body.hybrid-legacy-open #compare-result{overflow-x:auto!important}
   #hybrid-home .hybrid-hero:after{transition:none!important}
 }
 </style>
+<style id="zevara-hero-motion">
+#zevara-mascot .zm-stage{position:relative;display:block;width:100%;height:100%;transform-origin:50% 90%;will-change:transform}
+#zevara-mascot .zm-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+#zevara-mascot .zm-face{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#zevara-mascot .zm-stage.bob{animation:zm-bob 3.2s ease-in-out infinite}
+#zevara-mascot .zm-stage.slow{animation-duration:5s}
+#zevara-mascot .zm-stage.bounce{animation:zm-bounce .7s ease-in-out infinite}
+#zevara-mascot .zm-stage.tilt{animation:zm-tilt 1.8s ease-in-out infinite}
+#zevara-mascot .zm-stage.squash{animation:zm-squash 1.2s ease-in-out infinite}
+#zevara-mascot .zm-stage.droop{animation:zm-droop 3s ease-in-out infinite}
+#zevara-mascot .zm-stage.shake{animation:zm-shake 1.2s linear infinite}
+@keyframes zm-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes zm-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px) scale(1.02)}}
+@keyframes zm-tilt{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes zm-squash{0%,100%{transform:scale(1,1)}50%{transform:scale(1.04,.94)}}
+@keyframes zm-droop{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(4px) rotate(-3deg)}}
+@keyframes zm-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@media(prefers-reduced-motion:reduce){#zevara-mascot .zm-stage{animation:none!important}}
+#hybrid-home .hybrid-hero-photo #zevara-mascot{z-index:auto!important;filter:none!important}
+#hybrid-home .hybrid-hero-photo #zevara-mascot .zm-character{filter:none!important;animation:none!important;transform:none!important;z-index:auto!important;background:none!important;border:0!important;box-shadow:none!important}
+#zevara-mascot .zm-stage{mix-blend-mode:screen}
+#zevara-mascot .zm-stage img{-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent 100%);mask-image:radial-gradient(closest-side,#000 72%,transparent 100%)}
+#zevara-mascot .zm-stage img{transform-origin:50% 88%;animation:zm-breathe 4.8s ease-in-out infinite}
+#zevara-mascot .zm-blink ellipse{transform-box:fill-box;transform-origin:center;transform:scaleY(0);animation:zm-blink 6.4s infinite}
+@keyframes zm-blink{0%,92%,100%{transform:scaleY(0)}94%,96%{transform:scaleY(1)}}
+@keyframes zm-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.012,1.018)}}
+@media(prefers-reduced-motion:reduce){#zevara-mascot .zm-stage img{animation:none!important;transform:none!important}#zevara-mascot .zm-blink ellipse{animation:none!important;transform:scaleY(0)!important}}
+</style>
 </head>
 <body>
 <div class="aurora-orb aurora-orb-1"></div>
@@ -1019,11 +1047,7 @@ document.addEventListener('DOMContentLoaded', function(){
   <main>
     <section class="hybrid-hero" id="discover"><article class="hybrid-hero-copy"><span class="hybrid-kicker">INDEPENDENT SAAS RESEARCH</span><h1>Find the Right SaaS Tools for Your <em>Business</em></h1><p>Compare software with clear pricing research, practical feature breakdowns, and side-by-side analysis.</p><a href="#zevara-published-articles" class="hybrid-primary">Explore Reviews →</a><div class="hybrid-meta"><span>Independent research</span><span>Affiliate links disclosed</span></div></article><div class="hybrid-hero-photo" aria-label="Zevara mascot">
   <div id="zevara-mascot" aria-live="polite">
-    <button class="zm-character" type="button" aria-label="Say hello to Zevara's mascot">
-      <span class="zm-ear left"></span><span class="zm-ear right"></span>
-      <span class="zm-body"><span class="zm-eye left"></span><span class="zm-eye right"></span><span class="zm-cheek left"></span><span class="zm-cheek right"></span><span class="zm-mouth"></span></span>
-      <span class="zm-foot left"></span><span class="zm-foot right"></span>
-    </button>
+    <button class="zm-character" type="button" aria-label="Say hello to Zevara's mascot"><span class="zm-stage"><img src="https://raw.githubusercontent.com/winerwinn567-a11y/zevara/icon-header/assets/zevara-mascot-hero.jpg" alt="" width="320" height="340"></span></button>
     <div class="zm-speech" hidden><span class="zm-message"></span><button class="zm-close" type="button" aria-label="Dismiss greeting">×</button></div>
   </div>
 </div><div class="hybrid-slider">‹ <b>1 / 5</b> • • • ›</div></section>
@@ -4285,6 +4309,7 @@ document.addEventListener('DOMContentLoaded',function(){
   async function loadArticles(){
     if(articleLoadInProgress)return;
     articleLoadInProgress=true;
+    document.dispatchEvent(new CustomEvent('zevara:loading',{detail:{active:true,source:'articles'}}));
     try{
     const host=mountArticles(), status=host.querySelector('.hybrid-articles-status'), grid=host.querySelector('.hybrid-articles-grid'), slot=document.getElementById('hybrid-legacy-slot');
     if(window.zevaraHybridShowArticleView)window.zevaraHybridShowArticleView();
@@ -4310,7 +4335,7 @@ document.addEventListener('DOMContentLoaded',function(){
     }catch{
       status.textContent=grid.children.length?'Existing Zevara guides are shown. New articles are temporarily unavailable.':'Published articles are temporarily unavailable. Please try again shortly.';
     }
-    }finally{articleLoadInProgress=false;}
+    }finally{articleLoadInProgress=false;document.dispatchEvent(new CustomEvent('zevara:loading',{detail:{active:false,source:'articles'}}));}
   }
   function setArticleMetadata(article){
     const title=article.seo_title||article.title+' | Zevara';
@@ -4832,6 +4857,11 @@ document.addEventListener('DOMContentLoaded',function(){
 }
 </style>
 
+<script src="https://raw.githubusercontent.com/winerwinn567-a11y/zevara/icon-header/assets/zevara-hero-mascot.js"></script>
+<script>(function(){var b=document.querySelector('#zevara-mascot .zm-character');if(!b||!window.ZevaraHeroMascot)return;var m=ZevaraHeroMascot.create(b,{start:'welcome',base:'welcome'});var order=['excited','happy','curious','surprised','thinking','celebrating','sleepy','welcome'],i=0;b.addEventListener('click',function(){m.set(order[i%order.length],2200);i++;});
+var search=document.querySelector('.hybrid-search input');if(search)search.addEventListener('input',function(){setTimeout(function(){var grid=document.getElementById('browse-grid');if(!grid)return;var empty=!!grid.querySelector('p')&&/No tools match|No tools in this category/i.test(grid.textContent);m.set(empty?'sad':'curious',empty?2800:1500);},0);});
+document.addEventListener('zevara:loading',function(e){var active=!!(e.detail&&e.detail.active);if(active){clearTimeout(window.__zevaraLoadingTimer);window.__zevaraLoadingTimer=setTimeout(function(){m.set('thinking');},1200);}else{clearTimeout(window.__zevaraLoadingTimer);m.set('welcome');}});
+})();</script>
 </body>
 </html>
 
