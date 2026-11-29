@@ -256,3 +256,17 @@ test('privacy notice identifies the individual operator and uses one confirmed p
   assert.doesNotMatch(html, /hello@zevara\.(?:com|app)/);
   assert.match(html, /Privacy requests: winerwinn567@gmail\.com/);
 });
+
+
+test('privacy notice explains Vercel processing, international transfers, retention limits, third-party links and regulator routes', () => {
+  const privacy = html.slice(html.indexOf('id="modal-privacy"'), html.indexOf('id="modal-terms"'));
+  assert.match(privacy, /Vercel Data Processing Addendum/);
+  assert.match(privacy, /primary processing facilities are in the United States/);
+  assert.match(privacy, /visitor hash used by Web Analytics is automatically discarded after 24 hours/);
+  assert.match(privacy, /has not independently verified a fixed retention period/);
+  assert.match(privacy, /Third-Party Links and Affiliate Programs/);
+  assert.match(privacy, /Information Commissioner's Office/);
+  assert.match(privacy, /Office of the Privacy Commissioner of Canada/);
+  assert.match(privacy, /Office of the Australian Information Commissioner/);
+  assert.match(privacy, /California Privacy Protection Agency/);
+});
