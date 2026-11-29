@@ -33,7 +33,7 @@ test('affiliate disclosure identifies all confirmed affiliate partners without i
 });
 
 test('Terms identify the site operator and preserve mandatory consumer rights', () => {
-  const terms = html.slice(html.indexOf('id="modal-terms"'), html.indexOf('id="modal-disclosure"'));
+  const terms = html.slice(html.indexOf('id="modal-terms"'), html.indexOf('id="modal-cookies"'));
   assert.match(terms, /Erwin Prasetya/);
   assert.match(terms, /mandatory consumer rights/);
 });
