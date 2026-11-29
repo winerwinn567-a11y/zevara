@@ -969,8 +969,10 @@ body.hybrid-legacy-open #compare-result{overflow-x:auto!important}
 #zevara-mascot .zm-stage{mix-blend-mode:screen}
 #zevara-mascot .zm-stage img{-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent 100%);mask-image:radial-gradient(closest-side,#000 72%,transparent 100%)}
 #zevara-mascot .zm-stage img{transform-origin:50% 88%;animation:zm-breathe 4.8s ease-in-out infinite}
+#zevara-mascot .zm-blink ellipse{transform-box:fill-box;transform-origin:center;transform:scaleY(0);animation:zm-blink 6.4s infinite}
+@keyframes zm-blink{0%,92%,100%{transform:scaleY(0)}94%,96%{transform:scaleY(1)}}
 @keyframes zm-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.012,1.018)}}
-@media(prefers-reduced-motion:reduce){#zevara-mascot .zm-stage img{animation:none!important;transform:none!important}}
+@media(prefers-reduced-motion:reduce){#zevara-mascot .zm-stage img{animation:none!important;transform:none!important}#zevara-mascot .zm-blink ellipse{animation:none!important;transform:scaleY(0)!important}}
 </style>
 </head>
 <body>
