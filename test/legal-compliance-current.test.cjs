@@ -19,7 +19,7 @@ test('cookie policy is linked from navigation, legal footer, and article pages',
   assert.match(html, /id="modal-cookies"/);
   assert.match(html, /Cookie &amp; Storage Policy/);
   assert.match(html, /does not currently send newsletter emails/);
-  assert.match(articlePage, /href="\\/cookies"/);
+  assert.ok(articlePage.includes('href="/cookies"'));
 });
 
 test('affiliate disclosure identifies the active programs without implying endorsement', () => {
