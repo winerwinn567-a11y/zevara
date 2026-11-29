@@ -75,7 +75,7 @@ Audit target: the Vercel production alias zevara-nine.vercel.app, resolved to th
 
 - The catalog contains affiliate links for ActiveCampaign and Systeme.io. The Affiliate Disclosure modal names both, but the FAQ structured data previously named only ActiveCampaign. A regression test and correction are included in PR #12.
 - The disclosure's jurisdiction line was corrected in the PR to distinguish affiliate-advertising frameworks (US FTC Endorsement Guides, UK CAP Code/ASA, Canada's Competition Act, Australia's Australian Consumer Law) from email-marketing rules such as CASL.
-- Privacy Policy currently names hello@zevara.com; the footer contact uses hello@zevara.app. The correct public contact must be confirmed and made consistent.
+- RESOLVED IN PR #12 (2026-11-30): the operator is identified as Erwin Prasetya, an individual based in Indonesia, and the single confirmed public contact/privacy email is winerwinn567@gmail.com. The Privacy Policy and site contact references now use this address consistently. No registered-company status or street address is claimed.
 - The Privacy Policy was updated in PR #12 to identify Vercel Web Analytics, its cookieless request-derived daily hash, browser localStorage for Saved Stacks, and the disconnected newsletter form. It still does not identify the legal operator/controller or fully document lawful bases, retention, processors, transfers, rights by jurisdiction, and complaint routes. Do not invent the operator's legal name or address.
 - The old “Accept All / Essential Only” cookie banner was replaced with a factual notice because the current page uses Vercel Web Analytics (which Vercel documents as cookieless) and browser localStorage for requested features. If non-essential device storage or tracking is added later, implement valid prior consent and an equally easy withdrawal mechanism before loading it.
 - Unsupported fixed monthly/quarterly update promises in the FAQ, Terms, and Methodology were removed in PR #12; listing-level last-checked timestamps still need to be added so freshness can be audited.
@@ -83,3 +83,12 @@ Audit target: the Vercel production alias zevara-nine.vercel.app, resolved to th
 ### Current disposition
 
 Catalog data parity is verified by source inspection. Feature presence is verified statically, but browser-level behavior, mobile accessibility, cookie-consent withdrawal, the article view, and full legal sufficiency remain open. This migration must not be marked complete until those checks pass. No production deployment is authorized by this audit.
+
+
+### Follow-up — operator/contact confirmation (2026-11-30)
+
+- The user explicitly confirmed the operator name: Erwin Prasetya.
+- Gmail history and prior merged PRs confirm `winerwinn567@gmail.com` as the public contact address.
+- PR #12 now identifies Zevara as an independent website operated by this individual in Indonesia; it does not invent a company registration or street address.
+- All previous `hello@zevara.com` and `hello@zevara.app` occurrences in the PR #12 homepage source were replaced. A regression test prevents either old address from returning.
+- This resolves only the operator/contact identity blocker. It does not complete the full privacy-law assessment or establish all processor, retention, legal-basis, transfer, and complaint-route details.
