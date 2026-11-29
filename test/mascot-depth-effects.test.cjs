@@ -36,7 +36,7 @@ test('expression controller initializes after the deferred mascot library is rea
   const init = html.slice(html.indexOf('<script id="zevara-mascot-expression-init">'));
   assert.ok(init.includes('function initMascotExpressions'));
   assert.ok(init.includes('window.ZevaraHeroMascot'));
-  assert.ok(init.includes('setTimeout(initMascotExpressions'));
+  assert.ok(init.includes('function waitForMascotLibrary'));\n  assert.ok(init.includes('setTimeout(waitForMascotLibrary,100)'));
 });
 
 test('mascot has automatic expression cycling and visible text speech', () => {
@@ -51,5 +51,5 @@ test('mascot motion and face overlay are explicitly animated and visible', () =>
   assert.ok(html.includes('#zevara-mascot .zm-character{'));
   assert.ok(html.includes('.zm-face{'));
   assert.ok(html.includes('animation:zm-idle-breathe'));
-  assert.ok(html.includes('animation:zm-expression-bob'));
+  assert.ok(html.includes('zm-expression-bob 6.2s ease-in-out infinite'));
 });
