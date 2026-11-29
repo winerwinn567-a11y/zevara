@@ -7,7 +7,7 @@ const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 const immersive = html.match(/<style id="zevara-mascot-immersive-depth-v2">([\\s\\S]*?)<\\/style>/)?.[1] || '';
 
 test('hero mascot is genuinely oversized on desktop and mobile', () => {
-  assert.match(immersive, /\\.zm-character[\\s\\S]*?width:\\s*min\\(.*?480px/s);
+  assert.match(immersive, /\\.zm-character[\\s\\S]*?width:\\s*min\\(.*?540px/s);
   assert.match(immersive, /@media\\s*\\(max-width:\\s*700px\\)[\\s\\S]*?width:\\s*min\\(88vw,\\s*420px\\)/);
 });
 
