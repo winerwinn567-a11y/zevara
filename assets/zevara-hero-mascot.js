@@ -3,8 +3,8 @@
   var NS = 'http://www.w3.org/2000/svg';
 
   // The supplied mascot artwork already contains its intended eyes and mouth.
-  // Never paint replacement eye/mouth shapes over that artwork.
-  var EYE_L = { x: 620, y: 749 }, EYE_R = { x: 910, y: 749 }, Y = 749;
+  // Keep those pixels intact; expression overlays are limited to the mouth and effects.
+  var EYE_L = { x: 620, y: 749 }, EYE_R = { x: 910, y: 749 };
   function openEye() { return ''; }
   function arcEye() { return ''; }
   function lid() { return ''; }
@@ -45,14 +45,18 @@
   };
 
   function render(svg, name) {
-    // Keep the original face pixels untouched for every expression.
-    svg.innerHTML = '';
-    return STATES[name] || STATES.welcome;
+    var state = STATES[name] || STATES.welcome;
+    // Render the state-specific overlays instead of clearing the SVG to a blank layer.
+    // The original mascot image remains the base artwork and is never replaced.
+    svg.innerHTML = [state.eyes, state.mouth, state.extra && EXTRAS[state.extra]]
+      .filter(Boolean).join('');
+    return state;
   }
 
   function create(root, options) {
     options = options || {};
     var stage = root.querySelector('.zm-stage');
+    if (!stage) return { set: function () {}, get: function () { return options.start || 'welcome'; } };
     var svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('viewBox', '0 0 1536 1536');
     svg.setAttribute('class', 'zm-face');
@@ -62,7 +66,7 @@
 
     function set(name, ms) {
       var s = render(svg, name);
-      stage.className = 'zm-stage ' + s.cls + (name === current ? '' : '');
+      stage.className = 'zm-stage ' + s.cls;
       stage.setAttribute('data-state', name);
       current = name;
       clearTimeout(timer);
