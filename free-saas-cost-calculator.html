@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Free SaaS total cost of ownership calculator. Compare up to three software options over one, two, or three years. Runs privately in your browser.">
+<title>Free SaaS Cost Calculator | Zevara</title>
+<style>
+:root{--navy:#14233b;--blue:#2878d0;--pale:#eef5fc;--line:#d9e1ea;--muted:#586579}*{box-sizing:border-box}body{margin:0;background:#f6f8fb;color:var(--navy);font:16px/1.55 Arial,sans-serif}header{background:#fff;border-bottom:1px solid var(--line);padding:15px max(20px,calc((100% - 1080px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-size:20px;font-weight:800;color:var(--navy);text-decoration:none}header a:last-child{color:var(--blue);font-weight:700;text-decoration:none}main{max-width:1080px;margin:30px auto;padding:0 18px}.hero,.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin:14px 0}.hero{background:linear-gradient(135deg,var(--pale),#fff)}.eyebrow{font-size:12px;font-weight:800;letter-spacing:1.4px;color:var(--blue)}h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:8px 0}h2{font-size:20px;margin:0 0 12px}.muted{color:var(--muted)}.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}label{display:block;font-size:13px;font-weight:700;color:var(--muted)}select,input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--navy);font:inherit}.term{max-width:180px}.vendors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.vendor{border:1px solid var(--line);border-radius:12px;padding:15px;min-width:0}.vendor h3{margin:0 0 12px;font-size:17px}.field{margin:10px 0}.field small{display:block;color:var(--muted);font-weight:400;margin-top:3px}.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.result{background:var(--pale);border-radius:12px;padding:16px}.result strong{display:block;font-size:24px;overflow-wrap:anywhere}.winner{outline:2px solid var(--blue)}button{border:0;border-radius:9px;background:var(--blue);color:#fff;padding:11px 16px;font-weight:800;cursor:pointer}.secondary{background:#e8eef6;color:var(--navy)}.note{font-size:13px;color:var(--muted)}footer{text-align:center;padding:24px;color:var(--muted);font-size:13px} @media(max-width:760px){.vendors,.results{grid-template-columns:1fr}.vendor{padding:13px}.term{max-width:100%}}@media print{header,.controls button,.no-print{display:none!important}body{background:#fff}.hero,.panel{break-inside:avoid;box-shadow:none}main{margin:0;max-width:none}.vendor{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/">ZEVARA</a><a href="/free-saas-buyer-checklist.html">Free Buyer Checklist →</a></header>
+<main>
+<section class="hero"><span class="eyebrow">FREE ZEVARA TOOL</span><h1>Compare the real cost of SaaS</h1><p class="muted">Estimate the total cost of up to three software options over time. Include subscriptions, setup, add-ons, and other one-time costs—not just the advertised starting price.</p><div class="controls"><label class="term">Comparison period<select id="years"><option value="1">1 year</option><option value="2">2 years</option><option value="3" selected>3 years</option></select></label><button type="button" id="calculate">Update comparison</button><button type="button" class="secondary" id="print">Print / Save as PDF</button></div></section>
+<section class="panel"><h2>Enter your estimates</h2><p class="note">All amounts use the same currency. Enter 0 for costs that do not apply. Calculations happen locally in this browser; this page does not send or store your entries.</p>
+<div class="vendors" id="vendors">
+<article class="vendor"><h3>Option 1</h3><div class="field"><label for="name1">Software name</label><input id="name1" value="Option A" maxlength="60"></div><div class="field"><label for="monthly1">Monthly subscription</label><input id="monthly1" type="number" min="0" step="0.01" value="49"></div><div class="field"><label for="seats1">Number of seats</label><input id="seats1" type="number" min="1" step="1" value="1"></div><div class="field"><label for="setup1">One-time setup / onboarding</label><input id="setup1" type="number" min="0" step="0.01" value="0"></div><div class="field"><label for="addons1">Monthly add-ons / usage</label><input id="addons1" type="number" min="0" step="0.01" value="0"></div><div class="field"><label for="other1">Other one-time costs</label><input id="other1" type="number" min="0" step="0.01" value="0"></div></article><article class="vendor"><h3>Option 2</h3><div class="field"><label for="name2">Software name</label><input id="name2" value="Option B" maxlength="60"></div><div class="field"><label for="monthly2">Monthly subscription</label><input id="monthly2" type="number" min="0" step="0.01" value="79"></div><div class="field"><label for="seats2">Number of seats</label><input id="seats2" type="number" min="1" step="1" value="1"></div><div class="field"><label for="setup2">One-time setup / onboarding</label><input id="setup2" type="number" min="0" step="0.01" value="0"></div><div class="field"><label for="addons2">Monthly add-ons / usage</label><input id="addons2" type="number" min="0" step="0.01" value="0"></div><div class="field"><label for="other2">Other one-time costs</label><input id="other2" type="number" min="0" step="0.01" value="0"></div></article><article class="vendor"><h3>Option 3</h3><div class="field"><label for="name3">Software name</label><input id="name3" value="Option C" maxlength="60"></div><div class="field"><label for="monthly3">Monthly subscription</label><input id="monthly3" type="number" min="0" step="0.01" value="99"></div><div class="field"><label for="seats3">Number of seats</label><input id="seats3" type="number" min="1" step="1" value="1"></div><div class="field"><label for="setup3">One-time setup / onboarding</label><input id="setup3" type="number" min="0" step="0.01" value="0"></div><div class="field"><label for="addons3">Monthly add-ons / usage</label><input id="addons3" type="number" min="0" step="0.01" value="0"></div><div class="field"><label for="other3">Other one-time costs</label><input id="other3" type="number" min="0" step="0.01" value="0"></div></article>
+</div></section>
+<section class="panel"><h2>Estimated total cost</h2><div class="results" id="results" aria-live="polite"></div><p class="note" id="formula"></p></section>
+<section class="panel"><h2>Before you decide</h2><ul><li>Check whether prices are billed monthly or annually.</li><li>Confirm seat minimums, taxes, implementation fees, and renewal increases.</li><li>Check whether required features are included or sold as add-ons.</li><li>Compare cancellation terms, data export, support, and security requirements.</li></ul><p class="note">This is an educational estimate, not a vendor quote or financial, legal, security, or procurement advice. Verify current prices and terms with each provider.</p><p><a href="/free-saas-buyer-checklist.html">Use the free SaaS Buyer Checklist →</a></p></section>
+</main><footer>Zevara · Free educational resource · Version 1.0 · November 2026</footer>
+<script>
+(function(){
+const money=n=>new Intl.NumberFormat(undefined,{style:'decimal',minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
+function calculate(){
+ const years=Number(document.getElementById('years').value),months=years*12;
+ const items=[1,2,3].map(n=>{
+  const val=id=>Math.max(0,Number(document.getElementById(id+n).value)||0);
+  const name=document.getElementById('name'+n).value.trim()||'Option '+n;
+  const seats=Math.max(1,Math.floor(val('seats')));
+  const monthly=(val('monthly')+val('addons'))*seats;
+  return {name,total:monthly*months+val('setup')+val('other'),monthly,seats};
+ });
+ const min=Math.min(...items.map(x=>x.total));
+ document.getElementById('results').innerHTML=items.map(x=>'<article class="result '+(x.total===min?'winner':'')+'"><span class="note">'+escapeHtml(x.name)+'</span><strong>'+money(x.total)+'</strong><span class="note">'+years+'-year estimate · '+money(x.monthly)+'/month</span>'+(x.total===min?'<p class="note"><b>Lowest estimate</b></p>':'')+'</article>').join('');
+ document.getElementById('formula').textContent='Formula: (monthly subscription + monthly add-ons) × seats × '+months+' months + setup + other one-time costs. Currency is not specified; use the same currency for every field.';
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+document.getElementById('calculate').addEventListener('click',calculate);
+document.getElementById('vendors').addEventListener('input',calculate);
+document.getElementById('years').addEventListener('change',calculate);
+document.getElementById('print').addEventListener('click',()=>window.print());
+calculate();
+})();
+</script>
+</body></html>
