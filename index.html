@@ -819,6 +819,63 @@ body.hybrid-legacy-open #compare-result{overflow-x:auto!important}
 @media(max-width:640px){.hybrid-hero-photo{min-height:260px}.hybrid-hero-photo #zevara-mascot .zm-character{width:190px;height:205px}}
 </style>
 
+
+<style id="zevara-hero-mascot-blend">
+/* One continuous hero stage: the mascot and headline share the same visual atmosphere. */
+#hybrid-home .hybrid-hero{
+  isolation:isolate;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 73% 48%,rgba(111,91,255,.42) 0%,rgba(54,105,210,.18) 30%,transparent 57%),
+    radial-gradient(ellipse at 48% 110%,rgba(28,190,226,.18) 0%,transparent 48%),
+    linear-gradient(112deg,#101a46 0%,#17245b 48%,#20266a 100%) !important;
+}
+#hybrid-home .hybrid-hero-copy{
+  z-index:3;
+  background:linear-gradient(90deg,rgba(12,22,61,.16),rgba(12,22,61,0));
+}
+#hybrid-home .hybrid-hero-photo{
+  position:relative;
+  z-index:1;
+  isolation:isolate;
+  background:transparent !important;
+  border-radius:0;
+  overflow:visible;
+}
+#hybrid-home .hybrid-hero-photo:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:76%;
+  height:88%;
+  left:8%;
+  top:6%;
+  border-radius:50%;
+  background:radial-gradient(ellipse,rgba(115,139,255,.34) 0%,rgba(91,111,227,.17) 42%,rgba(39,190,226,.08) 64%,transparent 75%);
+  filter:blur(18px);
+  pointer-events:none;
+}
+#hybrid-home .hybrid-hero-photo #zevara-mascot{
+  position:relative;
+  z-index:2;
+  transform:translateX(-3%);
+}
+#hybrid-home .hybrid-hero-photo #zevara-mascot .zm-character{
+  filter:drop-shadow(0 18px 24px rgba(3,8,35,.34)) drop-shadow(0 0 24px rgba(153,166,255,.2));
+}
+#hybrid-home .hybrid-hero-photo #zevara-mascot .zm-speech{
+  border-color:rgba(207,216,255,.65);
+  box-shadow:0 12px 32px rgba(4,10,43,.24);
+}
+@media(max-width:700px){
+  #hybrid-home .hybrid-hero{background:
+    radial-gradient(ellipse at 72% 78%,rgba(111,91,255,.34),transparent 48%),
+    linear-gradient(145deg,#101a46 0%,#17245b 55%,#20266a 100%) !important}
+  #hybrid-home .hybrid-hero-photo{background:transparent!important;min-height:260px}
+  #hybrid-home .hybrid-hero-photo #zevara-mascot{transform:none}
+}
+</style>
+
 </head>
 <body>
 <div class="aurora-orb aurora-orb-1"></div>
