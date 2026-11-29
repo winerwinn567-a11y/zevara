@@ -14,7 +14,7 @@ function escapeHtml(value) {
 function safeImageUrl(value) {
   try {
     const url = new URL(String(value || ""));
-    return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+    return url.protocol === "https:" && !url.username && !url.password ? url.href : "";
   } catch {
     return "";
   }
@@ -32,8 +32,12 @@ function renderArticlePage(article) {
   const canonical = SITE_URL + "/article/" + slug;
   const title = article.seo_title || article.title + " | Zevara";
   const description = String(article.seo_description || article.excerpt || article.title).slice(0, 300);
-  const articleImage = safeImageUrl(article.image_url);
+  const imageRightsStatus = String(article.image_rights_status || "unverified");
+  const imageSourceUrl = safeImageUrl(article.image_source_url);
+  const imageRightsCleared = imageRightsStatus === "original" || (["licensed", "vendor-permitted", "public-domain"].includes(imageRightsStatus) && Boolean(imageSourceUrl && article.image_license));
+  const articleImage = imageRightsCleared ? safeImageUrl(article.image_url) : "";
   const image = articleImage || (SITE_URL + "/api/article-cover?slug=" + encodeURIComponent(article.slug));
+  const imageAlt = articleImage ? (article.image_alt || article.title) : ("Original Zevara cover illustration for " + article.title);
   const socialImage = articleImage && !/\.svg(?:$|[?#])/i.test(articleImage) ? articleImage : (SITE_URL + "/og-image.png");
   const publishedAt = article.published_at && !Number.isNaN(Date.parse(article.published_at))
     ? new Date(article.published_at).toISOString()
@@ -51,6 +55,8 @@ function renderArticlePage(article) {
   };
   const schemaJson = JSON.stringify(articleSchema).replace(/</g, "\\u003c");
   const affiliateLinks = Array.isArray(article.metadata?.affiliate_links) ? article.metadata.affiliate_links : [];
+  const hasKnownAffiliateUrl = /https:\/\/(?:try\.activecampaign\.com|try\.getresponsetoday\.com)(?:[/?#]|$)|https:\/\/systeme\.io\/[^\s)"<>]*[?&]sa=/i.test(String(article.content || ""));
+  const hasAffiliateDisclosure = Boolean(article.affiliate_disclosure || affiliateLinks.length > 0 || hasKnownAffiliateUrl);
   const sourceUrls = parseSourceUrls(article.source_url);
   const hasInlineSources = hasInlineSourcesHeading(article.content);
   const sourcesMarkup = !hasInlineSources && sourceUrls.length
@@ -60,8 +66,8 @@ function renderArticlePage(article) {
       }).join("") + '</ul><p>Source links are provided for readers to verify vendor information. Prices and plan details may change.</p></aside>'
     : "";
   const body = renderMarkdown(article.content, { affiliateUrls: affiliateLinks });
-  const disclosure = article.affiliate_disclosure || affiliateLinks.length > 0
-    ? '<aside class="disclosure" role="note" aria-label="Advertising and affiliate disclosure">Ad / Affiliate disclosure: Zevara may receive a commission when you purchase through affiliate links in this article, at no additional cost to you. This does not affect our editorial assessments.</aside>'
+  const disclosure = hasAffiliateDisclosure
+    ? '<aside class="disclosure" role="note" aria-label="Advertising and affiliate disclosure">Advertising / Affiliate disclosure: This article contains commercial links marked [Ad]. Zevara may receive a commission if you complete a qualifying action, at no additional cost to you. This does not affect our editorial assessments.</aside>'
     : "";
   const imageMarkup = image
     ? '<img class="hero-image" src="' + escapeHtml(image) + '" alt="' + escapeHtml(article.title) + '" loading="eager">'
