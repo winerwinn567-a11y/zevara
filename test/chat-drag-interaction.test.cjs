@@ -107,6 +107,6 @@ test("a normal tap opens the assistant and header dragging moves the panel", () 
   state.header.fire("pointerdown", { pointerId: 3, clientX: 40, clientY: 210 });
   state.window.fire("pointermove", { pointerId: 3, clientX: 80, clientY: 260 });
   state.window.fire("pointerup", { pointerId: 3, clientX: 80, clientY: 260 });
-  assert.equal(state.chat.style.left, "70px");
+  assert.equal(state.chat.style.left, "32px", "panel must stay inside the 390px viewport");
   assert.equal(state.chat.style.top, "250px");
 });
