@@ -81,3 +81,15 @@ test('mascot artwork itself moves while its surrounding hero panel stays invisib
   assert.ok(live.includes('.hybrid-hero-photo:before,.hybrid-hero-photo:after{display:none!important'));
   assert.ok(live.includes('.zm-character{animation:none!important'));
 });
+
+test('tap reactions animate the original mascot artwork for each expression and remove the hero box', () => {
+  const live = html.slice(html.lastIndexOf('<style id="zevara-mascot-touch-reactions">'));
+  assert.ok(live.includes('.hybrid-hero-photo{background:none!important'));
+  assert.ok(live.includes('.hybrid-hero-photo:before,.hybrid-hero-photo:after{display:none!important'));
+  for (const face of ['happy','curious','excited','thinking','surprised','sleepy','celebrating','welcome']) {
+    assert.ok(live.includes('data-state="'+face+'"'));
+  }
+  assert.ok(live.includes('@keyframes zm-touch-bounce'));
+  assert.ok(live.includes('@keyframes zm-touch-tilt'));
+  assert.ok(live.includes('@keyframes zm-touch-surprise'));
+});
