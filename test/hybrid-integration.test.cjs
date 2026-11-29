@@ -66,10 +66,11 @@ test('legacy features open inside the Hybrid content slot rather than below the 
 });
 
 test('Saved Stacks opens the preserved Decision OS app in its saved view', () => {
-  assert.match(html, /<a href="#saved-stacks">Saved Stacks<\\/a>/);
-  assert.match(html, /raw==='saved-stacks'[\\s\\S]*zevara:open-saved-stacks/);
-  assert.match(html, /window\\.addEventListener\(["']zevara:open-saved-stacks["']/);
-  assert.match(html, /n\("saved"\)/);
+  assert.ok(html.includes('<a href="#saved-stacks">Saved Stacks</a>'));
+  assert.ok(html.includes("raw==='saved-stacks'"));
+  assert.ok(html.includes('zevara:open-saved-stacks'));
+  assert.ok(html.includes('window.addEventListener("zevara:open-saved-stacks"'));
+  assert.ok(html.includes('n("saved")'));
 });
 
 test('the hero uses Claude’s original mascot artwork and expression engine, not the CSS placeholder', () => {
