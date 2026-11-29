@@ -78,7 +78,8 @@
 
   function render(svg, name) {
     var s = STATES[name] || STATES.welcome;
-    svg.innerHTML = COVER + s.eyes + s.mouth + (EXTRAS[s.extra] || '');
+    // welcome is the original pose: no overlay
+    svg.innerHTML = name === 'welcome' ? '' : COVER + s.eyes + s.mouth + (EXTRAS[s.extra] || '');
     return s;
   }
 
@@ -93,8 +94,7 @@
     var current = null, timer = null;
 
     function set(name, ms) {
-      if (name === 'welcome') { svg.innerHTML = ''; return STATES.welcome; } // original pose, no overlay
-    var s = render(svg, name);
+      var s = render(svg, name);
       stage.className = 'zm-stage ' + s.cls + (name === current ? '' : '');
       stage.setAttribute('data-state', name);
       current = name;
