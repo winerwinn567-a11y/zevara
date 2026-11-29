@@ -248,3 +248,11 @@ test('privacy and storage notices reflect the actual Vercel Analytics, localStor
   assert.match(html, /newsletter signup is currently disconnected/);
   assert.match(html, /Email addresses entered in the form are not transmitted or saved/);
 });
+
+
+test('privacy notice identifies the individual operator and uses one confirmed public contact consistently', () => {
+  assert.match(html, /Zevara is an independent website operated by Erwin Prasetya, an individual based in Indonesia/);
+  assert.match(html, /mailto:winerwinn567@gmail\.com/);
+  assert.doesNotMatch(html, /hello@zevara\.(?:com|app)/);
+  assert.match(html, /Privacy requests: winerwinn567@gmail\.com/);
+});
