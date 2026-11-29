@@ -12616,6 +12616,91 @@ document.addEventListener('DOMContentLoaded',function(){
 </style>
 
 </body>
+
+<style id="zevara-mascot-touch-reactions">
+/* The hero photo was a decorative card, not part of the mascot: remove it. */
+#hybrid-home .hybrid-hero-photo{
+  background:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+  min-height:0!important;
+}
+#hybrid-home .hybrid-hero-photo:before,
+#hybrid-home .hybrid-hero-photo:after{
+  display:none!important;
+  content:none!important;
+  background:none!important;
+  box-shadow:none!important;
+}
+#hybrid-home .hybrid-hero-photo #zevara-mascot .zm-character{
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  border:0!important;
+  outline-offset:8px;
+  padding:0!important;
+  margin:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+#hybrid-home .hybrid-hero-photo #zevara-mascot .zm-speech[hidden]{
+  display:none!important;
+}
+#hybrid-home .hybrid-hero-photo #zevara-mascot .zm-stage img{
+  animation:zevara-artwork-float 4.2s ease-in-out infinite!important;
+  transform-origin:50% 82%;
+  will-change:transform;
+}
+/* Touch reactions animate the original full mascot artwork; no added body parts. */
+#hybrid-home #zevara-mascot .zm-stage[data-state="happy"] img,
+#hybrid-home #zevara-mascot .zm-stage[data-state="celebrating"] img{
+  animation:zm-touch-bounce 760ms cubic-bezier(.2,.8,.25,1.2) both!important;
+}
+#hybrid-home #zevara-mascot .zm-stage[data-state="excited"] img{
+  animation:zm-touch-bounce 900ms cubic-bezier(.2,.8,.25,1.2) both!important;
+}
+#hybrid-home #zevara-mascot .zm-stage[data-state="curious"] img,
+#hybrid-home #zevara-mascot .zm-stage[data-state="thinking"] img{
+  animation:zm-touch-tilt 850ms ease-in-out both!important;
+}
+#hybrid-home #zevara-mascot .zm-stage[data-state="surprised"] img{
+  animation:zm-touch-surprise 650ms ease-out both!important;
+}
+#hybrid-home #zevara-mascot .zm-stage[data-state="sleepy"] img{
+  animation:zm-touch-sleep 1100ms ease-in-out both!important;
+}
+#hybrid-home #zevara-mascot .zm-stage[data-state="welcome"] img{
+  animation:zevara-artwork-float 4.2s ease-in-out infinite!important;
+}
+@keyframes zm-touch-bounce{
+  0%{transform:translate3d(0,0,0) rotate(0) scale(1)}
+  38%{transform:translate3d(0,-24px,0) rotate(-3deg) scale(1.055)}
+  68%{transform:translate3d(0,3px,0) rotate(2deg) scale(.985)}
+  100%{transform:translate3d(0,0,0) rotate(0) scale(1)}
+}
+@keyframes zm-touch-tilt{
+  0%,100%{transform:translate3d(0,0,0) rotate(0) scale(1)}
+  35%{transform:translate3d(-9px,-9px,0) rotate(-5deg) scale(1.025)}
+  70%{transform:translate3d(7px,-3px,0) rotate(4deg) scale(1.015)}
+}
+@keyframes zm-touch-surprise{
+  0%{transform:scale(1)}
+  30%{transform:scale(1.09) rotate(3deg)}
+  55%{transform:scale(.97) rotate(-2deg)}
+  100%{transform:scale(1) rotate(0)}
+}
+@keyframes zm-touch-sleep{
+  0%,100%{transform:translateY(0) rotate(0)}
+  45%{transform:translateY(7px) rotate(3deg) scale(.99)}
+}
+@media(prefers-reduced-motion:reduce){
+  #hybrid-home #zevara-mascot .zm-stage img{animation:none!important;will-change:auto}
+}
+</style>
+
 </html>
 
 
