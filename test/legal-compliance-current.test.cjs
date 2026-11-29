@@ -19,7 +19,7 @@ test('cookie policy is linked from navigation, legal footer, and article pages',
   assert.match(html, /id="modal-cookies"/);
   assert.match(html, /Cookie &amp; Storage Policy/);
   assert.match(html, /does not currently send newsletter emails/);
-  assert.match(articlePage, /#modal-cookies/);
+  assert.match(articlePage, /<a href=\"\\/cookies\">Cookie &amp; Storage Policy<\\/a>/);
 });
 
 test('affiliate disclosure identifies the active programs without implying endorsement', () => {
@@ -32,6 +32,6 @@ test('affiliate disclosure identifies the active programs without implying endor
 
 test('article affiliate disclosure appears before the title and hero image', () => {
   assert.match(articlePage, /'<main>' \+ disclosure \+ '<div class="eyebrow">'/);
-  assert.match(articlePage, /Ad \/ Affiliate disclosure/);
+  assert.match(articlePage, /Advertising \/ Affiliate disclosure/);
   assert.match(articlePage, /at no additional cost to you/);
 });
