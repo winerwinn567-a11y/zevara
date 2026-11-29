@@ -12571,6 +12571,50 @@ document.addEventListener('DOMContentLoaded',function(){
 })();
 </script>
 
+
+<style id="zevara-mascot-direct-artwork-motion">
+/* Remove the decorative box; animate the original mascot image itself. */
+#hybrid-home .hybrid-hero-photo{
+  background:transparent!important;
+  box-shadow:none!important;
+  border:0!important;
+  border-radius:0!important;
+}
+#hybrid-home .hybrid-hero-photo:before,
+#hybrid-home .hybrid-hero-photo:after{
+  display:none!important;
+  content:none!important;
+  background:none!important;
+  box-shadow:none!important;
+}
+#hybrid-home .hybrid-hero-photo #zevara-mascot .zm-character{
+  animation:none!important;
+  transform:none!important;
+  filter:none!important;
+}
+#hybrid-home .hybrid-hero-photo #zevara-mascot .zm-stage{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+#hybrid-home .hybrid-hero-photo #zevara-mascot .zm-stage img{
+  animation:zevara-artwork-float 4.2s ease-in-out infinite!important;
+  transform-origin:50% 82%;
+  will-change:transform;
+  filter:drop-shadow(0 18px 18px rgba(15,10,45,.2))!important;
+}
+@keyframes zevara-artwork-float{
+  0%,100%{transform:translate3d(0,0,0) rotate(-1deg) scale(1)}
+  25%{transform:translate3d(-3px,-8px,0) rotate(0deg) scale(1.008)}
+  50%{transform:translate3d(0,-14px,0) rotate(1deg) scale(1.015)}
+  75%{transform:translate3d(3px,-7px,0) rotate(0deg) scale(1.008)}
+}
+@media(prefers-reduced-motion:reduce){
+  #hybrid-home .hybrid-hero-photo #zevara-mascot .zm-stage img{animation:none!important;will-change:auto}
+}
+</style>
+
 </body>
 </html>
 
