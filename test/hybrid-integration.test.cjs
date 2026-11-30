@@ -126,12 +126,13 @@ test('each Hybrid menu destination opens its own matching feature view', () => {
   assert.match(nav, /<a href="#saved-stacks">Saved Stacks<\/a>/);
   assert.match(html, /var hybridRoutes=new Set\(\['reviews','guides','popular-guides','comparisons'\]\)/);
   assert.match(html, /function showHybridPage\(id\)/);
-  for (const id of ['reviews', 'guides', 'popular-guides', 'comparisons']) {
+  for (const id of ['reviews', 'guides', 'popular-guides', 'hybrid-alternatives-card']) {
     assert.match(html, new RegExp("id=['\\\"]" + id + "['\\\"]"));
   }
   assert.doesNotMatch(html, /var aliases=\{[^}]*guides:'articles'/);
   assert.doesNotMatch(html, /var aliases=\{[^}]*reviews:'articles'/);
   assert.doesNotMatch(html, /var aliases=\{[^}]*'popular-guides':'articles'/);
+  assert.match(nav, /<a href="#hybrid-alternatives-card">SaaS Comparison Hub<\/a>/);
 });
 
 test('Saved Stacks has a distinct menu action and opens its saved view', () => {
