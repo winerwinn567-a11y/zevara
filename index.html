@@ -1119,9 +1119,6 @@ body.hybrid-legacy-open #compare-result{overflow-x:auto!important}
 <div id="zevara-pill-nav-elegant" style="position:sticky; top:12px; z-index:999; display:flex; justify-content:center; padding:8px 16px; pointer-events:none;">
   <div style="pointer-events:auto; display:flex; gap:6px; background:rgba(255,255,255,0.82); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,0.6); box-shadow:0 4px 20px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04); border-radius:999px; padding:6px; overflow-x:auto; -webkit-overflow-scrolling:touch; touch-action:pan-x; scrollbar-width:none; max-width:calc(100vw - 32px);">
     <a href="#top-picks" id="pill-top" style="white-space:nowrap; background:#1a1a2e; color:#fff; padding:8px 16px; border-radius:999px; font-size:13px; font-weight:600; text-decoration:none; display:flex; align-items:center; gap:6px; transition:all 0.2s;">Top Picks</a>
-    <a href="#compare" style="white-space:nowrap; background:transparent; color:#6b7280; padding:8px 16px; border-radius:999px; font-size:13px; font-weight:500; text-decoration:none; display:flex; align-items:center; gap:6px; transition:all 0.2s;">Compare</a>
-    <a href="#quiz" style="white-space:nowrap; background:transparent; color:#6b7280; padding:8px 16px; border-radius:999px; font-size:13px; font-weight:500; text-decoration:none; display:flex; align-items:center; gap:6px; transition:all 0.2s;">Quiz</a>
-    <a href="#browse" style="white-space:nowrap; background:transparent; color:#6b7280; padding:8px 16px; border-radius:999px; font-size:13px; font-weight:500; text-decoration:none; display:flex; align-items:center; gap:6px; transition:all 0.2s;">All 51</a>
   </div>
 </div>
 <style>
@@ -1134,7 +1131,7 @@ body.hybrid-legacy-open #compare-result{overflow-x:auto!important}
 <script>
 document.addEventListener('DOMContentLoaded', function(){
   var pills = document.querySelectorAll('#zevara-pill-nav-elegant a');
-  var sections = ['top-picks','compare','quiz','browse'];
+  var sections = ['top-picks'];
   function setActive(){
     var scrollY = window.scrollY + 120;
     var current = 'top-picks';
@@ -1837,8 +1834,6 @@ function subscribeNurture(){
       <div>
         <div style="font-weight:700;margin-bottom:12px;font-size:14px;">Platform</div>
         <div style="display:flex;flex-direction:column;gap:8px;">
-          <a href="#browse" style="font-size:13px;color:#9ca3af;text-decoration:none;">Browse Tools</a>
-          <a href="#compare" style="font-size:13px;color:#9ca3af;text-decoration:none;">Compare</a>
           <a href="#blog" style="font-size:13px;color:#9ca3af;text-decoration:none;">Blog & Reviews</a>
           <a href="#pricing" style="font-size:13px;color:#9ca3af;text-decoration:none;">Pricing</a>
           <a href="#how-it-works" style="font-size:13px;color:#9ca3af;text-decoration:none;">How It Works</a>
@@ -2051,7 +2046,7 @@ function getBENITEZHReply(msg) {
   if(!matched) {
     if(msg.indexOf('free') > -1) return 'Looking for free tools? ✅<br><br>• <strong>Email:</strong> Brevo (300/day free)<br>• <strong>CRM:</strong> HubSpot free tier<br>• <strong>Project:</strong> ClickUp free<br>• <strong>Design:</strong> Canva free<br>• <strong>Accounting:</strong> Wave (100% free)<br><br>Any specific category?';
     if(msg.indexOf('cheap') > -1 || msg.indexOf('budget') > -1) return 'Best budget picks:<br><br>• <strong>Email:</strong> ActiveCampaign $9/mo [Ad]<br>• <strong>CRM:</strong> Zoho CRM free<br>• <strong>Project:</strong> ClickUp free<br>• <strong>Ecommerce:</strong> WooCommerce free<br><br>What is your specific need?';
-    return 'I can help you find the right tool! Tell me more about what you need:<br><br>• <strong>What task</strong> do you need to automate/manage?<br>• <strong>Team size</strong>?<br>• <strong>Budget</strong>?<br><br>Or use our <a href="#quiz" style="color:#7c3aed;font-weight:700;">Tool Matcher quiz</a> for personalized picks.';
+    return 'I can help you think through what kind of software may fit your needs. Tell me about the task, team size, and budget, and I can point you toward relevant published guides.';
   }
   
   var r = CHAT_KB.responses[matched];
@@ -2060,7 +2055,7 @@ function getBENITEZHReply(msg) {
     html += (i===0?'🏆':'  ') + ' ' + t + '<br>';
   });
   html += '<br>💡 <em>' + r.tip + '</em><br><br>';
-  html += '<small style="color:#9ca3af;">Links marked [Ad] are affiliate links. <a href="#compare" style="color:#7c3aed;">Compare these →</a></small>';
+  html += '<small style="color:#9ca3af;">Links marked [Ad] are affiliate links.</small>';
   return html;
 }
 </script>
