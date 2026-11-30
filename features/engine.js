@@ -15,7 +15,7 @@
         if(fields.alternatives.includes(term))score+=1;
       });
       return {tool,score};
-    }).filter(item=>item.score>0).sort((a,b)=>b.score-a.score||a.tool.name.localeCompare(b.tool.name)).slice(0,Math.max(1,limit||12)).map(item=>({ ...item.tool, relevance:item.score }));
+    }).filter(item=>item.score>0).sort((a,b)=>b.score-a.score||a.tool.name.localeCompare(b.tool.name)).slice(0,Math.max(1,limit||12)).map(item=>({...item.tool,relevance:item.score}));
   }
   function compareCatalogTools(firstSlug,secondSlug,catalog){
     if(!firstSlug||!secondSlug)throw new Error("Choose two software products to compare.");
@@ -25,15 +25,36 @@
     if(!first||!second)throw new Error("One or both products are not in the available catalog.");
     return {first,second,rows:[
       {label:"Category",first:first.cat||first.category||"Not listed",second:second.cat||second.category||"Not listed"},
-      {label:"Starting price in legacy catalog (USD/month)",first:first.priceFree?"Free plan listed":(Number.isFinite(first.price)?"$"+first.price:"Not listed"),second:second.priceFree?"Free plan listed":(Number.isFinite(second.price)?"$"+second.price:"Not listed")},
-      {label:"Best for",first:first.bestFor||"Not listed",second:second.bestFor||"Not listed"},
-      {label:"Overview",first:first.desc||"Not listed",second:second.desc||"Not listed"},
-      {label:"Pros",first:(first.pros||[]).join(" · ")||"Not listed",second:(second.pros||[]).join(" · ")||"Not listed"},
-      {label:"Cons",first:(first.cons||[]).join(" · ")||"Not listed",second:(second.cons||[]).join(" · ")||"Not listed"},
-      {label:"Alternatives",first:(first.alternatives||[]).join(", ")||"Not listed",second:(second.alternatives||[]).join(", ")||"Not listed"}
-    ],sources:[{label:first.name+" pricing",url:first.pricingLink||first.affiliateUrl},{label:second.name+" pricing",url:second.pricingLink||second.affiliateUrl}]};
+      {label:"Best for (catalog description)",first:first.bestFor||"Not listed",second:second.bestFor||"Not listed"},
+      {label:"Overview (legacy description)",first:first.desc||"Not listed",second:second.desc||"Not listed"},
+      {label:"Listed strengths (not independently verified)",first:(first.pros||[]).join(" · ")||"Not listed",second:(second.pros||[]).join(" · ")||"Not listed"},
+      {label:"Listed limitations (not independently verified)",first:(first.cons||[]).join(" · ")||"Not listed",second:(second.cons||[]).join(" · ")||"Not listed"}
+    ],sources:[]};
   }
-  const api={searchCatalog,compareCatalogTools};
+  function findAlternatives(slug,catalog,limit){
+    const items=catalog||[],source=items.find(item=>item.slug===slug);
+    if(!source)throw new Error("This product is not in the available catalog.");
+    const explicit=(source.alternatives||[]).map(name=>items.find(item=>item.name.toLowerCase()===String(name).toLowerCase())).filter(Boolean);
+    const seen=new Set([source.slug]);
+    const result=[];
+    explicit.forEach(item=>{if(!seen.has(item.slug)){seen.add(item.slug);result.push({...item,relationship:"Listed alternative in the catalog"});}});
+    items.filter(item=>(item.cat||item.category)===(source.cat||source.category)&&!seen.has(item.slug)).sort((a,b)=>a.name.localeCompare(b.name)).forEach(item=>{seen.add(item.slug);result.push({...item,relationship:"Same catalog category"});});
+    return result.slice(0,Math.max(1,limit||8));
+  }
+  function recommendTools(answers,catalog,limit){
+    const need=String(answers&&answers.need||"").trim(),priority=String(answers&&answers.priority||"").trim();
+    const query=[need,priority].filter(Boolean).join(" ");
+    if(!query)return [];
+    return searchCatalog(query,catalog,limit||8).map(tool=>{
+      const reasons=[];
+      if(words(tool.cat||tool.category).some(word=>words(need).includes(word)))reasons.push("Category overlaps with your stated need");
+      if(words(tool.bestFor).some(word=>words(need+" "+priority).includes(word)))reasons.push("Catalog use-case text overlaps with your answers");
+      if(words(tool.desc).some(word=>words(need+" "+priority).includes(word)))reasons.push("Catalog overview contains matching terms");
+      if(!reasons.length)reasons.push("Relevant keywords were found in the catalog");
+      return {tool,reasons};
+    });
+  }
+  const api={searchCatalog,compareCatalogTools,findAlternatives,recommendTools};
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
   root.BENITEZHFeatureEngine=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
