@@ -91,3 +91,128 @@
 
   window.ZevaraHeroMascot = { create: create, states: Object.keys(STATES) };
 })();
+
+
+/* ZEVARA_ASSISTANT_DRAG_FIX_START */
+(function () {
+  'use strict';
+  var STYLE_ID = 'zevara-assistant-drag-fix-style';
+
+  function install() {
+    if (document.getElementById(STYLE_ID)) return true;
+    var button = document.getElementById('zevara-star-btn');
+    var panel = document.getElementById('zevara-chat-sparkle');
+    var header = document.getElementById('zevara-sparkle-header');
+    var close = document.getElementById('zevara-sparkle-close');
+    if (!button || !panel || !header || !document.head) return false;
+
+    var style = document.createElement('style');
+    style.id = STYLE_ID;
+    style.textContent =
+      '#hybrid-home .hybrid-hero-photo{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;min-height:0!important;padding:0!important;overflow:visible!important}' +
+      '#hybrid-home .hybrid-hero-photo:before,#hybrid-home .hybrid-hero-photo:after{display:none!important;content:none!important}' +
+      '#hybrid-home .hybrid-hero-photo #zevara-mascot{background:transparent!important;box-shadow:none!important;border:0!important}' +
+      '#hybrid-home .hybrid-hero-photo #zevara-mascot .zm-character{cursor:pointer;touch-action:manipulation}';
+    document.head.appendChild(style);
+
+    function clamp(value, min, max) {
+      return Math.max(min, Math.min(Math.max(min, max), value));
+    }
+
+    function makeDraggable(element, handle, suppressTapAfterDrag) {
+      if (handle.dataset && handle.dataset.zevaraDragFix === '1') return;
+      if (handle.dataset) handle.dataset.zevaraDragFix = '1';
+      handle.style.touchAction = 'none';
+      handle.style.cursor = 'move';
+      var active = null;
+      var suppressClick = false;
+      var resetTimer = null;
+
+      handle.addEventListener('pointerdown', function (event) {
+        if (event.button !== undefined && event.button !== 0) return;
+        if (close && event.target && (event.target === close || event.target.id === close.id)) return;
+        if (event.stopImmediatePropagation) event.stopImmediatePropagation();
+        if (event.stopPropagation) event.stopPropagation();
+        var rect = element.getBoundingClientRect();
+        active = {
+          pointerId: event.pointerId,
+          startX: event.clientX,
+          startY: event.clientY,
+          left: rect.left,
+          top: rect.top,
+          moved: false
+        };
+        element.style.position = 'fixed';
+        element.style.left = rect.left + 'px';
+        element.style.top = rect.top + 'px';
+        element.style.right = 'auto';
+        element.style.bottom = 'auto';
+        element.style.margin = '0';
+        if (handle.setPointerCapture && event.pointerId !== undefined) {
+          try { handle.setPointerCapture(event.pointerId); } catch (error) {}
+        }
+      }, true);
+
+      document.addEventListener('pointermove', function (event) {
+        if (!active || event.pointerId !== active.pointerId) return;
+        var dx = event.clientX - active.startX;
+        var dy = event.clientY - active.startY;
+        if (Math.hypot(dx, dy) > 5) active.moved = true;
+        if (!active.moved) return;
+        if (event.preventDefault) event.preventDefault();
+        var maxLeft = Math.max(8, window.innerWidth - element.offsetWidth - 8);
+        var maxTop = Math.max(8, window.innerHeight - element.offsetHeight - 8);
+        element.style.left = clamp(active.left + dx, 8, maxLeft) + 'px';
+        element.style.top = clamp(active.top + dy, 8, maxTop) + 'px';
+      }, { capture: true, passive: false });
+
+      function finish(event) {
+        if (!active || (event.pointerId !== undefined && event.pointerId !== active.pointerId)) return;
+        var moved = active.moved;
+        active = null;
+        if (moved && suppressTapAfterDrag) {
+          suppressClick = true;
+          if (resetTimer !== null) clearTimeout(resetTimer);
+          resetTimer = setTimeout(function () {
+            suppressClick = false;
+            resetTimer = null;
+          }, 350);
+        }
+      }
+      document.addEventListener('pointerup', finish, true);
+      document.addEventListener('pointercancel', finish, true);
+
+      if (suppressTapAfterDrag) {
+        element.addEventListener('click', function (event) {
+          if (!suppressClick) return;
+          suppressClick = false;
+          if (resetTimer !== null) clearTimeout(resetTimer);
+          resetTimer = null;
+          if (event.preventDefault) event.preventDefault();
+          if (event.stopImmediatePropagation) event.stopImmediatePropagation();
+          if (event.stopPropagation) event.stopPropagation();
+        }, true);
+      }
+    }
+
+    makeDraggable(button, button, true);
+    makeDraggable(panel, header, false);
+    return true;
+  }
+
+  function boot() {
+    if (install()) return;
+    if (!window.MutationObserver || !document.documentElement) return;
+    var observer = new window.MutationObserver(function () {
+      if (install()) observer.disconnect();
+    });
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot, { once: true });
+  } else {
+    boot();
+  }
+})();
+/* ZEVARA_ASSISTANT_DRAG_FIX_END */
