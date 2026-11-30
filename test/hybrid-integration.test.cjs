@@ -119,3 +119,28 @@ test('Featured Guides use matching article cover images instead of generic topic
     'systeme-io-review-2026-pricing-funnels-email'
   ]) assert.ok(featured.includes('/api/article-cover?slug=' + slug), 'missing featured cover for ' + slug);
 });
+
+
+test('each Hybrid menu destination opens its own matching feature view', () => {
+  const nav = html.slice(html.indexOf('<nav class="hybrid-links" aria-label="Primary navigation">'));
+  assert.match(nav, /<a href="#saved-stacks">Saved Stacks<\/a>/);
+  assert.match(html, /var hybridRoutes=new Set\(\['reviews','guides','popular-guides','comparisons'\]\)/);
+  assert.match(html, /function showHybridPage\(id\)/);
+  for (const id of ['reviews', 'guides', 'popular-guides', 'comparisons']) {
+    assert.match(html, new RegExp("id=['\\\"]" + id + "['\\\"]"));
+  }
+  assert.doesNotMatch(html, /var aliases=\{[^}]*guides:'articles'/);
+  assert.doesNotMatch(html, /var aliases=\{[^}]*reviews:'articles'/);
+  assert.doesNotMatch(html, /var aliases=\{[^}]*'popular-guides':'articles'/);
+});
+
+test('Saved Stacks has a distinct menu action and opens its saved view', () => {
+  assert.match(html, /<a href="#saved-stacks">Saved Stacks<\/a>/);
+  assert.match(html, /raw==='saved-stacks'[\s\S]*?zevara:open-saved-stacks/);
+  assert.match(html, /window\.addEventListener\(["']zevara:open-saved-stacks["']/);
+});
+
+test('Browse by Category and Featured Tools open Browse Tools instead of hidden anchors', () => {
+  assert.match(html, /raw==='browse-cats'[\s\S]*?showLegacyPage\('browse'\)/);
+  assert.match(html, /raw==='top-picks'[\s\S]*?showLegacyPage\('browse'\)/);
+});
