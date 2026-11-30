@@ -17,7 +17,7 @@ test("comparison returns transparent rows for two distinct catalog products",()=
  const result=compareCatalogTools("activecampaign","mailchimp",catalog);
  assert.equal(result.first.name,"ActiveCampaign");
  assert.equal(result.second.name,"Mailchimp");
- assert.ok(result.rows.some(row=>row.label==="Pros"));
+ assert.ok(result.rows.some(row=>row.label==="Listed strengths (not independently verified)"));
 });
 test("comparison rejects the same product twice",()=>{
  assert.throws(()=>compareCatalogTools("mailchimp","mailchimp",catalog),/different/);
