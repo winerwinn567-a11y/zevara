@@ -43,3 +43,55 @@ test("separates legacy official URLs from affiliate URLs without misclassifying 
   assert.equal(resolveAffiliateUrl({ affiliate: true, affiliateUrl: "https://partner.example/ref" }), "https://partner.example/ref");
   assert.equal(resolveAffiliateUrl({ affiliate: false, affiliateUrl: "https://example.com" }), null);
 });
+
+test("migrates legacy catalog URLs into distinct official, pricing, and affiliate fields", () => {
+  const { migrateLegacyRecord } = require("./catalog-contract.js");
+  const migrated = migrateLegacyRecord({
+    name: "Example",
+    slug: "example",
+    cat: "Productivity",
+    affiliate: false,
+    affiliateUrl: "https://example.com/pricing",
+    pricingLink: "https://example.com/pricing",
+    featuresLink: "https://example.com/features",
+    price: 19,
+    zevaraScore: null
+  });
+  assert.equal(migrated.officialWebsiteUrl, "https://example.com/");
+  assert.equal(migrated.pricingUrl, "https://example.com/pricing");
+  assert.equal(migrated.featuresUrl, "https://example.com/features");
+  assert.equal(migrated.affiliateUrl, null);
+  assert.equal(migrated.legacyUrl, "https://example.com/pricing");
+  assert.equal(migrated.verificationStatus, "needs_review");
+  assert.equal(migrated.priceVerificationStatus, "unverified");
+  assert.equal(migrated.price, 19);
+  assert.deepEqual(migrated.sources, []);
+});
+
+test("keeps approved affiliate destination separate from the official website", () => {
+  const { migrateLegacyRecord } = require("./catalog-contract.js");
+  const migrated = migrateLegacyRecord({
+    name: "Partner Tool",
+    slug: "partner-tool",
+    cat: "Business",
+    affiliate: true,
+    affiliateUrl: "https://partner.example/ref=123",
+    featuresLink: "https://vendor.example/features",
+    pricingLink: "https://vendor.example/pricing"
+  });
+  assert.equal(migrated.officialWebsiteUrl, "https://vendor.example/");
+  assert.equal(migrated.affiliateUrl, "https://partner.example/ref=123");
+  assert.equal(migrated.pricingUrl, "https://vendor.example/pricing");
+  assert.equal(migrated.verificationStatus, "needs_review");
+});
+
+test("rejects malformed calendar dates instead of accepting JavaScript date normalization", () => {
+  const record = {
+    name: "Example Tool", slug: "example-tool", category: "Productivity",
+    officialWebsiteUrl: "https://example.com", affiliateUrl: null,
+    pricingUrl: null, verificationStatus: "verified",
+    verifiedAt: "2026-02-31",
+    sources: [{ url: "https://example.com", checkedAt: "2026-02-28" }]
+  };
+  assert.ok(validateCatalogRecord(record).includes("verifiedAt must be a YYYY-MM-DD date or null."));
+});
