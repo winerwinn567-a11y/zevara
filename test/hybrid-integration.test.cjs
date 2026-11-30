@@ -32,7 +32,7 @@ test('the Hybrid navigation preserves the approved grouped menus and exposes all
   const positions = groups.map((label, index) => index === 0 ? nav.indexOf('>Home</a>') : nav.indexOf('<summary>' + label));
   assert.ok(positions.every(position => position >= 0), 'a primary navigation group is missing');
   assert.deepEqual(positions, [...positions].sort((a, b) => a - b), 'primary navigation groups are out of order');
-  for (const label of ['Browse All SaaS Tools', 'Browse by Category', 'Compare Tools', 'Tool Matcher', 'Decision OS', 'Saved Stacks', 'Zevara Score', 'Free Buyer Checklist', 'SaaS Cost Calculator', 'SaaS Evaluation Scorecard', 'Newsletter', 'About Zevara', 'Research Methodology', 'Privacy Policy', 'Terms of Service']) {
+  for (const label of ['Browse All SaaS Tools', 'Browse by Category', 'Compare Tools', 'Tool Matcher', 'Decision OS', 'Saved Stacks', 'BENITEZH Score', 'Free Buyer Checklist', 'SaaS Cost Calculator', 'SaaS Evaluation Scorecard', 'Newsletter', 'About Zevara', 'Research Methodology', 'Privacy Policy', 'Terms of Service']) {
     assert.ok(nav.includes(label), 'missing menu destination: ' + label);
   }
   assert.ok(nav.includes('<a href="#saved-stacks">Saved Stacks</a>'));
