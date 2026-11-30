@@ -82,7 +82,7 @@ test("assistant panel can be dragged by its header within the viewport", () => {
   state.header.fire("pointerdown", { pointerId: 7, clientX: 40, clientY: 210 });
   state.document.fire("pointermove", { pointerId: 7, clientX: 80, clientY: 260 });
   state.document.fire("pointerup", { pointerId: 7, clientX: 80, clientY: 260 });
-  assert.equal(state.panel.style.left, "70px");
+  assert.equal(state.panel.style.left, "32px", "panel must stay inside the 390px viewport");
   assert.equal(state.panel.style.top, "250px");
 });
 
