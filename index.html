@@ -1096,6 +1096,30 @@ body.hybrid-legacy-open #compare-result{overflow-x:auto!important}
 }
 </style>
 
+<style id="benitezh-browse-intelligence-style">
+#browse{background:linear-gradient(180deg,#f4f9ff 0%,#fbfdff 42%,#fff 100%)!important}
+#browse .browse-intelligence{max-width:1080px;margin:0 auto 28px;padding:22px;border:1px solid rgba(126,170,215,.28);border-radius:26px;background:rgba(255,255,255,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 18px 55px rgba(83,129,177,.10);text-align:left}
+#browse .browse-intelligence-copy{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+#browse .browse-eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:#5794c8}
+#browse .browse-intelligence-copy strong{font-size:clamp(19px,2.4vw,25px);line-height:1.2;color:#243d59;letter-spacing:-.5px}
+#browse .browse-intelligence-copy>span:last-child{font-size:13px;line-height:1.6;color:#70849a;max-width:720px}
+#browse .browse-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,.38fr) auto;gap:12px;align-items:end}
+#browse .browse-search-wrap,#browse .browse-sort-wrap{display:flex;flex-direction:column;gap:7px;min-width:0}
+#browse .browse-control-label{font-size:11px;font-weight:750;color:#637d97}
+#browse #browse-search,#browse #browse-sort{width:100%;min-height:46px;border:1px solid #d9e7f4;border-radius:13px;padding:0 14px;background:rgba(255,255,255,.92);color:#304b67;font-size:13px;outline:none;box-shadow:0 3px 12px rgba(76,124,170,.04)}
+#browse #browse-search:focus,#browse #browse-sort:focus{border-color:#78b5e5;box-shadow:0 0 0 3px rgba(120,181,229,.17)}
+#browse #browse-clear{min-height:46px;padding:0 16px;border:1px solid #d9e7f4;border-radius:13px;background:#f4f9ff;color:#547b9f;font-size:12px;font-weight:750;cursor:pointer}
+#browse .browse-result-count{margin-top:13px;font-size:11px;font-weight:700;color:#7792ad}
+#browse #browse-cats{justify-content:flex-start!important;gap:9px!important;margin:0 auto 22px!important;max-width:1080px}
+#browse #browse-cats .cat-btn{border-radius:12px!important}
+#browse #browse-grid{max-width:1200px;margin:0 auto;gap:18px!important}
+#browse #browse-grid .tool-card{border-radius:22px!important;border-color:#e0ebf5!important;box-shadow:0 10px 28px rgba(61,103,145,.07);transition:transform .2s ease,box-shadow .2s ease}
+#browse #browse-grid .tool-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(61,103,145,.12)}
+#browse #browse-grid .tool-card>div:first-child{background:#f1f7fd!important}
+#browse #browse-more{border-color:#d8e8f6!important;color:#527fa8!important;border-radius:13px!important}
+@media(max-width:720px){#browse .browse-intelligence{padding:17px;border-radius:20px}#browse .browse-controls{grid-template-columns:1fr 1fr}#browse .browse-search-wrap{grid-column:1/-1}#browse #browse-clear{width:100%}#browse #browse-cats{flex-wrap:nowrap!important;overflow-x:auto;justify-content:flex-start!important;padding:0 2px 8px;scrollbar-width:none}#browse #browse-cats::-webkit-scrollbar{display:none}}
+@media(max-width:420px){#browse .browse-controls{grid-template-columns:1fr}#browse .browse-search-wrap{grid-column:auto}}
+</style>
 </head>
 <body>
 <div class="aurora-orb aurora-orb-1"></div>
@@ -1239,6 +1263,30 @@ Error generating stack: `+u.message+`
       <p style="color:#6b7280;font-size:14px;">Browse 51 tools. Research notes cover 50 tools across G2, Capterra, Product Hunt, TrustRadius, and official vendor pages. Of 250 source checks, 235 are verified; 8 were not found and 7 remain marked for review.</p>
     </div>
     
+    <div class="browse-intelligence" aria-label="SaaS catalog discovery controls">
+      <div class="browse-intelligence-copy">
+        <span class="browse-eyebrow">DISCOVER WITH CLARITY</span>
+        <strong>Find the right software, not just more software.</strong>
+        <span>Search the catalog by product, category, use case, or capability. Sort the results to explore at your pace.</span>
+      </div>
+      <div class="browse-controls">
+        <label class="browse-search-wrap">
+          <span class="browse-control-label">Search the catalog</span>
+          <input id="browse-search" type="search" aria-label="Search the SaaS catalog" placeholder="Try “email automation” or “CRM”" autocomplete="off">
+        </label>
+        <label class="browse-sort-wrap">
+          <span class="browse-control-label">Sort results</span>
+          <select id="browse-sort" aria-label="Sort SaaS tools">
+            <option value="relevance">Catalog order</option>
+            <option value="name">Name: A to Z</option>
+            <option value="category">Category</option>
+            <option value="rating">Available rating</option>
+          </select>
+        </label>
+        <button id="browse-clear" type="button">Clear filters</button>
+      </div>
+      <div id="browse-result-count" class="browse-result-count" role="status" aria-live="polite">Loading catalog…</div>
+    </div>
     <!-- CATEGORY FILTER (generated) -->
     <div id="browse-cats" role="group" aria-label="Filter tools by category" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:32px;"></div>
     <!-- TOOL CARDS GRID (generated from ZEVARA_TOOLS) -->
@@ -4375,7 +4423,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <script>
 /* BENITEZH browse: semua kartu dibuat dari satu sumber data (ZEVARA_TOOLS) */
 (function(){
-  var LIMIT=12, state={cat:'All',all:false,query:''}, T=window.ZEVARA_TOOLS||[];
+  var LIMIT=12, state={cat:'All',all:false,query:'',sort:'relevance'}, T=window.ZEVARA_TOOLS||[];
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
   var COLORS=['#7c3aed','#06b6d4','#1e1b4b','#f59e0b','#10b981','#ef4444'];
   var VENDOR_DOMAINS={"activecampaign":"activecampaign.com","mailchimp":"mailchimp.com","brevo":"brevo.com","convertkit":"convertkit.com","klaviyo":"klaviyo.com","hubspot":"hubspot.com","pipedrive":"pipedrive.com","zoho-crm":"zoho.com","notion":"notion.so","monday":"monday.com","asana":"asana.com","clickup":"clickup.com","figma":"figma.com","canva":"canva.com","quickbooks":"quickbooks.intuit.com","xero":"xero.com","wave":"waveapps.com","slack":"slack.com","shopify":"shopify.com","woocommerce":"woocommerce.com","chatgpt":"openai.com","grammarly":"grammarly.com","google-analytics":"analytics.google.com","hotjar":"hotjar.com","gusto":"gusto.com","docusign":"docusign.com","pandadoc":"pandadoc.com","zendesk":"zendesk.com","freshdesk":"freshdesk.com","calendly":"calendly.com","loom":"loom.com","semrush":"semrush.com","ahrefs":"ahrefs.com","zapier":"zapier.com","make":"make.com","buffer":"buffer.com","vercel":"vercel.com","dropbox":"dropbox.com","1password":"1password.com","bitwarden":"bitwarden.com","typeform":"typeform.com","zoom":"zoom.us","airtable":"airtable.com","webflow":"webflow.com","stripe":"stripe.com","jasper":"jasper.ai","intercom":"intercom.com","crisp":"crisp.chat","nordvpn":"nordvpn.com","gmail":"google.com","systeme-io":"systeme.io"};
@@ -4406,6 +4454,10 @@ document.addEventListener('DOMContentLoaded', function(){
   }
   function render(){
     var q=state.query.toLowerCase(); var list=T.filter(function(t){if(state.cat!=='All'&&bucket(t)!==state.cat)return false;if(!q)return true;var hay=[t.name,t.slug,t.cat,t.desc,t.bestFor].concat(t.pros||[],t.cons||[],t.alternatives||[]).join(' ').toLowerCase();return hay.indexOf(q)>-1;});
+    if(state.sort==='name')list.sort(function(a,b){return String(a.name||'').localeCompare(String(b.name||''));});
+    else if(state.sort==='category')list.sort(function(a,b){return bucket(a).localeCompare(bucket(b))||String(a.name||'').localeCompare(String(b.name||''));});
+    else if(state.sort==='rating')list.sort(function(a,b){var ar=Number(a.rating)||0,br=Number(b.rating)||0;return br-ar||String(a.name||'').localeCompare(String(b.name||''));});
+    var count=document.getElementById('browse-result-count');if(count)count.textContent=list.length+' of '+T.length+' catalog tools'+(state.query?' matching “'+state.query+'”':'')+(state.cat!=='All'?' in '+state.cat:'');
     var shown=(!state.all&&list.length>LIMIT)?list.slice(0,LIMIT):list;
     document.getElementById('browse-grid').innerHTML=shown.length?shown.map(card).join(''):'<p style="grid-column:1/-1;text-align:center;color:#6b7280;">'+(state.query?'No tools match “'+esc(state.query)+'”. Try another search.':'No tools in this category yet.')+'</p>';
     var more=document.getElementById('browse-more');
@@ -4421,6 +4473,10 @@ document.addEventListener('DOMContentLoaded', function(){
   document.addEventListener('zevara:search',function(event){state.cat='All';state.query=String(event.detail&&event.detail.query||'').trim();state.all=!!state.query;render();});
   document.addEventListener('DOMContentLoaded',function(){
     document.getElementById('browse-more').addEventListener('click',function(){state.all=true;render();});
+    var search=document.getElementById('browse-search'),sort=document.getElementById('browse-sort'),clear=document.getElementById('browse-clear');
+    if(search)search.addEventListener('input',function(){state.query=search.value.trim();state.all=false;render();});
+    if(sort)sort.addEventListener('change',function(){state.sort=sort.value;state.all=false;render();});
+    if(clear)clear.addEventListener('click',function(){state.cat='All';state.query='';state.sort='relevance';state.all=false;if(search)search.value='';if(sort)sort.value='relevance';render();});
     render();
   });
 })();
@@ -4430,7 +4486,7 @@ document.addEventListener('DOMContentLoaded',function(){
   const hybridSearch=document.querySelector('.hybrid-search input');
   if(!hybridSearch)return;
   hybridSearch.addEventListener('input',function(){
-    document.dispatchEvent(new CustomEvent('zevara:search',{detail:{query:hybridSearch.value}}));
+    var browseSearch=document.getElementById('browse-search');if(browseSearch)browseSearch.value=hybridSearch.value;document.dispatchEvent(new CustomEvent('zevara:search',{detail:{query:hybridSearch.value}}));
   });
 });
 </script><script src="/markdown-renderer.js"></script><script>
