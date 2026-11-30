@@ -1,6 +1,6 @@
 (function(root){
   "use strict";
-  function words(value){return String(value||"").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g," ").trim().split(/\\s+/).filter(Boolean);}
+  function words(value){return String(value||"").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g," ").trim().split(/\s+/).filter(Boolean);}
   function searchCatalog(query,catalog,limit){
     const terms=words(query); if(!terms.length)return [];
     return (catalog||[]).map(tool=>{
