@@ -1535,6 +1535,20 @@ function setComparison(slug1, slug2) {
   document.getElementById('compare').scrollIntoView({behavior:'smooth'});
 }
 
+function comparisonLogoMarkup(tool, accent) {
+  var host = '';
+  try {
+    var parsed = new URL(tool.affiliateUrl || '');
+    if (parsed.protocol === 'https:') host = parsed.hostname;
+  } catch (e) {}
+  var fallbackLetter = String(tool.name || '?').trim().charAt(0).toUpperCase() || '?';
+  var fallbackStyle = 'display:none;place-items:center;width:64px;height:64px;border-radius:16px;background:' + accent + ';color:#fff;font-size:30px;font-weight:900;';
+  var image = host
+    ? '<img src="https://www.google.com/s2/favicons?domain=' + encodeURIComponent(host) + '&amp;sz=128" alt="' + tool.name + ' logo" width="64" height="64" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\';" style="width:64px;height:64px;object-fit:contain;border-radius:16px;background:#fff;padding:8px;border:1px solid #e5e7eb;">'
+    : '';
+  return '<div style="width:64px;height:64px;margin:0 auto 10px;display:grid;place-items:center;">' + image + '<span aria-hidden="true" style="' + fallbackStyle + '">' + fallbackLetter + '</span></div>';
+}
+
 function runComparison() {
   if(typeof ZEVARA_TOOLS === 'undefined') return;
   var s1 = document.getElementById('compare-tool-1').value;
@@ -1553,11 +1567,13 @@ function runComparison() {
   document.getElementById('compare-header').innerHTML = 
     '<div style="padding:20px;background:#f9f8ff;border-bottom:1px solid #e5e7eb;font-weight:700;color:#6b7280;font-size:12px;display:flex;align-items:center;">FEATURE</div>' +
     '<div style="padding:20px;background:#ede9fe;border-bottom:1px solid #e5e7eb;border-left:1px solid #e5e7eb;text-align:center;">' +
+      comparisonLogoMarkup(t1, '#7c3aed') +
       '<div style="font-size:18px;font-weight:900;color:#7c3aed;">' + t1.name + (t1.affiliate ? ' <span style="font-size:11px;background:#7c3aed;color:#fff;padding:2px 6px;border-radius:4px;">[Ad]</span>' : '') + '</div>' +
       '<div style="font-size:12px;color:#7c3aed;">' + t1.cat + '</div>' +
       (winner && winner.slug === t1.slug ? '<div style="font-size:11px;background:#16a34a;color:#fff;padding:3px 10px;border-radius:100px;display:inline-block;margin-top:6px;">⭐ ZEVARA PICK</div>' : '') +
     '</div>' +
     '<div style="padding:20px;background:#f0fdfa;border-bottom:1px solid #e5e7eb;border-left:1px solid #e5e7eb;text-align:center;">' +
+      comparisonLogoMarkup(t2, '#06b6d4') +
       '<div style="font-size:18px;font-weight:900;color:#06b6d4;">' + t2.name + (t2.affiliate ? ' <span style=\"font-size:11px;background:#06b6d4;color:#fff;padding:2px 6px;border-radius:4px;">[Ad]</span>' : '') + '</div>' +
       '<div style="font-size:12px;color:#06b6d4;">' + t2.cat + '</div>' +
       (winner && winner.slug === t2.slug ? '<div style="font-size:11px;background:#16a34a;color:#fff;padding:3px 10px;border-radius:100px;display:inline-block;margin-top:6px;">⭐ ZEVARA PICK</div>' : '') +
