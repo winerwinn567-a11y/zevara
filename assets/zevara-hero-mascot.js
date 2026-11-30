@@ -45,9 +45,10 @@
   };
 
   function render(svg, name) {
-    // Keep the original face pixels untouched for every expression.
-    svg.innerHTML = '';
-    return STATES[name] || STATES.welcome;
+    // Keep the original eye artwork intact; render only expression overlays.
+    var state = STATES[name] || STATES.welcome;
+    svg.innerHTML = state.mouth + (state.extra ? (EXTRAS[state.extra] || '') : '');
+    return state;
   }
 
   function create(root, options) {
