@@ -30,14 +30,14 @@ function sendHtml(res, status, html) {
 function renderArticlePage(article) {
   const slug = encodeURIComponent(article.slug);
   const canonical = SITE_URL + "/article/" + slug;
-  const title = article.seo_title || article.title + " | Zevara";
+  const title = article.seo_title || article.title + " | BENITEZH";
   const description = String(article.seo_description || article.excerpt || article.title).slice(0, 300);
   const imageRightsStatus = String(article.image_rights_status || "unverified");
   const imageSourceUrl = safeImageUrl(article.image_source_url);
   const imageRightsCleared = imageRightsStatus === "original" || (["licensed", "vendor-permitted", "public-domain"].includes(imageRightsStatus) && Boolean(imageSourceUrl && article.image_license));
   const articleImage = imageRightsCleared ? safeImageUrl(article.image_url) : "";
   const image = articleImage || (SITE_URL + "/api/article-cover?slug=" + encodeURIComponent(article.slug));
-  const imageAlt = articleImage ? (article.image_alt || article.title) : ("Original Zevara cover illustration for " + article.title);
+  const imageAlt = articleImage ? (article.image_alt || article.title) : ("Original BENITEZH cover illustration for " + article.title);
   const socialImage = articleImage && !/\.svg(?:$|[?#])/i.test(articleImage) ? articleImage : (SITE_URL + "/og-image.png");
   const publishedAt = article.published_at && !Number.isNaN(Date.parse(article.published_at))
     ? new Date(article.published_at).toISOString()
@@ -50,8 +50,8 @@ function renderArticlePage(article) {
     image: socialImage ? [socialImage] : undefined,
     datePublished: publishedAt || undefined,
     mainEntityOfPage: canonical,
-    author: { "@type": "Organization", name: "Zevara" },
-    publisher: { "@type": "Organization", name: "Zevara" }
+    author: { "@type": "Organization", name: "BENITEZH" },
+    publisher: { "@type": "Organization", name: "BENITEZH" }
   };
   const schemaJson = JSON.stringify(articleSchema).replace(/</g, "\\u003c");
   const affiliateLinks = Array.isArray(article.metadata?.affiliate_links) ? article.metadata.affiliate_links : [];
@@ -67,7 +67,7 @@ function renderArticlePage(article) {
     : "";
   const body = renderMarkdown(article.content, { affiliateUrls: affiliateLinks });
   const disclosure = hasAffiliateDisclosure
-    ? '<aside class="disclosure" role="note" aria-label="Advertising and affiliate disclosure">Advertising / Affiliate disclosure: This article contains commercial links marked [Ad]. Zevara may receive a commission if you complete a qualifying action, at no additional cost to you. This does not affect our editorial assessments.</aside>'
+    ? '<aside class="disclosure" role="note" aria-label="Advertising and affiliate disclosure">Advertising / Affiliate disclosure: This article contains commercial links marked [Ad]. BENITEZH may receive a commission if you complete a qualifying action, at no additional cost to you. This does not affect our editorial assessments.</aside>'
     : "";
   const imageCreditParts = [];
   if (article.image_attribution) imageCreditParts.push(escapeHtml(article.image_attribution));
@@ -75,7 +75,7 @@ function renderArticlePage(article) {
   if (imageSourceUrl) imageCreditParts.push('<a href="' + escapeHtml(imageSourceUrl) + '" target="_blank" rel="noopener noreferrer">Image source</a>');
   const imageCaption = articleImage
     ? (imageCreditParts.length ? imageCreditParts.join(" · ") : "Editorial image")
-    : "Original Zevara cover illustration";
+    : "Original BENITEZH cover illustration";
   const imageMarkup = image
     ? '<figure class="hero-figure"><img class="hero-image" src="' + escapeHtml(image) + '" alt="' + escapeHtml(imageAlt) + '" loading="eager"><figcaption class="image-credit">' + imageCaption + '</figcaption></figure>'
     : "";
@@ -99,10 +99,10 @@ function renderArticlePage(article) {
     '<script defer src="/_vercel/insights/script.js"></script>' +
     '<script type="application/ld+json">' + schemaJson + '</script>' +
     '<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#172033;font:17px/1.75 Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.top{border-bottom:1px solid #e2e8f0;padding:18px max(22px,calc((100% - 900px)/2));display:flex;justify-content:space-between;align-items:center}.brand{font-size:22px;font-weight:800;color:#0f172a;text-decoration:none}.back{color:#2563eb;text-decoration:none;font-weight:650}main{max-width:820px;margin:0 auto;padding:52px 24px 80px}.eyebrow{font-size:13px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:#64748b}h1{font-size:clamp(34px,5vw,52px);line-height:1.12;letter-spacing:-.035em;margin:14px 0 18px;color:#0f172a}time{color:#64748b;font-size:14px}.hero-figure{margin:28px 0 36px}.hero-image{display:block;width:100%;max-height:440px;object-fit:cover;border-radius:16px;margin:0}.image-credit{font-size:12px;color:#64748b;margin:8px 2px 0;line-height:1.5}.image-credit a{color:#475569;text-decoration:underline}.article-body{color:#334155}.article-body h2,.article-body h3{line-height:1.25;color:#0f172a;margin:2em 0 .65em}.article-body h2{font-size:30px}.article-body h3{font-size:23px}.article-body a{color:#2563eb;text-decoration:underline}.article-body p{margin:1.15em 0}.article-body ul,.article-body ol{padding-left:1.5em}.article-body blockquote{margin:1.5em 0;padding:12px 20px;border-left:4px solid #93c5fd;background:#f8fafc}.article-body pre{overflow:auto;padding:18px;border-radius:10px;background:#0f172a;color:#f8fafc}.article-body code{font-family:ui-monospace,SFMono-Regular,monospace}.article-table-wrap{overflow:auto}.article-body table{border-collapse:collapse;width:100%;min-width:480px}.article-body th,.article-body td{border:1px solid #e2e8f0;padding:10px;text-align:left}.disclosure{padding:14px 18px;margin:0 0 18px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;color:#475569;font-size:14px}.sources{margin:42px 0 0;padding:22px 24px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px}.sources h2{font-size:22px;margin:0 0 12px}.sources ul{padding-left:20px;margin:0}.sources a{color:#2563eb;overflow-wrap:anywhere}.sources p{font-size:13px;color:#64748b;margin:14px 0 0}.article-legal-links{display:flex;flex-wrap:wrap;gap:12px 22px;margin:42px 0 0;padding:22px 0;border-top:1px solid #e2e8f0;font-size:14px}.article-legal-links a{color:#475569;text-decoration:underline;text-underline-offset:3px}.article-legal-links a:hover{color:#1d4ed8}footer{border-top:1px solid #e2e8f0;padding:28px 24px;text-align:center;color:#64748b;font-size:14px}@media(max-width:600px){main{padding:34px 20px 60px}body{font-size:16px}.top{padding:15px 20px}h1{font-size:36px}}</style>' +
-    '</head><body><header class="top"><a class="brand" href="/">Zevara</a><a class="back" href="/#articles">All articles</a></header>' +
+    '</head><body><header class="top"><a class="brand" href="/">BENITEZH</a><a class="back" href="/#articles">All articles</a></header>' +
     '<main>' + disclosure + '<div class="eyebrow">' + escapeHtml(article.category || "Guide") + '</div><h1>' + escapeHtml(article.title) + '</h1>' +
-    dateMarkup + imageMarkup + '<article class="article-body">' + body + '</article>' + sourcesMarkup + '<nav class="article-legal-links" aria-label="Zevara policies and contact"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="/affiliate-disclosure">Affiliate Disclosure</a><a href="/cookies">Cookie &amp; Storage Policy</a><a href="/methodology">Methodology</a><a href="mailto:winerwinn567@gmail.com">Contact</a></nav></main>' +
-    '<footer>© ' + new Date().getFullYear() + ' Zevara · Independent SaaS research and comparisons</footer></body></html>';
+    dateMarkup + imageMarkup + '<article class="article-body">' + body + '</article>' + sourcesMarkup + '<nav class="article-legal-links" aria-label="BENITEZH policies and contact"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="/affiliate-disclosure">Affiliate Disclosure</a><a href="/cookies">Cookie &amp; Storage Policy</a><a href="/methodology">Methodology</a><a href="mailto:winerwinn567@gmail.com">Contact</a></nav></main>' +
+    '<footer>© ' + new Date().getFullYear() + ' BENITEZH · Independent SaaS research and comparisons</footer></body></html>';
 }
 
 export default async function handler(req, res) {
@@ -139,7 +139,7 @@ export default async function handler(req, res) {
     const rows = await response.json();
     const article = Array.isArray(rows) ? rows[0] : null;
     if (!article) {
-      return sendHtml(res, 404, "<!doctype html><html lang=\"en\"><title>Article not found | Zevara</title><h1>Article not found</h1><p><a href=\"/#articles\">Browse articles</a></p></html>");
+      return sendHtml(res, 404, "<!doctype html><html lang=\"en\"><title>Article not found | BENITEZH</title><h1>Article not found</h1><p><a href=\"/#articles\">Browse articles</a></p></html>");
     }
     return sendHtml(res, 200, renderArticlePage(article));
   } catch {
