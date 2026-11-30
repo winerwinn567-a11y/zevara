@@ -1045,6 +1045,58 @@ body.hybrid-legacy-open #compare-result{overflow-x:auto!important}
 .hybrid-footer .hybrid-brand small{color:#d6e2ff!important}
 </style>
 
+
+<style id="benitezh-animated-hero-copy">
+/* Soft, readable motion for the BENITEZH hero headline. */
+#hybrid-home .benitezh-hero-reveal{
+  animation:benitezh-fade-slide-in .85s cubic-bezier(.2,.75,.25,1) both;
+}
+#hybrid-home .benitezh-rotating-words{
+  display:inline-grid;
+  vertical-align:baseline;
+  min-width:5.6em;
+  min-height:1.08em;
+  margin-left:.12em;
+  color:#83a9f5;
+}
+#hybrid-home .benitezh-rotating-words span{
+  grid-area:1/1;
+  opacity:0;
+  transform:translateY(.38em);
+  animation:benitezh-word-cycle 7.2s ease-in-out infinite;
+}
+#hybrid-home .benitezh-rotating-words span:nth-child(2){animation-delay:2.4s}
+#hybrid-home .benitezh-rotating-words span:nth-child(3){animation-delay:4.8s}
+#hybrid-home .hybrid-hero-copy .hybrid-kicker{
+  animation:benitezh-fade-slide-in .7s .08s both;
+}
+#hybrid-home .hybrid-hero-copy>p{
+  animation:benitezh-fade-slide-in .8s .18s both;
+}
+#hybrid-home .hybrid-hero-copy>.hybrid-primary{
+  animation:benitezh-fade-slide-in .8s .28s both;
+}
+@keyframes benitezh-fade-slide-in{
+  from{opacity:0;transform:translate3d(0,14px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes benitezh-word-cycle{
+  0%,4%{opacity:0;transform:translateY(.38em)}
+  9%,25%{opacity:1;transform:translateY(0)}
+  31%,100%{opacity:0;transform:translateY(-.32em)}
+}
+@media(prefers-reduced-motion:reduce){
+  #hybrid-home .benitezh-hero-reveal,
+  #hybrid-home .hybrid-hero-copy .hybrid-kicker,
+  #hybrid-home .hybrid-hero-copy>p,
+  #hybrid-home .hybrid-hero-copy>.hybrid-primary{
+    animation:none!important;opacity:1!important;transform:none!important;
+  }
+  #hybrid-home .benitezh-rotating-words span{animation:none!important}
+  #hybrid-home .benitezh-rotating-words span:first-child{opacity:1!important;transform:none!important}
+}
+</style>
+
 </head>
 <body>
 <div class="aurora-orb aurora-orb-1"></div>
@@ -1124,7 +1176,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <details class="hybrid-more"><summary>About <span aria-hidden="true">⌄</span></summary><div class="hybrid-more-menu"><a href="#about">About BENITEZH</a><a href="#how-it-works">How BENITEZH Works</a><a href="#modal-methodology">Research Methodology</a><a href="#modal-disclosure">Affiliate Disclosure</a><a href="#modal-privacy">Privacy Policy</a><a href="#modal-terms">Terms of Service</a><a href="#modal-cookies">Cookie Policy</a><a href="mailto:winerwinn567@gmail.com">Contact</a></div></details>
 </nav><div class="hybrid-actions"><label class="hybrid-search"><span>⌕</span><input aria-label="Search SaaS tools" placeholder="Search 51 SaaS tools..." /></label><button type="button" data-hybrid-quiz>✦ Tool Matcher</button></div></header>
   <main>
-    <section class="hybrid-hero" id="discover"><article class="hybrid-hero-copy"><span class="hybrid-kicker">INDEPENDENT SAAS RESEARCH</span><h1>Find the Right SaaS Tools for Your <em>Business</em></h1><p>Compare software with clear pricing research, practical feature breakdowns, and side-by-side analysis.</p><a href="#zevara-published-articles" class="hybrid-primary">Explore Reviews →</a><div class="hybrid-meta"><span>Independent research</span><span>Affiliate links disclosed</span></div></article><div class="hybrid-hero-photo" aria-label="BENITEZH research workspace visual">
+    <section class="hybrid-hero" id="discover"><article class="hybrid-hero-copy"><span class="hybrid-kicker">INDEPENDENT SAAS RESEARCH</span><h1 class="benitezh-hero-reveal">Find the Right SaaS Tools for Your <span class="benitezh-rotating-words" aria-label="business, team, and workflow"><span aria-hidden="true">Business</span><span aria-hidden="true">Team</span><span aria-hidden="true">Workflow</span></span></h1><p>Compare software with clear pricing research, practical feature breakdowns, and side-by-side analysis.</p><a href="#zevara-published-articles" class="hybrid-primary">Explore Reviews →</a><div class="hybrid-meta"><span>Independent research</span><span>Affiliate links disclosed</span></div></article><div class="hybrid-hero-photo" aria-label="BENITEZH research workspace visual">
   <div class="benitezh-glass-scene" role="img" aria-label="A soft white glass interface showing SaaS comparison research">
     <div class="glass-orbit glass-orbit-one"></div>
     <div class="glass-orbit glass-orbit-two"></div>
