@@ -99,6 +99,7 @@
   var STYLE_ID = 'zevara-assistant-drag-fix-style';
 
   function install() {
+    if (typeof document === 'undefined' || !document || typeof document.getElementById !== 'function') return false;
     if (document.getElementById(STYLE_ID)) return true;
     var button = document.getElementById('zevara-star-btn');
     var panel = document.getElementById('zevara-chat-sparkle');
