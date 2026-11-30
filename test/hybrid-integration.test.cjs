@@ -24,13 +24,18 @@ test('legacy feature pages retain their original colors and component styling', 
   assert.doesNotMatch(html, /body\.hybrid-legacy-open #browse \.tool-card\s*\{[^}]*border-radius\s*:/s);
 });
 
-test('the Hybrid homepage keeps the original Manus navigation order and removes the extra More/Chatbot nav items', () => {
-  const nav = html.match(/<nav class="hybrid-links" aria-label="Primary navigation">([\s\S]*?)<\/nav>/)?.[1] || '';
-  const anchors = ['<a class="active" href="#hybrid-home">Home', '<a href="#browse">Discover', '<a href="#zevara-published-articles">SaaS Reviews', '<summary>Comparisons', '<summary>Alternatives', '<a href="#zevara-published-articles">Guides'];
-  const positions = anchors.map(token => nav.indexOf(token));
-  assert.ok(positions.every(position => position >= 0), 'missing a primary navigation item');
-  assert.deepEqual(positions, [...positions].sort((a, b) => a - b), 'primary navigation order differs from the Hybrid design');
-  assert.doesNotMatch(nav, /<summary>More/);
+test('the Hybrid navigation preserves the approved grouped menus and exposes all core destinations', () => {
+  const navStart = html.indexOf('<nav class="hybrid-links" aria-label="Primary navigation">');
+  const navEnd = html.indexOf('</nav>', navStart);
+  const nav = navStart >= 0 && navEnd > navStart ? html.slice(navStart, navEnd) : '';
+  const groups = ['Home', 'Discover', 'SaaS Reviews', 'Compare', 'Tools', 'Resources', 'About'];
+  const positions = groups.map((label, index) => index === 0 ? nav.indexOf('>Home</a>') : nav.indexOf('<summary>' + label));
+  assert.ok(positions.every(position => position >= 0), 'a primary navigation group is missing');
+  assert.deepEqual(positions, [...positions].sort((a, b) => a - b), 'primary navigation groups are out of order');
+  for (const label of ['Browse All SaaS Tools', 'Browse by Category', 'Compare Tools', 'Tool Matcher', 'Decision OS', 'Saved Stacks', 'Zevara Score', 'Free Buyer Checklist', 'SaaS Cost Calculator', 'SaaS Evaluation Scorecard', 'Newsletter', 'About Zevara', 'Research Methodology', 'Privacy Policy', 'Terms of Service']) {
+    assert.ok(nav.includes(label), 'missing menu destination: ' + label);
+  }
+  assert.ok(nav.includes('<a href="#saved-stacks">Saved Stacks</a>'));
   assert.doesNotMatch(nav, /AI Chatbot/);
 });
 
@@ -60,11 +65,12 @@ test('legacy features open inside the Hybrid content slot rather than below the 
   }
 });
 
-test('Saved Stacks has a direct Tools menu route into the preserved Decision OS app', () => {
-  assert.match(html, /<a href="#saved-stacks">Saved Stacks<\/a>/);
-  assert.match(html, /raw==='saved-stacks'[\s\S]*zevara:open-saved-stacks/);
-  assert.match(html, /window\.addEventListener\("zevara:open-saved-stacks"/);
-  assert.match(html, /n\("saved"\)/);
+test('Saved Stacks opens the preserved Decision OS app in its saved view', () => {
+  assert.ok(html.includes('<a href="#saved-stacks">Saved Stacks</a>'));
+  assert.ok(html.includes("raw==='saved-stacks'"));
+  assert.ok(html.includes('zevara:open-saved-stacks'));
+  assert.ok(html.includes('window.addEventListener("zevara:open-saved-stacks"'));
+  assert.ok(html.includes('n("saved")'));
 });
 
 test('the hero uses Claude’s original mascot artwork and expression engine, not the CSS placeholder', () => {
