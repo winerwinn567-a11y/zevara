@@ -27,7 +27,7 @@ test('affiliate disclosure identifies the active programs without implying endor
   assert.match(disclosure, /ActiveCampaign/);
   assert.match(disclosure, /GetResponse/);
   assert.match(disclosure, /Systeme\.io/);
-  assert.match(disclosure, /does not mean the provider endorses Zevara/);
+  assert.match(disclosure, /does not mean the provider endorses BENITEZH/);
 });
 
 test('article affiliate disclosure appears before the title and hero image', () => {
