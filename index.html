@@ -5516,50 +5516,7 @@ document.addEventListener('DOMContentLoaded',function(){
   #hybrid-home .hybrid-hero-photo #zevara-mascot .zm-speech{animation:none!important}
 }
 </style>
-+t1.price+'/mo</strong>', t2.priceFree ? '<span style="color:#16a34a;font-weight:700;">Free available</span>' : '<strong>
-    ['Rating (approx.)', !(Number(t1.rating)>0) ? 'Not rated' : '⭐ ' + t1.rating + '/5', !(Number(t2.rating)>0) ? 'Not rated' : '⭐ ' + t2.rating + '/5'],
-    ['Best For', t1.bestFor, t2.bestFor],
-    ['Risk Level', riskBadge(t1.risk), riskBadge(t2.risk)],
-    ['Category', t1.cat, t2.cat],
-    ['Free Plan', t1.priceFree ? '✅ Yes' : '❌ No', t2.priceFree ? '✅ Yes' : '❌ No'],
-    ['Pros', t1.pros.map(p => '✅ ' + p).join('<br>'), t2.pros.map(p => '✅ ' + p).join('<br>')],
-    ['Cons', t1.cons.map(c => '❌ ' + c).join('<br>'), t2.cons.map(c => '❌ ' + c).join('<br>')],
-    ['Alternatives', t1.alternatives.join(', '), t2.alternatives.join(', ')],
-    ['Try Now', t1.affiliate ? '<a href="'+t1.affiliateUrl+'" target="_blank" rel="nofollow sponsored noopener" style="background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;padding:8px 16px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;">Try '+t1.name+' [Ad] →</a>' : '<a href="'+t1.affiliateUrl+'" target="_blank" rel="nofollow noopener" style="background:#f5f3ff;color:#7c3aed;padding:8px 16px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;border:1px solid #7c3aed;">Visit '+t1.name+' →</a>', t2.affiliate ? '<a href="'+t2.affiliateUrl+'" target="_blank" rel="nofollow sponsored noopener" style="background:linear-gradient(135deg,#06b6d4,#7c3aed);color:#fff;padding:8px 16px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;">Try '+t2.name+' [Ad] →</a>' : '<a href="'+t2.affiliateUrl+'" target="_blank" rel="nofollow noopener" style="background:#f0fdfa;color:#06b6d4;padding:8px 16px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;border:1px solid #06b6d4;">Visit '+t2.name+' →</a>'],
-  ];
-  
-  var html = '';
-  rows.forEach(function(r, i) {
-    html += '<div style="display:grid;grid-template-columns:200px 1fr 1fr;border-bottom:1px solid #f3f4f6;">' +
-      '<div style="padding:14px 20px;background:' + (i%2===0?'#fafafa':'#fff') + ';font-size:12px;font-weight:700;color:#6b7280;display:flex;align-items:center;">' + r[0] + '</div>' +
-      '<div style="padding:14px 20px;background:' + (i%2===0?'#faf9ff':'#fff') + ';border-left:1px solid #f3f4f6;font-size:13px;color:#1e1b4b;">' + r[1] + '</div>' +
-      '<div style="padding:14px 20px;background:' + (i%2===0?'#f9fffe':'#fff') + ';border-left:1px solid #f3f4f6;font-size:13px;color:#1e1b4b;">' + r[2] + '</div>' +
-    '</div>';
-  });
-  
-  document.getElementById('compare-rows').innerHTML = html;
-  document.getElementById('compare-result').style.display = 'block';
-  setTimeout(function(){ document.getElementById('compare-result').scrollIntoView({behavior:'smooth',block:'start'}); }, 100);
-}
 
-function scoreBar(score) {
-  if (score == null || !Number.isFinite(Number(score)) || Number(score) <= 0) return '<span style="font-size:12px;color:#6b7280;font-weight:600;">Not rated</span>';
-  score = Math.max(0, Math.min(100, Number(score)));
-  var color = score >= 90 ? '#16a34a' : score >= 80 ? '#7c3aed' : score >= 70 ? '#f59e0b' : '#ef4444';
-  return '<div style="display:flex;align-items:center;gap:8px;">' +
-    '<div style="flex:1;height:8px;background:#f3f4f6;border-radius:4px;overflow:hidden;">' +
-      '<div style="height:100%;width:' + score + '%;background:' + color + ';border-radius:4px;"></div>' +
-    '</div>' +
-    '<strong style="color:' + color + ';">' + score + '</strong>' +
-  '</div>';
-}
-
-function riskBadge(risk) {
-  var styles = {low:{bg:'#f0fdf4',color:'#16a34a',label:'Low Risk ✓'},med:{bg:'#fff7ed',color:'#f59e0b',label:'Medium Risk ⚠️'},medium:{bg:'#fff7ed',color:'#f59e0b',label:'Medium Risk ⚠️'},high:{bg:'#fef2f2',color:'#ef4444',label:'High Risk ⛔'},review:{bg:'#f3f0ff',color:'#6d28d9',label:'Needs Review — verify data'}};
-  var item = styles[risk] || {bg:'#f3f4f6',color:'#4b5563',label:'Risk not rated'};
-  return '<span style="background:' + item.bg + ';color:' + item.color + ';padding:3px 10px;border-radius:100px;font-size:11px;font-weight:700;">' + item.label + '</span>';
-}
-</script>
 
 
 
