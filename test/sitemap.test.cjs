@@ -31,7 +31,7 @@ test("includes the homepage and deduplicates article slugs", () => {
   assert.equal((xml.match(/<loc>/g) || []).length, 10);
 });
 
-test("sitemap includes the browse catalog and vendor directory", () => {
+test("sitemap includes the browse catalog, vendor directory, features hub, and decision engine", () => {
   const xml = buildSitemap([]);
   assert.match(xml, /https:\/\/zevara-nine\.vercel\.app\/browse\//);
   assert.match(xml, /https:\/\/zevara-nine\.vercel\.app\/vendors\//);
