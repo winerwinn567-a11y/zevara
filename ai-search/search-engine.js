@@ -13,7 +13,7 @@ const INTENTS = [
 const STOP = new Set(['a','an','and','are','as','at','be','best','for','from','i','in','is','it','me','my','of','on','or','please','the','to','tool','tools','want','with','you','your','find','need','help']);
 
 function normalize(value) {
-  return String(value || '').toLowerCase().replace(/[^a-z0-9+.#\\s-]/g, ' ').replace(/\\s+/g, ' ').trim();
+  return String(value || '').toLowerCase().replace(/[^a-z0-9+.#\s-]/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
 function tokens(value) {
@@ -35,8 +35,8 @@ function interpretQuery(query) {
       matchedTerms.push(...matches);
     }
   }
-  const freeRequested = /\\b(free|no cost|zero cost|without paying)\\b/.test(normalized);
-  const budget = /\\b(cheap|affordable|low cost|budget)\\b/.test(normalized);
+  const freeRequested = /\b(free|no cost|zero cost|without paying)\b/.test(normalized);
+  const budget = /\b(cheap|affordable|low cost|budget)\b/.test(normalized);
   return { primary: categories[0] || null, categories, matchedTerms, tokens: queryTokens, freeRequested, budgetRequested: budget };
 }
 
