@@ -16,7 +16,13 @@ const expectedBatch = [
   { name: "DeepSeek", slug: "deepseek", url: "https://chat.deepseek.com/" },
   { name: "Mistral Le Chat", slug: "mistral-le-chat", url: "https://chat.mistral.ai/" },
   { name: "Microsoft Power BI", slug: "microsoft-power-bi", url: "https://www.microsoft.com/en-us/power-platform/products/power-bi" },
-  { name: "Tableau", slug: "tableau", url: "https://www.tableau.com/" }
+  { name: "Tableau", slug: "tableau", url: "https://www.tableau.com/" },
+  { name: "Linear", slug: "linear", url: "https://linear.app/" },
+  { name: "Cursor", slug: "cursor", url: "https://cursor.com/" },
+  { name: "Sentry", slug: "sentry", url: "https://sentry.io/" },
+  { name: "Framer", slug: "framer", url: "https://www.framer.com/" },
+  { name: "Squarespace", slug: "squarespace", url: "https://www.squarespace.com/" },
+  { name: "Discord", slug: "discord", url: "https://discord.com/" }
 ];
 
 test("December 2 catalog batch contains only new, uniquely identified software records", () => {
@@ -34,5 +40,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 65);
+  assert.equal(catalog.length, 71);
 });
