@@ -95,3 +95,11 @@ test("rejects malformed calendar dates instead of accepting JavaScript date norm
   };
   assert.ok(validateCatalogRecord(record).includes("verifiedAt must be a YYYY-MM-DD date or null."));
 });
+
+
+test("accepts valid ISO calendar dates and leap days", () => {
+  const { isDate } = require("./catalog-contract.js");
+  assert.equal(isDate("2026-12-02"), true);
+  assert.equal(isDate("2024-02-29"), true);
+  assert.equal(isDate("2025-02-29"), false);
+});
