@@ -67,9 +67,8 @@ function draw(){
   const card=make("article","tool");card.style.setProperty("--accent",palette[index%palette.length]);card.style.setProperty("--tint",palette[index%palette.length]+"20");
   const top=make("div","tooltop");top.append(make("span","letter",tool.name.trim().charAt(0).toUpperCase()),make("span","category",tool.cat||tool.category||"Software"));
   const title=make("h2","",tool.name),desc=make("p","",tool.desc||"A software record is available; a current editorial description is not yet verified."),best=make("div","best","Listed use case: "+(tool.bestFor||"Not yet documented"));
-  if(state.personalized&&tool.personalizationReasons){const reason=make("div","personalized-reason",tool.personalizationReasons.join(" · "));card.appendChild(make("div","personalized-label","Personalized match · score "+tool.personalizationScore));card.appendChild(reason);}
   const actions=make("div","actions"),details=make("a","","View product record →");details.href="?tool="+encodeURIComponent(tool.slug);const vendor=safeUrl(tool.officialWebsiteUrl);actions.append(details);if(vendor){const link=make("a","","Official website ↗");link.href=vendor;link.target="_blank";link.rel="noopener noreferrer";actions.append(link);}const profile=make("a","","Vendor profile");profile.href="/vendors/?vendor="+encodeURIComponent(tool.slug);actions.append(profile);
-  card.append(top,title,desc,best,actions);host.appendChild(card);
+  card.append(top,title,desc,best);if(state.personalized&&tool.personalizationReasons){card.appendChild(make("div","personalized-label","Personalized match · score "+tool.personalizationScore));card.appendChild(make("div","personalized-reason",tool.personalizationReasons.join(" · ")));}card.appendChild(actions);host.appendChild(card);
  });
 }
 function showDetail(tool){
