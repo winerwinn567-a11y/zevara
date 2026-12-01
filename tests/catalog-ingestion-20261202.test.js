@@ -774,6 +774,23 @@ const expectedBatch = [
   { name: "HR Acuity", slug: "hr-acuity", url: "https://www.hracuity.com/" },
   { name: "PeopleStrong", slug: "peoplestrong", url: "https://www.peoplestrong.com/" },
   { name: "PayFit", slug: "payfit", url: "https://payfit.com/" },
+  { name: "Reviews.io", slug: "reviews-io", url: "https://www.reviews.io/" },
+  { name: "Trustpilot Business", slug: "trustpilot-business", url: "https://business.trustpilot.com/" },
+  { name: "Bazaarvoice", slug: "bazaarvoice", url: "https://www.bazaarvoice.com/" },
+  { name: "PowerReviews", slug: "powerreviews", url: "https://www.powerreviews.com/" },
+  { name: "Okendo", slug: "okendo", url: "https://okendo.io/" },
+  { name: "Junip", slug: "junip", url: "https://junip.co/" },
+  { name: "LoyaltyLion", slug: "loyaltylion", url: "https://loyaltylion.com/" },
+  { name: "Smile.io", slug: "smile-io", url: "https://smile.io/" },
+  { name: "Rivo", slug: "rivo", url: "https://www.rivo.io/" },
+  { name: "Skio", slug: "skio", url: "https://skio.com/" },
+  { name: "Loop Returns", slug: "loop-returns", url: "https://www.loopreturns.com/" },
+  { name: "ReturnLogic", slug: "returnlogic", url: "https://www.returnlogic.com/" },
+  { name: "Nosto", slug: "nosto", url: "https://www.nosto.com/" },
+  { name: "Bloomreach", slug: "bloomreach", url: "https://www.bloomreach.com/en" },
+  { name: "Rebuy", slug: "rebuy", url: "https://www.rebuyengine.com/" },
+  { name: "Growave", slug: "growave", url: "https://www.growave.io/" },
+  { name: "Athos Commerce", slug: "athos-commerce", url: "https://athoscommerce.com/" },
   { name: "Zoho Bookings", slug: "zoho-bookings", url: "https://www.zoho.com/bookings/" },
   { name: "Zoho Contracts", slug: "zoho-contracts", url: "https://www.zoho.com/contracts/" },
   { name: "Zoho Commerce", slug: "zoho-commerce", url: "https://www.zoho.com/commerce/" },
@@ -844,5 +861,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 875);
+  assert.equal(catalog.length, 892);
 });
