@@ -34,3 +34,19 @@ test("catalog contract accepts valid ISO dates and rejects impossible dates", ()
   assert.equal(isDate("2025-02-29"), false);
   assert.equal(isDate("2026-02-31"), false);
 });
+
+
+test("all retained catalog records satisfy the current schema contract", () => {
+  const catalog = require("../features/catalog.json");
+  const { validateCatalogRecord } = require("../features/catalog-contract.js");
+  const invalid = catalog.flatMap((record) => validateCatalogRecord(record).map((error) => record.name + ": " + error));
+  assert.deepEqual(invalid, []);
+});
+
+test("catalog has unique stable slugs and normalized product names", () => {
+  const catalog = require("../features/catalog.json");
+  const slugs = catalog.map((record) => record.slug);
+  const names = catalog.map((record) => record.name.trim().toLowerCase());
+  assert.equal(new Set(slugs).size, slugs.length, "duplicate product slugs found");
+  assert.equal(new Set(names).size, names.length, "duplicate product names found");
+});
