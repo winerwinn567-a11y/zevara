@@ -78,6 +78,33 @@ const expectedBatch = [
   { name: "Neon", slug: "neon", url: "https://neon.com/" },
   { name: "MongoDB Atlas", slug: "mongodb-atlas", url: "https://www.mongodb.com/products/platform/atlas-database" },
   { name: "Redis Cloud", slug: "redis-cloud", url: "https://redis.io/cloud/" },
+  { name: "Wix", slug: "wix", url: "https://www.wix.com/" },
+  { name: "WordPress.com", slug: "wordpress-com", url: "https://wordpress.com/" },
+  { name: "Ghost", slug: "ghost", url: "https://ghost.org/" },
+  { name: "Contentful", slug: "contentful", url: "https://www.contentful.com/" },
+  { name: "Sanity", slug: "sanity", url: "https://www.sanity.io/" },
+  { name: "Strapi", slug: "strapi", url: "https://strapi.io/" },
+  { name: "Storyblok", slug: "storyblok", url: "https://www.storyblok.com/" },
+  { name: "Builder.io", slug: "builder-io", url: "https://www.builder.io/" },
+  { name: "BigCommerce", slug: "bigcommerce", url: "https://www.bigcommerce.com/" },
+  { name: "Adyen", slug: "adyen", url: "https://www.adyen.com/" },
+  { name: "Paddle", slug: "paddle", url: "https://www.paddle.com/" },
+  { name: "Chargebee", slug: "chargebee", url: "https://www.chargebee.com/" },
+  { name: "Recurly", slug: "recurly", url: "https://recurly.com/" },
+  { name: "Zuora", slug: "zuora", url: "https://www.zuora.com/" },
+  { name: "Lemon Squeezy", slug: "lemon-squeezy", url: "https://www.lemonsqueezy.com/" },
+  { name: "Dropbox Sign", slug: "dropbox-sign", url: "https://sign.dropbox.com/" },
+  { name: "signNow", slug: "signnow", url: "https://www.signnow.com/" },
+  { name: "Adobe Acrobat Sign", slug: "adobe-acrobat-sign", url: "https://www.adobe.com/acrobat/business/sign.html" },
+  { name: "Workato", slug: "workato", url: "https://www.workato.com/" },
+  { name: "Tray.ai", slug: "tray-ai", url: "https://tray.ai/" },
+  { name: "Pabbly Connect", slug: "pabbly-connect", url: "https://www.pabbly.com/connect/" },
+  { name: "IFTTT", slug: "ifttt", url: "https://ifttt.com/" },
+  { name: "SE Ranking", slug: "se-ranking", url: "https://seranking.com/" },
+  { name: "Screaming Frog SEO Spider", slug: "screaming-frog-seo-spider", url: "https://www.screamingfrog.co.uk/seo-spider/" },
+  { name: "Surfer SEO", slug: "surfer-seo", url: "https://surferseo.com/" },
+  { name: "Clearscope", slug: "clearscope", url: "https://www.clearscope.io/" },
+  { name: "Similarweb", slug: "similarweb", url: "https://www.similarweb.com/" },
 ];
 
 test("December 2 catalog batch contains only new, uniquely identified software records", () => {
@@ -95,5 +122,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 126);
+  assert.equal(catalog.length, 153);
 });
