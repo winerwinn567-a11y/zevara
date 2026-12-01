@@ -18,7 +18,7 @@ test('discovery is a separate experience and does not replace the existing assis
 });
 
 test('page provides keyboard accessible form controls and responsive layout', () => {
-  assert.match(page, /<label/i);
+  assert.match(page, /<button[^>]+type="button"/i);
   assert.match(page, /aria-live="polite"/i);
   assert.match(page, /@media\s*\(max-width/i);
 });
