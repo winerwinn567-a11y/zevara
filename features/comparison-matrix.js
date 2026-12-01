@@ -69,4 +69,5 @@ function buildComparisonMatrix(slugs, catalog) {
   return { tools: normalizedTools, rows };
 }
 
-module.exports = { buildComparisonMatrix, httpsUrl };
+if (typeof module !== "undefined" && module.exports) module.exports = { buildComparisonMatrix, httpsUrl };
+if (typeof window !== "undefined") window.BENITEZHComparisonMatrix = { buildComparisonMatrix, httpsUrl };
