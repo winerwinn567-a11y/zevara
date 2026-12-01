@@ -60,7 +60,7 @@ function findDiscoveryMatches(catalog, answers = {}, options = {}) {
     if (budgetSelected && priceVerified) {
       if (budget === 'Free or freemium' && tool.priceFree === true) {
         score += 4;
-        reasons.unshift('Catalog marks a free plan as verified');
+        reasons.unshift('Verified free plan is listed in the catalog');
       } else if (budget === 'Under $25 / month' && typeof tool.price === 'number' && tool.price <= 25) {
         score += 4;
         reasons.unshift('Verified catalog starting price is at or below $25');
