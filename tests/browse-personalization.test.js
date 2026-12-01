@@ -18,3 +18,11 @@ test("personalization is transparent, locally stored, and clearable", () => {
   assert.match(html, /not an AI model|not paid placement|catalog text/i);
   assert.match(html, /personalizeCatalog\(state\.personalized,state\.catalog/);
 });
+
+test("Browse Tools exposes Smart Recommendations separately from personalization", () => {
+  assert.match(html, /id="smart-recommendations"/);
+  assert.match(html, /id="recommendation-product"/);
+  assert.match(html, /id="recommendation-results"/);
+  assert.match(html, /recommendRelatedTools\(/);
+  assert.match(html, /Catalog-listed alternative|Same catalog category/);
+});
