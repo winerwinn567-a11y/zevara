@@ -251,6 +251,31 @@ const expectedBatch = [
   { name: "Recharge", slug: "recharge", url: "https://www.getrecharge.com/" },
   { name: "Yotpo", slug: "yotpo", url: "https://www.yotpo.com/" },
   { name: "Loox", slug: "loox", url: "https://loox.app" },
+  { name: "DigitalOcean", slug: "digitalocean", url: "https://www.digitalocean.com/" },
+  { name: "Cloudflare", slug: "cloudflare", url: "https://www.cloudflare.com/" },
+  { name: "Render", slug: "render", url: "https://render.com/" },
+  { name: "Railway", slug: "railway", url: "https://railway.com/" },
+  { name: "Fly.io", slug: "fly-io", url: "https://fly.io/" },
+  { name: "Heroku", slug: "heroku", url: "https://www.heroku.com/" },
+  { name: "Netlify", slug: "netlify", url: "https://www.netlify.com/" },
+  { name: "Upsun", slug: "upsun", url: "https://upsun.com/" },
+  { name: "PlanetScale", slug: "planetscale", url: "https://planetscale.com/" },
+  { name: "CockroachDB", slug: "cockroachdb", url: "https://www.cockroachlabs.com/" },
+  { name: "Pinecone", slug: "pinecone", url: "https://www.pinecone.io/" },
+  { name: "Weaviate", slug: "weaviate", url: "https://weaviate.io/" },
+  { name: "Qdrant", slug: "qdrant", url: "https://qdrant.tech/" },
+  { name: "Chroma", slug: "chroma", url: "https://www.trychroma.com/" },
+  { name: "Milvus", slug: "milvus", url: "https://milvus.io/" },
+  { name: "Algolia", slug: "algolia", url: "https://www.algolia.com/" },
+  { name: "Typesense", slug: "typesense", url: "https://typesense.org/" },
+  { name: "Elastic Cloud", slug: "elastic-cloud", url: "https://www.elastic.co/cloud/" },
+  { name: "Grafana Cloud", slug: "grafana-cloud", url: "https://grafana.com/products/cloud/" },
+  { name: "Datadog", slug: "datadog", url: "https://www.datadoghq.com/" },
+  { name: "New Relic", slug: "new-relic", url: "https://newrelic.com/" },
+  { name: "Dynatrace", slug: "dynatrace", url: "https://www.dynatrace.com/" },
+  { name: "Honeycomb", slug: "honeycomb", url: "https://www.honeycomb.io/" },
+  { name: "Better Stack", slug: "better-stack", url: "https://betterstack.com/" },
+  { name: "Splunk", slug: "splunk", url: "https://www.splunk.com/" },
 ];
 
 test("December 2 catalog batch contains only new, uniquely identified software records", () => {
@@ -268,5 +293,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 299);
+  assert.equal(catalog.length, 324);
 });
