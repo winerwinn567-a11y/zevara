@@ -31,6 +31,7 @@ function buildComparisonMatrix(slugs, catalog) {
 
   const normalizedTools = tools.map((item) => {
     const officialWebsiteUrl = httpsUrl(item.officialWebsiteUrl || item.officialUrl || item.websiteUrl);
+    const pricingUrl = httpsUrl(item.pricingUrl || item.pricingLink);
     const sources = Array.isArray(item.sources)
       ? item.sources.map((source) => ({
           title: String(source && (source.title || source.label) || "Source").trim(),
@@ -41,6 +42,7 @@ function buildComparisonMatrix(slugs, catalog) {
     return {
       ...item,
       officialWebsiteUrl,
+      pricingUrl,
       verificationStatus: String(item.verificationStatus || "unconfirmed"),
       sources
     };
