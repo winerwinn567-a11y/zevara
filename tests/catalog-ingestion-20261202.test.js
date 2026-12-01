@@ -276,6 +276,31 @@ const expectedBatch = [
   { name: "Honeycomb", slug: "honeycomb", url: "https://www.honeycomb.io/" },
   { name: "Better Stack", slug: "better-stack", url: "https://betterstack.com/" },
   { name: "Splunk", slug: "splunk", url: "https://www.splunk.com/" },
+  { name: "Replit", slug: "replit", url: "https://replit.com/" },
+  { name: "CodeSandbox", slug: "codesandbox", url: "https://codesandbox.io/" },
+  { name: "StackBlitz", slug: "stackblitz", url: "https://stackblitz.com/" },
+  { name: "Bolt.new", slug: "bolt-new", url: "https://bolt.new/" },
+  { name: "Firebase", slug: "firebase", url: "https://firebase.google.com/" },
+  { name: "Appwrite", slug: "appwrite", url: "https://appwrite.io/" },
+  { name: "Convex", slug: "convex", url: "https://www.convex.dev/" },
+  { name: "Hasura", slug: "hasura", url: "https://hasura.io/" },
+  { name: "Prisma", slug: "prisma", url: "https://www.prisma.io/" },
+  { name: "AWS Amplify", slug: "aws-amplify", url: "https://aws.amazon.com/amplify/" },
+  { name: "Xano", slug: "xano", url: "https://www.xano.com/" },
+  { name: "WeWeb", slug: "weweb", url: "https://www.weweb.io/" },
+  { name: "Bubble", slug: "bubble", url: "https://bubble.io/" },
+  { name: "FlutterFlow", slug: "flutterflow", url: "https://flutterflow.io/" },
+  { name: "Adalo", slug: "adalo", url: "https://www.adalo.com/" },
+  { name: "Draftbit", slug: "draftbit", url: "https://draftbit.com/" },
+  { name: "Softr", slug: "softr", url: "https://www.softr.io/" },
+  { name: "Glide", slug: "glide", url: "https://www.glideapps.com/" },
+  { name: "Retool", slug: "retool", url: "https://retool.com/" },
+  { name: "Appsmith", slug: "appsmith", url: "https://www.appsmith.com/" },
+  { name: "Budibase", slug: "budibase", url: "https://budibase.com/" },
+  { name: "ToolJet", slug: "tooljet", url: "https://tooljet.com/" },
+  { name: "Windmill", slug: "windmill", url: "https://www.windmill.dev/" },
+  { name: "NocoDB", slug: "nocodb", url: "https://www.nocodb.com/" },
+  { name: "Baserow", slug: "baserow", url: "https://baserow.io/" },
 ];
 
 test("December 2 catalog batch contains only new, uniquely identified software records", () => {
@@ -293,5 +318,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 324);
+  assert.equal(catalog.length, 349);
 });
