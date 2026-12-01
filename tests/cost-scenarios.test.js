@@ -1,6 +1,9 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const page = fs.readFileSync(path.join(__dirname, "..", "cost-calculator", "index.html"), "utf8");
 const { createScenario, normalizeScenarios, upsertScenario, removeScenario } = require("../cost-calculator/scenario-engine.js");
 
 const sample = { name: "Lean launch", months: 12, tax: 8, items: [{ name: "CRM", monthlyPrice: "20", seats: "3" }], total: 259.2, perSeat: 7.2, createdAt: "2026-12-02T00:00:00.000Z" };
@@ -44,4 +47,13 @@ test("replaces a scenario with the same ID instead of duplicating it", () => {
 test("removes only the requested scenario", () => {
   const list = [{ ...sample, id: "a" }, { ...sample, id: "b" }];
   assert.deepEqual(removeScenario(list, "a").map(s => s.id), ["b"]);
+});
+
+test("cost calculator exposes local scenario save, restore, and delete controls", () => {
+  assert.match(page, /Saved cost scenarios/);
+  assert.match(page, /id="save-scenario"/);
+  assert.match(page, /data-scenario-action="restore"/);
+  assert.match(page, /data-scenario-action="delete"/);
+  assert.match(page, /Stored only in this browser/);
+  assert.match(page, /scenario-engine\.js/);
 });
