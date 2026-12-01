@@ -31,6 +31,7 @@ test("trust summary treats missing or unknown statuses conservatively", () => {
   assert.equal(summary.total, 2);
   assert.equal(summary.verified, 0);
   assert.equal(summary.unknownStatus, 2);
+  assert.equal(filterTrustRecords([{ name: "Missing" }, { name: "New", verificationStatus: "new_status" }, { name: "Known", verificationStatus: "verified" }], { status: "unknown" }).length, 2);
   assert.equal(summary.sourceBackedCount, 0);
 });
 
