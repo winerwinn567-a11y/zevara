@@ -15,5 +15,5 @@ test("Browse Tools search finds products by name and category", () => {
 });
 
 test("Browse Tools search returns no false results for unmatched queries", () => {
-  assert.deepEqual(engine.searchCatalog("zz-no-such-software-zz", catalog), []);
+  assert.deepEqual(engine.searchCatalog("xqzvblorp", catalog), []);
 });
