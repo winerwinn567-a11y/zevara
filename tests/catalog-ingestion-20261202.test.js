@@ -14,7 +14,9 @@ const expectedBatch = [
   { name: "Microsoft Copilot", slug: "microsoft-copilot", url: "https://copilot.microsoft.com/" },
   { name: "Grok", slug: "grok", url: "https://grok.com/" },
   { name: "DeepSeek", slug: "deepseek", url: "https://chat.deepseek.com/" },
-  { name: "Mistral Le Chat", slug: "mistral-le-chat", url: "https://chat.mistral.ai/" }
+  { name: "Mistral Le Chat", slug: "mistral-le-chat", url: "https://chat.mistral.ai/" },
+  { name: "Microsoft Power BI", slug: "microsoft-power-bi", url: "https://www.microsoft.com/en-us/power-platform/products/power-bi" },
+  { name: "Tableau", slug: "tableau", url: "https://www.tableau.com/" }
 ];
 
 test("December 2 catalog batch contains only new, uniquely identified software records", () => {
@@ -32,5 +34,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 63);
+  assert.equal(catalog.length, 65);
 });
