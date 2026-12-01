@@ -105,6 +105,31 @@ const expectedBatch = [
   { name: "Surfer SEO", slug: "surfer-seo", url: "https://surferseo.com/" },
   { name: "Clearscope", slug: "clearscope", url: "https://www.clearscope.io/" },
   { name: "Similarweb", slug: "similarweb", url: "https://www.similarweb.com/" },
+  { name: "Mural", slug: "mural", url: "https://www.mural.co/" },
+  { name: "Lucidchart", slug: "lucidchart", url: "https://lucid.co/lucidchart" },
+  { name: "Lucidspark", slug: "lucidspark", url: "https://lucid.co/lucidspark/" },
+  { name: "Whimsical", slug: "whimsical", url: "https://whimsical.com/" },
+  { name: "Adobe Express", slug: "adobe-express", url: "https://www.adobe.com/express/" },
+  { name: "Adobe Creative Cloud", slug: "adobe-creative-cloud", url: "https://www.adobe.com/creativecloud.html" },
+  { name: "Sketch", slug: "sketch", url: "https://www.sketch.com/" },
+  { name: "Penpot", slug: "penpot", url: "https://penpot.app/" },
+  { name: "ProtoPie", slug: "protopie", url: "https://www.protopie.io/" },
+  { name: "Axure RP", slug: "axure-rp", url: "https://www.axure.com/" },
+  { name: "Balsamiq", slug: "balsamiq", url: "https://balsamiq.com/" },
+  { name: "Zeplin", slug: "zeplin", url: "https://zeplin.io/" },
+  { name: "Descript", slug: "descript", url: "https://www.descript.com/" },
+  { name: "Riverside", slug: "riverside", url: "https://riverside.com/" },
+  { name: "StreamYard", slug: "streamyard", url: "https://streamyard.com/" },
+  { name: "Vimeo", slug: "vimeo", url: "https://vimeo.com/" },
+  { name: "Wistia", slug: "wistia", url: "https://wistia.com/" },
+  { name: "Synthesia", slug: "synthesia", url: "https://www.synthesia.io/" },
+  { name: "HeyGen", slug: "heygen", url: "https://www.heygen.com/" },
+  { name: "ElevenLabs", slug: "elevenlabs", url: "https://elevenlabs.io/" },
+  { name: "Murf AI", slug: "murf-ai", url: "https://murf.ai/" },
+  { name: "Krisp", slug: "krisp", url: "https://krisp.ai/" },
+  { name: "Otter", slug: "otter", url: "https://otter.ai/" },
+  { name: "Fireflies.ai", slug: "fireflies-ai", url: "https://fireflies.ai/" },
+  { name: "Fathom", slug: "fathom", url: "https://www.fathom.ai/" },
 ];
 
 test("December 2 catalog batch contains only new, uniquely identified software records", () => {
@@ -122,5 +147,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 153);
+  assert.equal(catalog.length, 178);
 });
