@@ -791,6 +791,31 @@ const expectedBatch = [
   { name: "Rebuy", slug: "rebuy", url: "https://www.rebuyengine.com/" },
   { name: "Growave", slug: "growave", url: "https://www.growave.io/" },
   { name: "Athos Commerce", slug: "athos-commerce", url: "https://athoscommerce.com/" },
+  { name: "Ada", slug: "ada", url: "https://www.ada.cx/" },
+  { name: "Forethought", slug: "forethought", url: "https://forethought.ai/" },
+  { name: "Decagon", slug: "decagon", url: "https://decagon.ai/" },
+  { name: "Sierra", slug: "sierra", url: "https://sierra.ai/" },
+  { name: "Maven AGI", slug: "maven-agi", url: "https://www.mavenagi.com/" },
+  { name: "PolyAI", slug: "polyai", url: "https://poly.ai/" },
+  { name: "Replicant", slug: "replicant", url: "https://www.replicant.com/" },
+  { name: "Observe.AI", slug: "observe-ai", url: "https://www.observe.ai/" },
+  { name: "Balto", slug: "balto", url: "https://www.balto.ai/" },
+  { name: "Level AI", slug: "level-ai", url: "https://www.level.ai/" },
+  { name: "Cresta", slug: "cresta", url: "https://cresta.com/" },
+  { name: "Regal", slug: "regal", url: "https://www.regal.ai/" },
+  { name: "Sprinklr", slug: "sprinklr", url: "https://www.sprinklr.com/" },
+  { name: "Medallia", slug: "medallia", url: "https://www.medallia.com/" },
+  { name: "InMoment", slug: "inmoment", url: "https://inmoment.com/" },
+  { name: "Birdeye", slug: "birdeye", url: "https://birdeye.com/" },
+  { name: "Podium", slug: "podium", url: "https://www.podium.com/" },
+  { name: "Reputation", slug: "reputation", url: "https://reputation.com/" },
+  { name: "Yext", slug: "yext", url: "https://www.yext.com/" },
+  { name: "SOCi", slug: "soci", url: "https://www.soci.ai/" },
+  { name: "ReviewTrackers", slug: "reviewtrackers", url: "https://www.reviewtrackers.com/" },
+  { name: "GatherUp", slug: "gatherup", url: "https://gatherup.com/" },
+  { name: "Talkdesk", slug: "talkdesk", url: "https://www.talkdesk.com/" },
+  { name: "LivePerson", slug: "liveperson", url: "https://www.liveperson.com/" },
+  { name: "Twilio Flex", slug: "twilio-flex", url: "https://www.twilio.com/en-us/flex" },
   { name: "Zoho Bookings", slug: "zoho-bookings", url: "https://www.zoho.com/bookings/" },
   { name: "Zoho Contracts", slug: "zoho-contracts", url: "https://www.zoho.com/contracts/" },
   { name: "Zoho Commerce", slug: "zoho-commerce", url: "https://www.zoho.com/commerce/" },
@@ -861,5 +886,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 892);
+  assert.equal(catalog.length, 917);
 });
