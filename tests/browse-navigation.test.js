@@ -27,7 +27,7 @@ test("mobile navigation keeps all primary destinations available", () => {
 });
 
 test("Browse Tools uses the official website URL separately from pricing and affiliate URLs", () => {
-  assert.match(html, /safeUrl\(tool\.officialWebsiteUrl\)/);
+  assert.match(html, /appendOfficialWebsiteAction\(actions,\s*tool\.officialWebsiteUrl\)/);
   assert.match(html, /safeUrl\(tool\.pricingUrl\)/);
   assert.match(html, /\/vendors\/\?vendor=/);
   assert.doesNotMatch(html, /safeUrl\(tool\.featuresLink\s*\|\|\s*tool\.affiliateUrl\)/);
