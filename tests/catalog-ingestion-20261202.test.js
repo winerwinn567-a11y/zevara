@@ -28,6 +28,35 @@ const expectedBatch = [
   { name: "Confluence", slug: "confluence", url: "https://www.atlassian.com/software/confluence" },
   { name: "Trello", slug: "trello", url: "https://trello.com/" },
   { name: "BambooHR", slug: "bamboohr", url: "https://www.bamboohr.com/" }
+  { name: "Freshsales", slug: "freshsales", url: "https://www.freshworks.com/crm/sales/" },
+  { name: "Close", slug: "close", url: "https://close.com/" },
+  { name: "Copper", slug: "copper", url: "https://www.copper.com/" },
+  { name: "Attio", slug: "attio", url: "https://attio.com/" },
+  { name: "folk", slug: "folk", url: "https://www.folk.app/" },
+  { name: "Omnisend", slug: "omnisend", url: "https://www.omnisend.com/" },
+  { name: "Gorgias", slug: "gorgias", url: "https://www.gorgias.com/" },
+  { name: "Help Scout", slug: "help-scout", url: "https://www.helpscout.com/" },
+  { name: "Tidio", slug: "tidio", url: "https://www.tidio.com/" },
+  { name: "LiveChat", slug: "livechat", url: "https://www.livechat.com/" },
+  { name: "Basecamp", slug: "basecamp", url: "https://basecamp.com/" },
+  { name: "Wrike", slug: "wrike", url: "https://www.wrike.com/" },
+  { name: "Smartsheet", slug: "smartsheet", url: "https://www.smartsheet.com/" },
+  { name: "Teamwork", slug: "teamwork", url: "https://www.teamwork.com/" },
+  { name: "Todoist", slug: "todoist", url: "https://todoist.com/" },
+  { name: "GitLab", slug: "gitlab", url: "https://about.gitlab.com/" },
+  { name: "Postman", slug: "postman", url: "https://www.postman.com/" },
+  { name: "Docker", slug: "docker", url: "https://www.docker.com/" },
+  { name: "Rippling", slug: "rippling", url: "https://www.rippling.com/" },
+  { name: "Deel", slug: "deel", url: "https://www.deel.com/" },
+  { name: "HiBob", slug: "hibob", url: "https://www.hibob.com/" },
+  { name: "Greenhouse", slug: "greenhouse", url: "https://www.greenhouse.com/" },
+  { name: "FreshBooks", slug: "freshbooks", url: "https://www.freshbooks.com/" },
+  { name: "Ramp", slug: "ramp", url: "https://ramp.com/" },
+  { name: "Metabase", slug: "metabase", url: "https://www.metabase.com/" },
+  { name: "Qlik", slug: "qlik", url: "https://www.qlik.com/us" },
+  { name: "Snowflake", slug: "snowflake", url: "https://www.snowflake.com/en/" },
+  { name: "Databricks", slug: "databricks", url: "https://www.databricks.com/" },
+  { name: "Looker", slug: "looker", url: "https://cloud.google.com/looker" },
 ];
 
 test("December 2 catalog batch contains only new, uniquely identified software records", () => {
@@ -45,5 +74,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 76);
+  assert.equal(catalog.length, 105);
 });
