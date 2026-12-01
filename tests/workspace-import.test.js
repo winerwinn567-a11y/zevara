@@ -52,6 +52,16 @@ test("skips invalid stacks and stacks containing tools absent from the current c
   assert.equal(result.skippedCount, 2);
 });
 
+
+test("skips imported stacks containing duplicate tool IDs", () => {
+  const result = importWorkspace({
+    format: "BENITEZH Saved Stacks", version: 1,
+    stacks: [{ id: "duplicate", label: "Duplicate", tools: [{ id: "alpha" }, { id: "alpha" }] }]
+  }, catalog, []);
+  assert.equal(result.importedCount, 0);
+  assert.equal(result.skippedCount, 1);
+});
+
 test("rejects unsupported export formats, versions, and malformed payloads", () => {
   assert.throws(() => importWorkspace({}, catalog, []), /Unsupported workspace export/);
   assert.throws(() => importWorkspace({ format: "BENITEZH Saved Stacks", version: 9, stacks: [] }, catalog, []), /Unsupported workspace export/);
