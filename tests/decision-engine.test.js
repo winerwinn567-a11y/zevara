@@ -100,3 +100,20 @@ test("never uses unverified legacy prices as decision evidence", () => {
   }, catalog);
   assert.ok(result.ranking.every(item => !item.reasons.some(reason => /price|cost/i.test(reason))));
 });
+
+
+test("official website resolution never falls back to affiliate or pricing destinations", () => {
+  const { resolveOfficialWebsite } = require("../features/decision-engine.js");
+  assert.equal(resolveOfficialWebsite({ affiliateUrl: "https://partner.example/ref" }), null);
+  assert.equal(resolveOfficialWebsite({ pricingUrl: "https://vendor.example/pricing" }), null);
+  assert.equal(resolveOfficialWebsite({ pricingLink: "https://vendor.example/pricing" }), null);
+  assert.equal(resolveOfficialWebsite({ featuresLink: "https://vendor.example/features" }), null);
+});
+
+test("official website resolution accepts only explicit official website fields", () => {
+  const { resolveOfficialWebsite } = require("../features/decision-engine.js");
+  assert.equal(resolveOfficialWebsite({ officialWebsiteUrl: "https://vendor.example/pricing?plan=pro" }), "https://vendor.example/");
+  assert.equal(resolveOfficialWebsite({ officialUrl: "https://vendor.example/path" }), "https://vendor.example/");
+  assert.equal(resolveOfficialWebsite({ websiteUrl: "http://vendor.example/" }), null);
+  assert.equal(resolveOfficialWebsite({ officialWebsiteUrl: "javascript:alert(1)" }), null);
+});
