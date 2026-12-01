@@ -47,7 +47,9 @@ function scoreTool(tool, intent) {
     { value: tool.bestFor, weight: 3 },
     { value: tool.desc, weight: 2 },
     { value: (tool.pros || []).join(' '), weight: 1.4 },
-    { value: (tool.features || []).join(' '), weight: 1.2 }
+    { value: (tool.features || []).join(' '), weight: 1.2 },
+    { value: (tool.cons || []).join(' '), weight: 0.4 },
+    { value: (tool.alternatives || []).join(' '), weight: 0.3 }
   ];
   let score = 0;
   const reasons = [];
@@ -59,10 +61,16 @@ function scoreTool(tool, intent) {
       if (reasons.length < 3) reasons.push('Matches ' + matched.slice(0, 3).join(', '));
     }
   }
-  const category = tool.cat || tool.category;
+  const category = tool.cat || tool.category || '';
+  const categoryTokens = new Set(tokens(category));
+  const intentCategoryTokens = intent.categories.flatMap((name) => tokens(name));
+  const categoryOverlap = intentCategoryTokens.filter((token) => categoryTokens.has(token));
   if (intent.categories.includes(category)) {
     score += 8;
     reasons.unshift('Fits ' + category);
+  } else if (categoryOverlap.length) {
+    score += Math.min(5, categoryOverlap.length * 1.5);
+    reasons.unshift('Related category: ' + category);
   }
   if (intent.freeRequested && tool.priceFree === true) {
     score += 3;
