@@ -45,7 +45,7 @@ const $=id=>document.getElementById(id),api=window.BENITEZHTrustReport;
 let catalog=[];
 function esc(value){return String(value==null?"":value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function safeLink(label,value,kind){try{const url=new URL(value);if(url.protocol!=="https:")return null;return '<a class="'+(kind||"")+'" href="'+esc(url.href)+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>';}catch(_){return null;}}
-function evidenceCount(record){return Array.isArray(record.sources)?record.sources.filter(source=>source&&source.url&&source.checkedAt).length:0;}
+function evidenceCount(record){return api.countValidSources(record)}
 function renderSummary(summary){$("m-total").textContent=summary.total.toLocaleString("en-US");$("m-verified").textContent=summary.verified.toLocaleString("en-US");$("m-sources").textContent=summary.sourceBackedCount.toLocaleString("en-US");$("m-prices").textContent=summary.priceVerifiedCount.toLocaleString("en-US");}
 function render(){
  const status=$("status").value,query=$("search").value;
