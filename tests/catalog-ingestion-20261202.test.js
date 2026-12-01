@@ -855,7 +855,7 @@ const expectedBatch = [
   { name: "Datto", slug: "datto", url: "https://www.datto.com/" },
   { name: "Syncro", slug: "syncro", url: "https://syncrosecure.com/" },
   { name: "SuperOps", slug: "superops", url: "https://superops.com/" },
-  { name: "HaloITSM", slug: "halोitsm", url: "https://www.usehalo.com/it-service-management" },
+  { name: "HaloITSM", slug: "haloitsm", url: "https://www.usehalo.com/it-service-management" },
   { name: "InvGate Service Management", slug: "invgate-service-management", url: "https://invgate.com/service-desk" },
   { name: "SysAid", slug: "sysaid", url: "https://www.sysaid.com/" },
   { name: "SolarWinds Service Desk", slug: "solarwinds-service-desk", url: "https://www.solarwinds.com/service-desk" },
