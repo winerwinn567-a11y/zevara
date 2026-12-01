@@ -37,9 +37,17 @@ test("requires valid source URLs and checked dates", () => {
   assert.ok(validateCatalogRecord(record).includes("every source requires an absolute HTTPS URL and checkedAt date."));
 });
 
-test("separates legacy official URLs from affiliate URLs without misclassifying affiliate records", () => {
-  assert.equal(resolveOfficialUrl({ affiliate: false, affiliateUrl: "https://example.com/pricing" }), "https://example.com/pricing");
+test("official website resolution accepts only explicitly designated official URL fields", () => {
+  assert.equal(resolveOfficialUrl({ officialWebsiteUrl: "https://official.example" }), "https://official.example/");
+  assert.equal(resolveOfficialUrl({ officialUrl: "https://official.example/product" }), "https://official.example/product");
+  assert.equal(resolveOfficialUrl({ websiteUrl: "https://official.example" }), "https://official.example/");
+  assert.equal(resolveOfficialUrl({ officialWebsiteUrl: "https://vendor.example/pricing", pricingUrl: "https://vendor.example/pricing" }), null);
+  assert.equal(resolveOfficialUrl({ officialWebsiteUrl: "https://vendor.example", pricingUrl: "https://vendor.example/pricing" }), "https://vendor.example/");
+  assert.equal(resolveOfficialUrl({ affiliate: false, affiliateUrl: "https://example.com/pricing" }), null);
   assert.equal(resolveOfficialUrl({ affiliate: true, affiliateUrl: "https://partner.example/ref" }), null);
+  assert.equal(resolveOfficialUrl({ featuresLink: "https://vendor.example/features" }), null);
+  assert.equal(resolveOfficialUrl({ pricingLink: "https://vendor.example/pricing" }), null);
+  assert.equal(resolveOfficialUrl({ pricingUrl: "https://vendor.example/pricing" }), null);
   assert.equal(resolveAffiliateUrl({ affiliate: true, affiliateUrl: "https://partner.example/ref" }), "https://partner.example/ref");
   assert.equal(resolveAffiliateUrl({ affiliate: false, affiliateUrl: "https://example.com" }), null);
 });
@@ -57,7 +65,7 @@ test("migrates legacy catalog URLs into distinct official, pricing, and affiliat
     price: 19,
     zevaraScore: null
   });
-  assert.equal(migrated.officialWebsiteUrl, "https://example.com/");
+  assert.equal(migrated.officialWebsiteUrl, null);
   assert.equal(migrated.pricingUrl, "https://example.com/pricing");
   assert.equal(migrated.featuresUrl, "https://example.com/features");
   assert.equal(migrated.affiliateUrl, null);
@@ -79,7 +87,7 @@ test("keeps approved affiliate destination separate from the official website", 
     featuresLink: "https://vendor.example/features",
     pricingLink: "https://vendor.example/pricing"
   });
-  assert.equal(migrated.officialWebsiteUrl, "https://vendor.example/");
+  assert.equal(migrated.officialWebsiteUrl, null);
   assert.equal(migrated.affiliateUrl, "https://partner.example/ref=123");
   assert.equal(migrated.pricingUrl, "https://vendor.example/pricing");
   assert.equal(migrated.verificationStatus, "needs_review");
