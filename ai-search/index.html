@@ -62,7 +62,7 @@ a{color:inherit}.shell{max-width:1220px;margin:auto;padding:26px 28px 70px}.top{
    if(!results.length){$('results').innerHTML='<div class="empty"><b>No close catalog match found.</b>Try describing the task differently, removing a filter, or using a broader category.</div>';return;}
    $('results').innerHTML=results.map((t,i)=>{
      const palette=colors[i%colors.length], reasons=(t.matchReasons||[]).slice(0,3);
-     const official=t.affiliateUrl&&/^https:\/\//.test(t.affiliateUrl)?t.affiliateUrl:(t.pricingLink&&/^https:\/\//.test(t.pricingLink)?t.pricingLink:null);
+     const official=t.officialUrl&&/^https:\/\//.test(t.officialUrl)?t.officialUrl:(t.featuresLink&&/^https:\/\//.test(t.featuresLink)?t.featuresLink:(t.affiliateUrl&&/^https:\/\//.test(t.affiliateUrl)?t.affiliateUrl:(t.pricingLink&&/^https:\/\//.test(t.pricingLink)?t.pricingLink:null)));
      return '<article class="tool" style="--tint:'+palette[0]+';--accent:'+palette[1]+';--glow:'+palette[2]+'"><div class="tool-top"><div class="tool-brand"><div class="tool-logo">'+esc(t.name.slice(0,1))+'</div><div><h3>'+esc(t.name)+'</h3><div class="category">'+esc(t.cat||t.category||'Software')+'</div></div></div><span class="match">'+Math.round(t.relevanceScore*10)/10+' match pts</span></div><p class="tool-desc">'+esc(t.desc||t.bestFor||'Explore this tool in the catalog.')+'</p><div class="why">'+(reasons.length?reasons.map(r=>'<span>'+esc(r)+'</span>').join(''):'<span>Catalog category match</span>')+'</div><div class="tool-foot"><span class="price">'+esc(money(t))+'</span>'+(official?'<a href="'+esc(official)+'" target="_blank" rel="noopener noreferrer">Vendor details ↗</a>':'<span>Vendor link unavailable</span>')+'</div></article>';
    }).join('');
  }
