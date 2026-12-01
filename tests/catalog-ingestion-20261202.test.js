@@ -664,6 +664,31 @@ const expectedBatch = [
   { name: "OhMD", slug: "ohmd", url: "https://www.ohmd.com/" },
   { name: "Abridge", slug: "abridge", url: "https://www.abridge.com/" },
   { name: "Suki", slug: "suki", url: "https://www.suki.ai/" },
+  { name: "ServiceTitan", slug: "servicetitan", url: "https://www.servicetitan.com/" },
+  { name: "Jobber", slug: "jobber", url: "https://www.getjobber.com/" },
+  { name: "Housecall Pro", slug: "housecall-pro", url: "https://www.housecallpro.com/" },
+  { name: "FieldEdge", slug: "fieldedge", url: "https://fieldedge.com/" },
+  { name: "ServiceM8", slug: "servicem8", url: "https://www.servicem8.com/" },
+  { name: "Workiz", slug: "workiz", url: "https://www.workiz.com/" },
+  { name: "FieldPulse", slug: "fieldpulse", url: "https://www.fieldpulse.com/" },
+  { name: "Service Fusion", slug: "service-fusion", url: "https://www.servicefusion.com/" },
+  { name: "Simpro", slug: "simpro", url: "https://www.simprogroup.com/" },
+  { name: "BuildOps", slug: "buildops", url: "https://buildops.com/" },
+  { name: "Zuper", slug: "zuper", url: "https://www.zuper.co/" },
+  { name: "Procore", slug: "procore", url: "https://www.procore.com/" },
+  { name: "Autodesk Forma", slug: "autodesk-forma", url: "https://construction.autodesk.com/" },
+  { name: "Buildertrend", slug: "buildertrend", url: "https://buildertrend.com/" },
+  { name: "Contractor Foreman", slug: "contractor-foreman", url: "https://contractorforeman.com/" },
+  { name: "Fieldwire", slug: "fieldwire", url: "https://www.fieldwire.com/" },
+  { name: "Bluebeam", slug: "bluebeam", url: "https://www.bluebeam.com/" },
+  { name: "STACK", slug: "stack", url: "https://www.stackct.com/" },
+  { name: "Raken", slug: "raken", url: "https://www.rakenapp.com/" },
+  { name: "Follow Up Boss", slug: "follow-up-boss", url: "https://www.followupboss.com/" },
+  { name: "Real Geeks", slug: "real-geeks", url: "https://www.realgeeks.com/" },
+  { name: "Rent Manager", slug: "rent-manager", url: "https://www.rentmanager.com/" },
+  { name: "DoorLoop", slug: "doorloop", url: "https://www.doorloop.com/" },
+  { name: "Propertyware", slug: "propertyware", url: "https://www.propertyware.com/" },
+  { name: "TenantCloud", slug: "tenantcloud", url: "https://www.tenantcloud.com/" },
 ];
 
 test("December 2 catalog batch contains only new, uniquely identified software records", () => {
@@ -681,5 +706,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 712);
+  assert.equal(catalog.length, 737);
 });
