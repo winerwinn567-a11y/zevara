@@ -618,6 +618,27 @@ const expectedBatch = [
   { name: "Yardi", slug: "yardi", url: "https://www.yardi.com/" },
   { name: "Entrata", slug: "entrata", url: "https://www.entrata.com/" },
   { name: "Guesty", slug: "guesty", url: "https://www.guesty.com/" },
+  { name: "Blackboard", slug: "blackboard", url: "https://www.blackboard.com/" },
+  { name: "D2L Brightspace", slug: "d2l-brightspace", url: "https://www.d2l.com/brightspace/" },
+  { name: "ClassDojo", slug: "classdojo", url: "https://www.classdojo.com/" },
+  { name: "Seesaw", slug: "seesaw", url: "https://seesaw.com/" },
+  { name: "Nearpod", slug: "nearpod", url: "https://nearpod.com/" },
+  { name: "Kahoot!", slug: "kahoot", url: "https://kahoot.com/" },
+  { name: "Wayground", slug: "wayground", url: "https://wayground.com/" },
+  { name: "Edpuzzle", slug: "edpuzzle", url: "https://edpuzzle.com/" },
+  { name: "GoGuardian", slug: "goguardian", url: "https://www.goguardian.com/" },
+  { name: "Clever", slug: "clever", url: "https://www.clever.com/" },
+  { name: "PowerSchool", slug: "powerschool", url: "https://www.powerschool.com/" },
+  { name: "Infinite Campus", slug: "infinite-campus", url: "https://www.infinitecampus.com/" },
+  { name: "Teachmint", slug: "teachmint", url: "https://www.teachmint.com/" },
+  { name: "Gradescope", slug: "gradescope", url: "https://www.gradescope.com/" },
+  { name: "ExamSoft", slug: "examsoft", url: "https://examsoft.com/" },
+  { name: "Meazure Learning", slug: "meazure-learning", url: "https://www.meazurelearning.com/" },
+  { name: "Coursera for Business", slug: "coursera-for-business", url: "https://www.coursera.org/business" },
+  { name: "Udemy Business", slug: "udemy-business", url: "https://business.udemy.com/" },
+  { name: "LinkedIn Learning", slug: "linkedin-learning", url: "https://business.linkedin.com/learn" },
+  { name: "Degreed", slug: "degreed", url: "https://degreed.com/" },
+  { name: "Google Classroom", slug: "google-classroom", url: "https://edu.google.com/workspace-for-education/products/classroom/" },
 ];
 
 test("December 2 catalog batch contains only new, uniquely identified software records", () => {
@@ -635,5 +656,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 666);
+  assert.equal(catalog.length, 687);
 });
