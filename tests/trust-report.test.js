@@ -68,5 +68,5 @@ test("Trust Center renders evidence counts without creating a trust score", () =
   assert.match(page, /No trust score is calculated or implied/);
   assert.doesNotMatch(page, /Trust Score|Trustworthiness Score|Vendor Rating/);
   assert.match(page, /filterTrustRecords/);
-  assert.match(vendorsPage, /href="\\/trust-center\\/"/);
+  assert.ok(vendorsPage.includes('href="/trust-center/"'));
 });
