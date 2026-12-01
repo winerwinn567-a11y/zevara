@@ -522,6 +522,36 @@ const expectedBatch = [
   { name: "ShipHero", slug: "shiphero", url: "https://www.shiphero.com/" },
   { name: "ShipBob", slug: "shipbob", url: "https://www.shipbob.com/" },
   { name: "ShipMonk", slug: "shipmonk", url: "https://www.shipmonk.com/" },
+  { name: "Copy.ai", slug: "copy-ai", url: "https://www.copy.ai/" },
+  { name: "Writer", slug: "writer", url: "https://writer.com/" },
+  { name: "Anyword", slug: "anyword", url: "https://anyword.com/" },
+  { name: "Writesonic", slug: "writesonic", url: "https://writesonic.com/" },
+  { name: "Rytr", slug: "rytr", url: "https://rytr.me/" },
+  { name: "Sudowrite", slug: "sudowrite", url: "https://sudowrite.com/" },
+  { name: "Wordtune", slug: "wordtune", url: "https://www.wordtune.com/" },
+  { name: "QuillBot", slug: "quillbot", url: "https://quillbot.com/" },
+  { name: "ProWritingAid", slug: "prowritingaid", url: "https://prowritingaid.com/" },
+  { name: "LanguageTool", slug: "languagetool", url: "https://languagetool.org/" },
+  { name: "DeepL Write", slug: "deepl-write", url: "https://www.deepl.com/en/write" },
+  { name: "MarketMuse", slug: "marketmuse", url: "https://www.marketmuse.com/" },
+  { name: "Frase", slug: "frase", url: "https://www.frase.io/" },
+  { name: "Scalenut", slug: "scalenut", url: "https://www.scalenut.com/" },
+  { name: "NeuronWriter", slug: "neuronwriter", url: "https://neuronwriter.com/" },
+  { name: "Outranking", slug: "outranking", url: "https://outranking.io/" },
+  { name: "Rank Math", slug: "rank-math", url: "https://rankmath.com/" },
+  { name: "Yoast SEO", slug: "yoast-seo", url: "https://yoast.com/" },
+  { name: "AIOSEO", slug: "aioseo", url: "https://aioseo.com/" },
+  { name: "Snappa", slug: "snappa", url: "https://snappa.com/" },
+  { name: "PicMonkey", slug: "picmonkey", url: "https://www.picmonkey.com/" },
+  { name: "Fotor", slug: "fotor", url: "https://www.fotor.com/" },
+  { name: "Pixlr", slug: "pixlr", url: "https://pixlr.com/" },
+  { name: "Photopea", slug: "photopea", url: "https://www.photopea.com/" },
+  { name: "Clipdrop", slug: "clipdrop", url: "https://clipdrop.co/" },
+  { name: "remove.bg", slug: "remove-bg", url: "https://www.remove.bg/" },
+  { name: "Cleanup.pictures", slug: "cleanup-pictures", url: "https://cleanup.pictures/" },
+  { name: "Topaz Labs", slug: "topaz-labs", url: "https://www.topazlabs.com/" },
+  { name: "Affinity", slug: "affinity", url: "https://www.affinity.studio/" },
+  { name: "Capture One", slug: "capture-one", url: "https://www.captureone.com/en" },
 ];
 
 test("December 2 catalog batch contains only new, uniquely identified software records", () => {
@@ -539,5 +569,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 570);
+  assert.equal(catalog.length, 600);
 });
