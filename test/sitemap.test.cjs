@@ -6,8 +6,8 @@ test("creates clean article URLs for published rows", () => {
   const xml = buildSitemap([
     { slug: "bitwarden-review", published_at: "2026-11-27T10:00:00.000Z" }
   ]);
-  assert.match(xml, /https:\/\/zevara-nine\.vercel\.app\/article\/bitwarden-review/);
-  assert.match(xml, /<lastmod>2026-11-27<\/lastmod>/);
+  assert.match(xml, /https:\\/\\/zevara-nine\\.vercel\\.app\\/article\\/bitwarden-review/);
+  assert.match(xml, /<lastmod>2026-11-27<\\/lastmod>/);
   assert.doesNotMatch(xml, /#article/);
 });
 
@@ -31,8 +31,10 @@ test("includes the homepage and deduplicates article slugs", () => {
   assert.equal((xml.match(/<loc>/g) || []).length, 12);
 });
 
-test("sitemap includes the browse catalog and vendor directory", () => {
+test("sitemap includes the browse catalog, vendor directory, features hub, and decision engine", () => {
   const xml = buildSitemap([]);
-  assert.match(xml, /https:\/\/zevara-nine\.vercel\.app\/browse\//);
-  assert.match(xml, /https:\/\/zevara-nine\.vercel\.app\/vendors\//);\n  assert.match(xml, /https:\/\/zevara-nine\.vercel\.app\/features\//);\n  assert.match(xml, /https:\/\/zevara-nine\.vercel\.app\/decision-engine\//);
+  assert.match(xml, /https:\\/\\/zevara-nine\\.vercel\\.app\\/browse\\//);
+  assert.match(xml, /https:\\/\\/zevara-nine\\.vercel\\.app\\/vendors\\//);
+  assert.match(xml, /https:\\/\\/zevara-nine\\.vercel\\.app\\/features\\//);
+  assert.match(xml, /https:\\/\\/zevara-nine\\.vercel\\.app\\/decision-engine\\//);
 });
