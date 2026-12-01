@@ -1,0 +1,27 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { searchCatalog } = require("../features/engine.js");
+
+const catalog = [
+  { name: "ActiveCampaign", slug: "activecampaign", cat: "Email Marketing", bestFor: "SMB automation", desc: "Email campaigns and CRM", pros: ["automation"], alternatives: ["Brevo"] },
+  { name: "HubSpot", slug: "hubspot", cat: "CRM", bestFor: "Sales teams", desc: "Customer relationship management", pros: ["integrations"], alternatives: ["Pipedrive"] },
+  { name: "Figma", slug: "figma", cat: "Design", bestFor: "Product design teams", desc: "Collaborative interface design", pros: ["prototyping"], alternatives: ["Sketch"] }
+];
+
+test("search finds exact product names before weaker matches", () => {
+  const results = searchCatalog("HubSpot", catalog, 10);
+  assert.equal(results[0].slug, "hubspot");
+});
+
+test("search matches category and use-case language", () => {
+  const results = searchCatalog("email automation", catalog, 10);
+  assert.equal(results[0].slug, "activecampaign");
+});
+
+test("empty searches return no results", () => {
+  assert.deepEqual(searchCatalog("   ", catalog, 10), []);
+});
+
+test("unknown searches do not invent catalog matches", () => {
+  assert.deepEqual(searchCatalog("quantum banana", catalog, 10), []);
+});

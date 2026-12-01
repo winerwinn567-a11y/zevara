@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8ff">
+  <meta name="description" content="Build your software shortlist with BENITEZH Match Studio. Explore transparent, catalog-based recommendations shaped around your needs.">
+  <title>AI Match Studio — BENITEZH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#222744;--muted:#737b98;--line:#e7e9f4;--violet:#8175e8;--cyan:#61c8d7;--pink:#e6a8cf;--paper:#fbfbff;--glass:rgba(255,255,255,.78);--shadow:0 24px 70px rgba(61,65,123,.10)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 8% 8%,rgba(199,190,255,.28),transparent 34%),radial-gradient(ellipse at 93% 16%,rgba(171,235,240,.28),transparent 30%),linear-gradient(180deg,#fafaff 0%,#f4f6fc 55%,#fbfbff 100%);color:var(--ink);font-family:"DM Sans",sans-serif;min-height:100vh}
+    a{color:inherit}.shell{max-width:1240px;margin:auto;padding:0 28px}.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(222,225,241,.7)}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.6px}.brand-mark{width:36px;height:36px;border-radius:13px;background:linear-gradient(145deg,#a89ef4,#71cddd 72%,#f0b8d7);box-shadow:0 7px 18px #9a9ce54d;position:relative}.brand-mark:after{content:"";position:absolute;inset:9px;border:2px solid white;border-radius:8px;transform:rotate(45deg)}.brand small{display:block;font:600 9px "DM Sans";letter-spacing:2px;color:#9298b2;margin-top:2px}.top-links{display:flex;gap:25px;align-items:center;color:#737b98;font-size:12px;font-weight:700}.top-links a{text-decoration:none}.top-links a:hover{color:#7066d4}.top-pill{padding:10px 14px;border-radius:100px;background:#fff;border:1px solid var(--line);color:#6e68c9}
+    .hero{padding:48px 0 34px;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #e7e2ff;background:#fff9;padding:8px 12px;border-radius:100px;color:#766bd1;font-size:10px;font-weight:800;letter-spacing:1.7px}.spark{width:7px;height:7px;border-radius:50%;background:#8c82ea;box-shadow:0 0 0 4px #8c82ea20}.hero h1{font:800 clamp(38px,5vw,62px)/1.06 Manrope,sans-serif;letter-spacing:-2.8px;margin:18px 0 15px;max-width:650px}.gradient-text{background:linear-gradient(100deg,#796bdc 5%,#66b9cf 57%,#d68bb9);-webkit-background-clip:text;background-clip:text;color:transparent}.hero-copy{max-width:570px;color:#747b98;font-size:15px;line-height:1.8;margin:0}.hero-meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;color:#7d849e;font-size:11px;font-weight:700}.hero-meta span{display:flex;align-items:center;gap:7px}.check{color:#58b8aa;font-size:15px}
+    .orbit-stage{height:290px;position:relative;display:grid;place-items:center}.orbit-glow{position:absolute;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,#d9d5ff99 0%,#c7eefa55 47%,transparent 72%);filter:blur(8px)}.orbit{position:absolute;border:1px solid #d9d9f3;border-radius:50%;transform:rotate(-19deg)}.orbit.one{width:330px;height:126px}.orbit.two{width:280px;height:210px;transform:rotate(47deg);border-color:#d6e9f0}.orbit.three{width:200px;height:270px;transform:rotate(74deg);border-color:#eddaeb}.core-card{position:relative;z-index:2;width:180px;padding:18px 15px;text-align:center;background:rgba(255,255,255,.83);border:1px solid #fff;border-radius:25px;box-shadow:0 18px 45px #7477b52b;backdrop-filter:blur(18px)}.core-icon{margin:auto auto 9px;width:48px;height:48px;border-radius:17px;background:linear-gradient(145deg,#e9e4ff,#d9f5f6);display:grid;place-items:center;font-size:23px}.core-card strong{font:800 13px Manrope;display:block}.core-card small{display:block;color:#8a90a9;font-size:10px;margin-top:4px}.orbit-chip{position:absolute;z-index:3;padding:10px 12px;border:1px solid #fff;background:rgba(255,255,255,.82);box-shadow:0 9px 24px #7477b51b;border-radius:14px;font-size:10px;font-weight:800;color:#71799a;backdrop-filter:blur(12px)}.chip-a{top:28px;left:4%}.chip-b{top:55px;right:0}.chip-c{bottom:29px;left:5%}.chip-d{bottom:19px;right:6%}
+    .workspace{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start;padding-bottom:70px}.side-card,.studio-card{background:var(--glass);border:1px solid #fff;border-radius:25px;box-shadow:var(--shadow);backdrop-filter:blur(18px)}.side-card{padding:22px;position:sticky;top:18px}.side-label{font-size:9px;letter-spacing:1.7px;color:#9a9fb6;font-weight:800}.side-title{font:800 17px Manrope;margin:8px 0 18px}.steps{display:flex;flex-direction:column;gap:8px}.step-link{display:flex;align-items:center;gap:11px;padding:11px;border-radius:14px;color:#969bb1;font-size:11px;font-weight:700;transition:.2s}.step-link .num{width:25px;height:25px;border-radius:9px;background:#f0f1f8;display:grid;place-items:center;font-size:10px}.step-link.active{background:#f0efff;color:#6258c5}.step-link.active .num{background:linear-gradient(145deg,#a59cf0,#78cbd8);color:#fff}.step-link.done{color:#4a9f98}.step-link.done .num{background:#e3f6f2;color:#3c9e91}.side-bottom{margin-top:22px;padding:14px;border-radius:16px;background:linear-gradient(140deg,#f3f0ff,#effbfc);font-size:10px;color:#7d84a0;line-height:1.6}.side-bottom strong{display:block;color:#6861bf;margin-bottom:4px;font-size:11px}.studio-card{padding:30px;min-height:540px}.studio-head{display:flex;justify-content:space-between;gap:20px;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--line)}.studio-kicker{font-size:10px;letter-spacing:1.5px;color:#888eaa;font-weight:800}.studio-head h2{font:800 21px Manrope;margin:6px 0 0;letter-spacing:-.5px}.step-count{padding:8px 11px;border-radius:100px;background:#f0efff;color:#746bd1;font-size:10px;font-weight:800;white-space:nowrap}.progress-track{height:5px;background:#eff0f7;border-radius:9px;margin:20px 0 26px;overflow:hidden}.progress-fill{height:100%;width:16.66%;background:linear-gradient(90deg,#9184e9,#6ac8d7);border-radius:9px;transition:width .35s ease}.question{display:none;animation:rise .32s ease}.question.active{display:block}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.question h3{font:800 23px Manrope;letter-spacing:-.7px;margin:0 0 8px}.question .hint{font-size:12px;color:#8a90a8;margin:0 0 22px;line-height:1.6}.option-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.option{min-height:88px;border:1px solid #e8eaf4;background:rgba(255,255,255,.72);border-radius:17px;padding:14px;text-align:left;cursor:pointer;color:var(--ink);display:flex;gap:12px;align-items:center;transition:.2s;font-family:inherit}.option:hover{border-color:#b9b1f0;transform:translateY(-2px);box-shadow:0 9px 22px #7b77b51b}.option.selected{border-color:#9185e9;background:linear-gradient(135deg,#f3f0ff,#effbfc);box-shadow:0 0 0 3px #9185e91c}.option-icon{width:39px;height:39px;flex:0 0 39px;border-radius:13px;background:linear-gradient(145deg,#eeebff,#e5f8f8);display:grid;place-items:center;font-size:18px}.option strong{display:block;font-size:12px;margin-bottom:4px}.option small{display:block;color:#9298ae;font-size:10px;line-height:1.4}.option .radio{margin-left:auto;width:16px;height:16px;border:1px solid #d8daea;border-radius:50%;flex:0 0 16px}.option.selected .radio{border:5px solid #8578df;background:white}.studio-actions{display:flex;justify-content:space-between;align-items:center;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}.btn{border:0;border-radius:12px;padding:12px 18px;font:800 11px "DM Sans";cursor:pointer;transition:.2s}.btn:disabled{opacity:.4;cursor:not-allowed}.btn-primary{color:#fff;background:linear-gradient(110deg,#8879e2,#65bdce);box-shadow:0 8px 20px #8a81df40}.btn-primary:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 12px 24px #8a81df55}.btn-quiet{background:transparent;color:#8b91aa}.btn-quiet:hover{background:#f1f1fa;color:#655fc0}.privacy-note{font-size:10px;color:#a0a5b9}
+    .results{display:none}.results.show{display:block;animation:rise .35s ease}.result-banner{padding:20px;border-radius:19px;background:linear-gradient(115deg,#f1efff,#eefbfc 68%,#fff3fa);display:flex;justify-content:space-between;gap:18px;align-items:center;margin-bottom:18px}.result-banner h3{font:800 21px Manrope;margin:0 0 6px}.result-banner p{font-size:11px;color:#8188a2;margin:0;line-height:1.6}.fit-orb{width:75px;height:75px;flex:0 0 75px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#8a7ee5 0 78%,#fff 78%);position:relative}.fit-orb:before{content:"";position:absolute;inset:6px;border-radius:50%;background:#f5f4ff}.fit-orb strong{position:relative;font:800 18px Manrope;color:#655fc0}.result-layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:16px}.match-list{display:flex;flex-direction:column;gap:12px}.match-card{padding:19px;border:1px solid #e7e9f3;border-radius:19px;background:#ffffffc9}.match-top{display:flex;justify-content:space-between;gap:12px}.rank-label{font-size:9px;letter-spacing:1.3px;color:#8b80d9;font-weight:800}.match-card h4{font:800 17px Manrope;margin:5px 0}.match-meta{font-size:10px;color:#9298ad}.match-score{font:800 18px Manrope;color:#6d65c9;text-align:right}.match-score small{display:block;font:700 8px "DM Sans";color:#a0a5b8;letter-spacing:1px}.match-desc{font-size:11px;line-height:1.65;color:#737b96;margin:12px 0}.reason-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.reason-box{background:#f3f8f8;border-radius:12px;padding:10px}.reason-box.caution{background:#fff7f5}.reason-box strong{display:block;font-size:9px;letter-spacing:1px;color:#5a9d94;margin-bottom:6px}.reason-box.caution strong{color:#c18b78}.reason-box ul{margin:0;padding-left:14px;color:#7c849e;font-size:10px;line-height:1.6}.match-link{display:inline-flex;align-items:center;gap:7px;text-decoration:none;padding:9px 13px;border-radius:10px;background:#f0efff;color:#6b61c6;font-size:10px;font-weight:800}.match-link:hover{background:#e7e3ff}.affiliate-tag{font-size:8px;font-weight:800;background:#fff2df;color:#ad7b37;padding:4px 7px;border-radius:100px;margin-left:5px}.needs-card{border:1px solid #e7e9f3;border-radius:18px;padding:17px;background:#fff}.needs-card h4{font:800 13px Manrope;margin:0 0 14px}.need-row{padding:9px 0;border-bottom:1px solid #f0f1f7}.need-row:last-child{border:0}.need-row small{display:block;color:#a0a5b9;font-size:8px;letter-spacing:1px;font-weight:800}.need-row strong{font-size:10px;display:block;margin-top:4px}.method-note{margin-top:14px;padding:13px;border-radius:13px;background:#f7f7fc;color:#8b91a9;font-size:9px;line-height:1.6}.method-note strong{color:#6e6caa}.result-actions{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:18px}.empty-state{text-align:center;padding:40px 20px;color:#8188a2}.empty-state strong{display:block;color:#333958;font:800 16px Manrope;margin-bottom:7px}
+    .footer{border-top:1px solid #e8eaf3;padding:22px 0 32px;color:#9ba1b5;font-size:10px;display:flex;justify-content:space-between;gap:15px}.footer a{text-decoration:none}.footer-links{display:flex;gap:17px;flex-wrap:wrap}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:35px}.orbit-stage{height:235px;margin-top:-8px}.workspace{grid-template-columns:1fr}.side-card{position:static;padding:16px}.steps{display:grid;grid-template-columns:repeat(3,1fr)}.step-link{padding:8px}.side-bottom{display:none}.result-layout{grid-template-columns:1fr}.needs-card{order:-1}.needs-card .need-map{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.need-row{border:1px solid #eff0f6;border-radius:10px;padding:8px}.studio-card{padding:23px}}
+    @media(max-width:560px){.shell{padding:0 15px}.topbar{height:65px}.top-links a:not(.top-pill){display:none}.hero{padding:30px 0 25px;gap:10px}.hero h1{font-size:39px;letter-spacing:-1.8px}.hero-copy{font-size:13px}.orbit-stage{height:210px;transform:scale(.9);margin:-4px -15px}.workspace{gap:12px}.side-card{border-radius:18px;padding:12px}.side-title{font-size:14px;margin:5px 0 10px}.steps{gap:4px}.step-link{font-size:9px;gap:5px;justify-content:center;flex-direction:column;text-align:center}.step-link .num{width:22px;height:22px}.studio-card{padding:17px;border-radius:19px;min-height:500px}.studio-head h2{font-size:17px}.question h3{font-size:19px}.option-grid{grid-template-columns:1fr}.option{min-height:72px;padding:11px}.result-banner{padding:15px}.result-banner h3{font-size:17px}.fit-orb{width:62px;height:62px;flex-basis:62px}.reason-grid{grid-template-columns:1fr}.needs-card .need-map{grid-template-columns:repeat(2,1fr)}.footer{flex-direction:column}.hero-meta{gap:10px;font-size:10px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="BENITEZH home"><span class="brand-mark"></span><span>BENITEZH<small>BETTER SOFTWARE DECISIONS</small></span></a>
+      <nav class="top-links" aria-label="Main navigation"><a href="/#browse">Explore tools</a><a href="/compare/">Compare</a><a class="top-pill" href="/">← Back to BENITEZH</a></nav>
+    </header>
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><span class="spark"></span> YOUR PERSONAL SOFTWARE ADVISORY</div>
+        <h1>Find the tools that fit <span class="gradient-text">the way you work.</span></h1>
+        <p class="hero-copy">Tell us what matters. Match Studio turns your priorities into a focused shortlist—with clear reasons, trade-offs, and no pay-to-rank shortcuts.</p>
+        <div class="hero-meta"><span><b class="check">✓</b> No account needed</span><span><b class="check">✓</b> Your answers stay in this session</span><span><b class="check">✓</b> Affiliate-neutral ranking</span></div>
+      </div>
+      <div class="orbit-stage" aria-hidden="true">
+        <div class="orbit-glow"></div><div class="orbit one"></div><div class="orbit two"></div><div class="orbit three"></div>
+        <div class="orbit-chip chip-a">01 · YOUR GOALS</div><div class="orbit-chip chip-b">02 · YOUR WORKFLOW</div><div class="orbit-chip chip-c">03 · YOUR BUDGET</div><div class="orbit-chip chip-d">04 · BEST-FIT TOOLS</div>
+        <div class="core-card"><div class="core-icon">✳</div><strong>Match Studio</strong><small>Thoughtful tools. Clear choices.</small></div>
+      </div>
+    </section>
+
+    <main class="workspace">
+      <aside class="side-card" aria-label="Matching progress">
+        <div class="side-label">YOUR MATCH JOURNEY</div><div class="side-title">Build your brief</div>
+        <div class="steps" id="step-nav">
+          <div class="step-link active" data-step="0"><span class="num">01</span><span>What you do</span></div>
+          <div class="step-link" data-step="1"><span class="num">02</span><span>Team shape</span></div>
+          <div class="step-link" data-step="2"><span class="num">03</span><span>Budget</span></div>
+          <div class="step-link" data-step="3"><span class="num">04</span><span>Comfort level</span></div>
+          <div class="step-link" data-step="4"><span class="num">05</span><span>Top priority</span></div>
+          <div class="step-link" data-step="5"><span class="num">06</span><span>Must-have</span></div>
+        </div>
+        <div class="side-bottom"><strong>Independent by design</strong>Affiliate status does not affect ranking. We rank against your answers—not the commission a vendor may pay.</div>
+      </aside>
+
+      <section class="studio-card" aria-label="Software matching questionnaire">
+        <div class="studio-head"><div><div class="studio-kicker">THE MATCHING WORKSPACE</div><h2 id="workspace-title">Let's understand your work.</h2></div><div class="step-count" id="step-count">STEP 01 / 06</div></div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+        <div id="questionnaire">
+          <section class="question active" data-question="0">
+            <h3>What are you trying to get done?</h3><p class="hint">Choose the area where the right software would make the biggest difference.</p>
+            <div class="option-grid" id="category-options">
+              <button class="option" data-value="AI Assistants"><span class="option-icon">✦</span><span><strong>AI assistants</strong><small>General-purpose knowledge and work support</small></span><i class="radio"></i></button>
+              <button class="option" data-value="AI Research & Search"><span class="option-icon">⌕</span><span><strong>AI research & search</strong><small>Web research and source-led answers</small></span><i class="radio"></i></button>
+              <button class="option" data-value="AI Developer Tools"><span class="option-icon">⌘</span><span><strong>AI developer tools</strong><small>Code editing and development agents</small></span><i class="radio"></i></button>
+              <button class="option" data-value="Product & Project Management"><span class="option-icon">▦</span><span><strong>Product management</strong><small>Plan and coordinate product work</small></span><i class="radio"></i></button>
+              <button class="option" data-value="Website Builders"><span class="option-icon">▧</span><span><strong>Website builders</strong><small>Design and publish websites</small></span><i class="radio"></i></button>
+              <button class="option" data-value="App Development Platforms"><span class="option-icon">◇</span><span><strong>App development platforms</strong><small>Build, run, and publish applications</small></span><i class="radio"></i></button>
+            </div>
+            <p class="hint" style="margin-top:15px">More categories are available in the full catalog. Your selection narrows the current shortlist.</p>
+          </section>
+          <section class="question" data-question="1">
+            <h3>Who will use this tool?</h3><p class="hint">The best product for a solo creator can be very different from the best fit for a growing company.</p>
+            <div class="option-grid">
+              <button class="option" data-value="solo"><span class="option-icon">☝</span><span><strong>Just me</strong><small>Solo, freelancer or creator</small></span><i class="radio"></i></button>
+              <button class="option" data-value="small"><span class="option-icon">♧</span><span><strong>Small team</strong><small>2–10 people</small></span><i class="radio"></i></button>
+              <button class="option" data-value="medium"><span class="option-icon">▥</span><span><strong>Growing team</strong><small>11–50 people</small></span><i class="radio"></i></button>
+              <button class="option" data-value="large"><span class="option-icon">⌂</span><span><strong>Large organisation</strong><small>More than 50 people</small></span><i class="radio"></i></button>
+            </div>
+          </section>
+          <section class="question" data-question="2">
+            <h3>What feels comfortable for your budget?</h3><p class="hint">We use only verified price fields. If a vendor price has not been checked, we show the tool as unpriced rather than assuming it fits your budget.</p>
+            <div class="option-grid">
+              <button class="option" data-value="free"><span class="option-icon">＄</span><span><strong>Free plan available</strong><small>Only tools with an officially confirmed free-tier flag</small></span><i class="radio"></i></button>
+              <button class="option" data-value="under25"><span class="option-icon">◌</span><span><strong>Under $25 / month</strong><small>Keep recurring costs lean</small></span><i class="radio"></i></button>
+              <button class="option" data-value="under50"><span class="option-icon">◍</span><span><strong>Under $50 / month</strong><small>Room for more capability</small></span><i class="radio"></i></button>
+              <button class="option" data-value="under100"><span class="option-icon">◉</span><span><strong>Under $100 / month</strong><small>Invest in a stronger workflow</small></span><i class="radio"></i></button>
+              <button class="option" data-value="any"><span class="option-icon">∞</span><span><strong>Flexible</strong><small>Fit matters more than price</small></span><i class="radio"></i></button>
+            </div>
+          </section>
+          <section class="question" data-question="3">
+            <h3>How much complexity do you want?</h3><p class="hint">Think about the setup and learning curve you are realistically happy to take on.</p>
+            <div class="option-grid">
+              <button class="option" data-value="beginner"><span class="option-icon">🌱</span><span><strong>Keep it simple</strong><small>Easy to learn, low setup effort</small></span><i class="radio"></i></button>
+              <button class="option" data-value="intermediate"><span class="option-icon">✳</span><span><strong>A little flexibility</strong><small>Some configuration is fine</small></span><i class="radio"></i></button>
+              <button class="option" data-value="expert"><span class="option-icon">⌘</span><span><strong>Give me the power</strong><small>Advanced controls and depth</small></span><i class="radio"></i></button>
+              <button class="option" data-value="any"><span class="option-icon">≈</span><span><strong>No preference</strong><small>Let the overall fit lead</small></span><i class="radio"></i></button>
+            </div>
+          </section>
+          <section class="question" data-question="4">
+            <h3>What should this tool optimise for?</h3><p class="hint">Choose the single factor that would make you happiest with the decision.</p>
+            <div class="option-grid">
+              <button class="option" data-value="value"><span class="option-icon">✧</span><span><strong>Best value</strong><small>Useful capability for the cost</small></span><i class="radio"></i></button>
+              <button class="option" data-value="power"><span class="option-icon">⚡</span><span><strong>Maximum capability</strong><small>Advanced features and control</small></span><i class="radio"></i></button>
+              <button class="option" data-value="integrations"><span class="option-icon">⌘</span><span><strong>Connected ecosystem</strong><small>Integrations, APIs and workflows</small></span><i class="radio"></i></button>
+              <button class="option" data-value="simplicity"><span class="option-icon">♡</span><span><strong>Ease of use</strong><small>Less friction, faster adoption</small></span><i class="radio"></i></button>
+              <button class="option" data-value="balanced"><span class="option-icon">◈</span><span><strong>Balanced overall fit</strong><small>No single factor dominates</small></span><i class="radio"></i></button>
+            </div>
+          </section>
+          <section class="question" data-question="5">
+            <h3>Is there one capability you cannot compromise on?</h3><p class="hint">This signal adds another layer to your match. Choose “No single must-have” if you are open.</p>
+            <div class="option-grid">
+              <button class="option" data-value="automation"><span class="option-icon">⟳</span><span><strong>Automation</strong><small>Reduce repetitive work</small></span><i class="radio"></i></button>
+              <button class="option" data-value="api"><span class="option-icon">⌘</span><span><strong>Integrations / API</strong><small>Connect the tools I already use</small></span><i class="radio"></i></button>
+              <button class="option" data-value="collaboration"><span class="option-icon">♧</span><span><strong>Team collaboration</strong><small>Shared work and visibility</small></span><i class="radio"></i></button>
+              <button class="option" data-value="mobile"><span class="option-icon">▯</span><span><strong>Mobile access</strong><small>Work across devices</small></span><i class="radio"></i></button>
+              <button class="option" data-value="none"><span class="option-icon">✧</span><span><strong>No single must-have</strong><small>Recommend the strongest overall fit</small></span><i class="radio"></i></button>
+            </div>
+          </section>
+          <div class="studio-actions"><button class="btn btn-quiet" id="back-btn" type="button" disabled>← Back</button><span class="privacy-note">Your answers stay in this browser session.</span><button class="btn btn-primary" id="next-btn" type="button" disabled>Continue →</button></div>
+        </div>
+
+        <section class="results" id="results" aria-live="polite">
+          <div class="result-banner"><div><div class="studio-kicker">YOUR MATCH PROFILE IS READY</div><h3>A shortlist shaped around your work.</h3><p id="result-summary">Your priorities are mapped below. Explore why each tool appears—and what to verify.</p></div><div class="fit-orb"><strong id="top-score">—</strong></div></div>
+          <div class="result-layout"><div class="match-list" id="match-list"></div><aside class="needs-card"><h4>Your needs map</h4><div class="need-map" id="need-map"></div><div class="method-note"><strong>How ranking works</strong><br>Fit points come from category, stated audience, catalog wording, listed price fields and your selected priorities. Affiliate status never adds points. This is catalog-based matching, not an AI-generated verdict.</div></aside></div>
+          <div class="result-actions"><button class="btn btn-quiet" id="edit-btn" type="button">← Edit answers</button><button class="btn btn-primary" id="restart-btn" type="button">Start a new match ↗</button></div>
+        </section>
+      </section>
+    </main>
+    <footer class="footer"><span>© BENITEZH · Independent software discovery</span><div class="footer-links"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/affiliate-disclosure.html">Affiliate disclosure</a><a href="/methodology.html">Methodology</a></div></footer>
+  </div>
+  <script src="/tool-matcher/matcher-engine.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      const state = { step: 0, answers: { need: "", team: "", budget: "", skill: "", priority: "", mustHave: "" }, catalog: [], catalogReady: false };
+      const questions = Array.from(document.querySelectorAll(".question"));
+      const title = document.getElementById("workspace-title");
+      const stepCount = document.getElementById("step-count");
+      const progress = document.getElementById("progress-fill");
+      const next = document.getElementById("next-btn");
+      const back = document.getElementById("back-btn");
+      const labels = ["Let's understand your work.", "A little context about your team.", "Let's set a sensible budget.", "Choose your comfort zone.", "What matters most to you?", "One final detail."];
+      const keys = ["need", "team", "budget", "skill", "priority", "mustHave"];
+      const answerLabels = {
+        need: { "AI Assistants":"AI assistants", "AI Research & Search":"AI research & search", "AI Developer Tools":"AI developer tools", "Product & Project Management":"Product management", "Website Builders":"Website builders", "App Development Platforms":"App development platforms", "AI Assistants & Coding Agents":"AI work & coding agents" },
+        team: { solo:"Just me", small:"Small team · 2–10", medium:"Growing team · 11–50", large:"Large organisation · 50+" },
+        budget: { free:"Free plan available", under25:"Under $25 / month", under50:"Under $50 / month", under100:"Under $100 / month", any:"Flexible" },
+        skill: { beginner:"Keep it simple", intermediate:"A little flexibility", expert:"Advanced capability", any:"No preference" },
+        priority: { value:"Best value", power:"Maximum capability", integrations:"Connected ecosystem", simplicity:"Ease of use", balanced:"Balanced overall fit" },
+        mustHave: { automation:"Automation", api:"Integrations / API", collaboration:"Team collaboration", mobile:"Mobile access", none:"No single must-have" }
+      };
+      function esc(value) { return String(value == null ? "" : value).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c])); }
+      function renderStep() {
+        questions.forEach((q, i) => q.classList.toggle("active", i === state.step));
+        title.textContent = labels[state.step];
+        stepCount.textContent = "STEP " + String(state.step + 1).padStart(2, "0") + " / 06";
+        progress.style.width = ((state.step + 1) / 6 * 100) + "%";
+        back.disabled = state.step === 0;
+        next.textContent = state.step === 5 ? "Build my shortlist ✧" : "Continue →";
+        next.disabled = !state.catalogReady || !state.answers[keys[state.step]];
+        document.querySelectorAll(".step-link").forEach((item, i) => {
+          item.classList.toggle("active", i === state.step);
+          item.classList.toggle("done", i < state.step);
+        });
+      }
+      document.querySelectorAll(".question").forEach((question, index) => {
+        question.addEventListener("click", event => {
+          const option = event.target.closest(".option");
+          if (!option) return;
+          question.querySelectorAll(".option").forEach(item => item.classList.toggle("selected", item === option));
+          state.answers[keys[index]] = option.dataset.value;
+          next.disabled = !state.catalogReady;
+        });
+      });
+      next.addEventListener("click", () => {
+        if (!state.answers[keys[state.step]]) return;
+        if (state.step < 5) { state.step++; renderStep(); }
+        else showResults();
+      });
+      back.addEventListener("click", () => { if (state.step > 0) { state.step--; renderStep(); } });
+      document.getElementById("edit-btn").addEventListener("click", () => {
+        document.getElementById("results").classList.remove("show");
+        document.getElementById("questionnaire").style.display = "block";
+        state.step = 0; renderStep(); window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      document.getElementById("restart-btn").addEventListener("click", () => {
+        state.step = 0; state.answers = { need:"", team:"", budget:"", skill:"", priority:"", mustHave:"" };
+        document.querySelectorAll(".option").forEach(item => item.classList.remove("selected"));
+        document.getElementById("results").classList.remove("show");
+        document.getElementById("questionnaire").style.display = "block";
+        renderStep(); window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      function showResults() {
+        const result = window.BENITEZHMatchEngine.rankTools(state.catalog, state.answers);
+        document.getElementById("questionnaire").style.display = "none";
+        const panel = document.getElementById("results");
+        panel.classList.add("show");
+        document.getElementById("workspace-title").textContent = "Your shortlist, explained.";
+        document.getElementById("step-count").textContent = result.matches.length + " MATCHES";
+        document.getElementById("progress-fill").style.width = "100%";
+        const top = result.matches[0];
+        document.getElementById("top-score").textContent = top ? top.fitScore : "—";
+        document.getElementById("result-summary").textContent = result.budgetFallback
+          ? "No exact budget matches were found in this category. We widened the price filter and clearly flag the trade-offs."
+          : "We compared " + result.totalConsidered + " catalog entries against your six choices. Here is what aligned—and what still needs checking.";
+        const map = document.getElementById("need-map");
+        map.innerHTML = keys.map(key => '<div class="need-row"><small>' + esc(key === "mustHave" ? "MUST-HAVE" : key.toUpperCase()) + '</small><strong>' + esc((answerLabels[key] || {})[state.answers[key]] || state.answers[key]) + '</strong></div>').join("");
+        const list = document.getElementById("match-list");
+        if (!result.matches.length) {
+          list.innerHTML = '<div class="empty-state"><strong>We need a wider search.</strong>No tools in this catalog category match your brief yet. Try a different category or explore the full catalog.</div>';
+          return;
+        }
+        list.innerHTML = result.matches.map((match, i) => {
+          const t = match.tool;
+          const price = t.priceFree ? "Free-plan flag in catalog" : (Number.isFinite(Number(t.price)) ? "Listed from $" + esc(t.price) + " / mo" : "Price not listed");
+          const reasons = match.reasons.length ? match.reasons : ["Appears in your selected category"];
+          const cautions = match.cautions.length ? match.cautions : ["Check current plan limits and vendor terms"];
+          const href = /^https:\/\//i.test(t.officialUrl || t.featuresLink || t.affiliateUrl || "") ? (t.officialUrl || t.featuresLink || t.affiliateUrl) : "#";
+          return '<article class="match-card"><div class="match-top"><div><div class="rank-label">' + (i === 0 ? "01 · STRONGEST CATALOG FIT" : "0" + (i+1) + " · ALSO CONSIDER") + '</div><h4>' + esc(t.name) + (t.affiliate ? '<span class="affiliate-tag">AFFILIATE</span>' : '') + '</h4><div class="match-meta">' + esc(t.bestFor || t.cat) + ' · ' + esc(price) + '</div></div><div class="match-score">' + match.fitScore + '<small>FIT POINTS</small></div></div><p class="match-desc">' + esc(t.desc || "Description not available in the catalog.") + '</p><div class="reason-grid"><div class="reason-box"><strong>WHY THIS MATCHES</strong><ul>' + reasons.map(r => '<li>' + esc(r) + '</li>').join("") + '</ul></div><div class="reason-box caution"><strong>CHECK BEFORE CHOOSING</strong><ul>' + cautions.map(r => '<li>' + esc(r) + '</li>').join("") + '</ul></div></div><a class="match-link" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer' + (t.affiliate ? ' sponsored nofollow' : ' nofollow') + '">Visit vendor website ↗</a></article>';
+        }).join("");
+        panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      fetch("/tool-matcher/catalog.json", { headers: { Accept: "application/json" } })
+        .then(response => { if (!response.ok) throw new Error("Catalog unavailable"); return response.json(); })
+        .then(data => { state.catalog = Array.isArray(data) ? data : []; state.catalogReady = true; renderStep(); })
+        .catch(() => {
+          state.catalogReady = false;
+          document.querySelector(".privacy-note").textContent = "Catalog could not load. Please refresh and try again.";
+          next.disabled = true;
+        });
+      renderStep();
+    })();
+  </script>
+</body>
+</html>
