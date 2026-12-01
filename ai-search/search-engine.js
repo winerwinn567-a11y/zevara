@@ -1,20 +1,19 @@
 'use strict';
 
 const INTENTS = [
-  { category: 'Email Marketing', terms: ['email marketing','newsletter','newsletters','email campaign','campaigns','mailing list','email automation','send emails','drip email','marketing automation'] },
-  { category: 'CRM', terms: ['crm','customer relationship','customer relationships','manage customers','customer database','leads','sales pipeline','contact management'] },
-  { category: 'Project Management', terms: ['project management','plan projects','task management','tasks','team planning',' kanban ','sprint','work management'] },
-  { category: 'Design', terms: ['design','graphic','creative','prototyping','ui','ux','visual content'] },
-  { category: 'Ecommerce', terms: ['ecommerce','e-commerce','online store','sell online','shopify','store builder'] },
-  { category: 'Analytics', terms: ['analytics','business intelligence','data analysis','reports','dashboards','track performance'] },
-  { category: 'Automation', terms: ['automation','automate workflows','connect apps','no-code automation','workflow automation'] },
-  { category: 'Email', terms: ['email inbox','personal email','mailbox','send and receive email'] }
+  { category: 'AI Assistants', terms: ['ai assistant','general purpose assistant','writing support','research support','learning support','coding support'] },
+  { category: 'AI Research & Search', terms: ['web research','source citations','cited answers','research with citations','answer engine','ai search'] },
+  { category: 'AI Developer Tools', terms: ['ai coding','coding agent','code editor','software development','codebase','developer tools'] },
+  { category: 'Product & Project Management', terms: ['product development','product management','project management','issue tracking','product planning','team planning'] },
+  { category: 'Website Builders', terms: ['website builder','build websites','publish websites','cms website','website design'] },
+  { category: 'App Development Platforms', terms: ['build apps','app development','application development','publish apps','full stack'] },
+  { category: 'AI Assistants & Coding Agents', terms: ['ai work agent','coding assistant','work and code','ai agent for work'] }
 ];
 
 const STOP = new Set(['a','an','and','are','as','at','be','best','for','from','i','in','is','it','me','my','of','on','or','please','the','to','tool','tools','want','with','you','your','find','need','help']);
 
 function normalize(value) {
-  return String(value || '').toLowerCase().replace(/[^a-z0-9+.#\s-]/g, ' ').replace(/\s+/g, ' ').trim();
+  return String(value || '').toLowerCase().replace(/[^a-z0-9+.#\\s-]/g, ' ').replace(/\\s+/g, ' ').trim();
 }
 
 function tokens(value) {
@@ -36,19 +35,12 @@ function interpretQuery(query) {
       matchedTerms.push(...matches);
     }
   }
-  const freeRequested = /\b(free|no cost|zero cost|without paying)\b/.test(normalized);
-  const budget = /\b(cheap|affordable|low cost|budget)\b/.test(normalized);
-  return {
-    primary: categories[0] || null,
-    categories,
-    matchedTerms,
-    tokens: queryTokens,
-    freeRequested,
-    budgetRequested: budget
-  };
+  const freeRequested = /\\b(free|no cost|zero cost|without paying)\\b/.test(normalized);
+  const budget = /\\b(cheap|affordable|low cost|budget)\\b/.test(normalized);
+  return { primary: categories[0] || null, categories, matchedTerms, tokens: queryTokens, freeRequested, budgetRequested: budget };
 }
 
-function scoreTool(tool, intent, query) {
+function scoreTool(tool, intent) {
   const fields = [
     { value: tool.name, weight: 5 },
     { value: tool.cat || tool.category, weight: 3 },
@@ -85,13 +77,11 @@ function scoreTool(tool, intent, query) {
 
 function searchTools(catalog, query, options = {}) {
   const intent = interpretQuery(query);
-  if (!Array.isArray(catalog) || !normalize(query)) {
-    return { results: [], interpretedIntent: intent, total: 0 };
-  }
+  if (!Array.isArray(catalog) || !normalize(query)) return { results: [], interpretedIntent: intent, total: 0 };
   const results = catalog
     .filter((tool) => !options.freeOnly || tool.priceFree === true)
     .map((tool) => {
-      const match = scoreTool(tool, intent, query);
+      const match = scoreTool(tool, intent);
       return { ...tool, relevanceScore: Math.round(match.score * 10) / 10, matchReasons: match.reasons };
     })
     .filter((tool) => tool.relevanceScore > 0)
