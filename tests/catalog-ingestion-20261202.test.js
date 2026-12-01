@@ -344,6 +344,29 @@ const expectedBatch = [
   { name: "Gumloop", slug: "gumloop", url: "https://www.gumloop.com/" },
   { name: "Lindy", slug: "lindy", url: "https://www.lindy.ai/" },
   { name: "OpenAI API", slug: "openai-api", url: "https://platform.openai.com/" },
+  { name: "GitHub", slug: "github", url: "https://github.com/" },
+  { name: "Bitbucket", slug: "bitbucket", url: "https://bitbucket.org/" },
+  { name: "Azure DevOps", slug: "azure-devops", url: "https://azure.microsoft.com/en-us/products/devops/" },
+  { name: "Shortcut", slug: "shortcut", url: "https://www.shortcut.com/" },
+  { name: "YouTrack", slug: "youtrack", url: "https://www.jetbrains.com/youtrack/" },
+  { name: "BrowserStack", slug: "browserstack", url: "https://www.browserstack.com/" },
+  { name: "TestMu AI", slug: "testmu-ai", url: "https://www.testmuai.com/" },
+  { name: "Sauce Labs", slug: "sauce-labs", url: "https://saucelabs.com/" },
+  { name: "TestRail", slug: "testrail", url: "https://www.testrail.com/" },
+  { name: "Qase", slug: "qase", url: "https://www.qase.io/" },
+  { name: "mabl", slug: "mabl", url: "https://www.mabl.com/" },
+  { name: "Testim", slug: "testim", url: "https://www.testim.io/" },
+  { name: "Applitools", slug: "applitools", url: "https://applitools.com/" },
+  { name: "Snyk", slug: "snyk", url: "https://snyk.io/" },
+  { name: "SonarQube", slug: "sonarqube", url: "https://www.sonarsource.com/products/sonarqube/" },
+  { name: "Semgrep", slug: "semgrep", url: "https://semgrep.dev/" },
+  { name: "Aikido Security", slug: "aikido-security", url: "https://www.aikido.dev/" },
+  { name: "CodeRabbit", slug: "coderabbit", url: "https://www.coderabbit.ai/" },
+  { name: "Graphite", slug: "graphite", url: "https://graphite.com/" },
+  { name: "Checkmarx", slug: "checkmarx", url: "https://checkmarx.com/" },
+  { name: "Chainguard", slug: "chainguard", url: "https://www.chainguard.dev/" },
+  { name: "Harness", slug: "harness", url: "https://www.harness.io/" },
+  { name: "Buildkite", slug: "buildkite", url: "https://buildkite.com/home/" },
 ];
 
 test("December 2 catalog batch contains only new, uniquely identified software records", () => {
@@ -361,5 +384,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 392);
+  assert.equal(catalog.length, 415);
 });
