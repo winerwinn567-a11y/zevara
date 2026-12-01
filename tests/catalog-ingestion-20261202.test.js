@@ -840,6 +840,31 @@ const expectedBatch = [
   { name: "EventMobi", slug: "eventmobi", url: "https://www.eventmobi.com/" },
   { name: "Accelevents", slug: "accelevents", url: "https://www.accelevents.com/" },
   { name: "PheedLoop", slug: "pheedloop", url: "https://www.pheedloop.com/" },
+  { name: "ManageEngine Endpoint Central", slug: "manageengine-endpoint-central", url: "https://www.manageengine.com/products/desktop-central/" },
+  { name: "ManageEngine OpManager", slug: "manageengine-opmanager", url: "https://www.manageengine.com/network-monitoring/" },
+  { name: "Site24x7", slug: "site24x7", url: "https://www.site24x7.com/" },
+  { name: "ManageEngine Log360", slug: "manageengine-log360", url: "https://www.manageengine.com/log-management/" },
+  { name: "ADManager Plus", slug: "admanager-plus", url: "https://www.manageengine.com/products/ad-manager/" },
+  { name: "ADAudit Plus", slug: "adaudit-plus", url: "https://www.manageengine.com/products/active-directory-audit/" },
+  { name: "Password Manager Pro", slug: "password-manager-pro", url: "https://www.manageengine.com/products/passwordmanagerpro/" },
+  { name: "PAM360", slug: "pam360", url: "https://www.manageengine.com/privileged-access-management/" },
+  { name: "Applications Manager", slug: "applications-manager", url: "https://www.manageengine.com/products/applications_manager/" },
+  { name: "ConnectWise", slug: "connectwise", url: "https://www.connectwise.com/" },
+  { name: "Kaseya", slug: "kaseya", url: "https://www.kaseya.com/" },
+  { name: "N-able", slug: "n-able", url: "https://www.n-able.com/" },
+  { name: "Datto", slug: "datto", url: "https://www.datto.com/" },
+  { name: "Syncro", slug: "syncro", url: "https://syncrosecure.com/" },
+  { name: "SuperOps", slug: "superops", url: "https://superops.com/" },
+  { name: "HaloITSM", slug: "halोitsm", url: "https://www.usehalo.com/it-service-management" },
+  { name: "InvGate Service Management", slug: "invgate-service-management", url: "https://invgate.com/service-desk" },
+  { name: "SysAid", slug: "sysaid", url: "https://www.sysaid.com/" },
+  { name: "SolarWinds Service Desk", slug: "solarwinds-service-desk", url: "https://www.solarwinds.com/service-desk" },
+  { name: "PagerDuty", slug: "pagerduty", url: "https://www.pagerduty.com/" },
+  { name: "incident.io", slug: "incident-io", url: "https://incident.io/" },
+  { name: "Rootly", slug: "rootly", url: "https://rootly.com/" },
+  { name: "FireHydrant", slug: "firehydrant", url: "https://firehydrant.com/" },
+  { name: "Auvik", slug: "auvik", url: "https://www.auvik.com/" },
+  { name: "LogicMonitor", slug: "logicmonitor", url: "https://www.logicmonitor.com/" },
   { name: "Zoho Bookings", slug: "zoho-bookings", url: "https://www.zoho.com/bookings/" },
   { name: "Zoho Contracts", slug: "zoho-contracts", url: "https://www.zoho.com/contracts/" },
   { name: "Zoho Commerce", slug: "zoho-commerce", url: "https://www.zoho.com/commerce/" },
@@ -910,5 +935,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 941);
+  assert.equal(catalog.length, 966);
 });
