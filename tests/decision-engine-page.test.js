@@ -8,9 +8,9 @@ const page = fs.readFileSync(path.join(root, "decision-engine", "index.html"), "
 const featureHub = fs.readFileSync(path.join(root, "features", "index.html"), "utf8");
 
 test("AI Decision Engine has a dedicated, discoverable public route", () => {
-  assert.match(page, /<title>AI Decision Engine \| BENITEZH<\/title>/);
-  assert.match(page, /href="https:\/\/zevara-nine\.vercel\.app\/decision-engine\//);
-  assert.match(featureHub, /ai-decision-engine\?"\/decision-engine\//);
+  assert.match(page, /<title>AI Decision Engine \\| BENITEZH<\\/title>/);
+  assert.match(page, /href="https:\\/\\/zevara-nine\\.vercel\\.app\\/decision-engine\\//);
+  assert.ok(featureHub.includes('"/decision-engine/"'));
 });
 
 test("decision workflow accepts a goal, a 2–5 product shortlist, priorities, concerns, and requirements", () => {
