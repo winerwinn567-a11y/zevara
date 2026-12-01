@@ -18,6 +18,7 @@ test("rejects missing names, invalid periods, and empty scenario inputs", () => 
   assert.throws(() => createScenario({ ...sample, name: " " }), /name/i);
   assert.throws(() => createScenario({ ...sample, months: 0 }), /period/i);
   assert.throws(() => createScenario({ ...sample, items: [] }), /at least one tool/i);
+  assert.throws(() => createScenario({ ...sample, items: [{ name: " " }] }), /every saved tool needs a name/i);
 });
 
 test("normalizes stored scenarios and discards malformed records", () => {
