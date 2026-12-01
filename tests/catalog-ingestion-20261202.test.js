@@ -367,6 +367,31 @@ const expectedBatch = [
   { name: "Chainguard", slug: "chainguard", url: "https://www.chainguard.dev/" },
   { name: "Harness", slug: "harness", url: "https://www.harness.io/" },
   { name: "Buildkite", slug: "buildkite", url: "https://buildkite.com/home/" },
+  { name: "GitBook", slug: "gitbook", url: "https://www.gitbook.com/" },
+  { name: "ReadMe", slug: "readme", url: "https://readme.com/" },
+  { name: "Mintlify", slug: "mintlify", url: "https://www.mintlify.com/" },
+  { name: "Document360", slug: "document360", url: "https://document360.com/" },
+  { name: "Helpjuice", slug: "helpjuice", url: "https://helpjuice.com/" },
+  { name: "Slite", slug: "slite", url: "https://slite.com/" },
+  { name: "Slab", slug: "slab", url: "https://slab.com/" },
+  { name: "Guru", slug: "guru", url: "https://www.getguru.com/" },
+  { name: "Nuclino", slug: "nuclino", url: "https://www.nuclino.com/" },
+  { name: "Fibery", slug: "fibery", url: "https://fibery.com/" },
+  { name: "Tettra", slug: "tettra", url: "https://tettra.com/" },
+  { name: "Archbee", slug: "archbee", url: "https://www.archbee.com/" },
+  { name: "Fern", slug: "fern", url: "https://buildwithfern.com/" },
+  { name: "Redocly", slug: "redocly", url: "https://redocly.com/" },
+  { name: "Stoplight", slug: "stoplight", url: "https://stoplight.io/" },
+  { name: "Swagger", slug: "swagger", url: "https://swagger.io/product/" },
+  { name: "Insomnia", slug: "insomnia", url: "https://insomnia.rest/" },
+  { name: "Plane", slug: "plane", url: "https://plane.so/" },
+  { name: "OpenProject", slug: "openproject", url: "https://www.openproject.org/" },
+  { name: "Taiga", slug: "taiga", url: "https://taiga.io/" },
+  { name: "MeisterTask", slug: "meistertask", url: "https://www.meistertask.com/" },
+  { name: "Taskade", slug: "taskade", url: "https://www.taskade.com/" },
+  { name: "Akiflow", slug: "akiflow", url: "https://akiflow.com/" },
+  { name: "Sunsama", slug: "sunsama", url: "https://www.sunsama.com/" },
+  { name: "Motion", slug: "motion", url: "https://www.usemotion.com/" },
 ];
 
 test("December 2 catalog batch contains only new, uniquely identified software records", () => {
@@ -384,5 +409,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 415);
+  assert.equal(catalog.length, 440);
 });
