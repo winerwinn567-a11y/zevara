@@ -22,12 +22,12 @@ const expectedBatch = [
   { name: "Sentry", slug: "sentry", url: "https://sentry.io/" },
   { name: "Framer", slug: "framer", url: "https://www.framer.com/" },
   { name: "Squarespace", slug: "squarespace", url: "https://www.squarespace.com/" },
-  { name: "Discord", slug: "discord", url: "https://discord.com/" }
+  { name: "Discord", slug: "discord", url: "https://discord.com/" },
   { name: "Salesforce", slug: "salesforce", url: "https://www.salesforce.com/" },
   { name: "Jira", slug: "jira", url: "https://www.atlassian.com/software/jira" },
   { name: "Confluence", slug: "confluence", url: "https://www.atlassian.com/software/confluence" },
   { name: "Trello", slug: "trello", url: "https://trello.com/" },
-  { name: "BambooHR", slug: "bamboohr", url: "https://www.bamboohr.com/" }
+  { name: "BambooHR", slug: "bamboohr", url: "https://www.bamboohr.com/" },
   { name: "Freshsales", slug: "freshsales", url: "https://www.freshworks.com/crm/sales/" },
   { name: "Close", slug: "close", url: "https://close.com/" },
   { name: "Copper", slug: "copper", url: "https://www.copper.com/" },
