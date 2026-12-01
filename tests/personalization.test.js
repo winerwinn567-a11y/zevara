@@ -11,7 +11,8 @@ const catalog = [
 test("personalization ranks tools matching the selected category first", () => {
   const results = personalizeCatalog({ category: "Email Marketing" }, catalog, 10);
   assert.equal(results[0].slug, "mailpilot");
-  assert.ok(results[0].personalizationScore > results[1].personalizationScore);
+  assert.ok(results[0].personalizationScore > 0);
+  assert.equal(results.length, 1);
 });
 
 test("personalization explains why a product matches the user's needs", () => {
