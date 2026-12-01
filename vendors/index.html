@@ -14,7 +14,7 @@ footer{border-top:1px solid var(--line);padding:23px 0 32px;color:#8993a8;font-s
 </style></head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="/"><span class="mark">B</span>BENITEZH</a><a href="/browse/">Browse Tools →</a></div></header>
-<main class="wrap"><section class="hero"><div class="eyebrow">SOFTWARE PROVIDER DIRECTORY</div><h1>Vendor profiles</h1><p>Review the vendor's official destination, related software record, and any sources BENITEZH has actually logged. This directory does not imply endorsement, partnership, or independent verification.</p></section><section id="profile" class="panel" aria-live="polite"><p class="muted">Loading vendor record…</p></section></main>
+<main class="wrap"><section class="hero"><div class="eyebrow">SOFTWARE PROVIDER DIRECTORY</div><h1>Vendor profiles</h1><p>Review the vendor's official destination, related software record, and any sources BENITEZH has actually logged. This directory does not imply endorsement, partnership, or independent verification.</p></section><section id="profile" class="panel" aria-live="polite"><p class="muted">Loading vendor directory…</p></section></main>
 <footer class="wrap">BENITEZH · Evidence-led · Transparent · Independent</footer>
 <script>
 (function(){
@@ -23,8 +23,20 @@ const host=document.getElementById("profile");
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
 function safeUrl(value){try{const u=new URL(value);return u.protocol==="https:"?u.href:null;}catch(_){return null;}}
 function link(label,url,cls){const href=safeUrl(url);if(!href)return null;const a=el("a",cls||"",label+" ↗");a.href=href;a.target="_blank";a.rel="noopener noreferrer";return a;}
+function renderDirectory(data){
+ document.title="Software Vendor Directory | BENITEZH";host.replaceChildren();
+ const eyebrow=el("div","eyebrow","VENDOR DIRECTORY");host.appendChild(eyebrow);
+ host.appendChild(el("h2","","Browse software vendors"));
+ host.appendChild(el("p","muted","Select a vendor to review its official website, linked software record, and recorded evidence. Profiles remain marked for review until their sources are checked."));
+ const search=el("input","","");search.type="search";search.placeholder="Search vendors or software…";search.setAttribute("aria-label","Search vendor directory");search.style.cssText="width:100%;height:46px;padding:0 14px;border:1px solid #e1e6f1;border-radius:14px;background:#ffffffd9;color:#252b40;margin:14px 0";
+ const list=el("div","grid");host.append(search,list);
+ function draw(){list.replaceChildren();const q=search.value.trim().toLowerCase();const items=data.filter(t=>(t.name+" "+(t.category||t.cat||"")).toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));if(!items.length){list.appendChild(el("p","muted","No vendor records match this search."));return;}items.forEach(t=>{const card=el("article","info");card.appendChild(el("h3","",t.name));card.appendChild(el("p","", (t.category||t.cat||"Software")+" · "+(t.verificationStatus||"needs_review")));const a=el("a","","View vendor profile →");a.href="/vendors/?vendor="+encodeURIComponent(t.slug);a.style.cssText="color:#6079bc;font-size:11px;font-weight:800;text-decoration:none";card.appendChild(a);list.appendChild(card);});}
+ search.addEventListener("input",draw);draw();
+}
 function render(tool){
- document.title=tool.name+" Vendor Profile | BENITEZH";host.replaceChildren();
+ document.title=tool.name+" Vendor Profile | BENITEZH";
+ const robots=document.querySelector('meta[name="robots"]');if(robots)robots.content="noindex,follow";
+ host.replaceChildren();
  const back=el("a","back","← Back to Browse Tools");back.href="/browse/";host.appendChild(back);
  const heading=el("div","eyebrow","VENDOR PROFILE");host.appendChild(heading);
  host.appendChild(el("h2","",tool.name));
@@ -41,7 +53,7 @@ function render(tool){
  const warning=el("div","warning","Transparency note: "+(tool.verificationStatus==="verified"?"The catalog marks this record verified; check the recorded sources and date to understand its scope.":"This vendor record is not currently verified by BENITEZH. Current pricing, features, security, compliance, and service availability have not been independently confirmed. Confirm details directly with the vendor."));
  host.appendChild(warning);
 }
-async function init(){try{const response=await fetch("/features/catalog.json",{headers:{Accept:"application/json"}});if(!response.ok)throw new Error("Catalog unavailable");const data=await response.json();const slug=new URLSearchParams(location.search).get("vendor");const tool=Array.isArray(data)?data.find(x=>x&&x.slug===slug):null;if(!tool){host.replaceChildren(el("p","error","Vendor profile not found. Return to Browse Tools and select a listed product."));return;}render(tool);}catch(_){host.replaceChildren(el("p","error","We could not load this vendor record. Please try again later."));}}
+async function init(){try{const response=await fetch("/features/catalog.json",{headers:{Accept:"application/json"}});if(!response.ok)throw new Error("Catalog unavailable");const data=await response.json();const slug=new URLSearchParams(location.search).get("vendor");if(!slug){renderDirectory(Array.isArray(data)?data:[]);return;}const tool=Array.isArray(data)?data.find(x=>x&&x.slug===slug):null;if(!tool){host.replaceChildren(el("p","error","Vendor profile not found. Return to the vendor directory and select a listed product."));return;}render(tool);}catch(_){host.replaceChildren(el("p","error","We could not load this vendor record. Please try again later."));}}
 init();
 })();
 </script></body></html>
