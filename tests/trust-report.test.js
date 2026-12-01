@@ -1,7 +1,7 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { buildTrustSummary, filterTrustRecords } = require("../features/trust-report.js");
+const { buildTrustSummary, filterTrustRecords, countValidSources } = require("../features/trust-report.js");
 
 const records = [
   { name: "Alpha", slug: "alpha", verificationStatus: "verified", verifiedAt: "2026-11-20", officialWebsiteUrl: "https://alpha.example", pricingUrl: "https://alpha.example/pricing", sources: [{ url: "https://alpha.example", checkedAt: "2026-11-20" }], priceVerificationStatus: "verified" },
@@ -44,4 +44,13 @@ test("filtering does not mutate the original catalog", () => {
   const original = records.slice();
   filterTrustRecords(records, { status: "all", query: "a" });
   assert.deepEqual(records, original);
+});
+
+test("counts only dated HTTPS source evidence", () => {
+  assert.equal(countValidSources({ sources: [
+    { url: "https://valid.example", checkedAt: "2026-12-01" },
+    { url: "http://insecure.example", checkedAt: "2026-12-01" },
+    { url: "https://undated.example", checkedAt: null },
+    { url: "not-a-url", checkedAt: "2026-12-01" }
+  ] }), 1);
 });
