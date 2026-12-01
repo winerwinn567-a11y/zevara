@@ -413,6 +413,26 @@ const expectedBatch = [
   { name: "Bench", slug: "bench", url: "https://www.bench.co/" },
   { name: "Pilot", slug: "pilot", url: "https://pilot.com/" },
   { name: "Puzzle", slug: "puzzle", url: "https://puzzle.io/" },
+  { name: "Fivetran", slug: "fivetran", url: "https://www.fivetran.com/" },
+  { name: "Airbyte", slug: "airbyte", url: "https://airbyte.com/" },
+  { name: "dbt", slug: "dbt", url: "https://www.getdbt.com/" },
+  { name: "Maia", slug: "maia", url: "https://www.maia.ai/" },
+  { name: "Informatica", slug: "informatica", url: "https://www.informatica.com/" },
+  { name: "Alation", slug: "alation", url: "https://www.alation.com/" },
+  { name: "Collibra", slug: "collibra", url: "https://www.collibra.com/" },
+  { name: "Atlan", slug: "atlan", url: "https://atlan.com/" },
+  { name: "Monte Carlo", slug: "monte-carlo", url: "https://montecarlo.ai/" },
+  { name: "Soda", slug: "soda", url: "https://soda.io/" },
+  { name: "Datafold", slug: "datafold", url: "https://www.datafold.com/" },
+  { name: "Bigeye", slug: "bigeye", url: "https://www.bigeye.com/" },
+  { name: "Estuary", slug: "estuary", url: "https://estuary.dev/" },
+  { name: "Mage", slug: "mage", url: "https://www.mage.ai/" },
+  { name: "Prefect", slug: "prefect", url: "https://www.prefect.io/" },
+  { name: "Dagster", slug: "dagster", url: "https://dagster.io/" },
+  { name: "Astronomer", slug: "astronomer", url: "https://www.astronomer.io/" },
+  { name: "Kestra", slug: "kestra", url: "https://kestra.io/" },
+  { name: "Confluent", slug: "confluent", url: "https://www.confluent.io/" },
+  { name: "Redpanda", slug: "redpanda", url: "https://redpanda.com/" },
 ];
 
 test("December 2 catalog batch contains only new, uniquely identified software records", () => {
@@ -430,5 +450,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 461);
+  assert.equal(catalog.length, 481);
 });
