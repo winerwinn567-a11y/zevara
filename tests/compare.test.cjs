@@ -55,5 +55,5 @@ test("Decision Arena uses a facing-page book spread and evidence-led analytics",
   assert.match(html, /Listed strengths/);
   assert.match(html, /Listed trade-offs/);
   assert.match(html, /Catalog completeness/);
-  assert.match(html, /not a product performance score/i);
+  assert.match(html, /not independent product ratings or measured performance results/i);
 });
