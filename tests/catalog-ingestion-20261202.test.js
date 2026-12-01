@@ -738,6 +738,20 @@ const expectedBatch = [
   { name: "SevenRooms", slug: "sevenrooms", url: "https://sevenrooms.com/" },
   { name: "Olo", slug: "olo", url: "https://www.olo.com/" },
   { name: "ResDiary", slug: "resdiary", url: "https://resdiary.com/" },
+  { name: "Zoho Recruit", slug: "zoho-recruit", url: "https://www.zoho.com/recruit/" },
+  { name: "Zoho People", slug: "zoho-people", url: "https://www.zoho.com/people/" },
+  { name: "Zoho Expense", slug: "zoho-expense", url: "https://www.zoho.com/expense/" },
+  { name: "Zoho Payroll", slug: "zoho-payroll", url: "https://www.zoho.com/payroll/" },
+  { name: "Zoho Flow", slug: "zoho-flow", url: "https://www.zoho.com/flow/" },
+  { name: "Zoho Forms", slug: "zoho-forms", url: "https://www.zoho.com/forms/" },
+  { name: "Zoho Vault", slug: "zoho-vault", url: "https://www.zoho.com/vault/" },
+  { name: "Zoho Mail", slug: "zoho-mail", url: "https://www.zoho.com/mail/" },
+  { name: "Zoho Meeting", slug: "zoho-meeting", url: "https://www.zoho.com/meeting/" },
+  { name: "Zoho Cliq", slug: "zoho-cliq", url: "https://www.zoho.com/cliq/" },
+  { name: "Zoho Assist", slug: "zoho-assist", url: "https://www.zoho.com/assist/" },
+  { name: "Zoho Bookings", slug: "zoho-bookings", url: "https://www.zoho.com/bookings/" },
+  { name: "Zoho Contracts", slug: "zoho-contracts", url: "https://www.zoho.com/contracts/" },
+  { name: "Zoho Commerce", slug: "zoho-commerce", url: "https://www.zoho.com/commerce/" },
 ];
 
 test("December 2 catalog batch contains only new, uniquely identified software records", () => {
@@ -755,5 +769,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 786);
+  assert.equal(catalog.length, 800);
 });
