@@ -32,3 +32,9 @@ test("new BENITEZH tool routes and their local data engines exist", () => {
     "ai-search/index.html", "ai-search/search-engine.js", "ai-search/catalog.json"
   ]) assert.ok(fs.existsSync(path.join(root, file)), "Missing " + file);
 });
+
+test("the existing BENITEZH Assistant remains connected and treats user input as text", () => {
+  assert.match(home, /function sendBENITEZHChat\(\)/);
+  assert.match(home, /userBubble\.textContent\s*=\s*msg/);
+  assert.match(home, /getBENITEZHReply\(msg\.toLowerCase\(\)\)/);
+});
