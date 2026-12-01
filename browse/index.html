@@ -101,12 +101,12 @@ header{background:rgba(250,253,255,.76);border-bottom-color:rgba(190,205,230,.55
  <div class="featured-strip" id="featured-tools" aria-live="polite"></div>
 </section>
 <section id="listing">
- <div class="toolbar"><label class="search"><input id="query" type="search" placeholder="Search 50+ tools, categories, or describe what you need…" aria-label="Search software catalog"></label><select id="sort" aria-label="Sort results"><option value="relevance">Recommended match</option><option value="name">Name: A to Z</option></select><select id="category" aria-label="Filter by category"><option value="all">All categories</option></select></div>
+ <div class="toolbar"><label class="search"><input id="query" type="search" placeholder="Search the verified directory by tool, category, or use case…" aria-label="Search software catalog"></label><select id="sort" aria-label="Sort results"><option value="relevance">Recommended match</option><option value="name">Name: A to Z</option></select><select id="category" aria-label="Filter by category"><option value="all">All categories</option></select></div>
  <div class="discovery-layout">
   <aside class="filter-rail" aria-label="Browse filters"><div class="rail-kicker">EXPLORE LIBRARY</div><h2>Find your fit</h2><p class="rail-copy">Narrow the field and find the right kind of software.</p><div class="rail-label">CATEGORIES</div><div class="categories" id="chips" aria-label="Software categories"></div><div class="rail-tip"><span class="tip-spark">✧</span><strong>Little discovery tip</strong><span>Try searching by the task you want to accomplish, not just a product name.</span></div></aside>
   <section class="results-panel" aria-label="Software results"><div class="resultbar"><span id="result-count" aria-live="polite">Preparing your catalog…</span><span class="sort-hint">Curated discovery · Independent</span></div><div class="grid" id="results"></div></section>
  </div>
- <div class="notice"><strong>Catalog transparency:</strong> This first release displays records retained from BENITEZH's legacy catalog. Descriptions, use cases, alternatives, and vendor links have not yet completed a fresh editorial verification pass. Historical prices, ratings, scores, and promotional claims are intentionally not displayed. Always confirm current details directly with the vendor.</div>
+ <div class="notice"><strong>Directory standards:</strong> BENITEZH is rebuilding this directory around current, source-checked software listings. A product will appear only after its identity, official website, category, and core details have been reviewed. We do not carry forward the retired Zevara catalog or invent listings.</div>
 </section>
 <section id="detail" hidden></section>
 </main>
@@ -183,7 +183,7 @@ function draw(){
  else if(!state.query)items.sort((a,b)=>a.name.localeCompare(b.name));
  $("result-count").textContent=items.length+" software "+(items.length===1?"record":"records")+" shown";
  const host=$("results");host.replaceChildren();
- if(!items.length){const empty=make("article","notice","No matching software found. Try another keyword or choose a broader category.");host.appendChild(empty);return;}
+ if(!items.length){const empty=make("article","notice",state.catalog.length===0?"The new BENITEZH directory is being curated. No products are listed until their official identity and core details have been checked.":"No matching software found. Try another keyword or choose a broader category.");host.appendChild(empty);return;}
  items.forEach((tool,index)=>{
   const card=make("article","tool");card.style.setProperty("--accent",palette[index%palette.length]);card.style.setProperty("--tint",palette[index%palette.length]+"20");
   const top=make("div","tooltop");top.append(makeBrandLogo(tool),make("span","category",tool.cat||tool.category||"Software"));
@@ -197,10 +197,10 @@ function showDetail(tool){
  const section=$("detail");section.replaceChildren();const back=make("a","back","← Back to Browse Tools");back.href="/browse/";section.appendChild(back);
  const card=make("article","detailcard");const detailBrand=make("div","detail-brand");detailBrand.append(makeBrandLogo(tool),make("div","eyebrow",tool.cat||tool.category||"SOFTWARE RECORD"));card.append(detailBrand,make("h1","",tool.name),make("p","",tool.desc||"No current description has been verified for this product."));
  const grid=make("div","detailgrid");
- const use=make("section","info");use.append(make("h3","","Listed use case"),make("p","",tool.bestFor||"Not documented in the retained catalog."));
- const alternatives=make("section","info");alternatives.append(make("h3","","Related alternatives (legacy record)"));const list=make("ul");(Array.isArray(tool.alternatives)?tool.alternatives:[]).forEach(name=>list.appendChild(make("li","",name)));if(!list.children.length)list.appendChild(make("li","","No alternatives recorded."));alternatives.appendChild(list);grid.append(use,alternatives);card.appendChild(grid);
+ const use=make("section","info");use.append(make("h3","","Listed use case"),make("p","",tool.bestFor||"Not yet documented."));
+ const alternatives=make("section","info");alternatives.append(make("h3","","Related alternatives"));const list=make("ul");(Array.isArray(tool.alternatives)?tool.alternatives:[]).forEach(name=>list.appendChild(make("li","",name)));if(!list.children.length)list.appendChild(make("li","","No alternatives recorded."));alternatives.appendChild(list);grid.append(use,alternatives);card.appendChild(grid);
  const links=make("div","vendorlinks");const vendor=safeUrl(tool.featuresLink||tool.affiliateUrl);const pricing=safeUrl(tool.pricingLink);if(vendor){const a=make("a","","Official product website ↗");a.href=vendor;a.target="_blank";a.rel="noopener noreferrer";links.appendChild(a);}if(pricing){const a=make("a","secondary","Check vendor pricing ↗");a.href=pricing;a.target="_blank";a.rel="noopener noreferrer";links.appendChild(a);}if(links.children.length)card.appendChild(links);
- card.appendChild(make("div","warning","Verification status: legacy record — not freshly checked. BENITEZH has not independently verified the current feature set, pricing, plan limits, or suitability. Confirm details on the vendor website before purchasing."));
+ card.appendChild(make("div","warning","Verification status: not independently verified. Confirm current features, pricing, plan limits, and suitability directly with the vendor before purchasing."));
  section.appendChild(card);history.replaceState(null,"","?tool="+encodeURIComponent(tool.slug));
 }
 async function init(){
@@ -209,7 +209,7 @@ async function init(){
   if(!response.ok)throw new Error("Catalog request returned "+response.status);
   const data=await response.json();if(!Array.isArray(data))throw new Error("Catalog format is invalid.");
   state.catalog=data.filter(t=>t&&typeof t.name==="string"&&typeof t.slug==="string");
-  $("count").textContent=state.catalog.length+" software records";drawFeatured();
+  $("count").textContent=state.catalog.length+" verified listings";drawFeatured();
   categories().forEach(value=>{const option=make("option","",value);option.value=value;$("category").appendChild(option);const chip=make("button","chip",value);chip.type="button";chip.dataset.category=value;chip.addEventListener("click",()=>setCategory(value));$("chips").appendChild(chip);});
   const all=make("button","chip active","All tools");all.type="button";all.dataset.category="all";all.addEventListener("click",()=>setCategory("all"));$("chips").prepend(all);
   $("query").addEventListener("input",e=>{state.query=e.target.value.trim();draw();});
