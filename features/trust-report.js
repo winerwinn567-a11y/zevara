@@ -30,7 +30,8 @@
   const opts=options||{},status=opts.status||"all",query=String(opts.query||"").trim().toLowerCase();
   return (Array.isArray(records)?records:[]).filter(record=>{
    const current=record&&record.verificationStatus||"unknown";
-   if(status!=="all"&&current!==status)return false;
+   if(status==="unknown"&&STATUSES.includes(current))return false;
+   if(status!=="all"&&status!=="unknown"&&current!==status)return false;
    if(!query)return true;
    return [record&&record.name,record&&record.slug,record&&(record.category||record.cat)].some(value=>String(value||"").toLowerCase().includes(query));
   });
