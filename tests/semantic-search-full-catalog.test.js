@@ -8,7 +8,7 @@ const { searchTools } = require('../ai-search/search-engine.js');
 test('semantic search ranks matches across the full catalog field vocabulary', () => {
   const catalog = [
     { id: 1, name: 'MailFlow', cat: 'Email Marketing Automation', bestFor: 'Automate email campaigns and newsletters', desc: 'Email marketing workflows' },
-    { id: 2, name: 'TaskBoard', cat: 'Project Management', bestFor: 'Manage tasks and projects', desc: 'Team planning' }
+    { id: 2, name: 'TaskBoard', cat: 'Project Management', bestFor: 'Manage tasks and projects', desc: 'Email team inbox' }
   ];
   const result = searchTools(catalog, 'automate email campaigns');
   assert.equal(result.results[0].name, 'MailFlow');
