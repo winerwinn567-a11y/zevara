@@ -17,8 +17,9 @@
   }
   function resolveOfficialWebsite(tool){
     if(!tool)return null;
-    const candidate=tool.officialWebsiteUrl||tool.officialUrl||tool.websiteUrl||
-      (tool.affiliate!==true?tool.affiliateUrl:null)||tool.featuresLink||tool.pricingLink||tool.pricingUrl;
+    // Only explicitly designated official-site fields are eligible.
+    // Affiliate, pricing, feature, and tracking URLs must never be substituted.
+    const candidate=tool.officialWebsiteUrl||tool.officialUrl||tool.websiteUrl;
     const safe=httpsUrl(candidate);
     if(!safe)return null;
     try{return new URL(safe).origin+"/";}catch(_){return null;}
