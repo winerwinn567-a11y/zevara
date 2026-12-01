@@ -498,6 +498,30 @@ const expectedBatch = [
   { name: "ProjectManager", slug: "projectmanager", url: "https://www.projectmanager.com/" },
   { name: "Zoho Projects", slug: "zoho-projects", url: "https://www.zoho.com/projects/" },
   { name: "Zoho Sprints", slug: "zoho-sprints", url: "https://www.zoho.com/sprints/" },
+  { name: "Zoho Inventory", slug: "zoho-inventory", url: "https://www.zoho.com/inventory/" },
+  { name: "Zoho Creator", slug: "zoho-creator", url: "https://www.zoho.com/creator/" },
+  { name: "Zoho Analytics", slug: "zoho-analytics", url: "https://www.zoho.com/analytics/" },
+  { name: "Zoho Campaigns", slug: "zoho-campaigns", url: "https://www.zoho.com/campaigns/" },
+  { name: "Zoho Social", slug: "zoho-social", url: "https://www.zoho.com/social/" },
+  { name: "Odoo", slug: "odoo", url: "https://www.odoo.com/" },
+  { name: "ERPNext", slug: "erpnext", url: "https://erpnext.com/" },
+  { name: "NetSuite", slug: "netsuite", url: "https://www.netsuite.com/" },
+  { name: "Microsoft Dynamics 365", slug: "microsoft-dynamics-365", url: "https://www.microsoft.com/en-us/dynamics-365" },
+  { name: "SAP S/4HANA Cloud", slug: "sap-s4hana-cloud", url: "https://www.sap.com/products/erp/s4hana.html" },
+  { name: "Acumatica", slug: "acumatica", url: "https://www.acumatica.com/" },
+  { name: "Cin7", slug: "cin7", url: "https://www.cin7.com/" },
+  { name: "Unleashed", slug: "unleashed", url: "https://www.unleashedsoftware.com/" },
+  { name: "Katana", slug: "katana", url: "https://katanamrp.com/" },
+  { name: "Fishbowl", slug: "fishbowl", url: "https://www.fishbowlinventory.com/" },
+  { name: "inFlow Inventory", slug: "inflow-inventory", url: "https://www.inflowinventory.com/" },
+  { name: "Sortly", slug: "sortly", url: "https://www.sortly.com/" },
+  { name: "Finale Inventory", slug: "finale-inventory", url: "https://www.finaleinventory.com/" },
+  { name: "Ordoro", slug: "ordoro", url: "https://www.ordoro.com/" },
+  { name: "Linnworks", slug: "linnworks", url: "https://www.linnworks.com/" },
+  { name: "Extensiv", slug: "extensiv", url: "https://www.extensiv.com/" },
+  { name: "ShipHero", slug: "shiphero", url: "https://www.shiphero.com/" },
+  { name: "ShipBob", slug: "shipbob", url: "https://www.shipbob.com/" },
+  { name: "ShipMonk", slug: "shipmonk", url: "https://www.shipmonk.com/" },
 ];
 
 test("December 2 catalog batch contains only new, uniquely identified software records", () => {
@@ -515,5 +539,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 546);
+  assert.equal(catalog.length, 570);
 });
