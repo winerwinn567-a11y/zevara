@@ -752,6 +752,31 @@ const expectedBatch = [
   { name: "Zoho Bookings", slug: "zoho-bookings", url: "https://www.zoho.com/bookings/" },
   { name: "Zoho Contracts", slug: "zoho-contracts", url: "https://www.zoho.com/contracts/" },
   { name: "Zoho Commerce", slug: "zoho-commerce", url: "https://www.zoho.com/commerce/" },
+  { name: "Coupa", slug: "coupa", url: "https://www.coupa.com/" },
+  { name: "Tipalti", slug: "tipalti", url: "https://tipalti.com/" },
+  { name: "Stampli", slug: "stampli", url: "https://www.stampli.com/" },
+  { name: "Procurify", slug: "procurify", url: "https://www.procurify.com/" },
+  { name: "Precoro", slug: "precoro", url: "https://precoro.com/" },
+  { name: "Order.co", slug: "order-co", url: "https://www.order.co/" },
+  { name: "Zip", slug: "zip", url: "https://zip.com/" },
+  { name: "Airbase", slug: "airbase", url: "https://www.airbase.com/" },
+  { name: "PayPal Business", slug: "paypal-business", url: "https://www.paypal.com/us/business" },
+  { name: "Braintree", slug: "braintree", url: "https://www.paypal.com/us/braintree" },
+  { name: "Authorize.Net", slug: "authorize-net", url: "https://www.authorize.net/" },
+  { name: "Checkout.com", slug: "checkout-com", url: "https://www.checkout.com/" },
+  { name: "Mollie", slug: "mollie", url: "https://www.mollie.com/" },
+  { name: "GoCardless", slug: "gocardless", url: "https://gocardless.com/" },
+  { name: "Worldpay", slug: "worldpay", url: "https://www.worldpay.com/" },
+  { name: "Nuvei", slug: "nuvei", url: "https://www.nuvei.com/" },
+  { name: "Klarna", slug: "klarna", url: "https://www.klarna.com/" },
+  { name: "Affirm", slug: "affirm", url: "https://www.affirm.com/" },
+  { name: "Afterpay", slug: "afterpay", url: "https://www.afterpay.com/" },
+  { name: "Sezzle", slug: "sezzle", url: "https://sezzle.com/" },
+  { name: "Payhawk", slug: "payhawk", url: "https://payhawk.com/" },
+  { name: "Spendesk", slug: "spendesk", url: "https://www.spendesk.com/" },
+  { name: "Pleo", slug: "pleo", url: "https://www.pleo.io/" },
+  { name: "PayEm", slug: "payem", url: "https://www.payem.co/" },
+  { name: "Mesh Payments", slug: "mesh-payments", url: "https://meshpayments.com/" },
 ];
 
 test("December 2 catalog batch contains only new, uniquely identified software records", () => {
@@ -769,5 +794,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 800);
+  assert.equal(catalog.length, 825);
 });
