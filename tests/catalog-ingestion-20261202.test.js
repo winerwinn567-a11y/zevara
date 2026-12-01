@@ -689,6 +689,30 @@ const expectedBatch = [
   { name: "DoorLoop", slug: "doorloop", url: "https://www.doorloop.com/" },
   { name: "Propertyware", slug: "propertyware", url: "https://www.propertyware.com/" },
   { name: "TenantCloud", slug: "tenantcloud", url: "https://www.tenantcloud.com/" },
+  { name: "Filevine", slug: "filevine", url: "https://www.filevine.com/" },
+  { name: "Smokeball", slug: "smokeball", url: "https://www.smokeball.com/" },
+  { name: "Lawmatics", slug: "lawmatics", url: "https://www.lawmatics.com/" },
+  { name: "Litify", slug: "litify", url: "https://www.litify.com/" },
+  { name: "Docketwise", slug: "docketwise", url: "https://www.docketwise.com/" },
+  { name: "Actionstep", slug: "actionstep", url: "https://www.actionstep.com/" },
+  { name: "LEAP Legal Software", slug: "leap-legal-software", url: "https://www.leaplegalsoftware.com/us/" },
+  { name: "Rocket Matter", slug: "rocket-matter", url: "https://www.rocketmatter.com/" },
+  { name: "CosmoLex", slug: "cosmolex", url: "https://www.cosmolex.com/" },
+  { name: "CARET Legal", slug: "caret-legal", url: "https://www.caretlegal.com/" },
+  { name: "Relativity", slug: "relativity", url: "https://www.relativity.com/" },
+  { name: "Everlaw", slug: "everlaw", url: "https://www.everlaw.com/" },
+  { name: "DISCO", slug: "disco", url: "https://csdisco.com/" },
+  { name: "Logikcull", slug: "logikcull", url: "https://www.logikcull.com/" },
+  { name: "Exterro", slug: "exterro", url: "https://www.exterro.com/" },
+  { name: "Reveal", slug: "reveal", url: "https://www.revealdata.com/" },
+  { name: "Westlaw", slug: "westlaw", url: "https://legal.thomsonreuters.com/en/westlaw" },
+  { name: "vLex", slug: "vlex", url: "https://vlex.com/" },
+  { name: "Zywave", slug: "zywave", url: "https://www.zywave.com/" },
+  { name: "Applied Systems", slug: "applied-systems", url: "https://www1.appliedsystems.com/en-us/" },
+  { name: "Vertafore", slug: "vertafore", url: "https://www.vertafore.com/" },
+  { name: "Guidewire", slug: "guidewire", url: "https://www.guidewire.com/" },
+  { name: "EZLynx", slug: "ezlynx", url: "https://www.ezlynx.com/" },
+  { name: "Indio", slug: "indio", url: "https://www.useindio.com/" },
 ];
 
 test("December 2 catalog batch contains only new, uniquely identified software records", () => {
@@ -706,5 +730,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 737);
+  assert.equal(catalog.length, 761);
 });
