@@ -37,12 +37,12 @@ header{background:rgba(250,253,255,.76);border-bottom-color:rgba(190,205,230,.55
 .notice,.detailcard,.info{background:rgba(255,255,255,.66);border-color:rgba(190,207,231,.58);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 .vendorlinks a{background:rgba(225,235,255,.8);color:#7188c3}
 .vendorlinks a.secondary{background:rgba(225,243,246,.82);color:#6c9ca8}
-.snowfall{position:fixed;inset:-18vh 0 0;z-index:0;pointer-events:none;overflow:hidden;opacity:.42}
-.snowfall:before,.snowfall:after{content:"";position:absolute;inset:-30% 0 0;background-image:radial-gradient(2px 2px at 18px 35px,rgba(255,255,255,.98) 55%,transparent 70%),radial-gradient(2px 2px at 118px 145px,rgba(177,203,235,.72) 55%,transparent 70%),radial-gradient(1.5px 1.5px at 238px 82px,rgba(255,255,255,.95) 55%,transparent 70%),radial-gradient(2px 2px at 318px 225px,rgba(196,190,235,.62) 55%,transparent 70%);background-size:360px 280px;animation:softSnow 34s linear infinite}
-.snowfall:after{opacity:.48;background-size:510px 390px;background-position:90px 60px;animation-duration:52s;animation-direction:reverse}
-header,main,footer{position:relative;z-index:1}
-@keyframes softSnow{from{transform:translate3d(0,-5%,0)}to{transform:translate3d(24px,18%,0)}}
-@media(prefers-reduced-motion:reduce){.snowfall:before,.snowfall:after{animation:none}.tool{transition:none}}
+/* Visible, gentle snowfall layer. It sits above the page but never blocks taps. */
+.snowfall{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden;opacity:.82}
+.snowfall:before,.snowfall:after{content:"❄";position:absolute;top:-12vh;left:4vw;color:rgba(151,181,222,.72);font-size:19px;line-height:1;text-shadow:12vw 13vh 0 rgba(255,255,255,.96),25vw 34vh 0 rgba(164,190,225,.82),39vw 9vh 0 rgba(255,255,255,.95),52vw 48vh 0 rgba(179,177,220,.75),67vw 18vh 0 rgba(255,255,255,.98),79vw 59vh 0 rgba(163,194,225,.78),91vw 31vh 0 rgba(255,255,255,.96),7vw 73vh 0 rgba(182,198,231,.8),32vw 86vh 0 rgba(255,255,255,.95),58vw 78vh 0 rgba(173,197,230,.8),84vw 92vh 0 rgba(255,255,255,.95);animation:snowfallDrift 17s linear infinite;will-change:transform}
+.snowfall:after{left:15vw;top:-18vh;font-size:12px;opacity:.72;text-shadow:17vw 21vh 0 rgba(255,255,255,.98),33vw 5vh 0 rgba(173,199,230,.9),48vw 39vh 0 rgba(255,255,255,.98),63vw 12vh 0 rgba(190,185,225,.82),76vw 46vh 0 rgba(255,255,255,.98),88vw 68vh 0 rgba(175,202,230,.9),5vw 56vh 0 rgba(255,255,255,.98),41vw 75vh 0 rgba(177,198,228,.9);animation-duration:25s;animation-direction:reverse}
+@keyframes snowfallDrift{from{transform:translate3d(-1vw,-4vh,0) rotate(0deg)}to{transform:translate3d(5vw,112vh,0) rotate(24deg)}}
+@media(prefers-reduced-motion:reduce){.snowfall:before,.snowfall:after{animation:none;top:12vh}.tool{transition:none}}
 
 </style>
 </head>
