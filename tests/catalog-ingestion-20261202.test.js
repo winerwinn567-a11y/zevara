@@ -639,6 +639,31 @@ const expectedBatch = [
   { name: "LinkedIn Learning", slug: "linkedin-learning", url: "https://business.linkedin.com/learn" },
   { name: "Degreed", slug: "degreed", url: "https://degreed.com/" },
   { name: "Google Classroom", slug: "google-classroom", url: "https://edu.google.com/workspace-for-education/products/classroom/" },
+  { name: "athenahealth", slug: "athenahealth", url: "https://www.athenahealth.com/" },
+  { name: "eClinicalWorks", slug: "eclinicalworks", url: "https://www.eclinicalworks.com/" },
+  { name: "DrChrono", slug: "drchrono", url: "https://www.drchrono.com/" },
+  { name: "SimplePractice", slug: "simplepractice", url: "https://www.simplepractice.com/" },
+  { name: "TherapyNotes", slug: "therapynotes", url: "https://www.therapynotes.com/" },
+  { name: "Practice Better", slug: "practice-better", url: "https://practicebetter.io/" },
+  { name: "Tebra", slug: "tebra", url: "https://www.tebra.com/" },
+  { name: "AdvancedMD", slug: "advancedmd", url: "https://www.advancedmd.com/" },
+  { name: "ModMed", slug: "modmed", url: "https://www.modmed.com/" },
+  { name: "Dentrix", slug: "dentrix", url: "https://www.dentrix.com/" },
+  { name: "Open Dental", slug: "open-dental", url: "https://www.opendental.com/" },
+  { name: "NexHealth", slug: "nexhealth", url: "https://www.nexhealth.com/" },
+  { name: "Weave", slug: "weave", url: "https://www.getweave.com/" },
+  { name: "Solutionreach", slug: "solutionreach", url: "https://www.solutionreach.com/" },
+  { name: "Phreesia", slug: "phreesia", url: "https://www.phreesia.com/" },
+  { name: "RXNT", slug: "rxnt", url: "https://www.rxnt.com/" },
+  { name: "Elation Health", slug: "elation-health", url: "https://www.elationhealth.com/" },
+  { name: "Practice Fusion", slug: "practice-fusion", url: "https://www.practicefusion.com/" },
+  { name: "Healthie", slug: "healthie", url: "https://www.gethealthie.com/" },
+  { name: "IntakeQ", slug: "intakeq", url: "https://intakeq.com/" },
+  { name: "DrFirst", slug: "drfirst", url: "https://drfirst.com/" },
+  { name: "Doxy.me", slug: "doxy-me", url: "https://doxy.me/en/" },
+  { name: "OhMD", slug: "ohmd", url: "https://www.ohmd.com/" },
+  { name: "Abridge", slug: "abridge", url: "https://www.abridge.com/" },
+  { name: "Suki", slug: "suki", url: "https://www.suki.ai/" },
 ];
 
 test("December 2 catalog batch contains only new, uniquely identified software records", () => {
@@ -656,5 +681,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 687);
+  assert.equal(catalog.length, 712);
 });
