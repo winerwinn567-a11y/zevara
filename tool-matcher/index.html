@@ -86,7 +86,7 @@
           <section class="question" data-question="2">
             <h3>What feels comfortable for your budget?</h3><p class="hint">We use the price fields in our current catalog as a first-pass filter. Always confirm live pricing with the vendor.</p>
             <div class="option-grid">
-              <button class="option" data-value="free"><span class="option-icon">＄</span><span><strong>Free only</strong><small>No paid plan in the shortlist</small></span><i class="radio"></i></button>
+              <button class="option" data-value="free"><span class="option-icon">＄</span><span><strong>Free plan available</strong><small>Only tools with a free-tier flag in the catalog</small></span><i class="radio"></i></button>
               <button class="option" data-value="under25"><span class="option-icon">◌</span><span><strong>Under $25 / month</strong><small>Keep recurring costs lean</small></span><i class="radio"></i></button>
               <button class="option" data-value="under50"><span class="option-icon">◍</span><span><strong>Under $50 / month</strong><small>Room for more capability</small></span><i class="radio"></i></button>
               <button class="option" data-value="under100"><span class="option-icon">◉</span><span><strong>Under $100 / month</strong><small>Invest in a stronger workflow</small></span><i class="radio"></i></button>
@@ -138,7 +138,7 @@
   <script>
     (function () {
       "use strict";
-      const state = { step: 0, answers: { need: "", team: "", budget: "", skill: "", priority: "", mustHave: "" }, catalog: [] };
+      const state = { step: 0, answers: { need: "", team: "", budget: "", skill: "", priority: "", mustHave: "" }, catalog: [], catalogReady: false };
       const questions = Array.from(document.querySelectorAll(".question"));
       const title = document.getElementById("workspace-title");
       const stepCount = document.getElementById("step-count");
@@ -150,7 +150,7 @@
       const answerLabels = {
         need: { "Email Marketing":"Email & marketing", "CRM":"Customer relationships", "Project Management":"Projects & operations", "Design":"Design & creative", "Ecommerce":"Online selling", "AI Tools":"AI & productivity" },
         team: { solo:"Just me", small:"Small team · 2–10", medium:"Growing team · 11–50", large:"Large organisation · 50+" },
-        budget: { free:"Free only", under25:"Under $25 / month", under50:"Under $50 / month", under100:"Under $100 / month", any:"Flexible" },
+        budget: { free:"Free plan available", under25:"Under $25 / month", under50:"Under $50 / month", under100:"Under $100 / month", any:"Flexible" },
         skill: { beginner:"Keep it simple", intermediate:"A little flexibility", expert:"Advanced capability", any:"No preference" },
         priority: { value:"Best value", power:"Maximum capability", integrations:"Connected ecosystem", simplicity:"Ease of use", balanced:"Balanced overall fit" },
         mustHave: { automation:"Automation", api:"Integrations / API", collaboration:"Team collaboration", mobile:"Mobile access", none:"No single must-have" }
@@ -163,7 +163,7 @@
         progress.style.width = ((state.step + 1) / 6 * 100) + "%";
         back.disabled = state.step === 0;
         next.textContent = state.step === 5 ? "Build my shortlist ✧" : "Continue →";
-        next.disabled = !state.answers[keys[state.step]];
+        next.disabled = !state.catalogReady || !state.answers[keys[state.step]];
         document.querySelectorAll(".step-link").forEach((item, i) => {
           item.classList.toggle("active", i === state.step);
           item.classList.toggle("done", i < state.step);
@@ -175,7 +175,7 @@
           if (!option) return;
           question.querySelectorAll(".option").forEach(item => item.classList.toggle("selected", item === option));
           state.answers[keys[index]] = option.dataset.value;
-          next.disabled = false;
+          next.disabled = !state.catalogReady;
         });
       });
       next.addEventListener("click", () => {
@@ -228,9 +228,9 @@
       }
       fetch("/tool-matcher/catalog.json", { headers: { Accept: "application/json" } })
         .then(response => { if (!response.ok) throw new Error("Catalog unavailable"); return response.json(); })
-        .then(data => { state.catalog = Array.isArray(data) ? data : []; renderStep(); })
+        .then(data => { state.catalog = Array.isArray(data) ? data : []; state.catalogReady = true; renderStep(); })
         .catch(() => {
-          document.querySelector(".privacy-note").textContent = "Catalog could not load. Please refresh and try again.";
+          state.catalogReady = false;\n          document.querySelector(".privacy-note").textContent = "Catalog could not load. Please refresh and try again.";
           next.disabled = true;
         });
       renderStep();
