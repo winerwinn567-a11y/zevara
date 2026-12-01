@@ -4076,8 +4076,13 @@ document.addEventListener('DOMContentLoaded', function(){
     var price=t.priceFree?(t.price>0?'Legacy free tier – from $'+t.price+'/mo':'Legacy free tier'):'Legacy price – $'+t.price+'/mo';
     var li=function(a){return (a||[]).slice(0,2).map(function(x){return '<div style="font-size:12px;color:#4b5563;">• '+esc(x)+'</div>';}).join('');};
     var src=[link(t.g2Link,'G2'),link(t.capterraLink,'Capterra'),link(t.pricingLink,'Pricing')].filter(Boolean).join(' · ');
-    var cta=aff?'<a href="'+esc(t.affiliateUrl)+'" target="_blank" rel="nofollow sponsored noopener" style="background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;padding:8px 14px;border-radius:10px;font-size:12px;font-weight:700;text-decoration:none;">Try Free [Ad] →</a>'
-      :'<a href="'+esc(t.affiliateUrl)+'" target="_blank" rel="nofollow noopener noreferrer" style="background:#f5f3ff;color:#7c3aed;padding:8px 14px;border-radius:10px;font-size:12px;font-weight:700;text-decoration:none;border:1px solid #7c3aed;">Learn More →</a>';
+    var officialUrl=[t.officialWebsiteUrl,t.officialUrl,t.websiteUrl].filter(function(u){return typeof u==='string'&&/^https:\/\/[^\s"'<>]+$/i.test(u)&&u!==t.affiliateUrl&&u!==t.pricingLink&&u!==t.featuresLink;})[0];
+    var officialCta=officialUrl
+      ?'<a href="'+esc(officialUrl)+'" target="_blank" rel="noopener noreferrer" style="background:#f5f3ff;color:#7c3aed;padding:8px 14px;border-radius:10px;font-size:12px;font-weight:700;text-decoration:none;border:1px solid #7c3aed;">Visit Official Website ↗</a>'
+      :'<span aria-disabled="true" title="An official website URL has not been verified for this listing" style="background:#f8fafc;color:#64748b;padding:8px 14px;border-radius:10px;font-size:12px;font-weight:700;border:1px solid #e2e8f0;">Official website unavailable</span>';
+    var affiliateCta=aff&&typeof t.affiliateUrl==='string'&&/^https:\/\/[^\s"'<>]+$/i.test(t.affiliateUrl)
+      ?'<a href="'+esc(t.affiliateUrl)+'" target="_blank" rel="nofollow sponsored noopener noreferrer" style="background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;padding:8px 14px;border-radius:10px;font-size:12px;font-weight:700;text-decoration:none;">Try Free [Ad] →</a>'
+      :'';
     return '<div class="tool-card" data-category="'+esc(bucket(t))+'" style="background:#fff;border:'+(aff?'2px solid #7c3aed':'1px solid #e5e7eb')+';border-radius:20px;overflow:hidden;">'
      +'<div style="background:#f9f8ff;padding:16px;display:flex;justify-content:space-between;align-items:center;"><div style="display:flex;align-items:center;gap:10px;">'
      +'<div style="position:relative;width:44px;height:44px;background:'+col+';border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:18px;overflow:hidden;">'+esc(t.name.charAt(0))+(VENDOR_DOMAINS[t.slug]?'<img src="https://logo.clearbit.com/'+VENDOR_DOMAINS[t.slug]+'" alt="" width="36" height="36" loading="lazy" style="position:absolute;top:4px;left:4px;width:36px;height:36px;object-fit:contain;background:#fff;border-radius:8px;" onerror="this.onerror=null;this.remove();">':'')+'</div>'
@@ -4087,7 +4092,7 @@ document.addEventListener('DOMContentLoaded', function(){
      +'<div style="font-size:11px;color:#7c3aed;font-weight:700;margin-bottom:10px;">Best for: '+esc(t.bestFor)+' · BENITEZH Score '+esc(Number(t.zevaraScore)>0?t.zevaraScore+'/100':'Not rated')+'</div>'
      +'<div style="margin-bottom:8px;"><div style="font-size:11px;font-weight:700;color:#16a34a;margin-bottom:4px;">✅ PROS</div>'+li(t.pros)+'</div>'
      +'<div style="margin-bottom:12px;"><div style="font-size:11px;font-weight:700;color:#ef4444;margin-bottom:4px;">❌ CONS</div>'+li(t.cons)+'</div>'
-     +'<div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid #f3f4f6;"><div style="font-size:14px;font-weight:800;color:#1e1b4b;">'+esc(price)+'</div>'+cta+'</div>'
+     +'<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-top:12px;border-top:1px solid #f3f4f6;"><div style="font-size:14px;font-weight:800;color:#1e1b4b;">'+esc(price)+'</div><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">'+officialCta+affiliateCta+'</div></div>'
      +(src?'<div style="font-size:11px;color:#9ca3af;margin-top:8px;text-align:center;">Sources: '+src+'</div>':'')
      +'<div style="font-size:10px;color:#9ca3af;margin-top:6px;text-align:center;">'+(aff?'Affiliate link — we earn commission at no extra cost to you':'No affiliate relationship — editorial listing')+'</div></div></div>';
   }
