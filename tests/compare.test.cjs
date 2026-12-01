@@ -32,13 +32,13 @@ test("Compare Tools does not reuse the Browse Tools snowfall visual", () => {
 });
 
 test("comparison engine rejects comparing a product with itself", () => {
-  assert.throws(() => engine.compareCatalogTools("activecampaign", "activecampaign", catalog), /different software products/i);
+  assert.throws(() => engine.compareCatalogTools("claude", "claude", catalog), /different software products/i);
 });
 
 test("comparison engine returns two distinct products and transparent catalog-only rows", () => {
-  const result = engine.compareCatalogTools("activecampaign", "mailchimp", catalog);
-  assert.equal(result.first.slug, "activecampaign");
-  assert.equal(result.second.slug, "mailchimp");
+  const result = engine.compareCatalogTools("claude", "perplexity", catalog);
+  assert.equal(result.first.slug, "claude");
+  assert.equal(result.second.slug, "perplexity");
   assert.ok(result.rows.length >= 5);
   assert.equal(result.sources.length, 0);
   assert.ok(result.rows.some(row => /not independently verified/i.test(row.label)));
@@ -62,4 +62,12 @@ test("analytics does not invent a currency for raw catalog price values", () => 
   const html = fs.readFileSync(path.join(__dirname, "../compare/index.html"), "utf8");
   assert.match(html, /function price\(item\).*?esc\(item\.price\)/s);
   assert.match(html, /confirm current billing, currency, tiers and terms/i);
+});
+
+test("Compare Tools uses the same newly curated catalog as Browse Tools", () => {
+  assert.ok(catalog.length >= 8);
+  assert.ok(catalog.some(item => item.slug === "claude"));
+  assert.ok(catalog.some(item => item.slug === "perplexity"));
+  assert.ok(catalog.every(item => item.verificationStatus === "official-source-checked"));
+  assert.ok(catalog.every(item => item.name !== "ActiveCampaign" && item.name !== "Mailchimp"));
 });
