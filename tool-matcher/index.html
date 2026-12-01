@@ -230,7 +230,8 @@
         .then(response => { if (!response.ok) throw new Error("Catalog unavailable"); return response.json(); })
         .then(data => { state.catalog = Array.isArray(data) ? data : []; state.catalogReady = true; renderStep(); })
         .catch(() => {
-          state.catalogReady = false;\n          document.querySelector(".privacy-note").textContent = "Catalog could not load. Please refresh and try again.";
+          state.catalogReady = false;
+          document.querySelector(".privacy-note").textContent = "Catalog could not load. Please refresh and try again.";
           next.disabled = true;
         });
       renderStep();
