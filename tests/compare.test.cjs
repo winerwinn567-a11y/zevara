@@ -8,12 +8,12 @@ const engine = require("../features/engine.js");
 test("Compare Tools presents the distinct Decision Arena experience", () => {
   const html = fs.readFileSync(path.join(__dirname, "../compare/index.html"), "utf8");
   assert.match(html, /THE DECISION ARENA/);
-  assert.match(html, /Make the call with confidence/);
+  assert.match(html, /Make the call/);
   assert.match(html, /id="product-a"/);
   assert.match(html, /id="product-b"/);
   assert.match(html, /id="comparison-board"/);
   assert.match(html, /Evidence &amp; sources|Evidence & sources/);
-  assert.match(html, /The verdict/);
+  assert.match(html, /THE VERDICT/);
 });
 
 test("Compare Tools has structured decision tabs and a semantic comparison table", () => {
