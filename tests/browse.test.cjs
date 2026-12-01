@@ -46,7 +46,7 @@ test("Browse Tools renders vendor favicon logos with an accessible monogram fall
 test("Browse Tools prefers recognizable brand-colour SVG marks and safely falls back to vendor favicons", () => {
   const fs = require("node:fs");
   const html = fs.readFileSync(require("node:path").join(__dirname, "../browse/index.html"), "utf8");
-  assert.match(html, /cdn\\.simpleicons\\.org/);
+  assert.match(html, /cdn\.simpleicons\.org/);
   assert.match(html, /SIMPLE_ICON_SLUGS/);
   assert.match(html, /brand-favicon/);
   assert.match(html, /logo-fallback/);
