@@ -39,8 +39,8 @@ test("budget fallback is explicit when no catalog tool fits", () => {
 });
 
 test("catalog is non-empty and has named tools with source URLs", () => {
-  assert.ok(Array.isArray(catalog) && catalog.length >= 10);
-  assert.ok(catalog.every(tool => tool.name && tool.cat && tool.affiliateUrl));
+  assert.ok(Array.isArray(catalog) && catalog.length >= 8);
+  assert.ok(catalog.every(tool => tool.name && tool.cat && tool.officialUrl && tool.verificationStatus === "official-source-checked"));
 });
 
 test("Match Studio page exposes an accessible guided flow and transparent methodology", () => {
@@ -51,4 +51,13 @@ test("Match Studio page exposes an accessible guided flow and transparent method
   assert.match(page, /Affiliate status does not affect ranking/i);
   assert.match(page, /Not an AI-generated verdict|catalog-based matching/i);
   assert.match(page, /prefers-reduced-motion/);
+});
+
+test("unknown vendor pricing is not treated as free or as a confirmed budget fit", () => {
+  const unknown = [{ id: "claude", name: "Claude", cat: "AI Assistants", bestFor: "writing and research", desc: "AI assistant" }];
+  const result = engine.rankTools(unknown, { need: "AI Assistants", team: "any", budget: "free", skill: "any", priority: "balanced", mustHave: "none" });
+  assert.equal(result.matches.length, 1);
+  assert.equal(result.budgetFallback, false);
+  assert.ok(result.matches[0].cautions.some(text => /pricing is not verified/i.test(text)));
+  assert.ok(!result.matches[0].reasons.some(text => /fits the budget/i.test(text)));
 });
