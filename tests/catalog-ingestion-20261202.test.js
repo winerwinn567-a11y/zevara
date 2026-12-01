@@ -890,6 +890,15 @@ const expectedBatch = [
   { name: "Trinka", slug: "trinka", url: "https://www.trinka.ai/" },
   { name: "Jenni", slug: "jenni", url: "https://jenni.ai/" },
   { name: "Sciwheel", slug: "sciwheel", url: "https://sciwheel.com/" },
+  { name: "Microsoft Loop", slug: "microsoft-loop", url: "https://loop.cloud.microsoft/" },
+  { name: "Dropbox Paper", slug: "dropbox-paper", url: "https://www.dropbox.com/paper" },
+  { name: "ONLYOFFICE", slug: "onlyoffice", url: "https://www.onlyoffice.com/" },
+  { name: "Collabora Online", slug: "collabora-online", url: "https://www.collaboraonline.com/" },
+  { name: "Nextcloud Office", slug: "nextcloud-office", url: "https://nextcloud.com/office/" },
+  { name: "CryptPad", slug: "cryptpad", url: "https://cryptpad.org/" },
+  { name: "Proton Drive", slug: "proton-drive", url: "https://proton.me/drive" },
+  { name: "Box", slug: "box", url: "https://www.box.com/" },
+  { name: "Google Workspace", slug: "google-workspace", url: "https://workspace.google.com/" },
   { name: "Zoho Bookings", slug: "zoho-bookings", url: "https://www.zoho.com/bookings/" },
   { name: "Zoho Contracts", slug: "zoho-contracts", url: "https://www.zoho.com/contracts/" },
   { name: "Zoho Commerce", slug: "zoho-commerce", url: "https://www.zoho.com/commerce/" },
@@ -960,5 +969,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 991);
+  assert.equal(catalog.length, 1000);
 });
