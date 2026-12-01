@@ -26,3 +26,19 @@ test("Browse Tools renders visible snow crystals above the page without blocking
   assert.match(html, /\.snowfall:before,.snowfall:after\{content:"❄"/);
   assert.match(html, /@keyframes snowfallDrift/);
 });
+test("Browse Tools uses a premium discovery layout with featured tools and a responsive filter rail", () => {
+  const fs = require("node:fs");
+  const html = fs.readFileSync(require("node:path").join(__dirname, "../browse/index.html"), "utf8");
+  assert.match(html, /class=["']discovery-layout["']/);
+  assert.match(html, /class=["']filter-rail["']/);
+  assert.match(html, /id=["']featured-tools["']/);
+  assert.match(html, /class=["']results-panel["']/);
+});
+
+test("Browse Tools renders vendor favicon logos with an accessible monogram fallback", () => {
+  const fs = require("node:fs");
+  const html = fs.readFileSync(require("node:path").join(__dirname, "../browse/index.html"), "utf8");
+  assert.match(html, /google\.com\/s2\/favicons/);
+  assert.match(html, /brand-logo/);
+  assert.match(html, /logo-fallback/);
+});
