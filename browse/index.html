@@ -126,7 +126,52 @@ const state={catalog:[],category:"all",query:"",sort:"relevance"};
 const palette=["#7c9bd8","#8a83d3","#69aebc","#d39c83","#8aaf9c","#a18dc9"];
 function safeUrl(value){try{const url=new URL(value);return url.protocol==="https:"?url.href:null;}catch(_){return null;}}
 function brandDomain(tool){for(const candidate of [tool.featuresLink,tool.pricingLink,tool.affiliateUrl]){const valid=safeUrl(candidate);if(valid){const host=new URL(valid).hostname.replace(/^www\./,"");if(!/(g2\.com|capterra\.com|google\.com)$/.test(host))return host;}}return null;}
-function makeBrandLogo(tool){const fallback=make("span","logo-fallback",String(tool.name||"?").trim().charAt(0).toUpperCase());fallback.setAttribute("aria-label",tool.name+" logo placeholder");const domain=brandDomain(tool);if(!domain)return fallback;const img=document.createElement("img");img.className="brand-logo";img.alt=tool.name+" logo";img.loading="lazy";img.decoding="async";img.src="https://www.google.com/s2/favicons?domain="+encodeURIComponent(domain)+"&sz=128";img.addEventListener("error",()=>{img.replaceWith(fallback);},{once:true});return img;}
+const SIMPLE_ICON_SLUGS={
+ activecampaign:"activecampaign",mailchimp:"mailchimp",brevo:"brevo",convertkit:"kit",klaviyo:"klaviyo",
+ hubspot:"hubspot",pipedrive:"pipedrive", "zoho-crm":"zoho",notion:"notion",monday:"monday",
+ asana:"asana",clickup:"clickup",figma:"figma",canva:"canva",quickbooks:"quickbooks",xero:"xero",
+ wave:"wave",slack:"slack",shopify:"shopify",woocommerce:"woocommerce",chatgpt:"openai",
+ grammarly:"grammarly","google-analytics":"googleanalytics",hotjar:"hotjar",gusto:"gusto",
+ docusign:"docusign",pandadoc:"pandadoc",zendesk:"zendesk",freshdesk:"freshdesk",calendly:"calendly",
+ loom:"loom",semrush:"semrush",ahrefs:"ahrefs",zapier:"zapier",make:"make",buffer:"buffer",
+ vercel:"vercel",dropbox:"dropbox","1password":"1password",bitwarden:"bitwarden",typeform:"typeform",
+ zoom:"zoom",airtable:"airtable",webflow:"webflow",stripe:"stripe",jasper:"jasper",
+ intercom:"intercom",crisp:"crisp",nordvpn:"nordvpn",gmail:"gmail","systeme-io":"systemeio"
+};
+function makeBrandLogo(tool){
+ const fallback=make("span","logo-fallback",String(tool.name||"?").trim().charAt(0).toUpperCase());
+ fallback.setAttribute("aria-label",tool.name+" logo placeholder");
+ const domain=brandDomain(tool);
+ const slug=SIMPLE_ICON_SLUGS[tool.slug];
+ const icon=document.createElement("img");
+ icon.className="brand-logo";
+ icon.alt=tool.name+" brand mark";
+ icon.loading="lazy";
+ icon.decoding="async";
+ if(slug){
+  icon.src="https://cdn.simpleicons.org/"+encodeURIComponent(slug)+"?viewbox=auto";
+  icon.addEventListener("error",()=>{
+   if(domain){
+    const favicon=document.createElement("img");
+    favicon.className="brand-logo brand-favicon";
+    favicon.alt=tool.name+" website icon";
+    favicon.loading="lazy";favicon.decoding="async";
+    favicon.src="https://www.google.com/s2/favicons?domain="+encodeURIComponent(domain)+"&sz=128";
+    favicon.addEventListener("error",()=>favicon.replaceWith(fallback),{once:true});
+    icon.replaceWith(favicon);
+   }else icon.replaceWith(fallback);
+  },{once:true});
+  return icon;
+ }
+ if(domain){
+  icon.classList.add("brand-favicon");
+  icon.alt=tool.name+" website icon";
+  icon.src="https://www.google.com/s2/favicons?domain="+encodeURIComponent(domain)+"&sz=128";
+  icon.addEventListener("error",()=>icon.replaceWith(fallback),{once:true});
+  return icon;
+ }
+ return fallback;
+}
 function drawFeatured(){const host=$("featured-tools");host.replaceChildren();state.catalog.slice(0,3).forEach(tool=>{const a=make("a","featured-card");a.href="?tool="+encodeURIComponent(tool.slug);a.append(make("span","featured-meta","FEATURED DISCOVERY · "+(tool.cat||tool.category||"SOFTWARE")),makeBrandLogo(tool),make("strong","",tool.name),make("span","",tool.bestFor||"Explore product details →"));host.appendChild(a);});}
 function make(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
 function categories(){return [...new Set(state.catalog.map(t=>t.cat||t.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b));}
