@@ -25,3 +25,14 @@ test("mobile navigation keeps all primary destinations available", () => {
   }
   assert.match(html, /\.navlinks\.is-open\s*\{/);
 });
+
+test("Browse Tools uses the official website URL separately from pricing and affiliate URLs", () => {
+  assert.match(html, /safeUrl\(tool\.officialWebsiteUrl\)/);
+  assert.match(html, /safeUrl\(tool\.pricingUrl\)/);
+  assert.match(html, /\/vendors\/\?vendor=/);
+  assert.doesNotMatch(html, /safeUrl\(tool\.featuresLink\s*\|\|\s*tool\.affiliateUrl\)/);
+});
+test("product detail exposes the recorded verification status and sources", () => {
+  assert.match(html, /tool\.verificationStatus/);
+  assert.match(html, /tool\.sources/);
+});
