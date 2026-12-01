@@ -572,6 +572,31 @@ const expectedBatch = [
   { name: "SuiteCRM", slug: "suitecrm", url: "https://suitecrm.com/" },
   { name: "SAP Sales Cloud", slug: "sap-sales-cloud", url: "https://www.sap.com/products/crm.html" },
   { name: "Oracle CX", slug: "oracle-cx", url: "https://www.oracle.com/cx/" },
+  { name: "SentinelOne", slug: "sentinelone", url: "https://www.sentinelone.com/" },
+  { name: "Cortex Cloud", slug: "cortex-cloud", url: "https://www.paloaltonetworks.com/prisma/cloud" },
+  { name: "Fortinet", slug: "fortinet", url: "https://www.fortinet.com/" },
+  { name: "Sophos", slug: "sophos", url: "https://www.sophos.com/" },
+  { name: "ESET", slug: "eset", url: "https://www.eset.com/us/" },
+  { name: "Malwarebytes", slug: "malwarebytes", url: "https://www.malwarebytes.com/" },
+  { name: "Bitdefender", slug: "bitdefender", url: "https://www.bitdefender.com/" },
+  { name: "Trend Micro", slug: "trend-micro", url: "https://www.trendmicro.com/" },
+  { name: "Zscaler", slug: "zscaler", url: "https://www.zscaler.com/" },
+  { name: "Netskope", slug: "netskope", url: "https://www.netskope.com/" },
+  { name: "Proofpoint", slug: "proofpoint", url: "https://www.proofpoint.com/us" },
+  { name: "Mimecast", slug: "mimecast", url: "https://www.mimecast.com/" },
+  { name: "Abnormal AI", slug: "abnormal-ai", url: "https://abnormal.ai/" },
+  { name: "Darktrace", slug: "darktrace", url: "https://www.darktrace.com/" },
+  { name: "Arctic Wolf", slug: "arctic-wolf", url: "https://arcticwolf.com/" },
+  { name: "Rapid7", slug: "rapid7", url: "https://www.rapid7.com/" },
+  { name: "Tenable", slug: "tenable", url: "https://www.tenable.com/" },
+  { name: "Qualys", slug: "qualys", url: "https://www.qualys.com/" },
+  { name: "Orca Security", slug: "orca-security", url: "https://orca.security/" },
+  { name: "Sysdig", slug: "sysdig", url: "https://sysdig.com/" },
+  { name: "Aqua Security", slug: "aqua-security", url: "https://www.aquasec.com/" },
+  { name: "Tailscale", slug: "tailscale", url: "https://tailscale.com/" },
+  { name: "Twingate", slug: "twingate", url: "https://www.twingate.com/" },
+  { name: "NordLayer", slug: "nordlayer", url: "https://nordlayer.com/" },
+  { name: "Cisco Security", slug: "cisco-security", url: "https://www.cisco.com/site/us/en/products/security/index.html" },
 ];
 
 test("December 2 catalog batch contains only new, uniquely identified software records", () => {
@@ -589,5 +614,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 620);
+  assert.equal(catalog.length, 645);
 });
