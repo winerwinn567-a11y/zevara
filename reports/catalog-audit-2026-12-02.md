@@ -1,7 +1,7 @@
 # BENITEZH catalog integrity audit — 2026-12-02
 
 ## Scope
-Read-only audit of the 51 records on `main` before the current catalog-growth pull request. The six-record additions in the open PR are separate and remain in review.
+Read-only audit of the 51 records on `main` before the current catalog-growth pull request. The 20 additions in the open PR are separate and remain in review.
 
 ## Findings
 - Legacy catalog records inspected: **51**.
@@ -24,7 +24,7 @@ Read-only audit of the 51 records on `main` before the current catalog-growth pu
 7. Do not publish unverified prices, ratings, BENITEZH scores, testimonials, or unsupported comparisons.
 
 ## Current batch on PR #62
-The PR branch contains 63 catalog entries: the original 51 plus 12 additional software products. The 12 additions remain `needs_review`; no pricing or score claims are populated. They are not public until merged and deployed successfully.
+The PR branch contains 71 catalog entries: the original 51 plus 20 additional software products. The 20 additions remain `needs_review`; no pricing, ratings, or BENITEZH score claims are populated. Official product pages are recorded as candidate identity sources, but these entries are not fully verified for pricing, regional availability, or all feature claims. They are not public until merged and deployed successfully.
 
 ## Guardrails
 No changes were made to the homepage, chatbot, newsletter, legacy content, or article automation.
