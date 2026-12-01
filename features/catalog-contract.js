@@ -36,8 +36,11 @@ function resolveOfficialUrl(legacyRecord) {
   if (!legacyRecord) return null;
   // Only explicitly designated official website fields are authoritative.
   // Affiliate, pricing, and feature URLs must never be promoted to the vendor homepage.
-  const candidate = legacyRecord.officialWebsiteUrl || legacyRecord.officialUrl || legacyRecord.websiteUrl || null;
-  if (!isHttpsUrl(candidate)) return null;
+  const excluded = [legacyRecord.affiliateUrl,legacyRecord.pricingUrl,legacyRecord.pricingLink,legacyRecord.featuresUrl,legacyRecord.featuresLink]
+    .filter(isHttpsUrl).map(value => new URL(value).href);
+  const candidate = [legacyRecord.officialWebsiteUrl,legacyRecord.officialUrl,legacyRecord.websiteUrl]
+    .find(value => isHttpsUrl(value) && !excluded.includes(new URL(value).href));
+  if (!candidate) return null;
   try { return new URL(candidate).href; } catch (_) { return null; }
 }
 
