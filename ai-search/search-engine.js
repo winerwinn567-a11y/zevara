@@ -100,4 +100,4 @@ function searchTools(catalog, query, options = {}) {
   return { results, interpretedIntent: intent, total: results.length };
 }
 
-module.exports = { interpretQuery, searchTools };
+if (typeof module !== 'undefined' && module.exports) module.exports = { interpretQuery, searchTools };\nif (typeof window !== 'undefined') window.BenitezSemanticSearch = { interpretQuery, searchTools };
