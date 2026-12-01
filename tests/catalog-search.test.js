@@ -25,3 +25,12 @@ test("empty searches return no results", () => {
 test("unknown searches do not invent catalog matches", () => {
   assert.deepEqual(searchCatalog("quantum banana", catalog, 10), []);
 });
+
+
+test("catalog contract accepts valid ISO dates and rejects impossible dates", () => {
+  const { isDate } = require("../features/catalog-contract.js");
+  assert.equal(isDate("2026-12-02"), true);
+  assert.equal(isDate("2024-02-29"), true);
+  assert.equal(isDate("2025-02-29"), false);
+  assert.equal(isDate("2026-02-31"), false);
+});
