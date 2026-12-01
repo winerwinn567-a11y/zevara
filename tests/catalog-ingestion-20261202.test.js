@@ -477,6 +477,27 @@ const expectedBatch = [
   { name: "Mediatool", slug: "mediatool", url: "https://mediatool.com/" },
   { name: "Adverity", slug: "adverity", url: "https://www.adverity.com/" },
   { name: "Improvado", slug: "improvado", url: "https://improvado.io/" },
+  { name: "Planview", slug: "planview", url: "https://www.planview.com/" },
+  { name: "Scoro", slug: "scoro", url: "https://www.scoro.com/" },
+  { name: "Productive", slug: "productive", url: "https://productive.io/" },
+  { name: "Accelo", slug: "accelo", url: "https://www.accelo.com/" },
+  { name: "Kantata", slug: "kantata", url: "https://www.kantata.com/" },
+  { name: "TeamGantt", slug: "teamgantt", url: "https://www.teamgantt.com/" },
+  { name: "GanttPRO", slug: "ganttpro", url: "https://ganttpro.com/" },
+  { name: "Paymo", slug: "paymo", url: "https://www.paymoapp.com/" },
+  { name: "Plaky", slug: "plaky", url: "https://plaky.com/" },
+  { name: "Pumble", slug: "pumble", url: "https://pumble.com/" },
+  { name: "Quire", slug: "quire", url: "https://quire.io/" },
+  { name: "Proposify", slug: "proposify", url: "https://www.proposify.com/" },
+  { name: "Qwilr", slug: "qwilr", url: "https://qwilr.com/" },
+  { name: "Better Proposals", slug: "better-proposals", url: "https://betterproposals.io/" },
+  { name: "Nusii", slug: "nusii", url: "https://nusii.com/" },
+  { name: "QuoteWerks", slug: "quotewerks", url: "https://quotewerks.com/" },
+  { name: "Conga", slug: "conga", url: "https://conga.com/" },
+  { name: "GetAccept", slug: "getaccept", url: "https://www.getaccept.com/" },
+  { name: "ProjectManager", slug: "projectmanager", url: "https://www.projectmanager.com/" },
+  { name: "Zoho Projects", slug: "zoho-projects", url: "https://www.zoho.com/projects/" },
+  { name: "Zoho Sprints", slug: "zoho-sprints", url: "https://www.zoho.com/sprints/" },
 ];
 
 test("December 2 catalog batch contains only new, uniquely identified software records", () => {
@@ -494,5 +515,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 525);
+  assert.equal(catalog.length, 546);
 });
