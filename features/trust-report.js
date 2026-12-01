@@ -6,7 +6,7 @@
 })(typeof globalThis!=="undefined"?globalThis:this,function(){
  const STATUSES=["verified","needs_review","outdated","discontinued","unconfirmed"];
  function isHttps(value){try{return typeof value==="string"&&new URL(value).protocol==="https:"&&Boolean(new URL(value).hostname)}catch(_){return false}}
- function isDate(value){if(typeof value!=="string"||!/^\\d{4}-\\d{2}-\\d{2}$/.test(value))return false;const p=value.split("-").map(Number),d=new Date(Date.UTC(p[0],p[1]-1,p[2]));return d.getUTCFullYear()===p[0]&&d.getUTCMonth()===p[1]-1&&d.getUTCDate()===p[2]}
+ function isDate(value){if(typeof value!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;const p=value.split("-").map(Number),d=new Date(Date.UTC(p[0],p[1]-1,p[2]));return d.getUTCFullYear()===p[0]&&d.getUTCMonth()===p[1]-1&&d.getUTCDate()===p[2]}
  function countValidSources(record){return record&&Array.isArray(record.sources)?record.sources.filter(source=>source&&isHttps(source.url)&&isDate(source.checkedAt)).length:0;}
  function buildTrustSummary(records){
   const list=Array.isArray(records)?records:[];
