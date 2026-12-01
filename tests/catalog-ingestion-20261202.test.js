@@ -777,6 +777,31 @@ const expectedBatch = [
   { name: "Pleo", slug: "pleo", url: "https://www.pleo.io/" },
   { name: "PayEm", slug: "payem", url: "https://www.payem.co/" },
   { name: "Mesh Payments", slug: "mesh-payments", url: "https://meshpayments.com/" },
+  { name: "Navan", slug: "navan", url: "https://navan.com/" },
+  { name: "Perk", slug: "perk", url: "https://www.perk.com/" },
+  { name: "SAP Concur", slug: "sap-concur", url: "https://www.concur.com/" },
+  { name: "Egencia", slug: "egencia", url: "https://www.egencia.com/" },
+  { name: "Spotnana", slug: "spotnana", url: "https://www.spotnana.com/" },
+  { name: "Engine", slug: "engine", url: "https://engine.com/" },
+  { name: "FCM Travel", slug: "fcm-travel", url: "https://www.fcmtravel.com/" },
+  { name: "BCD Travel", slug: "bcd-travel", url: "https://www.bcdtravel.com/" },
+  { name: "Rydoo", slug: "rydoo", url: "https://www.rydoo.com/" },
+  { name: "Emburse", slug: "emburse", url: "https://www.emburse.com/" },
+  { name: "Travefy", slug: "travefy", url: "https://travefy.com/" },
+  { name: "TravelJoy", slug: "traveljoy", url: "https://traveljoy.com/" },
+  { name: "WeTravel", slug: "wetravel", url: "https://www.wetravel.com/" },
+  { name: "Checkfront", slug: "checkfront", url: "https://www.checkfront.com/" },
+  { name: "FareHarbor", slug: "fareharbor", url: "https://fareharbor.com/" },
+  { name: "Peek Pro", slug: "peek-pro", url: "https://www.peekpro.com/" },
+  { name: "Xola", slug: "xola", url: "https://www.xola.com/" },
+  { name: "Rezdy", slug: "rezdy", url: "https://rezdy.com/" },
+  { name: "Bókun", slug: "bokun", url: "https://www.bokun.io/" },
+  { name: "TrekkSoft", slug: "trekksoft", url: "https://www.trekksoft.com/" },
+  { name: "Little Hotelier", slug: "little-hotelier", url: "https://www.littlehotelier.com/" },
+  { name: "Mews", slug: "mews", url: "https://www.mews.com/en" },
+  { name: "Cloudbeds", slug: "cloudbeds", url: "https://www.cloudbeds.com/" },
+  { name: "Lodgify", slug: "lodgify", url: "https://www.lodgify.com/" },
+  { name: "SiteMinder", slug: "siteminder", url: "https://www.siteminder.com/" },
 ];
 
 test("December 2 catalog batch contains only new, uniquely identified software records", () => {
@@ -794,5 +819,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 825);
+  assert.equal(catalog.length, 850);
 });
