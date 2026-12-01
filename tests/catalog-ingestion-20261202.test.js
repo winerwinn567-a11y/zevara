@@ -57,6 +57,27 @@ const expectedBatch = [
   { name: "Snowflake", slug: "snowflake", url: "https://www.snowflake.com/en/" },
   { name: "Databricks", slug: "databricks", url: "https://www.databricks.com/" },
   { name: "Looker", slug: "looker", url: "https://cloud.google.com/looker" },
+  { name: "Amplitude", slug: "amplitude", url: "https://amplitude.com/" },
+  { name: "Mixpanel", slug: "mixpanel", url: "https://mixpanel.com/home/" },
+  { name: "PostHog", slug: "posthog", url: "https://posthog.com/" },
+  { name: "Fullstory", slug: "fullstory", url: "https://www.fullstory.com/" },
+  { name: "Pendo", slug: "pendo", url: "https://www.pendo.io/" },
+  { name: "UserTesting", slug: "usertesting", url: "https://www.usertesting.com/" },
+  { name: "Crazy Egg", slug: "crazy-egg", url: "https://www.crazyegg.com/" },
+  { name: "VWO", slug: "vwo", url: "https://vwo.com/" },
+  { name: "Optimizely", slug: "optimizely", url: "https://www.optimizely.com/" },
+  { name: "LaunchDarkly", slug: "launchdarkly", url: "https://launchdarkly.com/" },
+  { name: "Statsig", slug: "statsig", url: "https://www.statsig.com/" },
+  { name: "GrowthBook", slug: "growthbook", url: "https://www.growthbook.io/" },
+  { name: "Flagsmith", slug: "flagsmith", url: "https://www.flagsmith.com/" },
+  { name: "Clerk", slug: "clerk", url: "https://clerk.com/" },
+  { name: "Auth0", slug: "auth0", url: "https://auth0.com/" },
+  { name: "Okta", slug: "okta", url: "https://www.okta.com/" },
+  { name: "WorkOS", slug: "workos", url: "https://workos.com/" },
+  { name: "Supabase", slug: "supabase", url: "https://supabase.com/" },
+  { name: "Neon", slug: "neon", url: "https://neon.com/" },
+  { name: "MongoDB Atlas", slug: "mongodb-atlas", url: "https://www.mongodb.com/products/platform/atlas-database" },
+  { name: "Redis Cloud", slug: "redis-cloud", url: "https://redis.io/cloud/" },
 ];
 
 test("December 2 catalog batch contains only new, uniquely identified software records", () => {
@@ -74,5 +95,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 105);
+  assert.equal(catalog.length, 126);
 });
