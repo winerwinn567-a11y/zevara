@@ -50,3 +50,9 @@ test("catalog has unique stable slugs and normalized product names", () => {
   assert.equal(new Set(slugs).size, slugs.length, "duplicate product slugs found");
   assert.equal(new Set(names).size, names.length, "duplicate product names found");
 });
+
+test("production catalog retains at least 1000 uniquely identified software records", () => {
+  const catalog = require("../features/catalog.json");
+  assert.ok(catalog.length >= 1000, "Expected at least 1000 catalog records.");
+  assert.equal(new Set(catalog.map((record) => record.slug)).size, catalog.length, "Catalog slugs must be unique.");
+});
