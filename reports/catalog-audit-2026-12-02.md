@@ -1,13 +1,13 @@
 # BENITEZH catalog integrity audit — 2026-12-02
 
 ## Scope
-Read-only audit of the 51 records on `main` before the current catalog-growth pull request. The 20 additions in the open PR are separate and remain in review.
+Audit of the 51 legacy records retained in the 71-record main catalog, plus the 20 newly added catalog records.
 
 ## Findings
 - Legacy catalog records inspected: **51**.
 - Records marked `needs_review`: **51 / 51**.
-- Records with a recorded source: **0 / 51**.
-- Records with a verification date: **0 / 51**.
+- Legacy records with at least one recorded official source reference: **20 / 51**.
+- Legacy records promoted to `verified`: **0 / 51**; dated source-check references are not equivalent to full verification.
 - Records with a current price verification status: all are `unverified`.
 - Records must not be promoted to `verified` based only on a plausible-looking URL or a known product name.
 - Several legacy pricing/features URLs are generic path assumptions and require direct vendor-page checks before they are relied upon.
@@ -23,8 +23,10 @@ Read-only audit of the 51 records on `main` before the current catalog-growth pu
 6. Keep `needs_review` until the evidence threshold in the catalog contract is met.
 7. Do not publish unverified prices, ratings, BENITEZH scores, testimonials, or unsupported comparisons.
 
-## Current batch on PR #62
-The PR branch contains 71 catalog entries: the original 51 plus 20 additional software products. The 20 additions remain `needs_review`; no pricing, ratings, or BENITEZH score claims are populated. Official product pages are recorded as candidate identity sources, but these entries are not fully verified for pricing, regional availability, or all feature claims. They are not public until merged and deployed successfully.
+## Current catalog on main
+The main branch contains 71 catalog entries: 51 legacy products plus 20 additional software products. The 20 new additions remain `needs_review`; no pricing, ratings, or BENITEZH score claims are populated. Official product pages are recorded as candidate identity sources, but these entries are not fully verified for pricing, regional availability, or all feature claims.
+
+Official source references have now been added to 20 of the 51 legacy products: ActiveCampaign, Mailchimp, Brevo, ConvertKit/Kit, Klaviyo, HubSpot, Pipedrive, Zoho CRM, Notion, Monday.com, Asana, ClickUp, Figma, Canva, QuickBooks, Xero, Wave, Slack, Shopify, and WooCommerce. The remaining 31 legacy records still need source discovery. All 51 legacy records remain `needs_review`; the presence of source URLs alone does not establish full verification. Regional pricing pages must be treated as region-specific, not universal.
 
 ## Guardrails
-No changes were made to the homepage, chatbot, newsletter, legacy content, or article automation.
+No changes were made to the homepage, chatbot, newsletter, legacy content, or article automation. Catalog updates are in `main`; production deployment remains blocked by the Vercel build-rate limit.
