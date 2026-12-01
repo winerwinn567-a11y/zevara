@@ -865,6 +865,31 @@ const expectedBatch = [
   { name: "FireHydrant", slug: "firehydrant", url: "https://firehydrant.com/" },
   { name: "Auvik", slug: "auvik", url: "https://www.auvik.com/" },
   { name: "LogicMonitor", slug: "logicmonitor", url: "https://www.logicmonitor.com/" },
+  { name: "Elicit", slug: "elicit", url: "https://elicit.com/" },
+  { name: "Consensus", slug: "consensus", url: "https://consensus.app/" },
+  { name: "Scite", slug: "scite", url: "https://scite.ai/" },
+  { name: "Litmaps", slug: "litmaps", url: "https://www.litmaps.com/" },
+  { name: "Connected Papers", slug: "connected-papers", url: "https://www.connectedpapers.com/" },
+  { name: "ResearchRabbit", slug: "researchrabbit", url: "https://www.researchrabbit.ai/" },
+  { name: "Paperpile", slug: "paperpile", url: "https://paperpile.com/" },
+  { name: "Zotero", slug: "zotero", url: "https://www.zotero.org/" },
+  { name: "Mendeley", slug: "mendeley", url: "https://www.mendeley.com/" },
+  { name: "ReadCube", slug: "readcube", url: "https://about.readcube.com/" },
+  { name: "Covidence", slug: "covidence", url: "https://www.covidence.org/" },
+  { name: "Rayyan", slug: "rayyan", url: "https://www.rayyan.ai/" },
+  { name: "DistillerSR", slug: "distillersr", url: "https://www.distillersr.com/" },
+  { name: "ASReview", slug: "asreview", url: "https://asreview.nl/" },
+  { name: "SciSpace", slug: "scispace", url: "https://scispace.com/" },
+  { name: "Scholarcy", slug: "scholarcy", url: "https://www.scholarcy.com/" },
+  { name: "Humata", slug: "humata", url: "https://www.humata.ai/" },
+  { name: "ChatPDF", slug: "chatpdf", url: "https://www.chatpdf.com/" },
+  { name: "AskYourPDF", slug: "askyourpdf", url: "https://askyourpdf.com/" },
+  { name: "NotebookLM", slug: "notebooklm", url: "https://notebooklm.google.com/" },
+  { name: "Overleaf", slug: "overleaf", url: "https://www.overleaf.com/" },
+  { name: "Paperpal", slug: "paperpal", url: "https://paperpal.com/" },
+  { name: "Trinka", slug: "trinka", url: "https://www.trinka.ai/" },
+  { name: "Jenni", slug: "jenni", url: "https://jenni.ai/" },
+  { name: "Sciwheel", slug: "sciwheel", url: "https://sciwheel.com/" },
   { name: "Zoho Bookings", slug: "zoho-bookings", url: "https://www.zoho.com/bookings/" },
   { name: "Zoho Contracts", slug: "zoho-contracts", url: "https://www.zoho.com/contracts/" },
   { name: "Zoho Commerce", slug: "zoho-commerce", url: "https://www.zoho.com/commerce/" },
@@ -935,5 +960,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 966);
+  assert.equal(catalog.length, 991);
 });
