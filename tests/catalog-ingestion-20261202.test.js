@@ -433,6 +433,25 @@ const expectedBatch = [
   { name: "Kestra", slug: "kestra", url: "https://kestra.io/" },
   { name: "Confluent", slug: "confluent", url: "https://www.confluent.io/" },
   { name: "Redpanda", slug: "redpanda", url: "https://redpanda.com/" },
+  { name: "Formstack", slug: "formstack", url: "https://www.formstack.com/" },
+  { name: "Paperform", slug: "paperform", url: "https://paperform.co/" },
+  { name: "Fillout", slug: "fillout", url: "https://www.fillout.com/" },
+  { name: "Tally", slug: "tally", url: "https://tally.so/" },
+  { name: "Wufoo", slug: "wufoo", url: "https://www.wufoo.com/" },
+  { name: "FormAssembly", slug: "formassembly", url: "https://www.formassembly.com/" },
+  { name: "Cognito Forms", slug: "cognito-forms", url: "https://www.cognitoforms.com/" },
+  { name: "Productboard", slug: "productboard", url: "https://www.productboard.com/" },
+  { name: "Canny", slug: "canny", url: "https://canny.io/" },
+  { name: "UserVoice", slug: "uservoice", url: "https://uservoice.com/" },
+  { name: "Aha!", slug: "aha", url: "https://www.aha.io/" },
+  { name: "Tempo Roadmaps", slug: "tempo-roadmaps", url: "https://www.tempo.io/products/roadmaps" },
+  { name: "Userpilot", slug: "userpilot", url: "https://userpilot.com/" },
+  { name: "Appcues", slug: "appcues", url: "https://www.appcues.com/" },
+  { name: "Chameleon", slug: "chameleon", url: "https://www.chameleon.io/" },
+  { name: "Userflow", slug: "userflow", url: "https://www.userflow.com/" },
+  { name: "SignWell", slug: "signwell", url: "https://www.signwell.com/" },
+  { name: "Zoho Sign", slug: "zoho-sign", url: "https://www.zoho.com/sign/" },
+  { name: "Papersign", slug: "papersign", url: "https://papersign.com/" },
 ];
 
 test("December 2 catalog batch contains only new, uniquely identified software records", () => {
@@ -450,5 +469,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 481);
+  assert.equal(catalog.length, 500);
 });
