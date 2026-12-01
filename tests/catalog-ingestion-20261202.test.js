@@ -301,6 +301,26 @@ const expectedBatch = [
   { name: "Windmill", slug: "windmill", url: "https://www.windmill.dev/" },
   { name: "NocoDB", slug: "nocodb", url: "https://www.nocodb.com/" },
   { name: "Baserow", slug: "baserow", url: "https://baserow.io/" },
+  { name: "Runway", slug: "runway", url: "https://runway.com/" },
+  { name: "Midjourney", slug: "midjourney", url: "https://www.midjourney.com/" },
+  { name: "Ideogram", slug: "ideogram", url: "https://ideogram.ai/" },
+  { name: "Leonardo AI", slug: "leonardo-ai", url: "https://leonardo.ai/" },
+  { name: "Magnific", slug: "magnific", url: "https://www.magnific.com/" },
+  { name: "Krea", slug: "krea", url: "https://www.krea.ai/" },
+  { name: "Pika", slug: "pika", url: "https://pika.art/" },
+  { name: "Suno", slug: "suno", url: "https://suno.com/" },
+  { name: "Udio", slug: "udio", url: "https://www.udio.com/" },
+  { name: "Gamma", slug: "gamma", url: "https://gamma.app/" },
+  { name: "Beautiful.ai", slug: "beautiful-ai", url: "https://www.beautiful.ai/" },
+  { name: "Napkin AI", slug: "napkin-ai", url: "https://www.napkin.ai/" },
+  { name: "Pitch", slug: "pitch", url: "https://pitch.com/" },
+  { name: "Prezi", slug: "prezi", url: "https://prezi.com/" },
+  { name: "Mentimeter", slug: "mentimeter", url: "https://www.mentimeter.com/" },
+  { name: "Slido", slug: "slido", url: "https://www.slido.com/" },
+  { name: "Jotform", slug: "jotform", url: "https://www.jotform.com/" },
+  { name: "SurveyMonkey", slug: "surveymonkey", url: "https://www.surveymonkey.com/" },
+  { name: "Qualtrics", slug: "qualtrics", url: "https://www.qualtrics.com/" },
+  { name: "Alchemer", slug: "alchemer", url: "https://www.alchemer.com/" },
 ];
 
 test("December 2 catalog batch contains only new, uniquely identified software records", () => {
@@ -318,5 +338,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 349);
+  assert.equal(catalog.length, 369);
 });
