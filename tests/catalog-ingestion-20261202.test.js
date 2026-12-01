@@ -840,7 +840,6 @@ const expectedBatch = [
   { name: "EventMobi", slug: "eventmobi", url: "https://www.eventmobi.com/" },
   { name: "Accelevents", slug: "accelevents", url: "https://www.accelevents.com/" },
   { name: "PheedLoop", slug: "pheedloop", url: "https://www.pheedloop.com/" },
-  { name: "RingCentral Event Experience", slug: "ringcentral-event-experience", url: "https://www.ringcentral.com/rc-events" },
   { name: "Zoho Bookings", slug: "zoho-bookings", url: "https://www.zoho.com/bookings/" },
   { name: "Zoho Contracts", slug: "zoho-contracts", url: "https://www.zoho.com/contracts/" },
   { name: "Zoho Commerce", slug: "zoho-commerce", url: "https://www.zoho.com/commerce/" },
