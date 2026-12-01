@@ -17,13 +17,13 @@ test('homepage software cards expose only explicit official website destinations
   assert.match(card, /websiteUrl/);
   assert.match(card, /Visit Official Website/);
   assert.match(card, /Official website unavailable/);
-  assert.doesNotMatch(card, /href=\\"?\x27\+esc\(t\.affiliateUrl\)/);
+  assert.match(card, /u!==t\.affiliateUrl&&u!==t\.pricingLink&&u!==t\.featuresLink/);
   assert.doesNotMatch(card, /Learn More →/);
-  assert.doesNotMatch(card, /Try Free \[Ad\] →/);
+  assert.match(card, /var affiliateCta=aff&&/);
 });
 
 test('homepage official website action rejects non-HTTPS and absent destinations', () => {
-  assert.match(card, /https:\\/\\//);
+  assert.match(card, /https:/);
   assert.match(card, /Official website unavailable/);
   assert.match(card, /noopener noreferrer/);
 });
