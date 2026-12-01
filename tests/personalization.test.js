@@ -30,3 +30,26 @@ test("personalization does not mutate the source catalog", () => {
   personalizeCatalog({ category: "CRM" }, catalog, 10);
   assert.equal(JSON.stringify(catalog), before);
 });
+
+test("smart recommendations prioritize explicitly listed alternatives", () => {
+  const { recommendRelatedTools } = require("../features/engine.js");
+  const source = { ...catalog[0], alternatives: ["CampaignFlow"] };
+  const related = recommendRelatedTools("mailpilot", [
+    source,
+    ...catalog.slice(1),
+    { name: "CampaignFlow", slug: "campaignflow", cat: "Email Marketing", bestFor: "Email campaigns", desc: "Email automation" }
+  ], 10);
+  assert.equal(related[0].tool.slug, "campaignflow");
+  assert.ok(related[0].reasons.includes("Catalog-listed alternative"));
+});
+test("smart recommendations exclude the source and return none for unknown products", () => {
+  const { recommendRelatedTools } = require("../features/engine.js");
+  assert.deepEqual(recommendRelatedTools("missing", catalog), []);
+  assert.ok(recommendRelatedTools("mailpilot", catalog).every(item => item.tool.slug !== "mailpilot"));
+});
+test("smart recommendations do not mutate catalog records", () => {
+  const { recommendRelatedTools } = require("../features/engine.js");
+  const before = JSON.stringify(catalog);
+  recommendRelatedTools("mailpilot", catalog);
+  assert.equal(JSON.stringify(catalog), before);
+});
