@@ -597,6 +597,27 @@ const expectedBatch = [
   { name: "Twingate", slug: "twingate", url: "https://www.twingate.com/" },
   { name: "NordLayer", slug: "nordlayer", url: "https://nordlayer.com/" },
   { name: "Cisco Security", slug: "cisco-security", url: "https://www.cisco.com/site/us/en/products/security/index.html" },
+  { name: "Gainsight", slug: "gainsight", url: "https://www.gainsight.com/" },
+  { name: "Vitally", slug: "vitally", url: "https://www.vitally.io/" },
+  { name: "Planhat", slug: "planhat", url: "https://www.planhat.com/" },
+  { name: "Totango", slug: "totango", url: "https://www.totango.com/" },
+  { name: "ClientSuccess", slug: "clientsuccess", url: "https://www.clientsuccess.com/" },
+  { name: "Custify", slug: "custify", url: "https://www.custify.com/" },
+  { name: "CallRail", slug: "callrail", url: "https://www.callrail.com/" },
+  { name: "Invoca", slug: "invoca", url: "https://www.invoca.com/" },
+  { name: "WhatConverts", slug: "whatconverts", url: "https://www.whatconverts.com/" },
+  { name: "CallTrackingMetrics", slug: "calltrackingmetrics", url: "https://www.ctm.com/" },
+  { name: "Mindbody", slug: "mindbody", url: "https://www.mindbodyonline.com/" },
+  { name: "Vagaro", slug: "vagaro", url: "https://www.vagaro.com/pro" },
+  { name: "Fresha", slug: "fresha", url: "https://www.fresha.com/for-business" },
+  { name: "Zenoti", slug: "zenoti", url: "https://www.zenoti.com/" },
+  { name: "Jane App", slug: "jane-app", url: "https://www.jane.app/" },
+  { name: "Boulevard", slug: "boulevard", url: "https://www.joinblvd.com/" },
+  { name: "Buildium", slug: "buildium", url: "https://www.buildium.com/" },
+  { name: "AppFolio", slug: "appfolio", url: "https://www.appfolio.com/" },
+  { name: "Yardi", slug: "yardi", url: "https://www.yardi.com/" },
+  { name: "Entrata", slug: "entrata", url: "https://www.entrata.com/" },
+  { name: "Guesty", slug: "guesty", url: "https://www.guesty.com/" },
 ];
 
 test("December 2 catalog batch contains only new, uniquely identified software records", () => {
@@ -614,5 +635,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 645);
+  assert.equal(catalog.length, 666);
 });
