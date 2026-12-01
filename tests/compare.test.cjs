@@ -12,7 +12,7 @@ test("Compare Tools presents the distinct Decision Arena experience", () => {
   assert.match(html, /id="product-a"/);
   assert.match(html, /id="product-b"/);
   assert.match(html, /id="comparison-board"/);
-  assert.match(html, /Evidence &amp; sources|Evidence & sources/);
+  assert.match(html, /EVIDENCE &amp; SOURCES/);
   assert.match(html, /THE VERDICT/);
 });
 
@@ -22,7 +22,8 @@ test("Compare Tools has structured decision tabs and a semantic comparison table
     assert.match(html, new RegExp(tab));
   }
   assert.match(html, /<table[\s>]/);
-  assert.match(html, /<th scope="col"/);
+  assert.match(html, /class="arena-table"/);
+  assert.match(html, /scope="col"/);
 });
 
 test("Compare Tools does not reuse the Browse Tools snowfall visual", () => {
@@ -60,7 +61,7 @@ test("Decision Arena uses a facing-page book spread and evidence-led analytics",
 
 test("analytics does not invent a currency for raw catalog price values", () => {
   const html = fs.readFileSync(path.join(__dirname, "../compare/index.html"), "utf8");
-  assert.match(html, /function price\(item\).*?esc\(item\.price\)/s);
+  assert.match(html, /const price=item=>item\.price===undefined\|\|item\.price===null\|\|item\.price===""\?"—":esc\(item\.price\)/);
   assert.match(html, /confirm current billing, currency, tiers and terms/i);
 });
 
