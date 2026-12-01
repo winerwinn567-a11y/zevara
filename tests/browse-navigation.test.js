@@ -36,3 +36,7 @@ test("product detail exposes the recorded verification status and sources", () =
   assert.match(html, /tool\.verificationStatus/);
   assert.match(html, /tool\.sources/);
 });
+
+test("Browse Tools links to the vendor directory", () => {
+  assert.ok(html.includes('href="/vendors/"'));
+});
