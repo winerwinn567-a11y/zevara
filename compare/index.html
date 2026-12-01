@@ -243,7 +243,7 @@ function renderAnalytics(a,b){
  const fields=["cat","bestFor","desc","pros","cons","price"];
  const completeness=item=>fields.filter(key=>item[key]!==undefined&&item[key]!==null&&item[key]!==""&&(!(Array.isArray(item[key]))||item[key].length>0)).length;
  const count=(item,key)=>Array.isArray(item[key])?item[key].length:0;
- const price=item=>item.price===undefined||item.price===null||item.price===""?"—":"$"+esc(item.price);
+ const price=item=>item.price===undefined||item.price===null||item.price===""?"—":esc(item.price);
  [["pros",count(a,"pros"),count(b,"pros")],["cons",count(a,"cons"),count(b,"cons")]].forEach(([key,x,y])=>{
   $("metric-"+key+"-a").textContent=x;$("metric-"+key+"-b").textContent=y;
   const max=Math.max(x,y,1);
