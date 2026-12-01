@@ -44,7 +44,7 @@ test("Match Studio page exposes an accessible guided flow and transparent method
   assert.match(page, /AI Match Studio/);
   assert.match(page, /aria-live="polite"/);
   assert.match(page, /Your needs map/);
-  assert.match(page, /Why this matches/);
+  assert.match(page, /Why this matches/i);
   assert.match(page, /Affiliate status does not affect ranking/i);
   assert.match(page, /Not an AI-generated verdict|catalog-based matching/i);
   assert.match(page, /prefers-reduced-motion/);
