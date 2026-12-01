@@ -25,7 +25,9 @@
   function newId(){let id;do{id="imported-"+Math.random().toString(36).slice(2,11);}while(usedIds.has(id));return id;}
   payload.stacks.forEach(stack=>{
    if(!stack||typeof stack!=="object"||!Array.isArray(stack.tools)||stack.tools.length<1||stack.tools.length>50){skippedCount++;return;}
-   const tools=stack.tools.map(tool=>tool&&tool.id!==undefined&&tool.id!==null?byId.get(String(tool.id)):null);
+   const toolIds=stack.tools.map(tool=>tool&&tool.id!==undefined&&tool.id!==null?String(tool.id):"");
+   if(toolIds.some(id=>!id)||new Set(toolIds).size!==toolIds.length){skippedCount++;return;}
+   const tools=toolIds.map(id=>byId.get(id));
    if(tools.some(tool=>!tool)){skippedCount++;return;}
    let id=stack.id===undefined||stack.id===null?"":String(stack.id).trim();
    if(!id||usedIds.has(id))id=newId();
