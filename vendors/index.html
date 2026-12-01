@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore BENITEZH vendor profiles with official product links, recorded sources, and transparent verification status.">
+<meta name="robots" content="index,follow">
+<title>Vendor Profiles | BENITEZH</title>
+<style>
+:root{color-scheme:light;--ink:#252b40;--muted:#78839b;--line:#e7eaf2;--glass:#ffffffc9;--shadow:0 18px 50px #596f9d14}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 12% 0%,#edf1ff 0,transparent 34%),radial-gradient(circle at 90% 10%,#e8f7f8 0,transparent 30%),#f8f9fc;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{width:min(1080px,calc(100% - 40px));margin:auto}header{border-bottom:1px solid var(--line);background:#ffffffa8;backdrop-filter:blur(18px)}.nav{height:72px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:850;letter-spacing:-.04em;color:var(--ink);text-decoration:none}.mark{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:8px;border-radius:11px;background:#191b25;color:#55bceb;font-size:22px;vertical-align:middle}.nav a:last-child{color:#7381a4;text-decoration:none;font-size:12px;font-weight:750}
+main{padding:48px 0 70px}.eyebrow{font-size:10px;font-weight:850;letter-spacing:.16em;text-transform:uppercase;color:#7b8bc0}.hero h1{font-size:clamp(34px,5vw,54px);letter-spacing:-.055em;margin:12px 0}.hero p{max-width:700px;color:var(--muted);line-height:1.7;font-size:14px}.panel{margin-top:25px;padding:clamp(20px,4vw,34px);border:1px solid var(--line);border-radius:25px;background:var(--glass);box-shadow:var(--shadow)}.panel h2{font-size:25px;letter-spacing:-.04em;margin:8px 0}.muted{color:var(--muted);font-size:12px;line-height:1.7}.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:20px}.info{border:1px solid var(--line);border-radius:16px;background:#ffffffa8;padding:16px}.info h3{font-size:11px;color:#69758e;margin:0 0 8px}.info p,.info li{font-size:12px;color:#78839b;line-height:1.7}.info ul{padding-left:18px;margin:0}.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.links a{padding:11px 14px;border-radius:12px;background:#edf2ff;color:#6079bc;text-decoration:none;font-size:11px;font-weight:800}.links a.secondary{background:#f0f5f5;color:#618e92}.warning{margin-top:18px;padding:13px 15px;background:#fff8ed;border:1px solid #f1e5d2;border-radius:13px;color:#92754f;font-size:11px;line-height:1.65}.back{display:inline-block;margin-bottom:18px;color:#78839b;font-size:11px;font-weight:800;text-decoration:none}.error{padding:18px;border:1px solid var(--line);border-radius:15px;color:#7d879c;background:#ffffffb8}
+footer{border-top:1px solid var(--line);padding:23px 0 32px;color:#8993a8;font-size:10px}@media(max-width:620px){.wrap{width:calc(100% - 24px)}.grid{grid-template-columns:1fr}main{padding-top:35px}}
+</style></head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="/"><span class="mark">B</span>BENITEZH</a><a href="/browse/">Browse Tools →</a></div></header>
+<main class="wrap"><section class="hero"><div class="eyebrow">SOFTWARE PROVIDER DIRECTORY</div><h1>Vendor profiles</h1><p>Review the vendor's official destination, related software record, and any sources BENITEZH has actually logged. This directory does not imply endorsement, partnership, or independent verification.</p></section><section id="profile" class="panel" aria-live="polite"><p class="muted">Loading vendor directory…</p></section></main>
+<footer class="wrap">BENITEZH · Evidence-led · Transparent · Independent</footer>
+<script>
+(function(){
+"use strict";
+const host=document.getElementById("profile");
+function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
+function safeUrl(value){try{const u=new URL(value);return u.protocol==="https:"?u.href:null;}catch(_){return null;}}
+function link(label,url,cls){const href=safeUrl(url);if(!href)return null;const a=el("a",cls||"",label+" ↗");a.href=href;a.target="_blank";a.rel="noopener noreferrer";return a;}
+function renderDirectory(data){
+ document.title="Software Vendor Directory | BENITEZH";host.replaceChildren();
+ const eyebrow=el("div","eyebrow","VENDOR DIRECTORY");host.appendChild(eyebrow);
+ host.appendChild(el("h2","","Browse software vendors"));
+ host.appendChild(el("p","muted","Select a vendor to review its official website, linked software record, and recorded evidence. Profiles remain marked for review until their sources are checked."));
+ const search=el("input","","");search.type="search";search.placeholder="Search vendors or software…";search.setAttribute("aria-label","Search vendor directory");search.style.cssText="width:100%;height:46px;padding:0 14px;border:1px solid #e1e6f1;border-radius:14px;background:#ffffffd9;color:#252b40;margin:14px 0";
+ const list=el("div","grid");host.append(search,list);
+ function draw(){list.replaceChildren();const q=search.value.trim().toLowerCase();const items=data.filter(t=>(t.name+" "+(t.category||t.cat||"")).toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));if(!items.length){list.appendChild(el("p","muted","No vendor records match this search."));return;}items.forEach(t=>{const card=el("article","info");card.appendChild(el("h3","",t.name));card.appendChild(el("p","", (t.category||t.cat||"Software")+" · "+(t.verificationStatus||"needs_review")));const a=el("a","","View vendor profile →");a.href="/vendors/?vendor="+encodeURIComponent(t.slug);a.style.cssText="color:#6079bc;font-size:11px;font-weight:800;text-decoration:none";card.appendChild(a);list.appendChild(card);});}
+ search.addEventListener("input",draw);draw();
+}
+function render(tool){
+ document.title=tool.name+" Vendor Profile | BENITEZH";
+ const robots=document.querySelector('meta[name="robots"]');if(robots)robots.content="noindex,follow";
+ host.replaceChildren();
+ const back=el("a","back","← Back to Browse Tools");back.href="/browse/";host.appendChild(back);
+ const heading=el("div","eyebrow","VENDOR PROFILE");host.appendChild(heading);
+ host.appendChild(el("h2","",tool.name));
+ host.appendChild(el("p","muted","Vendor identity is represented by the software record currently held in the BENITEZH catalog. A separate corporate profile has not been independently established."));
+ const grid=el("div","grid");
+ const product=el("section","info");product.appendChild(el("h3","","Associated software"));product.appendChild(el("p","",tool.name+" · "+(tool.category||tool.cat||"Category not recorded")));product.appendChild(el("p","",tool.desc||"No current editorial description is available."));
+ const status=el("section","info");status.appendChild(el("h3","","Verification status"));status.appendChild(el("p","",tool.verificationStatus||"Needs review"));status.appendChild(el("p","",tool.verifiedAt?"Last verified: "+tool.verifiedAt:"No verified date is recorded."));
+ grid.append(product,status);host.appendChild(grid);
+ const actions=el("div","links");const official=link("Official vendor website",tool.officialWebsiteUrl,"");const pricing=link("Official pricing page",tool.pricingUrl,"secondary");const features=link("Official features page",tool.featuresUrl,"secondary");[official,pricing,features].filter(Boolean).forEach(a=>actions.appendChild(a));if(actions.children.length)host.appendChild(actions);
+ const sources=el("section","info");sources.style.marginTop="16px";sources.appendChild(el("h3","","Recorded evidence"));const list=el("ul","");
+ if(Array.isArray(tool.sources)&&tool.sources.length){tool.sources.forEach(s=>{const li=el("li","");const a=link((s.label||"Source")+" · checked "+s.checkedAt,s.url,"");if(a)li.appendChild(a);else li.textContent="Invalid source URL omitted.";list.appendChild(li);});}
+ else list.appendChild(el("li","","No source URLs or check dates have been recorded for this vendor yet."));
+ sources.appendChild(list);host.appendChild(sources);
+ const warning=el("div","warning","Transparency note: "+(tool.verificationStatus==="verified"?"The catalog marks this record verified; check the recorded sources and date to understand its scope.":"This vendor record is not currently verified by BENITEZH. Current pricing, features, security, compliance, and service availability have not been independently confirmed. Confirm details directly with the vendor."));
+ host.appendChild(warning);
+}
+async function init(){try{const response=await fetch("/features/catalog.json",{headers:{Accept:"application/json"}});if(!response.ok)throw new Error("Catalog unavailable");const data=await response.json();const slug=new URLSearchParams(location.search).get("vendor");if(!slug){renderDirectory(Array.isArray(data)?data:[]);return;}const tool=Array.isArray(data)?data.find(x=>x&&x.slug===slug):null;if(!tool){host.replaceChildren(el("p","error","Vendor profile not found. Return to the vendor directory and select a listed product."));return;}render(tool);}catch(_){host.replaceChildren(el("p","error","We could not load this vendor record. Please try again later."));}}
+init();
+})();
+</script></body></html>
