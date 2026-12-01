@@ -156,6 +156,31 @@ const expectedBatch = [
   { name: "Acuity Scheduling", slug: "acuity-scheduling", url: "https://www.acuityscheduling.com/" },
   { name: "SavvyCal", slug: "savvycal", url: "https://savvycal.com/" },
   { name: "Cal.com", slug: "cal-com", url: "https://cal.com/" },
+  { name: "Apollo.io", slug: "apollo-io", url: "https://www.apollo.io/" },
+  { name: "ZoomInfo", slug: "zoominfo", url: "https://www.zoominfo.com/" },
+  { name: "Outreach", slug: "outreach", url: "https://www.outreach.ai/" },
+  { name: "Salesloft", slug: "salesloft", url: "https://www.salesloft.com/" },
+  { name: "Gong", slug: "gong", url: "https://www.gong.io/" },
+  { name: "Clari", slug: "clari", url: "https://www.clari.com/" },
+  { name: "6sense", slug: "6sense", url: "https://6sense.com/" },
+  { name: "Demandbase", slug: "demandbase", url: "https://www.demandbase.com/" },
+  { name: "Chili Piper", slug: "chili-piper", url: "https://www.chilipiper.com/" },
+  { name: "Highspot", slug: "highspot", url: "https://www.highspot.com/" },
+  { name: "Seismic", slug: "seismic", url: "https://www.seismic.com/" },
+  { name: "Showpad", slug: "showpad", url: "https://www.showpad.com/" },
+  { name: "Braze", slug: "braze", url: "https://www.braze.com/" },
+  { name: "Iterable", slug: "iterable", url: "https://iterable.com/" },
+  { name: "Customer.io", slug: "customer-io", url: "https://customer.io/" },
+  { name: "Drip", slug: "drip", url: "https://www.drip.com/" },
+  { name: "MailerLite", slug: "mailerlite", url: "https://www.mailerlite.com/" },
+  { name: "Campaign Monitor", slug: "campaign-monitor", url: "https://www.campaignmonitor.com/" },
+  { name: "Constant Contact", slug: "constant-contact", url: "https://www.constantcontact.com/" },
+  { name: "AWeber", slug: "aweber", url: "https://www.aweber.com/" },
+  { name: "GetResponse", slug: "getresponse", url: "https://www.getresponse.com/" },
+  { name: "Moosend", slug: "moosend", url: "https://moosend.com/" },
+  { name: "Twilio Segment", slug: "twilio-segment", url: "https://www.twilio.com/en-us/segment" },
+  { name: "RudderStack", slug: "rudderstack", url: "https://www.rudderstack.com/" },
+  { name: "Hightouch", slug: "hightouch", url: "https://hightouch.com/" },
 ];
 
 test("December 2 catalog batch contains only new, uniquely identified software records", () => {
@@ -173,5 +198,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 204);
+  assert.equal(catalog.length, 229);
 });
