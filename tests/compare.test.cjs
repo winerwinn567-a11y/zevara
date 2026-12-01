@@ -43,3 +43,17 @@ test("comparison engine returns two distinct products and transparent catalog-on
   assert.equal(result.sources.length, 0);
   assert.ok(result.rows.some(row => /not independently verified/i.test(row.label)));
 });
+
+test("Decision Arena uses a facing-page book spread and evidence-led analytics", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../compare/index.html"), "utf8");
+  assert.match(html, /class="book-spread"/);
+  assert.match(html, /class="book-page page-a"/);
+  assert.match(html, /class="book-page page-b"/);
+  assert.match(html, /class="analytics-panel"/);
+  assert.match(html, /class="metric-card"/);
+  assert.match(html, /class="comparison-bars"/);
+  assert.match(html, /Listed strengths/);
+  assert.match(html, /Listed trade-offs/);
+  assert.match(html, /Catalog completeness/);
+  assert.match(html, /not a product performance score/i);
+});
