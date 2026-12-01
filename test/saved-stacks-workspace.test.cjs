@@ -33,3 +33,12 @@ test("keeps a stack export free of affiliate ranking or fabricated scores",()=>{
  assert.equal(result.knownMonthlyTotal,12);
  assert.equal("score" in result,false);
 });
+
+test("workspace route shares the legacy local storage key and is reachable from the legacy view",()=>{
+ const fs=require("node:fs");
+ const path=require("node:path");
+ const page=fs.readFileSync(path.join(__dirname,"../saved-stacks/index.html"),"utf8");
+ const legacy=fs.readFileSync(path.join(__dirname,"../index.html"),"utf8");
+ assert.match(page,/zevara-decision-os-saved-stacks-v1/);
+ assert.match(legacy,/href:"\\/saved-stacks\\/"/);
+});
