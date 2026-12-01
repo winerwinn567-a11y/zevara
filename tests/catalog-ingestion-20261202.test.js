@@ -749,6 +749,31 @@ const expectedBatch = [
   { name: "Zoho Meeting", slug: "zoho-meeting", url: "https://www.zoho.com/meeting/" },
   { name: "Zoho Cliq", slug: "zoho-cliq", url: "https://www.zoho.com/cliq/" },
   { name: "Zoho Assist", slug: "zoho-assist", url: "https://www.zoho.com/assist/" },
+  { name: "Justworks", slug: "justworks", url: "https://www.justworks.com/" },
+  { name: "TriNet", slug: "trinet", url: "https://www.trinet.com/" },
+  { name: "Paychex", slug: "paychex", url: "https://www.paychex.com/" },
+  { name: "OnPay", slug: "onpay", url: "https://onpay.com/" },
+  { name: "Remote", slug: "remote", url: "https://remote.com/" },
+  { name: "Oyster", slug: "oyster", url: "https://www.oysterhr.com/" },
+  { name: "Multiplier", slug: "multiplier", url: "https://www.multiplier.ai/" },
+  { name: "Papaya Global", slug: "papaya-global", url: "https://www.papayaglobal.com/" },
+  { name: "Safeguard Global", slug: "safeguard-global", url: "https://www.safeguardglobal.com/" },
+  { name: "WorkMotion", slug: "workmotion", url: "https://www.workmotion.com/" },
+  { name: "G-P", slug: "gp", url: "https://www.globalization-partners.com/" },
+  { name: "Benefitfocus", slug: "benefitfocus", url: "https://www.benefitfocus.com/" },
+  { name: "Employee Navigator", slug: "employee-navigator", url: "https://www.employeenavigator.com/" },
+  { name: "Ease", slug: "ease", url: "https://www.ease.com/" },
+  { name: "BerniePortal", slug: "bernieportal", url: "https://www.bernieportal.com/" },
+  { name: "Businessolver", slug: "businessolver", url: "https://businessolver.com/" },
+  { name: "bswift", slug: "bswift", url: "https://www.bswift.com/" },
+  { name: "WEX", slug: "wex", url: "https://www.wexinc.com/" },
+  { name: "Paycor", slug: "paycor", url: "https://www.paycor.com/" },
+  { name: "Paycom", slug: "paycom", url: "https://www.paycom.com/" },
+  { name: "CloudPay", slug: "cloudpay", url: "https://www.cloudpay.com/" },
+  { name: "Atlas HXM", slug: "atlas-hxm", url: "https://www.atlashxm.com/" },
+  { name: "HR Acuity", slug: "hr-acuity", url: "https://www.hracuity.com/" },
+  { name: "PeopleStrong", slug: "peoplestrong", url: "https://www.peoplestrong.com/" },
+  { name: "PayFit", slug: "payfit", url: "https://payfit.com/" },
   { name: "Zoho Bookings", slug: "zoho-bookings", url: "https://www.zoho.com/bookings/" },
   { name: "Zoho Contracts", slug: "zoho-contracts", url: "https://www.zoho.com/contracts/" },
   { name: "Zoho Commerce", slug: "zoho-commerce", url: "https://www.zoho.com/commerce/" },
@@ -819,5 +844,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 850);
+  assert.equal(catalog.length, 875);
 });
