@@ -7,6 +7,7 @@
  const STATUSES=["verified","needs_review","outdated","discontinued","unconfirmed"];
  function isHttps(value){try{return typeof value==="string"&&new URL(value).protocol==="https:"&&Boolean(new URL(value).hostname)}catch(_){return false}}
  function isDate(value){if(typeof value!=="string"||!/^\\d{4}-\\d{2}-\\d{2}$/.test(value))return false;const p=value.split("-").map(Number),d=new Date(Date.UTC(p[0],p[1]-1,p[2]));return d.getUTCFullYear()===p[0]&&d.getUTCMonth()===p[1]-1&&d.getUTCDate()===p[2]}
+ function countValidSources(record){return record&&Array.isArray(record.sources)?record.sources.filter(source=>source&&isHttps(source.url)&&isDate(source.checkedAt)).length:0;}
  function buildTrustSummary(records){
   const list=Array.isArray(records)?records:[];
   const summary={total:list.length,verified:0,needsReview:0,outdated:0,discontinued:0,unconfirmed:0,unknownStatus:0,officialUrlCount:0,pricingUrlCount:0,sourceBackedCount:0,priceVerifiedCount:0};
@@ -20,7 +21,7 @@
    else summary.unknownStatus++;
    if(record&&isHttps(record.officialWebsiteUrl))summary.officialUrlCount++;
    if(record&&isHttps(record.pricingUrl))summary.pricingUrlCount++;
-   if(record&&Array.isArray(record.sources)&&record.sources.some(source=>source&&isHttps(source.url)&&isDate(source.checkedAt)))summary.sourceBackedCount++;
+   if(countValidSources(record)>0)summary.sourceBackedCount++;
    if(record&&record.priceVerificationStatus==="verified")summary.priceVerifiedCount++;
   });
   return summary;
@@ -34,5 +35,5 @@
    return [record&&record.name,record&&record.slug,record&&(record.category||record.cat)].some(value=>String(value||"").toLowerCase().includes(query));
   });
  }
- return {STATUSES,buildTrustSummary,filterTrustRecords};
+ return {STATUSES,countValidSources,buildTrustSummary,filterTrustRecords};
 });
