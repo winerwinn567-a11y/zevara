@@ -54,7 +54,43 @@
       return {tool,reasons};
     });
   }
-  const api={searchCatalog,compareCatalogTools,findAlternatives,recommendTools};
+
+  function personalizeCatalog(answers,catalog,limit){
+    const preferences=answers||{},items=Array.isArray(catalog)?catalog:[];
+    const category=String(preferences.category||"").trim().toLowerCase();
+    const terms=words([preferences.need,preferences.team,preferences.priority].filter(Boolean).join(" "));
+    if(!category&&!terms.length)return [];
+    return items.map(tool=>{
+      const toolCategory=String(tool.cat||tool.category||"").toLowerCase();
+      const fields={
+        name:words(tool.name),
+        category:words(tool.cat||tool.category),
+        bestFor:words(tool.bestFor),
+        description:words(tool.desc),
+        pros:words((tool.pros||[]).join(" "))
+      };
+      let score=0;const reasons=[];
+      if(category&&toolCategory===category){score+=14;reasons.push("Matches your selected category");}
+      const matched=new Set();
+      terms.forEach(term=>{
+        let points=0;
+        if(fields.name.includes(term))points=6;
+        else if(fields.bestFor.includes(term))points=5;
+        else if(fields.category.includes(term))points=4;
+        else if(fields.description.includes(term))points=3;
+        else if(fields.pros.includes(term))points=2;
+        if(points){score+=points;matched.add(term);}
+      });
+      if(matched.size){
+        reasons.push("Matches "+matched.size+" of your preference keywords");
+        if(fields.bestFor.some(term=>matched.has(term)))reasons.push("Its listed use case overlaps with your needs");
+      }
+      return {...tool,personalizationScore:score,personalizationReasons:reasons};
+    }).filter(item=>item.personalizationScore>0)
+      .sort((a,b)=>b.personalizationScore-a.personalizationScore||a.name.localeCompare(b.name))
+      .slice(0,Math.max(1,limit||8));
+  }
+  const api={searchCatalog,compareCatalogTools,findAlternatives,recommendTools,personalizeCatalog};
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
   root.BENITEZHFeatureEngine=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
