@@ -26,20 +26,26 @@
       .join(" ");
   }
 
-  function withinBudget(tool, budget) {
+  function budgetFit(tool, budget) {
+    if (!budget || budget === "any") return true;
+    if (tool.priceFree === true) return true;
+    if (budget === "free" && tool.priceFree === false) return false;
     const price = Number(tool.price);
-    if (budget === "free") return Boolean(tool.priceFree);
-    if (budget === "under25") return Boolean(tool.priceFree) || (Number.isFinite(price) && price <= 25);
-    if (budget === "under50") return Boolean(tool.priceFree) || (Number.isFinite(price) && price <= 50);
-    if (budget === "under100") return Boolean(tool.priceFree) || (Number.isFinite(price) && price <= 100);
-    return true;
+    if (!Number.isFinite(price)) return null;
+    if (budget === "free") return false;
+    const limit = budget === "under25" ? 25 : budget === "under50" ? 50 : budget === "under100" ? 100 : Infinity;
+    return price <= limit;
+  }
+
+  function withinBudget(tool, budget) {
+    return budgetFit(tool, budget) === true;
   }
 
   function rankTools(tools, profile) {
     const safeTools = Array.isArray(tools) ? tools : [];
     const p = profile || {};
     const category = safeTools.filter(tool => !p.need || tool.cat === p.need);
-    let candidates = category.filter(tool => withinBudget(tool, p.budget || "any"));
+    let candidates = category.filter(tool => budgetFit(tool, p.budget || "any") !== false);
     const budgetFallback = candidates.length === 0 && category.length > 0;
     if (budgetFallback) candidates = category.slice();
 
@@ -64,9 +70,10 @@
         if (!fit) cautions.push("Ease or technical depth needs checking with the vendor");
       } else points += 8;
       if (p.budget && p.budget !== "any") {
-        const fit = withinBudget(tool, p.budget);
-        add(fit, 20, "Fits the budget filter using the catalog's listed price fields");
-        if (!fit) cautions.push("Listed price is outside your selected budget");
+        const fit = budgetFit(tool, p.budget);
+        add(fit === true, 20, "Fits the budget filter using verified catalog price fields");
+        if (fit === false) cautions.push("Listed price is outside your selected budget");
+        if (fit === null) cautions.push("Current pricing is not verified in the catalog; confirm it with the vendor");
       } else points += 10;
       if (p.priority && p.priority !== "balanced") {
         const fit = patterns[p.priority] && patterns[p.priority].test(text);
