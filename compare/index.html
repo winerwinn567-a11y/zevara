@@ -88,6 +88,51 @@ footer{border-top:1px solid #e9e6e2;padding:22px 0 30px;display:flex;justify-con
 @media(max-width:650px){.wrap{width:calc(100% - 24px)}header{height:62px}.menu{display:block}.navlinks{display:none;position:absolute;top:62px;left:12px;right:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow);flex-direction:column;align-items:stretch;gap:0}.navlinks.open{display:flex}.navlinks a{padding:11px}.hero{padding:38px 0 17px}.hero h1{font-size:48px}.selector-shell{padding:14px}.duel{grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr);gap:6px}.product-pick{padding:10px}.product-monogram{width:34px;height:34px}.pick-name{font-size:11px}.product-pick select{font-size:9px;padding:0 7px}.vs-mark{width:34px;height:34px;font-size:13px}.selector-actions{align-items:flex-start;flex-wrap:wrap}.board-heading{align-items:start;flex-direction:column}.board-state{text-align:left}.arena-head:first-child{width:108px}.arena-head{height:67px;padding:9px}.arena-head strong{font-size:10px}.arena-cell{padding:10px 8px;font-size:9px;line-height:1.5}.arena-cell.factor{font-size:8px}.verdict-grid{grid-template-columns:1fr}.use-cases{grid-template-columns:1fr 1fr}}
 @media(max-width:390px){.duel{grid-template-columns:1fr;gap:8px}.vs-column{padding:2px}.vs-mark{width:30px;height:30px}.arena-head:first-child{width:88px}.arena-cell{padding:8px 6px;font-size:8px}.arena-cell.factor{font-size:7px}.use-cases{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+.book-spread{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:0;margin:17px 0 15px;perspective:1200px;filter:drop-shadow(0 16px 28px rgba(54,56,68,.07))}
+.book-page{position:relative;min-height:255px;padding:24px 25px 21px;background:linear-gradient(105deg,#fff 0%,#fffdf9 75%,#f4f1ea 100%);border:1px solid #e7e2d9;overflow:hidden}
+.book-page.page-a{border-radius:15px 3px 3px 15px;box-shadow:inset -14px 0 22px -22px rgba(59,55,47,.42)}
+.book-page.page-b{border-radius:3px 15px 15px 3px;background:linear-gradient(255deg,#fff 0%,#fffdfb 76%,#f1eef5 100%);box-shadow:inset 14px 0 22px -22px rgba(59,55,47,.4)}
+.book-page:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;background:repeating-linear-gradient(0deg,transparent 0 31px,rgba(193,190,181,.14) 32px)}
+.book-page>*{position:relative;z-index:1}
+.book-spine{background:linear-gradient(90deg,#d9d5ce,#fff,#d8d4ce);box-shadow:inset 4px 0 7px rgba(63,58,49,.08),inset -4px 0 7px rgba(63,58,49,.08)}
+.page-eyebrow{font-size:8px;letter-spacing:.16em;color:#96928b;font-weight:850;text-transform:uppercase}
+.page-product{display:flex;align-items:center;gap:12px;margin:14px 0 13px}
+.page-monogram{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#eaf0f7;color:#627da6;font-weight:900;font-size:17px}
+.page-b .page-monogram{background:#f0edf7;color:#8b80b0}
+.page-product h3{font-family:Georgia,serif;font-size:25px;font-weight:500;letter-spacing:-.04em;margin:0}
+.page-category{font-size:8px;letter-spacing:.11em;color:#9297a1;text-transform:uppercase;margin-top:4px}
+.page-rule{height:1px;background:linear-gradient(90deg,#d8d5ce,transparent);margin:13px 0}
+.page-description{font-family:Georgia,serif;font-size:15px;line-height:1.5;color:#555d69;min-height:66px}
+.page-label{font-size:8px;letter-spacing:.13em;color:#9297a1;font-weight:850;text-transform:uppercase;margin:14px 0 7px}
+.page-usecase{font-size:11px;color:#535e70;font-weight:750}
+.page-points{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.page-point{font-size:8px;line-height:1.4;border:1px solid #e9e5df;background:rgba(255,255,255,.8);padding:6px 8px;border-radius:20px;color:#727b88}
+.book-page-number{position:absolute;bottom:12px;right:18px;font-family:Georgia,serif;font-style:italic;font-size:11px;color:#b2ada4}
+.analytics-panel{margin:18px 0 15px;padding:21px;border:1px solid #e6e3df;border-radius:19px;background:linear-gradient(125deg,rgba(255,255,255,.94),rgba(244,243,248,.76));box-shadow:var(--shadow)}
+.analytics-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:15px}
+.analytics-head h3{font-family:Georgia,serif;font-size:24px;font-weight:500;letter-spacing:-.03em;margin:5px 0 0}
+.analytics-head p{font-size:9px;line-height:1.5;color:#8c929d;margin:0;text-align:right;max-width:310px}
+.metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.metric-card{min-width:0;padding:13px;border:1px solid #e9e6e2;border-radius:13px;background:rgba(255,255,255,.82)}
+.metric-label{font-size:8px;letter-spacing:.09em;color:#969ba5;text-transform:uppercase;font-weight:850;line-height:1.4}
+.metric-values{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.metric-value{font-family:Georgia,serif;font-size:24px;color:#4e5d74}
+.metric-value:last-child{color:#8b80ad}
+.metric-caption{font-size:8px;color:#9298a2;margin-top:2px}
+.comparison-bars{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:15px;padding:15px;border-radius:13px;background:rgba(255,255,255,.65);border:1px solid #ebe8e4}
+.bar-column{min-width:0}
+.bar-title{font-size:9px;font-weight:850;color:#606a79;margin-bottom:11px}
+.bar-line{display:grid;grid-template-columns:88px 1fr 18px;align-items:center;gap:7px;margin:8px 0;font-size:8px;color:#858c97}
+.bar-track{height:7px;border-radius:9px;background:#eeedf0;overflow:hidden}
+.bar-fill{height:100%;border-radius:9px;background:linear-gradient(90deg,#9bb1ce,#7e94b7)}
+.bar-column:last-child .bar-fill{background:linear-gradient(90deg,#c5bbdc,#a49acb)}
+.bar-count{font-size:8px;color:#737c8a;text-align:right;font-variant-numeric:tabular-nums}
+.analytics-foot{font-size:8px;line-height:1.55;color:#989da6;margin:11px 0 0}
+@media(max-width:800px){.book-page{padding:18px 17px;min-height:275px}.page-product h3{font-size:21px}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.book-spread{grid-template-columns:minmax(0,1fr) 15px minmax(0,1fr)}.book-page{padding:14px 11px;min-height:300px}.page-product{gap:7px}.page-monogram{width:30px;height:30px;border-radius:9px;font-size:13px}.page-product h3{font-size:16px;overflow-wrap:anywhere}.page-category{font-size:7px}.page-description{font-size:12px;min-height:95px}.page-label{font-size:7px}.page-point{font-size:7px;padding:5px 6px}.book-page-number{right:9px}.analytics-panel{padding:13px}.analytics-head{align-items:start;flex-direction:column}.analytics-head p{text-align:left}.comparison-bars{grid-template-columns:1fr;gap:12px;padding:11px}.bar-line{grid-template-columns:76px 1fr 16px}.metric-card{padding:10px}.metric-value{font-size:21px}}
+@media(max-width:390px){.book-spread{grid-template-columns:minmax(0,1fr) 10px minmax(0,1fr)}.book-page{padding:12px 8px}.page-product h3{font-size:14px}.page-description{font-size:11px}.page-point{font-size:6px}}
+
 </style>
 </head>
 <body>
@@ -120,7 +165,26 @@ footer{border-top:1px solid #e9e6e2;padding:22px 0 30px;display:flex;justify-con
 <button class="tab" type="button" role="tab" data-tab="integrations" aria-selected="false">Integrations</button>
 <button class="tab" type="button" role="tab" data-tab="security" aria-selected="false">Security</button>
 </div>
+<div class="book-spread" id="book-spread" aria-label="Two software products shown as facing pages">
+<article class="book-page page-a"><div class="page-eyebrow">CONTENDER ONE · FIELD NOTES</div><div class="page-product"><div class="page-monogram" id="page-mark-a">A</div><div><h3 id="page-name-a">ActiveCampaign</h3><div class="page-category" id="page-category-a">EMAIL MARKETING</div></div></div><div class="page-rule"></div><div class="page-description" id="page-desc-a">A closer look at the first product in your comparison.</div><div class="page-label">BEST FOR</div><div class="page-usecase" id="page-best-a">Use case from catalog</div><div class="page-label">CATALOG NOTES</div><div class="page-points" id="page-points-a"><span class="page-point">Strengths and trade-offs</span></div><span class="book-page-number">01</span></article>
+<div class="book-spine" aria-hidden="true"></div>
+<article class="book-page page-b"><div class="page-eyebrow">CONTENDER TWO · FIELD NOTES</div><div class="page-product"><div class="page-monogram" id="page-mark-b">B</div><div><h3 id="page-name-b">Mailchimp</h3><div class="page-category" id="page-category-b">EMAIL MARKETING</div></div></div><div class="page-rule"></div><div class="page-description" id="page-desc-b">A closer look at the second product in your comparison.</div><div class="page-label">BEST FOR</div><div class="page-usecase" id="page-best-b">Use case from catalog</div><div class="page-label">CATALOG NOTES</div><div class="page-points" id="page-points-b"><span class="page-point">Strengths and trade-offs</span></div><span class="book-page-number">02</span></article>
+</div>
 <div class="arena-grid" id="arena-grid"><div class="arena-empty">Choose two products, then build your comparison. The board will show available catalog details and clearly label missing information.</div></div>
+<section class="analytics-panel" id="analytics-panel" aria-label="Comparison analytics">
+<div class="analytics-head"><div><div class="card-kicker">THE ANALYTICS DESK · CATALOG SIGNALS</div><h3>Look beyond the feature list.</h3></div><p>These indicators count what the current catalog records. They are not independent product ratings or measured performance results.</p></div>
+<div class="metric-grid">
+<div class="metric-card"><div class="metric-label">Listed strengths</div><div class="metric-values"><div><div class="metric-value" id="metric-pros-a">—</div><div class="metric-caption" id="metric-pros-name-a">Contender one</div></div><div><div class="metric-value" id="metric-pros-b">—</div><div class="metric-caption" id="metric-pros-name-b">Contender two</div></div></div></div>
+<div class="metric-card"><div class="metric-label">Listed trade-offs</div><div class="metric-values"><div><div class="metric-value" id="metric-cons-a">—</div><div class="metric-caption">Contender one</div></div><div><div class="metric-value" id="metric-cons-b">—</div><div class="metric-caption">Contender two</div></div></div></div>
+<div class="metric-card"><div class="metric-label">Catalog completeness</div><div class="metric-values"><div><div class="metric-value" id="metric-complete-a">—</div><div class="metric-caption">Contender one</div></div><div><div class="metric-value" id="metric-complete-b">—</div><div class="metric-caption">Contender two</div></div></div></div>
+<div class="metric-card"><div class="metric-label">Listed price field</div><div class="metric-values"><div><div class="metric-value" id="metric-price-a">—</div><div class="metric-caption">Contender one</div></div><div><div class="metric-value" id="metric-price-b">—</div><div class="metric-caption">Contender two</div></div></div></div>
+</div>
+<div class="comparison-bars">
+<div class="bar-column"><div class="bar-title" id="bar-title-a">Contender one · catalog entries</div><div class="bar-line"><span>Strengths</span><div class="bar-track"><div class="bar-fill" id="bar-pros-a" style="width:0%"></div></div><span class="bar-count" id="bar-pros-count-a">0</span></div><div class="bar-line"><span>Trade-offs</span><div class="bar-track"><div class="bar-fill" id="bar-cons-a" style="width:0%"></div></div><span class="bar-count" id="bar-cons-count-a">0</span></div></div>
+<div class="bar-column"><div class="bar-title" id="bar-title-b">Contender two · catalog entries</div><div class="bar-line"><span>Strengths</span><div class="bar-track"><div class="bar-fill" id="bar-pros-b" style="width:0%"></div></div><span class="bar-count" id="bar-pros-count-b">0</span></div><div class="bar-line"><span>Trade-offs</span><div class="bar-track"><div class="bar-fill" id="bar-cons-b" style="width:0%"></div></div><span class="bar-count" id="bar-cons-count-b">0</span></div></div>
+</div>
+<p class="analytics-foot">Catalog completeness = number of populated fields among category, best-for, description, strengths, trade-offs and price. A larger count does not mean a better product. Listed prices are catalog snapshots; confirm current billing, currency, tiers and terms with each vendor.</p>
+</section>
 <div class="verdict-grid">
 <article class="verdict-card"><div class="card-kicker">THE VERDICT · NO ARTIFICIAL WINNER</div><h3 id="verdict-title">The right choice depends on your workflow.</h3><p id="verdict-copy">Once you select two products, this space will summarize the available differences without inventing a score or declaring a winner unsupported by evidence.</p><div class="use-cases" id="use-cases"><div class="use-case"><strong>What to look for</strong><span>Match the product to the job you need done.</span></div><div class="use-case"><strong>Before you buy</strong><span>Confirm current terms and pricing with the vendor.</span></div></div></article>
 <aside class="evidence-card"><div class="card-kicker">EVIDENCE &amp; SOURCES</div><div class="evidence-list" id="evidence-list"><div class="evidence-link"><span>Official vendor references appear here</span><span>↗</span></div></div><p class="disclaimer">Catalog descriptions and listed strengths or limitations are not independent test results. Prices, features, integrations and security claims must be confirmed with current vendor documentation. Source links are provided for verification; no live vendor audit is implied.</p></aside>
@@ -165,9 +229,36 @@ function rowsFor(result,tab){
  if(tab==="integrations")return [{label:"Integration coverage",first:"Not listed in the retained catalog. Verify supported integrations with the vendor.",second:"Not listed in the retained catalog. Verify supported integrations with the vendor."}];
  return [{label:"Security & compliance",first:"No verified security evidence stored in this catalog view. Review current vendor security documentation.",second:"No verified security evidence stored in this catalog view. Review current vendor security documentation."}];
 }
+function renderBookItem(item,suffix){
+ const $id=id=>$(id);
+ $id("page-mark-"+suffix).textContent=(item.name.trim()[0]||"?").toUpperCase();
+ $id("page-name-"+suffix).textContent=item.name;
+ $id("page-category-"+suffix).textContent=item.cat||item.category||"CATEGORY NOT LISTED";
+ $id("page-desc-"+suffix).textContent=item.desc||"No product overview is recorded in the retained catalog.";
+ $id("page-best-"+suffix).textContent=item.bestFor||"Not specified in the retained catalog.";
+ const points=[...(item.pros||[]).slice(0,2).map(value=>"+"+value),...(item.cons||[]).slice(0,2).map(value=>"−"+value)];
+ $id("page-points-"+suffix).innerHTML=points.length?points.map(value=>'<span class="page-point">'+esc(value)+'</span>').join(""):'<span class="page-point">No notes listed</span>';
+}
+function renderAnalytics(a,b){
+ const fields=["cat","bestFor","desc","pros","cons","price"];
+ const completeness=item=>fields.filter(key=>item[key]!==undefined&&item[key]!==null&&item[key]!==""&&(!(Array.isArray(item[key]))||item[key].length>0)).length;
+ const count=(item,key)=>Array.isArray(item[key])?item[key].length:0;
+ const price=item=>item.price===undefined||item.price===null||item.price===""?"—":"$"+esc(item.price);
+ [["pros",count(a,"pros"),count(b,"pros")],["cons",count(a,"cons"),count(b,"cons")]].forEach(([key,x,y])=>{
+  $("metric-"+key+"-a").textContent=x;$("metric-"+key+"-b").textContent=y;
+  const max=Math.max(x,y,1);
+  $("bar-"+key+"-a").style.width=(x/max*100)+"%";$("bar-"+key+"-b").style.width=(y/max*100)+"%";
+  $("bar-"+key+"-count-a").textContent=x;$("bar-"+key+"-count-b").textContent=y;
+ });
+ $("metric-complete-a").textContent=completeness(a)+"/6";$("metric-complete-b").textContent=completeness(b)+"/6";
+ $("metric-price-a").textContent=price(a);$("metric-price-b").textContent=price(b);
+ $("metric-pros-name-a").textContent=a.name;$("metric-pros-name-b").textContent=b.name;
+ $("bar-title-a").textContent=a.name+" · catalog entries";$("bar-title-b").textContent=b.name+" · catalog entries";
+}
 function renderBoard(){
  const result=state.result;if(!result)return;
  const a=result.first,b=result.second;
+ renderBookItem(a,"a");renderBookItem(b,"b");renderAnalytics(a,b);
  $("board-title").textContent=a.name+" vs "+b.name;
  $("board-subtitle").textContent="A structured comparison using the information currently retained by BENITEZH.";
  $("board-state").textContent="2 products · "+state.activeTab+" view";
