@@ -16,6 +16,10 @@ function buildSitemap(rows) {
   const entries = [
     `  <url><loc>${SITE_URL}/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>`
   ];
+  const corePaths = ["browse/", "vendors/"];
+  for (const path of corePaths) {
+    entries.push(`  <url><loc>${SITE_URL}/${path}</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>`);
+  }
   const legalPaths = ["privacy", "terms", "affiliate-disclosure", "methodology", "cookies"];
   for (const path of legalPaths) {
     entries.push(
