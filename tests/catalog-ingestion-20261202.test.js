@@ -713,6 +713,31 @@ const expectedBatch = [
   { name: "Guidewire", slug: "guidewire", url: "https://www.guidewire.com/" },
   { name: "EZLynx", slug: "ezlynx", url: "https://www.ezlynx.com/" },
   { name: "Indio", slug: "indio", url: "https://www.useindio.com/" },
+  { name: "Toast", slug: "toast", url: "https://pos.toasttab.com/" },
+  { name: "Lightspeed", slug: "lightspeed", url: "https://www.lightspeedhq.com/" },
+  { name: "Clover", slug: "clover", url: "https://www.clover.com/" },
+  { name: "TouchBistro", slug: "touchbistro", url: "https://www.touchbistro.com/" },
+  { name: "SpotOn", slug: "spoton", url: "https://www.spoton.com/" },
+  { name: "NCR Voyix", slug: "ncr-voyix", url: "https://www.ncrvoyix.com/" },
+  { name: "Oracle Food & Beverage", slug: "oracle-food-beverage", url: "https://www.oracle.com/food-beverage/" },
+  { name: "Epos Now", slug: "epos-now", url: "https://www.eposnow.com/" },
+  { name: "Loyverse", slug: "loyverse", url: "https://loyverse.com/" },
+  { name: "7shifts", slug: "7shifts", url: "https://www.7shifts.com/" },
+  { name: "Restaurant365", slug: "restaurant365", url: "https://www.restaurant365.com/" },
+  { name: "MarginEdge", slug: "marginedge", url: "https://www.marginedge.com/" },
+  { name: "MarketMan", slug: "marketman", url: "https://www.marketman.com/" },
+  { name: "Craftable", slug: "craftable", url: "https://craftable.com/" },
+  { name: "Deputy", slug: "deputy", url: "https://www.deputy.com/" },
+  { name: "When I Work", slug: "when-i-work", url: "https://wheniwork.com/" },
+  { name: "Homebase", slug: "homebase", url: "https://www.joinhomebase.com/" },
+  { name: "Sling", slug: "sling", url: "https://getsling.com/" },
+  { name: "Connecteam", slug: "connecteam", url: "https://connecteam.com/" },
+  { name: "Crunchtime Ops Execution", slug: "crunchtime-ops-execution", url: "https://www.zenput.com/" },
+  { name: "OpenTable for Restaurants", slug: "opentable-restaurants", url: "https://www.opentable.com/restaurant-solutions/" },
+  { name: "Tock", slug: "tock", url: "https://www.exploretock.com/" },
+  { name: "SevenRooms", slug: "sevenrooms", url: "https://sevenrooms.com/" },
+  { name: "Olo", slug: "olo", url: "https://www.olo.com/" },
+  { name: "ResDiary", slug: "resdiary", url: "https://resdiary.com/" },
 ];
 
 test("December 2 catalog batch contains only new, uniquely identified software records", () => {
@@ -730,5 +755,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 761);
+  assert.equal(catalog.length, 786);
 });
