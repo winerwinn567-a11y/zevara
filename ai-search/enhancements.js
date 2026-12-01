@@ -16,6 +16,6 @@
   function enhance(){cards.querySelectorAll('.tool').forEach(card=>{const title=card.querySelector('h3')?.textContent?.trim();const foot=card.querySelector('.tool-foot');if(!title||!foot||foot.querySelector('.enhance-pin'))return;const btn=document.createElement('button');btn.type='button';btn.className='enhance-pin';btn.textContent='＋ Shortlist';btn.setAttribute('aria-label','Add '+title+' to shortlist');btn.addEventListener('click',()=>{if(selected.has(title)){selected.delete(title);btn.classList.remove('active');btn.textContent='＋ Shortlist';}else{selected.set(title,{name:title,card});btn.classList.add('active');btn.textContent='✓ Shortlisted';}updateTray();});foot.insertBefore(btn,foot.firstChild);});}
   toolbar.querySelector('select').addEventListener('change',e=>{sortMode=e.target.value;applySort();});
   tray.querySelector('.enhance-clear').addEventListener('click',()=>{selected.clear();cards.querySelectorAll('.enhance-pin').forEach(b=>{b.classList.remove('active');b.textContent='＋ Shortlist';});updateTray();});
-  new MutationObserver(()=>enhance()).observe(cards,{childList:true,subtree:true});
+  const observer=new MutationObserver(()=>enhance());observer.observe(cards,{childList:true,subtree:true});\n  window.addEventListener('resize',()=>{if(window.innerWidth<560)tray.style.flexDirection='column';else tray.style.flexDirection='row';});\n  if(window.innerWidth<560)tray.style.flexDirection='column';
   enhance();
 })();
