@@ -3,13 +3,14 @@ const test=require("node:test");
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const html=fs.readFileSync("saved-stacks/index.html","utf8");
+const engine=fs.readFileSync("saved-stacks/workspace-engine.js","utf8");
 test("Saved Stacks workspace uses a distinct asymmetric, colorful workspace composition",()=>{
  assert.match(html,/grid-template-columns:minmax\(0,1\.65fr\) minmax\(290px,\.75fr\)/);
  assert.match(html,/linear-gradient\(100deg,#8174d5,#a28be0 65%,#d69ab7\)/);
  assert.match(html,/Category constellation/);
 });
 test("Saved Stacks page preserves the existing browser storage key and loads retained catalog data",()=>{
- assert.match(html,/zevara-decision-os-saved-stacks-v1/);
+ assert.match(engine,/zevara-decision-os-saved-stacks-v1/);
  assert.match(html,/fetch\("\/saved-stacks\/catalog\.json"/);
  assert.match(html,/window\.BENITEZHStacks\.createStack/);
 });
