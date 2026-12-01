@@ -181,6 +181,30 @@ const expectedBatch = [
   { name: "Twilio Segment", slug: "twilio-segment", url: "https://www.twilio.com/en-us/segment" },
   { name: "RudderStack", slug: "rudderstack", url: "https://www.rudderstack.com/" },
   { name: "Hightouch", slug: "hightouch", url: "https://hightouch.com/" },
+  { name: "Workday", slug: "workday", url: "https://www.workday.com/" },
+  { name: "ADP", slug: "adp", url: "https://www.adp.com/" },
+  { name: "Paylocity", slug: "paylocity", url: "https://www.paylocity.com/" },
+  { name: "UKG", slug: "ukg", url: "https://www.ukg.com/" },
+  { name: "Dayforce", slug: "dayforce", url: "https://www.dayforce.com/" },
+  { name: "Personio", slug: "personio", url: "https://www.personio.com/" },
+  { name: "Lever", slug: "lever", url: "https://www.lever.co/" },
+  { name: "Workable", slug: "workable", url: "https://www.workable.com/" },
+  { name: "Ashby", slug: "ashby", url: "https://www.ashbyhq.com/" },
+  { name: "15Five", slug: "15five", url: "https://www.15five.com/" },
+  { name: "Lattice", slug: "lattice", url: "https://lattice.com/" },
+  { name: "Culture Amp", slug: "culture-amp", url: "https://www.cultureamp.com/" },
+  { name: "Leapsome", slug: "leapsome", url: "https://www.leapsome.com/" },
+  { name: "ChartHop", slug: "charthop", url: "https://www.charthop.com/" },
+  { name: "Docebo", slug: "docebo", url: "https://www.docebo.com/" },
+  { name: "TalentLMS", slug: "talentlms", url: "https://www.talentlms.com/" },
+  { name: "Absorb LMS", slug: "absorb-lms", url: "https://www.absorbai.com/" },
+  { name: "LearnUpon", slug: "learnupon", url: "https://www.learnupon.com/" },
+  { name: "360Learning", slug: "360learning", url: "https://360learning.com/" },
+  { name: "Canvas LMS", slug: "canvas-lms", url: "https://www.instructure.com/canvas" },
+  { name: "Teachable", slug: "teachable", url: "https://www.teachable.com/" },
+  { name: "Thinkific", slug: "thinkific", url: "https://www.thinkific.com/" },
+  { name: "Kajabi", slug: "kajabi", url: "https://www.kajabi.com/" },
+  { name: "LearnWorlds", slug: "learnworlds", url: "https://www.learnworlds.com/" },
 ];
 
 test("December 2 catalog batch contains only new, uniquely identified software records", () => {
@@ -198,5 +222,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 229);
+  assert.equal(catalog.length, 253);
 });
