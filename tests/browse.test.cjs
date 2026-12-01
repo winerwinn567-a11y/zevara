@@ -18,11 +18,11 @@ test("Browse Tools search returns no false results for unmatched queries", () =>
   assert.deepEqual(engine.searchCatalog("xqzvblorp", catalog), []);
 });
 
-test("Browse Tools uses a distinct winter glass layout, not only recolored legacy styles", () => {
+test("Browse Tools renders visible snow crystals above the page without blocking interaction", () => {
   const fs = require("node:fs");
   const html = fs.readFileSync(require("node:path").join(__dirname, "../browse/index.html"), "utf8");
-  assert.match(html, /\.winter-hero/);
-  assert.match(html, /\.winter-search-panel/);
-  assert.match(html, /\.winter-tool-card/);
-  assert.match(html, /snow-crystal/);
+  assert.match(html, /<div class='snowfall' aria-hidden='true'><\/div>/);
+  assert.match(html, /\.snowfall\{[^}]*z-index:30;pointer-events:none/s);
+  assert.match(html, /\.snowfall:before,.snowfall:after\{content:"❄"/);
+  assert.match(html, /@keyframes snowfallDrift/);
 });
