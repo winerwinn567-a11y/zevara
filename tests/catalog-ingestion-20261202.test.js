@@ -321,6 +321,29 @@ const expectedBatch = [
   { name: "SurveyMonkey", slug: "surveymonkey", url: "https://www.surveymonkey.com/" },
   { name: "Qualtrics", slug: "qualtrics", url: "https://www.qualtrics.com/" },
   { name: "Alchemer", slug: "alchemer", url: "https://www.alchemer.com/" },
+  { name: "Cohere", slug: "cohere", url: "https://cohere.com/" },
+  { name: "Groq", slug: "groq", url: "https://groq.com/" },
+  { name: "Together AI", slug: "together-ai", url: "https://www.together.ai/" },
+  { name: "Fireworks AI", slug: "fireworks-ai", url: "https://fireworks.ai/" },
+  { name: "Replicate", slug: "replicate", url: "https://replicate.com/" },
+  { name: "Hugging Face", slug: "hugging-face", url: "https://huggingface.co/" },
+  { name: "Modal", slug: "modal", url: "https://modal.com/" },
+  { name: "Baseten", slug: "baseten", url: "https://www.baseten.co/" },
+  { name: "RunPod", slug: "runpod", url: "https://www.runpod.io/" },
+  { name: "fal.ai", slug: "fal-ai", url: "https://fal.ai/" },
+  { name: "Deepgram", slug: "deepgram", url: "https://deepgram.com/" },
+  { name: "AssemblyAI", slug: "assemblyai", url: "https://www.assemblyai.com/" },
+  { name: "Cartesia", slug: "cartesia", url: "https://www.cartesia.ai/" },
+  { name: "Speechmatics", slug: "speechmatics", url: "https://www.speechmatics.com/" },
+  { name: "LangChain", slug: "langchain", url: "https://www.langchain.com/" },
+  { name: "LangSmith", slug: "langsmith", url: "https://www.langchain.com/langsmith-platform" },
+  { name: "LlamaIndex", slug: "llamaindex", url: "https://www.llamaindex.ai/" },
+  { name: "Dify", slug: "dify", url: "https://dify.ai/" },
+  { name: "Langflow", slug: "langflow", url: "https://www.langflow.org/" },
+  { name: "Relevance AI", slug: "relevance-ai", url: "https://relevanceai.com/" },
+  { name: "Gumloop", slug: "gumloop", url: "https://www.gumloop.com/" },
+  { name: "Lindy", slug: "lindy", url: "https://www.lindy.ai/" },
+  { name: "OpenAI API", slug: "openai-api", url: "https://platform.openai.com/" },
 ];
 
 test("December 2 catalog batch contains only new, uniquely identified software records", () => {
@@ -338,5 +361,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 369);
+  assert.equal(catalog.length, 392);
 });
