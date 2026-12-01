@@ -19,7 +19,7 @@ test("decision workflow accepts a goal, a 2–5 product shortlist, priorities, c
     "decision-priorities", "decision-concerns", "decision-requirements",
     "run-decision", "decision-results"
   ]) assert.ok(page.includes('id="' + id + '"'), "Missing decision control: " + id);
-  assert.match(page, /two to five products/i);
+  assert.match(page, /2–5 products per decision/);
 });
 
 test("decision results preserve the official website link and evidence caveats", () => {
