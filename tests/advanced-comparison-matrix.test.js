@@ -37,7 +37,9 @@ test("does not display unverified prices as facts", () => {
 test("only exposes HTTPS official websites and source links", () => {
   const matrix = buildComparisonMatrix(["alpha", "gamma"], catalog);
   assert.equal(matrix.tools[0].officialWebsiteUrl, "https://alpha.example/");
+  assert.equal(matrix.tools[0].pricingUrl, "https://alpha.example/pricing");
   assert.equal(matrix.tools[1].officialWebsiteUrl, null);
+  assert.equal(matrix.tools[1].pricingUrl, null);
   assert.equal(matrix.tools[0].sources[0].url, "https://alpha.example/pricing");
   assert.deepEqual(matrix.tools[1].sources, []);
 });
@@ -47,4 +49,17 @@ test("missing catalog fields remain explicitly unavailable", () => {
   const strengths = matrix.rows.find((row) => row.key === "strengths");
   assert.equal(strengths.values[0].value, "Not listed in the catalog.");
   assert.equal(strengths.values[1].value, "Not listed in the catalog.");
+});
+
+test("never substitutes affiliate destinations for official websites", () => {
+  const affiliateOnly = [{ name: "Partner", slug: "partner", affiliateUrl: "https://partner.example/ref", affiliate: true }];
+  const matrix = buildComparisonMatrix(["partner", "alpha"], [...affiliateOnly, ...catalog]);
+  assert.equal(matrix.tools[0].officialWebsiteUrl, null);
+});
+
+test("rejects non-HTTPS pricing destinations before exposing them", () => {
+  const unsafe = [{ ...catalog[0], slug: "unsafe", pricingUrl: "javascript:alert(1)" }];
+  const matrix = buildComparisonMatrix(["unsafe", "beta"], [...unsafe, ...catalog.slice(1)]);
+  assert.equal(matrix.tools[0].pricingUrl, null);
+  assert.equal(matrix.rows.find(row => row.key === "pricing").values[0].sourceUrl, null);
 });
