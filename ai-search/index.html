@@ -26,7 +26,7 @@ a{color:inherit}.shell{max-width:1220px;margin:auto;padding:26px 28px 70px}.top{
 </section>
 <section class="search-panel"><form class="search-row" id="search-form"><div class="search-icon">⌕</div><input id="query" autocomplete="off" placeholder="e.g. I need to automate email campaigns for a small business…" aria-label="Describe what you need"><button class="search-btn" type="submit">Find my tools <span aria-hidden="true">↗</span></button></form><div class="suggestions"><span>TRY:</span><button class="chip" data-query="send newsletters automatically">Automate newsletters</button><button class="chip" data-query="manage customer relationships and leads">Manage customer leads</button><button class="chip" data-query="free tools for project management">Free project tools</button><button class="chip" data-query="design social media graphics">Create social graphics</button></div></section>
 <section class="workspace">
-<aside class="filters"><div class="filter-head">Refine discovery</div><div class="filter-group"><strong>Availability</strong><label><input id="free-only" type="checkbox"> Has a free plan</label></div><div class="filter-group"><strong>Category</strong><div id="category-filters"><label><input type="radio" name="category" value="all" checked> All categories</label></div></div><div class="filter-group"><strong>Results</strong><label><input type="radio" name="limit" value="6"> 6 tools</label><label><input type="radio" name="limit" value="12" checked> 12 tools</label><button class="reset" id="reset">Reset filters ↺</button></div></aside>
+<aside class="filters"><div class="filter-head">Refine discovery</div><div class="filter-group"><strong>Availability</strong><label><input id="free-only" type="checkbox"> Has a free plan</label></div><div class="filter-group"><strong>Category</strong><input id="category-query" list="category-options" placeholder="Search categories" aria-label="Filter by category" style="width:100%;border:1px solid #e5e6f2;border-radius:10px;padding:10px;font:inherit;font-size:12px"><datalist id="category-options"></datalist></div><div class="filter-group"><strong>Results</strong><label><input type="radio" name="limit" value="6"> 6 tools</label><label><input type="radio" name="limit" value="12" checked> 12 tools</label><button class="reset" id="reset">Reset filters ↺</button></div></aside>
 <main class="results"><div class="result-head"><div><h2 id="result-title">Explore by intent</h2><p id="result-subtitle">Start with a goal, problem, or task — not a product name.</p></div><div class="intent hidden" id="intent-pill"></div></div><div class="cards" id="results" aria-live="polite"><div class="empty"><b>Your next great tool may be one sentence away.</b>Try a search above to see relevant tools and why they matched.</div></div><p class="note">Search results are ranked using catalog text, category intent, and declared catalog fields. This is a transparent catalog-based matching engine, not a generative AI model or an independent product test. Pricing and free-plan labels should be confirmed with each vendor.</p></main>
 </section>
 <footer class="footer"><span>BENITEZH · AI Semantic Search</span><span>Discover thoughtfully. Choose confidently.</span></footer>
@@ -34,21 +34,21 @@ a{color:inherit}.shell{max-width:1220px;margin:auto;padding:26px 28px 70px}.top{
 <script src="./search-engine.js"></script>
 <script>
 (function(){
- const $=id=>document.getElementById(id), state={query:'',category:'all',freeOnly:false,limit:12};
+ const $=id=>document.getElementById(id), state={query:'',category:'',freeOnly:false,limit:12};
  let catalog=[];
  const colors=[['#eef0ff','#6258d8','#e9e6ff'],['#e7faff','#168eae','#d9f8ff'],['#fff0f6','#c04f91','#ffe2f0'],['#fff4e7','#bb741d','#ffecd2'],['#e9fbf4','#238b6a','#d8f7e9']];
  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
  function money(t){if(t.priceFree===true)return 'Free plan';if(typeof t.price==='number')return 'From $'+t.price+'/mo*';return 'Pricing varies';}
  function renderCategories(){
    const cats=[...new Set(catalog.map(t=>t.cat||t.category).filter(Boolean))].sort();
-   $('category-filters').innerHTML='<label><input type="radio" name="category" value="all" checked> All categories</label>'+cats.map(c=>'<label><input type="radio" name="category" value="'+esc(c)+'"> '+esc(c)+'</label>').join('');
-   $('category-filters').querySelectorAll('input').forEach(input=>input.addEventListener('change',()=>{state.category=input.value;render();}));
+   $('category-options').innerHTML=cats.map(c=>'<option value="'+esc(c)+'"></option>').join('');
+   $('category-query').addEventListener('input',()=>{state.category=$('category-query').value.trim();render();});
  }
  function run(){
    const engine=window.BenitezSemanticSearch;
    if(!engine)return {results:[],interpretedIntent:{categories:[]},total:0};
    const result=engine.searchTools(catalog,state.query,{freeOnly:state.freeOnly,limit:24});
-   if(state.category!=='all')result.results=result.results.filter(t=>(t.cat||t.category)===state.category);
+   if(state.category)result.results=result.results.filter(t=>(t.cat||t.category||'').toLowerCase().includes(state.category.toLowerCase()));
    result.results=result.results.slice(0,state.limit);result.total=result.results.length;
    return result;
  }
@@ -62,16 +62,16 @@ a{color:inherit}.shell{max-width:1220px;margin:auto;padding:26px 28px 70px}.top{
    if(!results.length){$('results').innerHTML='<div class="empty"><b>No close catalog match found.</b>Try describing the task differently, removing a filter, or using a broader category.</div>';return;}
    $('results').innerHTML=results.map((t,i)=>{
      const palette=colors[i%colors.length], reasons=(t.matchReasons||[]).slice(0,3);
-     const official=t.officialUrl&&/^https:\/\//.test(t.officialUrl)?t.officialUrl:(t.featuresLink&&/^https:\/\//.test(t.featuresLink)?t.featuresLink:(t.affiliateUrl&&/^https:\/\//.test(t.affiliateUrl)?t.affiliateUrl:(t.pricingLink&&/^https:\/\//.test(t.pricingLink)?t.pricingLink:null)));
-     return '<article class="tool" style="--tint:'+palette[0]+';--accent:'+palette[1]+';--glow:'+palette[2]+'"><div class="tool-top"><div class="tool-brand"><div class="tool-logo">'+esc(t.name.slice(0,1))+'</div><div><h3>'+esc(t.name)+'</h3><div class="category">'+esc(t.cat||t.category||'Software')+'</div></div></div><span class="match">'+Math.round(t.relevanceScore*10)/10+' match pts</span></div><p class="tool-desc">'+esc(t.desc||t.bestFor||'Explore this tool in the catalog.')+'</p><div class="why">'+(reasons.length?reasons.map(r=>'<span>'+esc(r)+'</span>').join(''):'<span>Catalog category match</span>')+'</div><div class="tool-foot"><span class="price">'+esc(money(t))+'</span>'+(official?'<a href="'+esc(official)+'" target="_blank" rel="noopener noreferrer">Vendor details ↗</a>':'<span>Vendor link unavailable</span>')+'</div></article>';
+     const official=[t.officialWebsiteUrl,t.officialUrl,t.featuresUrl,t.featuresLink].find(url=>typeof url==='string'&&/^https:\/\//.test(url));
+     return '<article class="tool" style="--tint:'+palette[0]+';--accent:'+palette[1]+';--glow:'+palette[2]+'"><div class="tool-top"><div class="tool-brand"><div class="tool-logo">'+esc(t.name.slice(0,1))+'</div><div><h3>'+esc(t.name)+'</h3><div class="category">'+esc(t.cat||t.category||'Software')+'</div></div></div><span class="match">'+Math.round(t.relevanceScore*10)/10+' match pts</span></div><p class="tool-desc">'+esc(t.desc||t.bestFor||'Explore this tool in the catalog.')+'</p><div class="why">'+(reasons.length?reasons.map(r=>'<span>'+esc(r)+'</span>').join(''):'<span>Catalog category match</span>')+'</div><div class="tool-foot"><span class="price">'+esc(money(t))+'</span>'+(official?'<a href="'+esc(official)+'" target="_blank" rel="noopener noreferrer">Visit Official Website ↗</a>':'<span>Official website not verified</span>')+'</div></article>';
    }).join('');
  }
  $('search-form').addEventListener('submit',e=>{e.preventDefault();state.query=$('query').value.trim();render();});
  document.querySelectorAll('[data-query]').forEach(b=>b.addEventListener('click',()=>{$('query').value=b.dataset.query;state.query=b.dataset.query;render();}));
  $('free-only').addEventListener('change',e=>{state.freeOnly=e.target.checked;render();});
  document.querySelectorAll('input[name="limit"]').forEach(i=>i.addEventListener('change',()=>{state.limit=Number(i.value);render();}));
- $('reset').addEventListener('click',()=>{state.category='all';state.freeOnly=false;state.limit=12;$('free-only').checked=false;document.querySelector('input[name="limit"][value="12"]').checked=true;const all=document.querySelector('input[name="category"][value="all"]');if(all)all.checked=true;render();});
- fetch('./catalog.json').then(r=>{if(!r.ok)throw new Error('catalog unavailable');return r.json();}).then(data=>{catalog=Array.isArray(data)?data:[];renderCategories();render();}).catch(()=>{$('results').innerHTML='<div class="empty"><b>Search catalog could not be loaded.</b>Please try again later.</div>';});
+ $('reset').addEventListener('click',()=>{state.category='';state.freeOnly=false;state.limit=12;$('category-query').value='';$('free-only').checked=false;document.querySelector('input[name="limit"][value="12"]').checked=true;render();});
+ fetch('../features/catalog.json').then(r=>{if(!r.ok)throw new Error('catalog unavailable');return r.json();}).then(data=>{catalog=Array.isArray(data)?data:[];renderCategories();render();}).catch(()=>{$('results').innerHTML='<div class="empty"><b>Search catalog could not be loaded.</b>Please try again later.</div>';});
 })();
 </script>
 <script src="./enhancements.js"></script>
