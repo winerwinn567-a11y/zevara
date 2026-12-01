@@ -90,7 +90,25 @@
       .sort((a,b)=>b.personalizationScore-a.personalizationScore||a.name.localeCompare(b.name))
       .slice(0,Math.max(1,limit||8));
   }
-  const api={searchCatalog,compareCatalogTools,findAlternatives,recommendTools,personalizeCatalog};
+  function recommendRelatedTools(slug,catalog,limit){
+    const items=Array.isArray(catalog)?catalog:[],source=items.find(item=>item.slug===slug);
+    if(!source)return [];
+    const sourceCategory=String(source.cat||source.category||"").trim().toLowerCase();
+    const stop=new Set(["the","and","for","with","from","that","this","your","you","are","into","tool","tools","software","platform","team","teams","business","use","using","to","of","in","a","an","or"]);
+    const terms=words([source.bestFor,source.desc,(source.pros||[]).join(" ")].join(" ")).filter(term=>term.length>2&&!stop.has(term));
+    const explicit=new Set((source.alternatives||[]).map(name=>String(name).toLowerCase()));
+    return items.filter(item=>item.slug!==slug).map(item=>{
+      const reasons=[];let score=0;
+      if(explicit.has(String(item.name||"").toLowerCase())){score+=100;reasons.push("Catalog-listed alternative");}
+      const category=String(item.cat||item.category||"").trim().toLowerCase();
+      if(sourceCategory&&category===sourceCategory){score+=12;reasons.push("Same catalog category");}
+      const candidateTerms=new Set(words([item.bestFor,item.desc,(item.pros||[]).join(" ")].join(" ")));
+      const shared=terms.filter(term=>candidateTerms.has(term));
+      if(shared.length){score+=Math.min(shared.length,8)*3;reasons.push("Overlapping catalog use-case terms: "+shared.slice(0,4).join(", "));}
+      return {tool:item,score,reasons};
+    }).filter(item=>item.score>0).sort((a,b)=>b.score-a.score||a.tool.name.localeCompare(b.tool.name)).slice(0,Math.max(1,limit||6));
+  }
+  const api={searchCatalog,compareCatalogTools,findAlternatives,recommendTools,personalizeCatalog,recommendRelatedTools};
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
   root.BENITEZHFeatureEngine=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
