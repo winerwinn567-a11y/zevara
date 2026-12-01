@@ -816,6 +816,31 @@ const expectedBatch = [
   { name: "Talkdesk", slug: "talkdesk", url: "https://www.talkdesk.com/" },
   { name: "LivePerson", slug: "liveperson", url: "https://www.liveperson.com/" },
   { name: "Twilio Flex", slug: "twilio-flex", url: "https://www.twilio.com/en-us/flex" },
+  { name: "Eventbrite Organizer", slug: "eventbrite-organizer", url: "https://www.eventbrite.com/organizer/overview/" },
+  { name: "Cvent", slug: "cvent", url: "https://www.cvent.com/" },
+  { name: "Bizzabo", slug: "bizzabo", url: "https://www.bizzabo.com/" },
+  { name: "Whova", slug: "whova", url: "https://whova.com/" },
+  { name: "Airmeet", slug: "airmeet", url: "https://www.airmeet.com/" },
+  { name: "Goldcast", slug: "goldcast", url: "https://www.goldcast.io/" },
+  { name: "ON24", slug: "on24", url: "https://www.on24.com/" },
+  { name: "Demio", slug: "demio", url: "https://www.demio.com/" },
+  { name: "WebinarJam", slug: "webinarjam", url: "https://webinarjam.com/" },
+  { name: "Livestorm", slug: "livestorm", url: "https://livestorm.co/" },
+  { name: "BigMarker", slug: "bigmarker", url: "https://www.bigmarker.com/" },
+  { name: "RingCentral Events", slug: "ringcentral-events", url: "https://www.ringcentral.com/rc-events" },
+  { name: "Swapcard", slug: "swapcard", url: "https://www.swapcard.com/" },
+  { name: "Swoogo", slug: "swoogo", url: "https://swoogo.events/" },
+  { name: "Eventzilla", slug: "eventzilla", url: "https://www.eventzilla.net/" },
+  { name: "Ticket Tailor", slug: "ticket-tailor", url: "https://www.tickettailor.com/" },
+  { name: "TicketSpice", slug: "ticketspice", url: "https://www.ticketspice.com/" },
+  { name: "Tixr", slug: "tixr", url: "https://www.tixr.com/" },
+  { name: "Universe", slug: "universe", url: "https://www.universe.com/" },
+  { name: "Splash", slug: "splash", url: "https://splashthat.com/" },
+  { name: "vFairs", slug: "vfairs", url: "https://www.vfairs.com/" },
+  { name: "EventMobi", slug: "eventmobi", url: "https://www.eventmobi.com/" },
+  { name: "Accelevents", slug: "accelevents", url: "https://www.accelevents.com/" },
+  { name: "PheedLoop", slug: "pheedloop", url: "https://www.pheedloop.com/" },
+  { name: "RingCentral Event Experience", slug: "ringcentral-event-experience", url: "https://www.ringcentral.com/rc-events" },
   { name: "Zoho Bookings", slug: "zoho-bookings", url: "https://www.zoho.com/bookings/" },
   { name: "Zoho Contracts", slug: "zoho-contracts", url: "https://www.zoho.com/contracts/" },
   { name: "Zoho Commerce", slug: "zoho-commerce", url: "https://www.zoho.com/commerce/" },
@@ -886,5 +911,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 917);
+  assert.equal(catalog.length, 942);
 });
