@@ -49,7 +49,7 @@ test("uses stated concerns to surface listed trade-offs without hiding them", ()
     shortlist: ["campaignpro", "letterly"]
   }, catalog);
   const candidate = result.ranking.find(item => item.tool.slug === "campaignpro");
-  assert.ok(candidate.tradeOffs.some(item => /complex setup/i.test(item)));
+  assert.ok(candidate.tradeOffs.some(item => /complex setup/i.test(item.concern)));
   assert.ok(candidate.score < evaluateDecision({
     goal: "email marketing", priorities: ["automation"], shortlist: ["campaignpro", "letterly"]
   }, catalog).ranking.find(item => item.tool.slug === "campaignpro").score);
