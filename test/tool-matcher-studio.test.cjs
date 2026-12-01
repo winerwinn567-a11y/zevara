@@ -20,7 +20,10 @@ test("matcher ranks from fit signals and never rewards affiliate status", () => 
   const result = engine.rankTools(sample, profile);
   assert.equal(result.matches[0].tool.name, "Budget Mail");
   assert.ok(result.matches[0].reasons.length > 0);
-  assert.ok(result.matches.every(item => !("affiliateBonus" in item)));\n  const nonAffiliateCopy = sample.map(tool => ({ ...tool, affiliate: false }));\n  const withoutAffiliateFlag = engine.rankTools(nonAffiliateCopy, profile);\n  assert.deepEqual(result.matches.map(item => [item.tool.name, item.fitScore]), withoutAffiliateFlag.matches.map(item => [item.tool.name, item.fitScore]));
+  assert.ok(result.matches.every(item => !("affiliateBonus" in item)));
+  const nonAffiliateCopy = sample.map(tool => ({ ...tool, affiliate: false }));
+  const withoutAffiliateFlag = engine.rankTools(nonAffiliateCopy, profile);
+  assert.deepEqual(result.matches.map(item => [item.tool.name, item.fitScore]), withoutAffiliateFlag.matches.map(item => [item.tool.name, item.fitScore]));
 });
 
 test("free-plan filter excludes tools without a free-tier flag", () => {
