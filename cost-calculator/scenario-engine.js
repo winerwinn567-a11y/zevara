@@ -15,6 +15,7 @@
   if(!Array.isArray(value.items)||value.items.length<1||value.items.length>50)throw new Error("A scenario must contain at least one tool (maximum 50).");
   const items=value.items.map(item=>{
    if(!item||typeof item!=="object")throw new Error("Scenario tool data is invalid.");
+   if(typeof item.name!=="string"||!item.name.trim())throw new Error("Every saved tool needs a name.");
    const clean={};
    ["name","billingCycle","monthlyPrice","annualPrice","usageMonthly","setupFee","seats"].forEach(key=>{clean[key]=String(item[key]??"").slice(0,100);});
    return clean;
