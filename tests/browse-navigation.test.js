@@ -40,3 +40,16 @@ test("product detail exposes the recorded verification status and sources", () =
 test("Browse Tools links to the vendor directory", () => {
   assert.ok(html.includes('href="/vendors/"'));
 });
+
+test("every Browse Tools listing card renders an official website action, with a safe unavailable state", () => {
+  assert.match(html, /function appendOfficialWebsiteAction\s*\(/);
+  assert.match(html, /appendOfficialWebsiteAction\(actions,\s*tool\.officialWebsiteUrl\)/);
+  assert.match(html, /Visit Official Website/);
+  assert.match(html, /Official website unavailable/);
+  assert.match(html, /aria-disabled/);
+});
+
+test("product detail and related recommendation cards retain the official website action", () => {
+  assert.match(html, /appendOfficialWebsiteAction\(links,\s*tool\.officialWebsiteUrl/);
+  assert.match(html, /appendOfficialWebsiteAction\(card,\s*match\.tool\.officialWebsiteUrl/);
+});
