@@ -23,6 +23,11 @@ const expectedBatch = [
   { name: "Framer", slug: "framer", url: "https://www.framer.com/" },
   { name: "Squarespace", slug: "squarespace", url: "https://www.squarespace.com/" },
   { name: "Discord", slug: "discord", url: "https://discord.com/" }
+  { name: "Salesforce", slug: "salesforce", url: "https://www.salesforce.com/" },
+  { name: "Jira", slug: "jira", url: "https://www.atlassian.com/software/jira" },
+  { name: "Confluence", slug: "confluence", url: "https://www.atlassian.com/software/confluence" },
+  { name: "Trello", slug: "trello", url: "https://trello.com/" },
+  { name: "BambooHR", slug: "bamboohr", url: "https://www.bamboohr.com/" }
 ];
 
 test("December 2 catalog batch contains only new, uniquely identified software records", () => {
@@ -40,5 +45,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 71);
+  assert.equal(catalog.length, 76);
 });
