@@ -452,6 +452,31 @@ const expectedBatch = [
   { name: "SignWell", slug: "signwell", url: "https://www.signwell.com/" },
   { name: "Zoho Sign", slug: "zoho-sign", url: "https://www.zoho.com/sign/" },
   { name: "Papersign", slug: "papersign", url: "https://papersign.com/" },
+  { name: "AdRoll", slug: "adroll", url: "https://www.adroll.com/" },
+  { name: "Criteo", slug: "criteo", url: "https://www.criteo.com/" },
+  { name: "Taboola", slug: "taboola", url: "https://www.taboola.com/" },
+  { name: "Outbrain", slug: "outbrain", url: "https://www.outbrain.com/" },
+  { name: "StackAdapt", slug: "stackadapt", url: "https://www.stackadapt.com/" },
+  { name: "The Trade Desk", slug: "the-trade-desk", url: "https://www.thetradedesk.com/" },
+  { name: "Smartly", slug: "smartly", url: "https://www.smartly.io/" },
+  { name: "Madgicx", slug: "madgicx", url: "https://madgicx.com/" },
+  { name: "Triple Whale", slug: "triple-whale", url: "https://www.triplewhale.com/" },
+  { name: "Northbeam", slug: "northbeam", url: "https://www.northbeam.io/" },
+  { name: "Rockerbox", slug: "rockerbox", url: "https://www.rockerbox.com/" },
+  { name: "TapClicks", slug: "tapclicks", url: "https://www.tapclicks.com/" },
+  { name: "Whatagraph", slug: "whatagraph", url: "https://whatagraph.com/" },
+  { name: "AgencyAnalytics", slug: "agencyanalytics", url: "https://agencyanalytics.com/" },
+  { name: "Swydo", slug: "swydo", url: "https://www.swydo.com/" },
+  { name: "Databox", slug: "databox", url: "https://databox.com/" },
+  { name: "Geckoboard", slug: "geckoboard", url: "https://www.geckoboard.com/" },
+  { name: "Klipfolio", slug: "klipfolio", url: "https://www.klipfolio.com/" },
+  { name: "Power My Analytics", slug: "power-my-analytics", url: "https://www.powermyanalytics.com/" },
+  { name: "Supermetrics", slug: "supermetrics", url: "https://supermetrics.com/" },
+  { name: "Funnel", slug: "funnel", url: "https://funnel.io/" },
+  { name: "Windsor.ai", slug: "windsor-ai", url: "https://windsor.ai/" },
+  { name: "Mediatool", slug: "mediatool", url: "https://mediatool.com/" },
+  { name: "Adverity", slug: "adverity", url: "https://www.adverity.com/" },
+  { name: "Improvado", slug: "improvado", url: "https://improvado.io/" },
 ];
 
 test("December 2 catalog batch contains only new, uniquely identified software records", () => {
@@ -469,5 +494,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 500);
+  assert.equal(catalog.length, 525);
 });
