@@ -5,7 +5,7 @@ const { buildDiscoveryQuery, findDiscoveryMatches } = require("../conversational
 const catalog = [
   { name: "SourceScout", slug: "sourcescout", cat: "AI Research & Search", bestFor: "Web research with source citations", desc: "Research answers with cited sources", price: 15, priceFree: false, priceVerificationStatus: "verified", officialWebsiteUrl: "https://sourcescout.example/" },
   { name: "SoloWriter", slug: "solowriter", cat: "AI Assistants", bestFor: "Solo writing and learning", desc: "Simple AI writing assistant for individuals", price: 0, priceFree: true, priceVerificationStatus: "verified", officialWebsiteUrl: "https://solowriter.example/" },
-  { name: "UnverifiedMail", slug: "unverifiedmail", cat: "Email Marketing", bestFor: "Small business email automation", desc: "Email campaigns and newsletters", price: 0, priceFree: true, priceVerificationStatus: "unverified", officialWebsiteUrl: "https://unverifiedmail.example/" }
+  { name: "UnverifiedWriter", slug: "unverifiedwriter", cat: "AI Assistants", bestFor: "Solo writing and learning assistant", desc: "Simple AI writing assistant for individuals", price: 0, priceFree: true, priceVerificationStatus: "unverified", officialWebsiteUrl: "https://unverifiedwriter.example/" }
 ];
 
 test("discovery query translates selected goals and priorities into catalog language", () => {
@@ -41,7 +41,7 @@ test("budget boosts are applied only to price records marked verified", () => {
     priority: "Easy to learn"
   });
   const verified = result.results.find(item => item.slug === "solowriter");
-  const unverified = result.results.find(item => item.slug === "unverifiedmail");
+  const unverified = result.results.find(item => item.slug === "unverifiedwriter");
   assert.ok(verified);
   assert.ok(unverified);
   assert.ok(verified.relevanceScore > unverified.relevanceScore);
