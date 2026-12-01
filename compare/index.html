@@ -133,6 +133,13 @@ footer{border-top:1px solid #e9e6e2;padding:22px 0 30px;display:flex;justify-con
 @media(max-width:650px){.book-spread{grid-template-columns:minmax(0,1fr) 15px minmax(0,1fr)}.book-page{padding:14px 11px;min-height:300px}.page-product{gap:7px}.page-monogram{width:30px;height:30px;border-radius:9px;font-size:13px}.page-product h3{font-size:16px;overflow-wrap:anywhere}.page-category{font-size:7px}.page-description{font-size:12px;min-height:95px}.page-label{font-size:7px}.page-point{font-size:7px;padding:5px 6px}.book-page-number{right:9px}.analytics-panel{padding:13px}.analytics-head{align-items:start;flex-direction:column}.analytics-head p{text-align:left}.comparison-bars{grid-template-columns:1fr;gap:12px;padding:11px}.bar-line{grid-template-columns:76px 1fr 16px}.metric-card{padding:10px}.metric-value{font-size:21px}}
 @media(max-width:390px){.book-spread{grid-template-columns:minmax(0,1fr) 10px minmax(0,1fr)}.book-page{padding:12px 8px}.page-product h3{font-size:14px}.page-description{font-size:11px}.page-point{font-size:6px}}
 
+
+.additional-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:13px}
+.optional-pick .product-monogram{background:#f2f1f6;color:#8580a5}
+.arena-table{min-width:860px;table-layout:fixed}
+.arena-head:first-child{width:180px}
+.arena-head:not(:first-child){width:auto}
+@media(max-width:650px){.additional-picks{grid-template-columns:1fr}.arena-table{min-width:760px}.arena-head:first-child{width:125px}}
 </style>
 </head>
 <body>
@@ -150,14 +157,19 @@ footer{border-top:1px solid #e9e6e2;padding:22px 0 30px;display:flex;justify-con
 <section class="selector-shell" aria-labelledby="selector-title">
 <div class="selector-top"><h2 id="selector-title">Choose your contenders</h2><span>HEAD-TO-HEAD COMPARISON</span></div>
 <div class="duel">
-<div class="product-pick"><div class="pick-head"><div class="product-monogram" id="monogram-a">A</div><div><div class="pick-label">CONTENDER ONE</div><div class="pick-name" id="name-a">Select a tool</div></div></div><select id="product-a" aria-label="Choose first software tool"><option value="">Loading catalog…</option></select></div>
+<div class="product-pick"><div class="pick-head"><div class="product-monogram" id="monogram-a">A</div><div><div class="pick-label">CONTENDER ONE · REQUIRED</div><div class="pick-name" id="name-a">Select a tool</div></div></div><select id="product-a" aria-label="Choose first software tool"><option value="">Loading catalog…</option></select></div>
 <div class="vs-column"><div class="vs-mark" aria-hidden="true">vs</div></div>
-<div class="product-pick"><div class="pick-head"><div class="product-monogram" id="monogram-b">B</div><div><div class="pick-label">CONTENDER TWO</div><div class="pick-name" id="name-b">Select a tool</div></div></div><select id="product-b" aria-label="Choose second software tool"><option value="">Loading catalog…</option></select></div>
+<div class="product-pick"><div class="pick-head"><div class="product-monogram" id="monogram-b">B</div><div><div class="pick-label">CONTENDER TWO · REQUIRED</div><div class="pick-name" id="name-b">Select a tool</div></div></div><select id="product-b" aria-label="Choose second software tool"><option value="">Loading catalog…</option></select></div>
 </div>
-<div class="selector-actions"><div class="helper" id="selection-help" role="status">Choose two different products from the retained software catalog.</div><div><button class="swap" id="swap" type="button">↔ Swap sides</button> <button class="primary" id="compare" type="button">Build comparison ↗</button></div></div>
+<div class="additional-picks" aria-label="Optional additional comparison tools">
+<div class="product-pick optional-pick"><div class="pick-head"><div class="product-monogram">C</div><div><div class="pick-label">OPTIONAL CONTENDER 3</div><div class="pick-name" id="name-c">Add another tool</div></div></div><select id="product-c" aria-label="Choose optional software tool 3"><option value="">No additional tool</option></select></div>
+<div class="product-pick optional-pick"><div class="pick-head"><div class="product-monogram">D</div><div><div class="pick-label">OPTIONAL CONTENDER 4</div><div class="pick-name" id="name-d">Add another tool</div></div></div><select id="product-d" aria-label="Choose optional software tool 4"><option value="">No additional tool</option></select></div>
+<div class="product-pick optional-pick"><div class="pick-head"><div class="product-monogram">E</div><div><div class="pick-label">OPTIONAL CONTENDER 5</div><div class="pick-name" id="name-e">Add another tool</div></div></div><select id="product-e" aria-label="Choose optional software tool 5"><option value="">No additional tool</option></select></div>
+</div>
+<div class="selector-actions"><div class="helper" id="selection-help" role="status">Choose 2–5 different products from the software catalog.</div><div><button class="swap" id="swap" type="button">↔ Swap sides</button> <button class="primary" id="compare" type="button">Build comparison ↗</button></div></div>
 </section>
 <section class="board" id="comparison-board" aria-labelledby="board-title">
-<div class="board-heading"><div><div class="kicker">THE DECISION BOARD</div><h2 id="board-title">Your comparison, at a glance.</h2><p id="board-subtitle">Select two tools above to build your decision board.</p></div><div class="board-state" id="board-state" aria-live="polite">Waiting for your shortlist</div></div>
+<div class="board-heading"><div><div class="kicker">THE DECISION BOARD</div><h2 id="board-title">Your comparison, at a glance.</h2><p id="board-subtitle">Select two to five tools above to build your decision board.</p></div><div class="board-state" id="board-state" aria-live="polite">Waiting for your shortlist</div></div>
 <div class="tabs" role="tablist" aria-label="Comparison sections">
 <button class="tab" type="button" role="tab" data-tab="overview" aria-selected="true">Overview</button>
 <button class="tab" type="button" role="tab" data-tab="features" aria-selected="false">Features</button>
@@ -165,7 +177,7 @@ footer{border-top:1px solid #e9e6e2;padding:22px 0 30px;display:flex;justify-con
 <button class="tab" type="button" role="tab" data-tab="integrations" aria-selected="false">Integrations</button>
 <button class="tab" type="button" role="tab" data-tab="security" aria-selected="false">Security</button>
 </div>
-<div class="book-spread" id="book-spread" aria-label="Two software products shown as facing pages">
+<div class="book-spread" id="book-spread" aria-label="First two selected software products shown as facing pages">
 <article class="book-page page-a"><div class="page-eyebrow">CONTENDER ONE · FIELD NOTES</div><div class="page-product"><div class="page-monogram" id="page-mark-a">A</div><div><h3 id="page-name-a">ActiveCampaign</h3><div class="page-category" id="page-category-a">EMAIL MARKETING</div></div></div><div class="page-rule"></div><div class="page-description" id="page-desc-a">A closer look at the first product in your comparison.</div><div class="page-label">BEST FOR</div><div class="page-usecase" id="page-best-a">Use case from catalog</div><div class="page-label">CATALOG NOTES</div><div class="page-points" id="page-points-a"><span class="page-point">Strengths and trade-offs</span></div><span class="book-page-number">01</span></article>
 <div class="book-spine" aria-hidden="true"></div>
 <article class="book-page page-b"><div class="page-eyebrow">CONTENDER TWO · FIELD NOTES</div><div class="page-product"><div class="page-monogram" id="page-mark-b">B</div><div><h3 id="page-name-b">Mailchimp</h3><div class="page-category" id="page-category-b">EMAIL MARKETING</div></div></div><div class="page-rule"></div><div class="page-description" id="page-desc-b">A closer look at the second product in your comparison.</div><div class="page-label">BEST FOR</div><div class="page-usecase" id="page-best-b">Use case from catalog</div><div class="page-label">CATALOG NOTES</div><div class="page-points" id="page-points-b"><span class="page-point">Strengths and trade-offs</span></div><span class="book-page-number">02</span></article>
@@ -197,53 +209,54 @@ footer{border-top:1px solid #e9e6e2;padding:22px 0 30px;display:flex;justify-con
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
-const state={catalog:[],activeTab:"overview",result:null};
+const state={catalog:[],activeTab:"overview",matrix:null};
 const tabs=["overview","features","pricing","integrations","security"];
+const slotIds=["a","b","c","d","e"];
 function esc(value){return String(value==null?"":value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
 function bySlug(slug){return state.catalog.find(item=>item.slug===slug);}
-function displayName(item){return item?item.name:"Select a tool";}
+function selectedSlugs(){return slotIds.map(id=>$("product-"+id).value).filter(Boolean);}
 function populate(){
  const options='<option value="">Choose a software tool</option>'+state.catalog.map(item=>'<option value="'+esc(item.slug)+'">'+esc(item.name)+'</option>').join("");
- $("product-a").innerHTML=options;$("product-b").innerHTML=options;
+ slotIds.forEach(id=>{$("product-"+id).innerHTML=options;});
  const first=bySlug("activecampaign")||state.catalog[0],second=bySlug("mailchimp")||state.catalog.find(item=>item.slug!==first.slug);
  if(first)$("product-a").value=first.slug;if(second)$("product-b").value=second.slug;
  updateNames();build();
 }
 function updateNames(){
- const a=bySlug($("product-a").value),b=bySlug($("product-b").value);
- $("name-a").textContent=displayName(a);$("name-b").textContent=displayName(b);
- $("monogram-a").textContent=a?(a.name.trim()[0]||"A").toUpperCase():"A";
- $("monogram-b").textContent=b?(b.name.trim()[0]||"B").toUpperCase():"B";
+ slotIds.forEach((id,index)=>{
+  const item=bySlug($("product-"+id).value);
+  const name=$("name-"+id);
+  if(name)name.textContent=item?item.name:(index<2?"Select a tool":"Add another tool");
+  const mark=$("monogram-"+id);
+  if(mark)mark.textContent=item?(item.name.trim()[0]||"?").toUpperCase():String.fromCharCode(65+index);
+ });
 }
 function setTab(tab){
  if(!tabs.includes(tab))return;state.activeTab=tab;
  document.querySelectorAll(".tab").forEach(button=>button.setAttribute("aria-selected",String(button.dataset.tab===tab)));
- if(state.result)renderBoard();
+ if(state.matrix)renderBoard();
 }
-function cell(value){return esc(value||"Not listed in the retained catalog.");}
-function rowsFor(result,tab){
- const rows=result.rows;
- if(tab==="overview")return rows.slice(0,3);
- if(tab==="features")return rows.slice(3,5);
- if(tab==="pricing")return [{label:"Current pricing",first:"Not verified here. Check the official pricing page.",second:"Not verified here. Check the official pricing page."}];
- if(tab==="integrations")return [{label:"Integration coverage",first:"Not listed in the retained catalog. Verify supported integrations with the vendor.",second:"Not listed in the retained catalog. Verify supported integrations with the vendor."}];
- return [{label:"Security & compliance",first:"No verified security evidence stored in this catalog view. Review current vendor security documentation.",second:"No verified security evidence stored in this catalog view. Review current vendor security documentation."}];
+function safeText(value){return esc(value||"Not listed in the catalog.");}
+function rowsFor(matrix,tab){
+ if(tab==="overview")return matrix.rows.filter(row=>["category","bestFor","description","dataStatus"].includes(row.key));
+ if(tab==="features")return matrix.rows.filter(row=>["strengths","limitations"].includes(row.key));
+ if(tab==="pricing")return matrix.rows.filter(row=>row.key==="pricing");
+ if(tab==="integrations")return [{key:"integrations",label:"Integrations",values:matrix.tools.map(()=>({value:"Integration coverage is not recorded in this comparison dataset. Check the vendor's official documentation.",sourceUrl:null}))}];
+ return [{key:"security",label:"Security & compliance",values:matrix.tools.map(()=>({value:"Security and compliance evidence is not recorded in this comparison dataset. Review current vendor documentation.",sourceUrl:null}))}];
 }
 function renderBookItem(item,suffix){
- const $id=id=>$(id);
- $id("page-mark-"+suffix).textContent=(item.name.trim()[0]||"?").toUpperCase();
- $id("page-name-"+suffix).textContent=item.name;
- $id("page-category-"+suffix).textContent=item.cat||item.category||"CATEGORY NOT LISTED";
- $id("page-desc-"+suffix).textContent=item.desc||"No product overview is recorded in the retained catalog.";
- $id("page-best-"+suffix).textContent=item.bestFor||"Not specified in the retained catalog.";
+ $("page-mark-"+suffix).textContent=(item.name.trim()[0]||"?").toUpperCase();
+ $("page-name-"+suffix).textContent=item.name;
+ $("page-category-"+suffix).textContent=item.category||item.cat||"CATEGORY NOT LISTED";
+ $("page-desc-"+suffix).textContent=item.description||item.desc||"No product overview is recorded in the catalog.";
+ $("page-best-"+suffix).textContent=item.bestFor||"Not specified in the catalog.";
  const points=[...(item.pros||[]).slice(0,2).map(value=>"+"+value),...(item.cons||[]).slice(0,2).map(value=>"−"+value)];
- $id("page-points-"+suffix).innerHTML=points.length?points.map(value=>'<span class="page-point">'+esc(value)+'</span>').join(""):'<span class="page-point">No notes listed</span>';
+ $("page-points-"+suffix).innerHTML=points.length?points.map(value=>'<span class="page-point">'+esc(value)+'</span>').join(""):'<span class="page-point">No notes listed</span>';
 }
 function renderAnalytics(a,b){
- const fields=["cat","bestFor","desc","pros","cons","price"];
- const completeness=item=>fields.filter(key=>item[key]!==undefined&&item[key]!==null&&item[key]!==""&&(!(Array.isArray(item[key]))||item[key].length>0)).length;
+ const fields=["cat","category","bestFor","desc","description","pros","cons"];
+ const completeness=item=>new Set(fields.filter(key=>item[key]!==undefined&&item[key]!==null&&item[key]!==""&&(!(Array.isArray(item[key]))||item[key].length>0)).map(key=>({cat:"category",desc:"description"}[key]||key))).size;
  const count=(item,key)=>Array.isArray(item[key])?item[key].length:0;
- const price=item=>item.price===undefined||item.price===null||item.price===""?"—":esc(item.price);
  [["pros",count(a,"pros"),count(b,"pros")],["cons",count(a,"cons"),count(b,"cons")]].forEach(([key,x,y])=>{
   $("metric-"+key+"-a").textContent=x;$("metric-"+key+"-b").textContent=y;
   const max=Math.max(x,y,1);
@@ -251,42 +264,63 @@ function renderAnalytics(a,b){
   $("bar-"+key+"-count-a").textContent=x;$("bar-"+key+"-count-b").textContent=y;
  });
  $("metric-complete-a").textContent=completeness(a)+"/6";$("metric-complete-b").textContent=completeness(b)+"/6";
- $("metric-price-a").textContent=price(a);$("metric-price-b").textContent=price(b);
+ const verifiedPrice=item=>item.priceVerificationStatus==="verified"&&item.pricingUrl&&typeof item.price==="string"&&item.price.trim()?"Verified":"Unverified";
+ $("metric-price-a").textContent=verifiedPrice(a);$("metric-price-b").textContent=verifiedPrice(b);
  $("metric-pros-name-a").textContent=a.name;$("metric-pros-name-b").textContent=b.name;
  $("bar-title-a").textContent=a.name+" · catalog entries";$("bar-title-b").textContent=b.name+" · catalog entries";
 }
-function renderBoard(){
- const result=state.result;if(!result)return;
- const a=result.first,b=result.second;
- renderBookItem(a,"a");renderBookItem(b,"b");renderAnalytics(a,b);
- $("board-title").textContent=a.name+" vs "+b.name;
- $("board-subtitle").textContent="A structured comparison using the information currently retained by BENITEZH.";
- $("board-state").textContent="2 products · "+state.activeTab+" view";
- const header='<table class="arena-table"><thead><tr><th class="arena-head" scope="col"><span>DECISION FACTOR</span><strong>What matters</strong></th><th class="arena-head product-a" scope="col"><span>CONTENDER ONE</span><strong>'+esc(a.name)+'</strong></th><th class="arena-head product-b" scope="col"><span>CONTENDER TWO</span><strong>'+esc(b.name)+'</strong></th></tr></thead><tbody>';
- const rows=rowsFor(result,state.activeTab);
- const body=rows.map(row=>'<tr><th class="arena-cell factor" scope="row">'+esc(row.label)+'</th><td class="arena-cell">'+cell(row.first)+'</td><td class="arena-cell">'+cell(row.second)+'</td></tr>').join("");
- $("arena-grid").innerHTML=header+body+'</tbody></table>';
- $("verdict-title").textContent="No universal winner — choose by your priorities.";
- $("verdict-copy").textContent="The retained catalog provides a starting point, not a verified head-to-head test. Use the differences below as research prompts, then confirm the details that matter to your team.";
- $("use-cases").innerHTML='<div class="use-case"><strong>'+esc(a.name)+' — listed for</strong><span>'+cell(a.bestFor)+'</span></div><div class="use-case"><strong>'+esc(b.name)+' — listed for</strong><span>'+cell(b.bestFor)+'</span></div>';
+function renderMatrixTable(matrix){
+ const headers='<th class="arena-head" scope="col"><span>DECISION FACTOR</span><strong>What matters</strong></th>'+matrix.tools.map((item,index)=>'<th class="arena-head '+(index%2?"product-b":"product-a")+'" scope="col"><span>CONTENDER '+(index+1)+'</span><strong>'+esc(item.name)+'</strong></th>').join("");
+ const rows=rowsFor(matrix,state.activeTab);
+ const body=rows.map(row=>'<tr><th class="arena-cell factor" scope="row">'+esc(row.label)+'</th>'+row.values.map(cell=>'<td class="arena-cell">'+safeText(cell.value)+(cell.status==="verified"?' <strong>· Verified price record</strong>':"")+'</td>').join("")+'</tr>').join("");
+ $("arena-grid").innerHTML='<table class="arena-table"><thead><tr>'+headers+'</tr></thead><tbody>'+body+'</tbody></table>';
+}
+function renderSources(matrix){
  const links=[];
- [[a,"Official website",a.featuresLink],[a,"Official pricing",a.pricingLink],[b,"Official website",b.featuresLink],[b,"Official pricing",b.pricingLink]].forEach(([item,label,url])=>{if(url&&/^https:\/\//i.test(url))links.push('<a class="evidence-link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"><span>'+esc(item.name+" · "+label)+'</span><span>↗</span></a>');});
- $("evidence-list").innerHTML=links.length?links.join(""):'<div class="evidence-link"><span>Official source links are not listed for this pair.</span><span>—</span></div>';
+ matrix.tools.forEach(item=>{
+  if(item.officialWebsiteUrl)links.push('<a class="evidence-link" href="'+esc(item.officialWebsiteUrl)+'" target="_blank" rel="noopener noreferrer"><span>'+esc(item.name)+' · Visit Official Website</span><span>↗</span></a>');
+  if(item.pricingUrl)links.push('<a class="evidence-link" href="'+esc(item.pricingUrl)+'" target="_blank" rel="noopener noreferrer"><span>'+esc(item.name)+' · Official pricing page</span><span>↗</span></a>');
+  (item.sources||[]).forEach(source=>links.push('<a class="evidence-link" href="'+esc(source.url)+'" target="_blank" rel="noopener noreferrer"><span>'+esc(item.name)+' · '+esc(source.title)+(source.checkedAt?' · checked '+esc(source.checkedAt):'')+'</span><span>↗</span></a>'));
+ });
+ $("evidence-list").innerHTML=links.length?links.join(""):'<div class="evidence-link"><span>Official website/source URLs are not recorded for these tools. No substitute affiliate link is shown.</span><span>—</span></div>';
+}
+function renderBoard(){
+ const matrix=state.matrix;if(!matrix)return;
+ const [a,b]=matrix.tools;
+ renderBookItem(a,"a");renderBookItem(b,"b");renderAnalytics(a,b);renderMatrixTable(matrix);renderSources(matrix);
+ const names=matrix.tools.map(item=>item.name);
+ $("board-title").textContent=names.join(" vs ");
+ $("board-subtitle").textContent="A structured comparison using the information currently retained by BENITEZH.";
+ $("board-state").textContent=matrix.tools.length+" products · "+state.activeTab+" view";
+ $("verdict-title").textContent="No universal winner — choose by your priorities.";
+ $("verdict-copy").textContent="This is a catalog-based comparison, not a verified head-to-head test. Use the differences as research prompts and confirm important details with each vendor.";
+ $("use-cases").innerHTML=matrix.tools.map(item=>'<div class="use-case"><strong>'+esc(item.name)+' — listed for</strong><span>'+safeText(item.bestFor)+'</span></div>').join("");
 }
 function build(){
  updateNames();
- const a=$("product-a").value,b=$("product-b").value;
- if(!a||!b){$("selection-help").textContent="Choose two products before building the comparison.";return;}
- if(a===b){state.result=null;$("selection-help").textContent="Choose two different products to compare.";return;}
- try{state.result=window.BENITEZHFeatureEngine.compareCatalogTools(a,b,state.catalog);$("selection-help").textContent="Comparison ready. Details are limited to the retained catalog and linked sources.";renderBoard();}
- catch(error){state.result=null;$("selection-help").textContent=error.message;}
+ const slugs=selectedSlugs();
+ if(slugs.length<2){state.matrix=null;$("selection-help").textContent="Choose at least two tools. The three additional slots are optional.";return;}
+ if(slugs.length>5){state.matrix=null;$("selection-help").textContent="A maximum of five tools can be compared at once.";return;}
+ if(new Set(slugs).size!==slugs.length){state.matrix=null;$("selection-help").textContent="Each contender must be a different tool. Remove duplicate selections.";return;}
+ try{
+  state.matrix=window.BENITEZHComparisonMatrix.buildComparisonMatrix(slugs,state.catalog);
+  $("selection-help").textContent="Comparison ready: "+slugs.length+" tools. Missing information and unverified prices are labeled.";
+  renderBoard();
+ }catch(error){state.matrix=null;$("selection-help").textContent=error.message;}
 }
 $("compare").addEventListener("click",build);
 $("swap").addEventListener("click",()=>{const a=$("product-a").value;$("product-a").value=$("product-b").value;$("product-b").value=a;build();});
-$("product-a").addEventListener("change",updateNames);$("product-b").addEventListener("change",updateNames);
+slotIds.forEach(id=>$("product-"+id).addEventListener("change",build));
 document.querySelectorAll(".tab").forEach(button=>button.addEventListener("click",()=>setTab(button.dataset.tab)));
 $("menu-toggle").addEventListener("click",()=>{const nav=$("primary-navigation"),open=nav.classList.toggle("open");$("menu-toggle").setAttribute("aria-expanded",String(open));});
-fetch("../features/catalog.json").then(response=>{if(!response.ok)throw new Error("Catalog request failed");return response.json();}).then(catalog=>{if(!Array.isArray(catalog)||!catalog.length)throw new Error("Catalog is empty");state.catalog=catalog;populate();}).catch(()=>{$("selection-help").textContent="The software catalog could not be loaded. Please refresh and try again.";$("arena-grid").innerHTML='<div class="arena-empty">Catalog unavailable. Please try again later.</div>';});
+Promise.all([
+ fetch("../features/catalog.json").then(response=>{if(!response.ok)throw new Error("Catalog request failed");return response.json();}),
+ Promise.resolve(window.BENITEZHComparisonMatrix)
+]).then(([catalog,engine])=>{
+ if(!Array.isArray(catalog)||!catalog.length)throw new Error("Catalog is empty");
+ if(!engine||typeof engine.buildComparisonMatrix!=="function")throw new Error("Comparison engine unavailable");
+ state.catalog=catalog;populate();
+}).catch(()=>{$("selection-help").textContent="The software catalog or comparison engine could not be loaded. Please refresh and try again.";$("arena-grid").innerHTML='<div class="arena-empty">Comparison data unavailable. Please try again later.</div>';});
 })();
 </script>
 </body>
