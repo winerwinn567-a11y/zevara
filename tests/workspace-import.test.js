@@ -2,6 +2,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { importWorkspace } = require("../saved-stacks/workspace-engine.js");
+const page = require("node:fs").readFileSync(require("node:path").join(__dirname, "..", "saved-stacks", "index.html"), "utf8");
 
 const catalog = [
   { id: "alpha", name: "Alpha", category: "Productivity", price: 12 },
@@ -73,4 +74,13 @@ test("enforces workspace and stack size limits", () => {
   assert.throws(() => importWorkspace({ format: "BENITEZH Saved Stacks", version: 1, stacks: tooManyStacks }, catalog, []), /100 stacks/);
   const tooManyTools = Array.from({ length: 51 }, () => ({ id: "alpha" }));
   assert.equal(importWorkspace({ format: "BENITEZH Saved Stacks", version: 1, stacks: [{ id: "large", tools: tooManyTools }] }, catalog, []).skippedCount, 1);
+});
+
+test("Saved Stacks page exposes an import control with a bounded JSON file handler", () => {
+  assert.match(page, /id="import-all"/);
+  assert.match(page, /id="import-file"/);
+  assert.match(page, /accept="\.json,application\/json"/);
+  assert.match(page, /file\.size>2\*1024\*1024/);
+  assert.match(page, /BENITEZHStacks\.importWorkspace/);
+  assert.match(page, /Existing workspace data is unchanged/);
 });
