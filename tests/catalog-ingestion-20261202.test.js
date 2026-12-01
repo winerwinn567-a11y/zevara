@@ -130,6 +130,32 @@ const expectedBatch = [
   { name: "Otter", slug: "otter", url: "https://otter.ai/" },
   { name: "Fireflies.ai", slug: "fireflies-ai", url: "https://fireflies.ai/" },
   { name: "Fathom", slug: "fathom", url: "https://www.fathom.ai/" },
+  { name: "Genesys Cloud CX", slug: "genesys-cloud-cx", url: "https://www.genesys.com/genesys-cloud" },
+  { name: "Five9", slug: "five9", url: "https://www.five9.com/" },
+  { name: "NiCE CXone", slug: "nice-cxone", url: "https://www.nice.com/products/cxone" },
+  { name: "LiveAgent", slug: "liveagent", url: "https://www.liveagent.com/" },
+  { name: "Front", slug: "front", url: "https://front.com/" },
+  { name: "Kustomer", slug: "kustomer", url: "https://www.kustomer.com/" },
+  { name: "tawk.to", slug: "tawk-to", url: "https://www.tawk.to/" },
+  { name: "Zoho Desk", slug: "zoho-desk", url: "https://www.zoho.com/desk/" },
+  { name: "HubSpot Service Hub", slug: "hubspot-service-hub", url: "https://www.hubspot.com/products/service" },
+  { name: "Freshservice", slug: "freshservice", url: "https://www.freshworks.com/freshservice/" },
+  { name: "Jira Service Management", slug: "jira-service-management", url: "https://www.atlassian.com/software/jira/service-management" },
+  { name: "ServiceNow ITSM", slug: "servicenow-itsm", url: "https://www.servicenow.com/products/itsm.html" },
+  { name: "ManageEngine ServiceDesk Plus", slug: "manageengine-servicedesk-plus", url: "https://www.manageengine.com/products/service-desk/" },
+  { name: "NinjaOne", slug: "ninjaone", url: "https://www.ninjaone.com/" },
+  { name: "Atera", slug: "atera", url: "https://www.atera.com/" },
+  { name: "Microsoft Teams", slug: "microsoft-teams", url: "https://www.microsoft.com/en-us/microsoft-teams/group-chat-software" },
+  { name: "Webex", slug: "webex", url: "https://www.webex.com/" },
+  { name: "GoTo Meeting", slug: "goto-meeting", url: "https://www.goto.com/meeting" },
+  { name: "RingCentral", slug: "ringcentral", url: "https://www.ringcentral.com/" },
+  { name: "Dialpad", slug: "dialpad", url: "https://www.dialpad.com/" },
+  { name: "8x8 CPaaS", slug: "8x8-cpaas", url: "https://cpaas.8x8.com/en/" },
+  { name: "Aircall", slug: "aircall", url: "https://aircall.io/" },
+  { name: "CloudTalk", slug: "cloudtalk", url: "https://www.cloudtalk.io/" },
+  { name: "Acuity Scheduling", slug: "acuity-scheduling", url: "https://www.acuityscheduling.com/" },
+  { name: "SavvyCal", slug: "savvycal", url: "https://savvycal.com/" },
+  { name: "Cal.com", slug: "cal-com", url: "https://cal.com/" },
 ];
 
 test("December 2 catalog batch contains only new, uniquely identified software records", () => {
@@ -147,5 +173,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 178);
+  assert.equal(catalog.length, 204);
 });
