@@ -57,3 +57,9 @@ test("Decision Arena uses a facing-page book spread and evidence-led analytics",
   assert.match(html, /Catalog completeness/);
   assert.match(html, /not independent product ratings or measured performance results/i);
 });
+
+test("analytics does not invent a currency for raw catalog price values", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../compare/index.html"), "utf8");
+  assert.match(html, /function price\(item\).*?esc\(item\.price\)/s);
+  assert.match(html, /confirm current billing, currency, tiers and terms/i);
+});
