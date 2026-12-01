@@ -19,7 +19,7 @@ test("rejects invalid slugs and skips invalid rows", () => {
   ]);
   assert.match(xml, /safe-article/);
   assert.doesNotMatch(xml, /undefined|null/);
-  assert.equal((xml.match(/<url>/g) || []).length, 9);
+  assert.equal((xml.match(/<url>/g) || []).length, 11);
 });
 
 test("includes the homepage and deduplicates article slugs", () => {
@@ -28,7 +28,7 @@ test("includes the homepage and deduplicates article slugs", () => {
     { slug: "one", published_at: "2026-11-26" },
     { slug: "two", published_at: null }
   ]);
-  assert.equal((xml.match(/<loc>/g) || []).length, 10);
+  assert.equal((xml.match(/<loc>/g) || []).length, 12);
 });
 
 test("sitemap includes the browse catalog, vendor directory, features hub, and decision engine", () => {
