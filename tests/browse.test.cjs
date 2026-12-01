@@ -3,8 +3,10 @@ const assert = require("node:assert/strict");
 const catalog = require("../features/catalog.json");
 const engine = require("../features/engine.js");
 
-test("Browse Tools does not publish the retired 51-product Zevara catalog", () => {
-  assert.deepEqual(catalog, [], "Only newly curated and verified BENITEZH listings may be published");
+test("Browse Tools does not republish products from the retired Zevara catalog", () => {
+  const retired = new Set(["ActiveCampaign","Mailchimp","Brevo","ConvertKit","Klaviyo","HubSpot","Pipedrive","Zoho CRM","Notion","Monday.com","Asana","ClickUp","Figma","Canva","QuickBooks","Xero","Wave","Slack","Shopify","WooCommerce","ChatGPT","Grammarly","Google Analytics","Hotjar","Gusto","DocuSign","PandaDoc","Zendesk","Freshdesk","Calendly","Loom","Semrush","Ahrefs","Zapier","Make.com","Buffer","Vercel","Dropbox","1Password","Bitwarden","Typeform","Zoom","Airtable","Webflow","Stripe","Jasper","Intercom","Crisp","NordVPN","Gmail","Systeme.io"]);
+  assert.ok(catalog.length > 0);
+  assert.ok(catalog.every(item => !retired.has(item.name)));
 });
 
 test("Browse Tools search works against the new catalog record shape", () => {
@@ -67,4 +69,13 @@ test("BENITEZH listings do not claim first-hand testing, ratings, or unsupported
     assert.equal(item.tested, undefined);
     assert.equal(item.affiliate, undefined);
   }
+});
+
+test("Browse Tools clearly distinguishes official-source checks from hands-on testing", () => {
+  const fs = require("node:fs");
+  const html = fs.readFileSync(require("node:path").join(__dirname, "../browse/index.html"), "utf8");
+  assert.match(html, /official-source-checked/);
+  assert.match(html, /Official sources checked/);
+  assert.match(html, /not hands-on testing/i);
+  assert.match(html, /Source references/);
 });
