@@ -552,6 +552,26 @@ const expectedBatch = [
   { name: "Topaz Labs", slug: "topaz-labs", url: "https://www.topazlabs.com/" },
   { name: "Affinity", slug: "affinity", url: "https://www.affinity.studio/" },
   { name: "Capture One", slug: "capture-one", url: "https://www.captureone.com/en" },
+  { name: "Insightly", slug: "insightly", url: "https://www.insightly.com/" },
+  { name: "Nimble", slug: "nimble", url: "https://www.nimble.com/" },
+  { name: "SugarCRM", slug: "sugarcrm", url: "https://www.sugarcrm.com/" },
+  { name: "Creatio", slug: "creatio", url: "https://www.creatio.com/" },
+  { name: "Capsule CRM", slug: "capsule-crm", url: "https://capsulecrm.com/" },
+  { name: "Less Annoying CRM", slug: "less-annoying-crm", url: "https://www.lessannoyingcrm.com/" },
+  { name: "Apptivo", slug: "apptivo", url: "https://www.apptivo.com/" },
+  { name: "Bigin by Zoho", slug: "bigin-by-zoho", url: "https://www.bigin.com/" },
+  { name: "Nutshell", slug: "nutshell", url: "https://www.nutshell.com/" },
+  { name: "Salesflare", slug: "salesflare", url: "https://salesflare.com/" },
+  { name: "OnePageCRM", slug: "onepagecrm", url: "https://www.onepagecrm.com/" },
+  { name: "Streak", slug: "streak", url: "https://www.streak.com/" },
+  { name: "Salesmate", slug: "salesmate", url: "https://www.salesmate.io/" },
+  { name: "Agile CRM", slug: "agile-crm", url: "https://www.agilecrm.com/" },
+  { name: "Vtiger", slug: "vtiger", url: "https://www.vtiger.com/" },
+  { name: "Bitrix24", slug: "bitrix24", url: "https://www.bitrix24.com/" },
+  { name: "EspoCRM", slug: "espocrm", url: "https://www.espocrm.com/" },
+  { name: "SuiteCRM", slug: "suitecrm", url: "https://suitecrm.com/" },
+  { name: "SAP Sales Cloud", slug: "sap-sales-cloud", url: "https://www.sap.com/products/crm.html" },
+  { name: "Oracle CX", slug: "oracle-cx", url: "https://www.oracle.com/cx/" },
 ];
 
 test("December 2 catalog batch contains only new, uniquely identified software records", () => {
@@ -569,5 +589,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 600);
+  assert.equal(catalog.length, 620);
 });
