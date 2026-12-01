@@ -4,6 +4,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const page = fs.readFileSync(path.join(__dirname, "..", "trust-center", "index.html"), "utf8");
+const vendorsPage = fs.readFileSync(path.join(__dirname, "..", "vendors", "index.html"), "utf8");
 const { buildTrustSummary, filterTrustRecords, countValidSources } = require("../features/trust-report.js");
 
 const records = [
@@ -67,4 +68,5 @@ test("Trust Center renders evidence counts without creating a trust score", () =
   assert.match(page, /No trust score is calculated or implied/);
   assert.doesNotMatch(page, /Trust Score|Trustworthiness Score|Vendor Rating/);
   assert.match(page, /filterTrustRecords/);
+  assert.match(vendorsPage, /href="\\/trust-center\\/"/);
 });
