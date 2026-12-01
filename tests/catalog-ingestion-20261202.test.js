@@ -205,6 +205,30 @@ const expectedBatch = [
   { name: "Thinkific", slug: "thinkific", url: "https://www.thinkific.com/" },
   { name: "Kajabi", slug: "kajabi", url: "https://www.kajabi.com/" },
   { name: "LearnWorlds", slug: "learnworlds", url: "https://www.learnworlds.com/" },
+  { name: "Sage", slug: "sage", url: "https://www.sage.com/en-us/" },
+  { name: "Zoho Books", slug: "zoho-books", url: "https://www.zoho.com/books/" },
+  { name: "Expensify", slug: "expensify", url: "https://www.expensify.com/" },
+  { name: "Dext", slug: "dext", url: "https://www.dext.com/" },
+  { name: "BILL", slug: "bill", url: "https://www.bill.com/" },
+  { name: "Brex", slug: "brex", url: "https://www.brex.com/" },
+  { name: "Airwallex", slug: "airwallex", url: "https://www.airwallex.com/" },
+  { name: "Wise Business", slug: "wise-business", url: "https://wise.com/business/" },
+  { name: "Payoneer", slug: "payoneer", url: "https://www.payoneer.com/" },
+  { name: "Mercury", slug: "mercury", url: "https://mercury.com/" },
+  { name: "Ironclad", slug: "ironclad", url: "https://ironcladapp.com/" },
+  { name: "Juro", slug: "juro", url: "https://juro.com/" },
+  { name: "Contractbook", slug: "contractbook", url: "https://contractbook.com/" },
+  { name: "SpotDraft", slug: "spotdraft", url: "https://www.spotdraft.com/" },
+  { name: "Agiloft", slug: "agiloft", url: "https://www.agiloft.com/" },
+  { name: "Icertis", slug: "icertis", url: "https://www.icertis.com/" },
+  { name: "Clio", slug: "clio", url: "https://www.clio.com/" },
+  { name: "MyCase", slug: "mycase", url: "https://www.mycase.com/" },
+  { name: "PracticePanther", slug: "practicepanther", url: "https://www.practicepanther.com/" },
+  { name: "Vanta", slug: "vanta", url: "https://www.vanta.com/" },
+  { name: "Drata", slug: "drata", url: "https://drata.com/" },
+  { name: "Secureframe", slug: "secureframe", url: "https://secureframe.com/" },
+  { name: "Wiz", slug: "wiz", url: "https://www.wiz.io/" },
+  { name: "CrowdStrike", slug: "crowdstrike", url: "https://www.crowdstrike.com/en-us/" },
 ];
 
 test("December 2 catalog batch contains only new, uniquely identified software records", () => {
@@ -222,5 +246,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 253);
+  assert.equal(catalog.length, 277);
 });
