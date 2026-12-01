@@ -205,6 +205,7 @@ footer{border-top:1px solid #e9e6e2;padding:22px 0 30px;display:flex;justify-con
 <footer><span>© BENITEZH · Better tools. Better decisions.</span><span>Independent discovery · Transparent limitations · Vendor-source links</span></footer>
 </main>
 <script src="../features/engine.js"></script>
+<script src="../features/comparison-matrix.js"></script>
 <script>
 (function(){
 "use strict";
@@ -254,8 +255,7 @@ function renderBookItem(item,suffix){
  $("page-points-"+suffix).innerHTML=points.length?points.map(value=>'<span class="page-point">'+esc(value)+'</span>').join(""):'<span class="page-point">No notes listed</span>';
 }
 function renderAnalytics(a,b){
- const fields=["cat","category","bestFor","desc","description","pros","cons"];
- const completeness=item=>new Set(fields.filter(key=>item[key]!==undefined&&item[key]!==null&&item[key]!==""&&(!(Array.isArray(item[key]))||item[key].length>0)).map(key=>({cat:"category",desc:"description"}[key]||key))).size;
+ const completeness=item=>[item.cat||item.category,item.bestFor,item.desc||item.description,item.pros,item.cons,item.price].filter(value=>value!==undefined&&value!==null&&value!==""&&(!(Array.isArray(value))||value.length>0)).length;
  const count=(item,key)=>Array.isArray(item[key])?item[key].length:0;
  [["pros",count(a,"pros"),count(b,"pros")],["cons",count(a,"cons"),count(b,"cons")]].forEach(([key,x,y])=>{
   $("metric-"+key+"-a").textContent=x;$("metric-"+key+"-b").textContent=y;
