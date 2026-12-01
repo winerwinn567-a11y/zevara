@@ -26,7 +26,7 @@
     return {first,second,rows:[
       {label:"Category",first:first.cat||first.category||"Not listed",second:second.cat||second.category||"Not listed"},
       {label:"Best for (catalog description)",first:first.bestFor||"Not listed",second:second.bestFor||"Not listed"},
-      {label:"Overview (legacy description)",first:first.desc||"Not listed",second:second.desc||"Not listed"},
+      {label:"Product overview (catalog description)",first:first.desc||"Not listed",second:second.desc||"Not listed"},
       {label:"Listed strengths (not independently verified)",first:(first.pros||[]).join(" · ")||"Not listed",second:(second.pros||[]).join(" · ")||"Not listed"},
       {label:"Listed limitations (not independently verified)",first:(first.cons||[]).join(" · ")||"Not listed",second:(second.cons||[]).join(" · ")||"Not listed"}
     ],sources:[]};
