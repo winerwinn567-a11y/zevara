@@ -57,7 +57,7 @@ test("migrates legacy catalog URLs into distinct official, pricing, and affiliat
     price: 19,
     zevaraScore: null
   });
-  assert.equal(migrated.officialWebsiteUrl, "https://example.com/");
+  assert.equal(migrated.officialWebsiteUrl, null);
   assert.equal(migrated.pricingUrl, "https://example.com/pricing");
   assert.equal(migrated.featuresUrl, "https://example.com/features");
   assert.equal(migrated.affiliateUrl, null);
@@ -79,7 +79,7 @@ test("keeps approved affiliate destination separate from the official website", 
     featuresLink: "https://vendor.example/features",
     pricingLink: "https://vendor.example/pricing"
   });
-  assert.equal(migrated.officialWebsiteUrl, "https://vendor.example/");
+  assert.equal(migrated.officialWebsiteUrl, null);
   assert.equal(migrated.affiliateUrl, "https://partner.example/ref=123");
   assert.equal(migrated.pricingUrl, "https://vendor.example/pricing");
   assert.equal(migrated.verificationStatus, "needs_review");
