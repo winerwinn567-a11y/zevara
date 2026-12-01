@@ -1,5 +1,5 @@
 name: Server-rendered article SEO tests
-# Re-run the full suite whenever the article handler, homepage article list, or routing changes.
+# Keep article-specific checks focused; the broader BENITEZH and retained-site suite runs separately.
 
 on:
   pull_request:
@@ -12,7 +12,8 @@ on:
       - ".github/workflows/article-page-seo-test.yml"
   push:
     branches:
-      - "fix/server-rendered-article-seo"
+      - "main"
+      - "benitezh-public-integration"
     paths:
       - "index.html"
       - "test/published-article-list.test.cjs"
@@ -34,5 +35,5 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Run complete Node test suite
-        run: node --test test/*.test.cjs
+      - name: Run article-specific tests
+        run: node --test test/article-page-seo.test.cjs test/article-sources.test.cjs test/published-article-list.test.cjs
