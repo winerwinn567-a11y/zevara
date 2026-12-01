@@ -37,9 +37,15 @@ test("requires valid source URLs and checked dates", () => {
   assert.ok(validateCatalogRecord(record).includes("every source requires an absolute HTTPS URL and checkedAt date."));
 });
 
-test("separates legacy official URLs from affiliate URLs without misclassifying affiliate records", () => {
-  assert.equal(resolveOfficialUrl({ affiliate: false, affiliateUrl: "https://example.com/pricing" }), "https://example.com/pricing");
+test("official website resolution accepts only explicitly designated official URL fields", () => {
+  assert.equal(resolveOfficialUrl({ officialWebsiteUrl: "https://official.example" }), "https://official.example/");
+  assert.equal(resolveOfficialUrl({ officialUrl: "https://official.example/product" }), "https://official.example/product");
+  assert.equal(resolveOfficialUrl({ websiteUrl: "https://official.example" }), "https://official.example/");
+  assert.equal(resolveOfficialUrl({ affiliate: false, affiliateUrl: "https://example.com/pricing" }), null);
   assert.equal(resolveOfficialUrl({ affiliate: true, affiliateUrl: "https://partner.example/ref" }), null);
+  assert.equal(resolveOfficialUrl({ featuresLink: "https://vendor.example/features" }), null);
+  assert.equal(resolveOfficialUrl({ pricingLink: "https://vendor.example/pricing" }), null);
+  assert.equal(resolveOfficialUrl({ pricingUrl: "https://vendor.example/pricing" }), null);
   assert.equal(resolveAffiliateUrl({ affiliate: true, affiliateUrl: "https://partner.example/ref" }), "https://partner.example/ref");
   assert.equal(resolveAffiliateUrl({ affiliate: false, affiliateUrl: "https://example.com" }), null);
 });
