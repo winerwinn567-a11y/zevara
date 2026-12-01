@@ -3,96 +3,42 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
+const path = require("node:path");
 const vm = require("node:vm");
+const { rankTools } = require("../tool-matcher/matcher-engine");
 
-function loadMatcher() {
-  const html = fs.readFileSync("index.html", "utf8");
-  const start = html.indexOf("function showQuizResult()");
-  const end = html.indexOf("function resetQuiz()", start);
-  assert.ok(start >= 0 && end > start, "Tool Matcher result function must exist");
-  const source = html.slice(start, end);
-  const output = { html: "", display: "" };
-  const context = {
-    quizAnswers: {
-      q1: "email",
-      q2: "small",
-      q3: "mid",
-      q4: "easy",
-      q5: "price"
-    },
-    ZEVARA_TOOLS: [
-      { name: "Automation Suite", cat: "Email Marketing", zevaraScore: 88, rating: 4.2, price: 49, priceFree: false, bestFor: "large enterprise", desc: "advanced complex workflows", pros: [], cons: [] },
-      { name: "Simple Mail", cat: "Email Marketing", zevaraScore: 80, rating: 4.5, price: 10, priceFree: false, bestFor: "solo beginner", desc: "easy simple intuitive email", pros: [], cons: [] },
-      { name: "Connect Mail", cat: "Email Marketing", zevaraScore: 76, rating: 4.9, price: 19, priceFree: false, bestFor: "small team", desc: "advanced integrations and API", pros: [], cons: [] }
-    ],
-    document: {
-      getElementById(id) {
-        if (id === "quiz-result-content") return { set innerHTML(value) { output.html = value; } };
-        if (id === "quiz-result") return { style: { set display(value) { output.display = value; } } };
-        return null;
-      }
-    }
-  };
-  vm.runInNewContext(source + "\nshowQuizResult();", context);
-  return { output, context };
-}
+const tools = [
+  { id: "simple", name: "Simple Mail", cat: "Email Marketing", price: 10, priceFree: false, bestFor: "solo beginner", desc: "easy simple intuitive email", pros: [], cons: [] },
+  { id: "connect", name: "Connect Mail", cat: "Email Marketing", price: 19, priceFree: false, bestFor: "small team", desc: "advanced integrations and API", pros: [], cons: [] },
+  { id: "automation", name: "Automation Suite", cat: "Email Marketing", price: 49, priceFree: false, bestFor: "large enterprise", desc: "advanced complex workflows", pros: [], cons: [] }
+];
 
-test("Tool Matcher uses team size, ease of use, and priority in its recommendations", () => {
-  const { output } = loadMatcher();
-  assert.match(output.html, /Based on all 5 answers/);
-  assert.match(output.html, /ease: <strong>easy<\/strong>/);
-  assert.match(output.html, /priority: <strong>price<\/strong>/);
-  assert.ok(output.html.indexOf("Simple Mail") < output.html.indexOf("Automation Suite"));
-  assert.equal(output.display, "block");
+test("BENITEZH Match Studio ranks catalog tools against distinct user priorities", () => {
+  const simple = rankTools(tools, { need: "Email Marketing", team: "any", skill: "any", budget: "any", priority: "simplicity" });
+  const integrations = rankTools(tools, { need: "Email Marketing", team: "any", skill: "any", budget: "any", priority: "integrations" });
+  assert.equal(simple.matches[0].tool.name, "Simple Mail");
+  assert.equal(integrations.matches[0].tool.name, "Connect Mail");
+  assert.ok(simple.matches[0].reasons.length > 0);
+  assert.ok(integrations.matches[0].reasons.length > 0);
 });
 
-test("Tool Matcher recommendations respond to the ease and priority answers", () => {
-  const html = fs.readFileSync("index.html", "utf8");
-  const start = html.indexOf("function showQuizResult()");
-  const end = html.indexOf("function resetQuiz()", start);
-  assert.ok(start >= 0 && end > start);
-  const source = html.slice(start, end);
-  const tools = [
-    { name: "Simple Mail", cat: "Email Marketing", zevaraScore: 80, rating: 4.5, price: 10, priceFree: false, bestFor: "solo beginner", desc: "easy simple intuitive email", pros: [], cons: [] },
-    { name: "Connect Mail", cat: "Email Marketing", zevaraScore: 76, rating: 4.9, price: 19, priceFree: false, bestFor: "small team", desc: "advanced integrations and API", pros: [], cons: [] },
-    { name: "Automation Suite", cat: "Email Marketing", zevaraScore: 88, rating: 4.2, price: 49, priceFree: false, bestFor: "large enterprise", desc: "advanced complex workflows", pros: [], cons: [] }
-  ];
-  function rank(ease, priority) {
-    let htmlOut = "";
-    const context = {
-      quizAnswers: { q1: "email", q2: "small", q3: "mid", q4: ease, q5: priority },
-      ZEVARA_TOOLS: tools,
-      document: {
-        getElementById(id) {
-          if (id === "quiz-result-content") return { set innerHTML(value) { htmlOut = value; } };
-          if (id === "quiz-result") return { style: { set display(_) {} } };
-          return null;
-        }
-      }
-    };
-    vm.runInNewContext(source + "\nshowQuizResult();", context);
-    return htmlOut;
-  }
-  const easyPrice = rank("easy", "price");
-  const powerIntegrations = rank("power", "integrations");
-  assert.ok(easyPrice.indexOf("Simple Mail") < easyPrice.indexOf("Connect Mail"));
-  assert.ok(powerIntegrations.indexOf("Connect Mail") < powerIntegrations.indexOf("Simple Mail"));
+test("Match Studio keeps budget filtering transparent when catalog prices are missing", () => {
+  const result = rankTools([{ name: "Unknown Price", cat: "Email Marketing", bestFor: "small team", desc: "simple" }], {
+    need: "Email Marketing", team: "any", skill: "any", budget: "under25", priority: "balanced"
+  });
+  assert.equal(result.matches.length, 1);
+  assert.match(result.matches[0].cautions.join(" "), /pricing is not verified/i);
 });
 
-
-test("Zevara Assistant inserts user messages as text, not executable HTML", () => {
-  const html = fs.readFileSync("index.html", "utf8");
-  const start = html.indexOf("function sendZevaraChat()");
-  const end = html.indexOf("\nfunction getZevaraReply", start);
-  assert.ok(start >= 0 && end > start, "Zevara Assistant handler must exist");
+test("existing BENITEZH Assistant treats user input as text, not executable HTML", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
+  const start = html.indexOf("function sendBENITEZHChat()");
+  const end = html.indexOf("\nfunction getBENITEZHReply", start);
+  assert.ok(start >= 0 && end > start, "BENITEZH Assistant handler must exist");
   const source = html.slice(start, end);
   const input = { value: "<img src=x onerror=alert(1)>" };
   const children = [];
-  const messages = {
-    scrollTop: 0,
-    scrollHeight: 10,
-    appendChild(node) { children.push(node); }
-  };
+  const messages = { scrollTop: 0, scrollHeight: 10, appendChild(node) { children.push(node); } };
   const context = {
     document: {
       getElementById(id) {
@@ -100,14 +46,12 @@ test("Zevara Assistant inserts user messages as text, not executable HTML", () =
         if (id === "chat-messages") return messages;
         return null;
       },
-      createElement() {
-        return { style: {}, textContent: "", innerHTML: "" };
-      }
+      createElement() { return { style: {}, textContent: "", innerHTML: "" }; }
     },
-    getZevaraReply() { return "<strong>Safe canned reply</strong>"; },
+    getBENITEZHReply() { return "<strong>Safe canned reply</strong>"; },
     setTimeout(fn) { fn(); }
   };
-  vm.runInNewContext(source + "\nsendZevaraChat();", context);
+  vm.runInNewContext(source + "\nsendBENITEZHChat();", context);
   assert.equal(children.length, 2);
   assert.equal(children[0].textContent, "<img src=x onerror=alert(1)>");
   assert.equal(children[0].innerHTML, "");
