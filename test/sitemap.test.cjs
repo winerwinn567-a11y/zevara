@@ -19,7 +19,7 @@ test("rejects invalid slugs and skips invalid rows", () => {
   ]);
   assert.match(xml, /safe-article/);
   assert.doesNotMatch(xml, /undefined|null/);
-  assert.equal((xml.match(/<url>/g) || []).length, 8);
+  assert.equal((xml.match(/<url>/g) || []).length, 9);
 });
 
 test("includes the homepage and deduplicates article slugs", () => {
