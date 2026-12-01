@@ -28,7 +28,7 @@
 
   function withinBudget(tool, budget) {
     const price = Number(tool.price);
-    if (budget === "free") return Boolean(tool.priceFree) && price === 0;
+    if (budget === "free") return Boolean(tool.priceFree);
     if (budget === "under25") return Boolean(tool.priceFree) || (Number.isFinite(price) && price <= 25);
     if (budget === "under50") return Boolean(tool.priceFree) || (Number.isFinite(price) && price <= 50);
     if (budget === "under100") return Boolean(tool.priceFree) || (Number.isFinite(price) && price <= 100);
