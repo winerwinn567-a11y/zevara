@@ -8,7 +8,13 @@ const expectedBatch = [
   { name: "OpenRouter", slug: "openrouter", url: "https://openrouter.ai/" },
   { name: "Lovable", slug: "lovable", url: "https://lovable.dev/" },
   { name: "CircleCI", slug: "circleci", url: "https://circleci.com/" },
-  { name: "n8n", slug: "n8n", url: "https://n8n.io/" }
+  { name: "n8n", slug: "n8n", url: "https://n8n.io/" },
+  { name: "Perplexity", slug: "perplexity", url: "https://www.perplexity.ai/" },
+  { name: "Google Gemini", slug: "google-gemini", url: "https://gemini.google.com/" },
+  { name: "Microsoft Copilot", slug: "microsoft-copilot", url: "https://copilot.microsoft.com/" },
+  { name: "Grok", slug: "grok", url: "https://grok.com/" },
+  { name: "DeepSeek", slug: "deepseek", url: "https://chat.deepseek.com/" },
+  { name: "Mistral Le Chat", slug: "mistral-le-chat", url: "https://chat.mistral.ai/" }
 ];
 
 test("December 2 catalog batch contains only new, uniquely identified software records", () => {
@@ -26,5 +32,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 57);
+  assert.equal(catalog.length, 63);
 });
