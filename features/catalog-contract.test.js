@@ -41,6 +41,8 @@ test("official website resolution accepts only explicitly designated official UR
   assert.equal(resolveOfficialUrl({ officialWebsiteUrl: "https://official.example" }), "https://official.example/");
   assert.equal(resolveOfficialUrl({ officialUrl: "https://official.example/product" }), "https://official.example/product");
   assert.equal(resolveOfficialUrl({ websiteUrl: "https://official.example" }), "https://official.example/");
+  assert.equal(resolveOfficialUrl({ officialWebsiteUrl: "https://vendor.example/pricing", pricingUrl: "https://vendor.example/pricing" }), null);
+  assert.equal(resolveOfficialUrl({ officialWebsiteUrl: "https://vendor.example", pricingUrl: "https://vendor.example/pricing" }), "https://vendor.example/");
   assert.equal(resolveOfficialUrl({ affiliate: false, affiliateUrl: "https://example.com/pricing" }), null);
   assert.equal(resolveOfficialUrl({ affiliate: true, affiliateUrl: "https://partner.example/ref" }), null);
   assert.equal(resolveOfficialUrl({ featuresLink: "https://vendor.example/features" }), null);
