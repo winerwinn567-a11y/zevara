@@ -392,6 +392,27 @@ const expectedBatch = [
   { name: "Akiflow", slug: "akiflow", url: "https://akiflow.com/" },
   { name: "Sunsama", slug: "sunsama", url: "https://www.sunsama.com/" },
   { name: "Motion", slug: "motion", url: "https://www.usemotion.com/" },
+  { name: "Toggl Track", slug: "toggl-track", url: "https://toggl.com/" },
+  { name: "Harvest", slug: "harvest", url: "https://www.getharvest.com/" },
+  { name: "Clockify", slug: "clockify", url: "https://clockify.me/" },
+  { name: "Hubstaff", slug: "hubstaff", url: "https://hubstaff.com/" },
+  { name: "Time Doctor", slug: "time-doctor", url: "https://www.timedoctor.com/" },
+  { name: "Everhour", slug: "everhour", url: "https://everhour.com/" },
+  { name: "Timely", slug: "timely", url: "https://www.timely.com/" },
+  { name: "RescueTime", slug: "rescuetime", url: "https://www.rescuetime.com/" },
+  { name: "Reclaim AI", slug: "reclaim-ai", url: "https://reclaim.ai/" },
+  { name: "JazzHR", slug: "jazzhr", url: "https://www.jazzhr.com/" },
+  { name: "Manatal", slug: "manatal", url: "https://www.manatal.com/" },
+  { name: "Recruitee", slug: "recruitee", url: "https://recruitee.com/" },
+  { name: "Teamtailor", slug: "teamtailor", url: "https://www.teamtailor.com/en-us/" },
+  { name: "SmartRecruiters", slug: "smartrecruiters", url: "https://www.smartrecruiters.com/" },
+  { name: "iCIMS", slug: "icims", url: "https://www.icims.com/" },
+  { name: "Jobvite", slug: "jobvite", url: "https://www.jobvite.com/" },
+  { name: "Patriot Software", slug: "patriot-software", url: "https://www.patriotsoftware.com/" },
+  { name: "ZipBooks", slug: "zipbooks", url: "https://zipbooks.com/" },
+  { name: "Bench", slug: "bench", url: "https://www.bench.co/" },
+  { name: "Pilot", slug: "pilot", url: "https://pilot.com/" },
+  { name: "Puzzle", slug: "puzzle", url: "https://puzzle.io/" },
 ];
 
 test("December 2 catalog batch contains only new, uniquely identified software records", () => {
@@ -409,5 +430,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 440);
+  assert.equal(catalog.length, 461);
 });
