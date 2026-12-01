@@ -1,6 +1,9 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const page = fs.readFileSync(path.join(__dirname, "..", "trust-center", "index.html"), "utf8");
 const { buildTrustSummary, filterTrustRecords, countValidSources } = require("../features/trust-report.js");
 
 const records = [
@@ -54,4 +57,14 @@ test("counts only dated HTTPS source evidence", () => {
     { url: "https://undated.example", checkedAt: null },
     { url: "not-a-url", checkedAt: "2026-12-01" }
   ] }), 1);
+});
+
+test("Trust Center renders evidence counts without creating a trust score", () => {
+  assert.match(page, /Trust & Evidence Center/);
+  assert.match(page, /At least one dated HTTPS source/);
+  assert.match(page, /Official website unavailable/);
+  assert.match(page, /Price: /);
+  assert.match(page, /No trust score is calculated or implied/);
+  assert.doesNotMatch(page, /Trust Score|Trustworthiness Score|Vendor Rating/);
+  assert.match(page, /filterTrustRecords/);
 });
