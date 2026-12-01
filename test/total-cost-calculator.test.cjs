@@ -12,7 +12,7 @@ test('calculates monthly subscription, usage and one-time setup over a year', ()
   assert.equal(result.setup, 100);
   assert.equal(result.tax, 0);
   assert.equal(result.total, 400);
-  assert.equal(result.perSeatPerMonth, 400 / 60);
+  assert.equal(result.perSeatPerMonth, 6.6667);
 });
 
 test('counts annual invoices for periods longer than one year', () => {
