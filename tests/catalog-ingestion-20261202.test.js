@@ -229,6 +229,28 @@ const expectedBatch = [
   { name: "Secureframe", slug: "secureframe", url: "https://secureframe.com/" },
   { name: "Wiz", slug: "wiz", url: "https://www.wiz.io/" },
   { name: "CrowdStrike", slug: "crowdstrike", url: "https://www.crowdstrike.com/en-us/" },
+  { name: "Hootsuite", slug: "hootsuite", url: "https://www.hootsuite.com/" },
+  { name: "Sprout Social", slug: "sprout-social", url: "https://sproutsocial.com/" },
+  { name: "Later", slug: "later", url: "https://later.com/" },
+  { name: "SocialBee", slug: "socialbee", url: "https://socialbee.com/" },
+  { name: "Planable", slug: "planable", url: "https://planable.io/" },
+  { name: "Publer", slug: "publer", url: "https://publer.com/" },
+  { name: "Sendible", slug: "sendible", url: "https://www.sendible.com/" },
+  { name: "Loomly", slug: "loomly", url: "https://www.loomly.com/" },
+  { name: "Metricool", slug: "metricool", url: "https://metricool.com/" },
+  { name: "Ecwid", slug: "ecwid", url: "https://www.ecwid.com/" },
+  { name: "Shopware", slug: "shopware", url: "https://www.shopware.com/en/" },
+  { name: "PrestaShop", slug: "prestashop", url: "https://prestashop.com/" },
+  { name: "commercetools", slug: "commercetools", url: "https://commercetools.com/" },
+  { name: "VTEX", slug: "vtex", url: "https://www.vtex.com/en-us" },
+  { name: "Adobe Commerce", slug: "adobe-commerce", url: "https://business.adobe.com/products/magento/magento-commerce.html" },
+  { name: "ShipStation", slug: "shipstation", url: "https://www.shipstation.com/" },
+  { name: "Shippo", slug: "shippo", url: "https://goshippo.com/" },
+  { name: "Easyship", slug: "easyship", url: "https://www.easyship.com/" },
+  { name: "AfterShip", slug: "aftership", url: "https://www.aftership.com/" },
+  { name: "Recharge", slug: "recharge", url: "https://www.getrecharge.com/" },
+  { name: "Yotpo", slug: "yotpo", url: "https://www.yotpo.com/" },
+  { name: "Loox", slug: "loox", url: "https://loox.app" },
 ];
 
 test("December 2 catalog batch contains only new, uniquely identified software records", () => {
@@ -246,5 +268,5 @@ test("December 2 catalog batch contains only new, uniquely identified software r
     assert.ok(Array.isArray(record.sources) && record.sources.length >= 1);
     assert.ok(record.sources.every((source) => source.checkedAt === "2026-12-02" && source.url.startsWith("https://")));
   }
-  assert.equal(catalog.length, 277);
+  assert.equal(catalog.length, 299);
 });
