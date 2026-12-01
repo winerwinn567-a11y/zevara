@@ -1,7 +1,7 @@
 # BENITEZH catalog integrity audit — 2026-12-02
 
 ## Scope
-Audit of the 51 legacy records retained in the 71-record main catalog, plus the 20 newly added catalog records.
+Audit of the 51 legacy records retained in the 76-record main catalog, plus the 25 newly added catalog records.
 
 ## Findings
 - Legacy catalog records inspected: **51**.
@@ -24,9 +24,9 @@ Audit of the 51 legacy records retained in the 71-record main catalog, plus the 
 7. Do not publish unverified prices, ratings, BENITEZH scores, testimonials, or unsupported comparisons.
 
 ## Current catalog on main
-The main branch contains 71 catalog entries: 51 legacy products plus 20 additional software products. The 20 new additions remain `needs_review`; no pricing, ratings, or BENITEZH score claims are populated. Official product pages are recorded as candidate identity sources, but these entries are not fully verified for pricing, regional availability, or all feature claims.
+The main branch contains 76 catalog entries: 51 legacy products plus 25 additional software products. The 25 new additions remain `needs_review`; no pricing, ratings, or BENITEZH score claims are populated. Official product pages are recorded as candidate identity sources, but these entries are not fully verified for pricing, regional availability, or all feature claims.
 
 Official source references or official brand-transition evidence have now been added to all 51 of the 51 legacy products: ActiveCampaign, Mailchimp, Brevo, ConvertKit/Kit, Klaviyo, HubSpot, Pipedrive, Zoho CRM, Notion, Monday.com, Asana, ClickUp, Figma, Canva, QuickBooks, Xero, Wave, Slack, Shopify, WooCommerce, PandaDoc, Ahrefs, Loom, Freshdesk, Zendesk, Zapier, ChatGPT, Grammarly, Google Analytics, Gusto, DocuSign, Calendly, Semrush, Make.com, Buffer, Hotjar, Vercel, Dropbox, 1Password, Bitwarden, Typeform, Zoom, Airtable, Webflow, Stripe, Jasper, Intercom, Crisp, NordVPN, Gmail, and Systeme.io. Source-reference coverage is complete for discovery purposes; it does not mean the records or every linked page have been fully verified. All 51 legacy records remain `needs_review`; the presence of source URLs alone does not establish full verification. Regional pricing pages must be treated as region-specific, not universal. Google Analytics has no separate standard-plan pricing URL recorded here; its official product page describes the standard Analytics tools as free of charge, while Analytics 360 is a distinct offering. DocuSign's official eSignature page links to a separate checkout pricing route that could not be fetched, so no pricing URL was retained. Hotjar's former homepage now redirects to Contentsquare's Hotjar successor page; the legacy Hotjar record requires a product-identity/brand-transition review and its old pricing link has been removed pending review. Stripe's generic pricing URL resolved to a Malaysia-localized pricing page during this check, so no pricing URL was retained for the USA/UK/Canada/Australia target markets pending region-specific verification. NordVPN's pricing page was localized to Australian dollars during this check; the link is retained as a regional source only, not as a universal price reference. Gmail's Workspace product page is recorded as a product reference, but no paid Workspace pricing is attributed to consumer Gmail.
 
 ## Guardrails
-No changes were made to the homepage, chatbot, newsletter, legacy content, or article automation. Catalog updates are in `main`; production deployment remains blocked by the Vercel build-rate limit.
+No changes were made to the homepage, chatbot, newsletter, legacy content, or article automation. Five additional catalog records were added with official product-page sources only; their pricing and full product verification remain pending. Catalog updates are in `main`; production deployment remains blocked by the Vercel build-rate limit.
