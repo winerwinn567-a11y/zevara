@@ -40,7 +40,7 @@ export default async function handler(req, res) {
   }
   if (!SUPABASE_URL || !PUBLIC_KEY) return send(res, 503, { error: "Seller products are not configured." });
   const authorization = req.headers.authorization;
-  if (typeof authorization !== "string" || !/^Bearer\\s+\\S+$/i.test(authorization)) {
+  if (typeof authorization !== "string" || !/^Bearer\s+\S+$/i.test(authorization)) {
     return send(res, 401, { error: "Sign in is required." });
   }
 
