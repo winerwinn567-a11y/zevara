@@ -24,3 +24,17 @@ test("no fake purchase flow or payment collection is exposed", () => {
   assert.doesNotMatch(html, /name=["']card(number|_number)|name=["']cvv|stripe\.confirmCardPayment/i);
   assert.match(html, /Transactions are not enabled/i);
 });
+
+test("public software listings show a dedicated Visit Official Website link", () => {
+  assert.match(html, /id=["']product-list["']/);
+  assert.match(html, /\/api\/marketplace\/products/);
+  assert.match(html, /Visit Official Website/);
+  assert.match(html, /target=["']_blank["']/);
+  assert.match(html, /rel=["']noopener noreferrer["']/);
+});
+
+test("product cards are rendered from the approved catalog without inventing sample offers", () => {
+  assert.match(html, /marketplace-products-status/);
+  assert.match(html, /official_website_url/);
+  assert.match(html, /textContent/);
+});
