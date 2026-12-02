@@ -23,7 +23,8 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 function id(prefix){return prefix+"-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7)}
 function save(){try{localStorage.setItem(key,JSON.stringify(data));}catch(e){$("message").textContent="Browser storage is unavailable or full. Export your data to keep a backup.";}}
 function load(){try{const v=JSON.parse(localStorage.getItem(key)||"null");if(v&&Array.isArray(v.claims)&&Array.isArray(v.sources)&&Array.isArray(v.links))data={...v,entities:Array.isArray(v.entities)?v.entities:[],relations:Array.isArray(v.relations)?v.relations:[]};}catch(e){data={claims:[],sources:[],links:[]};}}
-function analyze(){return api.buildEvidenceGraph(data);}\nfunction analyzeNetwork(){return api.buildEntityNetwork(data);}
+function analyze(){return api.buildEvidenceGraph(data);}
+function analyzeNetwork(){return api.buildEntityNetwork(data);}
 function refresh(){let g;try{g=analyze();}catch(e){$("message").textContent=e.message;return;}
 const m=g.metrics;$("metrics").innerHTML=[["claims",m.claims],["sources",m.sources],["linked claims",m.linkedClaims],["conflicts",m.conflicts],["stale sources",m.staleSources]].map(x=>'<div class="metric"><strong>'+x[1]+'</strong><span>'+x[0]+'</span></div>').join("");
 const c=$("link-claim"),s=$("link-source"),cv=c.value,sv=s.value;c.innerHTML=data.claims.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.text.slice(0,85))+'</option>').join("");s.innerHTML=data.sources.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.title)+'</option>').join("");if(data.claims.some(x=>x.id===cv))c.value=cv;if(data.sources.some(x=>x.id===sv))s.value=sv;
