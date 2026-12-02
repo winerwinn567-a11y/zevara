@@ -37,9 +37,10 @@ function buildEvidenceGraph(input,options){
 const ENTITY_TYPES=["vendor","product","category","integration"];
 const ENTITY_RELATIONS=["offers","belongs-to","integrates-with","depends-on","competes-with","replaces","part-of"];
 function buildEntityNetwork(input){
- const x=input||{},entitiesIn=x.entities||[],relationsIn=x.relations||[];
+ const x=input||{},entitiesIn=x.entities||[],relationsIn=x.relations||[],claimsIn=x.claims||[],claimLinksIn=x.claimLinks||[];
  if(!Array.isArray(entitiesIn)||entitiesIn.length>300)throw new Error("Add up to 300 entities.");
  if(!Array.isArray(relationsIn)||relationsIn.length>800)throw new Error("Add up to 800 network relationships.");
+ if(!Array.isArray(claimsIn)||!Array.isArray(claimLinksIn)||claimLinksIn.length>500)throw new Error("Claim links need valid claim and link lists (up to 500 links).");
  const ids=new Set();
  const entities=entitiesIn.map(e=>{
   const id=String(e&&e.id||"").trim(),name=String(e&&e.name||"").trim(),type=String(e&&e.type||"");
@@ -67,9 +68,19 @@ function buildEntityNetwork(input){
   if(!["user-entered","user-reported","source-linked","review-needed"].includes(status))throw new Error("Choose a valid relationship provenance status.");
   return{id,from,to,type,status,note:String(r.note||"").trim().slice(0,500),verified:false};
  });
+ const claimIds=new Set(claimsIn.map(c=>String(c&&c.id||"")));
+ const claimLinkIds=new Set(),claimLinks=claimLinksIn.map(link=>{
+  const id=String(link&&link.id||"").trim(),entityId=String(link&&link.entityId||""),claimId=String(link&&link.claimId||""),relation=String(link&&link.relation||"");
+  if(!id||claimLinkIds.has(id))throw new Error("Claim link IDs must be present and unique.");
+  claimLinkIds.add(id);
+  if(!byId.has(entityId))throw new Error("Linked entity does not exist.");
+  if(!claimIds.has(claimId))throw new Error("Linked claim does not exist.");
+  if(!["about","documents","affects"].includes(relation))throw new Error("Choose a valid entity-to-claim relation.");
+  return{id,entityId,claimId,relation,note:String(link.note||"").trim().slice(0,500)};
+ });
  const byType=Object.fromEntries(ENTITY_TYPES.map(type=>[type,entities.filter(e=>e.type===type).length]));
- const connected=new Set();relations.forEach(r=>{connected.add(r.from);connected.add(r.to);});
- return{entities,relations,metrics:{entities:entities.length,relations:relations.length,connectedEntities:connected.size,isolatedEntities:entities.length-connected.size,byType},methodology:"This network organizes user-entered entities and relationships. Records are not independently verified and are not live vendor intelligence. A source-linked label means a user has recorded a source relationship; it does not authenticate the source or prove the relationship. Verify important integrations, ownership, dependencies, and product availability directly with the vendors."};
+ const connected=new Set();relations.forEach(r=>{connected.add(r.from);connected.add(r.to);});claimLinks.forEach(link=>connected.add(link.entityId));
+ return{entities,relations,claimLinks,metrics:{entities:entities.length,relations:relations.length,claimLinks:claimLinks.length,connectedEntities:connected.size,isolatedEntities:entities.length-connected.size,byType},methodology:"This network organizes user-entered entities and relationships. Records are not independently verified and are not live vendor intelligence. Claim links connect entities to the existing claim-and-source evidence trail; they do not authenticate sources or prove relationships. Verify important integrations, ownership, dependencies, and product availability directly with the vendors."};
 }
 const api={SOURCE_TYPES,RELATIONS,CLAIM_STATUSES,ENTITY_TYPES,ENTITY_RELATIONS,buildEvidenceGraph,buildEntityNetwork};if(typeof module!=="undefined"&&module.exports)module.exports=api;root.BENITEZHEvidenceGraph=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
