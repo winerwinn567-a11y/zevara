@@ -9,7 +9,7 @@ const root = path.join(__dirname, "..");
 const html = fs.readFileSync(path.join(root, "features", "index.html"), "utf8");
 
 function readConst(name) {
-  const match = html.match(new RegExp("const " + name + "=(\\{[\\s\\S]*?\\}|\\[[\\s\\S]*?\\]|new Set\\(\\[[\\s\\S]*?\\]\\));"));
+  const match = html.match(new RegExp("const\\s+" + name + "\\s*=\\s*(\\{[\\s\\S]*?\\}|\\[[\\s\\S]*?\\]|new Set\\(\\[[\\s\\S]*?\\]\\));"));
   assert.ok(match, "Missing " + name + " declaration");
   return vm.runInNewContext("(" + match[1] + ")");
 }
