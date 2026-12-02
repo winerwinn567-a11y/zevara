@@ -44,7 +44,7 @@ test("rejects invalid categories, budgets and empty goals",()=>{
  assert.throws(()=>architectStack({goal:"",categories:["CRM"]},catalog),/goal/i);
  assert.throws(()=>architectStack({goal:"sales",categories:["Unknown"]},catalog),/categor/i);
  assert.throws(()=>architectStack({goal:"sales",categories:["CRM"],budget:-1},catalog),/budget/i);
- assert.throws(()=>architectStack({goal:"sales",categories:[]},catalog),/category/i);
+ assert.throws(()=>architectStack({goal:"sales",categories:[]},catalog),/categor/i);
 });
 
 test("does not recommend products without a valid HTTPS official website",()=>{
