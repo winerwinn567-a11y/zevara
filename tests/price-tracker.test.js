@@ -29,3 +29,29 @@ test("escapes no data and creates deterministic export payload",()=>{
  const r=P.exportHistory([{product:"A",plan:"Pro",price:12,currency:"USD",date:"2026-01-01",source:"https://x.test"}]);
  assert.equal(r.length,1);assert.equal(r[0].price,12);
 });
+
+test("reports the latest interval separately from the full-history change",()=>{
+ const rows=[
+  {product:"A",plan:"Pro",price:20,currency:"USD",date:"2026-01-01",source:"https://vendor.example/pricing"},
+  {product:"A",plan:"Pro",price:30,currency:"USD",date:"2026-02-01",source:"https://vendor.example/pricing"},
+  {product:"A",plan:"Pro",price:27,currency:"USD",date:"2026-03-01",source:"https://vendor.example/pricing"}
+ ];
+ const r=P.summarizeHistory(rows,"A","Pro","USD");
+ assert.equal(r.latestChange,-3);
+ assert.equal(r.latestChangePercent,-10);
+ assert.equal(r.previousPrice,30);
+ assert.equal(r.previousDate,"2026-02-01");
+ assert.equal(r.lowestPrice,20);
+ assert.equal(r.highestPrice,30);
+ assert.equal(r.latestDate,"2026-03-01");
+});
+test("does not invent interval changes when there is only one observation or the previous price is zero",()=>{
+ const one=P.summarizeHistory([{product:"A",plan:"Pro",price:5,currency:"USD",date:"2026-01-01",source:"https://vendor.example/pricing"}],"A","Pro","USD");
+ assert.equal(one.latestChange,null);
+ const zero=P.summarizeHistory([
+  {product:"A",plan:"Pro",price:0,currency:"USD",date:"2026-01-01",source:"https://vendor.example/pricing"},
+  {product:"A",plan:"Pro",price:5,currency:"USD",date:"2026-02-01",source:"https://vendor.example/pricing"}
+ ],"A","Pro","USD");
+ assert.equal(zero.latestChange,5);
+ assert.equal(zero.latestChangePercent,null);
+});
