@@ -38,3 +38,65 @@ test("product cards are rendered from the approved catalog without inventing sam
   assert.match(html, /official_website_url/);
   assert.match(html, /textContent/);
 });
+
+
+test("live catalog renders official-site links safely and rejects non-HTTPS destinations", async () => {
+  class FakeElement {
+    constructor(tag) {
+      this.tag = tag;
+      this.children = [];
+      this.dataset = {};
+      this.listeners = {};
+      this.hidden = false;
+      this.textContent = "";
+      this.value = "";
+    }
+    addEventListener(name, callback) { this.listeners[name] = callback; }
+    querySelectorAll() { return []; }
+    querySelector() { return null; }
+    append(...items) { this.children.push(...items); }
+    replaceChildren(...items) { this.children = items; }
+    setAttribute() {}
+  }
+
+  async function render(officialWebsiteUrl) {
+    const ids = ["market-search", "category-grid", "search-button", "product-list", "marketplace-products-status"];
+    const elements = Object.fromEntries(ids.map(id => [id, new FakeElement(id)]));
+    const document = {
+      getElementById: id => elements[id],
+      querySelectorAll: () => [],
+      createElement: tag => new FakeElement(tag)
+    };
+    const fetch = async () => ({
+      ok: true,
+      json: async () => ({
+        products: [{
+          title: "<img src=x onerror=alert(1)>",
+          description: "A verified catalog item.",
+          product_type: "software",
+          official_website_url: officialWebsiteUrl,
+          price_minor: 1200,
+          currency: "USD",
+          seller: { display_name: "Verified Vendor" }
+        }]
+      })
+    });
+    const scripts = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/gi)];
+    new Function("document", "fetch", scripts[scripts.length - 1][1])(document, fetch);
+    await new Promise(resolve => setImmediate(resolve));
+    return elements;
+  }
+
+  const safe = await render("https://vendor.example/");
+  const card = safe["product-list"].children[0];
+  assert.ok(card, "A valid HTTPS listing should render");
+  assert.equal(card.children[1].textContent, "<img src=x onerror=alert(1)>");
+  const link = card.children.at(-1);
+  assert.equal(link.textContent, "Visit Official Website");
+  assert.equal(link.href, "https://vendor.example/");
+  assert.equal(link.target, "_blank");
+  assert.equal(link.rel, "noopener noreferrer");
+
+  const unsafe = await render("javascript:alert(1)");
+  assert.equal(unsafe["product-list"].children.length, 0);
+});
