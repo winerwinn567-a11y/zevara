@@ -99,11 +99,11 @@ Validation:
 
 
 ## Free development and verification path
-To avoid a paid Supabase development branch, the repository now runs database integration checks against a disposable PostgreSQL 17 service inside GitHub Actions:
+To avoid a paid Supabase development branch, the repository now runs database integration checks against a disposable PostgreSQL service inside GitHub Actions:
 - The CI job creates a temporary PostgreSQL database and minimal Supabase Auth-compatible test primitives.
 - It applies the marketplace migration only to that disposable CI database.
 - It checks public catalog visibility, seller privacy, seller verification privileges, moderation privileges, and verified/unverified seller product creation.
 - The CI database is ephemeral and is not connected to the production Supabase project.
 - This avoids creating a billable Supabase branch or changing production data.
 
-Validation result: the disposable PostgreSQL 17-compatible integration job completed successfully in GitHub Actions run #11. The migration applied cleanly to the temporary database and the RLS/ownership assertions passed. This test database was created only inside the CI runner and was not connected to production Supabase.
+Validation result: the disposable PostgreSQL integration job completed successfully in GitHub Actions run #11. The migration applied cleanly to the temporary database and the RLS/ownership assertions passed. This test database was created only inside the CI runner and was not connected to production Supabase.
