@@ -65,7 +65,7 @@ function buildEntityNetwork(input){
   if(edgeKeys.has(key))throw new Error("Duplicate network relationships are not allowed.");
   edgeKeys.add(key);
   const status=String(r.status||"user-entered");
-  if(!["user-entered","user-reported","source-linked","review-needed"].includes(status))throw new Error("Choose a valid relationship provenance status.");
+  if(!["user-entered","user-reported","source-linked","review-needed","catalog-recorded"].includes(status))throw new Error("Choose a valid relationship provenance status.");
   return{id,from,to,type,status,note:String(r.note||"").trim().slice(0,500),verified:false};
  });
  const claimIds=new Set(claimsIn.map(c=>String(c&&c.id||"")));
