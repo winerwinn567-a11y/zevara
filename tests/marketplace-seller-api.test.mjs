@@ -7,8 +7,8 @@ const submitProduct = await readFile(new URL("../api/marketplace/submit-product.
 const migration = await readFile(new URL("../supabase/migrations/20261202090000_marketplace_foundation.sql", import.meta.url), "utf8");
 
 test("seller product API authenticates every request and uses the caller JWT", () => {
-  assert.match(sellerProducts, /auth\\/v1\\/user/);
-  assert.match(sellerProducts, /Authorization: authorization/);
+  assert.ok(sellerProducts.includes("auth/v1/user"));
+  assert.ok(sellerProducts.includes("Authorization: authorization"));
   assert.doesNotMatch(sellerProducts, /SERVICE_ROLE|service_role/i);
 });
 
@@ -28,7 +28,7 @@ test("seller product creation is always an inactive draft with rights attestatio
 
 test("submission endpoint permits only the pending-review transition", () => {
   assert.match(submitProduct, /pending_review/);
-  assert.match(submitProduct, /auth\\/v1\\/user/);
+  assert.ok(submitProduct.includes("auth/v1/user"));
   assert.match(submitProduct, /Authorization: authorization/);
   assert.match(migration, /marketplace_product_submit_own_draft/);
   assert.match(migration, /moderation_status = 'pending_review'/);
