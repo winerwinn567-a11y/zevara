@@ -133,6 +133,10 @@ Security boundaries:
 - The public endpoint continues to return only approved, active products and verified public seller details.
 - No live Supabase migration, production deployment, authentication UI, file upload, checkout, payment, order, or payout has been enabled.
 
-Validation status:
-- The latest contract-test run exposed test assertion/regex defects; those tests have been corrected. The latest revision still needs a fresh completed GitHub Actions run before this phase can be marked green.
-- The production Supabase project remains untouched. Continue using disposable CI PostgreSQL for migration/RLS tests.
+Validation status — latest verified revision:
+- Marketplace Node contract tests: passed in GitHub Actions run #57.
+- Disposable PostgreSQL migration and RLS/ownership integration: passed in run #57, including seller draft creation, submission to pending review, and denial of seller self-approval.
+- BENITEZH regression tests: passed in run #298.
+- Zevara source regression tests: passed in run #589.
+- The migration was applied only to the temporary PostgreSQL database inside the GitHub Actions runner.
+- The production Supabase project remains untouched.
