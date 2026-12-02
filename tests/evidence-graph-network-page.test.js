@@ -19,3 +19,11 @@ test("network workspace keeps new records compatible with legacy local graph dat
  assert.match(page,/relations:Array\.isArray\(v\.relations\)\?v\.relations:\[\]/);
  assert.match(page,/claimLinks=data\.claimLinks\|\|\[\]/);
 });
+
+test("inline network page script contains real line breaks rather than escaped newline tokens",()=>{
+ const scriptStart=page.indexOf("<script>");
+ const scriptEnd=page.indexOf("</script>",scriptStart);
+ assert.ok(scriptStart>=0&&scriptEnd>scriptStart,"inline page script must exist");
+ const script=page.slice(scriptStart+8,scriptEnd);
+ assert.ok(!script.includes("\\nfunction analyzeNetwork"),"escaped newline would break the browser script");
+});

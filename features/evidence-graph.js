@@ -50,7 +50,8 @@ function buildEntityNetwork(input){
   if(!ENTITY_TYPES.includes(type))throw new Error("Choose a valid entity type.");
   if(!name||name.length>160)throw new Error("Entity name is required and must be 160 characters or fewer.");
   const url=String(e.url||"").trim();
-  return{id,type,name,url:url?https(url,"Entity URL"):"",description:String(e.description||"").trim().slice(0,500),verified:false,provenance:"user-entered"};
+  const provenance=String(e.provenance||"user-entered");if(!["user-entered","catalog-import"].includes(provenance))throw new Error("Choose a valid entity provenance status.");
+  return{id,type,name,url:url?https(url,"Entity URL"):"",description:String(e.description||"").trim().slice(0,500),verified:false,provenance};
  });
  const byId=new Map(entities.map(e=>[e.id,e])),edgeIds=new Set(),edgeKeys=new Set();
  const relations=relationsIn.map(r=>{
