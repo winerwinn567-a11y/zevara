@@ -22,7 +22,8 @@ test("plan recommendation uses only user-entered plan data and shows fit reasons
  assert.deepEqual(r.missingFeatures,[]);
 });
 test("workflow builder preserves user steps and reports empty workflow",()=>{
- assert.deepEqual(T.buildWorkflow(["Capture lead","Qualify lead"]).steps,["Capture lead","Qualify lead"]);\n assert.equal(T.buildWorkflow(["Capture lead"]).stepDetails[0].capabilityPrompt,"What software capability is needed for this step?");
+ assert.deepEqual(T.buildWorkflow(["Capture lead","Qualify lead"]).steps,["Capture lead","Qualify lead"]);
+ assert.equal(T.buildWorkflow(["Capture lead"]).stepDetails[0].capabilityPrompt,"What software capability is needed for this step?");
  assert.throws(()=>T.buildWorkflow([]),/at least one/);
 });
 test("decision report includes criteria, evidence and risks without inventing scores",()=>{
