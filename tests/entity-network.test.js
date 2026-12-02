@@ -44,3 +44,15 @@ test("does not mutate input and never claims entities are verified",()=>{
  assert.ok(graph.entities.every(x=>x.verified===false));
  assert.match(graph.methodology,/not independently verified/i);
 });
+
+test("connects software entities to existing claims so source evidence can be traced through the network",()=>{
+ const input={...sample,claims:[{id:"claim-1",text:"Product A supports SSO"}],claimLinks:[{id:"cl1",entityId:"product-a",claimId:"claim-1",relation:"about"}]};
+ const graph=buildEntityNetwork(input);
+ assert.equal(graph.claimLinks.length,1);
+ assert.equal(graph.metrics.claimLinks,1);
+ assert.equal(graph.claimLinks[0].claimId,"claim-1");
+});
+test("rejects claim links with missing entities or claims",()=>{
+ assert.throws(()=>buildEntityNetwork({entities:sample.entities,relations:[],claims:[{id:"c",text:"Claim"}],claimLinks:[{id:"x",entityId:"missing",claimId:"c",relation:"about"}]}),/entity does not exist/i);
+ assert.throws(()=>buildEntityNetwork({entities:sample.entities,relations:[],claims:[],claimLinks:[{id:"x",entityId:"product-a",claimId:"missing",relation:"about"}]}),/claim does not exist/i);
+});
