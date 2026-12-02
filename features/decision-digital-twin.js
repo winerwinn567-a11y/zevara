@@ -57,7 +57,24 @@
     const results=vendors.map(vendor=>simulateDecision({vendor,months,scenario})).sort((a,b)=>a.totalCost-b.totalCost||a.vendorName.localeCompare(b.vendorName));
     return {months,scenario,vendors:results,lowestCostVendorId:results[0].vendorId,highestCostVendorId:results[results.length-1].vendorId};
   }
-  const api={PERIODS,SCENARIOS,normalizeVendor,simulateDecision,compareScenarios};
+  function simulateFailureScenarios(input){
+    const scenarios=Array.isArray(input&&input.scenarios)?input.scenarios:[];
+    if(scenarios.length<1||scenarios.length>12)throw new Error("Add one to twelve failure scenarios.");
+    const results=scenarios.map((scenario,index)=>{
+      if(!scenario||typeof scenario!=="object")throw new Error("Each failure scenario must be an object.");
+      const name=String(scenario.name||"").trim().slice(0,100);
+      if(!name)throw new Error("Failure scenario name is required.");
+      const likelihoodPct=number(scenario.likelihoodPct,"Likelihood",0,100);
+      const impactCost=number(scenario.impactCost,"Impact cost",0,LIMITS.cost);
+      const mitigationEffectivenessPct=number(scenario.mitigationEffectivenessPct??0,"Mitigation effectiveness",0,100);
+      const grossExposure=money(impactCost*likelihoodPct/100);
+      const residualImpactCost=money(impactCost*(1-mitigationEffectivenessPct/100));
+      const residualExposure=money(residualImpactCost*likelihoodPct/100);
+      return {id:String(scenario.id||("risk-"+(index+1))).slice(0,80),name,likelihoodPct,impactCost,mitigationEffectivenessPct,grossExposure,residualImpactCost,residualExposure,exposureReduction:money(grossExposure-residualExposure)};
+    }).sort((a,b)=>b.residualExposure-a.residualExposure||a.name.localeCompare(b.name));
+    return {scenarios:results,totalGrossExposure:money(results.reduce((sum,item)=>sum+item.grossExposure,0)),totalResidualExposure:money(results.reduce((sum,item)=>sum+item.residualExposure,0)),scenarioCount:results.length,methodology:"User-entered likelihood and cost impact are multiplied to estimate planning exposure. Mitigation effectiveness is an assumption applied to impact, not likelihood. These are scenario estimates, not forecasts or verified probabilities."};
+  }
+  const api={PERIODS,SCENARIOS,normalizeVendor,simulateDecision,compareScenarios,simulateFailureScenarios};
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
   root.BENITEZHDecisionDigitalTwin=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
