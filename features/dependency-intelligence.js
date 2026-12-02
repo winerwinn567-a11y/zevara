@@ -52,9 +52,9 @@
     impacted.sort((a,b)=>a.depth-b.depth||a.name.localeCompare(b.name));
     const directDependents=impacted.filter(item=>item.depth===1).length;
     const indirectDependents=impacted.length-directDependents;
-    const score=Math.min(100,directDependents*40+indirectDependents*10+source.criticality*4);
+    const score=Math.min(100,directDependents*36+indirectDependents*10+source.criticality*4);
     const riskBand=score>=80?"critical":score>=60?"high":score>=30?"moderate":"low";
-    return {source,impacted,totalImpacted:impacted.length,directDependents,indirectDependents,maxDepth:impacted.reduce((max,item)=>Math.max(max,item.depth),0),blastRadiusScore:score,riskBand};
+    return {source,impacted,totalImpacted:impacted.length,directDependents,indirectDependents,maxDepth:impacted.reduce((max,item)=>Math.max(max,item.depth),0),blastRadiusScore:score,riskBand,scoreMethod:"36 points per direct dependent, 10 per indirect dependent, and 4 times the selected system criticality; capped at 100."};
   }
   function analyzeGraph(graph){
     assertGraph(graph);
