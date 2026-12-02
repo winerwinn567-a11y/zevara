@@ -1,5 +1,6 @@
 (function(root){"use strict";
-function validDate(value){if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;const d=new Date(value+"T00:00:00Z");return !Number.isNaN(d.getTime())&&d.toISOString().slice(0,10)===value;}\nfunction analyzeReviews(reviews){
+function validDate(value){if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;const d=new Date(value+"T00:00:00Z");return !Number.isNaN(d.getTime())&&d.toISOString().slice(0,10)===value;}
+function analyzeReviews(reviews){
  const rows=Array.isArray(reviews)?reviews:[];if(!rows.length)throw new Error("Provide at least one review.");
  const normalized=rows.map((r,i)=>{const text=String(r&&r.text||"").trim();const date=String(r&&r.date||"").trim();if(!text||text.length>10000)throw new Error("Each review needs text up to 10,000 characters.");if(!validDate(date))throw new Error("Each review needs a valid date.");const rating=Number(r.rating);if(!Number.isInteger(rating)||rating<1||rating>5)throw new Error("Ratings must be integers from 1 to 5.");const clean=text.toLowerCase().replace(/https?:\/\/\S+/g," ").replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");return {text,date,rating,clean,index:i};});
  const flags=[],counts=new Map();normalized.forEach(r=>{if(r.clean.length>=12)counts.set(r.clean,(counts.get(r.clean)||0)+1);});
