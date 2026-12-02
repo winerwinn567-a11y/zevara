@@ -1,4 +1,14 @@
 const SITE_URL = "https://zevara-nine.vercel.app";
+const CORE_PATHS = ["browse/", "vendors/", "features/", "decision-engine/"];
+const CAPABILITY_PATHS = [
+  "dependency-intelligence/", "decision-digital-twin/", "vendor-early-warning/",
+  "zero-lock-in-migration/", "evidence-graph/", "negotiation-intelligence/",
+  "intelligence-score/", "market-trend-radar/", "ai-search/", "conversational-discovery/",
+  "matcher/", "compare/", "cost-calculator/", "alternatives/", "saved-stacks/",
+  "stack-architect/", "feature-gap-analysis/", "decision-tools/",
+  "integration-map/", "source-verification/", "price-tracker/", "security-insights/",
+  "review-integrity/", "review-moderation/", "renewal-planner/", "vendor-change-log/"
+];
 
 function escapeXml(value) {
   return String(value).replace(/[&<>"']/g, (char) => ({
@@ -16,8 +26,8 @@ function buildSitemap(rows) {
   const entries = [
     `  <url><loc>${SITE_URL}/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>`
   ];
-  const corePaths = ["browse/", "vendors/", "features/", "decision-engine/"];
-  for (const path of corePaths) {
+  const staticPaths = [...new Set([...CORE_PATHS, ...CAPABILITY_PATHS])];
+  for (const path of staticPaths) {
     entries.push(`  <url><loc>${SITE_URL}/${path}</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>`);
   }
   const legalPaths = ["privacy", "terms", "affiliate-disclosure", "methodology", "cookies"];
