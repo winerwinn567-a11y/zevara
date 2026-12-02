@@ -19,8 +19,8 @@
  function summarizeHistory(rows,product,plan,currency){
   const observations=(Array.isArray(rows)?rows:[]).map(r=>normalizeObservation(r)).filter(r=>r.product.toLowerCase()===String(product||"").trim().toLowerCase()&&r.plan.toLowerCase()===String(plan||"").trim().toLowerCase()&&r.currency===String(currency||"USD").toUpperCase()).sort((a,b)=>a.date.localeCompare(b.date));
   if(!observations.length)return {observations,firstPrice:null,latestPrice:null,change:null,changePercent:null};
-  const firstPrice=observations[0].price,latestPrice=observations[observations.length-1].price,change=latestPrice-firstPrice;
-  return {observations,firstPrice,latestPrice,change,changePercent:firstPrice===0?null:change/firstPrice*100};
+  const firstPrice=observations[0].price,latestPrice=observations[observations.length-1].price,change=latestPrice-firstPrice,previous=observations.length>1?observations[observations.length-2]:null,latestChange=previous?latestPrice-previous.price:null;
+  return {observations,firstPrice,latestPrice,change,changePercent:firstPrice===0?null:change/firstPrice*100,previousPrice:previous?previous.price:null,previousDate:previous?previous.date:null,latestDate:observations[observations.length-1].date,latestChange,latestChangePercent:!previous||previous.price===0?null:latestChange/previous.price*100,lowestPrice:Math.min(...observations.map(r=>r.price)),highestPrice:Math.max(...observations.map(r=>r.price))};
  }
  function exportHistory(rows){return (Array.isArray(rows)?rows:[]).map(normalizeObservation).sort((a,b)=>a.date.localeCompare(b.date));}
  const api={normalizeObservation,summarizeHistory,exportHistory};
