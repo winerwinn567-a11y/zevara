@@ -35,7 +35,7 @@ test("rejects dangling, self-referential and duplicate relationships",()=>{
 test("validates entity IDs, names, optional HTTPS URLs and graph limits",()=>{
  assert.throws(()=>buildEntityNetwork({entities:[{id:"x",type:"vendor",name:"X",url:"http://bad.example"}],relations:[]}),/HTTPS/i);
  assert.throws(()=>buildEntityNetwork({entities:[{id:"x",type:"vendor",name:"X"},{id:"x",type:"product",name:"Y"}],relations:[]}),/unique/i);
- assert.throws(()=>buildEntityNetwork({entities:Array.from({length:301},(_,i)=>({id:"e"+i,type:"vendor",name:"Vendor "+i})),relations:[]}),/up to 300 entities/i);
+ assert.throws(()=>buildEntityNetwork({entities:Array.from({length:2001},(_,i)=>({id:"e"+i,type:"vendor",name:"Vendor "+i})),relations:[]}),/2,000 entities/i);
 });
 test("does not mutate input and never claims entities are verified",()=>{
  const input=JSON.parse(JSON.stringify(sample)),before=JSON.stringify(input);
