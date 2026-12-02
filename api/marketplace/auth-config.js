@@ -1,6 +1,7 @@
 const STAGE = process.env.MARKETPLACE_STAGE;
 const SUPABASE_URL = process.env.MARKETPLACE_SUPABASE_URL;
 const PUBLISHABLE_KEY = process.env.MARKETPLACE_PUBLISHABLE_KEY;
+const PRODUCTION_URL = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
 
 function send(res, status, body) {
   res.setHeader("Content-Type", "application/json; charset=utf-8");
@@ -41,7 +42,8 @@ export default function handler(req, res) {
     PUBLISHABLE_KEY.startsWith("eyJ");
   const looksSecret = PUBLISHABLE_KEY.startsWith("sb_secret_") ||
     PUBLISHABLE_KEY.startsWith("service_role");
-  if (!url || !looksPublic || looksSecret) {
+  const productionOrigin = safeStagingUrl(PRODUCTION_URL);
+  if (!url || !looksPublic || looksSecret || (productionOrigin && url === productionOrigin)) {
     return send(res, 503, { error: "Marketplace staging authentication is misconfigured." });
   }
 
