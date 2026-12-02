@@ -32,7 +32,7 @@ test("does not invent categories or accept non-HTTPS official URLs",()=>{
  const result=importCatalogEntities(catalog,{entities:[],relations:[],claimLinks:[]});
  assert.ok(!result.entities.some(e=>e.name==="Uncategorized"));
  assert.equal(result.entities.find(e=>e.id==="catalog-product-bad-url").url,"");
- assert.equal(result.methodology.includes("not independently verified"),true);
+ assert.equal(result.methodology.includes("not separately verified"),true);
 });
 test("validates catalog payload and enforces network capacity",()=>{
  assert.throws(()=>importCatalogEntities({},{}),/array/i);
