@@ -52,3 +52,13 @@ test("does not recommend products without a valid HTTPS official website",()=>{
  assert.equal(result.recommendations.length,0);
  assert.deepEqual(result.unfilledCategories,["CRM"]);
 });
+
+test("uses team-size context when the catalog states a suitable audience",()=>{
+ const teamCatalog=[
+  {name:"SmallCRM",slug:"smallcrm",cat:"CRM",bestFor:"CRM for small teams",desc:"Sales customer management",pros:[],cons:[],price:10,officialWebsiteUrl:"https://smallcrm.example/"},
+  {name:"EnterpriseCRM",slug:"enterprisecrm",cat:"CRM",bestFor:"CRM for enterprise teams",desc:"Sales customer management",pros:[],cons:[],price:10,officialWebsiteUrl:"https://enterprisecrm.example/"}
+ ];
+ const result=architectStack({goal:"sales customer management",categories:["CRM"],teamSize:5},teamCatalog);
+ assert.equal(result.recommendations[0].tool.slug,"smallcrm");
+ assert.ok(result.recommendations[0].reasons.some(x=>x.includes("Team-size context")));
+});
