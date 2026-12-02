@@ -42,5 +42,5 @@ test("does not mutate input and never claims entities are verified",()=>{
  const graph=buildEntityNetwork(input);
  assert.equal(JSON.stringify(input),before);
  assert.ok(graph.entities.every(x=>x.verified===false));
- assert.match(graph.methodology,/not verified/i);
+ assert.match(graph.methodology,/not independently verified/i);
 });
