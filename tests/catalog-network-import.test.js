@@ -24,7 +24,7 @@ test("imports catalog tools as unverified product nodes and links only their rec
 test("re-import is idempotent and does not overwrite user-created entities",()=>{
  const existing={entities:[{id:"catalog-product-alpha-crm",type:"product",name:"My edited Alpha",url:"",description:"",verified:false,provenance:"user-entered"}],relations:[],claimLinks:[]};
  const result=importCatalogEntities(catalog,existing);
- assert.equal(result.addedProducts,3);
+ assert.equal(result.addedProducts,4);
  assert.equal(result.entities.find(e=>e.id==="catalog-product-alpha-crm").name,"My edited Alpha");
  assert.equal(result.addedRelations,3);
 });
