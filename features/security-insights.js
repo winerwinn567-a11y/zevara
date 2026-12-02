@@ -13,7 +13,7 @@ function assess(controls,answers){
   else {if(answer==="no")answered++;else unknown++;priority.push({id:c.id,weight:c.weight,answer});}
  }
  priority.sort((a,b)=>b.weight-a.weight||(a.answer==="no"?-1:1));
- const score=total?Math.round(earned/total*100):null;
+ const score=answered>0&&total?Math.round(earned/total*100):null;
  let level="Not assessed";
  if(answered>0){level=score>=85?"Stronger self-reported controls":score>=60?"Some controls need attention":"Priority improvements needed";}
  return {score,level,answered,unknown,total:controls.length,priority};
