@@ -29,6 +29,12 @@ header{height:70px;display:flex;align-items:center;justify-content:space-between
 <main class="layout"><section class="panel"><div class="panel-head"><div><h2>Vendor assumptions</h2><p class="sub">Compare up to eight candidates. Enter the same scope for a fair comparison.</p></div><button class="btn primary" id="add" type="button">＋ Add vendor</button></div><div id="candidates" class="candidates"></div><div class="disclaimer"><strong>Model inputs:</strong> Seat growth and price increases are applied at each 12-month anniversary. Training cost is calculated using starting seats. Setup, migration and implementation are one-time costs. Estimates are before tax and currency conversion.</div></section>
 <aside class="results" aria-live="polite"><div class="result-label">Lowest modeled total cost</div><div class="total" id="lowest">$0</div><div class="period" id="period">Across 12 months · USD</div><div class="winner" id="winner">Add vendor assumptions to begin.</div><div class="rankings" id="rankings"></div><div class="metric-grid"><div class="metric"><strong id="monthly">$0</strong><span>Lowest average / month</span></div><div class="metric"><strong id="seats">—</strong><span>Ending seats (lowest-cost option)</span></div></div><p class="note" id="status" role="status">All values are illustrative until replaced with current vendor quotes and contract details.</p></aside></main>
 <section class="panel" style="margin-top:17px"><div class="panel-head"><div><h2>Decision comparison</h2><p class="sub">Total cost, subscription cost, one-time cost and ending seats for each candidate.</p></div></div><div class="table-wrap"><table class="comparison"><thead><tr><th>Vendor / option</th><th>Total cost</th><th>Subscriptions</th><th>One-time costs</th><th>Avg. / month</th><th>Ending seats</th></tr></thead><tbody id="table"><tr><td colspan="6">Enter vendor assumptions to see the comparison.</td></tr></tbody></table></div></section>
+<section class="panel" style="margin-top:17px" aria-labelledby="failure-title">
+<div class="panel-head"><div><h2 id="failure-title">Failure &amp; mitigation simulation</h2><p class="sub">Model operational or delivery risks using your own likelihood, financial impact and mitigation assumptions.</p></div><button class="btn primary" id="add-risk" type="button">＋ Add scenario</button></div>
+<div class="table-wrap"><table class="comparison" style="min-width:760px"><thead><tr><th>Failure scenario</th><th>Likelihood (%)</th><th>Impact (USD)</th><th>Mitigation effectiveness (%)</th><th>Residual exposure (USD)</th><th></th></tr></thead><tbody id="risk-table"><tr><td colspan="6">Add a failure scenario to begin.</td></tr></tbody></table></div>
+<div class="metric-grid"><div class="metric"><strong id="gross-exposure">$0</strong><span>Total gross planning exposure</span></div><div class="metric"><strong id="residual-exposure">$0</strong><span>Total residual planning exposure</span></div></div>
+<p class="note" id="risk-status" role="status">Exposure = user-entered likelihood × cost impact. Mitigation effectiveness reduces impact only. No probabilities or risk data are supplied by BENITEZH.</p>
+</section>
 <div class="disclaimer"><strong>Important:</strong> This is a planning simulator, not financial, legal or procurement advice. It does not fetch live prices, verify vendor plans, predict actual growth, or account for every possible contract clause, tax, foreign-exchange movement, usage overage or negotiated discount. Confirm current prices, seat minimums, renewal rules, cancellation terms and implementation scope with each vendor. Data stays in this browser session and is not sent to BENITEZH servers.</div>
 </div>
 <template id="vendor-template"><article class="candidate"><div class="candidate-head"><strong class="vendor-title">Vendor option</strong><button class="remove" type="button">Remove</button></div><div class="fields">
@@ -45,6 +51,7 @@ header{height:70px;display:flex;align-items:center;justify-content:space-between
 <div class="field"><label>Implementation hours</label><input data-key="implementationHours" type="number" min="0" step=".1" value="0"></div>
 <div class="field"><label>Hourly implementation rate (USD)</label><input data-key="hourlyRate" type="number" min="0" step=".01" value="0"></div>
 </div></article></template>
+<template id="risk-template"><tr class="risk-row"><td><input data-risk="name" aria-label="Failure scenario name" maxlength="100" placeholder="e.g. Migration delay" style="width:100%;min-width:130px;padding:8px;border:1px solid #e3e7f0;border-radius:8px"></td><td><input data-risk="likelihoodPct" aria-label="Likelihood percent" type="number" min="0" max="100" step=".1" style="width:95px;padding:8px;border:1px solid #e3e7f0;border-radius:8px"></td><td><input data-risk="impactCost" aria-label="Impact cost USD" type="number" min="0" max="100000000" step=".01" style="width:120px;padding:8px;border:1px solid #e3e7f0;border-radius:8px"></td><td><input data-risk="mitigationEffectivenessPct" aria-label="Mitigation effectiveness percent" type="number" min="0" max="100" step=".1" value="0" style="width:110px;padding:8px;border:1px solid #e3e7f0;border-radius:8px"></td><td class="risk-exposure">—</td><td><button class="remove" type="button">Remove</button></td></tr></template>
 <script src="/features/decision-digital-twin.js"></script>
 <script>
 (()=>{
@@ -88,9 +95,31 @@ function exportCSV(){
   const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="benitezh-decision-digital-twin.csv";a.click();URL.revokeObjectURL(url);
  }catch(error){$("status").textContent=error.message;}
 }
+function addRisk(){
+ if(hostRisk.querySelectorAll(".risk-row").length>=12){$("risk-status").textContent="You can model up to twelve scenarios.";return;}
+ const row=$("risk-template").content.cloneNode(true).querySelector(".risk-row");
+ row.querySelector(".remove").addEventListener("click",()=>{row.remove();renderRisks();});
+ row.querySelectorAll("input").forEach(input=>input.addEventListener("input",renderRisks));
+ hostRisk.appendChild(row);renderRisks();
+}
+const hostRisk=$("risk-table");
+function renderRisks(){
+ const rows=[...hostRisk.querySelectorAll(".risk-row")];
+ const named=rows.filter(row=>row.querySelector('[data-risk="name"]').value.trim());
+ if(!named.length){$("gross-exposure").textContent=money(0);$("residual-exposure").textContent=money(0);$("risk-status").textContent="Add a failure scenario and enter your assumptions. No probabilities or risk data are supplied by BENITEZH.";if(!rows.length)hostRisk.innerHTML='<tr><td colspan="6">Add a failure scenario to begin.</td></tr>';return;}
+ try{
+  const scenarios=named.map((row,index)=>{const item={id:"risk-"+(index+1)};row.querySelectorAll("[data-risk]").forEach(input=>{if(input.dataset.risk!=="name"&&input.value==="")throw new Error("Complete likelihood, impact cost and mitigation effectiveness for each named scenario.");item[input.dataset.risk]=input.value;});return item;});
+  const result=api.simulateFailureScenarios({scenarios});
+  const byId=new Map(result.scenarios.map(item=>[item.id,item]));
+  named.forEach((row,index)=>{const item=byId.get("risk-"+(index+1));row.querySelector(".risk-exposure").textContent=money(item.residualExposure);});
+  $("gross-exposure").textContent=money(result.totalGrossExposure);$("residual-exposure").textContent=money(result.totalResidualExposure);
+  $("risk-status").textContent=result.methodology;
+ }catch(error){$("gross-exposure").textContent="—";$("residual-exposure").textContent="—";named.forEach(row=>row.querySelector(".risk-exposure").textContent="—");$("risk-status").textContent=error.message;}
+}
 $("add").addEventListener("click",()=>{if(host.querySelectorAll(".candidate").length>=8){$("status").textContent="You can compare up to eight vendors at a time.";return;}addVendor();});
 $("months").addEventListener("change",render);$("scenario").addEventListener("change",render);
 $("export").addEventListener("click",exportCSV);
+$("add-risk").addEventListener("click",addRisk);
 $("sample").addEventListener("click",()=>{host.replaceChildren();addVendor({name:"Illustrative option A",startingSeats:10,pricePerSeatMonthly:18,fixedMonthly:90,addOnMonthly:25,annualSeatGrowthPct:20,annualPriceIncreasePct:5,setupCost:400,migrationCost:250,trainingCostPerSeat:15,implementationHours:5,hourlyRate:60});addVendor({name:"Illustrative option B",startingSeats:10,pricePerSeatMonthly:22,fixedMonthly:0,addOnMonthly:50,annualSeatGrowthPct:20,annualPriceIncreasePct:3,setupCost:150,migrationCost:100,trainingCostPerSeat:10,implementationHours:3,hourlyRate:60});$("status").textContent="Illustrative sample values loaded. Replace them with actual vendor quotes before relying on the comparison.";});
 host.replaceChildren();addVendor();addVendor();
 })();
