@@ -16,7 +16,7 @@ function normalizeRecord(input){
  const checkedAt=String(input.checkedAt||"").trim();if(checkedAt&&!validDate(checkedAt))throw new Error("Evidence review date must be a valid calendar date in YYYY-MM-DD format.");
  return {id:input.id||("im-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8)),source,target,type,status,sourceUrl,notes,checkedAt,evidenceStatus:STATUS_LABELS[status],verified:false,createdAt:new Date().toISOString()};
 }
-function validDate(value){if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(value))return false;const d=new Date(value+"T00:00:00Z");return !Number.isNaN(d.getTime())&&d.toISOString().slice(0,10)===value;}
+function validDate(value){if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;const d=new Date(value+"T00:00:00Z");return !Number.isNaN(d.getTime())&&d.toISOString().slice(0,10)===value;}
 function classifyEvidenceReview(checkedAt,now,maxAgeDays){
  now=now instanceof Date?now:new Date(now||Date.now());maxAgeDays=maxAgeDays===undefined?90:Number(maxAgeDays);
  if(!Number.isInteger(maxAgeDays)||maxAgeDays<1||maxAgeDays>3650)throw new Error("Review window must be a whole number from 1 to 3,650 days.");
