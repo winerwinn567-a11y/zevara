@@ -61,3 +61,53 @@ test("seller product API rejects a missing bearer token before making network re
     globalThis.fetch = originalFetch;
   }
 });
+
+const submitSource = await readFile(new URL("../api/marketplace/submit-product.js", import.meta.url), "utf8");
+const submitModuleUrl = "data:text/javascript;base64," + Buffer.from(submitSource).toString("base64");
+const { default: submitHandler } = await import(submitModuleUrl);
+
+test("seller submission API accepts a bearer token and submits only the requested product for review", async () => {
+  const originalFetch = globalThis.fetch;
+  const calls = [];
+  globalThis.fetch = async (url, options = {}) => {
+    calls.push({ url: String(url), options });
+    if (String(url).endsWith("/auth/v1/user")) {
+      return new Response(JSON.stringify({ id: "10000000-0000-4000-8000-000000000001" }), { status: 200 });
+    }
+    if (String(url).includes("/rest/v1/marketplace_products")) {
+      assert.equal(options.method, "PATCH");
+      assert.deepEqual(JSON.parse(options.body), { moderation_status: "pending_review" });
+      return new Response(JSON.stringify([{ id: "30000000-0000-4000-8000-000000000001", moderation_status: "pending_review", is_active: false }]), { status: 200 });
+    }
+    throw new Error("Unexpected test URL");
+  };
+  try {
+    const res = responseRecorder();
+    await submitHandler({
+      method: "POST",
+      headers: { authorization: "Bearer test-access-token" },
+      body: { product_id: "30000000-0000-4000-8000-000000000001" }
+    }, res);
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.body.product.moderation_status, "pending_review");
+    assert.equal(calls.length, 2);
+    assert.equal(calls[0].options.headers.Authorization, "Bearer test-access-token");
+    assert.equal(calls[1].options.headers.Authorization, "Bearer test-access-token");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("seller submission API rejects malformed bearer headers", async () => {
+  const originalFetch = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = async () => { calls += 1; throw new Error("Unexpected network request"); };
+  try {
+    const res = responseRecorder();
+    await submitHandler({ method: "POST", headers: { authorization: "test-access-token" }, body: { product_id: "30000000-0000-4000-8000-000000000001" } }, res);
+    assert.equal(res.statusCode, 401);
+    assert.equal(calls, 0);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
