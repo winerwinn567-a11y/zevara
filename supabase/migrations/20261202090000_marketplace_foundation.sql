@@ -283,7 +283,8 @@ create policy marketplace_report_read_reporter
 
 -- Sellers may attach license terms to their own draft/rejected products.
 -- No client-side write policies exist for assets, moderation events,
--- verification status, moderation status, or admin membership.
+-- verification status, approval/rejection states, or admin membership. Sellers
+-- may only transition their own eligible draft/rejected product to pending_review.
 
 revoke all on public.marketplace_sellers,
   public.marketplace_products,
