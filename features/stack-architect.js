@@ -37,6 +37,7 @@ function architectStack(input,catalog){
    for(const term of goalTerms){if(name.includes(term)){score+=6;reasons.push("Product-name match: "+term);}else if(best.includes(term)){score+=5;reasons.push("Best-for match: "+term);}else if(desc.includes(term)){score+=3;reasons.push("Description match: "+term);}else if(pros.includes(term)){score+=2;reasons.push("Listed strength match: "+term);}}
    const priorityMatches=needTerms.filter(term=>all.has(term));if(priorityMatches.length){score+=priorityMatches.length*4;reasons.push("Priority matches: "+priorityMatches.join(", "));}
    const concernMatches=avoidTerms.filter(term=>cons.includes(term));if(concernMatches.length){score-=concernMatches.length*3;reasons.push("Potential trade-offs to review: "+concernMatches.join(", "));}
+   if(teamSize!==null){const sizeHints=teamSize<=10?["small","smb","startup","solo"]:teamSize<=50?["growing","mid-sized","medium"]:["enterprise","large","global"];const sizeMatches=sizeHints.filter(term=>best.includes(term));if(sizeMatches.length){score+=2;reasons.push("Team-size context: "+sizeMatches.join(", "));}}
    const price=priceOf(tool);
    if(!reasons.length)reasons.push("Category match only; the catalog contains limited evidence for your stated goal.");
    const evidenceFields=[Boolean(tool.bestFor),Boolean(tool.desc||tool.description),Array.isArray(tool.pros)&&tool.pros.length>0,Array.isArray(tool.cons)&&tool.cons.length>0];
