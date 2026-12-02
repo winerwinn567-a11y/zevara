@@ -33,5 +33,43 @@ function buildEvidenceGraph(input,options){
  enrichedClaims.filter(c=>c.status==="not-reviewed"&&c.evidence.length>0).forEach(c=>alerts.push({code:"manual-review-needed",severity:"medium",nodeId:c.id,title:"Claim has sources but no manual review",detail:"Read the cited passages and record a manual review decision; source presence alone does not support a claim."}));
  return {claims:enrichedClaims,sources,links:edges,alerts,metrics:{claims:claims.length,sources:sources.length,links:edges.length,linkedClaims:claims.length-orphanClaims.length,orphanClaims:orphanClaims.length,unusedSources:sources.length-linkedSources.size,conflicts:conflictClaims.length,staleSources:staleSources.length,claimsNeedingReview:enrichedClaims.filter(c=>c.status==="not-reviewed").length},methodology:"This graph organizes user-entered claims, source links, and manual relationships. It does not fetch pages or authenticate sources, and it does not determine whether a claim is true or calculate a truth/confidence score. 'Supports' and 'contradicts' are editorial annotations that require human review. Recheck time-sensitive claims against current, directly relevant sources."};
 }
-const api={SOURCE_TYPES,RELATIONS,CLAIM_STATUSES,buildEvidenceGraph};if(typeof module!=="undefined"&&module.exports)module.exports=api;root.BENITEZHEvidenceGraph=api;
+
+const ENTITY_TYPES=["vendor","product","category","integration"];
+const ENTITY_RELATIONS=["offers","belongs-to","integrates-with","depends-on","competes-with","replaces","part-of"];
+function buildEntityNetwork(input){
+ const x=input||{},entitiesIn=x.entities||[],relationsIn=x.relations||[];
+ if(!Array.isArray(entitiesIn)||entitiesIn.length>300)throw new Error("Add up to 300 entities.");
+ if(!Array.isArray(relationsIn)||relationsIn.length>800)throw new Error("Add up to 800 network relationships.");
+ const ids=new Set();
+ const entities=entitiesIn.map(e=>{
+  const id=String(e&&e.id||"").trim(),name=String(e&&e.name||"").trim(),type=String(e&&e.type||"");
+  if(!id)throw new Error("Every entity needs an entity ID.");
+  if(ids.has(id))throw new Error("Entity IDs must be unique.");
+  ids.add(id);
+  if(!ENTITY_TYPES.includes(type))throw new Error("Choose a valid entity type.");
+  if(!name||name.length>160)throw new Error("Entity name is required and must be 160 characters or fewer.");
+  const url=String(e.url||"").trim();
+  return{id,type,name,url:url?https(url,"Entity URL"):"",description:String(e.description||"").trim().slice(0,500),verified:false,provenance:"user-entered"};
+ });
+ const byId=new Map(entities.map(e=>[e.id,e])),edgeIds=new Set(),edgeKeys=new Set();
+ const relations=relationsIn.map(r=>{
+  const id=String(r&&r.id||"").trim(),from=String(r&&r.from||""),to=String(r&&r.to||""),type=String(r&&r.type||"");
+  if(!id)throw new Error("Every network relationship needs an ID.");
+  if(edgeIds.has(id))throw new Error("Relationship IDs must be unique.");
+  edgeIds.add(id);
+  if(!byId.has(from)||!byId.has(to))throw new Error("Relationship endpoint does not exist.");
+  if(from===to)throw new Error("An entity cannot be related to itself.");
+  if(!ENTITY_RELATIONS.includes(type))throw new Error("Choose a valid relationship type.");
+  const key=[from,to,type].join("|");
+  if(edgeKeys.has(key))throw new Error("Duplicate network relationships are not allowed.");
+  edgeKeys.add(key);
+  const status=String(r.status||"user-entered");
+  if(!["user-entered","user-reported","source-linked","review-needed"].includes(status))throw new Error("Choose a valid relationship provenance status.");
+  return{id,from,to,type,status,note:String(r.note||"").trim().slice(0,500),verified:false};
+ });
+ const byType=Object.fromEntries(ENTITY_TYPES.map(type=>[type,entities.filter(e=>e.type===type).length]));
+ const connected=new Set();relations.forEach(r=>{connected.add(r.from);connected.add(r.to);});
+ return{entities,relations,metrics:{entities:entities.length,relations:relations.length,connectedEntities:connected.size,isolatedEntities:entities.length-connected.size,byType},methodology:"This network organizes user-entered entities and relationships. Records are not independently verified and are not live vendor intelligence. A source-linked label means a user has recorded a source relationship; it does not authenticate the source or prove the relationship. Verify important integrations, ownership, dependencies, and product availability directly with the vendors."};
+}
+\nconst api={SOURCE_TYPES,RELATIONS,CLAIM_STATUSES,ENTITY_TYPES,ENTITY_RELATIONS,buildEvidenceGraph,buildEntityNetwork};if(typeof module!=="undefined"&&module.exports)module.exports=api;root.BENITEZHEvidenceGraph=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
