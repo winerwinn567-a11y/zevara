@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="BENITEZH Seller Center workspace demonstration. Seller operations preview only; no live account or transactions.">
+<meta name="theme-color" content="#f7f9ff">
+<title>Seller Center Preview | BENITEZH</title>
+<style>
+:root{--ink:#252941;--muted:#70778d;--line:#e7eaf3;--blue:#596bd5;--cyan:#dff7f7;--lav:#eeebff;--paper:#f7f9ff;--white:#fff;--shadow:0 14px 40px rgba(55,67,120,.07)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#e9f7ff 0,transparent 32%),radial-gradient(ellipse at 95% 5%,#f0eaff 0,transparent 30%),var(--paper);color:var(--ink);font:14px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.shell{min-height:100vh}.top{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:#ffffffd9;border-bottom:1px solid var(--line);backdrop-filter:blur(16px);position:sticky;top:0;z-index:4}.brand{font-weight:900;letter-spacing:.13em;font-size:18px}.brand span{color:var(--blue)}.topright{display:flex;align-items:center;gap:12px}.demo{background:#fff6df;border:1px solid #f1dfb1;color:#785b22;border-radius:99px;padding:7px 12px;font-size:11px;font-weight:800;letter-spacing:.05em}.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#dff7f7,#eae5ff);display:grid;place-items:center;font-weight:800;color:#5865bb}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);max-width:1400px;margin:auto;min-height:calc(100vh - 70px)}aside{padding:25px 16px;border-right:1px solid var(--line);background:#ffffff85}.side-label{font-size:10px;color:#9298aa;font-weight:800;letter-spacing:.13em;padding:0 12px;margin:18px 0 8px}.navbtn{width:100%;border:0;background:transparent;color:var(--muted);padding:11px 12px;text-align:left;border-radius:12px;cursor:pointer;font-weight:650;font-size:13px;display:flex;gap:10px;align-items:center}.navbtn.active,.navbtn:hover{background:#eef0ff;color:#4e5fc5}.navbtn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #aeb8ff;outline-offset:2px}.aside-note{margin:24px 5px 0;padding:13px;background:#fff;border:1px solid var(--line);border-radius:13px;color:var(--muted);font-size:11px}
+main{padding:32px clamp(18px,4vw,48px) 60px;min-width:0}.pagehead{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:23px}.eyebrow{font-size:10px;color:#6574ca;font-weight:850;letter-spacing:.14em}.pagehead h1{font-size:30px;line-height:1.15;letter-spacing:-.04em;margin:7px 0}.pagehead p{color:var(--muted);margin:0;font-size:13px}.btn{border:0;border-radius:12px;background:var(--blue);color:white;padding:11px 16px;font-weight:750;cursor:pointer}.btn.secondary{background:#fff;color:#525d9d;border:1px solid var(--line)}.btn:disabled{opacity:.55;cursor:not-allowed}
+.banner{border:1px solid #f0dfb3;background:#fffaf0;color:#765a22;padding:13px 16px;border-radius:14px;font-size:12px;margin-bottom:22px}.banner strong{display:block;margin-bottom:3px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:20px}.stat,.panel,.card{background:#ffffffd9;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:17px}.stat label{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font-size:25px;letter-spacing:-.04em;margin:5px 0}.stat small{color:#8b91a5;font-size:10px}.panel{padding:20px;margin-bottom:17px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:14px}.panel h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:12px}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.quick article{padding:15px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(135deg,#fff,#f5f7ff)}.quick b{display:block;font-size:13px;margin-bottom:4px}.quick p{margin:0;color:var(--muted);font-size:11px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #edf0f6;font-size:12px}th{color:#858ba0;font-weight:750;font-size:10px;letter-spacing:.08em;text-transform:uppercase}.tag{display:inline-block;padding:4px 8px;border-radius:99px;background:#f1f2f7;color:#66708c;font-size:10px;font-weight:750}.tag.pending{background:#fff5df;color:#87652a}.tag.draft{background:#eef0ff;color:#5967bd}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 16px}.toolbar input,.toolbar select,.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:white;border-radius:11px;padding:10px 12px;color:var(--ink)}.toolbar input{max-width:330px}.toolbar select{width:auto;min-width:150px}.field{display:grid;gap:6px;margin-bottom:13px}.field label{font-size:11px;font-weight:750;color:#626a83}.field small{font-size:10px;color:var(--muted)}.field textarea{min-height:86px;resize:vertical}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.wide{grid-column:1/-1}.checkline{display:flex;align-items:flex-start;gap:9px;color:var(--muted);font-size:11px;margin:12px 0}.checkline input{margin-top:3px}.actions{display:flex;gap:9px;flex-wrap:wrap}.hidden{display:none!important}.empty{text-align:center;padding:28px;color:var(--muted);font-size:12px}.profilegrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.profileitem{padding:14px;border:1px solid var(--line);border-radius:13px;background:#fff}.profileitem small{display:block;color:var(--muted);font-size:10px}.profileitem b{font-size:13px}.footnote{font-size:10px;color:#8a90a4;margin-top:12px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}aside{display:flex;gap:5px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:9px 12px}.side-label,.aside-note{display:none}.navbtn{width:auto;white-space:nowrap;padding:9px 12px}.stats{grid-template-columns:repeat(2,1fr)}main{padding-top:24px}}
+@media(max-width:560px){.top{padding:0 15px}.topright .demo{font-size:9px}.pagehead{display:block}.pagehead .btn{margin-top:14px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:22px}.quick,.formgrid,.profilegrid{grid-template-columns:1fr}.wide{grid-column:auto}.panel{padding:15px}.toolbar input,.toolbar select{max-width:none;width:100%}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top"><a class="brand" href="/">BENI<span>TEZH</span></a><div class="topright"><span class="demo">DEMO ONLY · NOT LIVE</span><div class="avatar" aria-hidden="true">S</div></div></header>
+<div class="layout">
+<aside aria-label="Seller workspace navigation">
+<div class="side-label">WORKSPACE</div>
+<button class="navbtn active" data-view="overview">◫ <span>Overview</span></button>
+<button class="navbtn" data-view="products">▤ <span>My products</span></button>
+<button class="navbtn" data-view="create">＋ <span>Create a listing</span></button>
+<div class="side-label">ACCOUNT</div>
+<button class="navbtn" data-view="profile">◎ <span>Seller profile</span></button>
+<button class="navbtn" data-view="help">? <span>Policies & help</span></button>
+<div class="aside-note">Your real seller account is not connected. This workspace uses sample data in this browser tab only.</div>
+</aside>
+<main>
+<section class="pagehead"><div><div class="eyebrow">SELLER WORKSPACE</div><h1 id="page-title">Welcome to Seller Center</h1><p id="page-subtitle">A clear workspace for preparing and managing digital product listings.</p></div><button class="btn" id="new-listing-top">＋ Create demo listing</button></section>
+<div class="banner"><strong>Demo environment — no live seller account is connected.</strong> All names, listings, and figures below are illustrative sample data. No real products are submitted, no account changes are saved, and no buyers can purchase anything here.</div>
+
+<section id="view-overview" class="view">
+<div class="stats">
+<div class="stat"><label>Total listings</label><strong id="stat-total">3</strong><small>Sample data · demo only</small></div>
+<div class="stat"><label>Published</label><strong>0</strong><small>Publishing is not enabled</small></div>
+<div class="stat"><label>Needs review</label><strong id="stat-review">1</strong><small>Illustrative status</small></div>
+<div class="stat"><label>Drafts</label><strong id="stat-drafts">2</strong><small>Stored only in this tab</small></div>
+</div>
+<div class="panel"><div class="panelhead"><div><h2>Quick actions</h2><div class="muted">Prepare your product information before applying for review.</div></div></div><div class="quick">
+<article><b>＋ Create a listing</b><p>Add a demo product with a clear license, official website, and refund policy.</p></article>
+<article><b>✓ Review seller standards</b><p>Understand verification, ownership, prohibited items, and buyer transparency.</p></article>
+<article><b>◎ Complete your profile</b><p>See the information a real seller application will require.</p></article>
+</div></div>
+<div class="panel"><div class="panelhead"><div><h2>Recent demo listings</h2><div class="muted">Illustrative entries, not real offers.</div></div><button class="btn secondary" data-go="products">View all</button></div><div class="tablewrap"><table><thead><tr><th>Product</th><th>Type</th><th>Status</th><th>Price</th></tr></thead><tbody id="recent-rows"></tbody></table></div></div>
+</section>
+
+<section id="view-products" class="view hidden">
+<div class="panel"><div class="panelhead"><div><h2>My products</h2><div class="muted">Manage draft information in this local demonstration.</div></div><button class="btn" data-go="create">＋ New listing</button></div>
+<div class="toolbar"><input id="product-search" type="search" placeholder="Search demo listings..." aria-label="Search demo listings"><select id="status-filter" data-status-filter aria-label="Filter by status"><option value="all">All statuses</option><option value="Draft">Draft</option><option value="Pending review">Pending review</option><option value="Rejected">Rejected</option></select></div>
+<div class="tablewrap"><table><thead><tr><th>Product</th><th>Category</th><th>Status</th><th>Price</th><th>Created</th></tr></thead><tbody id="product-rows"></tbody></table></div><div class="footnote">Demo listings reset when this page is reloaded. No information is sent to a server.</div></div>
+</section>
+
+<section id="view-create" class="view hidden">
+<div class="panel"><div class="panelhead"><div><h2>Create a demo listing</h2><div class="muted">A product-information checklist, not a real submission.</div></div><span class="tag draft">Local demo draft</span></div>
+<form id="create-demo-listing" novalidate>
+<div class="formgrid">
+<div class="field"><label for="product-title">Product name *</label><input id="product-title" name="title" required minlength="3" maxlength="180" placeholder="e.g. Project Planning Template"></div>
+<div class="field"><label for="product-type">Product type *</label><select id="product-type" name="type" required><option value="Template">Template</option><option value="Software">Software</option><option value="Ebook">Ebook / learning</option><option value="Spreadsheet">Spreadsheet</option><option value="Design asset">Design asset</option><option value="Plugin">Plugin / extension</option><option value="Other digital">Other digital product</option></select></div>
+<div class="field"><label for="product-category">Category *</label><input id="product-category" name="category" required maxlength="80" placeholder="e.g. Productivity"></div>
+<div class="field"><label for="product-price">Indicative price (USD)</label><input id="product-price" name="price" type="number" min="0" max="1000000" step="0.01" placeholder="0.00"><small>Sample value only; no payment or currency conversion.</small></div>
+<div class="field wide"><label for="official-website">Official website or product page *</label><input id="official-website" name="website" type="url" required placeholder="https://example.com"><small>Use a genuine HTTPS page you are authorized to represent.</small></div>
+<div class="field wide"><label for="product-description">Product description *</label><textarea id="product-description" name="description" minlength="20" maxlength="20000" required placeholder="Describe what the product does, who it is for, and its limitations."></textarea></div>
+<div class="field wide"><label for="product-license">License and permitted use *</label><textarea id="product-license" name="license" minlength="10" maxlength="3000" required placeholder="Explain personal/commercial use, redistribution, seat limits, and restrictions."></textarea></div>
+<div class="field wide"><label for="product-refund">Refund and support policy *</label><textarea id="product-refund" name="refund" minlength="20" maxlength="5000" required placeholder="Explain support channels, delivery expectations, and refund eligibility."></textarea></div>
+</div>
+<label class="checkline"><input id="rights-check" type="checkbox" required><span>I confirm I own this work or have documented permission to sell and distribute it. I will provide evidence if requested.</span></label>
+<div class="actions"><button class="btn" type="submit">Create demo draft</button><button class="btn secondary" type="reset">Clear form</button></div>
+<p id="form-message" class="muted" role="status" aria-live="polite"></p>
+</form></div>
+</section>
+
+<section id="view-profile" class="view hidden">
+<div class="panel"><div class="panelhead"><div><h2>Seller profile</h2><div class="muted">Sample profile to illustrate the information required for onboarding.</div></div><span class="tag pending">Not verified · demo</span></div>
+<div class="profilegrid">
+<div class="profileitem"><small>Display name</small><b>Example Creator Studio</b></div><div class="profileitem"><small>Seller type</small><b>Independent creator</b></div>
+<div class="profileitem"><small>Country</small><b>Example only</b></div><div class="profileitem"><small>Verification status</small><b>Not submitted</b></div>
+<div class="profileitem"><small>Contact email</small><b>Not connected</b></div><div class="profileitem"><small>Official website</small><b>Not connected</b></div>
+</div><p class="footnote">A real application must use verified account details. Do not enter personal or identity documents into this demonstration.</p></div>
+<div class="panel"><h2>Verification status</h2><p class="muted">A real seller application would move through Pending → In review → Verified or Rejected. Only a verified seller can submit product drafts for moderation. This preview does not perform identity checks or accept applications.</p></div>
+</section>
+
+<section id="view-help" class="view hidden">
+<div class="panel"><h2>Seller standards & policies</h2><div class="quick">
+<article><b>Ownership and licensing</b><p>List only original work or products you are legally authorized to distribute. Never upload pirated, copied, counterfeit, or stolen content.</p></article>
+<article><b>Product accuracy</b><p>Describe functionality, compatibility, limitations, recurring fees, and what buyers actually receive.</p></article>
+<article><b>Prohibited content</b><p>No malware, spyware, credential theft, fraud, illegal products, or deceptive claims.</p></article>
+<article><b>Buyer transparency</b><p>Provide clear license terms, support contact, delivery expectations, and refund conditions.</p></article>
+<article><b>Moderation and reports</b><p>Listings require review. Rights complaints and safety reports may lead to takedown or account action, with an appeal process.</p></article>
+<article><b>Payments and payouts</b><p>Payments and payouts are not enabled. Orders are not enabled. A compliant payment provider and legal review are required before launch.</p></article>
+</div></div>
+</section>
+</main>
+</div>
+</div>
+<script>
+(() => {
+  const demoProducts = [
+    {title:"Creator Workspace Template",type:"Template",category:"Productivity",status:"Draft",price:"12.00",created:"Sample"},
+    {title:"Small Business Finance Guide",type:"Ebook",category:"Business",status:"Pending review",price:"19.00",created:"Sample"},
+    {title:"Brand Asset Starter Kit",type:"Design asset",category:"Design",status:"Draft",price:"0.00",created:"Sample"}
+  ];
+  let products = demoProducts.map(item => ({...item}));
+  const titles = {overview:"Welcome to Seller Center",products:"My products",create:"Create a listing",profile:"Seller profile",help:"Policies & help"};
+  const subtitles = {overview:"A clear workspace for preparing and managing digital product listings.",products:"Review and organize your illustrative product entries.",create:"Prepare complete, transparent product information.",profile:"Understand seller identity and verification requirements.",help:"The rules that protect sellers, creators, and buyers."};
+  const $ = id => document.getElementById(id);
+  function renderRows(target, rows) {
+    $(target).innerHTML = rows.map(p => '<tr><td><strong>'+escapeHtml(p.title)+'</strong></td><td>'+escapeHtml(p.category || p.type)+'</td><td><span class="tag '+(p.status==="Draft"?"draft":"pending")+'">'+escapeHtml(p.status)+'</span></td><td>'+escapeHtml(p.price ? "USD "+p.price : "Not set")+'</td><td>'+escapeHtml(p.created)+'</td></tr>').join("") || '<tr><td colspan="5" class="empty">No matching demo listings.</td></tr>';
+  }
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  }
+  function update() {
+    $("stat-total").textContent = products.length;
+    $("stat-review").textContent = products.filter(p => p.status === "Pending review").length;
+    $("stat-drafts").textContent = products.filter(p => p.status === "Draft").length;
+    renderRows("recent-rows", products.slice(-3).reverse());
+    const query = $("product-search").value.trim().toLowerCase();
+    const status = $("status-filter").value;
+    renderRows("product-rows", products.filter(p => (status==="all" || p.status===status) && (p.title+" "+p.category+" "+p.type).toLowerCase().includes(query)));
+  }
+  function show(view) {
+    document.querySelectorAll(".view").forEach(el => el.classList.toggle("hidden", el.id !== "view-"+view));
+    document.querySelectorAll(".navbtn").forEach(el => el.classList.toggle("active", el.dataset.view === view));
+    $("page-title").textContent = titles[view];
+    $("page-subtitle").textContent = subtitles[view];
+    if(view==="create") $("product-title").focus();
+  }
+  document.querySelectorAll("[data-view]").forEach(el => el.addEventListener("click", () => show(el.dataset.view)));
+  document.querySelectorAll("[data-go]").forEach(el => el.addEventListener("click", () => show(el.dataset.go)));
+  $("new-listing-top").addEventListener("click", () => show("create"));
+  $("product-search").addEventListener("input", update);
+  $("status-filter").addEventListener("change", update);
+  $("create-demo-listing").addEventListener("submit", event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if(!form.reportValidity()) return;
+    const website = $("official-website").value.trim();
+    try { const parsed = new URL(website); if(parsed.protocol !== "https:") throw new Error(); }
+    catch { $("form-message").textContent = "Enter a valid HTTPS official website."; return; }
+    const price = $("product-price").value;
+    products.push({
+      title:$("product-title").value.trim(),
+      type:$("product-type").value,
+      category:$("product-category").value.trim(),
+      status:"Draft",
+      price:price ? Number(price).toFixed(2) : "",
+      created:"Just now · local demo"
+    });
+    form.reset();
+    $("form-message").textContent = "Demo draft created in this browser tab only. Nothing was submitted or saved to a server.";
+    update();
+    show("products");
+  });
+  update();
+})();
+</script>
+</body>
+</html>
