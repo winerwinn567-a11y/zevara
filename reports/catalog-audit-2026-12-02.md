@@ -30,3 +30,15 @@ Official source references or official brand-transition evidence have now been a
 
 ## Guardrails
 No changes were made to the homepage, chatbot, newsletter, legacy content, or article automation. The feature branch contains 1,199 additional candidate records beyond the 51 legacy entries. The latest two expansion batches added 250 candidates (IDs 1001–1250), each marked needs_review with an official-site candidate URL; pricing and full product verification remain pending. This branch has not been merged or deployed. Catalog updates are isolated to `feature/marketplace-foundation`; production deployment remains blocked by the Vercel build-rate limit.
+
+
+## Homepage Browse integration update (2026-12-02)
+- The shared catalog contains **1,250 unique records**: 51 retained legacy entries plus **1,199 candidate entries** (IDs 52–1250).
+- The standalone `/browse/` page already loads `/features/catalog.json`; the homepage Browse Tools module previously used only its embedded 51-entry legacy array.
+- The homepage Browse Tools module now loads the shared catalog, rebuilds category counts dynamically, and retains the embedded 51-entry array as a fallback if the catalog request fails.
+- Legacy comparison, matcher, chatbot, and other `ZEVARA_TOOLS` consumers remain on the original array; Browse uses a separate `BENITEZH_BROWSE_TOOLS` collection so expansion does not silently change those feature contracts.
+- Existing legacy affiliate fields are merged by slug into their matching catalog records, while the canonical official-site URL and verification fields come from the shared catalog.
+- Browse cards show **Candidate listing · details require verification** and **Pricing not verified**; no numeric price, free-plan claim, score, rating, or affiliate relationship is invented for candidate records.
+- All 1,199 expansion entries have unique names/slugs and an HTTPS official-site candidate URL in the current static audit. URL existence, canonical ownership, current product status, regional availability, and factual description verification remain outstanding; records remain `needs_review`.
+- Added a catalog synchronization test and GitHub Actions workflow for catalog integrity and homepage Browse integration.
+- This remains a feature-branch change only; no merge or production deployment has occurred.
