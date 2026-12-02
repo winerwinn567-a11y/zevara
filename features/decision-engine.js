@@ -110,11 +110,15 @@
 
   function createDecisionDNA(input){
     const options=input||{};
+    const uniquePhrases=value=>{
+      const seen=new Set();
+      return phrases(value).filter(item=>{const key=item.toLocaleLowerCase();if(seen.has(key))return false;seen.add(key);return true;});
+    };
     const profile={
       schemaVersion:1,
-      priorities:phrases(options.priorities),
-      concerns:phrases(options.concerns),
-      requirements:phrases(options.requirements),
+      priorities:uniquePhrases(options.priorities),
+      concerns:uniquePhrases(options.concerns),
+      requirements:uniquePhrases(options.requirements),
       updatedAt:new Date().toISOString()
     };
     if(!profile.priorities.length&&!profile.concerns.length&&!profile.requirements.length)throw new Error("Add at least one preference before saving Decision DNA.");
