@@ -1,0 +1,6 @@
+const test=require("node:test");const assert=require("node:assert/strict");const {buildRenewalPlan}=require("../features/renewal-planner.js");
+test("calculates renewal and notice deadline from contract term",()=>{const r=buildRenewalPlan({startDate:"2026-01-31",termMonths:1,noticeDays:14,asOf:"2026-02-01"});assert.equal(r.renewalDate,"2026-02-28");assert.equal(r.cancellationDeadline,"2026-02-14");assert.equal(r.daysUntilRenewal,27);});
+test("handles leap-year month end correctly",()=>{const r=buildRenewalPlan({startDate:"2024-01-31",termMonths:1,noticeDays:0,asOf:"2024-02-01"});assert.equal(r.renewalDate,"2024-02-29");});
+test("reports notice deadline already passed",()=>{const r=buildRenewalPlan({startDate:"2026-01-01",termMonths:12,noticeDays:30,asOf:"2026-12-15"});assert.equal(r.status,"Notice deadline passed");});
+test("rejects invalid dates and contract inputs",()=>{assert.throws(()=>buildRenewalPlan({startDate:"2026-02-30",termMonths:1,noticeDays:1,asOf:"2026-01-01"}),/date/i);assert.throws(()=>buildRenewalPlan({startDate:"2026-01-01",termMonths:0,noticeDays:1,asOf:"2026-01-01"}),/term/i);});
+test("keeps a zero-day notice period valid",()=>{const r=buildRenewalPlan({startDate:"2026-01-01",termMonths:1,noticeDays:0,asOf:"2026-01-02"});assert.equal(r.cancellationDeadline,r.renewalDate);});
