@@ -108,7 +108,35 @@
     };
   }
 
-  const api={evaluateDecision,resolveOfficialWebsite};
+  function createDecisionDNA(input){
+    const options=input||{};
+    const uniquePhrases=value=>{
+      const seen=new Set();
+      return phrases(value).filter(item=>{const key=item.toLocaleLowerCase();if(seen.has(key))return false;seen.add(key);return true;});
+    };
+    const profile={
+      schemaVersion:1,
+      priorities:uniquePhrases(options.priorities),
+      concerns:uniquePhrases(options.concerns),
+      requirements:uniquePhrases(options.requirements),
+      updatedAt:new Date().toISOString()
+    };
+    if(!profile.priorities.length&&!profile.concerns.length&&!profile.requirements.length)throw new Error("Add at least one preference before saving Decision DNA.");
+    return profile;
+  }
+  function applyDecisionDNA(input,profile){
+    if(!profile||profile.schemaVersion!==1)throw new Error("Unsupported Decision DNA profile version.");
+    for(const key of ["priorities","concerns","requirements"]){
+      if(!Array.isArray(profile[key])||profile[key].some(value=>typeof value!=="string"||!value.trim()))throw new Error("Invalid Decision DNA profile.");
+    }
+    const current={...(input||{})};
+    for(const key of ["priorities","concerns","requirements"]){
+      const existing=phrases(current[key]);
+      current[key]=existing.length?existing:profile[key].slice(0,8);
+    }
+    return current;
+  }
+  const api={evaluateDecision,resolveOfficialWebsite,createDecisionDNA,applyDecisionDNA};
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
   root.BENITEZHDecisionEngine=api;
 })(typeof globalThis!=="undefined"?globalThis:this);

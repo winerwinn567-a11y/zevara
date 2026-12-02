@@ -47,7 +47,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;color:#8993a8;font-s
 <section class="hero"><div class="eyebrow">BENITEZH / DECISION INTELLIGENCE</div><h1>Choose with evidence.<br><span>Decide with clarity.</span></h1><p>Bring your shortlist, define what matters, and see how each option aligns with your priorities—along with the trade-offs and unknowns the catalog can actually support.</p><div class="hero-meta"><span>2–5 products per decision</span><span>Visible criteria and trade-offs</span><span>No paid ranking</span></div></section>
 <div class="layout">
 <section class="panel" aria-labelledby="setup-title">
-<h2 id="setup-title">Set up your decision</h2><p class="sub">Your answers stay in this browser session. They are not sent to vendors or stored by this page.</p>
+<h2 id="setup-title">Set up your decision</h2><p class="sub">Your decision inputs are not sent to vendors. Only a Decision DNA profile you explicitly save is stored locally in this browser.</p>
 <label class="field"><span>1. What are you trying to decide? <b aria-hidden="true">*</b></span><input id="decision-goal" type="text" maxlength="180" placeholder="e.g. Choose email marketing software for a small team" required><small>Describe the job, team, or problem in plain language.</small></label>
 <div class="shortlist-head"><strong>2. Build your shortlist</strong><span id="shortlist-count">0 of 5 selected</span></div>
 <input class="tool-search" id="tool-search" type="search" placeholder="Search product name, category, or use case…" aria-label="Search software catalog">
@@ -56,6 +56,16 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;color:#8993a8;font-s
 <label class="field"><span>3. Your priorities</span><textarea id="decision-priorities" maxlength="400" placeholder="e.g. automation, easy setup, segmentation"></textarea><small>Separate priorities with commas. The engine checks only the catalog's listed descriptions and strengths.</small></label>
 <label class="field"><span>4. Concerns to watch</span><textarea id="decision-concerns" maxlength="300" placeholder="e.g. complex setup, limited reporting"></textarea><small>Concerns found in a product's listed limitations are surfaced as trade-offs, not hidden.</small></label>
 <label class="field"><span>5. Must-have requirements (optional)</span><textarea id="decision-requirements" maxlength="300" placeholder="e.g. native Salesforce sync, SSO"></textarea><small>If a requirement is not listed, it is marked “not evidenced”—not assumed to be missing.</small></label>
+<section class="method" aria-labelledby="decision-dna-title" style="margin:16px 0">
+<strong id="decision-dna-title" style="display:block;color:#68748e;font-size:11px">Decision DNA · Your reusable preferences</strong>
+<p class="sub" style="margin:7px 0 10px">Save recurring priorities, concerns and must-have requirements on this device. Your goal and product shortlist are not saved.</p>
+<div style="display:flex;gap:7px;flex-wrap:wrap">
+<button class="secondary" id="save-decision-dna" type="button">Save my Decision DNA</button>
+<button class="secondary" id="apply-decision-dna" type="button">Apply saved DNA</button>
+<button class="secondary" id="clear-decision-dna" type="button">Clear saved DNA</button>
+</div>
+<p class="sub" id="decision-dna-status" role="status" aria-live="polite" style="margin:9px 0 0">No saved profile loaded. Saving is always your choice.</p>
+</section>
 <button class="primary" id="run-decision" type="button">Evaluate my shortlist ↗</button>
 <p class="sub" id="form-status" role="status" aria-live="polite" style="margin:10px 0 0">Choose at least two products to begin.</p>
 </section>
@@ -150,6 +160,41 @@ function renderResults(result){
  host.appendChild(list);
  $("method-text").textContent=result.methodology+" Fit points are not product ratings. Official websites are linked separately from affiliate destinations.";
 }
+const DNA_KEY="benitezh-decision-dna-v1";
+function readDecisionDNA(){
+ const raw=localStorage.getItem(DNA_KEY);if(!raw)return null;
+ const profile=JSON.parse(raw);
+ window.BENITEZHDecisionEngine.applyDecisionDNA({},profile);
+ return profile;
+}
+function refreshDecisionDNAStatus(){
+ try{
+  const profile=readDecisionDNA();
+  $("decision-dna-status").textContent=profile?"Saved profile found on this device · "+profile.updatedAt:"No saved profile on this device. Saving is always your choice.";
+ }catch(error){$("decision-dna-status").textContent="Saved profile could not be read: "+error.message;}
+}
+$("save-decision-dna").addEventListener("click",()=>{
+ try{
+  if(!window.BENITEZHDecisionEngine)throw new Error("Decision engine unavailable. Refresh and try again.");
+  const profile=window.BENITEZHDecisionEngine.createDecisionDNA({priorities:$("decision-priorities").value,concerns:$("decision-concerns").value,requirements:$("decision-requirements").value});
+  localStorage.setItem(DNA_KEY,JSON.stringify(profile));refreshDecisionDNAStatus();
+  $("decision-dna-status").textContent="Decision DNA saved on this device. Your goal and product shortlist were not saved.";
+ }catch(error){$("decision-dna-status").textContent=error.message;}
+});
+$("apply-decision-dna").addEventListener("click",()=>{
+ try{
+  const profile=readDecisionDNA();if(!profile)throw new Error("No saved Decision DNA profile found on this device.");
+  const applied=window.BENITEZHDecisionEngine.applyDecisionDNA({priorities:$("decision-priorities").value,concerns:$("decision-concerns").value,requirements:$("decision-requirements").value},profile);
+  $("decision-priorities").value=applied.priorities.join(", ");
+  $("decision-concerns").value=applied.concerns.join(", ");
+  $("decision-requirements").value=applied.requirements.join(", ");
+  $("decision-dna-status").textContent="Saved preferences applied to blank fields. Your existing entries were preserved.";
+ }catch(error){$("decision-dna-status").textContent=error.message;}
+});
+$("clear-decision-dna").addEventListener("click",()=>{
+ localStorage.removeItem(DNA_KEY);refreshDecisionDNAStatus();
+});
+refreshDecisionDNAStatus();
 $("print-decision-report").addEventListener("click",printDecisionReport);
 $("tool-search").addEventListener("input",()=>renderToolList($("tool-search").value));
 $("run-decision").addEventListener("click",()=>{

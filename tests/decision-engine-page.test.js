@@ -32,3 +32,14 @@ test("decision results preserve the official website link and evidence caveats",
 test("the decision page does not change or embed the existing assistant", () => {
   assert.doesNotMatch(page, /zevara-star-btn|zevara-chat-sparkle|sendBENITEZHChat/);
 });
+
+test("Decision DNA can be explicitly saved, reused and cleared in the browser",()=>{
+ for(const id of ["save-decision-dna","apply-decision-dna","clear-decision-dna","decision-dna-status"]) assert.ok(page.includes('id="'+id+'"'),"Missing Decision DNA control: "+id);
+ assert.ok(page.includes('const DNA_KEY="benitezh-decision-dna-v1"'));
+ assert.ok(page.includes("localStorage.setItem(DNA_KEY"));
+ assert.ok(page.includes("localStorage.getItem(DNA_KEY"));
+ assert.ok(page.includes("localStorage.removeItem(DNA_KEY"));
+
+ assert.match(page,/not sent to vendors/i);
+ assert.match(page,/stored locally in this browser/i);
+});
