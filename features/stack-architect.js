@@ -48,7 +48,7 @@ function architectStack(input,catalog){
   const best=ranked[0];
   if(!best){unfilledCategories.push(category);continue;}
   used.add(best.tool.slug);
-  recommendations.push({category,tool:best.tool,score:best.score,reasons:best.reasons,evidenceCoverage:best.evidenceCoverage,officialWebsiteUrl:best.officialWebsiteUrl,listedMonthlyPrice:best.price,priceStatus:best.priceStatus,verificationStatus:best.tool.verificationStatus||"not-stated"});
+  recommendations.push({category,tool:best.tool,score:best.score,matchBreakdown:best.matchBreakdown,reasons:best.reasons,evidenceCoverage:best.evidenceCoverage,officialWebsiteUrl:best.officialWebsiteUrl,listedMonthlyPrice:best.price,priceStatus:best.priceStatus,verificationStatus:best.tool.verificationStatus||"not-stated"});
  }
  const unknownPriceCount=recommendations.filter(r=>r.listedMonthlyPrice===null).length;
  const estimatedListedMonthlyTotal=unknownPriceCount||recommendations.length===0?null:recommendations.reduce((sum,r)=>sum+r.listedMonthlyPrice,0);
