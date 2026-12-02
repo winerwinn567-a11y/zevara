@@ -87,13 +87,11 @@ begin
   if not exists (select 1 from public.marketplace_products where slug='seller-owned-draft' and moderation_status='pending_review') then
     raise exception 'Verified seller could not submit their own draft for review';
   end if;
-  begin
-    update public.marketplace_products set moderation_status='approved'
-      where slug='seller-owned-draft';
+  update public.marketplace_products set moderation_status='approved'
+    where slug='seller-owned-draft';
+  if exists (select 1 from public.marketplace_products where slug='seller-owned-draft' and moderation_status='approved') then
     raise exception 'Seller unexpectedly approved their own product';
-  exception when insufficient_privilege or check_violation then
-    null;
-  end;
+  end if;
 end $$;
 reset role;
 
