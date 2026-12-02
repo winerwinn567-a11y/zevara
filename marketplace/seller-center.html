@@ -20,7 +20,7 @@ main{padding:32px clamp(18px,4vw,48px) 60px;min-width:0}.pagehead{display:flex;j
 </head>
 <body>
 <div class="shell">
-<header class="top"><a class="brand" href="/">BENI<span>TEZH</span></a><div class="topright"><span class="demo">DEMO ONLY · NOT LIVE</span><div class="avatar" aria-hidden="true">S</div></div></header>
+<header class="top"><a class="brand" href="/">BENI<span>TEZH</span></a><div class="topright"><span class="demo" id="top-environment-badge">DEMO ONLY · NOT LIVE</span><div class="avatar" aria-hidden="true">S</div></div></header>
 <div class="layout">
 <aside aria-label="Seller workspace navigation">
 <div class="side-label">WORKSPACE</div>
@@ -64,7 +64,7 @@ main{padding:32px clamp(18px,4vw,48px) 60px;min-width:0}.pagehead{display:flex;j
 </form>
 <p id="staging-application-status" class="muted" role="status" aria-live="polite"></p>
 </section>
-<div class="banner"><strong>Demo environment — not connected to a live seller account.</strong> All names, listings, and figures below are illustrative sample data. No real products are submitted, no account changes are saved, and no buyers can purchase anything here.</div>
+<div class="banner"><strong>Demo environment — not connected to a live seller account.</strong> All sample names, listings, and figures are illustrative. When staging is enabled, account applications and draft listings are sent only to the isolated staging project. Nothing is published publicly and buyers cannot purchase anything here.</div>
 
 <section id="view-overview" class="view">
 <div class="stats">
@@ -186,7 +186,7 @@ main{padding:32px clamp(18px,4vw,48px) 60px;min-width:0}.pagehead{display:flex;j
       if (!stagingSession) { $("form-message").textContent = "Sign in to the isolated staging environment first."; return; }
       if (!stagingApplication) { $("form-message").textContent = "Submit a seller application before creating a listing."; return; }
       if (stagingApplication.verification_status !== "verified") { $("form-message").textContent = "Your staging seller account must be verified before creating a listing."; return; }
-      const typeMap = {"Template":"template","Software":"software","Ebook / learning":"ebook","Spreadsheet":"spreadsheet","Design asset":"design_asset","Plugin / extension":"plugin","Other digital product":"other_digital"};
+      const typeMap = {"Template":"template","Software":"software","Ebook":"ebook","Spreadsheet":"spreadsheet","Design asset":"design_asset","Plugin":"plugin","Other digital":"other_digital"};
       const slug = $("product-title").value.trim().toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
       const result = await stagingRequest("/api/marketplace/seller-products", {
         method:"POST",
@@ -292,6 +292,7 @@ main{padding:32px clamp(18px,4vw,48px) 60px;min-width:0}.pagehead{display:flex;j
       });
       stagingMode = true;
       $("staging-auth-status").textContent = "Isolated staging connection configured. Sign in or create a test account.";
+      $("top-environment-badge").textContent = "STAGING · ISOLATED";
       $("staging-auth-form").classList.remove("hidden");
       stagingClient.auth.onAuthStateChange((_event, session) => {
         stagingSession = session;
