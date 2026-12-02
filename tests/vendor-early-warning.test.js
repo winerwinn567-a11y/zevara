@@ -20,8 +20,9 @@ test("reduces confidence-weighted urgency for unverified reports",()=>{
 });
 
 test("uses proximity to effective date to raise urgency",()=>{
- const distant=assessVendorSignal({...signal,effectiveDate:"2028-12-01"},{today:"2026-12-03"});
- const soon=assessVendorSignal({...signal,effectiveDate:"2026-12-10"},{today:"2026-12-03"});
+ const moderate={...signal,severity:"medium",affectedUsers:20};
+ const distant=assessVendorSignal({...moderate,effectiveDate:"2028-12-01"},{today:"2026-12-03"});
+ const soon=assessVendorSignal({...moderate,effectiveDate:"2026-12-10"},{today:"2026-12-03"});
  assert.ok(soon.score>distant.score);
 });
 
