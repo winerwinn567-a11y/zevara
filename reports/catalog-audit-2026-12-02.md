@@ -42,3 +42,9 @@ No changes were made to the homepage, chatbot, newsletter, legacy content, or ar
 - All 1,199 expansion entries have unique names/slugs and an HTTPS official-site candidate URL in the current static audit. URL existence, canonical ownership, current product status, regional availability, and factual description verification remain outstanding; records remain `needs_review`.
 - Added a catalog synchronization test and GitHub Actions workflow for catalog integrity and homepage Browse integration.
 - This remains a feature-branch change only; no merge or production deployment has occurred.
+
+## Homepage structural QA update (2026-12-02)
+- Repaired the malformed trailing homepage fragment left in the branch and consolidated document boundaries to exactly one opening/closing `<html>` and `<body>` element. Existing styles and scripts were retained; only the stray broken code fragment and repeated closing tags were removed.
+- The legacy comparison engine had a truncated starting-price row. It now states `Not verified` for both products rather than attempting to render a broken or unsupported price claim.
+- Static parse check: all 60 script blocks were scanned; all executable inline scripts parsed successfully (JSON-LD/data script blocks and external scripts excluded from executable parsing).
+- CI run `Catalog expansion tests` passed after the catalog-to-homepage integration. Full regression and marketplace contract tests are being rerun after the cleanup.
