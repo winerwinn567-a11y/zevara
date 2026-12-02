@@ -71,5 +71,5 @@ function buildEntityNetwork(input){
  const connected=new Set();relations.forEach(r=>{connected.add(r.from);connected.add(r.to);});
  return{entities,relations,metrics:{entities:entities.length,relations:relations.length,connectedEntities:connected.size,isolatedEntities:entities.length-connected.size,byType},methodology:"This network organizes user-entered entities and relationships. Records are not independently verified and are not live vendor intelligence. A source-linked label means a user has recorded a source relationship; it does not authenticate the source or prove the relationship. Verify important integrations, ownership, dependencies, and product availability directly with the vendors."};
 }
-\nconst api={SOURCE_TYPES,RELATIONS,CLAIM_STATUSES,ENTITY_TYPES,ENTITY_RELATIONS,buildEvidenceGraph,buildEntityNetwork};if(typeof module!=="undefined"&&module.exports)module.exports=api;root.BENITEZHEvidenceGraph=api;
+const api={SOURCE_TYPES,RELATIONS,CLAIM_STATUSES,ENTITY_TYPES,ENTITY_RELATIONS,buildEvidenceGraph,buildEntityNetwork};if(typeof module!=="undefined"&&module.exports)module.exports=api;root.BENITEZHEvidenceGraph=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
