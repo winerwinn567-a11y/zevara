@@ -1,0 +1,35 @@
+name: Marketplace contract tests
+
+on:
+  pull_request:
+    paths:
+      - "marketplace/**"
+      - "api/marketplace/**"
+      - "supabase/migrations/*marketplace*"
+      - "tests/marketplace*.test.mjs"
+      - ".github/workflows/marketplace-contract-tests.yml"
+  push:
+    branches:
+      - "feature/marketplace-foundation"
+    paths:
+      - "marketplace/**"
+      - "api/marketplace/**"
+      - "supabase/migrations/*marketplace*"
+      - "tests/marketplace*.test.mjs"
+      - ".github/workflows/marketplace-contract-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  contract-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run marketplace contract tests
+        run: node --test tests/marketplace*.test.mjs
