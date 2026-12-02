@@ -16,6 +16,7 @@ main{padding:32px clamp(18px,4vw,48px) 60px;min-width:0}.pagehead{display:flex;j
 @media(max-width:850px){.layout{grid-template-columns:1fr}aside{display:flex;gap:5px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:9px 12px}.side-label,.aside-note{display:none}.navbtn{width:auto;white-space:nowrap;padding:9px 12px}.stats{grid-template-columns:repeat(2,1fr)}main{padding-top:24px}}
 @media(max-width:560px){.top{padding:0 15px}.topright .demo{font-size:9px}.pagehead{display:block}.pagehead .btn{margin-top:14px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:22px}.quick,.formgrid,.profilegrid{grid-template-columns:1fr}.wide{grid-column:auto}.panel{padding:15px}.toolbar input,.toolbar select{max-width:none;width:100%}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
 </head>
 <body>
 <div class="shell">
@@ -33,6 +34,36 @@ main{padding:32px clamp(18px,4vw,48px) 60px;min-width:0}.pagehead{display:flex;j
 </aside>
 <main>
 <section class="pagehead"><div><div class="eyebrow">SELLER WORKSPACE</div><h1 id="page-title">Welcome to Seller Center</h1><p id="page-subtitle">A clear workspace for preparing and managing digital product listings.</p></div><button class="btn" id="new-listing-top">＋ Create demo listing</button></section>
+<section class="panel" id="staging-auth-panel" aria-labelledby="staging-auth-title">
+<div class="panelhead"><div><h2 id="staging-auth-title">Seller account · isolated staging</h2><div class="muted">Sign-in is available only when a separate staging Supabase project is configured. Production credentials are never used by this panel.</div></div><span class="tag pending">Staging only</span></div>
+<p id="staging-auth-status" class="muted" role="status" aria-live="polite">Checking whether isolated staging authentication is configured…</p>
+<form id="staging-auth-form" class="hidden" novalidate>
+<div class="formgrid">
+<div class="field"><label for="staging-email">Email</label><input id="staging-email" type="email" autocomplete="email" required></div>
+<div class="field"><label for="staging-password">Password</label><input id="staging-password" type="password" autocomplete="current-password" minlength="8" required></div>
+</div>
+<div class="actions"><button class="btn" type="button" id="staging-sign-in">Sign in</button><button class="btn secondary" type="button" id="staging-sign-up">Create staging account</button></div>
+</form>
+<div id="staging-account" class="hidden">
+<p class="muted">Signed in as <strong id="staging-account-email"></strong></p>
+<div class="actions"><button class="btn secondary" type="button" id="staging-sign-out">Sign out</button></div>
+</div>
+<form id="seller-application-form" class="hidden" novalidate>
+<div class="panelhead"><div><h2>Seller application</h2><div class="muted">This sends an application only to the separately configured staging database.</div></div></div>
+<div class="formgrid">
+<div class="field"><label for="staging-seller-type">Seller type</label><select id="staging-seller-type" required><option value="independent_creator">Independent creator</option><option value="software_company">Software company</option><option value="authorized_vendor">Authorized vendor</option></select></div>
+<div class="field"><label for="staging-display-name">Public display name</label><input id="staging-display-name" required maxlength="120"></div>
+<div class="field"><label for="staging-legal-name">Legal name (private)</label><input id="staging-legal-name" maxlength="180"></div>
+<div class="field"><label for="staging-country">Country code (2 letters)</label><input id="staging-country" value="ID" maxlength="2" pattern="[A-Za-z]{2}" required></div>
+<div class="field"><label for="staging-contact-email">Contact email</label><input id="staging-contact-email" type="email" required></div>
+<div class="field"><label for="staging-seller-website">Official website (optional)</label><input id="staging-seller-website" type="url" placeholder="https://example.com"></div>
+</div>
+<label class="checkline"><input id="staging-rights" type="checkbox" required><span>I confirm I own or am authorized to distribute every product I list.</span></label>
+<label class="checkline"><input id="staging-terms" type="checkbox" required><span>I accept the BENITEZH seller standards and understand that verification and moderation are required.</span></label>
+<div class="actions"><button class="btn" type="submit">Submit staging application</button></div>
+</form>
+<p id="staging-application-status" class="muted" role="status" aria-live="polite"></p>
+</section>
 <div class="banner"><strong>Demo environment — not connected to a live seller account.</strong> All names, listings, and figures below are illustrative sample data. No real products are submitted, no account changes are saved, and no buyers can purchase anything here.</div>
 
 <section id="view-overview" class="view">
@@ -53,7 +84,7 @@ main{padding:32px clamp(18px,4vw,48px) 60px;min-width:0}.pagehead{display:flex;j
 <section id="view-products" class="view hidden">
 <div class="panel"><div class="panelhead"><div><h2>My products</h2><div class="muted">Manage draft information in this local demonstration.</div></div><button class="btn" data-go="create">＋ New listing</button></div>
 <div class="toolbar"><input id="product-search" type="search" placeholder="Search demo listings..." aria-label="Search demo listings"><select id="status-filter" data-status-filter aria-label="Filter by status"><option value="all">All statuses</option><option value="Draft">Draft</option><option value="Pending review">Pending review</option><option value="Rejected">Rejected</option></select></div>
-<div class="tablewrap"><table><thead><tr><th>Product</th><th>Category</th><th>Status</th><th>Price</th><th>Created</th></tr></thead><tbody id="product-rows"></tbody></table></div><div class="footnote">Demo listings reset when this page is reloaded. No information is sent to a server.</div></div>
+<div class="tablewrap"><table><thead><tr><th>Product</th><th>Category</th><th>Status</th><th>Price</th><th>Created</th><th>Action</th></tr></thead><tbody id="product-rows"></tbody></table></div><div class="footnote">Demo listings reset when this page is reloaded. No information is sent to a server.</div></div>
 </section>
 
 <section id="view-create" class="view hidden">
@@ -67,6 +98,8 @@ main{padding:32px clamp(18px,4vw,48px) 60px;min-width:0}.pagehead{display:flex;j
 <div class="field wide"><label for="official-website">Official website or product page *</label><input id="official-website" name="website" type="url" required placeholder="https://example.com"><small>Use a genuine HTTPS page you are authorized to represent.</small></div>
 <div class="field wide"><label for="product-description">Product description *</label><textarea id="product-description" name="description" minlength="20" maxlength="20000" required placeholder="Describe what the product does, who it is for, and its limitations."></textarea></div>
 <div class="field wide"><label for="product-license">License and permitted use *</label><textarea id="product-license" name="license" minlength="10" maxlength="3000" required placeholder="Explain personal/commercial use, redistribution, seat limits, and restrictions."></textarea></div>
+<div class="field"><label for="product-support">Support contact *</label><input id="product-support" type="email" required placeholder="support@example.com"></div>
+<div class="field"><label for="product-delivery">Delivery method *</label><select id="product-delivery" required><option value="vendor_external">Vendor website / external checkout</option><option value="secure_download">Secure digital download</option><option value="account_activation">Account activation</option><option value="other">Other</option></select></div>
 <div class="field wide"><label for="product-refund">Refund and support policy *</label><textarea id="product-refund" name="refund" minlength="20" maxlength="5000" required placeholder="Explain support channels, delivery expectations, and refund eligibility."></textarea></div>
 </div>
 <label class="checkline"><input id="rights-check" type="checkbox" required><span>I confirm I own this work or have documented permission to sell and distribute it. I will provide evidence if requested.</span></label>
@@ -106,11 +139,16 @@ main{padding:32px clamp(18px,4vw,48px) 60px;min-width:0}.pagehead{display:flex;j
     {title:"Brand Asset Starter Kit",type:"Design asset",category:"Design",status:"Draft",price:"0.00",created:"Sample"}
   ];
   let products = demoProducts.map(item => ({...item}));
+  let stagingClient = null;
+  let stagingSession = null;
+  let stagingApplication = null;
+  let stagingMode = false;
   const titles = {overview:"Welcome to Seller Center",products:"My products",create:"Create a listing",profile:"Seller profile",help:"Policies & help"};
   const subtitles = {overview:"A clear workspace for preparing and managing digital product listings.",products:"Review and organize your illustrative product entries.",create:"Prepare complete, transparent product information.",profile:"Understand seller identity and verification requirements.",help:"The rules that protect sellers, creators, and buyers."};
   const $ = id => document.getElementById(id);
   function renderRows(target, rows) {
-    $(target).innerHTML = rows.map(p => '<tr><td><strong>'+escapeHtml(p.title)+'</strong></td><td>'+escapeHtml(p.category || p.type)+'</td><td><span class="tag '+(p.status==="Draft"?"draft":"pending")+'">'+escapeHtml(p.status)+'</span></td><td>'+escapeHtml(p.price ? "USD "+p.price : "Not set")+'</td><td>'+escapeHtml(p.created)+'</td></tr>').join("") || '<tr><td colspan="5" class="empty">No matching demo listings.</td></tr>';
+    const productTable = target === "product-rows";
+    $(target).innerHTML = rows.map(p => '<tr><td><strong>'+escapeHtml(p.title)+'</strong></td><td>'+escapeHtml(p.category || p.type)+'</td><td><span class="tag '+(p.status==="Draft"?"draft":"pending")+'">'+escapeHtml(p.status)+'</span></td><td>'+escapeHtml(p.price ? "USD "+p.price : "Not set")+'</td><td>'+escapeHtml(p.created)+'</td>'+(productTable ? '<td>'+(p.id && ["draft","rejected"].includes(p.rawStatus) ? '<button class="btn secondary" type="button" data-submit-product="'+escapeHtml(p.id)+'">Submit for review</button>' : '—')+'</td>' : '')+'</tr>').join("") || '<tr><td colspan="'+(productTable?6:5)+'" class="empty">No matching listings.</td></tr>';
   }
   function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
@@ -136,7 +174,7 @@ main{padding:32px clamp(18px,4vw,48px) 60px;min-width:0}.pagehead{display:flex;j
   $("new-listing-top").addEventListener("click", () => show("create"));
   $("product-search").addEventListener("input", update);
   $("status-filter").addEventListener("change", update);
-  $("create-demo-listing").addEventListener("submit", event => {
+  $("create-demo-listing").addEventListener("submit", async event => {
     event.preventDefault();
     const form = event.currentTarget;
     if(!form.reportValidity()) return;
@@ -144,20 +182,173 @@ main{padding:32px clamp(18px,4vw,48px) 60px;min-width:0}.pagehead{display:flex;j
     try { const parsed = new URL(website); if(parsed.protocol !== "https:") throw new Error(); }
     catch { $("form-message").textContent = "Enter a valid HTTPS official website."; return; }
     const price = $("product-price").value;
+    if (stagingMode) {
+      if (!stagingSession) { $("form-message").textContent = "Sign in to the isolated staging environment first."; return; }
+      if (!stagingApplication) { $("form-message").textContent = "Submit a seller application before creating a listing."; return; }
+      if (stagingApplication.verification_status !== "verified") { $("form-message").textContent = "Your staging seller account must be verified before creating a listing."; return; }
+      const typeMap = {"Template":"template","Software":"software","Ebook / learning":"ebook","Spreadsheet":"spreadsheet","Design asset":"design_asset","Plugin / extension":"plugin","Other digital product":"other_digital"};
+      const slug = $("product-title").value.trim().toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+      const result = await stagingRequest("/api/marketplace/seller-products", {
+        method:"POST",
+        body:JSON.stringify({
+          slug, title:$("product-title").value.trim(), description:$("product-description").value.trim(),
+          product_type:typeMap[$("product-type").value], category:$("product-category").value.trim(),
+          official_website_url:website, price_minor:Math.round(Number(price || 0)*100), currency:"USD",
+          license_summary:$("product-license").value.trim(), delivery_method:$("product-delivery").value,
+          support_contact:$("product-support").value.trim(), refund_policy:$("product-refund").value.trim(),
+          rights_attested:$("rights-check").checked
+        })
+      });
+      if (!result.response.ok) { $("form-message").textContent = result.data?.error || "Could not save the staging draft."; return; }
+      form.reset();
+      $("form-message").textContent = "Saved to the isolated staging database as an inactive draft. It is not public.";
+      await loadStagingProducts();
+      update();
+      show("products");
+      return;
+    }
     products.push({
-      title:$("product-title").value.trim(),
-      type:$("product-type").value,
-      category:$("product-category").value.trim(),
-      status:"Draft",
-      price:price ? Number(price).toFixed(2) : "",
-      created:"Just now · local demo"
+      title:$("product-title").value.trim(), type:$("product-type").value,
+      category:$("product-category").value.trim(), status:"Draft",
+      price:price ? Number(price).toFixed(2) : "", created:"Just now · local demo"
     });
     form.reset();
     $("form-message").textContent = "Demo draft created in this browser tab only. Nothing was submitted or saved to a server.";
     update();
     show("products");
   });
+  $("product-rows").addEventListener("click", async event => {
+    const button = event.target.closest("[data-submit-product]");
+    if (!button || !stagingMode || !stagingSession) return;
+    button.disabled = true;
+    const result = await stagingRequest("/api/marketplace/submit-product", {
+      method:"POST", body:JSON.stringify({product_id:button.dataset.submitProduct})
+    });
+    $("staging-application-status").textContent = result.response.ok
+      ? "Listing submitted to staging moderation. It is still inactive and not public."
+      : (result.data?.error || "Could not submit this listing.");
+    await loadStagingProducts();
+    update();
+  });
+  async function stagingRequest(path, options = {}) {
+    const headers = {...(options.headers || {})};
+    if (stagingSession?.access_token) headers.Authorization = "Bearer " + stagingSession.access_token;
+    if (options.body) headers["Content-Type"] = "application/json";
+    const response = await fetch(path, {...options, headers, cache:"no-store"});
+    let data = {};
+    try { data = await response.json(); } catch {}
+    return {response, data};
+  }
+  async function loadStagingProducts() {
+    if (!stagingSession || !stagingApplication) return;
+    const result = await stagingRequest("/api/marketplace/seller-products", {method:"GET"});
+    if (!result.response.ok) {
+      $("staging-application-status").textContent = result.data?.error || "Could not load staging listings.";
+      return;
+    }
+    products = (result.data.products || []).map(p => ({
+      id:p.id, rawStatus:p.moderation_status, title:p.title, type:p.product_type,
+      category:p.category, status:({draft:"Draft",pending_review:"Pending review",approved:"Approved",rejected:"Rejected",suspended:"Suspended",archived:"Archived"})[p.moderation_status] || p.moderation_status,
+      price:(Number(p.price_minor || 0)/100).toFixed(2), created:p.created_at ? new Date(p.created_at).toLocaleDateString() : "Staging"
+    }));
+  }
+  async function refreshStagingAccount() {
+    const signedIn = Boolean(stagingSession);
+    $("staging-auth-form").classList.toggle("hidden", signedIn);
+    $("staging-account").classList.toggle("hidden", !signedIn);
+    $("seller-application-form").classList.add("hidden");
+    if (!signedIn) {
+      $("staging-application-status").textContent = "";
+      return;
+    }
+    $("staging-account-email").textContent = stagingSession.user?.email || "Signed-in staging user";
+    $("staging-contact-email").value = stagingSession.user?.email || "";
+    const result = await stagingRequest("/api/marketplace/seller-application", {method:"GET"});
+    if (result.response.status === 404) {
+      stagingApplication = null;
+      $("seller-application-form").classList.remove("hidden");
+      $("staging-application-status").textContent = "No seller application found. Submit one to continue.";
+      return;
+    }
+    if (!result.response.ok) {
+      $("staging-application-status").textContent = result.data?.error || "Could not read your staging seller profile.";
+      return;
+    }
+    stagingApplication = result.data.application;
+    $("staging-application-status").textContent = "Seller status: " + stagingApplication.verification_status + ".";
+    if (stagingApplication.verification_status === "verified") {
+      await loadStagingProducts();
+      update();
+    }
+  }
+  async function loadStagingAuth() {
+    try {
+      const configResponse = await fetch("/api/marketplace/auth-config", {cache:"no-store"});
+      if (!configResponse.ok) throw new Error("Staging auth is not enabled. The demo workspace remains local-only.");
+      const config = await configResponse.json();
+      if (config.environment !== "staging" || !window.supabase?.createClient) throw new Error("Staging auth client is unavailable.");
+      stagingClient = window.supabase.createClient(config.supabaseUrl, config.publishableKey, {
+        auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}
+      });
+      stagingMode = true;
+      $("staging-auth-status").textContent = "Isolated staging connection configured. Sign in or create a test account.";
+      $("staging-auth-form").classList.remove("hidden");
+      stagingClient.auth.onAuthStateChange((_event, session) => {
+        stagingSession = session;
+        refreshStagingAccount().catch(() => {$("staging-application-status").textContent="Could not refresh staging account details.";});
+      });
+      const {data, error} = await stagingClient.auth.getSession();
+      if (error) throw error;
+      stagingSession = data.session;
+      await refreshStagingAccount();
+    } catch (error) {
+      stagingMode = false;
+      $("staging-auth-status").textContent = error.message || "Staging auth is disabled. The demo remains local-only.";
+    }
+  }
+  $("staging-sign-in").addEventListener("click", async () => {
+    const {data, error} = await stagingClient.auth.signInWithPassword({
+      email:$("staging-email").value.trim(), password:$("staging-password").value
+    });
+    if (error) {$("staging-auth-status").textContent=error.message;return;}
+    stagingSession=data.session;
+    await refreshStagingAccount();
+  });
+  $("staging-sign-up").addEventListener("click", async () => {
+    const {data, error} = await stagingClient.auth.signUp({
+      email:$("staging-email").value.trim(), password:$("staging-password").value
+    });
+    if (error) {$("staging-auth-status").textContent=error.message;return;}
+    stagingSession=data.session;
+    $("staging-auth-status").textContent=data.session ? "Staging account created." : "Check your email to confirm your staging account, then sign in.";
+    if (stagingSession) await refreshStagingAccount();
+  });
+  $("staging-sign-out").addEventListener("click", async () => {
+    const {error}=await stagingClient.auth.signOut();
+    if (error) {$("staging-auth-status").textContent=error.message;return;}
+    stagingSession=null;stagingApplication=null;products=demoProducts.map(item=>({...item}));
+    $("staging-auth-status").textContent="Signed out of isolated staging.";
+    await refreshStagingAccount();update();
+  });
+  $("seller-application-form").addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!event.currentTarget.reportValidity()) return;
+    const result=await stagingRequest("/api/marketplace/seller-application",{
+      method:"POST",
+      body:JSON.stringify({
+        seller_type:$("staging-seller-type").value,display_name:$("staging-display-name").value.trim(),
+        legal_name:$("staging-legal-name").value.trim(),country_code:$("staging-country").value.trim().toUpperCase(),
+        contact_email:$("staging-contact-email").value.trim(),website_url:$("staging-seller-website").value.trim() || null,
+        rights_attestation:$("staging-rights").checked,terms_accepted:$("staging-terms").checked
+      })
+    });
+    $("staging-application-status").textContent=result.response.ok
+      ? "Staging application received. Verification is pending; no public listing is enabled."
+      : (result.data?.error || "Could not submit the staging application.");
+    if(result.response.ok) await refreshStagingAccount();
+  });
   update();
+  loadStagingAuth();
 })();
 </script>
 </body>
