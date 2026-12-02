@@ -38,5 +38,6 @@ test("Decision DNA can be explicitly saved, reused and cleared in the browser",(
  assert.ok(page.includes('localStorage.setItem("benitezh-decision-dna-v1"'));
  assert.ok(page.includes('localStorage.getItem("benitezh-decision-dna-v1"'));
  assert.ok(page.includes('localStorage.removeItem("benitezh-decision-dna-v1"'));
- assert.match(page,/not sent to vendors or stored by this page/i);
+ assert.match(page,/not sent to vendors/i);
+ assert.match(page,/stored locally in this browser/i);
 });
