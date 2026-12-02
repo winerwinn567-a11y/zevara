@@ -84,6 +84,31 @@ function buildEntityNetwork(input){
  return{entities,relations,claimLinks,metrics:{entities:entities.length,relations:relations.length,claimLinks:claimLinks.length,connectedEntities:connected.size,isolatedEntities:entities.length-connected.size,byType},methodology:"This network organizes user-entered entities and relationships. Records are not independently verified and are not live vendor intelligence. Claim links connect entities to the existing claim-and-source evidence trail; they do not authenticate sources or prove relationships. Verify important integrations, ownership, dependencies, and product availability directly with the vendors."};
 }
 
+function queryEntityNetwork(network,options){
+ const graph=network||{},o=options||{},entities=Array.isArray(graph.entities)?graph.entities:[],relations=Array.isArray(graph.relations)?graph.relations:[],claimLinks=Array.isArray(graph.claimLinks)?graph.claimLinks:[];
+ const query=String(o.query||"").trim().toLocaleLowerCase();
+ const type=String(o.type||"all"),sort=String(o.sort||"name-asc");
+ if(type!=="all"&&!ENTITY_TYPES.includes(type))throw new Error("Choose a valid entity type filter.");
+ if(!["name-asc","name-desc","type","connections-desc"].includes(sort))throw new Error("Choose a valid network sort order.");
+ const matching=entities.filter(entity=>{
+  if(type!=="all"&&entity.type!==type)return false;
+  if(!query)return true;
+  return [entity.name,entity.description,entity.url,entity.type].some(value=>String(value||"").toLocaleLowerCase().includes(query));
+ });
+ const degree=new Map(matching.map(entity=>[entity.id,0]));
+ relations.forEach(relation=>{if(degree.has(relation.from)&&degree.has(relation.to)){degree.set(relation.from,degree.get(relation.from)+1);degree.set(relation.to,degree.get(relation.to)+1);}});
+ const sorted=matching.slice().sort((a,b)=>{
+  if(sort==="name-desc")return b.name.localeCompare(a.name);
+  if(sort==="type")return a.type.localeCompare(b.type)||a.name.localeCompare(b.name);
+  if(sort==="connections-desc")return degree.get(b.id)-degree.get(a.id)||a.name.localeCompare(b.name);
+  return a.name.localeCompare(b.name);
+ });
+ const ids=new Set(sorted.map(entity=>entity.id));
+ const filteredRelations=relations.filter(relation=>ids.has(relation.from)&&ids.has(relation.to));
+ const filteredClaimLinks=claimLinks.filter(link=>ids.has(link.entityId));
+ return{entities:sorted,relations:filteredRelations,claimLinks:filteredClaimLinks,metrics:{entities:sorted.length,relations:filteredRelations.length,claimLinks:filteredClaimLinks.length,byType:Object.fromEntries(ENTITY_TYPES.map(t=>[t,sorted.filter(e=>e.type===t).length]))}};
+}
+
 function importCatalogEntities(catalog,input){
  if(!Array.isArray(catalog))throw new Error("Catalog import expects an array.");
  if(catalog.length>2000)throw new Error("Catalog import exceeds the network capacity of 2,000 records.");
@@ -126,5 +151,5 @@ function importCatalogEntities(catalog,input){
  }
  return{entities,relations,claimLinks,addedProducts,addedCategories,addedRelations,methodology:"Catalog records are imported as product entries and category labels exactly as recorded in the BENITEZH catalog. They are not separately verified vendor profiles. Official website URLs are retained only when they are valid HTTPS URLs. No integrations, ownership, compatibility, or vendor relationships are inferred."};
 }
-const api={SOURCE_TYPES,RELATIONS,CLAIM_STATUSES,ENTITY_TYPES,ENTITY_RELATIONS,buildEvidenceGraph,buildEntityNetwork,importCatalogEntities};if(typeof module!=="undefined"&&module.exports)module.exports=api;root.BENITEZHEvidenceGraph=api;
+const api={SOURCE_TYPES,RELATIONS,CLAIM_STATUSES,ENTITY_TYPES,ENTITY_RELATIONS,buildEvidenceGraph,buildEntityNetwork,queryEntityNetwork,importCatalogEntities};if(typeof module!=="undefined"&&module.exports)module.exports=api;root.BENITEZHEvidenceGraph=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
