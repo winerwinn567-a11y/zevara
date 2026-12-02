@@ -4117,7 +4117,11 @@ document.addEventListener('DOMContentLoaded', function(){
     render();
     fetch('/features/catalog.json',{headers:{Accept:'application/json'}}).then(function(response){if(!response.ok)throw new Error('Shared catalog unavailable');return response.json();}).then(function(data){
       if(!Array.isArray(data))throw new Error('Shared catalog format invalid');
-      var expanded=data.filter(function(t){return t&&typeof t.name==='string'&&typeof t.slug==='string'&&typeof t.officialWebsiteUrl==='string'&&/^https:\/\//i.test(t.officialWebsiteUrl);});
+      var legacyBySlug=new Map((window.ZEVARA_TOOLS||[]).map(function(item){return [item.slug,item];}));
+      var expanded=data.filter(function(t){return t&&typeof t.name==='string'&&typeof t.slug==='string'&&typeof t.officialWebsiteUrl==='string'&&/^https:\/\//i.test(t.officialWebsiteUrl);}).map(function(item){
+        var legacy=legacyBySlug.get(item.slug);if(!legacy)return item;
+        return Object.assign({},item,legacy,{officialWebsiteUrl:item.officialWebsiteUrl,verificationStatus:item.verificationStatus,verifiedAt:item.verifiedAt,priceVerificationStatus:item.priceVerificationStatus});
+      });
       if(!expanded.length)return;
       T=expanded;window.BENITEZH_BROWSE_TOOLS=T;state.all=false;rebuildCategories();render();
     }).catch(function(){/* Keep the embedded legacy catalog as a safe fallback. */});
