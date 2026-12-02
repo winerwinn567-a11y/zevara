@@ -15,12 +15,12 @@ values
 on conflict do nothing;
 
 insert into public.marketplace_products
-  (id, seller_id, slug, title, description, product_type, category, price_minor, currency,
+  (id, seller_id, slug, title, description, product_type, category, official_website_url, price_minor, currency,
    license_summary, delivery_method, support_contact, refund_policy, rights_attested, moderation_status, is_active)
 values
   ('30000000-0000-4000-8000-000000000001','20000000-0000-4000-8000-000000000001',
    'approved-item','Approved item','A verified digital item for marketplace integration testing.',
-   'template','business',1000,'USD','Personal commercial license for this example item.',
+   'template','business','https://seller.example.test/product',1000,'USD','Personal commercial license for this example item.',
    'secure_download','support@example.test','Refunds handled under the published policy for this test item.',
    true,'approved',true),
   ('30000000-0000-4000-8000-000000000002','20000000-0000-4000-8000-000000000001',
@@ -67,12 +67,12 @@ set role authenticated;
 select set_config('request.jwt.claim.sub','10000000-0000-4000-8000-000000000001',false);
 select set_config('request.jwt.claim.role','authenticated',false);
 insert into public.marketplace_products
-  (seller_id, slug, title, description, product_type, category, price_minor, currency,
+  (seller_id, slug, title, description, product_type, category, official_website_url, price_minor, currency,
    license_summary, delivery_method, support_contact, refund_policy, rights_attested)
 values
   ('20000000-0000-4000-8000-000000000001','seller-owned-draft','Seller owned draft',
    'A seller-owned draft digital item for marketplace integration testing.',
-   'template','business',0,'USD','Personal use license terms for the draft item.',
+   'template','business','https://seller.example.test/draft',0,'USD','Personal use license terms for the draft item.',
    'vendor_external','help@example.test','Refund policy details for this draft test item.',true);
 
 do $$
@@ -82,6 +82,18 @@ begin
   ) then
     raise exception 'Verified seller could not read their own draft';
   end if;
+  update public.marketplace_products set moderation_status='pending_review'
+    where slug='seller-owned-draft';
+  if not exists (select 1 from public.marketplace_products where slug='seller-owned-draft' and moderation_status='pending_review') then
+    raise exception 'Verified seller could not submit their own draft for review';
+  end if;
+  begin
+    update public.marketplace_products set moderation_status='approved'
+      where slug='seller-owned-draft';
+    raise exception 'Seller unexpectedly approved their own product';
+  exception when insufficient_privilege or check_violation then
+    null;
+  end;
 end $$;
 reset role;
 
