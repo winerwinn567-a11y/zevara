@@ -8,10 +8,10 @@ const vm = require("node:vm");
 const root = path.join(__dirname, "..");
 const html = fs.readFileSync(path.join(root, "features", "index.html"), "utf8");
 
-function readConst(name) {
+function readConst(name, context = {}) {
   const match = html.match(new RegExp("const\\s+" + name + "\\s*=\\s*(\\{[\\s\\S]*?\\}|\\[[\\s\\S]*?\\]|new Set\\(\\[[\\s\\S]*?\\]\\));"));
   assert.ok(match, "Missing " + name + " declaration");
-  return vm.runInNewContext("(" + match[1] + ")");
+  return vm.runInNewContext("(" + match[1] + ")", context);
 }
 
 test("the directory distinguishes the 25 core roadmap capabilities from nine specialist modules", () => {
@@ -29,7 +29,7 @@ test("the directory distinguishes the 25 core roadmap capabilities from nine spe
 
 test("category query parameters map to their correct feature groups", () => {
   const groups = readConst("GROUPS");
-  const map = readConst("GROUP_MAP");
+  const map = readConst("GROUP_MAP", { GROUPS: groups });
   assert.deepEqual(JSON.parse(JSON.stringify(map)), {
     discovery: groups[1],
     analysis: groups[2],
