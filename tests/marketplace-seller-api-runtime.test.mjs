@@ -158,3 +158,40 @@ test("seller application GET returns not found when the signed-in user has no ap
     globalThis.fetch = originalFetch;
   }
 });
+
+test("seller application API uses only dedicated staging credentials in staging mode", async () => {
+  const previous = {
+    stage: process.env.MARKETPLACE_STAGE,
+    url: process.env.MARKETPLACE_SUPABASE_URL,
+    key: process.env.MARKETPLACE_PUBLISHABLE_KEY
+  };
+  process.env.MARKETPLACE_STAGE = "staging";
+  process.env.MARKETPLACE_SUPABASE_URL = "https://marketplace-test.supabase.co";
+  process.env.MARKETPLACE_PUBLISHABLE_KEY = "sb_publishable_staging_test";
+  const stagingSource = await readFile(new URL("../api/marketplace/seller-application.js", import.meta.url), "utf8");
+  const stagingUrl = "data:text/javascript;base64," + Buffer.from(stagingSource).toString("base64") + "#staging-route";
+  const {default: stagingHandler} = await import(stagingUrl);
+  const originalFetch = globalThis.fetch;
+  const requestedHosts = [];
+  globalThis.fetch = async url => {
+    requestedHosts.push(new URL(String(url)).host);
+    return String(url).endsWith("/auth/v1/user")
+      ? new Response(JSON.stringify({id:"10000000-0000-4000-8000-000000000001"}),{status:200})
+      : new Response(JSON.stringify([{id:"20000000-0000-4000-8000-000000000001",verification_status:"pending"}]),{status:200});
+  };
+  try {
+    const res=responseRecorder();
+    await stagingHandler({method:"GET",headers:{authorization:"Bearer staging-access-token"}},res);
+    assert.equal(res.statusCode,200);
+    assert.deepEqual(requestedHosts,["marketplace-test.supabase.co","marketplace-test.supabase.co"]);
+  } finally {
+    globalThis.fetch=originalFetch;
+    for (const [key,value] of Object.entries({
+      MARKETPLACE_STAGE:previous.stage,
+      MARKETPLACE_SUPABASE_URL:previous.url,
+      MARKETPLACE_PUBLISHABLE_KEY:previous.key
+    })) {
+      if (value === undefined) delete process.env[key]; else process.env[key]=value;
+    }
+  }
+});
