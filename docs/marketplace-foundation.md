@@ -118,3 +118,21 @@ A responsive Seller Center workspace is now included at `marketplace/seller-cent
 - Seller standards and safety information.
 
 This is intentionally a local-only demo: created listings exist only in page memory and reset on reload. It does not accept seller credentials or identity documents, call the backend, upload files, or submit real products. It is not a live seller dashboard. Live integration remains blocked until the migration is deployed to a safe environment and the authentication, seller-account, and product-draft APIs are exercised end to end.
+
+
+## Implementation progress — Phase 2 seller API foundation
+Added to the draft PR:
+- `api/marketplace/seller-products.js`: authenticated seller listing read and draft creation. It validates the Supabase user session, requires a verified seller before creation, requires an official HTTPS product page, license/usage summary, price/currency, delivery/support/refund details, and rights attestation. New products are always created as inactive drafts.
+- `api/marketplace/submit-product.js`: authenticated transition from an eligible seller-owned draft/rejected product to `pending_review`. Database RLS remains the ownership enforcement boundary; sellers cannot approve, publish, activate, or verify products.
+- The product schema now requires `official_website_url`, and the public catalog includes that URL so a future listing UI can always offer a separate official-website destination.
+- Added contract tests and expanded the disposable PostgreSQL integration test for the seller submission boundary.
+
+Security boundaries:
+- Marketplace API requests use the signed-in user's Supabase JWT and the public anon/publishable key. No service-role credential is used.
+- Seller product writes are subject to RLS and column-level grants. Sellers can submit their own eligible listings for moderation, but cannot self-approve or activate them.
+- The public endpoint continues to return only approved, active products and verified public seller details.
+- No live Supabase migration, production deployment, authentication UI, file upload, checkout, payment, order, or payout has been enabled.
+
+Validation status:
+- The latest contract-test run exposed test assertion/regex defects; those tests have been corrected. The latest revision still needs a fresh completed GitHub Actions run before this phase can be marked green.
+- The production Supabase project remains untouched. Continue using disposable CI PostgreSQL for migration/RLS tests.
