@@ -9,9 +9,10 @@ const scenarios=[
 
 test("calculates user-entered gross and residual exposure after mitigation",()=>{
   const result=simulateFailureScenarios({scenarios});
-  assert.equal(result.scenarios[0].grossExposure,2000);
-  assert.equal(result.scenarios[0].residualImpactCost,5000);
-  assert.equal(result.scenarios[0].residualExposure,1000);
+  const outage=result.scenarios.find(item=>item.id==="outage");
+  assert.equal(outage.grossExposure,2000);
+  assert.equal(outage.residualImpactCost,5000);
+  assert.equal(outage.residualExposure,1000);
   assert.equal(result.totalGrossExposure,4000);
   assert.equal(result.totalResidualExposure,2500);
 });
@@ -28,7 +29,8 @@ test("handles zero likelihood and complete mitigation without inventing exposure
     {name:"No likelihood",likelihoodPct:0,impactCost:1000,mitigationEffectivenessPct:0},
     {name:"Fully mitigated",likelihoodPct:100,impactCost:1000,mitigationEffectivenessPct:100}
   ]});
-  assert.equal(result.totalGrossExposure,0);
+  assert.equal(result.scenarios.find(item=>item.name==="No likelihood").grossExposure,0);
+  assert.equal(result.totalGrossExposure,1000);
   assert.equal(result.totalResidualExposure,0);
 });
 
