@@ -4068,6 +4068,7 @@ document.addEventListener('DOMContentLoaded', function(){
   var VENDOR_DOMAINS={"activecampaign":"activecampaign.com","mailchimp":"mailchimp.com","brevo":"brevo.com","convertkit":"convertkit.com","klaviyo":"klaviyo.com","hubspot":"hubspot.com","pipedrive":"pipedrive.com","zoho-crm":"zoho.com","notion":"notion.so","monday":"monday.com","asana":"asana.com","clickup":"clickup.com","figma":"figma.com","canva":"canva.com","quickbooks":"quickbooks.intuit.com","xero":"xero.com","wave":"waveapps.com","slack":"slack.com","shopify":"shopify.com","woocommerce":"woocommerce.com","chatgpt":"openai.com","grammarly":"grammarly.com","google-analytics":"analytics.google.com","hotjar":"hotjar.com","gusto":"gusto.com","docusign":"docusign.com","pandadoc":"pandadoc.com","zendesk":"zendesk.com","freshdesk":"freshdesk.com","calendly":"calendly.com","loom":"loom.com","semrush":"semrush.com","ahrefs":"ahrefs.com","zapier":"zapier.com","make":"make.com","buffer":"buffer.com","vercel":"vercel.com","dropbox":"dropbox.com","1password":"1password.com","bitwarden":"bitwarden.com","typeform":"typeform.com","zoom":"zoom.us","airtable":"airtable.com","webflow":"webflow.com","stripe":"stripe.com","jasper":"jasper.ai","intercom":"intercom.com","crisp":"crisp.chat","nordvpn":"nordvpn.com","gmail":"google.com","systeme-io":"systeme.io"};
   var counts={}, cats=['All'];
   function bucket(t){return t.cat||t.category||'Other';}
+  function safeOfficialUrl(value){try{var url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password;}catch(_){return false;}}
   function rebuildCategories(){counts={};T.forEach(function(t){var c=bucket(t);counts[c]=(counts[c]||0)+1;});cats=['All'].concat(Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]||a.localeCompare(b);}));}
   rebuildCategories();
   
@@ -4118,7 +4119,7 @@ document.addEventListener('DOMContentLoaded', function(){
     fetch('/features/catalog.json',{headers:{Accept:'application/json'}}).then(function(response){if(!response.ok)throw new Error('Shared catalog unavailable');return response.json();}).then(function(data){
       if(!Array.isArray(data))throw new Error('Shared catalog format invalid');
       var legacyBySlug=new Map((window.ZEVARA_TOOLS||[]).map(function(item){return [item.slug,item];}));
-      var expanded=data.filter(function(t){return t&&typeof t.name==='string'&&typeof t.slug==='string'&&typeof t.officialWebsiteUrl==='string'&&/^https:\/\//i.test(t.officialWebsiteUrl);}).map(function(item){
+      var expanded=data.filter(function(t){return t&&typeof t.name==='string'&&typeof t.slug==='string'&&typeof t.officialWebsiteUrl==='string'&&safeOfficialUrl(t.officialWebsiteUrl);}).map(function(item){
         var legacy=legacyBySlug.get(item.slug);if(!legacy)return item;
         return Object.assign({},item,legacy,{officialWebsiteUrl:item.officialWebsiteUrl,verificationStatus:item.verificationStatus,verifiedAt:item.verifiedAt,priceVerificationStatus:item.priceVerificationStatus});
       });
