@@ -8,11 +8,9 @@ function send(res, status, body) {
   res.setHeader("Referrer-Policy", "no-referrer");
   return res.status(status).json(body);
 }
-
 function clean(value, max) {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
 }
-
 function validHttps(value) {
   if (!value) return null;
   try {
@@ -24,8 +22,8 @@ function validHttps(value) {
 }
 
 export default async function handler(req, res) {
-  if (req.method !== "POST") {
-    res.setHeader("Allow", "POST");
+  if (req.method !== "GET" && req.method !== "POST") {
+    res.setHeader("Allow", "GET, POST");
     return send(res, 405, { error: "Method not allowed." });
   }
   if (!SUPABASE_URL || !PUBLIC_KEY) {
@@ -33,8 +31,8 @@ export default async function handler(req, res) {
   }
 
   const authorization = req.headers.authorization;
-  if (typeof authorization !== "string" || !/^Bearer\s+\S+$/i.test(authorization)) {
-    return send(res, 401, { error: "Sign in is required to apply as a seller." });
+  if (typeof authorization !== "string" || !/^Bearer\\s+\\S+$/i.test(authorization)) {
+    return send(res, 401, { error: "Sign in is required to access seller applications." });
   }
 
   try {
@@ -44,6 +42,21 @@ export default async function handler(req, res) {
     if (!authResponse.ok) return send(res, 401, { error: "Your session is invalid or expired." });
     const user = await authResponse.json();
     if (!user?.id) return send(res, 401, { error: "A valid account is required." });
+
+    if (req.method === "GET") {
+      const profileUrl = new URL("/rest/v1/marketplace_sellers", SUPABASE_URL);
+      profileUrl.searchParams.set("select", "id,seller_type,display_name,country_code,verification_status,created_at");
+      profileUrl.searchParams.set("owner_user_id", "eq." + user.id);
+      profileUrl.searchParams.set("limit", "1");
+      const profileResponse = await fetch(profileUrl, {
+        headers: { apikey: PUBLIC_KEY, Authorization: authorization, Accept: "application/json" }
+      });
+      if (!profileResponse.ok) return send(res, 502, { error: "Your seller profile is temporarily unavailable." });
+      const rows = await profileResponse.json();
+      const application = Array.isArray(rows) ? rows[0] : null;
+      if (!application) return send(res, 404, { error: "No seller application exists for this account." });
+      return send(res, 200, { application });
+    }
 
     let body = req.body;
     if (typeof body === "string") {
@@ -68,7 +81,7 @@ export default async function handler(req, res) {
     if (displayName.length < 2 || !/^[A-Z]{2}$/.test(countryCode)) {
       return send(res, 400, { error: "A display name and valid two-letter country code are required." });
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail)) {
+    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(contactEmail)) {
       return send(res, 400, { error: "Enter a valid contact email." });
     }
     if (body.website_url && !websiteUrl) {
@@ -83,20 +96,13 @@ export default async function handler(req, res) {
     const insertResponse = await fetch(insertUrl, {
       method: "POST",
       headers: {
-        apikey: PUBLIC_KEY,
-        Authorization: authorization,
-        "Content-Type": "application/json",
+        apikey: PUBLIC_KEY, Authorization: authorization, "Content-Type": "application/json",
         Prefer: "return=representation"
       },
       body: JSON.stringify({
-        owner_user_id: user.id,
-        seller_type: sellerType,
-        display_name: displayName,
-        legal_name: legalName || null,
-        country_code: countryCode,
-        contact_email: contactEmail,
-        website_url: websiteUrl,
-        rights_attestation_at: new Date().toISOString(),
+        owner_user_id: user.id, seller_type: sellerType, display_name: displayName,
+        legal_name: legalName || null, country_code: countryCode, contact_email: contactEmail,
+        website_url: websiteUrl, rights_attestation_at: new Date().toISOString(),
         terms_accepted_at: new Date().toISOString()
       })
     });
@@ -104,7 +110,6 @@ export default async function handler(req, res) {
       return send(res, 409, { error: "A seller application already exists for this account." });
     }
     if (!insertResponse.ok) {
-      // Do not expose Postgres details, policy names, or user-submitted data.
       return send(res, 400, { error: "The application could not be saved. Check whether a seller application already exists." });
     }
     const rows = await insertResponse.json();
