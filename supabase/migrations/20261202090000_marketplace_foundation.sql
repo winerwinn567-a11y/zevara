@@ -109,6 +109,18 @@ create table if not exists app_private.marketplace_admins (
   created_at timestamptz not null default now()
 );
 
+-- Public seller view deliberately exposes only non-sensitive vendor identity fields.
+-- It never exposes legal name, contact email, verification-provider references, or KYC data.
+create or replace view public.marketplace_public_sellers
+with (security_barrier = true)
+as
+select id, display_name, seller_type, country_code
+from public.marketplace_sellers
+where verification_status = 'verified';
+
+revoke all on public.marketplace_public_sellers from public;
+grant select on public.marketplace_public_sellers to anon, authenticated;
+
 create index if not exists marketplace_products_public_idx
   on public.marketplace_products (category, created_at desc)
   where moderation_status = 'approved' and is_active = true;
