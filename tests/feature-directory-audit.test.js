@@ -44,7 +44,8 @@ test("every feature directory destination resolves to a local page", () => {
   const routes = readConst("FEATURE_ROUTES");
   for (const [id, destination] of Object.entries(routes)) {
     const pathname = new URL(destination, "https://benitezh.vercel.app").pathname;
-    const route = pathname.replace(/^\\//, "").replace(/\\/$/, "");
+    const withoutLeadingSlash = pathname.startsWith("/") ? pathname.slice(1) : pathname;
+    const route = withoutLeadingSlash.endsWith("/") ? withoutLeadingSlash.slice(0, -1) : withoutLeadingSlash;
     assert.ok(route, "Feature must have a local destination: " + id);
     assert.ok(fs.existsSync(path.join(root, route, "index.html")), id + " points to missing route " + destination);
   }
