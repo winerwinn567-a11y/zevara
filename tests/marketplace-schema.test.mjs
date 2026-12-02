@@ -13,7 +13,7 @@ test("marketplace schema is additive and leaves articles untouched", () => {
 test("seller verification is server-controlled and product submission is narrowly scoped", () => {
   assert.match(migration, /verification_status text not null default 'pending'/i);
   assert.match(migration, /moderation_status text not null default 'draft'/i);
-  assert.doesNotMatch(migration, /grant update .*marketplace_sellers/is);
+  assert.doesNotMatch(migration, /grant update [^;]*marketplace_sellers/is);
   assert.match(migration, /marketplace_product_submit_own_draft/i);
   assert.ok(migration.includes("moderation_status = 'pending_review'"));
   assert.match(migration, /grant update [(].*moderation_status/is);
