@@ -107,3 +107,14 @@ To avoid a paid Supabase development branch, the repository now runs database in
 - This avoids creating a billable Supabase branch or changing production data.
 
 Validation result: the disposable PostgreSQL integration job completed successfully in GitHub Actions run #11. The migration applied cleanly to the temporary database and the RLS/ownership assertions passed. This test database was created only inside the CI runner and was not connected to production Supabase.
+
+
+## Seller Center preview
+A responsive Seller Center workspace is now included at `marketplace/seller-center.html` and linked from the marketplace preview. It demonstrates:
+- Overview and illustrative listing counts.
+- Product list search and status filtering.
+- A listing-information form requiring a product page, clear description, license, rights attestation, and refund/support policy.
+- Seller profile and verification-state guidance.
+- Seller standards and safety information.
+
+This is intentionally a local-only demo: created listings exist only in page memory and reset on reload. It does not accept seller credentials or identity documents, call the backend, upload files, or submit real products. It is not a live seller dashboard. Live integration remains blocked until the migration is deployed to a safe environment and the authentication, seller-account, and product-draft APIs are exercised end to end.
