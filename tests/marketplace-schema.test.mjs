@@ -14,7 +14,9 @@ test("seller verification and product moderation are server-controlled", () => {
   assert.match(migration, /verification_status text not null default 'pending'/i);
   assert.match(migration, /moderation_status text not null default 'draft'/i);
   assert.doesNotMatch(migration, /grant update .*marketplace_sellers/is);
-  assert.doesNotMatch(migration, /grant update .*moderation_status/is);
+  assert.match(migration, /marketplace_product_submit_own_draft/i);
+  assert.match(migration, /with check \\(\\s*moderation_status = 'pending_review'/i);
+  assert.match(migration, /grant update \\(.*moderation_status/is);
 });
 
 test("seller personal information is not publicly readable", () => {
