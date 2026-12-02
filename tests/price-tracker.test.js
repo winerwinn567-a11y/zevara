@@ -14,15 +14,15 @@ test("rejects negative prices and invalid calendar dates",()=>{
 });
 test("sorts history chronologically and calculates change only for matching product plan currency",()=>{
  const rows=[
- {product:"A",plan:"Pro",price:30,currency:"USD",date:"2026-02-01"},
- {product:"A",plan:"Pro",price:20,currency:"USD",date:"2026-01-01"},
- {product:"A",plan:"Basic",price:10,currency:"USD",date:"2026-01-01"}
+ {product:"A",plan:"Pro",price:30,currency:"USD",date:"2026-02-01",source:"https://vendor.example/pricing"},
+ {product:"A",plan:"Pro",price:20,currency:"USD",date:"2026-01-01",source:"https://vendor.example/pricing"},
+ {product:"A",plan:"Basic",price:10,currency:"USD",date:"2026-01-01",source:"https://vendor.example/pricing"}
  ];
  const r=P.summarizeHistory(rows,"A","Pro","USD");
  assert.equal(r.observations.length,2);assert.equal(r.firstPrice,20);assert.equal(r.latestPrice,30);assert.equal(r.change,10);assert.equal(r.changePercent,50);
 });
 test("does not compare unlike currencies or invent missing history",()=>{
- assert.equal(P.summarizeHistory([{product:"A",plan:"Pro",price:20,currency:"EUR",date:"2026-01-01"}],"A","Pro","USD").observations.length,0);
+ assert.equal(P.summarizeHistory([{product:"A",plan:"Pro",price:20,currency:"EUR",date:"2026-01-01",source:"https://vendor.example/pricing"}],"A","Pro","USD").observations.length,0);
  assert.equal(P.summarizeHistory([],"A","Pro","USD").change,null);
 });
 test("escapes no data and creates deterministic export payload",()=>{
