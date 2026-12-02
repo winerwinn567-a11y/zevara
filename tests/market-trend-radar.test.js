@@ -12,4 +12,6 @@ test("Future Radar exposes dated momentum comparisons with a clear non-forecast 
  assert.ok(page.includes('id="momentum-summary"'));
  assert.match(page,/not a forecast/i);
  assert.match(page,/previous 30-day period/i);
+ const hub=fs.readFileSync(path.join(__dirname,"../features/index.html"),"utf8");
+ assert.match(hub,/\["market-trend-radar","Pricing & Market Intelligence","Future Radar"/);
 });
