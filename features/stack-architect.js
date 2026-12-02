@@ -32,7 +32,7 @@ function architectStack(input,catalog){
  for(const category of categories){
   const candidates=items.filter(t=>String(t.cat||t.category||"").trim()===category&&!used.has(t.slug)&&!existing.has(String(t.slug||"").toLowerCase())&&!existing.has(String(t.name||"").toLowerCase())&&officialUrl(t));
   const ranked=candidates.map(tool=>{
-   const name=words(tool.name),best=words(tool.bestFor),desc=words(tool.desc||tool.description),pros=words(Array.isArray(tool.pros)?tool.pros.join(" "):""),cons=words(Array.isArray(tool.cons)?tool.cons.join(" ")),all=new Set([...name,...best,...desc,...pros]);
+   const name=words(tool.name),best=words(tool.bestFor),desc=words(tool.desc||tool.description),pros=words(Array.isArray(tool.pros)?tool.pros.join(" "):""),cons=words(Array.isArray(tool.cons)?tool.cons.join(" "):""),all=new Set([...name,...best,...desc,...pros]);
    let score=0;const reasons=[];
    for(const term of goalTerms){if(name.includes(term)){score+=6;reasons.push("Product-name match: "+term);}else if(best.includes(term)){score+=5;reasons.push("Best-for match: "+term);}else if(desc.includes(term)){score+=3;reasons.push("Description match: "+term);}else if(pros.includes(term)){score+=2;reasons.push("Listed strength match: "+term);}}
    const priorityMatches=needTerms.filter(term=>all.has(term));if(priorityMatches.length){score+=priorityMatches.length*4;reasons.push("Priority matches: "+priorityMatches.join(", "));}
