@@ -223,6 +223,20 @@ create policy marketplace_license_read_own
     )
   );
 
+create policy marketplace_license_insert_own_draft
+  on public.marketplace_product_licenses for insert to authenticated
+  with check (
+    exists (
+      select 1 from public.marketplace_products p
+      join public.marketplace_sellers s on s.id = p.seller_id
+      where p.id = product_id
+        and p.moderation_status in ('draft','rejected')
+        and p.is_active = false
+        and s.owner_user_id = (select auth.uid())
+        and s.verification_status = 'verified'
+    )
+  );
+
 create policy marketplace_asset_read_own
   on public.marketplace_product_assets for select to authenticated
   using (
@@ -244,9 +258,9 @@ create policy marketplace_report_read_reporter
   on public.marketplace_reports for select to authenticated
   using (reporter_user_id = (select auth.uid()));
 
--- No client-side write policies for licenses, assets, moderation events,
--- verification status, moderation status, or admin membership. Trusted server
--- actions using a narrowly scoped server-side service credential are required.
+-- Sellers may attach license terms to their own draft/rejected products.
+-- No client-side write policies exist for assets, moderation events,
+-- verification status, moderation status, or admin membership.
 
 revoke all on public.marketplace_sellers,
   public.marketplace_products,
@@ -274,6 +288,8 @@ grant update (slug, title, description, product_type, category, price_minor,
 on public.marketplace_products to authenticated;
 
 grant select, insert on public.marketplace_reports to authenticated;
+grant insert (product_id, license_name, permitted_use, restrictions, license_version, license_url)
+on public.marketplace_product_licenses to authenticated;
 grant select on public.marketplace_product_assets to authenticated;
 grant select on public.marketplace_moderation_events to authenticated;
 
