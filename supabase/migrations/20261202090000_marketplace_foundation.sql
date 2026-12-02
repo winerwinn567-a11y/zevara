@@ -141,24 +141,13 @@ create policy marketplace_seller_read_own
   on public.marketplace_sellers for select to authenticated
   using (owner_user_id = (select auth.uid()));
 
-create policy marketplace_seller_read_public_vendor
-  on public.marketplace_sellers for select to anon, authenticated
-  using (
-    verification_status = 'verified'
-    and exists (
-      select 1 from public.marketplace_products p
-      where p.seller_id = marketplace_sellers.id
-        and p.moderation_status = 'approved'
-        and p.is_active = true
-    )
-  );
-
 -- Only verified sellers can create draft products.
 create policy marketplace_product_create_own_draft
   on public.marketplace_products for insert to authenticated
   with check (
     moderation_status = 'draft'
     and is_active = false
+    and rights_attested = true
     and exists (
       select 1 from public.marketplace_sellers s
       where s.id = seller_id
@@ -195,6 +184,7 @@ create policy marketplace_product_update_own_draft
   with check (
     moderation_status in ('draft','rejected')
     and is_active = false
+    and rights_attested = true
     and exists (
       select 1 from public.marketplace_sellers s
       where s.id = seller_id and s.owner_user_id = (select auth.uid())
