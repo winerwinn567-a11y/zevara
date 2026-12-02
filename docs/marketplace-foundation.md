@@ -106,4 +106,4 @@ To avoid a paid Supabase development branch, the repository now runs database in
 - The CI database is ephemeral and is not connected to the production Supabase project.
 - This avoids creating a billable Supabase branch or changing production data.
 
-The PostgreSQL integration job was still initializing its service container when this progress note was written; its final result must be checked before treating database integration tests as passed.
+Validation result: the disposable PostgreSQL 17-compatible integration job completed successfully in GitHub Actions run #11. The migration applied cleanly to the temporary database and the RLS/ownership assertions passed. This test database was created only inside the CI runner and was not connected to production Supabase.
