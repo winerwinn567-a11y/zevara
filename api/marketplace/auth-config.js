@@ -1,0 +1,53 @@
+const STAGE = process.env.MARKETPLACE_STAGE;
+const SUPABASE_URL = process.env.MARKETPLACE_SUPABASE_URL;
+const PUBLISHABLE_KEY = process.env.MARKETPLACE_PUBLISHABLE_KEY;
+
+function send(res, status, body) {
+  res.setHeader("Content-Type", "application/json; charset=utf-8");
+  res.setHeader("Cache-Control", "no-store");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("Referrer-Policy", "no-referrer");
+  return res.status(status).json(body);
+}
+
+function safeStagingUrl(value) {
+  try {
+    const url = new URL(value);
+    const allowedHost = url.hostname === "localhost" || url.hostname === "127.0.0.1" ||
+      url.hostname.endsWith(".supabase.co");
+    const allowedProtocol = url.protocol === "https:" ||
+      ((url.hostname === "localhost" || url.hostname === "127.0.0.1") && url.protocol === "http:");
+    return allowedHost && allowedProtocol && !url.username && !url.password &&
+      !url.search && !url.hash ? url.origin : null;
+  } catch {
+    return null;
+  }
+}
+
+export default function handler(req, res) {
+  if (req.method !== "GET") {
+    res.setHeader("Allow", "GET");
+    return send(res, 405, { error: "Method not allowed." });
+  }
+
+  // Never fall back to the production Supabase environment variables.
+  // Marketplace auth is opt-in and must use dedicated staging credentials.
+  if (STAGE !== "staging" || !SUPABASE_URL || !PUBLISHABLE_KEY) {
+    return send(res, 404, { error: "Marketplace staging authentication is not enabled." });
+  }
+
+  const url = safeStagingUrl(SUPABASE_URL);
+  const looksPublic = PUBLISHABLE_KEY.startsWith("sb_publishable_") ||
+    PUBLISHABLE_KEY.startsWith("eyJ");
+  const looksSecret = PUBLISHABLE_KEY.startsWith("sb_secret_") ||
+    PUBLISHABLE_KEY.startsWith("service_role");
+  if (!url || !looksPublic || looksSecret) {
+    return send(res, 503, { error: "Marketplace staging authentication is misconfigured." });
+  }
+
+  return send(res, 200, {
+    environment: "staging",
+    supabaseUrl: url,
+    publishableKey: PUBLISHABLE_KEY
+  });
+}
