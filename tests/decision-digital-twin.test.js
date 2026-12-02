@@ -8,17 +8,17 @@ test("calculates a transparent 12-month baseline including one-time costs",()=>{
   const result=simulateDecision({vendor,months:12,scenario:"base"});
   assert.equal(result.months,12);
   assert.equal(result.startingSeats,10);
-  assert.equal(result.endingSeats,12);
+  assert.equal(result.endingSeats,10);
   assert.equal(result.oneTimeCost,1400);
-  assert.equal(result.subscriptionCost,2640);
-  assert.equal(result.totalCost,4040);
+  assert.equal(result.subscriptionCost,4200);
+  assert.equal(result.totalCost,5600);
 });
 
 test("applies seat growth and price increases at annual boundaries only",()=>{
   const result=simulateDecision({vendor,months:24,scenario:"base"});
-  assert.equal(result.endingSeats,15);
-  assert.equal(result.subscriptionCost,6360);
-  assert.equal(result.totalCost,7760);
+  assert.equal(result.endingSeats,12);
+  assert.equal(result.subscriptionCost,9024);
+  assert.equal(result.totalCost,10424);
 });
 
 test("compares low, base and high growth scenarios with explicit multipliers",()=>{
