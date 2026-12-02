@@ -96,3 +96,14 @@ Validation:
 - The Supabase migration remains un-applied. No isolated Supabase development branch has been created because it may incur additional compute charges and no cost approval has been provided.
 - Seller application endpoint and catalog endpoint are prepared but are not operational until the migration is applied in an isolated environment and the required account/auth setup is verified.
 - No private file uploads, malware scanning, checkout, payment events, orders, payouts, or digital delivery have been implemented yet.
+
+
+## Free development and verification path
+To avoid a paid Supabase development branch, the repository now runs database integration checks against a disposable PostgreSQL 17 service inside GitHub Actions:
+- The CI job creates a temporary PostgreSQL database and minimal Supabase Auth-compatible test primitives.
+- It applies the marketplace migration only to that disposable CI database.
+- It checks public catalog visibility, seller privacy, seller verification privileges, moderation privileges, and verified/unverified seller product creation.
+- The CI database is ephemeral and is not connected to the production Supabase project.
+- This avoids creating a billable Supabase branch or changing production data.
+
+The PostgreSQL integration job was still initializing its service container when this progress note was written; its final result must be checked before treating database integration tests as passed.
