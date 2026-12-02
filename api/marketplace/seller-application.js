@@ -36,7 +36,7 @@ export default async function handler(req, res) {
   }
 
   const authorization = req.headers.authorization;
-  if (typeof authorization !== "string" || !/^Bearer\s+\\S+$/i.test(authorization)) {
+  if (typeof authorization !== "string" || !/^Bearer\s+\S+$/i.test(authorization)) {
     return send(res, 401, { error: "Sign in is required to access seller applications." });
   }
 
