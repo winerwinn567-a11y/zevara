@@ -6,7 +6,7 @@ on:
       - "marketplace/**"
       - "api/marketplace/**"
       - "supabase/migrations/*marketplace*"
-      - "tests/marketplace*.test.mjs"
+      - "tests/marketplace*"
       - ".github/workflows/marketplace-contract-tests.yml"
   push:
     branches:
@@ -33,3 +33,55 @@ jobs:
           node-version: "22"
       - name: Run marketplace contract tests
         run: node --test tests/marketplace*.test.mjs
+
+  postgres-rls-integration:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: marketplace_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d marketplace_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - name: Prepare Supabase Auth test primitives
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql -h localhost -U postgres -d marketplace_test -v ON_ERROR_STOP=1 <<'SQL'
+          create role anon nologin;
+          create role authenticated nologin;
+          create schema auth;
+          create table auth.users (id uuid primary key);
+          create or replace function auth.uid()
+          returns uuid language sql stable
+          as $ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $;
+          create or replace function auth.role()
+          returns text language sql stable
+          as $ select nullif(current_setting('request.jwt.claim.role', true), '') $;
+          grant usage on schema auth to anon, authenticated;
+          grant execute on function auth.uid() to anon, authenticated;
+          grant execute on function auth.role() to anon, authenticated;
+          SQL
+      - name: Apply marketplace migration to disposable PostgreSQL
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql -h localhost -U postgres -d marketplace_test -v ON_ERROR_STOP=1 \
+            -f supabase/migrations/20261202090000_marketplace_foundation.sql
+      - name: Verify RLS and ownership boundaries
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql -h localhost -U postgres -d marketplace_test -v ON_ERROR_STOP=1 \
+            -f tests/marketplace-postgres.integration.sql
