@@ -41,6 +41,8 @@ function buildNegotiationBrief(input){
  const utilization=Math.round((seats-unused)/seats*10000)/100;
  const periodLabel=billingPeriod==="annual"?"annual":"annualized";
  const priceLabel=value=>money(value,currency);
+ const targetAboveWalkAway=opening>walkAway;
+ const targetGuidance=targetAboveWalkAway?"Your opening target is above your walk-away ceiling. Increase the requested reduction or raise your maximum acceptable increase before using this negotiation range.":"Your opening target is within your stated walk-away ceiling.";
  const seatNote=unused?("We currently have "+unused+" unused seats out of "+seats+". Please explain whether the renewal can be adjusted to our active-seat requirement or whether seats can be reduced before renewal."):"We have reviewed our seat allocation and currently report no unused seats.";
  const emailDraft="Subject: "+vendor+(plan?" "+plan:"")+" — renewal pricing discussion\n\nHello "+vendor+" team,\n\nWe are reviewing our upcoming renewal dated "+renewalDate+". Our current annual spend is "+priceLabel(current)+", while the quoted renewal is "+priceLabel(quoted)+", a change of "+priceLabel(increaseAmount)+" ("+increasePercent+"%).\n\n"+seatNote+"\n\nTo continue with the renewal, we would like to discuss an annual price of "+priceLabel(opening)+". Please share the available options, including any term, seat-count, or plan adjustments, and confirm all fees and conditions in writing.\n\nWe are also reviewing alternatives, so a clear and competitive proposal will help us make a timely decision.\n\nThank you,\n[Your name]";
  const negotiationPoints=[
@@ -55,7 +57,8 @@ function buildNegotiationBrief(input){
   vendor,plan,currency,billingPeriod,renewalDate,
   spend:{currentAnnualSpend:current,quotedAnnualSpend:quoted},
   increase:{amount:increaseAmount,percent:increasePercent,direction:increaseAmount>0?"increase":increaseAmount<0?"decrease":"no change"},
-  targets:{openingAnnualPrice:opening,walkAwayAnnualPrice:walkAway,requestedReductionPercent:reduction,maximumAcceptableIncreasePercent:maxIncrease},
+  targets:{openingAnnualPrice:opening,walkAwayAnnualPrice:walkAway,requestedReductionPercent:reduction,maximumAcceptableIncreasePercent:maxIncrease,targetAboveWalkAway},
+  targetGuidance,
   potentialAnnualSavingsVsQuote:savings,
   seatOptimization:{totalSeats:seats,unusedSeats:unused,activeSeats:seats-unused,utilizationPercent:utilization},
   alternatives,evidence:{links:evidenceUrls,status:evidenceUrls.length?"user-supplied links; not independently verified":"no evidence links supplied"},
