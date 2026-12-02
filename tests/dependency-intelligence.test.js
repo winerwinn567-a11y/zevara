@@ -26,7 +26,8 @@ test("reports direct dependents and a transparent blast-radius score",()=>{
   const graph=normalizeGraph({nodes:[{id:"core",name:"Core",criticality:5},{id:"a",name:"A",criticality:2},{id:"b",name:"B",criticality:3}],edges:[{from:"a",to:"core"},{from:"b",to:"core"}]});
   const result=analyzeOutage(graph,"core");
   assert.equal(result.directDependents,2);
-  assert.equal(result.blastRadiusScore,92);\n  assert.match(result.scoreMethod,/36 points per direct dependent/);
+  assert.equal(result.blastRadiusScore,92);
+  assert.match(result.scoreMethod,/36 points per direct dependent/);
   assert.equal(result.riskBand,"critical");
 });
 
