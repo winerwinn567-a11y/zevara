@@ -307,7 +307,7 @@ grant insert (seller_id, slug, title, description, product_type, category, offic
 on public.marketplace_products to authenticated;
 
 grant update (slug, title, description, product_type, category, official_website_url, price_minor,
-  currency, license_summary, delivery_method, support_contact, refund_policy, rights_attested)
+  currency, license_summary, delivery_method, support_contact, refund_policy, rights_attested, moderation_status)
 on public.marketplace_products to authenticated;
 
 grant select, insert on public.marketplace_reports to authenticated;
