@@ -81,7 +81,7 @@ test("live catalog renders official-site links safely and rejects non-HTTPS dest
         }]
       })
     });
-    const scripts = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/gi)];
+    const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/gi)];
     new Function("document", "fetch", scripts[scripts.length - 1][1])(document, fetch);
     await new Promise(resolve => setImmediate(resolve));
     return elements;
