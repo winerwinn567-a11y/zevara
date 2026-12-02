@@ -15,6 +15,8 @@ test("calculates renewal increase, target, walk-away ceiling, and seat leverage"
  assert.equal(r.increase.percent,25);
  assert.equal(r.targets.openingAnnualPrice,13500);
  assert.equal(r.targets.walkAwayAnnualPrice,12600);
+ assert.equal(r.targets.targetAboveWalkAway,true);
+ assert.match(r.targetGuidance,/above your walk-away ceiling/i);
  assert.equal(r.potentialAnnualSavingsVsQuote,1500);
  assert.equal(r.seatOptimization.unusedSeats,3);
  assert.equal(r.seatOptimization.utilizationPercent,85);
