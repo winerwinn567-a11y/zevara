@@ -5,7 +5,7 @@ const CAPABILITY_PATHS = [
   "zero-lock-in-migration/", "evidence-graph/", "negotiation-intelligence/",
   "intelligence-score/", "market-trend-radar/", "ai-search/", "conversational-discovery/",
   "matcher/", "compare/", "cost-calculator/", "alternatives/", "saved-stacks/",
-  "stack-architect/", "vendor-profile/", "feature-gap-analysis/", "decision-tools/",
+  "stack-architect/", "feature-gap-analysis/", "decision-tools/",
   "integration-map/", "source-verification/", "price-tracker/", "security-insights/",
   "review-integrity/", "review-moderation/", "renewal-planner/", "vendor-change-log/"
 ];
