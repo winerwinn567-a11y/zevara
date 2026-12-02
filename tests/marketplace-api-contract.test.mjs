@@ -40,6 +40,7 @@ test("catalog does not expose digital asset storage keys or private asset record
 test("seller listings require an official website and remain drafts until moderation", async () => {
   const sellerProducts = await readFile(new URL("../api/marketplace/seller-products.js", import.meta.url), "utf8");
   assert.match(sellerProducts, /official_website_url/);
+  assert.match(productsApi, /official_website_url/);
   assert.match(sellerProducts, /moderation_status: "draft"/);
   assert.match(sellerProducts, /is_active: false/);
   assert.match(sellerProducts, /verification_status/);
