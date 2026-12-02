@@ -7,9 +7,9 @@ const catalog=[
  {name:"EnterpriseCRM",slug:"enterprisecrm",cat:"CRM",bestFor:"CRM for enterprise teams",desc:"Sales customer management",pros:["Advanced automation"],cons:[],price:40,officialWebsiteUrl:"https://enterprisecrm.example/"}
 ];
 test("exposes a transparent match-points breakdown without presenting it as verified accuracy",()=>{
- const result=architectStack({goal:"sales automation",categories:["CRM"],teamSize:5,priorities:"automation",concerns:"reporting"},catalog);
+ const result=architectStack({goal:"small sales automation",categories:["CRM"],teamSize:5,priorities:"automation",concerns:"reporting"},catalog);
  const rec=result.recommendations[0];
- assert.equal(rec.matchBreakdown.goalPoints,5);
+ assert.equal(rec.matchBreakdown.goalPoints,10);
  assert.equal(rec.matchBreakdown.priorityPoints,4);
  assert.equal(rec.matchBreakdown.concernPenalty,3);
  assert.equal(rec.matchBreakdown.teamContextPoints,2);
