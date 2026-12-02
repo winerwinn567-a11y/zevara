@@ -4075,7 +4075,7 @@ document.addEventListener('DOMContentLoaded', function(){
   function link(u,txt){return (u&&/^https?:/.test(u))?'<a href="'+esc(u)+'" target="_blank" rel="nofollow noopener noreferrer" style="color:#7c3aed;text-decoration:none;font-weight:600;">'+txt+'</a>':'';}
   function card(t){
     var aff=!!t.affiliate, col=COLORS[t.name.charCodeAt(0)%COLORS.length];
-    var price=t.verificationStatus==='needs_review'||t.price==null?'Pricing not verified':(t.priceFree?(t.price>0?'Legacy free tier – from 
+    var price='Pricing not verified';
     var li=function(a){return (a||[]).slice(0,2).map(function(x){return '<div style="font-size:12px;color:#4b5563;">• '+esc(x)+'</div>';}).join('');};
     var src=[link(t.g2Link,'G2'),link(t.capterraLink,'Capterra'),link(t.pricingLink,'Pricing')].filter(Boolean).join(' · ');
     var officialUrl=[t.officialWebsiteUrl,t.officialUrl,t.websiteUrl].filter(function(u){return typeof u==='string'&&/^https:\/\/[^\s"'<>]+$/i.test(u)&&u!==t.affiliateUrl&&u!==t.pricingLink&&u!==t.featuresLink;})[0];
