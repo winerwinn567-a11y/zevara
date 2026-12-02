@@ -1,0 +1,37 @@
+(function(root){"use strict";
+const SOURCE_TYPES=["official","independent","research","news","user-generated","other"];
+const RELATIONS=["supports","contradicts","context"];
+const CLAIM_STATUSES=["not-reviewed","manually-supported","manually-contradicted","insufficient-evidence","opinion"];
+function date(value,label){const s=String(value||"").trim();if(!s)return"";if(!/^\d{4}-\d{2}-\d{2}$/.test(s))throw new Error(label+" must use YYYY-MM-DD.");const d=new Date(s+"T00:00:00Z");if(Number.isNaN(d.getTime())||d.toISOString().slice(0,10)!==s)throw new Error(label+" must be a valid date.");return s;}
+function https(value,label){let u;try{u=new URL(String(value||""));}catch(_){throw new Error(label+" must be a valid HTTPS URL.");}if(u.protocol!=="https:"||!u.hostname)throw new Error(label+" must use HTTPS.");return u.href;}
+function buildEvidenceGraph(input,options){
+ const x=input||{},o=options||{},claimsIn=x.claims||[],sourcesIn=x.sources||[],linksIn=x.links||[];
+ if(!Array.isArray(claimsIn)||claimsIn.length>100)throw new Error("Add up to 100 claims.");
+ if(!Array.isArray(sourcesIn)||sourcesIn.length>200)throw new Error("Add up to 200 sources.");
+ if(!Array.isArray(linksIn)||linksIn.length>500)throw new Error("Add up to 500 evidence links.");
+ const today=date(o.today||new Date().toISOString().slice(0,10),"Today");
+ const staleAfterDays=Number(o.staleAfterDays??180);if(!Number.isInteger(staleAfterDays)||staleAfterDays<1||staleAfterDays>3650)throw new Error("Stale-source window must be 1–3,650 days.");
+ const ids=new Set();
+ const claims=claimsIn.map(c=>{const id=String(c&&c.id||"").trim(),text=String(c&&c.text||"").trim(),status=String(c&&c.status||"not-reviewed");if(!id)throw new Error("Every claim needs a claim ID.");if(ids.has(id))throw new Error("Node IDs must be unique.");ids.add(id);if(!text||text.length>2000)throw new Error("Claim text is required and must be 2,000 characters or fewer.");if(!CLAIM_STATUSES.includes(status))throw new Error("Choose a valid manual claim review status.");return{id,text,subject:String(c.subject||"").trim().slice(0,160),status,verified:false,truthScore:null};});
+ const claimIds=new Set(claims.map(c=>c.id));
+ const sources=sourcesIn.map(s=>{const id=String(s&&s.id||"").trim(),title=String(s&&s.title||"").trim(),type=String(s&&s.type||"other");if(!id)throw new Error("Every source needs a source ID.");if(ids.has(id))throw new Error("Node IDs must be unique.");ids.add(id);if(!title||title.length>200)throw new Error("Source title is required and must be 200 characters or fewer.");if(!SOURCE_TYPES.includes(type))throw new Error("Choose a valid source type.");return{id,title,url:https(s.url,"Source URL"),type,publishedAt:date(s.publishedAt,"Publication date"),checkedAt:date(s.checkedAt,"Checked date")};});
+ const sourceIds=new Set(sources.map(s=>s.id)),edges=[],edgeKeys=new Set();
+ linksIn.forEach(l=>{const claimId=String(l&&l.claimId||""),sourceId=String(l&&l.sourceId||""),relation=String(l&&l.relation||"");if(!claimIds.has(claimId))throw new Error("Linked claim does not exist.");if(!sourceIds.has(sourceId))throw new Error("Linked source does not exist.");if(!RELATIONS.includes(relation))throw new Error("Choose a valid evidence relation.");const key=claimId+"|"+sourceId+"|"+relation;if(edgeKeys.has(key))throw new Error("Duplicate evidence links are not allowed.");edgeKeys.add(key);edges.push({claimId,sourceId,relation,note:String(l.note||"").trim().slice(0,1000)});});
+ const sourceById=new Map(sources.map(s=>[s.id,s])),claimById=new Map(claims.map(c=>[c.id,c]));
+ const evidenceByClaim=new Map(claims.map(c=>[c.id,[]])),linkedSources=new Set();
+ edges.forEach(e=>{evidenceByClaim.get(e.claimId).push({...sourceById.get(e.sourceId),relation:e.relation,note:e.note});linkedSources.add(e.sourceId);});
+ const enrichedClaims=claims.map(c=>({...c,evidence:evidenceByClaim.get(c.id)}));
+ const todayMs=Date.parse(today+"T00:00:00Z"),staleSources=sources.filter(s=>{if(!s.checkedAt)return true;return (todayMs-Date.parse(s.checkedAt+"T00:00:00Z"))/86400000>staleAfterDays;});
+ const staleIds=new Set(staleSources.map(s=>s.id));
+ const conflictClaims=enrichedClaims.filter(c=>c.evidence.some(e=>e.relation==="supports")&&c.evidence.some(e=>e.relation==="contradicts"));
+ const orphanClaims=enrichedClaims.filter(c=>c.evidence.length===0);
+ const alerts=[];
+ orphanClaims.forEach(c=>alerts.push({code:"orphan-claim",severity:"high",nodeId:c.id,title:"Claim has no linked source",detail:"Attach one or more sources and state whether each supports, contradicts, or contextualizes the claim."}));
+ conflictClaims.forEach(c=>alerts.push({code:"conflicting-evidence",severity:"high",nodeId:c.id,title:"Conflicting evidence is linked",detail:"Review the competing passages, dates, plan scope, region, and definitions before reaching an editorial conclusion."}));
+ staleSources.forEach(s=>alerts.push({code:"stale-source",severity:"medium",nodeId:s.id,title:"Source check is missing or stale",detail:"Reopen the source and record a current review date. A publication date is not a substitute for a checked date."}));
+ sources.filter(s=>!linkedSources.has(s.id)).forEach(s=>alerts.push({code:"unused-source",severity:"low",nodeId:s.id,title:"Source is not linked to a claim",detail:"Connect this source to a relevant claim or remove it from the graph."}));
+ enrichedClaims.filter(c=>c.status==="not-reviewed"&&c.evidence.length>0).forEach(c=>alerts.push({code:"manual-review-needed",severity:"medium",nodeId:c.id,title:"Claim has sources but no manual review",detail:"Read the cited passages and record a manual review decision; source presence alone does not support a claim."}));
+ return {claims:enrichedClaims,sources,links:edges,alerts,metrics:{claims:claims.length,sources:sources.length,links:edges.length,linkedClaims:claims.length-orphanClaims.length,orphanClaims:orphanClaims.length,unusedSources:sources.length-linkedSources.size,conflicts:conflictClaims.length,staleSources:staleSources.length,claimsNeedingReview:enrichedClaims.filter(c=>c.status==="not-reviewed").length},methodology:"This graph organizes user-entered claims, source links, and manual relationships. It does not fetch pages, authenticate sources, determine whether a claim is true, or calculate a truth/confidence score. 'Supports' and 'contradicts' are editorial annotations that require human review. Recheck time-sensitive claims against current, directly relevant sources."};
+}
+const api={SOURCE_TYPES,RELATIONS,CLAIM_STATUSES,buildEvidenceGraph};if(typeof module!=="undefined"&&module.exports)module.exports=api;root.BENITEZHEvidenceGraph=api;
+})(typeof globalThis!=="undefined"?globalThis:this);
