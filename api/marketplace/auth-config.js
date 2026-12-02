@@ -38,8 +38,15 @@ export default function handler(req, res) {
   }
 
   const url = safeStagingUrl(SUPABASE_URL);
-  const looksPublic = PUBLISHABLE_KEY.startsWith("sb_publishable_") ||
-    PUBLISHABLE_KEY.startsWith("eyJ");
+  let looksPublic = PUBLISHABLE_KEY.startsWith("sb_publishable_");
+  if (PUBLISHABLE_KEY.startsWith("eyJ")) {
+    try {
+      const claims = JSON.parse(Buffer.from(PUBLISHABLE_KEY.split(".")[1], "base64url").toString("utf8"));
+      looksPublic = claims.role === "anon";
+    } catch {
+      looksPublic = false;
+    }
+  }
   const looksSecret = PUBLISHABLE_KEY.startsWith("sb_secret_") ||
     PUBLISHABLE_KEY.startsWith("service_role");
   const productionOrigin = safeStagingUrl(PRODUCTION_URL);
