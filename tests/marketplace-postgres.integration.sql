@@ -25,7 +25,7 @@ values
    true,'approved',true),
   ('30000000-0000-4000-8000-000000000002','20000000-0000-4000-8000-000000000001',
    'draft-item','Draft item','A draft digital item for marketplace integration testing.',
-   'template','business',1000,'USD','Personal commercial license for this example item.',
+   'template','business','https://seller.example.test/draft-item',1000,'USD','Personal commercial license for this example item.',
    'secure_download','support@example.test','Refunds handled under the published policy for this test item.',
    true,'draft',false)
 on conflict do nothing;
@@ -51,7 +51,7 @@ begin
 end $$;
 reset role;
 
--- Authenticated users cannot change seller verification or product moderation.
+-- Authenticated users cannot change seller verification; product moderation is limited to submission.
 do $$
 begin
   if has_column_privilege('authenticated','public.marketplace_sellers','verification_status','UPDATE') then
@@ -104,12 +104,12 @@ do $$
 begin
   begin
     insert into public.marketplace_products
-      (seller_id, slug, title, description, product_type, category, price_minor, currency,
+      (seller_id, slug, title, description, product_type, category, official_website_url, price_minor, currency,
        license_summary, delivery_method, support_contact, refund_policy, rights_attested)
     values
       ('20000000-0000-4000-8000-000000000002','unverified-draft','Unverified draft',
        'An unverified seller must not be able to create a marketplace product.',
-       'template','business',0,'USD','Personal use license terms for the draft item.',
+       'template','business','https://pending.example.test/product',0,'USD','Personal use license terms for the draft item.',
        'vendor_external','help@example.test','Refund policy details for this draft test item.',true);
     raise exception 'Unverified seller unexpectedly created a product';
   exception when insufficient_privilege or check_violation then
