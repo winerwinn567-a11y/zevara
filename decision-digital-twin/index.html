@@ -106,15 +106,15 @@ const hostRisk=$("risk-table");
 function renderRisks(){
  const rows=[...hostRisk.querySelectorAll(".risk-row")];
  const named=rows.filter(row=>row.querySelector('[data-risk="name"]').value.trim());
- if(!named.length){$("gross-exposure").textContent=money(0);$("residual-exposure").textContent=money(0);$("risk-status").textContent="Add a failure scenario and enter your assumptions. No probabilities or risk data are supplied by BENITEZH.";hostRisk.innerHTML='<tr><td colspan="6">Add a failure scenario to begin.</td></tr>';return;}
+ if(!named.length){$("gross-exposure").textContent=money(0);$("residual-exposure").textContent=money(0);$("risk-status").textContent="Add a failure scenario and enter your assumptions. No probabilities or risk data are supplied by BENITEZH.";if(!rows.length)hostRisk.innerHTML='<tr><td colspan="6">Add a failure scenario to begin.</td></tr>';return;}
  try{
-  const scenarios=named.map((row,index)=>{const item={id:"risk-"+(index+1)};row.querySelectorAll("[data-risk]").forEach(input=>item[input.dataset.risk]=input.value);return item;});
+  const scenarios=named.map((row,index)=>{const item={id:"risk-"+(index+1)};row.querySelectorAll("[data-risk]").forEach(input=>{if(input.dataset.risk!=="name"&&input.value==="")throw new Error("Complete likelihood, impact cost and mitigation effectiveness for each named scenario.");item[input.dataset.risk]=input.value;});return item;});
   const result=api.simulateFailureScenarios({scenarios});
   const byId=new Map(result.scenarios.map(item=>[item.id,item]));
   named.forEach((row,index)=>{const item=byId.get("risk-"+(index+1));row.querySelector(".risk-exposure").textContent=money(item.residualExposure);});
   $("gross-exposure").textContent=money(result.totalGrossExposure);$("residual-exposure").textContent=money(result.totalResidualExposure);
   $("risk-status").textContent=result.methodology;
- }catch(error){$("risk-status").textContent=error.message;}
+ }catch(error){$("gross-exposure").textContent="—";$("residual-exposure").textContent="—";named.forEach(row=>row.querySelector(".risk-exposure").textContent="—");$("risk-status").textContent=error.message;}
 }
 $("add").addEventListener("click",()=>{if(host.querySelectorAll(".candidate").length>=8){$("status").textContent="You can compare up to eight vendors at a time.";return;}addVendor();});
 $("months").addEventListener("change",render);$("scenario").addEventListener("change",render);
