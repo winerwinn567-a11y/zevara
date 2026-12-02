@@ -80,3 +80,19 @@ Before creating marketplace tables or enabling auth/storage:
 4. Define exact RLS ownership policies and storage bucket policies; never authorize seller/admin roles from user-editable metadata.
 5. Select a marketplace-capable payment provider and confirm its supported countries, seller onboarding, payout, tax, refund, and dispute model.
 6. Run migration tests, Supabase security advisors, authorization tests, and end-to-end sandbox payment tests before production approval.
+
+
+## Implementation progress — Phase 1
+Created on `feature/marketplace-foundation`:
+- `marketplace/index.html`: responsive public preview, category filters, and search. Clearly states that no live offers, seller registration, purchases, or payments are available.
+- `supabase/migrations/20261202090000_marketplace_foundation.sql`: additive schema for seller applications, products, license metadata, private asset metadata, reports, moderation events, and a restricted admin membership table. Includes RLS and a public seller view that exposes only non-sensitive vendor fields.
+- `api/marketplace/seller-application.js`: authenticates the caller against Supabase Auth and inserts using the caller's JWT, not the service-role key.
+- `api/marketplace/products.js`: public catalog endpoint restricted to approved and active products and verified public seller data.
+- Contract tests and a GitHub Actions workflow for the marketplace preview, schema, and API security boundaries.
+
+Validation:
+- GitHub Actions Marketplace contract tests passed on 2026-12-02.
+- Existing BENITEZH regression workflows were still running at the time of this update.
+- The Supabase migration remains un-applied. No isolated Supabase development branch has been created because it may incur additional compute charges and no cost approval has been provided.
+- Seller application endpoint and catalog endpoint are prepared but are not operational until the migration is applied in an isolated environment and the required account/auth setup is verified.
+- No private file uploads, malware scanning, checkout, payment events, orders, payouts, or digital delivery have been implemented yet.
