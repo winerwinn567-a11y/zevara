@@ -27,12 +27,12 @@
   });
   evaluated.sort((a,b)=>(a.missingFeatures.length-b.missingFeatures.length)||(Number(b.withinBudget)-Number(a.withinBudget))||(a.monthly-b.monthly));
   const recommended=evaluated.find(p=>p.missingFeatures.length===0&&p.withinBudget)||null;
-  return {recommended,plans:evaluated,required,budget,note:recommended?"Selected from the plan details you entered: it covers all listed requirements and is within budget.":"No entered plan covers every requirement within budget. Review the trade-offs below; no vendor plan data was independently verified."};
+  return {recommended,plans:evaluated,required,budget,missingFeatures:recommended?recommended.missingFeatures:required,note:recommended?"Selected from the plan details you entered: it covers all listed requirements and is within budget.":"No entered plan covers every requirement within budget. Review the trade-offs below; no vendor plan data was independently verified."};
  }
  function buildWorkflow(steps){
   const clean=(Array.isArray(steps)?steps:[]).map(x=>String(x||"").trim()).filter(Boolean);
   if(!clean.length)throw new Error("Add at least one workflow step.");
-  return {steps:clean.map((step,index)=>({number:index+1,label:step,capabilityPrompt:"What software capability is needed for this step?",ownerPrompt:"Who is responsible for this step?"})),note:"Workflow outline generated from your inputs. It does not imply that specific vendors or integrations have been verified."};
+  return {steps:clean,stepDetails:clean.map((step,index)=>({number:index+1,label:step,capabilityPrompt:"What software capability is needed for this step?",ownerPrompt:"Who is responsible for this step?"})),note:"Workflow outline generated from your inputs. It does not imply that specific vendors or integrations have been verified."};
  }
  function createDecisionReport(input){
   input=input||{};
