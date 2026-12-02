@@ -100,7 +100,7 @@ export default async function handler(req, res) {
       const rows = await response.json();
       if (!response.ok) return sendJson(res, response.status, { error: "Could not load published articles." });
       const clearedStatuses = new Set(["original", "licensed", "vendor-permitted", "public-domain"]);
-      return sendJson(res, 200, { articles: Array.isArray(rows) ? rows.map((row) => { const imageCleared = clearedStatuses.has(row?.image_rights_status) && Boolean(safeHttpsUrl(row?.image_url)); return { ...row, image_url: imageCleared ? safeHttpsUrl(row.image_url) : (SITE_URL + "/api/article-cover?slug=" + encodeURIComponent(row.slug)), image_alt: imageCleared ? (row.image_alt || row.title) : ("Original Zevara cover illustration for " + row.title) }; }) : [] });
+      return sendJson(res, 200, { articles: Array.isArray(rows) ? rows.map((row) => { const imageCleared = clearedStatuses.has(row?.image_rights_status) && Boolean(safeHttpsUrl(row?.image_url)); return { ...row, image_url: imageCleared ? safeHttpsUrl(row.image_url) : (SITE_URL + "/api/article-cover?slug=" + encodeURIComponent(row.slug)), image_alt: imageCleared ? (row.image_alt || row.title) : ("Original BENITEZH cover illustration for " + row.title) }; }) : [] });
     } catch {
       return sendJson(res, 502, { error: "Article storage is temporarily unavailable." });
     }
