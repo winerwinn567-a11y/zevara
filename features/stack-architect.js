@@ -33,27 +33,27 @@ function architectStack(input,catalog){
   const candidates=items.filter(t=>String(t.cat||t.category||"").trim()===category&&!used.has(t.slug)&&!existing.has(String(t.slug||"").toLowerCase())&&!existing.has(String(t.name||"").toLowerCase())&&officialUrl(t));
   const ranked=candidates.map(tool=>{
    const name=words(tool.name),best=words(tool.bestFor),desc=words(tool.desc||tool.description),pros=words(Array.isArray(tool.pros)?tool.pros.join(" "):""),cons=words(Array.isArray(tool.cons)?tool.cons.join(" "):""),all=new Set([...name,...best,...desc,...pros]);
-   let score=0;const reasons=[];
-   for(const term of goalTerms){if(name.includes(term)){score+=6;reasons.push("Product-name match: "+term);}else if(best.includes(term)){score+=5;reasons.push("Best-for match: "+term);}else if(desc.includes(term)){score+=3;reasons.push("Description match: "+term);}else if(pros.includes(term)){score+=2;reasons.push("Listed strength match: "+term);}}
-   const priorityMatches=needTerms.filter(term=>all.has(term));if(priorityMatches.length){score+=priorityMatches.length*4;reasons.push("Priority matches: "+priorityMatches.join(", "));}
-   const concernMatches=avoidTerms.filter(term=>cons.includes(term));if(concernMatches.length){score-=concernMatches.length*3;reasons.push("Potential trade-offs to review: "+concernMatches.join(", "));}
-   if(teamSize!==null){const sizeHints=teamSize<=10?["small","smb","startup","solo"]:teamSize<=50?["growing","mid-sized","medium"]:["enterprise","large","global"];const sizeMatches=sizeHints.filter(term=>best.includes(term));if(sizeMatches.length){score+=2;reasons.push("Team-size context: "+sizeMatches.join(", "));}}
+   let score=0,goalPoints=0,priorityPoints=0,concernPenalty=0,teamContextPoints=0;const reasons=[];
+   for(const term of goalTerms){if(name.includes(term)){score+=6;goalPoints+=6;reasons.push("Product-name match: "+term);}else if(best.includes(term)){score+=5;goalPoints+=5;reasons.push("Best-for match: "+term);}else if(desc.includes(term)){score+=3;goalPoints+=3;reasons.push("Description match: "+term);}else if(pros.includes(term)){score+=2;goalPoints+=2;reasons.push("Listed strength match: "+term);}}
+   const priorityMatches=needTerms.filter(term=>all.has(term));if(priorityMatches.length){score+=priorityMatches.length*4;priorityPoints+=priorityMatches.length*4;reasons.push("Priority matches: "+priorityMatches.join(", "));}
+   const concernMatches=avoidTerms.filter(term=>cons.includes(term));if(concernMatches.length){score-=concernMatches.length*3;concernPenalty+=concernMatches.length*3;reasons.push("Potential trade-offs to review: "+concernMatches.join(", "));}
+   if(teamSize!==null){const sizeHints=teamSize<=10?["small","smb","startup","solo"]:teamSize<=50?["growing","mid-sized","medium"]:["enterprise","large","global"];const sizeMatches=sizeHints.filter(term=>best.includes(term));if(sizeMatches.length){score+=2;teamContextPoints+=2;reasons.push("Team-size context: "+sizeMatches.join(", "));}}
    const price=priceOf(tool);
    if(!reasons.length)reasons.push("Category match only; the catalog contains limited evidence for your stated goal.");
    const evidenceFields=[Boolean(tool.bestFor),Boolean(tool.desc||tool.description),Array.isArray(tool.pros)&&tool.pros.length>0,Array.isArray(tool.cons)&&tool.cons.length>0];
    const evidenceCoverage=evidenceFields.filter(Boolean).length;
-   return {tool,score,price,reasons,evidenceCoverage,officialWebsiteUrl:officialUrl(tool),priceStatus:price===null?"unknown":(tool.priceVerificationStatus||"unverified")};
+   return {tool,score,price,reasons,evidenceCoverage,matchBreakdown:{goalPoints,priorityPoints,concernPenalty,teamContextPoints,totalPoints:score},officialWebsiteUrl:officialUrl(tool),priceStatus:price===null?"unknown":(tool.priceVerificationStatus||"unverified")};
   });
   ranked.sort((a,b)=>mode==="lowest-cost"&&a.price!==null&&b.price!==null?a.price-b.price||b.score-a.score:mode==="lowest-cost"&&a.price!==null?-1:mode==="lowest-cost"&&b.price!==null?1:b.score-a.score||String(a.tool.name).localeCompare(String(b.tool.name)));
   const best=ranked[0];
   if(!best){unfilledCategories.push(category);continue;}
   used.add(best.tool.slug);
-  recommendations.push({category,tool:best.tool,score:best.score,reasons:best.reasons,evidenceCoverage:best.evidenceCoverage,officialWebsiteUrl:best.officialWebsiteUrl,listedMonthlyPrice:best.price,priceStatus:best.priceStatus,verificationStatus:best.tool.verificationStatus||"not-stated"});
+  recommendations.push({category,tool:best.tool,score:best.score,matchBreakdown:best.matchBreakdown,reasons:best.reasons,evidenceCoverage:best.evidenceCoverage,officialWebsiteUrl:best.officialWebsiteUrl,listedMonthlyPrice:best.price,priceStatus:best.priceStatus,verificationStatus:best.tool.verificationStatus||"not-stated"});
  }
  const unknownPriceCount=recommendations.filter(r=>r.listedMonthlyPrice===null).length;
  const estimatedListedMonthlyTotal=unknownPriceCount||recommendations.length===0?null:recommendations.reduce((sum,r)=>sum+r.listedMonthlyPrice,0);
  const budgetStatus=budget===null?"not-set":unknownPriceCount||recommendations.length===0?"cannot-confirm":estimatedListedMonthlyTotal>budget?"over-budget":"within-budget";
- return {goal,categories,teamSize,budget,mode,recommendations,unfilledCategories,excludedExistingTools,unknownPriceCount,estimatedListedMonthlyTotal,budgetStatus,methodology:"One catalog-listed product is selected per requested category. Matching uses product name, best-for text, description, listed strengths, and user priorities; stated concerns reduce the score. Lowest-cost mode ranks products with known listed prices first, but prices may be unverified. Only HTTPS official-site fields are linked. Missing information is not treated as proof of a missing capability, and no integration compatibility is inferred."};
+ return {goal,categories,teamSize,budget,mode,recommendations,unfilledCategories,excludedExistingTools,unknownPriceCount,estimatedListedMonthlyTotal,budgetStatus,methodology:"One catalog-listed product is selected per requested category. Match points are a transparent text-matching heuristic, not a probability or verified accuracy score. Matching uses product name, best-for text, description, listed strengths, and user priorities; stated concerns reduce the score. Lowest-cost mode ranks products with known listed prices first, but prices may be unverified. Only HTTPS official-site fields are linked. Missing information is not treated as proof of a missing capability, and no integration compatibility is inferred."};
 }
 const api={architectStack,officialUrl,priceOf,words};
 if(typeof module!=="undefined"&&module.exports)module.exports=api;
