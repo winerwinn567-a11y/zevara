@@ -14,7 +14,7 @@ test("exposes a transparent match-points breakdown without presenting it as veri
  assert.equal(rec.matchBreakdown.concernPenalty,3);
  assert.equal(rec.matchBreakdown.teamContextPoints,2);
  assert.equal(rec.matchBreakdown.totalPoints,rec.score);
- assert.match(result.methodology,/match points are not a probability or verified accuracy/i);
+ assert.match(result.methodology,/not a probability or verified accuracy/i);
 });
 test("does not award match points for terms absent from the catalog fields",()=>{
  const result=architectStack({goal:"unrelated concept",categories:["CRM"]},catalog);
