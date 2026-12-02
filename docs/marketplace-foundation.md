@@ -140,3 +140,24 @@ Validation status — latest verified revision:
 - Zevara source regression tests: passed in run #589.
 - The migration was applied only to the temporary PostgreSQL database inside the GitHub Actions runner.
 - The production Supabase project remains untouched.
+
+
+## Isolated staging authentication and Seller Center connection
+The Seller Center now contains an opt-in staging sign-in and seller onboarding flow. It stays in demo-only mode unless the dedicated staging environment is configured.
+
+Required environment variables for a separate staging deployment:
+- `MARKETPLACE_STAGE=staging`
+- `MARKETPLACE_SUPABASE_URL=https://<dedicated-staging-project>.supabase.co`
+- `MARKETPLACE_PUBLISHABLE_KEY=sb_publishable_...` (or a legacy anon JWT whose role claim is `anon`)
+
+Safety rules:
+- Seller APIs switch to the dedicated staging URL/key only when `MARKETPLACE_STAGE=staging`.
+- The staging config endpoint never falls back to `SUPABASE_URL` or `NEXT_PUBLIC_SUPABASE_URL`.
+- The staging config endpoint refuses to return a URL that matches the configured production Supabase URL.
+- It refuses Supabase secret keys and legacy JWT keys with a `service_role` claim.
+- Browser authentication uses the pinned Supabase JS SDK and sends only the signed-in user's access token to same-origin marketplace APIs.
+- Seller application GET returns only safe profile fields; private legal name and contact details are not returned by that endpoint.
+- Product creation remains draft-only; submission changes status to pending review; sellers cannot self-approve or publish.
+- If staging variables are absent, the page remains local demo-only and the staging auth panel reports that it is disabled.
+
+Staging is not yet switched on in Vercel and no separate remote Supabase staging project has been created. This avoids creating a potentially billable project or accidentally writing test accounts into production. The isolated PostgreSQL and API runtime checks run in GitHub Actions without using production credentials. To activate browser-based staging later, first provision/identify a dedicated staging Supabase project and confirm its exact cost/plan; then set the three staging-only variables in a non-production Vercel environment. Do not set them to the production project.
