@@ -161,3 +161,12 @@ Safety rules:
 - If staging variables are absent, the page remains local demo-only and the staging auth panel reports that it is disabled.
 
 Staging is not yet switched on in Vercel and no separate remote Supabase staging project has been created. This avoids creating a potentially billable project or accidentally writing test accounts into production. The isolated PostgreSQL and API runtime checks run in GitHub Actions without using production credentials. To activate browser-based staging later, first provision/identify a dedicated staging Supabase project and confirm its exact cost/plan; then set the three staging-only variables in a non-production Vercel environment. Do not set them to the production project.
+
+
+Latest staging-auth verification (2026-12-02):
+- Marketplace contract tests passed on commit `564f2124adfcb90cacabb65f2d5b19c04e1e0065`, including API runtime tests for Bearer-token handling, seller profile reads, staging URL routing, config gating, and browser-script syntax.
+- Disposable PostgreSQL migration and RLS/ownership integration passed on the same commit.
+- BENITEZH regression tests passed (run #317).
+- Zevara source regression tests passed (run #608).
+- A prior intermediate run caught a malformed Bearer-token regular expression in seller profile retrieval; it was corrected and the subsequent marketplace contract run passed.
+- Vercel still reports the Free plan deployment rate limit. No deployment was attempted after the rate-limit response.
