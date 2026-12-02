@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8faff">
+<title>SaaS Decision Digital Twin | BENITEZH</title>
+<meta name="description" content="Model SaaS total cost over 6 to 36 months with editable seat growth, price increases, migration, training and implementation assumptions.">
+<link rel="canonical" href="https://zevara-nine.vercel.app/decision-digital-twin/">
+<style>
+:root{color-scheme:light;--ink:#252a40;--muted:#788198;--line:#e5e9f4;--violet:#827bd4;--cyan:#63b9ce;--glass:rgba(255,255,255,.82);--shadow:0 18px 50px rgba(92,105,150,.10)}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:14px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 8% 3%,#e9eaff 0,transparent 32%),radial-gradient(ellipse at 94% 9%,#e2f8fb 0,transparent 30%),linear-gradient(180deg,#fbfcff,#f5f7ff 58%,#fff)}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}.shell{max-width:1180px;margin:auto;padding:0 22px 65px}
+header{height:70px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:-.04em}.mark{width:35px;height:35px;border-radius:12px;background:#252a40;color:#a9caff;display:grid;place-items:center;font-size:22px}.nav{display:flex;gap:20px;color:#778198;font-size:12px;font-weight:700}
+.hero{padding:54px 0 28px;display:grid;grid-template-columns:1fr 260px;gap:25px;align-items:end}.eyebrow{font-size:10px;font-weight:900;letter-spacing:.17em;text-transform:uppercase;color:#7775c7}.hero h1{font-size:clamp(36px,5.4vw,60px);line-height:1.03;letter-spacing:-.06em;margin:13px 0}.hero h1 span{background:linear-gradient(100deg,#8179d8,#58b7ca);background-clip:text;color:transparent}.hero p{max-width:680px;color:var(--muted);margin:0}.hero-note{border:1px solid #e3e7f5;background:#ffffffa8;border-radius:17px;padding:16px;color:#737e98;font-size:11px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:10px 0 15px}.toolbar-left{display:flex;gap:8px;flex-wrap:wrap}.select,.btn{border:1px solid var(--line);border-radius:11px;background:#fff;padding:10px 13px;color:#4b5571;font-size:12px;font-weight:750}.btn{cursor:pointer}.btn.primary{background:#333950;color:white;border-color:#333950}.btn:hover{transform:translateY(-1px)}
+.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(285px,.65fr);gap:17px;align-items:start}.panel,.results{border:1px solid #fff;background:var(--glass);backdrop-filter:blur(16px);box-shadow:var(--shadow);border-radius:21px;padding:20px}.panel-head{display:flex;justify-content:space-between;gap:12px;align-items:start;margin-bottom:14px}.panel h2{font-size:17px;margin:0;letter-spacing:-.02em}.sub{font-size:11px;color:#8791a8;margin:4px 0 0;line-height:1.55}
+.candidates{display:grid;gap:12px}.candidate{border:1px solid var(--line);border-radius:17px;background:#ffffffd9;padding:15px}.candidate-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}.candidate-head strong{font-size:13px}.remove{border:0;border-radius:9px;padding:7px 9px;background:#fff0f2;color:#aa6375;font-size:10px;font-weight:800;cursor:pointer}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.field{display:grid;gap:5px;min-width:0}.field label{font-size:10px;color:#6e7892;font-weight:800}.field input{width:100%;min-width:0;border:1px solid #e3e7f0;background:white;border-radius:10px;padding:10px 9px;color:var(--ink);font-size:12px;outline:none}.field input:focus{border-color:#aaa8e7;box-shadow:0 0 0 3px #aaa8e722}.section-label{font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#8a91a9;margin:16px 0 9px}.results{position:sticky;top:15px;background:linear-gradient(150deg,#fff,#f1f5ff)}.result-label{font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#7d80c7}.total{font-size:39px;font-weight:850;letter-spacing:-.055em;margin:5px 0 0}.period{font-size:11px;color:#818ba3}.winner{margin:16px 0;padding:12px;border-radius:13px;background:#f0f7ff;border:1px solid #e0eaf8;font-size:11px;color:#65758f}.winner strong{display:block;font-size:14px;color:#3e526f}.rankings{display:grid;gap:11px;margin-top:15px}.rank{display:grid;gap:5px}.rank-top{display:flex;justify-content:space-between;gap:10px;font-size:11px}.rank-top strong{font-variant-numeric:tabular-nums}.bar{height:8px;border-radius:99px;background:#e8ebf5;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8c83dc,#65bfd0)}.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}.metric{border:1px solid var(--line);background:#ffffffb8;border-radius:12px;padding:11px}.metric strong{display:block;font-size:17px}.metric span{font-size:10px;color:#8791a8}.note{font-size:10px;color:#8992a7;line-height:1.6;margin:15px 0 0}
+.table-wrap{overflow-x:auto;margin-top:17px}.comparison{width:100%;border-collapse:collapse;min-width:650px;font-size:11px}.comparison th,.comparison td{text-align:right;padding:11px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.comparison th:first-child,.comparison td:first-child{text-align:left}.comparison th{color:#6f7891;background:#f7f8fd}.comparison td:first-child{font-weight:750;color:#69738d}
+.disclaimer{margin-top:18px;border:1px solid #e4e8f3;border-radius:15px;background:#ffffff9c;padding:14px;color:#7c879e;font-size:10px;line-height:1.65}.disclaimer strong{color:#525d78}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.layout{grid-template-columns:1fr}.results{position:static;order:-1}}
+@media(max-width:560px){.shell{padding:0 13px 42px}.nav{gap:11px}.nav a:not(:last-child){display:none}.hero{padding:38px 0 20px}.panel,.results{padding:15px;border-radius:17px}.fields{grid-template-columns:1fr 1fr}.fields .field:last-child:nth-child(3n){grid-column:auto}.toolbar{align-items:stretch}.toolbar-left{width:100%}.select{flex:1}.toolbar>.btn{flex:1}.total{font-size:34px}}
+</style>
+</head>
+<body><div class="shell">
+<header><a class="brand" href="/"><span class="mark">B</span> BENITEZH</a><nav class="nav"><a href="/">Home</a><a href="/browse/">Browse tools</a><a href="/compare/">Compare</a><a href="/features/">All capabilities</a></nav></header>
+<section class="hero"><div><div class="eyebrow">Decision intelligence · Scenario modeling</div><h1>Test the decision before you <span>commit.</span></h1><p>Model how SaaS costs may change as your team grows. Compare vendor assumptions across multiple time horizons, including migration, training, implementation and possible annual price increases.</p></div><aside class="hero-note"><strong>Not a price forecast</strong><br>Every result is calculated from assumptions you enter. No vendor pricing feed, contract terms or future price changes are inferred.</aside></section>
+<div class="toolbar"><div class="toolbar-left"><label class="field"><span class="sub">Planning horizon</span><select class="select" id="months"><option value="6">6 months</option><option value="12" selected>12 months</option><option value="24">24 months</option><option value="36">36 months</option></select></label><label class="field"><span class="sub">Growth scenario</span><select class="select" id="scenario"><option value="low">Low · 0.5× seat growth</option><option value="base" selected>Base · 1× seat growth</option><option value="high">High · 1.5× seat growth</option></select></label></div><div class="toolbar-left"><button class="btn" id="sample" type="button">Load example assumptions</button><button class="btn" id="export" type="button">Export comparison CSV</button></div></div>
+<main class="layout"><section class="panel"><div class="panel-head"><div><h2>Vendor assumptions</h2><p class="sub">Compare up to eight candidates. Enter the same scope for a fair comparison.</p></div><button class="btn primary" id="add" type="button">＋ Add vendor</button></div><div id="candidates" class="candidates"></div><div class="disclaimer"><strong>Model inputs:</strong> Seat growth and price increases are applied at each 12-month anniversary. Training cost is calculated using starting seats. Setup, migration and implementation are one-time costs. Estimates are before tax and currency conversion.</div></section>
+<aside class="results" aria-live="polite"><div class="result-label">Lowest modeled total cost</div><div class="total" id="lowest">$0</div><div class="period" id="period">Across 12 months · USD</div><div class="winner" id="winner">Add vendor assumptions to begin.</div><div class="rankings" id="rankings"></div><div class="metric-grid"><div class="metric"><strong id="monthly">$0</strong><span>Lowest average / month</span></div><div class="metric"><strong id="seats">—</strong><span>Ending seats (lowest-cost option)</span></div></div><p class="note" id="status" role="status">All values are illustrative until replaced with current vendor quotes and contract details.</p></aside></main>
+<section class="panel" style="margin-top:17px"><div class="panel-head"><div><h2>Decision comparison</h2><p class="sub">Total cost, subscription cost, one-time cost and ending seats for each candidate.</p></div></div><div class="table-wrap"><table class="comparison"><thead><tr><th>Vendor / option</th><th>Total cost</th><th>Subscriptions</th><th>One-time costs</th><th>Avg. / month</th><th>Ending seats</th></tr></thead><tbody id="table"><tr><td colspan="6">Enter vendor assumptions to see the comparison.</td></tr></tbody></table></div></section>
+<div class="disclaimer"><strong>Important:</strong> This is a planning simulator, not financial, legal or procurement advice. It does not fetch live prices, verify vendor plans, predict actual growth, or account for every possible contract clause, tax, foreign-exchange movement, usage overage or negotiated discount. Confirm current prices, seat minimums, renewal rules, cancellation terms and implementation scope with each vendor. Data stays in this browser session and is not sent to BENITEZH servers.</div>
+</div>
+<template id="vendor-template"><article class="candidate"><div class="candidate-head"><strong class="vendor-title">Vendor option</strong><button class="remove" type="button">Remove</button></div><div class="fields">
+<div class="field"><label>Vendor / option name</label><input data-key="name" maxlength="80" placeholder="e.g. Current CRM"></div>
+<div class="field"><label>Starting seats</label><input data-key="startingSeats" type="number" min="1" max="100000" value="10"></div>
+<div class="field"><label>Price / seat / month (USD)</label><input data-key="pricePerSeatMonthly" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>Fixed monthly fee (USD)</label><input data-key="fixedMonthly" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>Monthly add-ons / usage (USD)</label><input data-key="addOnMonthly" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>Annual seat growth (%)</label><input data-key="annualSeatGrowthPct" type="number" min="0" max="100" step=".1" value="0"></div>
+<div class="field"><label>Annual price increase (%)</label><input data-key="annualPriceIncreasePct" type="number" min="0" max="100" step=".1" value="0"></div>
+<div class="field"><label>Setup cost (USD)</label><input data-key="setupCost" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>Migration cost (USD)</label><input data-key="migrationCost" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>Training / starting seat (USD)</label><input data-key="trainingCostPerSeat" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>Implementation hours</label><input data-key="implementationHours" type="number" min="0" step=".1" value="0"></div>
+<div class="field"><label>Hourly implementation rate (USD)</label><input data-key="hourlyRate" type="number" min="0" step=".01" value="0"></div>
+</div></article></template>
+<script src="/features/decision-digital-twin.js"></script>
+<script>
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id),api=window.BENITEZHDecisionDigitalTwin,host=$("candidates");
+const money=value=>new Intl.NumberFormat(undefined,{style:"currency",currency:"USD",maximumFractionDigits:0}).format(value);
+const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function addVendor(data){
+ if(host.querySelectorAll(".candidate").length>=8)return;
+ const fragment=$("vendor-template").content.cloneNode(true),card=fragment.querySelector(".candidate");
+ card.querySelector(".remove").addEventListener("click",()=>{card.remove();render();});
+ card.querySelectorAll("input").forEach(input=>input.addEventListener("input",()=>{card.querySelector(".vendor-title").textContent=card.querySelector('[data-key="name"]').value.trim()||"Vendor option";render();}));
+ if(data)Object.entries(data).forEach(([key,value])=>{const input=card.querySelector('[data-key="'+key+'"]');if(input)input.value=value;});
+ card.querySelector(".vendor-title").textContent=data?.name||"Vendor option";
+ host.appendChild(fragment);render();
+}
+function readVendors(){return [...host.querySelectorAll(".candidate")].map((card,index)=>{const v={id:"vendor-"+(index+1)};card.querySelectorAll("[data-key]").forEach(input=>v[input.dataset.key]=input.value);return v;});}
+function render(){
+ const months=Number($("months").value),scenario=$("scenario").value;
+ try{
+  const vendors=readVendors().filter(v=>v.name.trim());
+  if(!vendors.length)throw new Error("Add a vendor name and enter its assumptions.");
+  const result=api.compareScenarios({vendors,months,scenario}),best=result.vendors[0],max=result.vendors[result.vendors.length-1].totalCost||1;
+  $("lowest").textContent=money(best.totalCost);$("period").textContent="Across "+months+" months · USD · "+scenario+" growth";
+  $("winner").innerHTML="<strong>"+escapeHTML(best.vendorName)+"</strong>Lowest modeled total among "+result.vendors.length+" named option(s).";
+  $("monthly").textContent=money(best.averageMonthlyCost);$("seats").textContent=String(best.endingSeats);
+  $("rankings").innerHTML=result.vendors.map((v,i)=>'<div class="rank"><div class="rank-top"><span>'+escapeHTML(v.vendorName)+'</span><strong>'+money(v.totalCost)+'</strong></div><div class="bar"><i style="width:'+Math.max(3,v.totalCost/max*100)+'%"></i></div></div>').join("");
+  $("table").innerHTML=result.vendors.map(v=>"<tr><td>"+escapeHTML(v.vendorName)+"</td><td>"+money(v.totalCost)+"</td><td>"+money(v.subscriptionCost)+"</td><td>"+money(v.oneTimeCost)+"</td><td>"+money(v.averageMonthlyCost)+"</td><td>"+v.endingSeats.toLocaleString()+"</td></tr>").join("");
+  $("status").textContent="Modeled with "+vendors.length+" named candidate(s). The low/base/high selector changes the assumed annual seat-growth rate multiplier; it does not change vendor-quoted prices.";
+ }catch(error){
+  $("lowest").textContent="—";$("period").textContent="Complete valid assumptions to calculate.";
+  $("winner").textContent=error.message;$("monthly").textContent="—";$("seats").textContent="—";
+  $("rankings").replaceChildren();$("table").innerHTML='<tr><td colspan="6">Add at least one named vendor and correct any invalid inputs.</td></tr>';$("status").textContent=error.message;
+ }
+}
+function exportCSV(){
+ try{
+  const result=api.compareScenarios({vendors:readVendors().filter(v=>v.name.trim()),months:Number($("months").value),scenario:$("scenario").value});
+  const rows=[["Vendor","Months","Scenario","Starting seats","Ending seats","Subscription cost USD","One-time cost USD","Total cost USD","Average monthly USD"],...result.vendors.map(v=>[v.vendorName,v.months,v.scenario,v.startingSeats,v.endingSeats,v.subscriptionCost,v.oneTimeCost,v.totalCost,v.averageMonthlyCost])];
+  const csv=rows.map(row=>row.map(value=>'"'+String(value).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+  const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="benitezh-decision-digital-twin.csv";a.click();URL.revokeObjectURL(url);
+ }catch(error){$("status").textContent=error.message;}
+}
+$("add").addEventListener("click",()=>{if(host.querySelectorAll(".candidate").length>=8){$("status").textContent="You can compare up to eight vendors at a time.";return;}addVendor();});
+$("months").addEventListener("change",render);$("scenario").addEventListener("change",render);
+$("export").addEventListener("click",exportCSV);
+$("sample").addEventListener("click",()=>{host.replaceChildren();addVendor({name:"Illustrative option A",startingSeats:10,pricePerSeatMonthly:18,fixedMonthly:90,addOnMonthly:25,annualSeatGrowthPct:20,annualPriceIncreasePct:5,setupCost:400,migrationCost:250,trainingCostPerSeat:15,implementationHours:5,hourlyRate:60});addVendor({name:"Illustrative option B",startingSeats:10,pricePerSeatMonthly:22,fixedMonthly:0,addOnMonthly:50,annualSeatGrowthPct:20,annualPriceIncreasePct:3,setupCost:150,migrationCost:100,trainingCostPerSeat:10,implementationHours:3,hourlyRate:60});$("status").textContent="Illustrative sample values loaded. Replace them with actual vendor quotes before relying on the comparison.";});
+host.replaceChildren();addVendor();addVendor();
+})();
+</script></body></html>
