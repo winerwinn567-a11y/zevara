@@ -10,7 +10,8 @@
   if(input.price===undefined||input.price===null||input.price===""||!Number.isFinite(price))throw new Error("Price must be a valid number.");
   if(price<0)throw new Error("Price must be non-negative.");
   const date=String(input.date||"");
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||new Date(date+"T00:00:00Z").toISOString().slice(0,10)!==date)throw new Error("A valid calendar date is required.");
+  const parts=date.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if(!parts||new Date(Date.UTC(Number(parts[1]),Number(parts[2])-1,Number(parts[3]))).toISOString().slice(0,10)!==date)throw new Error("A valid calendar date is required.");
   const currency=String(input.currency||"USD").trim().toUpperCase();
   if(!/^[A-Z]{3}$/.test(currency))throw new Error("Currency must be a three-letter code.");
   return {id:String(input.id||"").trim()||[product,plan,date,price,currency].join("|"),product,plan,price,currency,date,source,notes:String(input.notes||"").trim()};
