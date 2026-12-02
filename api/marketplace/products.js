@@ -18,7 +18,7 @@ export default async function handler(req, res) {
   }
 
   const url = new URL("/rest/v1/marketplace_products", SUPABASE_URL);
-  url.searchParams.set("select", "id,slug,title,description,product_type,category,price_minor,currency,license_summary,delivery_method,support_contact,refund_policy,seller_id,created_at");
+  url.searchParams.set("select", "id,slug,title,description,product_type,category,official_website_url,price_minor,currency,license_summary,delivery_method,support_contact,refund_policy,seller_id,created_at");
   url.searchParams.set("moderation_status", "eq.approved");
   url.searchParams.set("is_active", "eq.true");
   url.searchParams.set("order", "created_at.desc");
