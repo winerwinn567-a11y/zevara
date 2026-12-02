@@ -15,7 +15,7 @@ test("rejects invalid ratings and empty review text",()=>{
  assert.throws(()=>R.normalizeReview({product:"A",rating:3,title:"",body:""}),/title or review/i);
 });
 test("flags duplicate text patterns for moderation without calling them fraud",()=>{
- const r=R.reviewSignals([{id:"1",body:"Amazing product for everyone",rating:5},{id:"2",body:"Amazing product for everyone",rating:5}]);
+ const r=R.reviewSignals([{id:"1",product:"Acme",body:"Amazing product for everyone",rating:5},{id:"2",product:"Acme",body:"Amazing product for everyone",rating:5}]);
  assert.ok(r.some(x=>x.type==="duplicate-text"));
  assert.ok(r.every(x=>x.action==="review-needed"));
 });
