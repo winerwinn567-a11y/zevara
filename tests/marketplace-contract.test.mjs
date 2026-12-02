@@ -29,8 +29,8 @@ test("public software listings show a dedicated Visit Official Website link", ()
   assert.match(html, /id=["']product-list["']/);
   assert.match(html, /\/api\/marketplace\/products/);
   assert.match(html, /Visit Official Website/);
-  assert.match(html, /target=["']_blank["']/);
-  assert.match(html, /rel=["']noopener noreferrer["']/);
+  assert.match(html, /target=\\?["']_blank\\?["']/);
+  assert.match(html, /rel=\\?["']noopener noreferrer\\?["']/);
 });
 
 test("product cards are rendered from the approved catalog without inventing sample offers", () => {
