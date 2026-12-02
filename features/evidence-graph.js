@@ -59,7 +59,7 @@ function buildEntityNetwork(input){
   edgeIds.add(id);
   if(!byId.has(from)||!byId.has(to))throw new Error("Relationship endpoint does not exist.");
   if(from===to)throw new Error("An entity cannot be related to itself.");
-  if(!ENTITY_RELATIONS.includes(type))throw new Error("Choose a valid relationship type.");
+  if(!ENTITY_RELATIONS.includes(type))throw new Error("Choose a valid relation type.");
   const key=[from,to,type].join("|");
   if(edgeKeys.has(key))throw new Error("Duplicate network relationships are not allowed.");
   edgeKeys.add(key);
