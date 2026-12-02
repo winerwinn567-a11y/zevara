@@ -5,7 +5,7 @@ function words(value){return String(value||"").toLowerCase().normalize("NFKD").r
 function officialUrl(tool){
  const candidate=tool&&(tool.officialWebsiteUrl||tool.officialUrl||tool.websiteUrl);
  if(typeof candidate!=="string")return null;
- try{const u=new URL(candidate);return u.protocol==="https:"?u.href:null;}catch(e){return null;}
+ const safe=candidate.trim();return /^https:\/\/[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?(?::\\d{1,5})?(?:[/?#][^\\s]*)?$/i.test(safe)?safe:null;
 }
 function priceOf(tool){
  const value=tool&&tool.price;
@@ -50,8 +50,8 @@ function architectStack(input,catalog){
   recommendations.push({category,tool:best.tool,score:best.score,reasons:best.reasons,evidenceCoverage:best.evidenceCoverage,officialWebsiteUrl:best.officialWebsiteUrl,listedMonthlyPrice:best.price,priceStatus:best.priceStatus,verificationStatus:best.tool.verificationStatus||"not-stated"});
  }
  const unknownPriceCount=recommendations.filter(r=>r.listedMonthlyPrice===null).length;
- const estimatedListedMonthlyTotal=unknownPriceCount?null:recommendations.reduce((sum,r)=>sum+r.listedMonthlyPrice,0);
- const budgetStatus=budget===null?"not-set":unknownPriceCount?"cannot-confirm":estimatedListedMonthlyTotal>budget?"over-budget":"within-budget";
+ const estimatedListedMonthlyTotal=unknownPriceCount||recommendations.length===0?null:recommendations.reduce((sum,r)=>sum+r.listedMonthlyPrice,0);
+ const budgetStatus=budget===null?"not-set":unknownPriceCount||recommendations.length===0?"cannot-confirm":estimatedListedMonthlyTotal>budget?"over-budget":"within-budget";
  return {goal,categories,teamSize,budget,mode,recommendations,unfilledCategories,excludedExistingTools,unknownPriceCount,estimatedListedMonthlyTotal,budgetStatus,methodology:"One catalog-listed product is selected per requested category. Matching uses product name, best-for text, description, listed strengths, and user priorities; stated concerns reduce the score. Lowest-cost mode ranks products with known listed prices first, but prices may be unverified. Only HTTPS official-site fields are linked. Missing information is not treated as proof of a missing capability, and no integration compatibility is inferred."};
 }
 const api={architectStack,officialUrl,priceOf,words};
