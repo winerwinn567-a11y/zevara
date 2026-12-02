@@ -31,7 +31,7 @@ export default async function handler(req, res) {
   }
 
   const authorization = req.headers.authorization;
-  if (typeof authorization !== "string" || !/^Bearer\\s+\\S+$/i.test(authorization)) {
+  if (typeof authorization !== "string" || !/^Bearer\s+\\S+$/i.test(authorization)) {
     return send(res, 401, { error: "Sign in is required to access seller applications." });
   }
 
@@ -81,7 +81,7 @@ export default async function handler(req, res) {
     if (displayName.length < 2 || !/^[A-Z]{2}$/.test(countryCode)) {
       return send(res, 400, { error: "A display name and valid two-letter country code are required." });
     }
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(contactEmail)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail)) {
       return send(res, 400, { error: "Enter a valid contact email." });
     }
     if (body.website_url && !websiteUrl) {
