@@ -36,3 +36,17 @@ test("public catalog returns only approved active products and verified public s
 test("catalog does not expose digital asset storage keys or private asset records", () => {
   assert.doesNotMatch(productsApi, /storage_key|marketplace_product_assets/);
 });
+
+test("seller listings require an official website and remain drafts until moderation", async () => {
+  const sellerProducts = await readFile(new URL("../api/marketplace/seller-products.js", import.meta.url), "utf8");
+  assert.match(sellerProducts, /official_website_url/);
+  assert.match(sellerProducts, /moderation_status: "draft"/);
+  assert.match(sellerProducts, /is_active: false/);
+  assert.match(sellerProducts, /verification_status/);
+});
+
+test("seller submission uses a separate pending-review transition", async () => {
+  const submitProduct = await readFile(new URL("../api/marketplace/submit-product.js", import.meta.url), "utf8");
+  assert.match(submitProduct, /moderation_status: "pending_review"/);
+  assert.doesNotMatch(submitProduct, /service_role|SERVICE_ROLE/i);
+});
