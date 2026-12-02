@@ -90,7 +90,7 @@ function importCatalogEntities(catalog,input){
  if(entities.length>2000||relations.length>4000)throw new Error("Existing network is already at capacity.");
  const entityIds=new Set(entities.map(e=>String(e.id))),relationKeys=new Set(relations.map(r=>[r.from,r.to,r.type].join("|")));
  const categoryIds=new Map(),productsSeen=new Set();let addedProducts=0,addedCategories=0,addedRelations=0;
- const slugify=value=>String(value||"").toLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,100);
+ const slugify=value=>String(value||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,100);
  for(const row of catalog){
   if(!row||typeof row!=="object")continue;
   const name=String(row.name||"").trim(),slug=slugify(row.slug||name);
