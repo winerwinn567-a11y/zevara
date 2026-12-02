@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const catalog = require("../features/catalog.json");
 
 test("expanded catalog keeps unique, cautious official-site records", () => {
-  assert.equal(catalog.length, 1150);
+  assert.equal(catalog.length, 1250);
   const ids = new Set();
   const names = new Set();
   const slugs = new Set();
@@ -18,7 +18,7 @@ test("expanded catalog keeps unique, cautious official-site records", () => {
     assert.ok(/^https:\/\//.test(item.officialWebsiteUrl), item.name + " needs an official HTTPS destination");
   }
   const expansion = catalog.filter(item => item.id > 1000);
-  assert.equal(expansion.length, 150);
+  assert.equal(expansion.length, 250);
   for (const item of expansion) {
     assert.equal(item.verificationStatus, "needs_review");
     assert.equal(item.verifiedAt, null);
