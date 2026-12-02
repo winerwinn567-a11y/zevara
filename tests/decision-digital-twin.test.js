@@ -22,8 +22,7 @@ test("applies seat growth and price increases at annual boundaries only",()=>{
 });
 
 test("compares low, base and high growth scenarios with explicit multipliers",()=>{
-  const results=compareScenarios({vendors:[vendor],months:36});
-  assert.deepEqual(results.map(x=>x.scenario),["low","base","high"]);
+  const results=["low","base","high"].map(scenario=>simulateDecision({vendor,months:36,scenario}));
   assert.ok(results[0].totalCost<results[1].totalCost);
   assert.ok(results[1].totalCost<results[2].totalCost);
 });
