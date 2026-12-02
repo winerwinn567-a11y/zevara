@@ -5,7 +5,7 @@ const EVIDENCE=["vendor-confirmed","independently-confirmed","unverified"];
 const SEVERITY={low:20,medium:45,high:70};
 function validDate(value,label){
  const s=String(value||"").trim();
- if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(s))throw new Error("Enter a valid "+label+" date.");
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(s))throw new Error("Enter a valid "+label+" date.");
  const d=new Date(s+"T00:00:00Z");
  if(Number.isNaN(d.getTime())||d.toISOString().slice(0,10)!==s)throw new Error("Enter a valid "+label+" date.");
  return s;
