@@ -34,7 +34,7 @@ test("validates source, dates, severity and bounded exposure",()=>{
 });
 
 test("filters and ranks alerts without mutating the source records",()=>{
- const rows=[signal,{...signal,title:"Minor UI update",category:"Product",severity:"low",evidenceStatus:"vendor-confirmed",affectedUsers:2}];
+ const rows=[signal,{...signal,title:"Minor UI update",category:"Product",severity:"low",evidenceStatus:"vendor-confirmed",affectedUsers:2,workaround:"No action required"}];
  const result=filterSignals(rows,{query:"API"});
  assert.equal(result.length,1);
  assert.equal(result[0].title,signal.title);
