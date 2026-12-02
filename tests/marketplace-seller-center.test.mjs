@@ -4,10 +4,10 @@ import { readFile } from "node:fs/promises";
 
 const html = await readFile(new URL("../marketplace/seller-center.html", import.meta.url), "utf8");
 
-test("seller center clearly labels itself as a non-live demonstration", () => {
+test("seller center defaults to a clearly labelled local-only demo", () => {
   assert.match(html, /DEMO ONLY/i);
-  assert.match(html, /not connected to a live seller account/i);
-  assert.match(html, /No real products are submitted/i);
+  assert.match(html, /isolated staging project/i);
+  assert.match(html, /The demo remains local-only/i);
 });
 
 test("seller center covers seller operations without implying payments are live", () => {
@@ -18,21 +18,29 @@ test("seller center covers seller operations without implying payments are live"
   assert.match(html, /Orders are not enabled/i);
 });
 
-test("seller center requires rights and licensing information in its demo listing form", () => {
-  assert.match(html, /license/i);
-  assert.match(html, /rights/i);
-  assert.match(html, /refund/i);
-  assert.match(html, /official website/i);
+test("seller center requires ownership, license, official website, refund and support details", () => {
+  for (const phrase of ["license", "rights", "refund", "official website", "product-support", "product-delivery"]) {
+    assert.ok(html.toLowerCase().includes(phrase.toLowerCase()), `Missing seller listing requirement: ${phrase}`);
+  }
 });
 
-test("seller center has no live checkout, card collection, or external asset upload", () => {
+test("seller center staging login is gated by the dedicated auth-config endpoint", () => {
+  assert.match(html, /\/api\/marketplace\/auth-config/);
+  assert.match(html, /environment !== "staging"/);
+  assert.match(html, /\/api\/marketplace\/seller-application/);
+  assert.match(html, /\/api\/marketplace\/seller-products/);
+  assert.match(html, /\/api\/marketplace\/submit-product/);
+  assert.match(html, /STAGING · ISOLATED/);
+});
+
+test("seller center pins the Supabase client and never collects payment or uploads files", () => {
+  assert.match(html, /@supabase\/supabase-js@2[.]120[.]0/);
   assert.doesNotMatch(html, /stripe\.confirmCardPayment|name=["']card(number|_number)|name=["']cvv/i);
   assert.doesNotMatch(html, /type=["']file["']/i);
-  assert.doesNotMatch(html, /fetch\s*\(/i);
 });
 
-test("seller center supports local demo draft creation and filtering", () => {
-  assert.match(html, /create-demo-listing/i);
-  assert.match(html, /data-status-filter/i);
-  assert.match(html, /local demo/i);
+test("seller center browser script parses successfully", () => {
+  const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/gi)];
+  assert.ok(scripts.length > 0, "Expected the Seller Center application script");
+  assert.doesNotThrow(() => new Function(scripts[scripts.length - 1][1]));
 });
