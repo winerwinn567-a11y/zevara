@@ -51,3 +51,7 @@ test("seller submission uses a separate pending-review transition", async () => 
   assert.match(submitProduct, /moderation_status: "pending_review"/);
   assert.doesNotMatch(submitProduct, /service_role|SERVICE_ROLE/i);
 });
+
+test("public marketplace product responses preserve the official website destination", () => {
+  assert.match(productsApi, /official_website_url/);
+});
