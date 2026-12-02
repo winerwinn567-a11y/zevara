@@ -111,3 +111,50 @@ test("seller submission API rejects malformed bearer headers", async () => {
     globalThis.fetch = originalFetch;
   }
 });
+
+const applicationSource = await readFile(new URL("../api/marketplace/seller-application.js", import.meta.url), "utf8");
+const applicationModuleUrl = "data:text/javascript;base64," + Buffer.from(applicationSource).toString("base64");
+const { default: applicationHandler } = await import(applicationModuleUrl);
+
+test("seller application GET returns only the signed-in user's safe profile fields", async () => {
+  const originalFetch = globalThis.fetch;
+  let request;
+  globalThis.fetch = async (url, options = {}) => {
+    request = { url: String(url), options };
+    if (String(url).endsWith("/auth/v1/user")) {
+      return new Response(JSON.stringify({ id: "10000000-0000-4000-8000-000000000001" }), { status: 200 });
+    }
+    return new Response(JSON.stringify([{
+      id: "20000000-0000-4000-8000-000000000001",
+      seller_type: "independent_creator",
+      display_name: "Test Creator",
+      country_code: "ID",
+      verification_status: "pending"
+    }]), { status: 200 });
+  };
+  try {
+    const res = responseRecorder();
+    await applicationHandler({ method: "GET", headers: { authorization: "Bearer test-access-token" } }, res);
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.body.application.verification_status, "pending");
+    assert.match(request.url, /owner_user_id=eq[.]10000000-0000-4000-8000-000000000001/);
+    assert.doesNotMatch(request.url, /legal_name|contact_email/);
+    assert.equal(request.options.headers.Authorization, "Bearer test-access-token");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("seller application GET returns not found when the signed-in user has no application", async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async url => String(url).endsWith("/auth/v1/user")
+    ? new Response(JSON.stringify({ id: "10000000-0000-4000-8000-000000000001" }), { status: 200 })
+    : new Response(JSON.stringify([]), { status: 200 });
+  try {
+    const res = responseRecorder();
+    await applicationHandler({ method: "GET", headers: { authorization: "Bearer test-access-token" } }, res);
+    assert.equal(res.statusCode, 404);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
