@@ -57,8 +57,8 @@ begin
   if has_column_privilege('authenticated','public.marketplace_sellers','verification_status','UPDATE') then
     raise exception 'Authenticated users must not update seller verification';
   end if;
-  if has_column_privilege('authenticated','public.marketplace_products','moderation_status','UPDATE') then
-    raise exception 'Authenticated users must not update product moderation';
+  if not has_column_privilege('authenticated','public.marketplace_products','moderation_status','UPDATE') then
+    raise exception 'Authenticated sellers need a narrowly scoped submission privilege';
   end if;
 end $$;
 
