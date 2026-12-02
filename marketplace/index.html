@@ -23,7 +23,7 @@ h1{font-size:clamp(38px,6vw,66px);line-height:1.04;letter-spacing:-.055em;max-wi
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{padding:19px;background:#fff;border:1px solid var(--line);border-radius:17px}.num{font-size:11px;font-weight:800;color:#6d7bda}.step h3{font-size:15px;margin:6px 0}.step p{font-size:12px;color:var(--muted);margin:0}
 .policy{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.policy article{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px}.policy h3{font-size:14px;margin:0 0 5px}.policy p{font-size:12px;color:var(--muted);margin:0}
 footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:12px;margin-top:45px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px}
+.product-card{background:#ffffffed;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;min-height:230px}.product-card h3{margin:0;font-size:17px;line-height:1.3}.product-card p{margin:0;color:var(--muted);font-size:13px}.product-meta{display:flex;gap:7px;flex-wrap:wrap;color:var(--muted);font-size:11px}.product-tag{background:#eef0ff;color:#4e60c5;border-radius:99px;padding:4px 9px;font-weight:750}.product-price{font-weight:800;font-size:15px;margin-top:auto}.official-link{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;border-radius:11px;padding:10px 13px;font-size:12px;font-weight:800;text-align:center}.official-link:focus-visible{outline:3px solid #8ba0ff;outline-offset:3px}.product-card .seller{font-size:11px;color:var(--muted)}.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px}
 @media(max-width:760px){.links{display:none}.hero{padding:55px 0 30px}.grid{grid-template-columns:repeat(2,1fr)}.band{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:5px}}
 @media(max-width:480px){.wrap{width:min(100% - 28px,1160px)}.grid,.policy{grid-template-columns:1fr}.hero h1{font-size:39px}.searchbar{flex-wrap:wrap}.searchbar button{width:100%}.checks{grid-template-columns:1fr 1fr}}
 </style>
@@ -55,6 +55,11 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 <article class="tile" data-kind="business"><div class="tile-icon">⌘</div><h3>Business resources</h3><p>Spreadsheets, calculators, workflows, and original business kits.</p><small>PLANNED CATEGORY</small></article>
 <article class="tile" data-kind="software"><div class="tile-icon">▣</div><h3>Plugins & extensions</h3><p>Extensions and add-ons with clear compatibility and licensing details.</p><small>PLANNED CATEGORY</small></article>
 </div>
+</section>
+<section class="section wrap" id="live-listings" aria-labelledby="live-listings-title">
+<div class="section-head"><div><h2 id="live-listings-title">Available products</h2><p>Approved listings from verified sellers. Each listing links to the seller’s official website.</p></div></div>
+<div id="marketplace-products-status" class="notice" role="status" aria-live="polite">Loading approved listings…</div>
+<div class="grid" id="product-list" aria-live="polite"></div>
 </section>
 <section class="section wrap" id="seller-standards">
 <div class="band">
@@ -108,6 +113,68 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
  document.getElementById('search-button').addEventListener('click', apply);
  search.addEventListener('input', apply);
  search.addEventListener('keydown', event => { if (event.key === 'Enter') apply(); });
+
+ const productList = document.getElementById('product-list');
+ const productStatus = document.getElementById('marketplace-products-status');
+ const escapeProductUrl = value => {
+   try {
+     const url = new URL(value);
+     return url.protocol === 'https:' && !url.username && !url.password ? url.href : null;
+   } catch { return null; }
+ };
+ const money = product => {
+   if (!Number.isSafeInteger(Number(product.price_minor)) || Number(product.price_minor) < 0 || !/^[A-Z]{3}$/.test(product.currency || '')) return 'See vendor pricing';
+   try {
+     return new Intl.NumberFormat(undefined, { style: 'currency', currency: product.currency }).format(Number(product.price_minor) / 100);
+   } catch { return 'See vendor pricing'; }
+ };
+ function renderProduct(product) {
+   const officialUrl = escapeProductUrl(product.official_website_url);
+   if (!officialUrl || !product.title || !product.seller?.display_name) return null;
+   const card = document.createElement('article');
+   card.className = 'product-card';
+   const tag = document.createElement('span');
+   tag.className = 'product-tag';
+   tag.textContent = product.product_type === 'software' || product.product_type === 'license' ? 'Software' : 'Digital product';
+   const title = document.createElement('h3');
+   title.textContent = product.title;
+   const description = document.createElement('p');
+   description.textContent = product.description || 'Visit the seller’s official website for product details.';
+   const seller = document.createElement('div');
+   seller.className = 'seller';
+   seller.textContent = 'Seller: ' + product.seller.display_name;
+   const price = document.createElement('div');
+   price.className = 'product-price';
+   price.textContent = money(product);
+   const link = document.createElement('a');
+   link.className = 'official-link';
+   link.href = officialUrl;
+   link.target = '_blank';
+   link.rel = 'noopener noreferrer';
+   link.textContent = 'Visit Official Website';
+   card.append(tag, title, description, seller, price, link);
+   return card;
+ }
+ async function loadApprovedProducts() {
+   try {
+     const response = await fetch('/api/marketplace/products', { headers: { Accept: 'application/json' } });
+     if (!response.ok) throw new Error('Catalog unavailable');
+     const data = await response.json();
+     const products = Array.isArray(data.products) ? data.products : [];
+     const cards = products.map(renderProduct).filter(Boolean);
+     productList.replaceChildren(...cards);
+     if (!cards.length) {
+       productStatus.textContent = products.length
+         ? 'No listings can be displayed because required official-site or seller details are invalid.'
+         : 'No approved products are available yet. New listings appear here only after seller and product verification.';
+     } else {
+       productStatus.hidden = true;
+     }
+   } catch {
+     productStatus.textContent = 'The live catalog is not connected yet. No sample products or unverified offers are shown.';
+   }
+ }
+ loadApprovedProducts();
 })();
 </script>
 </body>
