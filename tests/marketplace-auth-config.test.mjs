@@ -82,3 +82,15 @@ test("staging auth config allows only GET", async () => {
   assert.equal(res.statusCode, 405);
   assert.equal(res.headers.allow, "GET");
 });
+
+test("staging auth config rejects legacy service-role JWTs", async () => {
+  const payload = Buffer.from(JSON.stringify({role:"service_role"})).toString("base64url");
+  const handler = await loadHandler({
+    MARKETPLACE_STAGE: "staging",
+    MARKETPLACE_SUPABASE_URL: "https://marketplace-test.supabase.co",
+    MARKETPLACE_PUBLISHABLE_KEY: "eyJhbGciOiJIUzI1NiJ9." + payload + ".signature"
+  });
+  const res = responseRecorder();
+  handler({ method: "GET" }, res);
+  assert.equal(res.statusCode, 503);
+});
