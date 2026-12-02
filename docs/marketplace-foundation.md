@@ -60,3 +60,23 @@ Build in gated phases:
 - No deployment to production before regression tests confirm existing features remain intact.
 - Preserve the current BENITEZH chatbot and newsletter without modification.
 - This document is an engineering and compliance checklist, not legal advice. Qualified local counsel and payment-provider review are required before launch in each jurisdiction.
+
+
+## Initial live-environment audit (2026-12-02)
+Observed through the connected repository and Supabase project; re-check before implementation because these facts can change:
+- Repository root contains a static `index.html`; no root `package.json` was found.
+- Existing Vercel configuration rewrites the current policy pages and article endpoints; do not replace these routes.
+- The Supabase project is healthy, but its only application table in `public` is `public.articles` (379 rows at audit time). No marketplace tables exist.
+- The only custom Supabase RLS policies found are on `public.articles`: published rows are publicly readable; writes are reserved for the service-role publisher. Do not weaken this model.
+- No Supabase Edge Functions or Storage buckets were found. No marketplace payment provider, seller onboarding, buyer account, order, payout, or digital-delivery integration was found.
+- Existing `api/articles.js` uses a webhook secret plus a server-side service-role key for article writes. These credentials must never be reused or exposed for marketplace operations.
+- Supabase advisor output included existing performance warnings on the articles table (RLS init plan, duplicate indexes, and multiple permissive SELECT policies). These are pre-existing article-system findings, not marketplace blockers to fix as part of this change.
+
+## Next implementation gate
+Before creating marketplace tables or enabling auth/storage:
+1. Establish an isolated Supabase development project/branch with a verified cost of zero or obtain explicit cost approval.
+2. Confirm current Vercel deployment environment and secrets without revealing secret values.
+3. Design and review additive migrations for sellers, products, licenses, moderation, orders, payment events, refunds, disputes, and audit events.
+4. Define exact RLS ownership policies and storage bucket policies; never authorize seller/admin roles from user-editable metadata.
+5. Select a marketplace-capable payment provider and confirm its supported countries, seller onboarding, payout, tax, refund, and dispute model.
+6. Run migration tests, Supabase security advisors, authorization tests, and end-to-end sandbox payment tests before production approval.
