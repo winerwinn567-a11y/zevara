@@ -17,5 +17,29 @@ function validateSignal(input){
 }
 function filterSignals(items,filters){const f=filters||{};return (Array.isArray(items)?items:[]).filter(x=>(!f.category||String(x.category).toLowerCase()===String(f.category).toLowerCase())&&(!f.signalType||x.signalType===f.signalType)&&(!f.query||[x.category,x.signal,x.notes].join(" ").toLowerCase().includes(String(f.query).toLowerCase()))).sort((a,b)=>String(b.observedOn).localeCompare(String(a.observedOn)));}
 function toCsv(items){const columns=["category","signal","signalType","observedOn","sourceUrl","confidence","reviewStatus","notes"];const cell=value=>{let s=String(value==null?"":value);if(/^[=+@-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};return [columns.map(cell).join(","),...(items||[]).map(x=>columns.map(k=>cell(x[k])).join(","))].join("\r\n");}
-const api={TYPES,CONFIDENCE,validateSignal,filterSignals,toCsv};if(typeof module!=="undefined"&&module.exports)module.exports=api;root.BENITEZHMarketTrendRadar=api;
+function summarizeMomentum(items,options){
+ const o=options||{},today=String(o.today||new Date().toISOString().slice(0,10)),windowDays=o.windowDays===undefined?30:Number(o.windowDays);
+ if(!validDate(today))throw new Error("Enter a valid today date.");
+ if(!Number.isInteger(windowDays)||windowDays<7||windowDays>365)throw new Error("Comparison window must be a whole number from 7 to 365 days.");
+ const day=86400000,todayMs=Date.parse(today+"T00:00:00Z");
+ const currentStart=todayMs-(windowDays-1)*day,previousStart=currentStart-windowDays*day,previousEnd=currentStart-day;
+ const grouped=new Map();
+ (Array.isArray(items)?items:[]).forEach(item=>{
+  if(!item||!validDate(item.observedOn))return;
+  const category=String(item.category||"").trim();if(!category)return;
+  const key=category.toLocaleLowerCase();
+  if(!grouped.has(key))grouped.set(key,{category,currentCount:0,previousCount:0});
+  const bucket=grouped.get(key),date=Date.parse(item.observedOn+"T00:00:00Z");
+  if(date>=currentStart&&date<=todayMs)bucket.currentCount++;
+  else if(date>=previousStart&&date<=previousEnd)bucket.previousCount++;
+ });
+ const categories=[...grouped.values()].filter(x=>x.currentCount||x.previousCount).map(x=>{
+  const change=x.currentCount-x.previousCount;
+  const direction=x.currentCount===0?"cooling":x.previousCount===0?"newly-observed":change>0?"rising":change<0?"cooling":"steady";
+  return {...x,change,direction};
+ }).sort((a,b)=>b.currentCount-a.currentCount||b.change-a.change||a.category.localeCompare(b.category));
+ const currentTotal=categories.reduce((sum,x)=>sum+x.currentCount,0),previousTotal=categories.reduce((sum,x)=>sum+x.previousCount,0);
+ return {today,windowDays,currentStart:new Date(currentStart).toISOString().slice(0,10),previousStart:new Date(previousStart).toISOString().slice(0,10),previousEnd:new Date(previousEnd).toISOString().slice(0,10),currentTotal,previousTotal,change:currentTotal-previousTotal,categories,methodology:"Compares user-recorded, date-valid signals in two equal windows. Activity counts are descriptive only—not a forecast, market share estimate, or proof of market direction. Records may be incomplete, duplicated, or unverified."};
+}
+const api={TYPES,CONFIDENCE,validateSignal,filterSignals,toCsv,summarizeMomentum};if(typeof module!=="undefined"&&module.exports)module.exports=api;root.BENITEZHMarketTrendRadar=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
