@@ -9,7 +9,7 @@ const featureHub = fs.readFileSync(path.join(root, "features", "index.html"), "u
 
 test("AI Decision Engine has a dedicated, discoverable public route", () => {
   assert.ok(page.includes("<title>AI Decision Engine | BENITEZH</title>"));
-  assert.ok(page.includes('href="https://zevara-nine.vercel.app/decision-engine/"'));
+  assert.ok(page.includes('href="https://benitezh.vercel.app/decision-engine/"'));
   assert.ok(featureHub.includes('"/decision-engine/"'));
 });
 

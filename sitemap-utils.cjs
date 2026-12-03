@@ -1,4 +1,4 @@
-const SITE_URL = "https://zevara-nine.vercel.app";
+const SITE_URL = "https://benitezh.vercel.app";
 const CORE_PATHS = ["browse/", "vendors/", "features/", "decision-engine/"];
 const CAPABILITY_PATHS = [
   "dependency-intelligence/", "decision-digital-twin/", "vendor-early-warning/",

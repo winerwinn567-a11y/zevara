@@ -3,7 +3,7 @@ const PUBLIC_KEY = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBL
 const WEBHOOK_SECRET = process.env.ARTICLE_WEBHOOK_SECRET;
 const SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-const SITE_URL = "https://zevara-nine.vercel.app";
+const SITE_URL = "https://benitezh.vercel.app";
 const LIST_FIELDS = "slug,title,excerpt,category,image_url,image_alt,image_rights_status,published_at,affiliate_disclosure,seo_title,seo_description";
 const DETAIL_FIELDS = LIST_FIELDS + ",content,image_source_url,image_license,image_attribution";
 

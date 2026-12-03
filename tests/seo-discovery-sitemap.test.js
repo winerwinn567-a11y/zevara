@@ -17,7 +17,7 @@ test("sitemap exposes all existing BENITEZH capability destinations", () => {
     "vendor-change-log"
   ];
   for (const slug of expected) {
-    assert.match(xml, new RegExp("https://zevara-nine\\.vercel\\.app/" + slug + "/"));
+    assert.match(xml, new RegExp("https://benitezh\\.vercel\\.app/" + slug + "/"));
   }
 });
 
