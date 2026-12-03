@@ -1,0 +1,30 @@
+name: Homepage catalog sync tests
+
+on:
+  pull_request:
+    paths:
+      - "features/catalog.json"
+      - "index.html"
+      - "tests/browse-catalog-sync.test.js"
+      - ".github/workflows/homepage-catalog-sync.yml"
+  push:
+    branches:
+      - "feature/browse-catalog-mainline"
+    paths:
+      - "features/catalog.json"
+      - "index.html"
+      - "tests/browse-catalog-sync.test.js"
+      - ".github/workflows/homepage-catalog-sync.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  catalog-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --test tests/browse-catalog-sync.test.js
