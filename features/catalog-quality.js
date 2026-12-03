@@ -82,10 +82,10 @@ function serializeFindingsCsv(findings) {
   const cell = value => {
     let text = String(value ?? "");
     // Neutralize formula starters even when preceded by spaces or control characters.
-    if (/^[\\u0000-\\u0020]*[=+\\-@]/.test(text)) text = "'" + text;
+    if (/^[\u0000-\u0020]*[=+\-@]/.test(text)) text = "'" + text;
     return '"' + text.replace(/"/g, '""') + '"';
   };
-  return rows.map(row => row.map(cell).join(",")).join("\\r\\n");
+  return rows.map(row => row.map(cell).join(",")).join("\r\n");
 }
 const api = {auditCatalogQuality,isHttpsUrl,isDate,serializeFindingsCsv};
 if (typeof module !== "undefined" && module.exports) module.exports = api;
