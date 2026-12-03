@@ -134,7 +134,7 @@ function printDecisionReport(){
  ].forEach(([label,id])=>{
   addText(criteria,"h3","",label);
   const list=document.createElement("ul");
-  const values=$(id).value.split(/[,;\\n]+/).map(value=>value.trim()).filter(Boolean);
+  const values=$(id).value.split(/[,;\n]+/).map(value=>value.trim()).filter(Boolean);
   if(values.length)values.forEach(value=>addText(list,"li","",value));
   else addText(list,"li","","Not specified");
   criteria.appendChild(list);
