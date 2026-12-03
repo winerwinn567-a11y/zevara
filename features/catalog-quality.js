@@ -60,7 +60,9 @@ function auditCatalogQuality(catalog) {
     if(sources.some(source=>!source||!isHttpsUrl(source.url)||!isDate(source.checkedAt))){
       metrics.invalidSources++;add(record,index,"invalid-source-record","medium","At least one source is missing a valid HTTPS URL or checked date.","Repair the source record and record the date it was actually reviewed.");
     }
-    const hasPrice=record.price!==null&&record.price!==undefined&&record.price!=="";\n    if(hasPrice){metrics.pricesPresent++;if(record.priceVerificationStatus==="verified")metrics.pricesVerified++;else{metrics.pricesUnverified++;add(record,index,"unverified-price","medium","A price value is present but is not marked as verified.","Confirm the current plan, billing period, currency, region, and source before displaying this value as current pricing.");}}\n    if(status==="verified"&&(!isDate(record.verifiedAt)||validSources.length===0)){
+    const hasPrice=record.price!==null&&record.price!==undefined&&record.price!=="";
+    if(hasPrice){metrics.pricesPresent++;if(record.priceVerificationStatus==="verified")metrics.pricesVerified++;else{metrics.pricesUnverified++;add(record,index,"unverified-price","medium","A price value is present but is not marked as verified.","Confirm the current plan, billing period, currency, region, and source before displaying this value as current pricing.");}}
+    if(status==="verified"&&(!isDate(record.verifiedAt)||validSources.length===0)){
       metrics.verifiedWithoutEvidence++;add(record,index,"verified-without-evidence","high","Record is marked verified but lacks a valid verification date or dated source evidence.","Downgrade to needs_review until a reviewer records valid, directly relevant evidence.");
     }
   });
