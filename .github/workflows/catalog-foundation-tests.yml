@@ -1,0 +1,22 @@
+name: Catalog foundation tests
+
+on:
+  push:
+    branches:
+      - stage1-foundation-quality-gates-20261204
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  catalog-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run catalog and engine tests
+        run: node --test tests/*.test.js
