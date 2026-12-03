@@ -19,7 +19,7 @@ test("comparison analytics render one transparent metrics card for every contend
   assert.match(html, /renderAnalytics\(matrix\.tools\)/);
   assert.match(html, /comparison-analytics-grid/);
   assert.match(html, /priceVerificationStatus\s*===\s*["']verified["']/);
-  assert.match(html, /not product ratings/i);
+  assert.match(html, /not independent product ratings/i);
 });
 
 test("invalid or failed comparison rebuilds clear stale board content", () => {
