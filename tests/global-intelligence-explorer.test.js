@@ -1,6 +1,6 @@
 const test=require("node:test");
 const assert=require("node:assert/strict");
-const {buildEntityNetwork,queryEntityNetwork}=require("../features/evidence-graph.js");
+const {buildEntityNetwork,queryEntityNetwork,queryEntityNeighborhood}=require("../features/evidence-graph.js");
 const graph=buildEntityNetwork({
  entities:[
   {id:"v1",type:"vendor",name:"Acme Systems",description:"Business software publisher"},
@@ -42,4 +42,33 @@ test("page exposes usable search, type filter, sort, and result count controls",
  const page=fs.readFileSync(require.resolve("../evidence-graph/index.html"),"utf8");
  for(const id of ["network-search","network-type-filter","network-sort","network-result-count"])assert.ok(page.includes('id="'+id+'"'),"missing "+id);
  assert.match(page,/queryEntityNetwork/);
+});
+
+test("expands a one-hop neighborhood around an entity in both relationship directions",()=>{
+ const result=queryEntityNeighborhood(graph,{entityId:"p1",depth:1});
+ assert.deepEqual(result.entities.map(x=>x.id).sort(),["c1","i1","p1","v1"]);
+ assert.deepEqual(result.relations.map(x=>x.id).sort(),["r1","r2","r3"]);
+ assert.equal(result.claimLinks.length,1);
+ assert.equal(result.center.id,"p1");
+});
+test("expands two hops, includes only traversed relationships, and leaves source graph untouched",()=>{
+ const extended=buildEntityNetwork({
+  entities:graph.entities.concat([{id:"p3",type:"product",name:"Orbit Docs"}]),
+  relations:graph.relations.concat([{id:"r4",from:"c1",to:"p3",type:"belongs-to"}]),
+  claims:[{id:"claim-1",text:"Acme CRM supports SSO"}],claimLinks:graph.claimLinks
+ });
+ const result=queryEntityNeighborhood(extended,{entityId:"p1",depth:2});
+ assert.ok(result.entities.some(x=>x.id==="p3"));
+ assert.ok(result.relations.some(x=>x.id==="r4"));
+ assert.equal(extended.entities.length,6);
+});
+test("rejects missing center entities and unsupported neighborhood depths",()=>{
+ assert.throws(()=>queryEntityNeighborhood(graph,{entityId:"missing",depth:1}),/entity/i);
+ assert.throws(()=>queryEntityNeighborhood(graph,{entityId:"p1",depth:3}),/depth/i);
+});
+test("page exposes neighborhood selection and depth controls",()=>{
+ const fs=require("node:fs");
+ const page=fs.readFileSync(require.resolve("../evidence-graph/index.html"),"utf8");
+ for(const id of ["network-neighborhood-entity","network-neighborhood-depth","network-neighborhood-open","network-neighborhood-view"])assert.ok(page.includes('id="'+id+'"'),"missing "+id);
+ assert.match(page,/queryEntityNeighborhood/);
 });

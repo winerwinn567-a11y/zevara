@@ -109,6 +109,30 @@ function queryEntityNetwork(network,options){
  return{entities:sorted,relations:filteredRelations,claimLinks:filteredClaimLinks,metrics:{entities:sorted.length,relations:filteredRelations.length,claimLinks:filteredClaimLinks.length,byType:Object.fromEntries(ENTITY_TYPES.map(t=>[t,sorted.filter(e=>e.type===t).length]))}};
 }
 
+function queryEntityNeighborhood(network,options){
+ const graph=network||{},o=options||{},entities=Array.isArray(graph.entities)?graph.entities:[],relations=Array.isArray(graph.relations)?graph.relations:[],claimLinks=Array.isArray(graph.claimLinks)?graph.claimLinks:[];
+ const entityId=String(o.entityId||""),depth=Number(o.depth==null?1:o.depth);
+ if(!entityId)throw new Error("Choose a center entity for neighborhood exploration.");
+ if(!Number.isInteger(depth)||depth<1||depth>2)throw new Error("Neighborhood depth must be 1 or 2.");
+ const byId=new Map(entities.map(entity=>[entity.id,entity])),center=byId.get(entityId);
+ if(!center)throw new Error("The selected center entity does not exist in this network.");
+ const distances=new Map([[entityId,0]]),queue=[entityId];
+ while(queue.length){
+  const current=queue.shift(),distance=distances.get(current);
+  if(distance>=depth)continue;
+  relations.forEach(relation=>{
+   let next=null;
+   if(relation.from===current)next=relation.to;
+   else if(relation.to===current)next=relation.from;
+   if(next&&byId.has(next)&&!distances.has(next)){distances.set(next,distance+1);queue.push(next);}
+  });
+ }
+ const ids=new Set(distances.keys()),resultEntities=entities.filter(entity=>ids.has(entity.id));
+ const resultRelations=relations.filter(relation=>ids.has(relation.from)&&ids.has(relation.to));
+ const resultClaimLinks=claimLinks.filter(link=>ids.has(link.entityId));
+ return{center,depth,entities:resultEntities,relations:resultRelations,claimLinks:resultClaimLinks,distances:Object.fromEntries(distances),metrics:{entities:resultEntities.length,relations:resultRelations.length,claimLinks:resultClaimLinks.length}};
+}
+
 function importCatalogEntities(catalog,input){
  if(!Array.isArray(catalog))throw new Error("Catalog import expects an array.");
  if(catalog.length>2000)throw new Error("Catalog import exceeds the network capacity of 2,000 records.");
@@ -151,5 +175,5 @@ function importCatalogEntities(catalog,input){
  }
  return{entities,relations,claimLinks,addedProducts,addedCategories,addedRelations,methodology:"Catalog records are imported as product entries and category labels exactly as recorded in the BENITEZH catalog. They are not separately verified vendor profiles. Official website URLs are retained only when they are valid HTTPS URLs. No integrations, ownership, compatibility, or vendor relationships are inferred."};
 }
-const api={SOURCE_TYPES,RELATIONS,CLAIM_STATUSES,ENTITY_TYPES,ENTITY_RELATIONS,buildEvidenceGraph,buildEntityNetwork,queryEntityNetwork,importCatalogEntities};if(typeof module!=="undefined"&&module.exports)module.exports=api;root.BENITEZHEvidenceGraph=api;
+const api={SOURCE_TYPES,RELATIONS,CLAIM_STATUSES,ENTITY_TYPES,ENTITY_RELATIONS,buildEvidenceGraph,buildEntityNetwork,queryEntityNetwork,queryEntityNeighborhood,importCatalogEntities};if(typeof module!=="undefined"&&module.exports)module.exports=api;root.BENITEZHEvidenceGraph=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
