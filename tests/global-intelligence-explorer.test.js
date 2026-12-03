@@ -1,6 +1,6 @@
 const test=require("node:test");
 const assert=require("node:assert/strict");
-const {buildEntityNetwork,queryEntityNetwork,queryEntityNeighborhood}=require("../features/evidence-graph.js");
+const {buildEntityNetwork,queryEntityNetwork,queryEntityNeighborhood,queryEntityImpact}=require("../features/evidence-graph.js");
 const graph=buildEntityNetwork({
  entities:[
   {id:"v1",type:"vendor",name:"Acme Systems",description:"Business software publisher"},
@@ -71,4 +71,32 @@ test("page exposes neighborhood selection and depth controls",()=>{
  const page=fs.readFileSync(require.resolve("../evidence-graph/index.html"),"utf8");
  for(const id of ["network-neighborhood-entity","network-neighborhood-depth","network-neighborhood-open","network-neighborhood-view"])assert.ok(page.includes('id="'+id+'"'),"missing "+id);
  assert.match(page,/queryEntityNeighborhood/);
+});
+
+test("traces downstream impact only along recorded outgoing relationships",()=>{
+ const result=queryEntityImpact(graph,{entityId:"v1",depth:2});
+ assert.deepEqual(result.entities.map(x=>x.id).sort(),["c1","i1","p1","v1"]);
+ assert.deepEqual(result.relations.map(x=>x.id).sort(),["r1","r2","r3"]);
+ assert.equal(result.impactedEntities.length,3);
+ assert.equal(result.impactedByType.product,1);
+ assert.equal(result.impactedByType.category,1);
+ assert.equal(result.impactedByType.integration,1);
+ assert.equal(result.distances.p1,1);
+ assert.equal(result.distances.c1,2);
+});
+test("does not traverse reverse or unrelated relationships as downstream impact",()=>{
+ const result=queryEntityImpact(graph,{entityId:"c1",depth:3});
+ assert.deepEqual(result.entities.map(x=>x.id),["c1"]);
+ assert.equal(result.relations.length,0);
+});
+test("bounds impact depth and rejects unknown origins",()=>{
+ assert.throws(()=>queryEntityImpact(graph,{entityId:"missing",depth:1}),/entity/i);
+ assert.throws(()=>queryEntityImpact(graph,{entityId:"v1",depth:4}),/depth/i);
+});
+test("page exposes directed impact path controls and explicit methodology",()=>{
+ const fs=require("node:fs");
+ const page=fs.readFileSync(require.resolve("../evidence-graph/index.html"),"utf8");
+ for(const id of ["network-impact-origin","network-impact-depth","network-impact-run","network-impact-view"])assert.ok(page.includes('id="'+id+'"'),"missing "+id);
+ assert.match(page,/queryEntityImpact/);
+ assert.match(page,/recorded outgoing relationships/);
 });

@@ -133,6 +133,31 @@ function queryEntityNeighborhood(network,options){
  return{center,depth,entities:resultEntities,relations:resultRelations,claimLinks:resultClaimLinks,distances:Object.fromEntries(distances),metrics:{entities:resultEntities.length,relations:resultRelations.length,claimLinks:resultClaimLinks.length}};
 }
 
+function queryEntityImpact(network,options){
+ const graph=network||{},o=options||{},entities=Array.isArray(graph.entities)?graph.entities:[],relations=Array.isArray(graph.relations)?graph.relations:[],entityId=String(o.entityId||""),depth=Number(o.depth==null?2:o.depth);
+ if(!entityId)throw new Error("Choose an origin entity for impact analysis.");
+ if(!Number.isInteger(depth)||depth<1||depth>3)throw new Error("Impact depth must be between 1 and 3.");
+ const byId=new Map(entities.map(entity=>[entity.id,entity])),origin=byId.get(entityId);
+ if(!origin)throw new Error("The selected origin entity does not exist in this network.");
+ const distances=new Map([[entityId,0]]),parents=new Map(),queue=[entityId];
+ while(queue.length){
+  const current=queue.shift(),distance=distances.get(current);
+  if(distance>=depth)continue;
+  relations.forEach(relation=>{
+   if(relation.from!==current||!byId.has(relation.to)||distances.has(relation.to))return;
+   distances.set(relation.to,distance+1);parents.set(relation.to,{from:current,relationId:relation.id});queue.push(relation.to);
+  });
+ }
+ const ids=new Set(distances.keys()),resultEntities=entities.filter(entity=>ids.has(entity.id)),resultRelations=relations.filter(relation=>ids.has(relation.from)&&ids.has(relation.to));
+ const impactedEntities=resultEntities.filter(entity=>entity.id!==entityId),impactedByType=Object.fromEntries(ENTITY_TYPES.map(type=>[type,impactedEntities.filter(entity=>entity.type===type).length]));
+ const paths=impactedEntities.map(entity=>{
+  const chain=[entity.id];let current=entity.id;
+  while(parents.has(current)){current=parents.get(current).from;chain.unshift(current);}
+  return{entityId:entity.id,distance:distances.get(entity.id),entityPath:chain,relationshipPath:chain.slice(1).map(id=>parents.get(id).relationId)};
+ });
+ return{origin,depth,entities:resultEntities,impactedEntities,relations:resultRelations,distances:Object.fromEntries(distances),paths,impactedByType,metrics:{impactedEntities:impactedEntities.length,relationships:resultRelations.length,maxDepth:Math.max(0,...Array.from(distances.values())),byType:impactedByType}};
+}
+
 function importCatalogEntities(catalog,input){
  if(!Array.isArray(catalog))throw new Error("Catalog import expects an array.");
  if(catalog.length>2000)throw new Error("Catalog import exceeds the network capacity of 2,000 records.");
@@ -175,5 +200,5 @@ function importCatalogEntities(catalog,input){
  }
  return{entities,relations,claimLinks,addedProducts,addedCategories,addedRelations,methodology:"Catalog records are imported as product entries and category labels exactly as recorded in the BENITEZH catalog. They are not separately verified vendor profiles. Official website URLs are retained only when they are valid HTTPS URLs. No integrations, ownership, compatibility, or vendor relationships are inferred."};
 }
-const api={SOURCE_TYPES,RELATIONS,CLAIM_STATUSES,ENTITY_TYPES,ENTITY_RELATIONS,buildEvidenceGraph,buildEntityNetwork,queryEntityNetwork,queryEntityNeighborhood,importCatalogEntities};if(typeof module!=="undefined"&&module.exports)module.exports=api;root.BENITEZHEvidenceGraph=api;
+const api={SOURCE_TYPES,RELATIONS,CLAIM_STATUSES,ENTITY_TYPES,ENTITY_RELATIONS,buildEvidenceGraph,buildEntityNetwork,queryEntityNetwork,queryEntityNeighborhood,queryEntityImpact,importCatalogEntities};if(typeof module!=="undefined"&&module.exports)module.exports=api;root.BENITEZHEvidenceGraph=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
