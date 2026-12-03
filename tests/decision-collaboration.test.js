@@ -38,7 +38,7 @@ test("validates members, roles, options and approval quorum", () => {
   assert.throws(() => createDecisionRecord({ ...input, members: [] }), /owner/i);
   assert.throws(() => createDecisionRecord({ ...input, members: input.members.concat([{ id: "x", role: "superuser" }]) }), /role/i);
   assert.throws(() => createDecisionRecord({ ...input, requiredApprovals: 0 }), /approvals/i);
-  assert.throws(() => createDecisionRecord({ ...input, options: ["Only one"] }), /two options/i);
+  assert.throws(() => createDecisionRecord({ ...input, options: ["Only one"] }), /two.*options/i);
 });
 
 test("enforces role permissions for submitting, assigning and commenting", () => {
