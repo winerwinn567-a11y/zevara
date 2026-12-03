@@ -53,3 +53,23 @@ test("capability directory links to the catalog quality audit",()=>{
  assert.match(page,/\/catalog-quality\//);
  assert.match(page,/Thirty-five connected capabilities/);
 });
+
+
+test("accepts valid ISO calendar dates in catalog quality evidence",()=>{
+ const {isDate}=require("../features/catalog-quality.js");
+ assert.equal(isDate("2026-12-02"),true);
+ assert.equal(isDate("2024-02-29"),true);
+ assert.equal(isDate("2025-02-29"),false);
+});
+test("does not flag valid dated source evidence as invalid or missing",()=>{
+ const report=auditCatalogQuality([{
+  id:99,name:"Verified Example",slug:"verified-example",category:"Productivity",
+  desc:"A verified example product",officialWebsiteUrl:"https://example.com/",
+  verificationStatus:"verified",verifiedAt:"2026-12-02",
+  sources:[{url:"https://example.com/docs",checkedAt:"2026-12-02"}]
+ }]);
+ assert.equal(report.metrics.invalidSources,0);
+ assert.equal(report.metrics.verifiedWithoutEvidence,0);
+ assert.equal(report.issues.some(issue=>issue.code==="invalid-source-record"),false);
+ assert.equal(report.issues.some(issue=>issue.code==="verified-without-evidence"),false);
+});
