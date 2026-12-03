@@ -40,7 +40,10 @@ function auditCatalogQuality(catalog) {
     if(category)categoryCounts.set(category,(categoryCounts.get(category)||0)+1);
     else{metrics.missingCategory++;add(record,index,"missing-category","medium","Product category is missing.","Assign the most accurate existing catalog category.");}
     const description=String(record.desc||record.description||"").trim();
-    if(!description){metrics.missingDescription++;add(record,index,"missing-description","medium","Product description is missing.","Add a concise factual description based on reliable sources.");}\n    if(!String(record.bestFor||"").trim()){metrics.missingBestFor++;add(record,index,"missing-best-for","low","The primary use case is not documented.","Add a specific use case supported by the vendor product scope or reliable independent evidence.");}\n    if(!Array.isArray(record.pros)||record.pros.length===0){metrics.missingPros++;add(record,index,"missing-pros","low","No product advantages are recorded.","Add evidence-backed strengths, or leave this field explicitly unavailable until reviewed.");}\n    if(!Array.isArray(record.cons)||record.cons.length===0){metrics.missingCons++;add(record,index,"missing-cons","low","No product limitations are recorded.","Add evidence-backed limitations, or leave this field explicitly unavailable until reviewed.");}
+    if(!description){metrics.missingDescription++;add(record,index,"missing-description","medium","Product description is missing.","Add a concise factual description based on reliable sources.");}
+    if(!String(record.bestFor||"").trim()){metrics.missingBestFor++;add(record,index,"missing-best-for","low","The primary use case is not documented.","Add a specific use case supported by the vendor product scope or reliable independent evidence.");}
+    if(!Array.isArray(record.pros)||record.pros.length===0){metrics.missingPros++;add(record,index,"missing-pros","low","No product advantages are recorded.","Add evidence-backed strengths, or leave this field explicitly unavailable until reviewed.");}
+    if(!Array.isArray(record.cons)||record.cons.length===0){metrics.missingCons++;add(record,index,"missing-cons","low","No product limitations are recorded.","Add evidence-backed limitations, or leave this field explicitly unavailable until reviewed.");}
     const official=String(record.officialWebsiteUrl||"").trim();
     if(!official){metrics.missingOfficialUrl++;add(record,index,"missing-official-url","high","Official website URL is missing.","Find and verify the vendor's own official website; never substitute an affiliate URL.");}
     else if(!isHttpsUrl(official)){metrics.invalidOfficialUrl++;add(record,index,"invalid-official-url","high","Official website field is not a valid absolute HTTPS URL.","Replace it only with a confirmed official HTTPS destination.");}
@@ -52,6 +55,7 @@ function auditCatalogQuality(catalog) {
     if(!VERIFICATION_STATUSES.has(status)){add(record,index,"invalid-verification-status","medium","Verification status is missing or unsupported.","Set a supported status; use needs_review when evidence is insufficient.");metrics.needsReview++;}
     else if(status!=="verified")metrics.needsReview++;
     const sources=Array.isArray(record.sources)?record.sources:[];
+    if(sources.length===0){metrics.recordsWithoutSources++;add(record,index,"missing-sources","medium","No dated source evidence is recorded.","Add directly relevant official or independent HTTPS sources with the actual review date.");}
     const validSources=sources.filter(source=>source&&isHttpsUrl(source.url)&&isDate(source.checkedAt));
     if(sources.some(source=>!source||!isHttpsUrl(source.url)||!isDate(source.checkedAt))){
       metrics.invalidSources++;add(record,index,"invalid-source-record","medium","At least one source is missing a valid HTTPS URL or checked date.","Repair the source record and record the date it was actually reviewed.");
