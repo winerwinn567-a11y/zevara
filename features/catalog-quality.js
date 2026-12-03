@@ -74,4 +74,19 @@ function auditCatalogQuality(catalog) {
     methodology:"This is a structural catalog-quality audit. It checks required fields, URL format, duplicate IDs/slugs, category and description completeness, and whether a verified label has dated source evidence. It does not visit URLs, test whether websites are reachable, confirm vendor ownership, validate current prices, or independently prove product claims. A syntactically valid HTTPS URL is not proof that it is the correct official destination."
   };
 }
-module.exports={auditCatalogQuality,isHttpsUrl,isDate};
+function serializeFindingsCsv(findings) {
+  const columns = ["record_index","record_id","record_name","slug","code","severity","detail","recommended_action"];
+  const rows = [columns, ...(Array.isArray(findings) ? findings : []).map(item => [
+    item.recordIndex,item.recordId,item.recordName,item.slug,item.code,item.severity,item.detail,item.recommendedAction
+  ])];
+  const cell = value => {
+    let text = String(value ?? "");
+    // Neutralize formula starters even when preceded by spaces or control characters.
+    if (/^[\u0000-\u0020]*[=+\-@]/.test(text)) text = "'" + text;
+    return '"' + text.replace(/"/g, '""') + '"';
+  };
+  return rows.map(row => row.map(cell).join(",")).join("\r\n");
+}
+const api = {auditCatalogQuality,isHttpsUrl,isDate,serializeFindingsCsv};
+if (typeof module !== "undefined" && module.exports) module.exports = api;
+if (typeof globalThis !== "undefined") globalThis.BENITEZHCatalogQuality = api;
