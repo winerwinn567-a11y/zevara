@@ -55,7 +55,7 @@ header{height:70px;position:sticky;top:0;z-index:10;background:rgba(251,250,248,
 .tabs{display:flex;gap:5px;overflow:auto;padding:5px;margin:0 0 12px;border:1px solid #e9e6e2;border-radius:14px;background:rgba(255,255,255,.7)}
 .tab{flex:none;border:0;border-radius:9px;padding:10px 14px;background:transparent;color:#858b96;font-size:9px;font-weight:800}
 .tab[aria-selected=true]{background:#303746;color:#fff;box-shadow:0 4px 12px rgba(48,55,70,.13)}
-.arena-grid{border:1px solid #e6e3df;border-radius:20px;overflow-x:auto;background:rgba(255,255,255,.83);box-shadow:var(--shadow)}\n.arena-table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}\n.arena-head{width:calc((100% - 210px)/2);text-align:left;vertical-align:middle}\n.arena-head:first-child{width:210px}\n.arena-cell:nth-child(2){background:rgba(240,244,250,.42)}\n.arena-cell:nth-child(3){background:rgba(245,242,249,.42)}
+.arena-grid{border:1px solid #e6e3df;border-radius:20px;overflow-x:auto;background:rgba(255,255,255,.83);box-shadow:var(--shadow)}\n.arena-table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}\n.arena-head{width:auto;text-align:left;vertical-align:middle}\n.arena-head:first-child{width:210px}\n.arena-cell:nth-child(2){background:rgba(240,244,250,.42)}\n.arena-cell:nth-child(3){background:rgba(245,242,249,.42)}
 .arena-head{height:74px;padding:16px;border-bottom:1px solid #e9e6e2;background:#f8f7f5;vertical-align:middle}
 .arena-head:first-child{background:#f4f3f0}
 .arena-head strong{font-size:12px}
@@ -113,6 +113,17 @@ footer{border-top:1px solid #e9e6e2;padding:22px 0 30px;display:flex;justify-con
 .analytics-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:15px}
 .analytics-head h3{font-family:Georgia,serif;font-size:24px;font-weight:500;letter-spacing:-.03em;margin:5px 0 0}
 .analytics-head p{font-size:9px;line-height:1.5;color:#8c929d;margin:0;text-align:right;max-width:310px}
+.comparison-analytics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:10px}
+.analytics-tool-card{min-width:0;padding:14px;border:1px solid #e9e6e2;border-radius:14px;background:rgba(255,255,255,.82)}
+.analytics-tool-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px}
+.analytics-tool-name{font-size:12px;font-weight:850;color:#4d5665;overflow-wrap:anywhere}
+.analytics-tool-index{font-size:8px;letter-spacing:.1em;color:#9298a2;font-weight:850}
+.analytics-tool-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.analytics-tool-metric{padding:9px;border-radius:10px;background:#f8f7fa}
+.analytics-tool-metric strong{display:block;font:500 19px Georgia,serif;color:#4e5d74}
+.analytics-tool-metric span{display:block;margin-top:3px;font-size:8px;line-height:1.4;color:#858c97}
+.analytics-tool-status{display:inline-flex;margin-top:10px;padding:5px 8px;border-radius:99px;background:#f5f2fb;color:#766a9c;font-size:8px;font-weight:800}
+
 .metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
 .metric-card{min-width:0;padding:13px;border:1px solid #e9e6e2;border-radius:13px;background:rgba(255,255,255,.82)}
 .metric-label{font-size:8px;letter-spacing:.09em;color:#969ba5;text-transform:uppercase;font-weight:850;line-height:1.4}
@@ -166,7 +177,7 @@ header{background:#fbf9ffbd;border-bottom-color:#ffffffd9;backdrop-filter:blur(2
 .decision-node b{font:700 24px Georgia,serif;color:#7058ef}.decision-node span{font-size:7px;letter-spacing:.12em;color:#8a83a4;font-weight:900}
 .node-a{top:13%;left:8%}.node-b{top:21%;right:2%;animation-delay:-1.5s}.node-c{bottom:13%;left:11%;animation-delay:-2.7s}
 .decision-orbit-label{position:absolute;bottom:3%;font-size:7px;letter-spacing:.19em;color:#9992b8;font-weight:900}
-.contender-showcase{display:grid;grid-template-columns:minmax(0,1fr) 78px minmax(0,1fr);align-items:stretch;gap:12px;margin:17px 0 15px}
+.contender-showcase{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-items:stretch;gap:12px;margin:17px 0 15px}
 .contender-card{position:relative;min-width:0;padding:22px;border:1px solid #ffffffed;border-radius:24px;background:linear-gradient(145deg,#ffffffd9,#f7f4ffb8);backdrop-filter:blur(22px) saturate(1.4);box-shadow:0 18px 48px #54478f13;overflow:hidden}
 .contender-card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#8067f5,#20bfd0)}
 .contender-b:before{background:linear-gradient(90deg,#f19a9a,#a47af0,#20bfd0)}
@@ -206,6 +217,10 @@ header{background:#fbf9ffbd;border-bottom-color:#ffffffd9;backdrop-filter:blur(2
 @media(max-width:480px){.decision-copy h1{font-size:clamp(46px,14vw,62px)}.decision-node{width:58px;height:58px;border-radius:18px}.node-a{left:1%}.node-b{right:0}.node-c{left:4%}.contender-brand h3{font-size:21px}.selector-shell{padding:15px}}
 @media(prefers-reduced-motion:reduce){.halo-one,.halo-two,.decision-node{animation:none}.decision-cta,.contender-card,.tab{transition:none}}
 
+
+.arena-cell.product-a{background:rgba(240,244,250,.42)}
+.arena-cell.product-b{background:rgba(245,242,249,.42)}
+@media(max-width:650px){.contender-showcase{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -243,25 +258,12 @@ header{background:#fbf9ffbd;border-bottom-color:#ffffffd9;backdrop-filter:blur(2
 <button class="tab" type="button" role="tab" data-tab="integrations" aria-selected="false">Integrations</button>
 <button class="tab" type="button" role="tab" data-tab="security" aria-selected="false">Security</button>
 </div>
-<div class="contender-showcase" id="contender-showcase" aria-label="Selected software contenders">
-<article class="contender-card contender-a"><div class="contender-topline"><span class="contender-index">CONTENDER 01</span><span class="contender-orb">A</span></div><div class="contender-brand"><div class="page-monogram" id="page-mark-a">A</div><div><h3 id="page-name-a">ActiveCampaign</h3><div class="page-category" id="page-category-a">EMAIL MARKETING</div></div></div><p class="contender-description" id="page-desc-a">A closer look at the first product in your comparison.</p><div class="contender-detail"><span>BEST FOR</span><strong id="page-best-a">Use case from catalog</strong></div><div class="contender-detail"><span>CATALOG SIGNALS</span><div class="page-points" id="page-points-a"><span class="page-point">Strengths and trade-offs</span></div></div></article>
-<div class="contender-vs"><span>VS</span><small>HEAD TO HEAD</small></div>
-<article class="contender-card contender-b"><div class="contender-topline"><span class="contender-index">CONTENDER 02</span><span class="contender-orb">B</span></div><div class="contender-brand"><div class="page-monogram" id="page-mark-b">B</div><div><h3 id="page-name-b">Mailchimp</h3><div class="page-category" id="page-category-b">EMAIL MARKETING</div></div></div><p class="contender-description" id="page-desc-b">A closer look at the second product in your comparison.</p><div class="contender-detail"><span>BEST FOR</span><strong id="page-best-b">Use case from catalog</strong></div><div class="contender-detail"><span>CATALOG SIGNALS</span><div class="page-points" id="page-points-b"><span class="page-point">Strengths and trade-offs</span></div></div></article>
-</div>
+<div class="contender-showcase" id="contender-showcase" aria-label="Selected software contenders"></div>
 <div class="arena-grid" id="arena-grid"><div class="arena-empty">Choose two products, then build your comparison. The board will show available catalog details and clearly label missing information.</div></div>
 <section class="analytics-panel" id="analytics-panel" aria-label="Comparison analytics">
-<div class="analytics-head"><div><div class="card-kicker">THE ANALYTICS DESK · CATALOG SIGNALS</div><h3>Look beyond the feature list.</h3></div><p>These indicators count what the current catalog records. They are not independent product ratings or measured performance results.</p></div>
-<div class="metric-grid">
-<div class="metric-card"><div class="metric-label">Listed strengths</div><div class="metric-values"><div><div class="metric-value" id="metric-pros-a">—</div><div class="metric-caption" id="metric-pros-name-a">Contender one</div></div><div><div class="metric-value" id="metric-pros-b">—</div><div class="metric-caption" id="metric-pros-name-b">Contender two</div></div></div></div>
-<div class="metric-card"><div class="metric-label">Listed trade-offs</div><div class="metric-values"><div><div class="metric-value" id="metric-cons-a">—</div><div class="metric-caption">Contender one</div></div><div><div class="metric-value" id="metric-cons-b">—</div><div class="metric-caption">Contender two</div></div></div></div>
-<div class="metric-card"><div class="metric-label">Catalog completeness</div><div class="metric-values"><div><div class="metric-value" id="metric-complete-a">—</div><div class="metric-caption">Contender one</div></div><div><div class="metric-value" id="metric-complete-b">—</div><div class="metric-caption">Contender two</div></div></div></div>
-<div class="metric-card"><div class="metric-label">Listed price field</div><div class="metric-values"><div><div class="metric-value" id="metric-price-a">—</div><div class="metric-caption">Contender one</div></div><div><div class="metric-value" id="metric-price-b">—</div><div class="metric-caption">Contender two</div></div></div></div>
-</div>
-<div class="comparison-bars">
-<div class="bar-column"><div class="bar-title" id="bar-title-a">Contender one · catalog entries</div><div class="bar-line"><span>Strengths</span><div class="bar-track"><div class="bar-fill" id="bar-pros-a" style="width:0%"></div></div><span class="bar-count" id="bar-pros-count-a">0</span></div><div class="bar-line"><span>Trade-offs</span><div class="bar-track"><div class="bar-fill" id="bar-cons-a" style="width:0%"></div></div><span class="bar-count" id="bar-cons-count-a">0</span></div></div>
-<div class="bar-column"><div class="bar-title" id="bar-title-b">Contender two · catalog entries</div><div class="bar-line"><span>Strengths</span><div class="bar-track"><div class="bar-fill" id="bar-pros-b" style="width:0%"></div></div><span class="bar-count" id="bar-pros-count-b">0</span></div><div class="bar-line"><span>Trade-offs</span><div class="bar-track"><div class="bar-fill" id="bar-cons-b" style="width:0%"></div></div><span class="bar-count" id="bar-cons-count-b">0</span></div></div>
-</div>
-<p class="analytics-foot">Catalog completeness = number of populated fields among category, best-for, description, strengths, trade-offs and price. A larger count does not mean a better product. Listed prices are catalog snapshots; confirm current billing, currency, tiers and terms with each vendor.</p>
+<div class="analytics-head"><div><div class="card-kicker">THE ANALYTICS DESK · CATALOG SIGNALS</div><h3>Every contender, on equal terms.</h3></div><p>These indicators describe fields currently recorded by BENITEZH. They are not independent product ratings, measured performance results, or proof that a missing capability does not exist.</p></div>
+<div class="comparison-analytics-grid" id="comparison-analytics-grid" aria-live="polite"></div>
+<p class="analytics-foot">Catalog coverage counts populated category, best-for, overview, listed strengths, listed limitations, and verified pricing fields. An unverified price does not increase coverage. A higher count does not mean a better product.</p>
 </section>
 <div class="verdict-grid">
 <article class="verdict-card"><div class="card-kicker">THE VERDICT · NO ARTIFICIAL WINNER</div><h3 id="verdict-title">The right choice depends on your workflow.</h3><p id="verdict-copy">Once you select two products, this space will summarize the available differences without inventing a score or declaring a winner unsupported by evidence.</p><div class="use-cases" id="use-cases"><div class="use-case"><strong>What to look for</strong><span>Match the product to the job you need done.</span></div><div class="use-case"><strong>Before you buy</strong><span>Confirm current terms and pricing with the vendor.</span></div></div></article>
@@ -311,35 +313,32 @@ function rowsFor(matrix,tab){
  if(tab==="integrations")return [{key:"integrations",label:"Integrations",values:matrix.tools.map(()=>({value:"Integration coverage is not recorded in this comparison dataset. Check the vendor's official documentation.",sourceUrl:null}))}];
  return [{key:"security",label:"Security & compliance",values:matrix.tools.map(()=>({value:"Security and compliance evidence is not recorded in this comparison dataset. Review current vendor documentation.",sourceUrl:null}))}];
 }
-function renderBookItem(item,suffix){
- $("page-mark-"+suffix).textContent=(item.name.trim()[0]||"?").toUpperCase();
- $("page-name-"+suffix).textContent=item.name;
- $("page-category-"+suffix).textContent=item.category||item.cat||"CATEGORY NOT LISTED";
- $("page-desc-"+suffix).textContent=item.description||item.desc||"No product overview is recorded in the catalog.";
- $("page-best-"+suffix).textContent=item.bestFor||"Not specified in the catalog.";
- const points=[...(item.pros||[]).slice(0,2).map(value=>"+"+value),...(item.cons||[]).slice(0,2).map(value=>"−"+value)];
- $("page-points-"+suffix).innerHTML=points.length?points.map(value=>'<span class="page-point">'+esc(value)+'</span>').join(""):'<span class="page-point">No notes listed</span>';
+function renderContenders(items){
+ $("contender-showcase").innerHTML=items.map((item,index)=>{
+  const points=[...(Array.isArray(item.pros)?item.pros:[]).slice(0,2).map(value=>"+"+value),...(Array.isArray(item.cons)?item.cons:[]).slice(0,2).map(value=>"−"+value)];
+  const monogram=(item.name.trim()[0]||"?").toUpperCase();
+  return '<article class="contender-card" data-contender="'+(index+1)+'"><div class="contender-topline"><span class="contender-index">CONTENDER '+String(index+1).padStart(2,"0")+'</span><span class="contender-orb">'+String.fromCharCode(65+index)+'</span></div><div class="contender-brand"><div class="page-monogram">'+esc(monogram)+'</div><div><h3>'+esc(item.name)+'</h3><div class="page-category">'+esc(item.category||item.cat||"CATEGORY NOT LISTED")+'</div></div></div><p class="contender-description">'+safeText(item.description||item.desc)+'</p><div class="contender-detail"><span>BEST FOR</span><strong>'+safeText(item.bestFor)+'</strong></div><div class="contender-detail"><span>CATALOG SIGNALS</span><div class="page-points">'+(points.length?points.map(value=>'<span class="page-point">'+esc(value)+'</span>').join(""):'<span class="page-point">No strengths or trade-offs listed</span>')+'</div></div></article>';
+ }).join("");
 }
-function renderAnalytics(a,b){
- const completeness=item=>[item.cat||item.category,item.bestFor,item.desc||item.description,item.pros,item.cons,item.price].filter(value=>value!==undefined&&value!==null&&value!==""&&(!(Array.isArray(value))||value.length>0)).length;
- const count=(item,key)=>Array.isArray(item[key])?item[key].length:0;
- [["pros",count(a,"pros"),count(b,"pros")],["cons",count(a,"cons"),count(b,"cons")]].forEach(([key,x,y])=>{
-  $("metric-"+key+"-a").textContent=x;$("metric-"+key+"-b").textContent=y;
-  const max=Math.max(x,y,1);
-  $("bar-"+key+"-a").style.width=(x/max*100)+"%";$("bar-"+key+"-b").style.width=(y/max*100)+"%";
-  $("bar-"+key+"-count-a").textContent=x;$("bar-"+key+"-count-b").textContent=y;
- });
- $("metric-complete-a").textContent=completeness(a)+"/6";$("metric-complete-b").textContent=completeness(b)+"/6";
- const verifiedPrice=item=>item.priceVerificationStatus==="verified"&&item.pricingUrl&&typeof item.price==="string"&&item.price.trim()?"Verified":"Unverified";
- $("metric-price-a").textContent=verifiedPrice(a);$("metric-price-b").textContent=verifiedPrice(b);
- $("metric-pros-name-a").textContent=a.name;$("metric-pros-name-b").textContent=b.name;
- $("bar-title-a").textContent=a.name+" · catalog entries";$("bar-title-b").textContent=b.name+" · catalog entries";
+function renderAnalytics(items){
+ const priceVerified=item=>item.priceVerificationStatus==="verified"&&item.pricingUrl&&typeof item.price==="string"&&item.price.trim();
+ const completeness=item=>[
+  Boolean(item.cat||item.category),Boolean(item.bestFor),Boolean(item.desc||item.description),
+  Array.isArray(item.pros)&&item.pros.length>0,Array.isArray(item.cons)&&item.cons.length>0,Boolean(priceVerified(item))
+ ].filter(Boolean).length;
+ $("comparison-analytics-grid").innerHTML=items.map((item,index)=>{
+  const strengths=Array.isArray(item.pros)?item.pros.length:0;
+  const limitations=Array.isArray(item.cons)?item.cons.length:0;
+  const pricing=priceVerified(item)?"Verified":"Not verified";
+  const sourceStatus=item.verificationStatus==="verified"?"Source verified":"Source review needed";
+  return '<article class="analytics-tool-card"><div class="analytics-tool-top"><span class="analytics-tool-name">'+esc(item.name)+'</span><span class="analytics-tool-index">#'+String(index+1).padStart(2,"0")+'</span></div><div class="analytics-tool-metrics"><div class="analytics-tool-metric"><strong>'+strengths+'</strong><span>Listed strengths</span></div><div class="analytics-tool-metric"><strong>'+limitations+'</strong><span>Listed limitations</span></div><div class="analytics-tool-metric"><strong>'+completeness(item)+'/6</strong><span>Catalog coverage</span></div><div class="analytics-tool-metric"><strong>'+pricing+'</strong><span>Pricing evidence</span></div></div><span class="analytics-tool-status">'+sourceStatus+'</span></article>';
+ }).join("");
 }
 function renderMatrixTable(matrix){
  const headers='<th class="arena-head" scope="col"><span>DECISION FACTOR</span><strong>What matters</strong></th>'+matrix.tools.map((item,index)=>'<th class="arena-head '+(index%2?"product-b":"product-a")+'" scope="col"><span>CONTENDER '+(index+1)+'</span><strong>'+esc(item.name)+'</strong></th>').join("");
  const rows=rowsFor(matrix,state.activeTab);
- const body=rows.map(row=>'<tr><th class="arena-cell factor" scope="row">'+esc(row.label)+'</th>'+row.values.map(cell=>'<td class="arena-cell">'+safeText(cell.value)+(cell.status==="verified"?' <strong>· Verified price record</strong>':"")+'</td>').join("")+'</tr>').join("");
- $("arena-grid").innerHTML='<table class="arena-table"><thead><tr>'+headers+'</tr></thead><tbody>'+body+'</tbody></table>';
+ const body=rows.map(row=>'<tr><th class="arena-cell factor" scope="row">'+esc(row.label)+'</th>'+row.values.map((cell,index)=>'<td class="arena-cell '+(index%2?"product-b":"product-a")+'">'+safeText(cell.value)+(cell.status==="verified"?' <strong>· Verified price record</strong>':"")+'</td>').join("")+'</tr>').join("");
+ $("arena-grid").innerHTML='<table class="arena-table" style="min-width:'+(190+matrix.tools.length*185)+'px"><thead><tr>'+headers+'</tr></thead><tbody>'+body+'</tbody></table>';
 }
 function renderSources(matrix){
  const links=[];
@@ -352,8 +351,7 @@ function renderSources(matrix){
 }
 function renderBoard(){
  const matrix=state.matrix;if(!matrix)return;
- const [a,b]=matrix.tools;
- renderBookItem(a,"a");renderBookItem(b,"b");renderAnalytics(a,b);renderMatrixTable(matrix);renderSources(matrix);
+ renderContenders(matrix.tools);renderAnalytics(matrix.tools);renderMatrixTable(matrix);renderSources(matrix);
  const names=matrix.tools.map(item=>item.name);
  $("board-title").textContent=names.join(" vs ");
  $("board-subtitle").textContent="A structured comparison using the information currently retained by BENITEZH.";
@@ -362,17 +360,30 @@ function renderBoard(){
  $("verdict-copy").textContent="This is a catalog-based comparison, not a verified head-to-head test. Use the differences as research prompts and confirm important details with each vendor.";
  $("use-cases").innerHTML=matrix.tools.map(item=>'<div class="use-case"><strong>'+esc(item.name)+' — listed for</strong><span>'+safeText(item.bestFor)+'</span></div>').join("");
 }
+function clearBoard(message){
+ state.matrix=null;
+ $("contender-showcase").replaceChildren();
+ $("comparison-analytics-grid").replaceChildren();
+ $("arena-grid").innerHTML='<div class="arena-empty">'+esc(message)+'</div>';
+ $("evidence-list").innerHTML='<div class="evidence-link"><span>Choose at least two tools to see official source links.</span><span>—</span></div>';
+ $("board-title").textContent="Your comparison, at a glance.";
+ $("board-subtitle").textContent=message;
+ $("board-state").textContent="Waiting for your shortlist";
+ $("verdict-title").textContent="No universal winner — choose by your priorities.";
+ $("verdict-copy").textContent="Select two to five tools to build a comparison using the information currently retained by BENITEZH.";
+ $("use-cases").replaceChildren();
+}
 function build(){
  updateNames();
  const slugs=selectedSlugs();
- if(slugs.length<2){state.matrix=null;$("selection-help").textContent="Choose at least two tools. The three additional slots are optional.";return;}
- if(slugs.length>5){state.matrix=null;$("selection-help").textContent="A maximum of five tools can be compared at once.";return;}
- if(new Set(slugs).size!==slugs.length){state.matrix=null;$("selection-help").textContent="Each contender must be a different tool. Remove duplicate selections.";return;}
+ if(slugs.length<2){clearBoard("Choose at least two tools. The three additional slots are optional.");$("selection-help").textContent="Choose at least two tools. The three additional slots are optional.";return;}
+ if(slugs.length>5){clearBoard("A maximum of five tools can be compared at once.");$("selection-help").textContent="A maximum of five tools can be compared at once.";return;}
+ if(new Set(slugs).size!==slugs.length){clearBoard("Each contender must be a different tool. Remove duplicate selections.");$("selection-help").textContent="Each contender must be a different tool. Remove duplicate selections.";return;}
  try{
   state.matrix=window.BENITEZHComparisonMatrix.buildComparisonMatrix(slugs,state.catalog);
   $("selection-help").textContent="Comparison ready: "+slugs.length+" tools. Missing information and unverified prices are labeled.";
   renderBoard();
- }catch(error){state.matrix=null;$("selection-help").textContent=error.message;}
+ }catch(error){clearBoard("The comparison could not be built. Correct the selections and try again.");$("selection-help").textContent=error.message;}
 }
 $("compare").addEventListener("click",build);
 $("swap").addEventListener("click",()=>{const a=$("product-a").value;$("product-a").value=$("product-b").value;$("product-b").value=a;build();});
