@@ -8,6 +8,7 @@
 const PRIMARY_CATEGORIES = Object.freeze([
   "AI & Machine Learning",
   "Automation & Integration",
+  "Business Operations",
   "CRM & Sales",
   "Customer Experience",
   "Data & Analytics",
@@ -23,6 +24,7 @@ const PRIMARY_CATEGORIES = Object.freeze([
   "Marketing & Growth",
   "Product & Project Management",
   "Productivity & Collaboration",
+  "Real Estate & Property",
   "Scheduling & Events",
   "Travel & Expense",
   "Website & Content",
