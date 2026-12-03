@@ -33,3 +33,9 @@ test("all six feature groups are represented by the query filter map", () => {
   assert.equal(Object.keys(map).length, groups.length);
   assert.deepEqual(new Set(Object.values(map)), new Set(groups));
 });
+
+test("Vendor Trust Profile links to the existing public vendor directory", () => {
+  const routes = readConst("FEATURE_ROUTES");
+  assert.equal(routes["vendor-trust-profile"], "/vendors/");
+  assert.ok(fs.existsSync(path.join(__dirname, "..", "vendors", "index.html")));
+});
