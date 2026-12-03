@@ -43,6 +43,8 @@ test("catalog quality workspace loads the catalog, exposes findings filters, and
  for(const id of ["metrics","categories","search","severity","export","issues"])assert.ok(page.includes('id="'+id+'"'),"missing "+id);
  assert.match(page,/auditCatalogQuality/);
  assert.match(page,/no vendor websites were contacted/i);
+ assert.match(page,/Needs manual review/);
+ assert.ok(page.includes("report.categories.slice(0,20)"));
 });
 test("capability directory links to the catalog quality audit",()=>{
  const fs=require("node:fs");
