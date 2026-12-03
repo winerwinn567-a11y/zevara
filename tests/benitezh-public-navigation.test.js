@@ -69,7 +69,7 @@ test("all 35 public capability cards resolve to an existing page", () => {
   for (const feature of features) {
     const route = routes[feature[0]];
     assert.ok(route, "Missing route for " + feature[0]);
-    const pathname = route.split("?")[0].replace(/^\\/|\\/$/g, "");
+    const pathname = route.split("?")[0].replace(/^\//|\/$/g, "");
     const target = path.join(root, pathname, "index.html");
     assert.ok(fs.existsSync(target), "Missing public page for " + feature[0] + ": " + route);
   }
