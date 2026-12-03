@@ -42,7 +42,7 @@ test("catalog quality workspace loads the catalog, exposes findings filters, and
  const page=fs.readFileSync(require.resolve("../catalog-quality/index.html"),"utf8");
  for(const id of ["metrics","categories","search","severity","export","issues"])assert.ok(page.includes('id="'+id+'"'),"missing "+id);
  assert.match(page,/auditCatalogQuality/);
- assert.match(page,/does not test whether URLs are reachable/i);
+ assert.match(page,/no vendor websites were contacted/i);
 });
 test("capability directory links to the catalog quality audit",()=>{
  const fs=require("node:fs");
