@@ -9,9 +9,24 @@
  }
  function estimateSwitchingCost(input){
   input=input||{};
-  const labels=[["migration","Migration and setup"],["training","Training"],["downtime","Downtime"],["other","Other costs"]];
+  const labels=[
+   ["migration","Migration and setup"],["dataTransfer","Data export and transfer"],
+   ["training","Training"],["downtime","Downtime and lost productivity"],
+   ["contractExit","Contract exit and cancellation"],["overlap","Overlapping subscriptions"],
+   ["other","Other costs"]
+  ];
   const items=labels.map(([key,label])=>({key,label,value:amount(input[key],label)}));
-  return {items,total:items.reduce((sum,x)=>sum+x.value,0),currency:input.currency||"USD",note:"Estimate based only on the costs entered. It excludes costs you have not identified."};
+  const total=items.reduce((sum,x)=>sum+x.value,0);
+  const currentMonthlyCost=amount(input.currentMonthlyCost,"Current monthly software cost");
+  const replacementMonthlyCost=amount(input.replacementMonthlyCost,"Replacement monthly software cost");
+  const monthlySavings=Math.round((currentMonthlyCost-replacementMonthlyCost)*100)/100;
+  const currency=String(input.currency||"USD").trim().toUpperCase();
+  if(!/^[A-Z]{3}$/.test(currency))throw new Error("Enter a valid three-letter currency code.");
+  const paybackMonths=monthlySavings>0?Math.round((total/monthlySavings)*100)/100:null;
+  const paybackStatus=monthlySavings>0
+   ?(total===0?"No transition cost; break-even is immediate.":"Estimated break-even after "+paybackMonths+" months.")
+   :"No positive monthly savings from the entered costs.";
+  return {items,total,currency,currentMonthlyCost,replacementMonthlyCost,monthlySavings,paybackMonths,paybackStatus,note:"Estimate based only on the costs and monthly prices you entered. It excludes costs you have not identified and does not guarantee future savings."};
  }
  function recommendPlan(input){
   input=input||{};
