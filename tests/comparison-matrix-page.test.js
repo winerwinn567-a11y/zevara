@@ -9,7 +9,7 @@ const html = fs.readFileSync(path.join(__dirname, "..", "compare", "index.html")
 test("comparison showcase renders every selected contender, from two through five", () => {
   assert.match(html, /function renderContenders\(items\)/);
   assert.match(html, /renderContenders\(matrix\.tools\)/);
-  assert.match(html, /matrix\.tools\.map\(\(item,index\)/);
+  assert.match(html, /items\.map\(\(item,index\)/);
   assert.match(html, /contender-showcase/);
   assert.doesNotMatch(html, /id="page-mark-a"|id="page-mark-b"/);
 });
