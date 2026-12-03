@@ -15,7 +15,7 @@ test("Browse Tools searches the full catalog and paginates results", () => {
 
 test("Browse Tools stores query, category, sort and page in shareable URL state", () => {
   for (const key of ["q", "category", "sort", "page"]) {
-    assert.match(html, new RegExp('params\\.get\\(["\\']' + key + '["\\']\\)'));
+    assert.ok(html.includes('params.get("' + key + '")'), "missing URL parameter " + key);
   }
   assert.match(html, /history\.pushState/);
   assert.match(html, /history\.replaceState/);
