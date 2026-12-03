@@ -28,7 +28,7 @@ test("assesses inherent and control-related AI risk separately", () => {
   assert.equal(result.factors.decisionImpact, 3);
   assert.equal(result.factors.autonomy, 2);
   assert.equal(result.controlGaps.some(gap => gap.id === "human-oversight"), true);
-  assert.equal(result.controlGaps.some(gap => gap.id === "training-use-unknown"), true);
+  assert.equal(result.controlGaps.some(gap => gap.id === "training-use-unknown-sensitive"), true);
   assert.equal(result.recommendation, "do-not-expand");
 });
 
