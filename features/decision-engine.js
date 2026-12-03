@@ -85,26 +85,44 @@
         Array.isArray(tool.pros)&&tool.pros.length>0,Array.isArray(tool.cons)&&tool.cons.length>0
       ];
       const evidenceCoverage=evidenceFields.filter(Boolean).length;
+      const sourceEvidence=(Array.isArray(tool.sources)?tool.sources:[]).map(source=>{
+        const url=source&&httpsUrl(source.url);
+        if(!url)return null;
+        return {
+          url,
+          kind:typeof source.kind==="string"?source.kind.slice(0,80):"source",
+          checkedAt:typeof source.checkedAt==="string"?source.checkedAt.slice(0,40):""
+        };
+      }).filter(Boolean);
       if(!reasons.length)reasons.push("No clear match was found in the current catalog fields.");
       return {
-        tool,score,goalMatches,priorityMatches,tradeOffs,requirements,evidenceCoverage,
+        tool,score,goalMatches,priorityMatches,tradeOffs,requirements,evidenceCoverage,sourceEvidence,
         officialWebsiteUrl:resolveOfficialWebsite(tool),reasons
       };
     }).sort((a,b)=>b.score-a.score||String(a.tool.name||"").localeCompare(String(b.tool.name||"")));
 
     const top=ranking[0],runnerUp=ranking[1];
     let status="close-call",winner=null;
+    const verificationReasons=[];
+    const recordsNeedVerification=selected.some(tool=>tool.verificationStatus!=="verified");
+    const requirementsNeedVerification=Boolean(top&&requirementPhrases.length&&top.requirements.some(item=>item.status!=="listed"));
     if(!top||top.score<=0||top.evidenceCoverage<3)status="insufficient-evidence";
-    else if(selected.some(tool=>tool.verificationStatus!=="verified"))status="needs-verification";
-    else if(requirementPhrases.length&&top.requirements.some(item=>item.status!=="listed"))status="needs-verification";
-    else{
+    else if(recordsNeedVerification){
+      status="needs-verification";
+      verificationReasons.push("One or more shortlisted catalog records are marked for source verification.");
+    }
+    if(top&&requirementsNeedVerification){
+      status="needs-verification";
+      verificationReasons.push("At least one must-have requirement is not evidenced in the top-ranked catalog record.");
+    }
+    if(status==="close-call"){
       const gap=top.score-(runnerUp?runnerUp.score:0);
       const margin=Math.max(4,Math.ceil(Math.max(top.score,1)*0.2));
       if(gap>=margin){status="leading-fit";winner=top.tool;}
     }
     return {
       goal,priorities:priorityPhrases,concerns:concernPhrases,requirements:requirementPhrases,
-      status,winner,ranking,
+      status,winner,verificationReasons,ranking,
       methodology:"Transparent catalog matching: goal terms are weighted by field (name 6, best-for 5, category 4, description 3, listed strengths 2); each matched priority adds 4 plus 2 per matching term; a concern found in listed limitations subtracts 3 per matching term. Missing information is not treated as proof that a product lacks a capability. Prices, ratings, affiliate status, and unsupported claims are not used."
     };
   }
