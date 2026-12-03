@@ -95,6 +95,7 @@
     const top=ranking[0],runnerUp=ranking[1];
     let status="close-call",winner=null;
     if(!top||top.score<=0||top.evidenceCoverage<3)status="insufficient-evidence";
+    else if(selected.some(tool=>tool.verificationStatus!=="verified"))status="needs-verification";
     else if(requirementPhrases.length&&top.requirements.some(item=>item.status!=="listed"))status="needs-verification";
     else{
       const gap=top.score-(runnerUp?runnerUp.score:0);

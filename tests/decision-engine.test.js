@@ -7,18 +7,18 @@ const catalog = [
     name: "CampaignPro", slug: "campaignpro", cat: "Email Marketing",
     bestFor: "Email automation teams", desc: "Build automated customer journeys",
     pros: ["Advanced automation", "Segmentation"], cons: ["Complex setup"],
-    officialWebsiteUrl: "https://campaignpro.example/"
+    officialWebsiteUrl: "https://campaignpro.example/", verificationStatus: "verified"
   },
   {
     name: "Letterly", slug: "letterly", cat: "Email Marketing",
     bestFor: "Simple newsletters", desc: "Send email campaigns",
     pros: ["Easy templates"], cons: ["Limited automation"],
-    officialWebsiteUrl: "https://letterly.example/"
+    officialWebsiteUrl: "https://letterly.example/", verificationStatus: "verified"
   },
   {
     name: "FlowDesk", slug: "flowdesk", cat: "Workflow",
     bestFor: "Internal process automation", desc: "Coordinate repeatable team workflows",
-    pros: ["Visual workflow builder"], cons: []
+    pros: ["Visual workflow builder"], cons: [], verificationStatus: "verified"
   }
 ];
 
@@ -116,4 +116,13 @@ test("official website resolution accepts only explicit official website fields"
   assert.equal(resolveOfficialWebsite({ officialUrl: "https://vendor.example/path" }), "https://vendor.example/");
   assert.equal(resolveOfficialWebsite({ websiteUrl: "http://vendor.example/" }), null);
   assert.equal(resolveOfficialWebsite({ officialWebsiteUrl: "javascript:alert(1)" }), null);
+});
+
+test("does not produce a winner when selected catalog listings need verification", () => {
+  const unverified = catalog.map(item => ({ ...item, verificationStatus: "needs_review" }));
+  const result = evaluateDecision({
+    goal: "email marketing", priorities: ["automation"], shortlist: ["campaignpro", "letterly"]
+  }, unverified);
+  assert.equal(result.winner, null);
+  assert.equal(result.status, "needs-verification");
 });
