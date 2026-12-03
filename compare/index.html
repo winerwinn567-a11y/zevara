@@ -237,6 +237,64 @@ footer{border-color:rgba(255,255,255,.9);color:#8984a5}
 @media(max-width:650px){.hero{display:block;min-height:0;padding:42px 0 28px}.hero>div:first-child{max-width:100%;padding-right:0}.hero-note{margin-top:18px;max-width:100%}.hero-orbit{position:relative;top:auto;right:auto;transform:none;width:230px;height:230px;margin:12px auto 0}.hero h1{font-size:clamp(42px,12vw,58px)}.comparison-profile-grid{grid-template-columns:1fr}.comparison-profile{min-height:0}}
 @media(prefers-reduced-motion:reduce){.hero-orbit *,.hero-note:after{animation:none!important}}
 
+
+/* BENITEZH finishing pass: layered glass, readable orbit labels, responsive comparison */
+.hero{min-height:360px;align-items:center;overflow:visible}
+.hero-orbit{width:292px;height:292px;right:238px;filter:drop-shadow(0 20px 36px rgba(91,77,255,.10))}
+.orbit-glow{inset:12px;filter:blur(42px);opacity:.9}
+.orbit-ring-one{inset:5px;border-width:1.5px}
+.orbit-ring-two{inset:31px;border-width:1.5px}
+.orbit-track{animation:orbitTurn 22s linear infinite}
+.orbit-chip{transform-origin:center;animation:orbitCounterSpin 22s linear infinite;box-shadow:0 14px 34px rgba(91,77,255,.16),inset 0 1px 0 rgba(255,255,255,.95)}
+.hero-orbit:hover .orbit-track,.hero-orbit:hover .orbit-chip,.hero-orbit:hover .orbit-ring{animation-play-state:paused}
+.orbit-core{width:120px;height:120px;border-radius:38px;box-shadow:0 22px 65px rgba(91,77,255,.24),0 0 0 9px rgba(255,255,255,.22),inset 0 1px 0 #fff}
+.core-symbol{font-size:48px}
+.comparison-profile{transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.comparison-profile:hover{transform:translateY(-4px);border-color:rgba(160,145,255,.55);box-shadow:0 25px 62px rgba(91,77,255,.13),inset 0 1px 0 rgba(255,255,255,.98)}
+.product-pick,.metric-card,.verdict-card,.evidence-card{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.product-pick:focus-within{border-color:rgba(115,94,255,.55);box-shadow:0 0 0 4px rgba(115,94,255,.09),0 14px 35px rgba(91,77,255,.08)}
+.arena-grid{scrollbar-color:#c8bcff rgba(255,255,255,.35);scrollbar-width:thin}
+.arena-table{min-width:780px}
+.arena-head{position:sticky;top:0;z-index:2}
+.arena-cell.factor{position:sticky;left:0;z-index:1;box-shadow:8px 0 16px rgba(91,77,255,.035)}
+.arena-head:first-child{position:sticky;left:0;z-index:3}
+.tab{transition:background .2s ease,color .2s ease,transform .2s ease}
+.tab:hover{color:#5b4dff;transform:translateY(-1px)}
+.primary,.swap{transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+.primary:hover,.swap:hover{transform:translateY(-2px);filter:saturate(1.12)}
+.metric-card:hover,.evidence-link:hover{border-color:rgba(160,145,255,.58);box-shadow:0 12px 28px rgba(91,77,255,.08)}
+@keyframes orbitCounterSpin{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+@media(max-width:900px){
+ .hero{min-height:320px;grid-template-columns:minmax(0,1fr) 210px;gap:20px}
+ .hero-orbit{right:205px;width:240px;height:240px}
+ .orbit-core{width:98px;height:98px;border-radius:30px}
+ .core-symbol{font-size:40px}
+}
+@media(max-width:650px){
+ .hero{display:flex;flex-direction:column;align-items:stretch;min-height:0;gap:14px}
+ .hero-orbit{order:2;position:relative;top:auto;right:auto;transform:none;width:244px;height:244px;margin:5px auto 3px;flex:none}
+ .hero-note{order:3}
+ .hero-orbit .orbit-chip{font-size:8px}
+ .orbit-core{width:100px;height:100px}
+ .arena-grid{max-height:70vh;overflow:auto;overscroll-behavior:contain}
+ .arena-table{min-width:740px}
+ .arena-head:first-child{width:130px}
+ .arena-cell.factor{min-width:130px}
+ .comparison-profile-grid{gap:12px}
+ .comparison-profile{padding:19px}
+ .metric-grid{gap:8px}
+}
+@media(max-width:390px){
+ .hero-orbit{width:218px;height:218px}
+ .orbit-chip{padding:7px 9px;font-size:7px}
+ .arena-table{min-width:700px}
+ .arena-head:first-child,.arena-cell.factor{min-width:112px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-orbit *,.comparison-profile,.product-pick,.metric-card,.verdict-card,.evidence-card,.tab,.primary,.swap{animation:none!important;transition:none!important}
+ .comparison-profile:hover{transform:none}
+}
+
 </style>
 </head>
 <body>
