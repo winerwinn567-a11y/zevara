@@ -1,6 +1,6 @@
 const test=require("node:test");
 const assert=require("node:assert/strict");
-const {buildEntityNetwork,queryEntityNetwork}=require("../features/evidence-graph.js");
+const {buildEntityNetwork,queryEntityNetwork,queryEntityNeighborhood}=require("../features/evidence-graph.js");
 const graph=buildEntityNetwork({
  entities:[
   {id:"v1",type:"vendor",name:"Acme Systems",description:"Business software publisher"},
@@ -55,7 +55,7 @@ test("expands two hops, includes only traversed relationships, and leaves source
  const extended=buildEntityNetwork({
   entities:graph.entities.concat([{id:"p3",type:"product",name:"Orbit Docs"}]),
   relations:graph.relations.concat([{id:"r4",from:"c1",to:"p3",type:"belongs-to"}]),
-  claims:graph.claims,claimLinks:graph.claimLinks
+  claims:[{id:"claim-1",text:"Acme CRM supports SSO"}],claimLinks:graph.claimLinks
  });
  const result=queryEntityNeighborhood(extended,{entityId:"p1",depth:2});
  assert.ok(result.entities.some(x=>x.id==="p3"));
