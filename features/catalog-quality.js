@@ -1,0 +1,77 @@
+"use strict";
+
+const VERIFICATION_STATUSES = new Set(["verified","needs_review","outdated","discontinued","unconfirmed"]);
+function isHttpsUrl(value) {
+  if (typeof value !== "string" || !value.trim()) return false;
+  try { const url = new URL(value); return url.protocol === "https:" && Boolean(url.hostname); }
+  catch (_) { return false; }
+}
+function isDate(value) {
+  if (typeof value !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return false;
+  const [year,month,day] = value.split("-").map(Number);
+  const parsed = new Date(Date.UTC(year,month-1,day));
+  return parsed.getUTCFullYear()===year&&parsed.getUTCMonth()===month-1&&parsed.getUTCDate()===day;
+}
+function auditCatalogQuality(catalog) {
+  if (!Array.isArray(catalog)) throw new Error("Catalog quality audit expects an array.");
+  if (catalog.length > 5000) throw new Error("Catalog quality audit supports up to 5,000 records.");
+  const issues=[],ids=new Map(),slugs=new Map(),categoryCounts=new Map();
+  const metrics={total:catalog.length,officialUrlValid:0,missingOfficialUrl:0,invalidOfficialUrl:0,missingDescription:0,missingCategory:0,duplicateIds:0,duplicateSlugs:0,invalidAffiliateUrl:0,affiliateLinkMissing:0,verifiedWithoutEvidence:0,invalidSources:0,needsReview:0};
+  const add=(record,index,code,severity,detail,recommendedAction)=>{
+    issues.push({recordIndex:index+1,recordId:record&&record.id!=null?String(record.id):"",recordName:String(record&&record.name||"Unnamed record"),slug:String(record&&record.slug||""),code,severity,detail,recommendedAction});
+  };
+  catalog.forEach((record,index)=>{
+    if(!record||typeof record!=="object"||Array.isArray(record)){
+      add(null,index,"invalid-record","high","Catalog entry is not an object.","Replace the entry with a structured software record.");return;
+    }
+    const name=String(record.name||"").trim(),slug=String(record.slug||"").trim(),category=String(record.category||record.cat||"").trim();
+    if(!name)add(record,index,"missing-name","high","Software name is missing.","Add the product's correct public name.");
+    if(!slug)add(record,index,"missing-slug","high","Stable catalog slug is missing.","Add a unique, URL-safe slug.");
+    if(record.id!=null&&record.id!==""){
+      const key=String(record.id);
+      if(ids.has(key)){metrics.duplicateIds++;add(record,index,"duplicate-id","high","Catalog ID is repeated (first seen at record "+(ids.get(key)+1)+").","Assign a unique stable ID without changing the product identity.");}
+      else ids.set(key,index);
+    }
+    if(slug){
+      const key=slug.toLowerCase();
+      if(slugs.has(key)){metrics.duplicateSlugs++;add(record,index,"duplicate-slug","medium","Catalog slug is duplicated (first seen at record "+(slugs.get(key)+1)+").","Review whether these are duplicate products; if distinct, assign a unique slug.");}
+      else slugs.set(key,index);
+    }
+    if(category)categoryCounts.set(category,(categoryCounts.get(category)||0)+1);
+    else{metrics.missingCategory++;add(record,index,"missing-category","medium","Product category is missing.","Assign the most accurate existing catalog category.");}
+    const description=String(record.desc||record.description||"").trim();
+    if(!description){metrics.missingDescription++;add(record,index,"missing-description","medium","Product description is missing.","Add a concise factual description based on reliable sources.");}
+    const official=String(record.officialWebsiteUrl||"").trim();
+    if(!official){metrics.missingOfficialUrl++;add(record,index,"missing-official-url","high","Official website URL is missing.","Find and verify the vendor's own official website; never substitute an affiliate URL.");}
+    else if(!isHttpsUrl(official)){metrics.invalidOfficialUrl++;add(record,index,"invalid-official-url","high","Official website field is not a valid absolute HTTPS URL.","Replace it only with a confirmed official HTTPS destination.");}
+    else metrics.officialUrlValid++;
+    const affiliate=String(record.affiliateUrl||"").trim();
+    if(affiliate&&!isHttpsUrl(affiliate)){metrics.invalidAffiliateUrl++;add(record,index,"invalid-affiliate-url","high","Affiliate URL is not a valid absolute HTTPS URL.","Confirm the approved affiliate destination or remove the invalid link.");}
+    if(record.affiliate===true&&!affiliate){metrics.affiliateLinkMissing++;add(record,index,"affiliate-link-missing","medium","Affiliate is marked active but no affiliate URL is recorded.","Confirm program status and add the approved tracking URL, or change the affiliate flag.");}
+    const status=String(record.verificationStatus||"needs_review");
+    if(!VERIFICATION_STATUSES.has(status)){add(record,index,"invalid-verification-status","medium","Verification status is missing or unsupported.","Set a supported status; use needs_review when evidence is insufficient.");metrics.needsReview++;}
+    else if(status!=="verified")metrics.needsReview++;
+    const sources=Array.isArray(record.sources)?record.sources:[];
+    const validSources=sources.filter(source=>source&&isHttpsUrl(source.url)&&isDate(source.checkedAt));
+    if(sources.some(source=>!source||!isHttpsUrl(source.url)||!isDate(source.checkedAt))){
+      metrics.invalidSources++;add(record,index,"invalid-source-record","medium","At least one source is missing a valid HTTPS URL or checked date.","Repair the source record and record the date it was actually reviewed.");
+    }
+    if(status==="verified"&&(!isDate(record.verifiedAt)||validSources.length===0)){
+      metrics.verifiedWithoutEvidence++;add(record,index,"verified-without-evidence","high","Record is marked verified but lacks a valid verification date or dated source evidence.","Downgrade to needs_review until a reviewer records valid, directly relevant evidence.");
+    }
+  });
+  const severityOrder={high:0,medium:1,low:2};
+  issues.sort((a,b)=>severityOrder[a.severity]-severityOrder[b.severity]||a.recordIndex-b.recordIndex||a.code.localeCompare(b.code));
+  const percent=value=>metrics.total?Math.round(value/metrics.total*100):0;
+  return{
+    metrics:{
+      ...metrics,uniqueCategories:categoryCounts.size,issueCount:issues.length,highIssues:issues.filter(x=>x.severity==="high").length,
+      mediumIssues:issues.filter(x=>x.severity==="medium").length,officialUrlCoverage:percent(metrics.officialUrlValid),
+      descriptionCoverage:percent(metrics.total-metrics.missingDescription),categoryCoverage:percent(metrics.total-metrics.missingCategory)
+    },
+    categories:Array.from(categoryCounts,([name,count])=>({name,count})).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name)),
+    issues,
+    methodology:"This is a structural catalog-quality audit. It checks required fields, URL format, duplicate IDs/slugs, category and description completeness, and whether a verified label has dated source evidence. It does not visit URLs, test whether websites are reachable, confirm vendor ownership, validate current prices, or independently prove product claims. A syntactically valid HTTPS URL is not proof that it is the correct official destination."
+  };
+}
+module.exports={auditCatalogQuality,isHttpsUrl,isDate};
