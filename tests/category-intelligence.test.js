@@ -50,3 +50,21 @@ test("exports a stable finite taxonomy", () => {
   assert.ok(PRIMARY_CATEGORIES.includes("Unclassified"));
   assert.equal(new Set(PRIMARY_CATEGORIES).size, PRIMARY_CATEGORIES.length);
 });
+
+test("maps representative business software labels to their intended discovery groups", () => {
+  assert.equal(mapPrimaryCategory("E-Signature & Document Workflows").primaryCategory, "Legal & Compliance");
+  assert.equal(mapPrimaryCategory("Property Management & Real Estate Operations").primaryCategory, "Real Estate & Property");
+  assert.equal(mapPrimaryCategory("Field Service Management").primaryCategory, "Business Operations");
+  assert.equal(mapPrimaryCategory("Interactive Prototyping").primaryCategory, "Design & Creative");
+  assert.equal(mapPrimaryCategory("Customer Engagement & Lifecycle Messaging").primaryCategory, "Customer Experience");
+  assert.equal(mapPrimaryCategory("Revenue Operations & Forecasting").primaryCategory, "CRM & Sales");
+});
+
+test("maps at least 90 percent of the current catalog and accounts for every record", () => {
+  const catalog = require("../features/catalog.json");
+  const index = buildCategoryIndex(catalog);
+  assert.equal(index.total, 1250);
+  assert.equal(index.categories.reduce((sum, item) => sum + item.count, 0), catalog.length);
+  assert.ok(index.mapped / index.total >= 0.9);
+  assert.equal(index.mapped + index.unclassified, index.total);
+});
