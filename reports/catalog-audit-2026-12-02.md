@@ -16,12 +16,14 @@ Read-only structural audit of the current `main` branch catalog at `features/cat
 - Records with a populated price field: **51**; none is marked price-verified.
 - These are structural checks only. They do not prove that a URL resolves, belongs to the named vendor, is canonical, or supports the associated product/pricing claim.
 
-## Category taxonomy finding — release blocker for discovery quality
-- The 1,250 records currently contain **1,095 distinct raw category labels**.
-- **989 categories are single-record categories**; only 106 labels are used by two or more records.
-- The 1,199-record expansion contributes 1,068 distinct labels, including 975 single-record labels.
-- `browse/index.html` currently derives its category dropdown and chips directly from every distinct `cat`/`category` value. This creates an excessively fragmented taxonomy and makes category discovery/filtering difficult to use at global-catalog scale.
-- Required remediation: introduce a reviewed, stable primary-category taxonomy (with raw vendor/product category retained as secondary metadata), map all 1,250 records deterministically, and test category counts, filter behavior, search, and sort. Do not silently infer or overwrite vendor claims.
+## Category taxonomy finding and implementation — 2026-12-04
+- The 1,250 records contain **1,095 distinct raw category labels**.
+- The merged Category Intelligence Engine introduces **23 stable primary groups**, including `Unclassified`.
+- Deterministic mapping currently assigns **1,177 / 1,250 records (94%)** to a primary group; **73 records (6%)** remain `Unclassified` for human review.
+- Every original `cat` / `category` value remains unchanged. The mapping does not verify vendor identity, product scope, or product claims.
+- Browse Tools now uses primary groups for category chips, dropdown filters, category sorting, and discovery tiles. Detail records retain the original category label.
+- PR #140 is merged to `main`; GitHub Actions checks `catalog-tests`, `test`, and `regression-tests` completed successfully. The inline Browse script also passed a syntax compilation check.
+- Remaining work: review the 73 unclassified records, validate taxonomy assignments against product identity and use cases, and perform real browser QA on mobile and desktop after deployment.
 
 ## Evidence and pricing guardrails
 - All 1,250 records remain `needs_review`; no product should be represented as fully verified merely because a plausible HTTPS URL or source reference exists.
@@ -45,4 +47,4 @@ This audit checked the committed JSON structure and category distribution. It di
 ## Release status
 - The Stage 1 catalog quality-gate change is merged into `main` by PR #137.
 - The PR's recorded CI run reported **362 passed, 0 failed**.
-- The Vercel deployment attempt was blocked by the account's daily free-plan deployment limit. The merged source is in `main`; Production activation remains unconfirmed and must not be claimed.
+- The Vercel deployment attempt for the merged category changes was blocked by HTTP 402: the team's free daily deployment quota was exceeded (retry after 24 hours). The merged source is in `main`; the live Browse page has not yet received this change.
