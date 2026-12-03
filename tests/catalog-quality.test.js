@@ -17,7 +17,7 @@ test("audits catalog completeness and link format without claiming URL reachabil
  assert.equal(report.metrics.duplicateSlugs,1);
  assert.equal(report.metrics.invalidAffiliateUrl,1);
  assert.ok(report.issues.some(x=>x.code==="verified-without-evidence"));
- assert.match(report.methodology,/does not test whether URLs are reachable/i);
+ assert.match(report.methodology,/does not visit URLs, test whether websites are reachable/i);
 });
 test("reports categories, severity and actionable record-level findings",()=>{
  const report=auditCatalogQuality(sample);
