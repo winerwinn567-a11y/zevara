@@ -74,3 +74,38 @@ test("all 35 public capability cards resolve to an existing page", () => {
     assert.ok(fs.existsSync(target), "Missing public page for " + feature[0] + ": " + route);
   }
 });
+
+
+const BENITEZHMatchEngine = require("../tool-matcher/matcher-engine.js");
+
+test("Tool Matcher uses the full catalog and not its eight-item legacy shortlist", () => {
+  const matcherPage = fs.readFileSync(path.join(root, "tool-matcher", "index.html"), "utf8");
+  assert.match(matcherPage, /fetch\(["']\/features\/catalog\.json["']/);
+  assert.doesNotMatch(matcherPage, /fetch\(["']\/tool-matcher\/catalog\.json["']/);
+});
+
+test("Tool Matcher can rank multiple software records in a broad business category", () => {
+  const catalog = [
+    { name: "Acme CRM", slug: "acme-crm", cat: "CRM", bestFor: "Sales pipeline and lead management", desc: "Customer relationship management" },
+    { name: "Mail Suite", slug: "mail-suite", cat: "Email Marketing", bestFor: "Campaign automation", desc: "Email marketing platform" },
+    { name: "Design Board", slug: "design-board", cat: "Design", bestFor: "Visual design", desc: "Creative collaboration" }
+  ];
+  const result = BENITEZHMatchEngine.rankTools(catalog, {
+    need: "Marketing & Sales", budget: "any", team: "any",
+    skill: "any", priority: "balanced", mustHave: "none"
+  });
+  assert.equal(result.categoryCount, 2);
+  assert.deepEqual(result.matches.map(item => item.tool.slug), ["acme-crm", "mail-suite"]);
+});
+
+test("Tool Matcher does not claim unverified catalog prices fit a user's budget", () => {
+  const catalog = [
+    { name: "Acme CRM", slug: "acme-crm", cat: "CRM", price: 19, priceFree: false, priceVerificationStatus: "unverified", bestFor: "Sales", desc: "CRM" }
+  ];
+  const result = BENITEZHMatchEngine.rankTools(catalog, {
+    need: "Marketing & Sales", budget: "under25", team: "any",
+    skill: "any", priority: "balanced", mustHave: "none"
+  });
+  assert.ok(result.matches[0].cautions.some(item => /pricing.*not.*verified/i.test(item)));
+  assert.ok(!result.matches[0].reasons.some(item => /fits the budget/i.test(item)));
+});
