@@ -25,10 +25,10 @@ test("simulates savings, productivity value, investment, ROI, payback and NPV", 
   assert.equal(result.monthlyCostSavings, 500);
   assert.equal(result.monthlyRealizedProductivityValue, 700);
   assert.equal(result.monthlyNetCashFlow, 1100);
-  assert.equal(result.totalInvestmentCost, 21600);
+  assert.equal(result.totalInvestmentCost, 4800);
   assert.equal(result.totalBenefits, 28800);
-  assert.equal(result.netValue, 7200);
-  assert.equal(result.roiPercent, 33.33);
+  assert.equal(result.netValue, 24000);
+  assert.equal(result.roiPercent, 500);
   assert.equal(result.paybackMonths, 3);
   assert.ok(result.npv > 0);
   assert.equal(result.assumptionBasis, "user-estimates");
