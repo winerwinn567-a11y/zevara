@@ -60,12 +60,13 @@ test("maps representative business software labels to their intended discovery g
   assert.equal(mapPrimaryCategory("Revenue Operations & Forecasting").primaryCategory, "CRM & Sales");
 });
 
-test("maps at least 90 percent of the current catalog and accounts for every record", () => {
+test("maps every current catalog record and leaves zero categories unclassified", () => {
   const catalog = require("../features/catalog.json");
   const index = buildCategoryIndex(catalog);
   assert.equal(index.total, 1250);
   assert.equal(index.categories.reduce((sum, item) => sum + item.count, 0), catalog.length);
-  assert.ok(index.mapped / index.total >= 0.9);
+  assert.equal(index.mapped, 1250);
+  assert.equal(index.unclassified, 0);
   assert.equal(index.mapped + index.unclassified, index.total);
 });
 
