@@ -63,3 +63,25 @@ test("rejects non-HTTPS pricing destinations before exposing them", () => {
   assert.equal(matrix.tools[0].pricingUrl, null);
   assert.equal(matrix.rows.find(row => row.key === "pricing").values[0].sourceUrl, null);
 });
+
+test("summarizes evidence records without upgrading unreviewed catalog entries", () => {
+  const { getEvidenceSummary } = require("../features/comparison-matrix.js");
+  const matrix = buildComparisonMatrix(["alpha", "beta", "gamma"], catalog);
+  const verified = getEvidenceSummary(matrix.tools[0]);
+  const review = getEvidenceSummary(matrix.tools[1]);
+  const unconfirmed = getEvidenceSummary(matrix.tools[2]);
+  assert.deepEqual(
+    { status: verified.status, sourceCount: verified.sourceCount, latestCheckedAt: verified.latestCheckedAt },
+    { status: "verified", sourceCount: 1, latestCheckedAt: "2026-12-01" }
+  );
+  assert.equal(review.status, "needs_review");
+  assert.equal(review.sourceCount, 0);
+  assert.equal(unconfirmed.status, "unconfirmed");
+});
+
+test("only reports valid HTTPS vendor favicon URLs", () => {
+  const { getVendorFaviconUrl } = require("../features/comparison-matrix.js");
+  assert.equal(getVendorFaviconUrl(catalog[0]), "https://alpha.example/favicon.ico");
+  assert.equal(getVendorFaviconUrl(catalog[2]), null);
+  assert.equal(getVendorFaviconUrl({ officialWebsiteUrl: "javascript:alert(1)" }), null);
+});

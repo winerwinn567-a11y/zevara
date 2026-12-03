@@ -10,6 +10,35 @@ function httpsUrl(value) {
   }
 }
 
+
+function getVendorFaviconUrl(item) {
+  const website = httpsUrl(item && (item.officialWebsiteUrl || item.officialUrl || item.websiteUrl));
+  if (!website) return null;
+  try {
+    return new URL("/favicon.ico", website).href;
+  } catch (_) {
+    return null;
+  }
+}
+
+function getEvidenceSummary(item) {
+  const sources = Array.isArray(item && item.sources) ? item.sources : [];
+  const dates = sources
+    .map((source) => source && source.checkedAt)
+    .filter((value) => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value))
+    .sort();
+  const status = item && item.verificationStatus === "verified"
+    ? "verified"
+    : item && item.verificationStatus === "needs_review"
+      ? "needs_review"
+      : "unconfirmed";
+  return {
+    status,
+    sourceCount: sources.filter((source) => httpsUrl(source && source.url)).length,
+    latestCheckedAt: dates.length ? dates[dates.length - 1] : null
+  };
+}
+
 function listText(value) {
   if (!Array.isArray(value)) return "Not listed in the catalog.";
   const entries = value.map((item) => String(item || "").trim()).filter(Boolean);
@@ -71,5 +100,5 @@ function buildComparisonMatrix(slugs, catalog) {
   return { tools: normalizedTools, rows };
 }
 
-if (typeof module !== "undefined" && module.exports) module.exports = { buildComparisonMatrix, httpsUrl };
-if (typeof window !== "undefined") window.BENITEZHComparisonMatrix = { buildComparisonMatrix, httpsUrl };
+if (typeof module !== "undefined" && module.exports) module.exports = { buildComparisonMatrix, httpsUrl, getEvidenceSummary, getVendorFaviconUrl };
+if (typeof window !== "undefined") window.BENITEZHComparisonMatrix = { buildComparisonMatrix, httpsUrl, getEvidenceSummary, getVendorFaviconUrl };

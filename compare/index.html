@@ -140,6 +140,178 @@ footer{border-top:1px solid #e9e6e2;padding:22px 0 30px;display:flex;justify-con
 .arena-head:first-child{width:180px}
 .arena-head:not(:first-child){width:auto}
 @media(max-width:650px){.additional-picks{grid-template-columns:1fr}.arena-table{min-width:760px}.arena-head:first-child{width:125px}}
+
+/* BENITEZH comparison visual refresh */
+:root{color-scheme:light;--ink:#17243a;--muted:#68778d;--line:#dce5f0;--paper:#f5f8fc;--white:#fff;--blue:#2563eb;--lilac:#06b6d4;--soft-blue:#eaf2ff;--soft-lilac:#e8faff;--shadow:0 18px 50px rgba(17,39,73,.08)}
+body{background:radial-gradient(ellipse at 88% 4%,rgba(37,99,235,.09),transparent 27%),radial-gradient(ellipse at 8% 25%,rgba(6,182,212,.07),transparent 24%),#f5f8fc;color:#17243a}
+header{background:rgba(255,255,255,.94);border-bottom-color:#e3eaf3}.brand-mark{background:#142b4b;color:#fff}.navlinks a:hover,.navlinks a[aria-current=page]{color:#2563eb}
+.hero{position:relative;isolation:isolate;padding-top:54px}.hero:after{content:"";position:absolute;z-index:-1;right:7%;top:18px;width:180px;height:180px;border-radius:50%;border:1px solid rgba(37,99,235,.14);box-shadow:0 0 0 24px rgba(37,99,235,.025),0 0 0 48px rgba(6,182,212,.025);animation:arenaOrbit 9s ease-in-out infinite}
+.kicker{color:#2563eb}.hero h1 em{color:#2563eb}.hero-note{border:1px solid #dbe7f5;border-left:3px solid #2563eb;border-radius:15px;background:linear-gradient(135deg,#fff,#eff6ff);color:#60718a;box-shadow:0 12px 30px rgba(25,57,103,.06)}.hero-note:after{content:"";display:block;width:44px;height:3px;margin-top:12px;border-radius:4px;background:linear-gradient(90deg,#2563eb,#06b6d4);transform-origin:left;animation:signalPulse 2.8s ease-in-out infinite}
+.selector-shell,.verdict-card,.evidence-card,.analytics-panel{border-color:#dce6f1;background:rgba(255,255,255,.94)}.selector-shell{box-shadow:0 16px 42px rgba(20,48,84,.07)}.selector-top h2,.board-heading h2,.analytics-head h3{font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-weight:750;letter-spacing:-.04em;color:#172b49}
+.product-pick{border-color:#dce6f1;background:#f8fbff}.product-monogram,.page-monogram{background:#e7f0ff!important;color:#2458a6!important;border:1px solid #d5e5ff}.product-pick:nth-child(3) .product-monogram,.profile-b .page-monogram{background:#e5faff!important;color:#087e9a!important;border-color:#c9f1f8}
+.vs-mark{border-color:#d5e5f5;background:#fff;color:#2563eb;font-family:Inter,system-ui,sans-serif;font-style:normal;font-weight:850}.primary,.tab[aria-selected=true]{background:#172b49;color:#fff;box-shadow:0 8px 20px rgba(23,43,73,.17)}.primary:hover{background:#244b7c}.swap{border-color:#dce6f1;color:#52647d}.tabs{border-color:#dce6f1;background:#fff}.tab{color:#68778d}.tab[aria-selected=true]{background:#2563eb}
+.arena-grid{border-color:#dce6f1;background:#fff}.arena-head,.arena-head:first-child{background:#f1f6fc;border-color:#dce6f1}.arena-head.product-a{background:#eaf2ff}.arena-head.product-b{background:#e8faff}.arena-cell{border-color:#e8eef5;color:#52647d}.arena-cell.factor{background:#f5f8fc;color:#1e3556}.arena-cell:nth-child(3n+2){background:rgba(234,242,255,.48)}.arena-cell:nth-child(3n){background:rgba(232,250,255,.48)}
+.verdict-card{background:linear-gradient(135deg,#fff,#eff6ff)}.use-case{border-color:#e0e9f4;background:#f8fbff}.evidence-link{border-color:#e0e9f4;background:#f9fbfe;color:#36516f}.metric-card{border-color:#e0e9f4;background:#fff}.metric-value,.metric-value:last-child{font-family:Inter,system-ui,sans-serif;font-weight:800;color:#2458a6}.bar-track{background:#e8eef6}.bar-fill,.bar-column:last-child .bar-fill{background:linear-gradient(90deg,#2563eb,#06b6d4)}
+.comparison-profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0 15px}.comparison-profile{position:relative;min-width:0;min-height:260px;padding:22px 23px 20px;border:1px solid #dce6f1;border-radius:19px;background:#fff;box-shadow:0 12px 32px rgba(23,43,73,.055);overflow:hidden}.comparison-profile:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#2563eb,#06b6d4)}.profile-b:before{background:linear-gradient(90deg,#06b6d4,#2563eb)}
+.profile-topline{display:flex;align-items:center;gap:10px;margin-bottom:18px}.profile-index{display:grid;place-items:center;width:27px;height:27px;border-radius:8px;background:#eaf2ff;color:#2458a6;font-size:10px;font-weight:850}.profile-b .profile-index{background:#e5faff;color:#087e9a}.profile-eyebrow,.page-label{font-family:Inter,system-ui,sans-serif;font-size:9px;letter-spacing:.13em;color:#71829a;font-weight:850}
+.page-product{margin:0 0 15px}.page-product h3{font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:clamp(18px,2.3vw,25px);font-weight:800;letter-spacing:-.04em;color:#172b49}.page-category{font-family:Inter,system-ui,sans-serif;color:#71829a;font-weight:750}.profile-divider{height:1px;background:#e5edf6;margin:14px 0}.page-description{font-family:Inter,system-ui,sans-serif;font-size:13px;line-height:1.7;color:#52647d;min-height:60px}.page-label{margin:15px 0 6px}.page-usecase{font-family:Inter,system-ui,sans-serif;color:#1e3556;font-size:12px}.page-point{font-family:Inter,system-ui,sans-serif;border-color:#dce6f1;background:#f4f8fd;color:#49617f;font-size:9px;border-radius:8px}
+.book-page-number,.book-spine{display:none}footer{border-color:#e0e8f2;color:#71829a}
+@keyframes arenaOrbit{0%,100%{transform:translateY(0) rotate(0deg);opacity:.7}50%{transform:translateY(13px) rotate(22deg);opacity:1}}@keyframes signalPulse{0%,100%{transform:scaleX(.65);opacity:.6}50%{transform:scaleX(1.25);opacity:1}}
+@media(max-width:650px){.hero:after{right:3%;top:10px;width:110px;height:110px}.comparison-profile-grid{grid-template-columns:1fr;gap:12px}.comparison-profile{min-height:0;padding:18px}.page-description{min-height:0}.profile-topline{margin-bottom:14px}.page-product h3{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.hero:after,.hero-note:after{animation:none}}
+
+
+/* BENITEZH signature glass + vivid soft spectrum theme */
+:root{--ink:#151328;--muted:#6b6a7e;--line:#e9e5ff;--paper:#f5f3ff;--white:#fff;--blue:#5b4dff;--lilac:#b8a8ff;--cyan:#06b6d4;--coral:#ff5a3c;--lime:#d6ff57;--shadow:0 24px 70px rgba(91,77,255,.10)}
+html,body{background:#f5f3ff;color:#151328}
+body{background:radial-gradient(ellipse at 8% 4%,rgba(214,205,255,.72),transparent 34%),radial-gradient(ellipse at 92% 12%,rgba(192,246,255,.68),transparent 30%),radial-gradient(ellipse at 52% 68%,rgba(255,220,213,.28),transparent 40%),linear-gradient(180deg,#f7f5ff 0%,#f3f1ff 55%,#faf9ff 100%);font-family:"Space Grotesk",system-ui,sans-serif}
+h1,h2,h3,.selector-top h2{font-family:"Fraunces",Georgia,serif}
+header{background:rgba(250,249,255,.68);backdrop-filter:blur(24px) saturate(1.55);-webkit-backdrop-filter:blur(24px) saturate(1.55);border-bottom:1px solid rgba(255,255,255,.78)}
+.brand-mark{background:linear-gradient(145deg,#6c5cff,#2d2dff);color:white;box-shadow:0 8px 24px rgba(91,77,255,.28)}
+.navlinks a:hover,.navlinks a[aria-current=page]{color:#5b4dff}
+.hero{position:relative;isolation:isolate;min-height:340px;grid-template-columns:minmax(0,1fr) 230px;align-items:center;padding:58px 0 38px}
+.hero>div:first-child{max-width:690px;position:relative;z-index:2}
+.hero h1{font-family:Fraunces,serif;font-size:clamp(44px,6.5vw,76px);line-height:.98;letter-spacing:-.055em;color:#151328}
+.hero h1 em{background:linear-gradient(95deg,#5b4dff 5%,#9c5cff 44%,#06b6d4 88%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.kicker{color:#7565ef}
+.hero p{color:#6b6a7e}
+.hero-note{border:1px solid rgba(255,255,255,.82);border-left:2px solid #8b7bff;border-radius:18px;background:rgba(255,255,255,.56);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);box-shadow:0 16px 45px rgba(91,77,255,.07);color:#77748d}
+.hero-note strong{color:#30285d}
+.hero-note:after{background:linear-gradient(90deg,#5b4dff,#06b6d4,#ff8b76)}
+.selector-shell,.verdict-card,.evidence-card,.analytics-panel{border:1px solid rgba(255,255,255,.88);background:rgba(255,255,255,.62);backdrop-filter:blur(24px) saturate(1.55);-webkit-backdrop-filter:blur(24px) saturate(1.55);box-shadow:0 20px 65px rgba(91,77,255,.075)}
+.selector-shell{border-radius:26px}
+.selector-top h2,.board-heading h2,.analytics-head h3{font-family:Fraunces,Georgia,serif;color:#201b42}
+.selector-top span,.pick-label,.profile-eyebrow,.page-label{color:#8984a5}
+.product-pick{border:1px solid rgba(255,255,255,.95);background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(246,243,255,.7));box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 28px rgba(91,77,255,.045);backdrop-filter:blur(18px)}
+.product-monogram,.page-monogram{background:linear-gradient(145deg,#eeeaff,#dcd6ff)!important;color:#5b4dff!important;border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 22px rgba(91,77,255,.10)}
+.product-pick:nth-child(3) .product-monogram,.profile-b .page-monogram{background:linear-gradient(145deg,#e1fbff,#c8f5ff)!important;color:#0896b5!important}
+.additional-picks .product-pick:nth-child(1) .product-monogram{background:linear-gradient(145deg,#fff0e9,#ffd9ce)!important;color:#e85e48!important}
+.additional-picks .product-pick:nth-child(2) .product-monogram{background:linear-gradient(145deg,#efffd9,#dcf7a6)!important;color:#658c14!important}
+.additional-picks .product-pick:nth-child(3) .product-monogram{background:linear-gradient(145deg,#f5e9ff,#e6d0ff)!important;color:#9a50d0!important}
+.product-pick select{border:1px solid rgba(222,216,255,.9);background:rgba(255,255,255,.82);color:#373252}
+.product-pick select:focus{outline:3px solid rgba(91,77,255,.17)}
+.vs-mark{border:1px solid rgba(255,255,255,.95);background:linear-gradient(145deg,#fff,#eeeaff);color:#765cff;box-shadow:0 10px 28px rgba(91,77,255,.13);font-family:Fraunces,serif}
+.primary,.tab[aria-selected=true]{background:linear-gradient(105deg,#635bff,#8a54ff 58%,#5e6ad2);color:#fff;box-shadow:0 10px 26px rgba(91,77,255,.25)}
+.primary:hover{background:linear-gradient(105deg,#5145f4,#7542ee)}
+.swap{border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.72);color:#655c91}
+.tabs{border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.56);backdrop-filter:blur(20px)}
+.tab{color:#77718e}.tab[aria-selected=true]{background:linear-gradient(110deg,#635bff,#8b55ff);box-shadow:0 7px 20px rgba(91,77,255,.2)}
+.comparison-profile{border:1px solid rgba(255,255,255,.92);background:rgba(255,255,255,.58);backdrop-filter:blur(22px) saturate(1.55);-webkit-backdrop-filter:blur(22px) saturate(1.55);box-shadow:0 20px 55px rgba(91,77,255,.07),inset 0 1px 0 rgba(255,255,255,.95);border-radius:23px}
+.comparison-profile:before{height:3px;background:linear-gradient(90deg,#635bff,#b46cff,#06b6d4,#ff8a72)}
+.profile-b:before{background:linear-gradient(90deg,#06b6d4,#5b8dff,#a66aff,#ff9b7d)}
+.profile-index{background:linear-gradient(145deg,#eeeaff,#dcd6ff);color:#5b4dff}.profile-b .profile-index{background:linear-gradient(145deg,#e1fbff,#c8f5ff);color:#0896b5}
+.page-product h3{font-family:Fraunces,Georgia,serif;color:#211b43}
+.page-category,.page-description,.page-usecase{color:#716d89}
+.profile-divider{background:linear-gradient(90deg,rgba(91,77,255,.18),rgba(6,182,212,.15),transparent)}
+.page-point{border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.68);color:#655e85;box-shadow:0 5px 15px rgba(91,77,255,.045)}
+.arena-grid{border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.64);backdrop-filter:blur(22px);border-radius:23px;overflow:hidden;box-shadow:0 20px 55px rgba(91,77,255,.07)}
+.arena-head,.arena-head:first-child{background:rgba(238,234,255,.76);border-color:rgba(255,255,255,.9)}
+.arena-head.product-a{background:rgba(226,220,255,.64)}.arena-head.product-b{background:rgba(211,247,255,.72)}
+.arena-cell{border-color:rgba(255,255,255,.88);color:#716d89}
+.arena-cell.factor{background:rgba(246,243,255,.8);color:#332b60}
+.arena-cell:nth-child(3n+2){background:rgba(237,232,255,.30)}.arena-cell:nth-child(3n){background:rgba(219,248,255,.28)}
+.verdict-card{background:linear-gradient(125deg,rgba(255,255,255,.8),rgba(237,232,255,.7),rgba(221,249,255,.58))}
+.metric-card{border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.66);backdrop-filter:blur(16px)}
+.metric-value,.metric-value:last-child{color:#5b4dff}.bar-track{background:#ece8ff}.bar-fill,.bar-column:last-child .bar-fill{background:linear-gradient(90deg,#635bff,#b16cff,#06b6d4)}
+.use-case,.evidence-link{border-color:rgba(255,255,255,.95);background:rgba(255,255,255,.68);color:#625b80}
+footer{border-color:rgba(255,255,255,.9);color:#8984a5}
+.hero-orbit{position:absolute;z-index:1;right:240px;top:50%;width:270px;height:270px;transform:translateY(-50%);pointer-events:none;perspective:900px}
+.orbit-glow{position:absolute;inset:25px;border-radius:50%;background:conic-gradient(from 20deg,rgba(91,77,255,.25),rgba(6,182,212,.22),rgba(255,90,60,.16),rgba(214,255,87,.22),rgba(91,77,255,.25));filter:blur(34px);animation:glowBreathe 6s ease-in-out infinite}
+.orbit-ring{position:absolute;inset:17px;border:1px solid rgba(125,105,255,.22);border-radius:50%;box-shadow:0 0 28px rgba(91,77,255,.08),inset 0 0 25px rgba(6,182,212,.06)}
+.orbit-ring-one{transform:rotateX(68deg) rotateZ(-22deg);animation:ringSpin 15s linear infinite}
+.orbit-ring-two{inset:38px;border-color:rgba(6,182,212,.28);transform:rotateY(67deg) rotateZ(32deg);animation:ringSpinReverse 19s linear infinite}
+.orbit-core{position:absolute;left:50%;top:50%;width:112px;height:112px;transform:translate(-50%,-50%);border-radius:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(231,225,255,.78) 52%,rgba(212,248,255,.78));border:1px solid rgba(255,255,255,.98);box-shadow:0 18px 55px rgba(91,77,255,.2),inset 0 1px 0 #fff;animation:coreFloat 4s ease-in-out infinite}
+.core-symbol{font-family:Fraunces,serif;font-size:43px;line-height:1;background:linear-gradient(130deg,#5b4dff,#06b6d4);background-clip:text;-webkit-background-clip:text;color:transparent}
+.core-caption{font-size:7px;line-height:1.3;letter-spacing:.15em;text-align:center;font-weight:800;color:#77718f}
+.orbit-track{position:absolute;inset:0;border-radius:50%;transform-style:preserve-3d;animation:orbitTurn 18s linear infinite}
+.orbit-chip{position:absolute;display:flex;align-items:center;gap:6px;padding:9px 12px;border-radius:13px;border:1px solid rgba(255,255,255,.96);background:rgba(255,255,255,.72);backdrop-filter:blur(18px);box-shadow:0 12px 28px rgba(91,77,255,.13);font-size:8px;letter-spacing:.08em;font-weight:850;color:#514a78;white-space:nowrap}
+.orbit-chip b{font-size:12px;color:#6857ff}.chip-one{top:8px;left:86px}.chip-two{right:-5px;top:116px}.chip-three{bottom:8px;left:69px}.chip-four{left:-12px;top:119px}
+.orbit-spark{position:absolute;color:#9c83ff;text-shadow:0 0 16px rgba(91,77,255,.45);animation:sparkPulse 2.5s ease-in-out infinite}.spark-one{right:26px;top:28px;font-size:19px}.spark-two{left:38px;bottom:29px;font-size:16px;animation-delay:1.1s}
+@keyframes orbitTurn{from{transform:rotate(0) rotateY(0)}to{transform:rotate(360deg) rotateY(360deg)}}
+@keyframes ringSpin{from{transform:rotateX(68deg) rotateZ(-22deg)}to{transform:rotateX(68deg) rotateZ(338deg)}}
+@keyframes ringSpinReverse{from{transform:rotateY(67deg) rotateZ(32deg)}to{transform:rotateY(67deg) rotateZ(-328deg)}}
+@keyframes coreFloat{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@keyframes glowBreathe{0%,100%{opacity:.65;scale:.92}50%{opacity:1;scale:1.08}}
+@keyframes sparkPulse{0%,100%{opacity:.45;scale:.8;rotate:0deg}50%{opacity:1;scale:1.25;rotate:30deg}}
+@media(max-width:900px){.hero{grid-template-columns:1fr 190px}.hero-orbit{right:190px;width:220px;height:220px}.orbit-core{width:92px;height:92px}.orbit-chip{font-size:7px;padding:7px 9px}.chip-one{left:67px}.chip-three{left:51px}}
+@media(max-width:650px){.hero{display:block;min-height:0;padding:42px 0 28px}.hero>div:first-child{max-width:100%;padding-right:0}.hero-note{margin-top:18px;max-width:100%}.hero-orbit{position:relative;top:auto;right:auto;transform:none;width:230px;height:230px;margin:12px auto 0}.hero h1{font-size:clamp(42px,12vw,58px)}.comparison-profile-grid{grid-template-columns:1fr}.comparison-profile{min-height:0}}
+@media(prefers-reduced-motion:reduce){.hero-orbit *,.hero-note:after{animation:none!important}}
+
+
+/* BENITEZH finishing pass: layered glass, readable orbit labels, responsive comparison */
+.hero{min-height:360px;align-items:center;overflow:visible}
+.hero-orbit{width:292px;height:292px;right:238px;filter:drop-shadow(0 20px 36px rgba(91,77,255,.10))}
+.orbit-glow{inset:12px;filter:blur(42px);opacity:.9}
+.orbit-ring-one{inset:5px;border-width:1.5px}
+.orbit-ring-two{inset:31px;border-width:1.5px}
+.orbit-track{animation:orbitTurn 22s linear infinite}
+.orbit-chip{transform-origin:center;animation:orbitCounterSpin 22s linear infinite;box-shadow:0 14px 34px rgba(91,77,255,.16),inset 0 1px 0 rgba(255,255,255,.95)}
+.hero-orbit:hover .orbit-track,.hero-orbit:hover .orbit-chip,.hero-orbit:hover .orbit-ring{animation-play-state:paused}
+.orbit-core{width:120px;height:120px;border-radius:38px;box-shadow:0 22px 65px rgba(91,77,255,.24),0 0 0 9px rgba(255,255,255,.22),inset 0 1px 0 #fff}
+.core-symbol{font-size:48px}
+.comparison-profile{transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.comparison-profile:hover{transform:translateY(-4px);border-color:rgba(160,145,255,.55);box-shadow:0 25px 62px rgba(91,77,255,.13),inset 0 1px 0 rgba(255,255,255,.98)}
+.product-pick,.metric-card,.verdict-card,.evidence-card{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.product-pick:focus-within{border-color:rgba(115,94,255,.55);box-shadow:0 0 0 4px rgba(115,94,255,.09),0 14px 35px rgba(91,77,255,.08)}
+.arena-grid{scrollbar-color:#c8bcff rgba(255,255,255,.35);scrollbar-width:thin}
+.arena-table{min-width:780px}
+.arena-head{position:sticky;top:0;z-index:2}
+.arena-cell.factor{position:sticky;left:0;z-index:1;box-shadow:8px 0 16px rgba(91,77,255,.035)}
+.arena-head:first-child{position:sticky;left:0;z-index:3}
+.tab{transition:background .2s ease,color .2s ease,transform .2s ease}
+.tab:hover{color:#5b4dff;transform:translateY(-1px)}
+.primary,.swap{transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+.primary:hover,.swap:hover{transform:translateY(-2px);filter:saturate(1.12)}
+.metric-card:hover,.evidence-link:hover{border-color:rgba(160,145,255,.58);box-shadow:0 12px 28px rgba(91,77,255,.08)}
+@keyframes orbitCounterSpin{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+@media(max-width:900px){
+ .hero{min-height:320px;grid-template-columns:minmax(0,1fr) 210px;gap:20px}
+ .hero-orbit{right:205px;width:240px;height:240px}
+ .orbit-core{width:98px;height:98px;border-radius:30px}
+ .core-symbol{font-size:40px}
+}
+@media(max-width:650px){
+ .hero{display:flex;flex-direction:column;align-items:stretch;min-height:0;gap:14px}
+ .hero-orbit{order:2;position:relative;top:auto;right:auto;transform:none;width:244px;height:244px;margin:5px auto 3px;flex:none}
+ .hero-note{order:3}
+ .hero-orbit .orbit-chip{font-size:8px}
+ .orbit-core{width:100px;height:100px}
+ .arena-grid{max-height:70vh;overflow:auto;overscroll-behavior:contain}
+ .arena-table{min-width:740px}
+ .arena-head:first-child{width:130px}
+ .arena-cell.factor{min-width:130px}
+ .comparison-profile-grid{gap:12px}
+ .comparison-profile{padding:19px}
+ .metric-grid{gap:8px}
+}
+@media(max-width:390px){
+ .hero-orbit{width:218px;height:218px}
+ .orbit-chip{padding:7px 9px;font-size:7px}
+ .arena-table{min-width:700px}
+ .arena-head:first-child,.arena-cell.factor{min-width:112px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-orbit *,.comparison-profile,.product-pick,.metric-card,.verdict-card,.evidence-card,.tab,.primary,.swap{animation:none!important;transition:none!important}
+ .comparison-profile:hover{transform:none}
+}
+
+
+/* Vendor identity and evidence provenance */
+.vendor-mark{display:grid;place-items:center;flex:0 0 auto;overflow:hidden;border:1px solid rgba(255,255,255,.82);background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(237,230,255,.82));box-shadow:0 8px 22px rgba(91,77,255,.12),inset 0 1px 0 #fff}
+.vendor-mark img{display:block;width:70%;height:70%;object-fit:contain}
+.vendor-mark.is-fallback{font-weight:800;color:#6551cf}
+.page-monogram.vendor-mark{width:58px;height:58px;border-radius:19px;font-size:21px}
+.product-monogram.vendor-mark{width:46px;height:46px;border-radius:15px;font-size:17px}
+.vendor-evidence{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:9px}
+.evidence-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border:1px solid rgba(145,125,220,.18);border-radius:999px;background:rgba(255,255,255,.58);font-size:10px;font-weight:700;color:#655b82}
+.evidence-pill:before{content:"";width:6px;height:6px;border-radius:50%;background:#a69bbd}
+.evidence-pill[data-status="verified"]:before{background:#22a982}
+.evidence-pill[data-status="needs_review"]:before{background:#e4a23c}
+.evidence-pill[data-status="unconfirmed"]:before{background:#a69bbd}
+.evidence-date{font-size:10px;color:#89819f}
+.page-category{margin-bottom:2px}
+@media(max-width:650px){.vendor-evidence{gap:5px}.evidence-pill{font-size:9px;padding:5px 7px}}
+
 </style>
 </head>
 <body>
@@ -153,6 +325,12 @@ footer{border-top:1px solid #e9e6e2;padding:22px 0 30px;display:flex;justify-con
 <section class="hero">
 <div><div class="kicker">THE DECISION ARENA · BENITEZH DECISION INTELLIGENCE</div><h1>Make the call<br>with <em>confidence.</em></h1><p>A clear, side-by-side look at the software on your shortlist. Compare what the catalog actually knows, see what still needs verification, and follow the evidence before you decide.</p></div>
 <aside class="hero-note"><strong>Clarity over a forced winner.</strong>Some tools are better for different jobs. BENITEZH shows the available information and leaves room for a tie when the evidence does not support a single best choice.</aside>
+<div class="hero-orbit" aria-hidden="true">
+  <div class="orbit-glow"></div><div class="orbit-ring orbit-ring-one"></div><div class="orbit-ring orbit-ring-two"></div>
+  <div class="orbit-core"><span class="core-symbol">B</span><span class="core-caption">DECISION<br>INTELLIGENCE</span></div>
+  <div class="orbit-track"><span class="orbit-chip chip-one"><b>✦</b> AI MATCH</span><span class="orbit-chip chip-two"><b>◈</b> ROI</span><span class="orbit-chip chip-three"><b>◎</b> EVIDENCE</span><span class="orbit-chip chip-four"><b>⌘</b> STACK</span></div>
+  <span class="orbit-spark spark-one">✦</span><span class="orbit-spark spark-two">✧</span>
+</div>
 </section>
 <section class="selector-shell" aria-labelledby="selector-title">
 <div class="selector-top"><h2 id="selector-title">Choose your contenders</h2><span>HEAD-TO-HEAD COMPARISON</span></div>
@@ -177,10 +355,9 @@ footer{border-top:1px solid #e9e6e2;padding:22px 0 30px;display:flex;justify-con
 <button class="tab" type="button" role="tab" data-tab="integrations" aria-selected="false">Integrations</button>
 <button class="tab" type="button" role="tab" data-tab="security" aria-selected="false">Security</button>
 </div>
-<div class="book-spread" id="book-spread" aria-label="First two selected software products shown as facing pages">
-<article class="book-page page-a"><div class="page-eyebrow">CONTENDER ONE · FIELD NOTES</div><div class="page-product"><div class="page-monogram" id="page-mark-a">A</div><div><h3 id="page-name-a">ActiveCampaign</h3><div class="page-category" id="page-category-a">EMAIL MARKETING</div></div></div><div class="page-rule"></div><div class="page-description" id="page-desc-a">A closer look at the first product in your comparison.</div><div class="page-label">BEST FOR</div><div class="page-usecase" id="page-best-a">Use case from catalog</div><div class="page-label">CATALOG NOTES</div><div class="page-points" id="page-points-a"><span class="page-point">Strengths and trade-offs</span></div><span class="book-page-number">01</span></article>
-<div class="book-spine" aria-hidden="true"></div>
-<article class="book-page page-b"><div class="page-eyebrow">CONTENDER TWO · FIELD NOTES</div><div class="page-product"><div class="page-monogram" id="page-mark-b">B</div><div><h3 id="page-name-b">Mailchimp</h3><div class="page-category" id="page-category-b">EMAIL MARKETING</div></div></div><div class="page-rule"></div><div class="page-description" id="page-desc-b">A closer look at the second product in your comparison.</div><div class="page-label">BEST FOR</div><div class="page-usecase" id="page-best-b">Use case from catalog</div><div class="page-label">CATALOG NOTES</div><div class="page-points" id="page-points-b"><span class="page-point">Strengths and trade-offs</span></div><span class="book-page-number">02</span></article>
+<div class="comparison-profile-grid" id="book-spread" aria-label="Selected software profiles">
+<article class="comparison-profile profile-a"><div class="profile-topline"><span class="profile-index">01</span><span class="profile-eyebrow">SOFTWARE PROFILE · CONTENDER ONE</span></div><div class="page-product"><div class="page-monogram" id="page-mark-a">A</div><div><h3 id="page-name-a">ActiveCampaign</h3><div class="page-category" id="page-category-a">EMAIL MARKETING</div></div></div><div class="profile-divider"></div><div class="page-description" id="page-desc-a">A closer look at the first product in your comparison.</div><div class="page-label">BEST FOR</div><div class="page-usecase" id="page-best-a">Use case from catalog</div><div class="page-label">CATALOG NOTES</div><div class="page-points" id="page-points-a"><span class="page-point">Strengths and trade-offs</span></div></article>
+<article class="comparison-profile profile-b"><div class="profile-topline"><span class="profile-index">02</span><span class="profile-eyebrow">SOFTWARE PROFILE · CONTENDER TWO</span></div><div class="page-product"><div class="page-monogram" id="page-mark-b">B</div><div><h3 id="page-name-b">Mailchimp</h3><div class="page-category" id="page-category-b">EMAIL MARKETING</div></div></div><div class="profile-divider"></div><div class="page-description" id="page-desc-b">A closer look at the second product in your comparison.</div><div class="page-label">BEST FOR</div><div class="page-usecase" id="page-best-b">Use case from catalog</div><div class="page-label">CATALOG NOTES</div><div class="page-points" id="page-points-b"><span class="page-point">Strengths and trade-offs</span></div></article>
 </div>
 <div class="arena-grid" id="arena-grid"><div class="arena-empty">Choose two products, then build your comparison. The board will show available catalog details and clearly label missing information.</div></div>
 <section class="analytics-panel" id="analytics-panel" aria-label="Comparison analytics">
@@ -229,7 +406,8 @@ function updateNames(){
   const name=$("name-"+id);
   if(name)name.textContent=item?item.name:(index<2?"Select a tool":"Add another tool");
   const mark=$("monogram-"+id);
-  if(mark)mark.textContent=item?(item.name.trim()[0]||"?").toUpperCase():String.fromCharCode(65+index);
+  if(mark){if(item)setVendorMark(mark,item);else{mark.textContent=String.fromCharCode(65+index);mark.classList.remove("vendor-mark","is-fallback");}}
+  if(item){const head=$("name-"+id).parentElement;const old=head.querySelector(".vendor-evidence");if(old)old.remove();head.appendChild(evidenceBadge(item));}else{const head=$("name-"+id).parentElement;const old=head.querySelector(".vendor-evidence");if(old)old.remove();}
  });
 }
 function setTab(tab){
@@ -245,10 +423,33 @@ function rowsFor(matrix,tab){
  if(tab==="integrations")return [{key:"integrations",label:"Integrations",values:matrix.tools.map(()=>({value:"Integration coverage is not recorded in this comparison dataset. Check the vendor's official documentation.",sourceUrl:null}))}];
  return [{key:"security",label:"Security & compliance",values:matrix.tools.map(()=>({value:"Security and compliance evidence is not recorded in this comparison dataset. Review current vendor documentation.",sourceUrl:null}))}];
 }
+function setVendorMark(element,item){
+ if(!element)return;
+ const initial=(item.name.trim()[0]||"?").toUpperCase();
+ element.textContent=initial;element.classList.add("vendor-mark","is-fallback");
+ const favicon=window.BENITEZHComparisonMatrix.getVendorFaviconUrl(item);
+ if(!favicon)return;
+ const img=document.createElement("img");
+ img.src=favicon;img.alt=item.name+" logo";img.loading="lazy";img.referrerPolicy="no-referrer";
+ img.addEventListener("load",()=>element.classList.remove("is-fallback"),{once:true});
+ img.addEventListener("error",()=>{img.remove();element.textContent=initial;element.classList.add("is-fallback");},{once:true});
+ element.textContent="";element.appendChild(img);
+}
+function evidenceBadge(item){
+ const summary=window.BENITEZHComparisonMatrix.getEvidenceSummary(item);
+ const labels={verified:"Verified record",needs_review:"Needs review",unconfirmed:"Unconfirmed"};
+ const wrapper=document.createElement("div");wrapper.className="vendor-evidence";
+ const pill=document.createElement("span");pill.className="evidence-pill";pill.dataset.status=summary.status;
+ pill.textContent=labels[summary.status]+" · "+summary.sourceCount+" source links";
+ wrapper.appendChild(pill);
+ if(summary.latestCheckedAt){const date=document.createElement("span");date.className="evidence-date";date.textContent="Latest recorded check: "+summary.latestCheckedAt;wrapper.appendChild(date);}
+ return wrapper;
+}
 function renderBookItem(item,suffix){
- $("page-mark-"+suffix).textContent=(item.name.trim()[0]||"?").toUpperCase();
+ setVendorMark($("page-mark-"+suffix),item);
  $("page-name-"+suffix).textContent=item.name;
  $("page-category-"+suffix).textContent=item.category||item.cat||"CATEGORY NOT LISTED";
+ const pageProduct=$("page-category-"+suffix).parentElement;const oldEvidence=pageProduct.querySelector(".vendor-evidence");if(oldEvidence)oldEvidence.remove();pageProduct.appendChild(evidenceBadge(item));
  $("page-desc-"+suffix).textContent=item.description||item.desc||"No product overview is recorded in the catalog.";
  $("page-best-"+suffix).textContent=item.bestFor||"Not specified in the catalog.";
  const points=[...(item.pros||[]).slice(0,2).map(value=>"+"+value),...(item.cons||[]).slice(0,2).map(value=>"−"+value)];
