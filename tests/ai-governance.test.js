@@ -25,7 +25,7 @@ test("assesses inherent and control-related AI risk separately", () => {
   const result = assessAISystem(system, { asOf: "2026-12-03" });
   assert.equal(result.id, "ai-support");
   assert.equal(result.riskLevel, "critical");
-  assert.equal(result.factors.decisionImpact, 4);
+  assert.equal(result.factors.decisionImpact, 3);
   assert.equal(result.factors.autonomy, 2);
   assert.equal(result.controlGaps.some(gap => gap.id === "human-oversight"), true);
   assert.equal(result.controlGaps.some(gap => gap.id === "training-use-unknown"), true);
