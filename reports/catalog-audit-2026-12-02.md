@@ -23,6 +23,7 @@ Read-only structural audit of the current `main` branch catalog at `features/cat
 - Every original `cat` / `category` value remains unchanged. The mapping does not verify vendor identity, product scope, or product claims.
 - Browse Tools now uses primary groups for category chips, dropdown filters, category sorting, and discovery tiles. Detail records retain the original category label.
 - PR #140 (Browse integration) and PR #141 (73 explicit reviewed mappings plus regression matrix) are merged to `main`. All three GitHub Actions workflows for PR #141 completed successfully: `Zevara source regression tests`, `BENITEZH regression tests`, and `Catalog foundation tests`.
+- PR #142 tightens the regression gate to require **1,250 / 1,250 mapped and 0 Unclassified** for the current catalog; all three GitHub Actions workflows completed successfully.
 - The 73 labels were explicitly reviewed and added to `REVIEWED_CATEGORY_OVERRIDES`; the regression matrix checks every label, expected primary group, and preservation of the raw label.
 - Remaining work: validate taxonomy assignments against product identity and use cases, and perform real browser QA on mobile and desktop after deployment.
 
