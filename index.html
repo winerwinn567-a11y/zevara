@@ -1604,7 +1604,7 @@ function runComparison() {
   
   // Rows
   var rows = [
-    ['Starting Price', t1.priceFree ? '<span style="color:#16a34a;font-weight:700;">Free available</span>' : '<strong>
+    ['Pricing', 'Not verified', 'Not verified'],
     ['Rating (approx.)', !(Number(t1.rating)>0) ? 'Not rated' : '⭐ ' + t1.rating + '/5', !(Number(t2.rating)>0) ? 'Not rated' : '⭐ ' + t2.rating + '/5'],
     ['Best For', t1.bestFor, t2.bestFor],
     ['Risk Level', riskBadge(t1.risk), riskBadge(t2.risk)],
@@ -4062,18 +4062,20 @@ document.addEventListener('DOMContentLoaded', function(){
 <script>
 /* BENITEZH browse: semua kartu dibuat dari satu sumber data (ZEVARA_TOOLS) */
 (function(){
-  var LIMIT=12, state={cat:'All',all:false,query:''}, T=window.ZEVARA_TOOLS||[];
+  var LIMIT=12, state={cat:'All',all:false,query:''}, T=window.BENITEZH_BROWSE_TOOLS||window.ZEVARA_TOOLS||[];
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
   var COLORS=['#7c3aed','#06b6d4','#1e1b4b','#f59e0b','#10b981','#ef4444'];
   var VENDOR_DOMAINS={"activecampaign":"activecampaign.com","mailchimp":"mailchimp.com","brevo":"brevo.com","convertkit":"convertkit.com","klaviyo":"klaviyo.com","hubspot":"hubspot.com","pipedrive":"pipedrive.com","zoho-crm":"zoho.com","notion":"notion.so","monday":"monday.com","asana":"asana.com","clickup":"clickup.com","figma":"figma.com","canva":"canva.com","quickbooks":"quickbooks.intuit.com","xero":"xero.com","wave":"waveapps.com","slack":"slack.com","shopify":"shopify.com","woocommerce":"woocommerce.com","chatgpt":"openai.com","grammarly":"grammarly.com","google-analytics":"analytics.google.com","hotjar":"hotjar.com","gusto":"gusto.com","docusign":"docusign.com","pandadoc":"pandadoc.com","zendesk":"zendesk.com","freshdesk":"freshdesk.com","calendly":"calendly.com","loom":"loom.com","semrush":"semrush.com","ahrefs":"ahrefs.com","zapier":"zapier.com","make":"make.com","buffer":"buffer.com","vercel":"vercel.com","dropbox":"dropbox.com","1password":"1password.com","bitwarden":"bitwarden.com","typeform":"typeform.com","zoom":"zoom.us","airtable":"airtable.com","webflow":"webflow.com","stripe":"stripe.com","jasper":"jasper.ai","intercom":"intercom.com","crisp":"crisp.chat","nordvpn":"nordvpn.com","gmail":"google.com","systeme-io":"systeme.io"};
-  var counts={}; T.forEach(function(t){counts[t.cat]=(counts[t.cat]||0)+1;});
-  function bucket(t){return t.cat||'Other';}
-  var cats=['All'].concat(Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]||a.localeCompare(b);}));
+  var counts={}, cats=['All'];
+  function bucket(t){return t.cat||t.category||'Other';}
+  function safeOfficialUrl(value){try{var url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password;}catch(_){return false;}}
+  function rebuildCategories(){counts={};T.forEach(function(t){var c=bucket(t);counts[c]=(counts[c]||0)+1;});cats=['All'].concat(Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]||a.localeCompare(b);}));}
+  rebuildCategories();
   
   function link(u,txt){return (u&&/^https?:/.test(u))?'<a href="'+esc(u)+'" target="_blank" rel="nofollow noopener noreferrer" style="color:#7c3aed;text-decoration:none;font-weight:600;">'+txt+'</a>':'';}
   function card(t){
     var aff=!!t.affiliate, col=COLORS[t.name.charCodeAt(0)%COLORS.length];
-    var price=t.priceFree?(t.price>0?'Legacy free tier – from $'+t.price+'/mo':'Legacy free tier'):'Legacy price – $'+t.price+'/mo';
+    var price='Pricing not verified';
     var li=function(a){return (a||[]).slice(0,2).map(function(x){return '<div style="font-size:12px;color:#4b5563;">• '+esc(x)+'</div>';}).join('');};
     var src=[link(t.g2Link,'G2'),link(t.capterraLink,'Capterra'),link(t.pricingLink,'Pricing')].filter(Boolean).join(' · ');
     var officialUrl=[t.officialWebsiteUrl,t.officialUrl,t.websiteUrl].filter(function(u){return typeof u==='string'&&/^https:\/\/[^\s"'<>]+$/i.test(u)&&u!==t.affiliateUrl&&u!==t.pricingLink&&u!==t.featuresLink;})[0];
@@ -4089,7 +4091,7 @@ document.addEventListener('DOMContentLoaded', function(){
      +'<div><div style="font-weight:800;font-size:15px;color:#1e1b4b;">'+esc(t.name)+'</div><div style="font-size:11px;color:#6b7280;font-weight:600;">'+esc(t.cat)+'</div></div></div>'
      +'<div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;"><span style="background:#f0fdf4;color:#16a34a;padding:3px 8px;border-radius:100px;font-size:11px;font-weight:700;">'+esc(Number(t.rating)>0?t.rating+' ★':'N/A')+'</span>'+(aff?'<span style="background:#7c3aed;color:#fff;padding:2px 8px;border-radius:100px;font-size:10px;font-weight:700;">[Ad]</span>':'')+'</div></div>'
      +'<div style="padding:16px;"><div style="font-size:13px;color:#6b7280;margin-bottom:10px;">'+esc(t.desc)+'</div>'
-     +'<div style="font-size:11px;color:#7c3aed;font-weight:700;margin-bottom:10px;">Best for: '+esc(t.bestFor)+' · BENITEZH Score '+esc(Number(t.zevaraScore)>0?t.zevaraScore+'/100':'Not rated')+'</div>'
+     +'<div style="font-size:11px;color:#7c3aed;font-weight:700;margin-bottom:10px;">'+esc(t.verificationStatus==='needs_review'?'Candidate listing · details require verification':'Best for: '+(t.bestFor||'Not specified')+' · BENITEZH Score '+(Number(t.zevaraScore)>0?t.zevaraScore+'/100':'Not rated'))+'</div>'
      +'<div style="margin-bottom:8px;"><div style="font-size:11px;font-weight:700;color:#16a34a;margin-bottom:4px;">✅ PROS</div>'+li(t.pros)+'</div>'
      +'<div style="margin-bottom:12px;"><div style="font-size:11px;font-weight:700;color:#ef4444;margin-bottom:4px;">❌ CONS</div>'+li(t.cons)+'</div>'
      +'<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-top:12px;border-top:1px solid #f3f4f6;"><div style="font-size:14px;font-weight:800;color:#1e1b4b;">'+esc(price)+'</div><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">'+officialCta+affiliateCta+'</div></div>'
@@ -4114,6 +4116,16 @@ document.addEventListener('DOMContentLoaded', function(){
   document.addEventListener('DOMContentLoaded',function(){
     document.getElementById('browse-more').addEventListener('click',function(){state.all=true;render();});
     render();
+    fetch('/features/catalog.json',{headers:{Accept:'application/json'}}).then(function(response){if(!response.ok)throw new Error('Shared catalog unavailable');return response.json();}).then(function(data){
+      if(!Array.isArray(data))throw new Error('Shared catalog format invalid');
+      var legacyBySlug=new Map((window.ZEVARA_TOOLS||[]).map(function(item){return [item.slug,item];}));
+      var expanded=data.filter(function(t){return t&&typeof t.name==='string'&&typeof t.slug==='string'&&typeof t.officialWebsiteUrl==='string'&&safeOfficialUrl(t.officialWebsiteUrl);}).map(function(item){
+        var legacy=legacyBySlug.get(item.slug);if(!legacy)return item;
+        return Object.assign({},item,legacy,{officialWebsiteUrl:item.officialWebsiteUrl,verificationStatus:item.verificationStatus,verifiedAt:item.verifiedAt,priceVerificationStatus:item.priceVerificationStatus});
+      });
+      if(!expanded.length)return;
+      T=expanded;window.BENITEZH_BROWSE_TOOLS=T;state.all=false;rebuildCategories();render();
+    }).catch(function(){/* Keep the embedded legacy catalog as a safe fallback. */});
   });
 })();
 </script>
