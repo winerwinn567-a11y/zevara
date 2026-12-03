@@ -16,7 +16,7 @@ test("changing either product clears stale gap results and source links", () => 
 test("gap analysis surfaces catalog verification state without calling it an audit", () => {
   assert.match(html, /verificationStatus/);
   assert.match(html, /Source review required|Catalog record verified/);
-  assert.match(html, /not a verified feature-by-feature audit/i);
+  assert.match(html, /not a verified feature checklist/i);
 });
 
 test("evidence links accept HTTPS source URLs only", () => {
