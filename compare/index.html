@@ -295,6 +295,23 @@ footer{border-color:rgba(255,255,255,.9);color:#8984a5}
  .comparison-profile:hover{transform:none}
 }
 
+
+/* Vendor identity and evidence provenance */
+.vendor-mark{display:grid;place-items:center;flex:0 0 auto;overflow:hidden;border:1px solid rgba(255,255,255,.82);background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(237,230,255,.82));box-shadow:0 8px 22px rgba(91,77,255,.12),inset 0 1px 0 #fff}
+.vendor-mark img{display:block;width:70%;height:70%;object-fit:contain}
+.vendor-mark.is-fallback{font-weight:800;color:#6551cf}
+.page-monogram.vendor-mark{width:58px;height:58px;border-radius:19px;font-size:21px}
+.product-monogram.vendor-mark{width:46px;height:46px;border-radius:15px;font-size:17px}
+.vendor-evidence{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:9px}
+.evidence-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border:1px solid rgba(145,125,220,.18);border-radius:999px;background:rgba(255,255,255,.58);font-size:10px;font-weight:700;color:#655b82}
+.evidence-pill:before{content:"";width:6px;height:6px;border-radius:50%;background:#a69bbd}
+.evidence-pill[data-status="verified"]:before{background:#22a982}
+.evidence-pill[data-status="needs_review"]:before{background:#e4a23c}
+.evidence-pill[data-status="unconfirmed"]:before{background:#a69bbd}
+.evidence-date{font-size:10px;color:#89819f}
+.page-category{margin-bottom:2px}
+@media(max-width:650px){.vendor-evidence{gap:5px}.evidence-pill{font-size:9px;padding:5px 7px}}
+
 </style>
 </head>
 <body>
@@ -389,7 +406,8 @@ function updateNames(){
   const name=$("name-"+id);
   if(name)name.textContent=item?item.name:(index<2?"Select a tool":"Add another tool");
   const mark=$("monogram-"+id);
-  if(mark)mark.textContent=item?(item.name.trim()[0]||"?").toUpperCase():String.fromCharCode(65+index);
+  if(mark){if(item)setVendorMark(mark,item);else{mark.textContent=String.fromCharCode(65+index);mark.classList.remove("vendor-mark","is-fallback");}}
+  if(item){const head=$("name-"+id).parentElement;const old=head.querySelector(".vendor-evidence");if(old)old.remove();head.appendChild(evidenceBadge(item));}else{const head=$("name-"+id).parentElement;const old=head.querySelector(".vendor-evidence");if(old)old.remove();}
  });
 }
 function setTab(tab){
@@ -405,10 +423,33 @@ function rowsFor(matrix,tab){
  if(tab==="integrations")return [{key:"integrations",label:"Integrations",values:matrix.tools.map(()=>({value:"Integration coverage is not recorded in this comparison dataset. Check the vendor's official documentation.",sourceUrl:null}))}];
  return [{key:"security",label:"Security & compliance",values:matrix.tools.map(()=>({value:"Security and compliance evidence is not recorded in this comparison dataset. Review current vendor documentation.",sourceUrl:null}))}];
 }
+function setVendorMark(element,item){
+ if(!element)return;
+ const initial=(item.name.trim()[0]||"?").toUpperCase();
+ element.textContent=initial;element.classList.add("vendor-mark","is-fallback");
+ const favicon=window.BENITEZHComparisonMatrix.getVendorFaviconUrl(item);
+ if(!favicon)return;
+ const img=document.createElement("img");
+ img.src=favicon;img.alt=item.name+" logo";img.loading="lazy";img.referrerPolicy="no-referrer";
+ img.addEventListener("load",()=>element.classList.remove("is-fallback"),{once:true});
+ img.addEventListener("error",()=>{img.remove();element.textContent=initial;element.classList.add("is-fallback");},{once:true});
+ element.textContent="";element.appendChild(img);
+}
+function evidenceBadge(item){
+ const summary=window.BENITEZHComparisonMatrix.getEvidenceSummary(item);
+ const labels={verified:"Verified record",needs_review:"Needs review",unconfirmed:"Unconfirmed"};
+ const wrapper=document.createElement("div");wrapper.className="vendor-evidence";
+ const pill=document.createElement("span");pill.className="evidence-pill";pill.dataset.status=summary.status;
+ pill.textContent=labels[summary.status]+" · "+summary.sourceCount+" source links";
+ wrapper.appendChild(pill);
+ if(summary.latestCheckedAt){const date=document.createElement("span");date.className="evidence-date";date.textContent="Latest recorded check: "+summary.latestCheckedAt;wrapper.appendChild(date);}
+ return wrapper;
+}
 function renderBookItem(item,suffix){
- $("page-mark-"+suffix).textContent=(item.name.trim()[0]||"?").toUpperCase();
+ setVendorMark($("page-mark-"+suffix),item);
  $("page-name-"+suffix).textContent=item.name;
  $("page-category-"+suffix).textContent=item.category||item.cat||"CATEGORY NOT LISTED";
+ const pageProduct=$("page-category-"+suffix).parentElement;const oldEvidence=pageProduct.querySelector(".vendor-evidence");if(oldEvidence)oldEvidence.remove();pageProduct.appendChild(evidenceBadge(item));
  $("page-desc-"+suffix).textContent=item.description||item.desc||"No product overview is recorded in the catalog.";
  $("page-best-"+suffix).textContent=item.bestFor||"Not specified in the catalog.";
  const points=[...(item.pros||[]).slice(0,2).map(value=>"+"+value),...(item.cons||[]).slice(0,2).map(value=>"−"+value)];
