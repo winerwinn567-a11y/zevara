@@ -140,6 +140,72 @@ footer{border-top:1px solid #e9e6e2;padding:22px 0 30px;display:flex;justify-con
 .arena-head:first-child{width:180px}
 .arena-head:not(:first-child){width:auto}
 @media(max-width:650px){.additional-picks{grid-template-columns:1fr}.arena-table{min-width:760px}.arena-head:first-child{width:125px}}
+ 
+/* BENITEZH Decision Arena — soft glass visual system */
+:root{--arena-ink:#29213f;--arena-muted:#85809a;--arena-violet:#7359f5;--arena-cyan:#20b8d0;--arena-coral:#f08d91}
+body{background:radial-gradient(ellipse at 7% 0%,#d8d0ffb8,transparent 34%),radial-gradient(ellipse at 93% 9%,#c9f5f8a6,transparent 30%),linear-gradient(180deg,#faf8ff 0%,#f3f0ff 58%,#fffaff 100%);color:var(--arena-ink)}
+header{background:#fbf9ffbd;border-bottom-color:#ffffffd9;backdrop-filter:blur(24px) saturate(1.5)}
+.brand-mark{background:linear-gradient(145deg,#8068ff,#5541db);color:#fff;box-shadow:0 9px 24px #7359f540}
+.navlinks a:hover,.navlinks a[aria-current=page]{color:#7359f5}
+.hero.decision-hero{position:relative;grid-template-columns:1.05fr .95fr;gap:20px;align-items:center;min-height:465px;padding:52px 0 38px;overflow:hidden}
+.decision-copy{position:relative;z-index:2}.decision-copy .kicker{color:#7869d7;font-weight:900}
+.decision-copy h1{font-size:clamp(53px,7vw,82px);line-height:.94;letter-spacing:-.07em;color:#29213f}
+.decision-copy h1 em{background:linear-gradient(100deg,#7156f3,#a16df1 50%,#19b9d1);background-clip:text;-webkit-background-clip:text;color:transparent}
+.decision-copy p{max-width:570px;color:#77728e;line-height:1.85}
+.decision-proof{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.decision-proof span{padding:9px 12px;border:1px solid #fff;border-radius:30px;background:#ffffff9c;color:#77708f;font-size:9px;font-weight:800}
+.decision-cta{display:inline-flex;align-items:center;gap:22px;padding:14px 18px;border-radius:14px;background:linear-gradient(110deg,#785df5,#5544db);color:white;font-size:11px;font-weight:850;box-shadow:0 12px 28px #7359f53b}
+.decision-cta b{font-size:16px}
+.decision-orbit{position:relative;width:min(100%,420px);aspect-ratio:1;margin:auto;display:grid;place-items:center}
+.decision-halo{position:absolute;border:1px solid #8069ed48;border-radius:50%;box-shadow:0 0 0 13px #ffffff25}
+.halo-one{inset:10%;transform:rotate(-24deg) scaleY(.72);animation:arenaSpin 21s linear infinite}
+.halo-two{inset:21%;transform:rotate(32deg) scaleY(.78);border-color:#20b8d04d;animation:arenaSpinBack 26s linear infinite}
+.decision-core{position:relative;z-index:2;width:36%;aspect-ratio:1;border-radius:31%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transform:rotate(-8deg);background:linear-gradient(145deg,#fff,#ece7ff);border:1px solid #fff;box-shadow:0 25px 70px #5a4abf38,inset 0 2px 5px #fff}
+.decision-core>span{font-size:7px;letter-spacing:.2em;color:#8278bd;font-weight:900}.decision-core>b{font:italic 54px Georgia,serif;color:#7158ec;line-height:1}.decision-core small{font-size:7px;letter-spacing:.16em;text-align:center;color:#8278bd;font-weight:900}
+.decision-node{position:absolute;z-index:3;width:70px;height:70px;border:1px solid #fff;border-radius:22px;background:#ffffffc9;backdrop-filter:blur(18px);box-shadow:0 14px 34px #51468b22;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;animation:arenaFloat 5.5s ease-in-out infinite}
+.decision-node b{font:700 24px Georgia,serif;color:#7058ef}.decision-node span{font-size:7px;letter-spacing:.12em;color:#8a83a4;font-weight:900}
+.node-a{top:13%;left:8%}.node-b{top:21%;right:2%;animation-delay:-1.5s}.node-c{bottom:13%;left:11%;animation-delay:-2.7s}
+.decision-orbit-label{position:absolute;bottom:3%;font-size:7px;letter-spacing:.19em;color:#9992b8;font-weight:900}
+.contender-showcase{display:grid;grid-template-columns:minmax(0,1fr) 78px minmax(0,1fr);align-items:stretch;gap:12px;margin:17px 0 15px}
+.contender-card{position:relative;min-width:0;padding:22px;border:1px solid #ffffffed;border-radius:24px;background:linear-gradient(145deg,#ffffffd9,#f7f4ffb8);backdrop-filter:blur(22px) saturate(1.4);box-shadow:0 18px 48px #54478f13;overflow:hidden}
+.contender-card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#8067f5,#20bfd0)}
+.contender-b:before{background:linear-gradient(90deg,#f19a9a,#a47af0,#20bfd0)}
+.contender-topline{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.contender-index{font-size:8px;letter-spacing:.16em;color:#9992b4;font-weight:900}
+.contender-orb{width:29px;height:29px;display:grid;place-items:center;border-radius:10px;background:#eeeaff;color:#7058ef;font:700 15px Georgia,serif}
+.contender-b .contender-orb{background:#fff0f0;color:#d77f8b}
+.contender-brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.contender-brand .page-monogram{width:47px;height:47px;border-radius:15px;background:linear-gradient(145deg,#eae5ff,#d9f7fb);color:#7058ef}
+.contender-b .page-monogram{background:linear-gradient(145deg,#fff0ed,#eee6ff);color:#ce7d9a}
+.contender-brand h3{font:600 25px Georgia,serif;letter-spacing:-.04em;margin:0;color:#302746;overflow-wrap:anywhere}
+.contender-brand .page-category{font-size:8px;letter-spacing:.13em;color:#938ca8;margin-top:5px}
+.contender-description{min-height:70px;font:15px/1.55 Georgia,serif;color:#6f6984}
+.contender-detail{padding:12px 0;border-top:1px solid #eae5f6}
+.contender-detail>span{display:block;margin-bottom:7px;font-size:7px;letter-spacing:.16em;color:#a09ab3;font-weight:900}
+.contender-detail>strong{font-size:11px;color:#514967;line-height:1.6}
+.page-points{gap:6px}.page-point{border-color:#e9e3fa;background:#ffffffbd;color:#766d91}
+.contender-vs{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px}
+.contender-vs span{width:53px;height:53px;display:grid;place-items:center;border:1px solid #fff;border-radius:50%;background:linear-gradient(145deg,#fff,#eae5ff);box-shadow:0 10px 28px #5d4da51f;color:#8068df;font:italic 17px Georgia,serif}
+.contender-vs small{font-size:7px;letter-spacing:.12em;color:#a09ab4;writing-mode:vertical-rl}
+.selector-shell,.analytics-panel,.verdict-card,.evidence-card{border-color:#ffffffed;background:#ffffffa8;backdrop-filter:blur(22px) saturate(1.35);box-shadow:0 18px 50px #54478f13;border-radius:24px}
+.selector-shell{padding:24px}.selector-top h2,.board-heading h2,.analytics-head h3,.verdict-card h3{color:#302746}
+.product-pick{border-color:#ebe6f8;background:linear-gradient(145deg,#fff,#f8f5ff)}
+.product-monogram{background:#eeeaff;color:#7058ef}.product-pick:nth-child(3) .product-monogram{background:#fff0f0;color:#ce7d9a}
+.product-pick select{border-color:#e7e1f4;background:#fff}
+.primary{background:linear-gradient(110deg,#785df5,#5544db);box-shadow:0 9px 22px #7359f52b}.primary:hover{background:#5947dc}
+.swap{border-color:#e9e3f6;background:#ffffffc9;color:#77708f}
+.tabs{border-color:#fff;background:#ffffffa0;border-radius:15px}.tab{color:#8c85a1}.tab[aria-selected=true]{background:#7057f5;box-shadow:0 6px 15px #7057f52b}
+.arena-grid{border-color:#fff;background:#ffffffb8;border-radius:21px;box-shadow:0 16px 42px #54478f10}
+.arena-head{background:#f8f5ff;border-color:#eee9f8}.arena-head:first-child,.arena-cell.factor{background:#f6f3fc;color:#51496b}
+.arena-head.product-a{background:#f0edff}.arena-head.product-b{background:#fff0f1}
+.arena-cell{border-color:#efebf7;color:#716b83}.arena-cell:nth-child(3n+2){background:#f6f3ff80}.arena-cell:nth-child(3n){background:#fff5f580}
+.metric-card,.comparison-bars,.use-case,.evidence-link{border-color:#eee8f8;background:#ffffffc7;border-radius:14px}
+.metric-value{color:#7058ef}.metric-value:last-child{color:#cf8295}.bar-fill{background:linear-gradient(90deg,#9d8bff,#6c55ed)}.bar-column:last-child .bar-fill{background:linear-gradient(90deg,#f3aaa9,#a77bea)}
+@keyframes arenaSpin{to{transform:rotate(336deg) scaleY(.72)}}@keyframes arenaSpinBack{to{transform:rotate(-328deg) scaleY(.78)}}@keyframes arenaFloat{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@media(max-width:760px){.hero.decision-hero{grid-template-columns:1fr;min-height:0;padding:42px 0 23px}.decision-orbit{width:min(88vw,360px);margin:0 auto}.contender-showcase{grid-template-columns:1fr;gap:9px}.contender-vs{flex-direction:row;padding:2px}.contender-vs small{writing-mode:initial}.contender-vs span{width:39px;height:39px}.contender-card{padding:18px}.contender-description{min-height:0}}
+@media(max-width:480px){.decision-copy h1{font-size:clamp(46px,14vw,62px)}.decision-node{width:58px;height:58px;border-radius:18px}.node-a{left:1%}.node-b{right:0}.node-c{left:4%}.contender-brand h3{font-size:21px}.selector-shell{padding:15px}}
+@media(prefers-reduced-motion:reduce){.halo-one,.halo-two,.decision-node{animation:none}.decision-cta,.contender-card,.tab{transition:none}}
+
 </style>
 </head>
 <body>
@@ -150,9 +216,9 @@ footer{border-top:1px solid #e9e6e2;padding:22px 0 30px;display:flex;justify-con
 <a href="/">Home</a><a href="/browse/">Browse Tools</a><a href="/compare/" aria-current="page">Compare</a><a href="/matcher/">Tool Matcher</a><a href="/alternatives/">Alternatives</a><a href="/workspace/">Saved Stacks</a>
 </nav></div></header>
 <main class="wrap">
-<section class="hero">
-<div><div class="kicker">THE DECISION ARENA · BENITEZH DECISION INTELLIGENCE</div><h1>Make the call<br>with <em>confidence.</em></h1><p>A clear, side-by-side look at the software on your shortlist. Compare what the catalog actually knows, see what still needs verification, and follow the evidence before you decide.</p></div>
-<aside class="hero-note"><strong>Clarity over a forced winner.</strong>Some tools are better for different jobs. BENITEZH shows the available information and leaves room for a tie when the evidence does not support a single best choice.</aside>
+<section class="hero decision-hero">
+<div class="decision-copy"><div class="kicker">✦ THE BENITEZH DECISION ARENA</div><h1>Choose with<br><em>clarity.</em></h1><p>Put your shortlist into the arena. See the meaningful differences, inspect the evidence, and understand the trade-offs before you commit.</p><div class="decision-proof"><span>2–5 tools at once</span><span>Evidence-first view</span><span>No forced winner</span></div><a class="decision-cta" href="#selector-title">Build my comparison <b>↗</b></a></div>
+<div class="decision-orbit" aria-hidden="true"><div class="decision-halo halo-one"></div><div class="decision-halo halo-two"></div><div class="decision-node node-a"><b>A</b><span>FIT</span></div><div class="decision-node node-b"><b>B</b><span>VALUE</span></div><div class="decision-node node-c"><b>✦</b><span>EVIDENCE</span></div><div class="decision-core"><span>THE</span><b>VS</b><small>DECISION<br>ENGINE</small></div><div class="decision-orbit-label">COMPARE · UNDERSTAND · DECIDE</div></div>
 </section>
 <section class="selector-shell" aria-labelledby="selector-title">
 <div class="selector-top"><h2 id="selector-title">Choose your contenders</h2><span>HEAD-TO-HEAD COMPARISON</span></div>
@@ -177,10 +243,10 @@ footer{border-top:1px solid #e9e6e2;padding:22px 0 30px;display:flex;justify-con
 <button class="tab" type="button" role="tab" data-tab="integrations" aria-selected="false">Integrations</button>
 <button class="tab" type="button" role="tab" data-tab="security" aria-selected="false">Security</button>
 </div>
-<div class="book-spread" id="book-spread" aria-label="First two selected software products shown as facing pages">
-<article class="book-page page-a"><div class="page-eyebrow">CONTENDER ONE · FIELD NOTES</div><div class="page-product"><div class="page-monogram" id="page-mark-a">A</div><div><h3 id="page-name-a">ActiveCampaign</h3><div class="page-category" id="page-category-a">EMAIL MARKETING</div></div></div><div class="page-rule"></div><div class="page-description" id="page-desc-a">A closer look at the first product in your comparison.</div><div class="page-label">BEST FOR</div><div class="page-usecase" id="page-best-a">Use case from catalog</div><div class="page-label">CATALOG NOTES</div><div class="page-points" id="page-points-a"><span class="page-point">Strengths and trade-offs</span></div><span class="book-page-number">01</span></article>
-<div class="book-spine" aria-hidden="true"></div>
-<article class="book-page page-b"><div class="page-eyebrow">CONTENDER TWO · FIELD NOTES</div><div class="page-product"><div class="page-monogram" id="page-mark-b">B</div><div><h3 id="page-name-b">Mailchimp</h3><div class="page-category" id="page-category-b">EMAIL MARKETING</div></div></div><div class="page-rule"></div><div class="page-description" id="page-desc-b">A closer look at the second product in your comparison.</div><div class="page-label">BEST FOR</div><div class="page-usecase" id="page-best-b">Use case from catalog</div><div class="page-label">CATALOG NOTES</div><div class="page-points" id="page-points-b"><span class="page-point">Strengths and trade-offs</span></div><span class="book-page-number">02</span></article>
+<div class="contender-showcase" id="contender-showcase" aria-label="Selected software contenders">
+<article class="contender-card contender-a"><div class="contender-topline"><span class="contender-index">CONTENDER 01</span><span class="contender-orb">A</span></div><div class="contender-brand"><div class="page-monogram" id="page-mark-a">A</div><div><h3 id="page-name-a">ActiveCampaign</h3><div class="page-category" id="page-category-a">EMAIL MARKETING</div></div></div><p class="contender-description" id="page-desc-a">A closer look at the first product in your comparison.</p><div class="contender-detail"><span>BEST FOR</span><strong id="page-best-a">Use case from catalog</strong></div><div class="contender-detail"><span>CATALOG SIGNALS</span><div class="page-points" id="page-points-a"><span class="page-point">Strengths and trade-offs</span></div></div></article>
+<div class="contender-vs"><span>VS</span><small>HEAD TO HEAD</small></div>
+<article class="contender-card contender-b"><div class="contender-topline"><span class="contender-index">CONTENDER 02</span><span class="contender-orb">B</span></div><div class="contender-brand"><div class="page-monogram" id="page-mark-b">B</div><div><h3 id="page-name-b">Mailchimp</h3><div class="page-category" id="page-category-b">EMAIL MARKETING</div></div></div><p class="contender-description" id="page-desc-b">A closer look at the second product in your comparison.</p><div class="contender-detail"><span>BEST FOR</span><strong id="page-best-b">Use case from catalog</strong></div><div class="contender-detail"><span>CATALOG SIGNALS</span><div class="page-points" id="page-points-b"><span class="page-point">Strengths and trade-offs</span></div></div></article>
 </div>
 <div class="arena-grid" id="arena-grid"><div class="arena-empty">Choose two products, then build your comparison. The board will show available catalog details and clearly label missing information.</div></div>
 <section class="analytics-panel" id="analytics-panel" aria-label="Comparison analytics">
