@@ -45,3 +45,28 @@ test("rejects missing vendor and source attribution",()=>{
  assert.throws(()=>assessVendorSignal({...signal,vendor:" "}),/vendor/i);
  assert.throws(()=>assessVendorSignal({...signal,sourceUrl:""}),/source/i);
 });
+
+
+test("classifies overdue, imminent, scheduled and unknown effective dates separately", () => {
+ const { classifyEffectiveTiming } = require("../features/vendor-early-warning.js");
+ assert.deepEqual(classifyEffectiveTiming("2026-12-02", "2026-12-03"), { state:"overdue", daysUntil:-1, label:"Effective date passed 1 day ago" });
+ assert.deepEqual(classifyEffectiveTiming("2026-12-03", "2026-12-03"), { state:"due-today", daysUntil:0, label:"Effective today" });
+ assert.deepEqual(classifyEffectiveTiming("2026-12-20", "2026-12-03"), { state:"due-soon", daysUntil:17, label:"Effective in 17 days" });
+ assert.deepEqual(classifyEffectiveTiming("2027-03-01", "2026-12-03"), { state:"scheduled", daysUntil:88, label:"Effective in 88 days" });
+ assert.deepEqual(classifyEffectiveTiming("", "2026-12-03"), { state:"unknown", daysUntil:null, label:"Effective date not recorded" });
+});
+
+test("rejects invalid reference dates in timing classification", () => {
+ const { classifyEffectiveTiming } = require("../features/vendor-early-warning.js");
+ assert.throws(() => classifyEffectiveTiming("2026-02-30", "2026-12-03"), /effective date/i);
+ assert.throws(() => classifyEffectiveTiming("2027-01-01", "bad-date"), /today/i);
+});
+
+test("early-warning signal exposes timing state and only upcoming signals count as due within 30 days", () => {
+ const overdue=assessVendorSignal({...signal,effectiveDate:"2026-12-02"},{today:"2026-12-03"});
+ const upcoming=assessVendorSignal({...signal,effectiveDate:"2026-12-20"},{today:"2026-12-03"});
+ assert.equal(overdue.timingState,"overdue");
+ assert.equal(upcoming.timingState,"due-soon");
+ assert.equal(overdue.daysUntil,-1);
+ assert.equal(upcoming.daysUntil,17);
+});
