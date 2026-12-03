@@ -125,7 +125,32 @@ function printDecisionReport(){
  const title=document.createElement("h1");title.textContent="BENITEZH Decision Brief";report.appendChild(title);
  const meta=document.createElement("p");meta.className="print-meta";meta.textContent="Generated "+new Date().toLocaleString()+" · Evidence-based catalog matching · Fit points are not product ratings.";report.appendChild(meta);
  const goal=$("decision-goal").value.trim();if(goal){const heading=document.createElement("p");heading.textContent="Decision: "+goal;report.appendChild(heading);}
+ const criteria=document.createElement("section");
+ addText(criteria,"h2","","Criteria used");
+ [
+  ["Priorities","decision-priorities"],
+  ["Concerns to watch","decision-concerns"],
+  ["Must-have requirements","decision-requirements"]
+ ].forEach(([label,id])=>{
+  addText(criteria,"h3","",label);
+  const list=document.createElement("ul");
+  const values=$(id).value.split(/[,;\\n]+/).map(value=>value.trim()).filter(Boolean);
+  if(values.length)values.forEach(value=>addText(list,"li","",value));
+  else addText(list,"li","","Not specified");
+  criteria.appendChild(list);
+ });
+ report.appendChild(criteria);
+ addText(report,"h2","","Evidence, ranking and trade-offs");
  const snapshot=$("decision-results").cloneNode(true);snapshot.removeAttribute("aria-live");report.appendChild(snapshot);
+ const next=document.createElement("section");
+ addText(next,"h2","","Next steps");
+ const steps=document.createElement("ol");
+ [
+  "Confirm every must-have requirement marked “Not evidenced” directly with the vendor.",
+  "Verify current pricing, plan limits, security, data handling, and integrations in official vendor documentation.",
+  "Review the listed trade-offs against your priorities before making a purchase."
+ ].forEach(step=>addText(steps,"li","",step));
+ next.appendChild(steps);report.appendChild(next);
  window.print();
 }
 function renderResults(result){
@@ -208,7 +233,15 @@ $("run-decision").addEventListener("click",()=>{
    shortlist:state.selected
   },state.catalog);
   renderResults(result);$("print-decision-report").hidden=false;$("form-status").textContent="Decision brief ready. Review the evidence and unknowns before choosing.";
- }catch(error){$("form-status").textContent=error.message;}
+ }catch(error){
+  $("print-decision-report").hidden=true;
+  $("decision-results").replaceChildren();
+  $("decision-report-print").replaceChildren();
+  const empty=document.createElement("div");empty.className="empty-state";
+  empty.textContent="No decision brief is available. Correct the inputs and evaluate again.";
+  $("decision-results").appendChild(empty);
+  $("form-status").textContent=error.message;
+ }
 });
 $("menu-toggle").addEventListener("click",()=>{const nav=$("primary-navigation"),open=nav.classList.toggle("open");$("menu-toggle").setAttribute("aria-expanded",String(open));});
 fetch("/features/catalog.json",{headers:{Accept:"application/json"}}).then(response=>{if(!response.ok)throw new Error("Catalog request failed");return response.json();}).then(catalog=>{
