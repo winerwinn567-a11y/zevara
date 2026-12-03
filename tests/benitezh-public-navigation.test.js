@@ -49,3 +49,9 @@ test("the public feature directory sends Tool Matcher directly to its live route
     "tool-matcher/catalog.json"
   ]) assert.ok(fs.existsSync(path.join(root, file)), "Missing " + file);
 });
+
+
+test("the homepage links directly to the public Tool Matcher route", () => {
+  assert.ok(home.includes('href="/tool-matcher/"'));
+  assert.doesNotMatch(home, /href=["']\/matcher\/["']/);
+});
