@@ -1,6 +1,6 @@
 const test=require("node:test");
 const assert=require("node:assert/strict");
-const {buildEntityNetwork,queryEntityNetwork,queryEntityNeighborhood}=require("../features/evidence-graph.js");
+const {buildEntityNetwork,queryEntityNetwork,queryEntityNeighborhood,queryEntityImpact}=require("../features/evidence-graph.js");
 const graph=buildEntityNetwork({
  entities:[
   {id:"v1",type:"vendor",name:"Acme Systems",description:"Business software publisher"},
