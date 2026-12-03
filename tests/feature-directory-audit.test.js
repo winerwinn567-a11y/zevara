@@ -14,7 +14,7 @@ function readConst(name, context = {}) {
   return vm.runInNewContext("(" + match[1] + ")", context);
 }
 
-test("the directory distinguishes the 25 core roadmap capabilities from nine specialist modules", () => {
+test("the directory distinguishes the 25 core roadmap capabilities from ten specialist modules", () => {
   const features = readConst("FEATURES");
   const core = readConst("CORE_FEATURE_IDS");
   assert.equal(features.length, 35);
