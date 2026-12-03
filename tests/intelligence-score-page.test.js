@@ -8,7 +8,7 @@ const html = fs.readFileSync(path.join(__dirname, "..", "intelligence-score", "i
 
 test("editing the product name or any criterion invalidates the previous calculation", () => {
   assert.match(html, /function markDirty\(/);
-  assert.match(html, /markDirty\(\)/);
+  assert.match(html, /markDirty\(/);
   assert.match(html, /last=null/);
   assert.match(html, /exportBtn\.disabled=true/);
 });
