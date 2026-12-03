@@ -36,3 +36,18 @@ test("does not mutate source catalog records",()=>{
  auditCatalogQuality(sample);
  assert.equal(JSON.stringify(sample),copy);
 });
+
+test("catalog quality workspace loads the catalog, exposes findings filters, and exports review data",()=>{
+ const fs=require("node:fs");
+ const page=fs.readFileSync(require.resolve("../catalog-quality/index.html"),"utf8");
+ for(const id of ["metrics","categories","search","severity","export","issues"])assert.ok(page.includes('id="'+id+'"'),"missing "+id);
+ assert.match(page,/auditCatalogQuality/);
+ assert.match(page,/does not test whether URLs are reachable/i);
+});
+test("capability directory links to the catalog quality audit",()=>{
+ const fs=require("node:fs");
+ const page=fs.readFileSync(require.resolve("../features/index.html"),"utf8");
+ assert.match(page,/catalog-quality-audit/);
+ assert.match(page,/\/catalog-quality\//);
+ assert.match(page,/Thirty-five connected capabilities/);
+});
