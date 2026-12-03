@@ -1094,6 +1094,13 @@ body.hybrid-legacy-open #compare-result{overflow-x:auto!important}
   #hybrid-home .benitezh-rotating-words span{animation:none!important}
   #hybrid-home .benitezh-rotating-words span:first-child{opacity:1!important;transform:none!important}
 }
+
+/* Homepage capability pillars: reliable touch targets and visible interaction states. */
+.pillar-link{position:relative;isolation:isolate;min-width:0;min-height:100%;border-radius:22px;-webkit-tap-highlight-color:rgba(139,124,246,.16);touch-action:manipulation;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.pillar-link:focus-visible{outline:3px solid #8b7cf6;outline-offset:4px;box-shadow:0 0 0 6px rgba(139,124,246,.14)}
+.pillar-link:active{transform:scale(.985);box-shadow:0 5px 16px rgba(104,119,164,.12)}
+@media(hover:hover){.pillar-link:hover{transform:translateY(-3px);border-color:rgba(139,124,246,.42)!important;box-shadow:0 18px 38px rgba(104,119,164,.15)!important}}
+@media(prefers-reduced-motion:reduce){.pillar-link{transition:none}.pillar-link:active,.pillar-link:hover{transform:none}}
 </style>
 
 </head>
