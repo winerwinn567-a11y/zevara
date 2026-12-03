@@ -28,7 +28,7 @@ test("feature directory query filters map to the matching feature groups", () =>
 
 test("all six feature groups are represented by the query filter map", () => {
   const groups = readConst("GROUPS");
-  const map = readConst("GROUP_MAP");
+  const map = readConst("GROUP_MAP", { GROUPS: groups });
   assert.equal(groups.length, 6);
   assert.equal(Object.keys(map).length, groups.length);
   assert.deepEqual(new Set(Object.values(map)), new Set(groups));
