@@ -36,5 +36,21 @@
    return [record&&record.name,record&&record.slug,record&&(record.category||record.cat)].some(value=>String(value||"").toLowerCase().includes(query));
   });
  }
- return {STATUSES,countValidSources,buildTrustSummary,filterTrustRecords};
+ function buildEvidenceGapReport(records){
+  const list=Array.isArray(records)?records:[];
+  const report={missingOfficialWebsite:0,missingPricingReference:0,missingDatedSources:0,priceNotVerified:0,needsAttention:0};
+  list.forEach(record=>{
+   const missingOfficial=!record||!isHttps(record.officialWebsiteUrl);
+   const missingPricing=!record||!isHttps(record.pricingUrl);
+   const missingSources=countValidSources(record)===0;
+   const priceNotVerified=!record||record.priceVerificationStatus!=="verified";
+   if(missingOfficial)report.missingOfficialWebsite++;
+   if(missingPricing)report.missingPricingReference++;
+   if(missingSources)report.missingDatedSources++;
+   if(priceNotVerified)report.priceNotVerified++;
+   if(missingOfficial||missingPricing||missingSources||priceNotVerified)report.needsAttention++;
+  });
+  return report;
+ }
+ return {STATUSES,countValidSources,buildTrustSummary,filterTrustRecords,buildEvidenceGapReport};
 });

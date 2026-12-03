@@ -31,6 +31,7 @@ footer{border-top:1px solid var(--line);padding:23px 0 32px;color:#8993a8;font-s
 <article class="metric"><small>Source-backed</small><strong id="m-sources">—</strong><span>At least one dated HTTPS source</span></article>
 <article class="metric"><small>Price verified</small><strong id="m-prices">—</strong><span>Price status marked verified</span></article>
 </section>
+<section class="notice" id="evidence-gaps" aria-live="polite"><strong>Evidence gaps to review:</strong> <span id="gap-attention">—</span> catalog records need attention. Missing official destinations: <span id="gap-official">—</span>; missing pricing references: <span id="gap-pricing">—</span>; no dated HTTPS source: <span id="gap-sources">—</span>; price not marked verified: <span id="gap-price">—</span>. These are completeness indicators, not quality scores or proof that a vendor is unreliable.</section>
 <section class="panel" aria-label="Vendor evidence records">
 <div class="toolbar"><input id="search" type="search" placeholder="Search vendor, product, or category…" aria-label="Search vendor records"><select id="status" aria-label="Filter by verification status"><option value="all">All verification states</option><option value="verified">Verified</option><option value="needs_review">Needs review</option><option value="outdated">Outdated</option><option value="discontinued">Discontinued</option><option value="unconfirmed">Unconfirmed</option><option value="unknown">Unknown status</option></select></div>
 <div class="count" id="count" aria-live="polite">Loading evidence records…</div><div class="grid" id="records" aria-live="polite"><div class="empty">Loading catalog evidence…</div></div>
@@ -64,7 +65,14 @@ function render(){
 $("search").addEventListener("input",render);$("status").addEventListener("change",render);
 fetch("/features/catalog.json",{headers:{Accept:"application/json"}}).then(response=>{if(!response.ok)throw new Error("Catalog unavailable");return response.json();}).then(data=>{
  catalog=Array.isArray(data)?data:[];
- renderSummary(api.buildTrustSummary(catalog));render();
+ renderSummary(api.buildTrustSummary(catalog));
+ const gaps=api.buildEvidenceGapReport(catalog);
+ $("gap-attention").textContent=gaps.needsAttention.toLocaleString("en-US");
+ $("gap-official").textContent=gaps.missingOfficialWebsite.toLocaleString("en-US");
+ $("gap-pricing").textContent=gaps.missingPricingReference.toLocaleString("en-US");
+ $("gap-sources").textContent=gaps.missingDatedSources.toLocaleString("en-US");
+ $("gap-price").textContent=gaps.priceNotVerified.toLocaleString("en-US");
+ render();
 }).catch(()=>{$("count").textContent="The catalog could not be loaded."; $("records").innerHTML='<div class="empty">Evidence data is temporarily unavailable. Please try again later.</div>';});
 })();
 </script>

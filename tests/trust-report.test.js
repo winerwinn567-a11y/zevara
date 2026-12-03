@@ -70,3 +70,27 @@ test("Trust Center renders evidence counts without creating a trust score", () =
   assert.match(page, /filterTrustRecords/);
   assert.ok(vendorsPage.includes('href="/trust-center/"'));
 });
+
+
+test("evidence gap report prioritizes missing official, pricing, source, and price evidence", () => {
+  const { buildEvidenceGapReport } = require("../features/trust-report.js");
+  assert.deepEqual(buildEvidenceGapReport(records), {
+    missingOfficialWebsite: 1,
+    missingPricingReference: 2,
+    missingDatedSources: 2,
+    priceNotVerified: 3,
+    needsAttention: 3
+  });
+});
+
+test("evidence gap report handles empty and malformed catalogs conservatively", () => {
+  const { buildEvidenceGapReport } = require("../features/trust-report.js");
+  assert.deepEqual(buildEvidenceGapReport([]), {
+    missingOfficialWebsite: 0,
+    missingPricingReference: 0,
+    missingDatedSources: 0,
+    priceNotVerified: 0,
+    needsAttention: 0
+  });
+  assert.deepEqual(buildEvidenceGapReport(null).needsAttention, 0);
+});
