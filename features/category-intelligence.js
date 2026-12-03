@@ -1,0 +1,101 @@
+"use strict";
+
+/*
+ * BENITEZH controlled discovery taxonomy.
+ * Raw vendor/editorial category labels are never overwritten. Unmatched labels
+ * remain visible as Unclassified until a human review assigns a primary group.
+ */
+const PRIMARY_CATEGORIES = Object.freeze([
+  "AI & Machine Learning",
+  "Automation & Integration",
+  "CRM & Sales",
+  "Customer Experience",
+  "Data & Analytics",
+  "Design & Creative",
+  "Developer Tools",
+  "Ecommerce & Retail",
+  "Education & Learning",
+  "Finance & Accounting",
+  "Healthcare",
+  "HR & Recruiting",
+  "IT & Security",
+  "Legal & Compliance",
+  "Marketing & Growth",
+  "Product & Project Management",
+  "Productivity & Collaboration",
+  "Scheduling & Events",
+  "Travel & Expense",
+  "Website & Content",
+  "Unclassified"
+]);
+
+const RULES = [
+  ["Healthcare", /\b(health|healthcare|medical|clinical|ehr|emr|dental|patient|behavioral health|telehealth|pharmacy)\b/],
+  ["Legal & Compliance", /\b(legal|law firm|contract lifecycle|e-signature|esignature|compliance|governance|case management)\b/],
+  ["Travel & Expense", /\b(travel|expense|corporate card|spend management|employee spend)\b/],
+  ["HR & Recruiting", /\b(hr|human resources|human capital|payroll|recruit|applicant tracking|talent|workforce|employer of record|\beor\b)\b/],
+  ["Finance & Accounting", /\b(accounting|accountant|bookkeeping|invoic|billing|accounts payable|accounts receivable|financial|treasury|tax|payment|payments|buy now pay later|\bbnpl\b)\b/],
+  ["Ecommerce & Retail", /\b(ecommerce|e-commerce|retail|shopping cart|merchant|inventory|order management|point of sale|\bpos\b|marketplace|subscription commerce)\b/],
+  ["Education & Learning", /\b(education|learning|learning management|\blms\b|training|course|school|student|skills development)\b/],
+  ["Scheduling & Events", /\b(scheduling|appointment|booking|event|ticketing|registration|calendar|tour & activity)\b/],
+  ["Customer Experience", /\b(customer support|customer service|help desk|helpdesk|live chat|contact center|call center|customer experience|customer success|reputation management|reviews & reputation)\b/],
+  ["CRM & Sales", /\b(crm|sales|revenue orchestration|sales engagement|lead generation|prospecting|sales enablement)\b/],
+  ["Marketing & Growth", /\b(marketing|email|newsletter|seo|search engine optimization|social media|advertising|ad tech|content discovery|affiliate|conversion optimization|growth|loyalty|retention|marketing automation|public relations|\bpr\b)\b/],
+  ["Data & Analytics", /\b(analytics|business intelligence|\bbi\b|data integration|data engineering|data platform|data warehouse|warehousing|observability|evaluation|product analytics|experimentation|reporting|\betl\b|\belt\b|\bllm ops\b)\b/],
+  ["Developer Tools", /\b(developer|devops|devsecops|software development|api|git|repository|code review|testing|test management|qa|ci\/cd|container|kubernetes|model serving|runtime|framework|database|cloud data)\b/],
+  ["IT & Security", /\b(security|cybersecurity|identity|access management|\biam\b|vpn|network|cloud security|cnapp|endpoint|it service management|\bitsm\b|infrastructure|hosting|backup|disaster recovery)\b/],
+  ["Design & Creative", /\b(design|creative|graphic|video|audio|music|voice|text-to-speech|presentation|prototyp|ui\/ux|user research|image generation|animation|photo|illustration)\b/],
+  ["Website & Content", /\b(website|web site|website builder|cms|content management|wordpress|blogging|publishing|landing page|web hosting|domain|headless)\b/],
+  ["Product & Project Management", /\b(project management|product management|agile|issue tracking|work management|task management|professional services automation|\bpsa\b|roadmap)\b/],
+  ["Productivity & Collaboration", /\b(productivity|collaboration|communication|team communication|whiteboard|knowledge management|document management|file sharing|cloud storage|note taking|workspace|intranet)\b/],
+  ["Automation & Integration", /\b(automation|workflow|integration|\bipaas\b|orchestration|no-code|low-code|rpa|business process)\b/],
+  ["AI & Machine Learning", /\b(ai|artificial intelligence|machine learning|\bml\b|\bllm\b|agent|agents|model api|generative|research api|ai search|ai assistant|ai coding)\b/]
+];
+
+function normalizeCategory(value) {
+  return typeof value === "string"
+    ? value.normalize("NFKC").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim()
+    : "";
+}
+
+function mapPrimaryCategory(rawCategory) {
+  const raw = typeof rawCategory === "string" ? rawCategory.trim() : "";
+  const normalized = normalizeCategory(raw);
+  if (!normalized) return { primaryCategory: "Unclassified", rawCategory: raw, reviewRequired: true };
+  for (const [primaryCategory, pattern] of RULES) {
+    if (pattern.test(normalized)) {
+      return { primaryCategory, rawCategory: raw, reviewRequired: false };
+    }
+  }
+  return { primaryCategory: "Unclassified", rawCategory: raw, reviewRequired: true };
+}
+
+function buildCategoryIndex(catalog) {
+  if (!Array.isArray(catalog)) throw new Error("Category index expects a catalog array.");
+  const counts = new Map();
+  const rawCategories = new Set();
+  let mapped = 0;
+  let unclassified = 0;
+  for (const record of catalog) {
+    const raw = record && (record.cat || record.category);
+    const result = mapPrimaryCategory(raw);
+    counts.set(result.primaryCategory, (counts.get(result.primaryCategory) || 0) + 1);
+    if (result.rawCategory) rawCategories.add(result.rawCategory);
+    if (result.reviewRequired) unclassified++;
+    else mapped++;
+  }
+  const categories = Array.from(counts, ([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+  return {
+    total: catalog.length,
+    mapped,
+    unclassified,
+    rawCategoryCount: rawCategories.size,
+    rawCategories: Array.from(rawCategories).sort((a, b) => a.localeCompare(b)),
+    categories
+  };
+}
+
+const api = { PRIMARY_CATEGORIES, normalizeCategory, mapPrimaryCategory, buildCategoryIndex };
+if (typeof module !== "undefined" && module.exports) module.exports = api;
+if (typeof globalThis !== "undefined") globalThis.BENITEZHCategoryIntelligence = api;
