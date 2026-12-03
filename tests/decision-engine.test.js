@@ -126,3 +126,33 @@ test("does not produce a winner when selected catalog listings need verification
   assert.equal(result.winner, null);
   assert.equal(result.status, "needs-verification");
 });
+
+
+test("exposes only HTTPS source references with provenance metadata", () => {
+  const sourcedCatalog = catalog.map(item => ({
+    ...item,
+    sources: item.slug === "campaignpro" ? [
+      { url: "https://docs.example/features", kind: "official_product_page", checkedAt: "2026-12-03" },
+      { url: "http://insecure.example/", kind: "insecure" },
+      { url: "javascript:alert(1)", kind: "unsafe" }
+    ] : []
+  }));
+  const result = evaluateDecision({
+    goal: "email marketing",
+    shortlist: ["campaignpro", "letterly"]
+  }, sourcedCatalog);
+  const candidate = result.ranking.find(item => item.tool.slug === "campaignpro");
+  assert.deepEqual(candidate.sourceEvidence, [
+    { url: "https://docs.example/features", kind: "official_product_page", checkedAt: "2026-12-03" }
+  ]);
+});
+
+test("explains source-verification holds even when the user supplied no must-have requirements", () => {
+  const unverified = catalog.map(item => ({ ...item, verificationStatus: "needs_review" }));
+  const result = evaluateDecision({
+    goal: "email marketing",
+    shortlist: ["campaignpro", "letterly"]
+  }, unverified);
+  assert.equal(result.status, "needs-verification");
+  assert.ok(result.verificationReasons.some(reason => /source verification/i.test(reason)));
+});

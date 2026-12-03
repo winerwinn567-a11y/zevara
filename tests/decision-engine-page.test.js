@@ -43,3 +43,11 @@ test("Decision DNA can be explicitly saved, reused and cleared in the browser",(
  assert.match(page,/not sent to vendors/i);
  assert.match(page,/stored locally in this browser/i);
 });
+
+
+test("decision results show listed source references and the actual reason verification is required", () => {
+  assert.match(page, /Listed source references/);
+  assert.match(page, /Catalog completeness/);
+  assert.match(page, /verificationReasons/);
+  assert.match(page, /rel="noopener noreferrer"/);
+});
