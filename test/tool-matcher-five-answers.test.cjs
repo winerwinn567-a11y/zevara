@@ -27,7 +27,7 @@ test("Match Studio keeps budget filtering transparent when catalog prices are mi
     need: "Email Marketing", team: "any", skill: "any", budget: "under25", priority: "balanced"
   });
   assert.equal(result.matches.length, 1);
-  assert.match(result.matches[0].cautions.join(" "), /pricing is not verified/i);
+  assert.match(result.matches[0].cautions.join(" "), /pricing is not independently verified/i);
 });
 
 test("existing BENITEZH Assistant treats user input as text, not executable HTML", () => {
