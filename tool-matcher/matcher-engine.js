@@ -42,7 +42,7 @@
 
   function categoryMatches(tool, need) {
     if (!need || need === "any") return true;
-    const category = [tool.cat || "", tool.category || ""].join(" ");
+    const category = [tool.cat || "", tool.category || ""].join(" ").trim();
     const evidence = [category, tool.name || ""].join(" ");
     const pattern = categoryPatterns[need];
     if (pattern) return pattern.test(evidence);
