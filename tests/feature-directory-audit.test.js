@@ -17,14 +17,14 @@ function readConst(name, context = {}) {
 test("the directory distinguishes the 25 core roadmap capabilities from nine specialist modules", () => {
   const features = readConst("FEATURES");
   const core = readConst("CORE_FEATURE_IDS");
-  assert.equal(features.length, 34);
+  assert.equal(features.length, 35);
   assert.equal(core.size, 25);
   const ids = new Set(features.map(item => item[0]));
-  assert.equal(ids.size, 34);
+  assert.equal(ids.size, 35);
   for (const id of core) assert.ok(ids.has(id), "Unknown core capability: " + id);
-  assert.equal([...ids].filter(id => !core.has(id)).length, 9);
+  assert.equal([...ids].filter(id => !core.has(id)).length, 10);
   assert.match(html, /25 core capabilities/);
-  assert.match(html, /9 specialist modules/);
+  assert.match(html, /10 specialist modules/);
 });
 
 test("category query parameters map to their correct feature groups", () => {
