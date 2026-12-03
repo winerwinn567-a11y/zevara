@@ -58,7 +58,7 @@ const RULES = [
 
 /*
  * Human-reviewed exceptions for vendor taxonomy labels that are too specific
- * or ambiguous for broad keyword rules. Keys are normalized at lookup time;
+ * or ambiguous for broad keyword rules. Exact raw labels are matched;
  * the original catalog values remain untouched.
  */
 const REVIEWED_CATEGORY_OVERRIDES = Object.freeze({
