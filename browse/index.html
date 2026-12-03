@@ -64,6 +64,7 @@ header{background:#faf8ffb3;backdrop-filter:blur(24px) saturate(1.5);border-bott
 </main>
 <footer class="wrap"><span>BENITEZH · Software discovery</span><span>Evidence-led · Transparent · Independent</span></footer>
 <script src="/features/engine.js"></script>
+<script src="/features/category-intelligence.js"></script>
 <script>
 (function(){
 "use strict";
@@ -80,7 +81,8 @@ const palette=["#7c9bd8","#8a83d3","#69aebc","#d39c83","#8aaf9c","#a18dc9"];
 function safeUrl(value){try{const url=new URL(value);return url.protocol==="https:"?url.href:null;}catch(_){return null;}}
 function make(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
 function appendOfficialWebsiteAction(container,value){const vendor=safeUrl(value);const link=make("a",vendor?"official-link":"official-link unavailable",vendor?"Visit Official Website ↗":"Official website unavailable");if(vendor){link.href=vendor;link.target="_blank";link.rel="noopener noreferrer";}else{link.setAttribute("aria-disabled","true");link.title="No valid official HTTPS destination is recorded; no alternative URL is substituted.";}container.appendChild(link);return link;}
-function categories(){return [...new Set(state.catalog.map(t=>t.cat||t.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b));}
+function primaryCategory(tool){return BENITEZHCategoryIntelligence.mapPrimaryCategory(tool&& (tool.cat||tool.category)).primaryCategory;}
+function categories(){return [...new Set(state.catalog.map(primaryCategory))].sort((a,b)=>a.localeCompare(b));}
 function syncBrowseUrl(method){
  const params=new URLSearchParams();
  if(state.query)params.set("q",state.query);
@@ -116,9 +118,9 @@ function drawPagination(total,pageCount){
 function setCategory(value){state.category=value;state.page=1;$("category").value=value;document.querySelectorAll(".chip").forEach(el=>el.classList.toggle("active",el.dataset.category===value));syncBrowseUrl("push");draw();}
 function draw(){
  let items=state.personalized?BENITEZHFeatureEngine.personalizeCatalog(state.personalized,state.catalog,state.catalog.length):(state.query?BENITEZHFeatureEngine.searchCatalog(state.query,state.catalog,state.catalog.length):state.catalog.slice());
- if(state.category!=="all")items=items.filter(t=>(t.cat||t.category)===state.category);
+ if(state.category!=="all")items=items.filter(t=>primaryCategory(t)===state.category);
  if(state.sort==="name")items.sort((a,b)=>a.name.localeCompare(b.name));
- else if(state.sort==="category")items.sort((a,b)=>(a.cat||a.category||"").localeCompare(b.cat||b.category||"")||a.name.localeCompare(b.name));
+ else if(state.sort==="category")items.sort((a,b)=>primaryCategory(a).localeCompare(primaryCategory(b))||a.name.localeCompare(b.name));
  else if(!state.query&&!state.personalized)items.sort((a,b)=>a.name.localeCompare(b.name));
  const pageCount=Math.max(1,Math.ceil(items.length/PAGE_SIZE));state.page=Math.min(state.page,pageCount);
  const start=(state.page-1)*PAGE_SIZE,end=Math.min(start+PAGE_SIZE,items.length);
@@ -129,7 +131,7 @@ function draw(){
  if(!items.length){const empty=make("article","notice","No matching software found. Try another keyword or choose a broader category.");host.appendChild(empty);return;}
  visibleItems.forEach((tool,index)=>{
   const card=make("article","tool");card.style.setProperty("--accent",palette[index%palette.length]);card.style.setProperty("--tint",palette[index%palette.length]+"20");
-  const top=make("div","tooltop");top.append(make("span","letter",tool.name.trim().charAt(0).toUpperCase()),make("span","category",tool.cat||tool.category||"Software"));
+  const top=make("div","tooltop");top.append(make("span","letter",tool.name.trim().charAt(0).toUpperCase()),make("span","category",primaryCategory(tool)));
   const title=make("h2","",tool.name),desc=make("p","",tool.desc||"A software record is available; a current editorial description is not yet verified."),best=make("div","best","Listed use case: "+(tool.bestFor||"Not yet documented"));
   const actions=make("div","actions"),details=make("a","","View product record →");details.href="?tool="+encodeURIComponent(tool.slug);actions.append(details);appendOfficialWebsiteAction(actions,tool.officialWebsiteUrl);const profile=make("a","","Vendor profile");profile.href="/vendors/?vendor="+encodeURIComponent(tool.slug);actions.append(profile);
   card.append(top,title,desc,best);if(state.personalized&&tool.personalizationReasons){card.appendChild(make("div","personalized-label","Personalized match · score "+tool.personalizationScore));card.appendChild(make("div","personalized-reason",tool.personalizationReasons.join(" · ")));}card.appendChild(actions);host.appendChild(card);
@@ -150,7 +152,7 @@ function drawSmartRecommendations(){
 function showDetail(tool){
  $("listing").hidden=true;$("detail").hidden=false;document.title=tool.name+" | BENITEZH";
  const section=$("detail");section.replaceChildren();const back=make("a","back","← Back to Browse Tools");back.href="/browse/";section.appendChild(back);
- const card=make("article","detailcard");card.append(make("div","eyebrow",tool.cat||tool.category||"SOFTWARE RECORD"),make("h1","",tool.name),make("p","",tool.desc||"No current description has been verified for this product."));
+ const card=make("article","detailcard");const categoryInfo=BENITEZHCategoryIntelligence.mapPrimaryCategory(tool.cat||tool.category);\n card.append(make("div","eyebrow",categoryInfo.primaryCategory.toUpperCase()),make("h1","",tool.name),make("p","",tool.desc||"No current description has been verified for this product."));\n if(categoryInfo.rawCategory&&categoryInfo.rawCategory!==categoryInfo.primaryCategory){card.appendChild(make("p","", "Original category label: "+categoryInfo.rawCategory+(categoryInfo.reviewRequired?" · Needs category review":"")));}
  const grid=make("div","detailgrid");
  const use=make("section","info");use.append(make("h3","","Listed use case"),make("p","",tool.bestFor||"Not documented in the retained catalog."));
  const alternatives=make("section","info");alternatives.append(make("h3","","Related alternatives (legacy record)"));const list=make("ul");(Array.isArray(tool.alternatives)?tool.alternatives:[]).forEach(name=>list.appendChild(make("li","",name)));if(!list.children.length)list.appendChild(make("li","","No alternatives recorded."));alternatives.appendChild(list);grid.append(use,alternatives);card.appendChild(grid);
@@ -166,12 +168,12 @@ async function init(){
   if(!response.ok)throw new Error("Catalog request returned "+response.status);
   const data=await response.json();if(!Array.isArray(data))throw new Error("Catalog format is invalid.");
   state.catalog=data.filter(t=>t&&typeof t.name==="string"&&typeof t.slug==="string");
-  $("count").textContent=state.catalog.length+" software records";
+  $("count").textContent=state.catalog.length+" software records · "+categories().length+" discovery categories";
   state.catalog.slice().sort((a,b)=>a.name.localeCompare(b.name)).forEach(tool=>{const option=make("option","",tool.name);option.value=tool.slug;$("recommendation-product").appendChild(option);});
   $("recommendation-product").addEventListener("change",drawSmartRecommendations);
   categories().forEach(value=>{const option=make("option","",value);option.value=value;$("category").appendChild(option);const personalOption=make("option","",value);personalOption.value=value;$("personalizer-category").appendChild(personalOption);const chip=make("button","chip",value);chip.type="button";chip.dataset.category=value;chip.addEventListener("click",()=>setCategory(value));$("chips").appendChild(chip);});
   const tilePalette=[["#eeeaff","#7057f5","✦"],["#e1faff","#159bb3","◈"],["#fff0ed","#e27c75","✧"],["#f1f9dd","#7d9d31","⌘"]];
-  const categoryCounts=new Map();state.catalog.forEach(tool=>{const value=tool.cat||tool.category;if(value)categoryCounts.set(value,(categoryCounts.get(value)||0)+1);});
+  const categoryCounts=new Map();state.catalog.forEach(tool=>{const value=primaryCategory(tool);categoryCounts.set(value,(categoryCounts.get(value)||0)+1);});
   [...categoryCounts.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,8).forEach(([value,count],index)=>{const tile=make("button","category-tile");tile.type="button";tile.setAttribute("aria-label","Explore "+value+", "+count+" software records");const [bg,ink,glyph]=tilePalette[index%tilePalette.length];const icon=make("span","category-icon",glyph);icon.style.setProperty("--tile-bg",bg);icon.style.setProperty("--tile-ink",ink);const copy=make("span","");copy.append(make("strong","",value),make("small","",count+" tools to explore"));tile.append(icon,copy);tile.addEventListener("click",()=>{setCategory(value);$("listing").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});});$("category-tiles").appendChild(tile);});
   const all=make("button","chip active","All tools");all.type="button";all.dataset.category="all";all.addEventListener("click",()=>setCategory("all"));$("chips").prepend(all);
   $("query").addEventListener("input",e=>{state.query=e.target.value.trim();state.page=1;if(state.query)state.personalized=null;syncBrowseUrl("replace");draw();});
