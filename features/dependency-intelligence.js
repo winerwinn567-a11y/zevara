@@ -56,6 +56,54 @@
     const riskBand=score>=80?"critical":score>=60?"high":score>=30?"moderate":"low";
     return {source,impacted,totalImpacted:impacted.length,directDependents,indirectDependents,maxDepth:impacted.reduce((max,item)=>Math.max(max,item.depth),0),blastRadiusScore:score,riskBand,scoreMethod:"36 points per direct dependent, 10 per indirect dependent, and 4 times the selected system criticality; capped at 100."};
   }
+  function buildRecoveryPlan(graph){
+    const normalized=normalizeGraph(graph);
+    const byId=new Map(normalized.nodes.map(node=>[node.id,node]));
+    const prerequisites=new Map(normalized.nodes.map(node=>[node.id,[]]));
+    const dependents=new Map(normalized.nodes.map(node=>[node.id,[]]));
+    normalized.edges.forEach(edge=>{
+      prerequisites.get(edge.from).push(edge.to);
+      dependents.get(edge.to).push(edge.from);
+    });
+    const remaining=new Map(Array.from(prerequisites,([id,items])=>[id,items.length]));
+    const ready=normalized.nodes.filter(node=>remaining.get(node.id)===0);
+    const priority=(a,b)=>b.criticality-a.criticality||a.name.localeCompare(b.name)||a.id.localeCompare(b.id);
+    ready.sort(priority);
+    const sequence=[];
+    while(ready.length){
+      const node=ready.shift();
+      sequence.push({
+        ...node,
+        step:sequence.length+1,
+        prerequisiteIds:prerequisites.get(node.id).slice(),
+        prerequisiteNames:prerequisites.get(node.id).map(id=>byId.get(id).name)
+      });
+      (dependents.get(node.id)||[]).forEach(dependentId=>{
+        remaining.set(dependentId,remaining.get(dependentId)-1);
+        if(remaining.get(dependentId)===0){
+          ready.push(byId.get(dependentId));
+          ready.sort(priority);
+        }
+      });
+    }
+    const sequenced=new Set(sequence.map(node=>node.id));
+    const unresolved=normalized.nodes.filter(node=>!sequenced.has(node.id)).map(node=>{
+      const unresolvedPrerequisiteIds=prerequisites.get(node.id).filter(id=>!sequenced.has(id));
+      return {
+        ...node,
+        unresolvedPrerequisiteIds,
+        unresolvedPrerequisiteNames:unresolvedPrerequisiteIds.map(id=>byId.get(id).name)
+      };
+    }).sort(priority);
+    const cyclesDetected=analyzeGraph(normalized).hasCycles;
+    return {
+      sequence,
+      unresolved,
+      cyclesDetected,
+      method:"A system is sequenced only after all of its recorded dependencies. Among systems that are ready at the same time, higher recorded criticality is listed first; names break ties alphabetically.",
+      disclaimer:"Planning aid only. This order follows the dependency links and criticality values entered in this browser; it does not confirm technical recovery readiness, vendor restoration times, or business priorities."
+    };
+  }
   function analyzeGraph(graph){
     assertGraph(graph);
     const dependents=new Map(graph.nodes.map(node=>[node.id,[]]));
@@ -76,7 +124,7 @@
     graph.nodes.forEach(node=>visit(node.id));
     return {systemCount:graph.nodes.length,dependencyCount:graph.edges.length,concentrationRisks,hasCycles};
   }
-  const api={normalizeGraph,analyzeOutage,analyzeGraph};
+  const api={normalizeGraph,analyzeOutage,analyzeGraph,buildRecoveryPlan};
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
   root.BENITEZHDependencyIntelligence=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
