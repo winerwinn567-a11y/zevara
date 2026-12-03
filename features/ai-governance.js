@@ -93,10 +93,10 @@
       gaps.push({ id: "human-oversight", severity: "critical", message: "High-impact or critical decisions have no documented human oversight." });
     }
     if (system.trainingDataUse === "unknown" && ["confidential","sensitive"].includes(system.dataSensitivity)) {
-      gaps.push({ id: "training-use-unknown", severity: "high", message: "Training-data use is unknown for confidential or sensitive information." });
+      gaps.push({ id: "training-use-unknown-sensitive", severity: "high", message: "Training-data use is unknown for confidential or sensitive information." });
     }
     if (system.dataRetention === "unknown" && ["confidential","sensitive"].includes(system.dataSensitivity)) {
-      gaps.push({ id: "retention-unknown", severity: "high", message: "Retention and deletion are undocumented for confidential or sensitive information." });
+      gaps.push({ id: "retention-unknown-sensitive", severity: "high", message: "Retention and deletion are undocumented for confidential or sensitive information." });
     }
 
     const complete = required.every(field => Object.prototype.hasOwnProperty.call(system, field)) &&
