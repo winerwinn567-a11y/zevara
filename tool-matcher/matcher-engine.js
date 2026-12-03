@@ -42,8 +42,8 @@
 
   function categoryMatches(tool, need) {
     if (!need || need === "any") return true;
-    const category = String(tool.cat || tool.category || "");
-    const evidence = [category, tool.name || "", tool.bestFor || "", tool.desc || ""].join(" ");
+    const category = [tool.cat || "", tool.category || ""].join(" ");
+    const evidence = [category, tool.name || ""].join(" ");
     const pattern = categoryPatterns[need];
     if (pattern) return pattern.test(evidence);
     if (need === "Other Software") {
