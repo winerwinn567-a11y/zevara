@@ -15,6 +15,7 @@ test('all five homepage intelligence pillars are full-card, touch-friendly links
     assert.match(card[0], /class="[^"]*pillar-link/);
     assert.match(card[0], /aria-label=/);
     assert.match(card[0], /touch-action:\s*manipulation/);
+    assert.match(card[0], /class="pillar-cta"/);
   }
 });
 
