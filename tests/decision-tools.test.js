@@ -33,3 +33,29 @@ test("decision report includes criteria, evidence and risks without inventing sc
  assert.equal(r.evidence[0],"Official pricing pages checked");
  assert.equal(r.risks[0],"Migration effort unknown");
 });
+
+
+test("switching cost includes data transfer, contract exit and overlapping subscriptions",()=> {
+ const r=T.estimateSwitchingCost({
+  migration:1200,dataTransfer:300,training:300,downtime:200,
+  contractExit:500,overlap:400,other:100,
+  currentMonthlyCost:500,replacementMonthlyCost:300,currency:"USD"
+ });
+ assert.equal(r.total,3000);
+ assert.equal(r.items.length,7);
+ assert.equal(r.monthlySavings,200);
+ assert.equal(r.paybackMonths,15);
+ assert.equal(r.currency,"USD");
+});
+
+test("does not claim a payback period when replacement costs do not create savings",()=> {
+ const r=T.estimateSwitchingCost({migration:1000,currentMonthlyCost:200,replacementMonthlyCost:250});
+ assert.equal(r.monthlySavings,-50);
+ assert.equal(r.paybackMonths,null);
+ assert.equal(r.paybackStatus,"No positive monthly savings from the entered costs.");
+});
+
+test("requires a three-letter currency code for switching estimates",()=> {
+ assert.throws(()=>T.estimateSwitchingCost({currency:"US"}),/three-letter currency/i);
+ assert.throws(()=>T.estimateSwitchingCost({currency:"<script>"}),/three-letter currency/i);
+});
