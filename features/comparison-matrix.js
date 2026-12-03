@@ -25,7 +25,7 @@ function getEvidenceSummary(item) {
   const sources = Array.isArray(item && item.sources) ? item.sources : [];
   const dates = sources
     .map((source) => source && source.checkedAt)
-    .filter((value) => typeof value === "string" && /^\\d{4}-\\d{2}-\\d{2}$/.test(value))
+    .filter((value) => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value))
     .sort();
   const status = item && item.verificationStatus === "verified"
     ? "verified"
