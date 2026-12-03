@@ -57,6 +57,7 @@
     return {source,impacted,totalImpacted:impacted.length,directDependents,indirectDependents,maxDepth:impacted.reduce((max,item)=>Math.max(max,item.depth),0),blastRadiusScore:score,riskBand,scoreMethod:"36 points per direct dependent, 10 per indirect dependent, and 4 times the selected system criticality; capped at 100."};
   }
   function buildRecoveryPlan(graph){
+    assertGraph(graph);
     const normalized=normalizeGraph(graph);
     const byId=new Map(normalized.nodes.map(node=>[node.id,node]));
     const prerequisites=new Map(normalized.nodes.map(node=>[node.id,[]]));
