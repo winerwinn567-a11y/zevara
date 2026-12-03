@@ -38,3 +38,14 @@ test("the existing BENITEZH Assistant remains connected and treats user input as
   assert.match(home, /userBubble\.textContent\s*=\s*msg/);
   assert.match(home, /getBENITEZHReply\(msg\.toLowerCase\(\)\)/);
 });
+
+
+test("the public feature directory sends Tool Matcher directly to its live route", () => {
+  const featureHub = fs.readFileSync(path.join(root, "features", "index.html"), "utf8");
+  assert.match(featureHub, /"smart-recommendations":"\/tool-matcher\/"/);
+  for (const file of [
+    "tool-matcher/index.html",
+    "tool-matcher/matcher-engine.js",
+    "tool-matcher/catalog.json"
+  ]) assert.ok(fs.existsSync(path.join(root, file)), "Missing " + file);
+});
