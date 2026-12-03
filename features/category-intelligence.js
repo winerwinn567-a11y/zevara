@@ -56,6 +56,87 @@ const RULES = [
   ["AI & Machine Learning", /\b(ai|artificial intelligence|machine learning|\bml\b|\bllm\b|agent|agents|model api|generative|research api|ai search|ai assistant|ai coding)\b/]
 ];
 
+/*
+ * Human-reviewed exceptions for vendor taxonomy labels that are too specific
+ * or ambiguous for broad keyword rules. Keys are normalized at lookup time;
+ * the original catalog values remain untouched.
+ */
+const REVIEWED_CATEGORY_OVERRIDES = Object.freeze({
+  "Academic Literature Discovery & Visualization": "Data & Analytics",
+  "Academic Search & Discovery": "Data & Analytics",
+  "Animated Presentations": "Design & Creative",
+  "Assessment & Grading Software": "Education & Learning",
+  "Benefits Administration & Employee Engagement": "HR & Recruiting",
+  "Browser-Based Development Environments": "Developer Tools",
+  "Cloud Development Environments": "Developer Tools",
+  "Collaborative Docs & Workspaces": "Productivity & Collaboration",
+  "Community & Membership Platforms": "Productivity & Collaboration",
+  "Community Messaging": "Productivity & Collaboration",
+  "Conversation Intelligence": "Customer Experience",
+  "Creator Commerce": "Ecommerce & Retail",
+  "Creator Sponsorship Management": "Marketing & Growth",
+  "Customer & Employee Experience Management": "Customer Experience",
+  "Customer Community Software": "Customer Experience",
+  "Digital Asset Subscription": "Design & Creative",
+  "Digital Products & Courses": "Education & Learning",
+  "Document Processing & Data Extraction": "Productivity & Collaboration",
+  "Employee Benefits & Benefits Administration": "HR & Recruiting",
+  "Employee Benefits Administration": "HR & Recruiting",
+  "Encrypted Collaborative Office Suite": "Productivity & Collaboration",
+  "File Conversion & Document Processing": "Productivity & Collaboration",
+  "File Processing & Media APIs": "Developer Tools",
+  "File Upload & Delivery APIs": "Developer Tools",
+  "File Upload & Transformation APIs": "Developer Tools",
+  "Font Subscription": "Design & Creative",
+  "Free Font Library": "Design & Creative",
+  "Free Stock Media": "Design & Creative",
+  "Hotel Commerce & Channel Management": "Business Operations",
+  "Icon & Symbol Library": "Design & Creative",
+  "Icon Library": "Design & Creative",
+  "Icon Toolkit": "Design & Creative",
+  "Image Optimization & Delivery": "Developer Tools",
+  "Interactive Content Creation": "Design & Creative",
+  "Interactive Lessons & Classroom Engagement": "Education & Learning",
+  "Managed Cloud Databases": "Developer Tools",
+  "Meeting Notes & Intelligence": "Productivity & Collaboration",
+  "Meeting Recording & Insights": "Productivity & Collaboration",
+  "MLOps & Experiment Tracking": "Developer Tools",
+  "Multistreaming": "Design & Creative",
+  "Online Courses & Professional Certificates": "Education & Learning",
+  "Online Office Suite & Document Editing": "Productivity & Collaboration",
+  "Online Proctoring & Assessment Services": "Education & Learning",
+  "Open-Source Code Editors": "Developer Tools",
+  "Open-Source Community Forums": "Productivity & Collaboration",
+  "Open-Source Image Upscaling": "Design & Creative",
+  "Open-Source Read-It-Later": "Productivity & Collaboration",
+  "Outliner & Knowledge Graph": "Productivity & Collaboration",
+  "Performance Management & Employee Engagement": "HR & Recruiting",
+  "Process & SOP Management": "Business Operations",
+  "Product Reviews & Customer Content": "Customer Experience",
+  "Ratings, Reviews & User-Generated Content": "Customer Experience",
+  "Read-It-Later & Reading": "Productivity & Collaboration",
+  "Returns & Post-Purchase Management": "Ecommerce & Retail",
+  "Screen Recording & Editing": "Design & Creative",
+  "Search Engine Data APIs": "Developer Tools",
+  "Secure Digital Assessment & Exam Management": "Education & Learning",
+  "Secure Team Messaging": "Productivity & Collaboration",
+  "Sponsorship Management": "Marketing & Growth",
+  "Spreadsheet & Data Integrations": "Data & Analytics",
+  "Stock Media Library": "Design & Creative",
+  "Stock Photography": "Design & Creative",
+  "Systematic Review & Evidence Management": "Data & Analytics",
+  "Systematic Review & Evidence Synthesis": "Data & Analytics",
+  "Threaded Team Chat": "Productivity & Collaboration",
+  "UX Flow Inspiration": "Design & Creative",
+  "Virtual & Hybrid Events": "Scheduling & Events",
+  "Virtual Summit Platform": "Scheduling & Events",
+  "Visual Content & Presentations": "Design & Creative",
+  "Visual Frontend Development": "Developer Tools",
+  "Visual Mobile & Web App Development": "Developer Tools",
+  "Web Typography": "Design & Creative",
+  "Webinars & Digital Engagement": "Scheduling & Events"
+});
+
 function normalizeCategory(value) {
   return typeof value === "string"
     ? value.normalize("NFKC").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim()
@@ -66,6 +147,8 @@ function mapPrimaryCategory(rawCategory) {
   const raw = typeof rawCategory === "string" ? rawCategory.trim() : "";
   const normalized = normalizeCategory(raw);
   if (!normalized) return { primaryCategory: "Unclassified", rawCategory: raw, reviewRequired: true };
+  const reviewedCategory = REVIEWED_CATEGORY_OVERRIDES[raw];
+  if (reviewedCategory) return { primaryCategory: reviewedCategory, rawCategory: raw, reviewRequired: false };
   for (const [primaryCategory, pattern] of RULES) {
     if (pattern.test(normalized)) {
       return { primaryCategory, rawCategory: raw, reviewRequired: false };
