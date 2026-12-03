@@ -6,14 +6,14 @@ const path = require('node:path');
 const html = fs.readFileSync(path.join(__dirname, '..', 'browse', 'index.html'), 'utf8');
 
 test('Browse Tools has its own discovery-universe hero identity', () => {
-  assert.match(html, /class="discovery-hero"/);
+  assert.match(html, /class="hero discovery-hero"/);
   assert.match(html, /class="discovery-orbit"/);
   assert.match(html, /DISCOVERY UNIVERSE/i);
   assert.match(html, /prefers-reduced-motion/);
 });
 
 test('Browse Tools surfaces category discovery before the catalog controls', () => {
-  const hero = html.indexOf('class="discovery-hero"');
+  const hero = html.indexOf('class="hero discovery-hero"');
   const categoryExplorer = html.indexOf('id="category-explorer"');
   const toolbar = html.indexOf('class="toolbar"');
   assert.ok(hero >= 0 && categoryExplorer > hero && toolbar > categoryExplorer);
