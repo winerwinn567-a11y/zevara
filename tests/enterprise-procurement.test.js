@@ -23,7 +23,7 @@ const requestInput = {
   amount: 6200,
   currency: "USD",
   securityReviewRequired: true,
-  createdAt: "2026-12-03T09:00:00.000Z"
+  createdAt: "2026-12-03T00:00:00.000Z"
 };
 
 test("creates a validated draft and starts an immutable audit trail", () => {
@@ -86,12 +86,12 @@ test("records rejection and blocks later approval or ordering", () => {
   const submitted = transitionProcurementRequest(createProcurementRequest(requestInput), "submit", "requester-1", { policy });
   const rejected = transitionProcurementRequest(submitted, "reject", "manager-1", { note: "Budget not approved." });
   assert.equal(rejected.status, "rejected");
-  assert.throws(() => transitionProcurementRequest(rejected, "approve", "finance-1"), /cannot approve/i);
+  assert.throws(() => transitionProcurementRequest(rejected, "approve", "finance-1"), /cannot be approved/i);
 });
 
 test("does not mutate prior request versions and keeps audit events chronological", () => {
   const draft = createProcurementRequest(requestInput);
-  const submitted = transitionProcurementRequest(draft, "submit", "requester-1", { policy });
+  const submitted = transitionProcurementRequest(draft, "submit", "requester-1", { policy, at: "2026-12-03T01:00:00.000Z" });
   assert.equal(draft.status, "draft");
   assert.equal(draft.auditTrail.length, 1);
   assert.equal(submitted.auditTrail.length, 2);
