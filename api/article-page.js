@@ -3,7 +3,7 @@ const PUBLIC_KEY = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBL
 const renderMarkdown = require("../markdown-renderer.js");
 const { parseSourceUrls, hasInlineSourcesHeading } = require("../lib/article-sources.js");
 
-const SITE_URL = "https://zevara-nine.vercel.app";
+const SITE_URL = "https://benitezh.vercel.app";
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, (char) => ({
