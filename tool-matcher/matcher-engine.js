@@ -19,6 +19,20 @@
     simplicity: /easy|simple|beginner|intuitive|user-friendly|no-code/i
   };
 
+  const categoryPatterns = {
+    "AI & Automation": /artificial intelligence|\bai\b|machine learning|automation|agents?|assistants?|generative|\bllm\b|chatbots?/i,
+    "Marketing & Sales": /crm|sales|marketing|email|sms|campaign|lead generation|customer support|help desk|contact center|customer experience|live chat|social media|\bseo\b|advertising|revenue operations|sales enablement/i,
+    "Productivity & Collaboration": /project management|productivity|collaboration|task management|scheduling|team communication|document workflow|e-signature|knowledge management|note taking|work management/i,
+    "Website & App Development": /website|web builder|app development|application development|low.?code|no.?code|developer|dev tools|\bcms\b|content management system|hosting|web design/i,
+    "Commerce & Payments": /e.?commerce|commerce|payment|point of sale|\bpos\b|billing|subscription|merchant|ticketing|booking|order management|retail|marketplace/i,
+    "Finance & Accounting": /accounting|finance|invoice|expense|spend management|bookkeeping|tax|financial management|treasury|accounts payable|accounts receivable/i,
+    "HR & Learning": /human resources|\bhr\b|payroll|recruit|applicant tracking|talent|learning management|\blms\b|training|education|workforce/i,
+    "Data & Analytics": /analytics|business intelligence|data warehouse|database|reporting|dashboard|data integration|data management|survey|visualization/i,
+    "Design & Content": /design|creative|digital asset|content creation|video|image|photo|presentation|graphic|media production/i,
+    "IT & Security": /security|cybersecurity|identity|access management|cloud|devops|infrastructure|network|backup|monitoring|IT service management|endpoint|password/i,
+    "Business Operations": /legal|contract|procurement|compliance|property management|real estate|travel|professional services automation|\berp\b|inventory|supply chain|operations|fleet/i
+  };
+
   function textOf(tool) {
     return [tool.bestFor || "", tool.desc || ""]
       .concat(Array.isArray(tool.pros) ? tool.pros : [])
@@ -26,8 +40,25 @@
       .join(" ");
   }
 
+  function categoryMatches(tool, need) {
+    if (!need || need === "any") return true;
+    const category = [tool.cat || "", tool.category || ""].join(" ");
+    const evidence = [category, tool.name || ""].join(" ");
+    const pattern = categoryPatterns[need];
+    if (pattern) return pattern.test(evidence);
+    if (need === "Other Software") {
+      return !Object.keys(categoryPatterns).some(key => categoryPatterns[key].test(evidence));
+    }
+    return category === need;
+  }
+
+  function hasVerifiedPrice(tool) {
+    return String(tool.priceVerificationStatus || "").toLowerCase() === "verified";
+  }
+
   function budgetFit(tool, budget) {
     if (!budget || budget === "any") return true;
+    if (!hasVerifiedPrice(tool)) return null;
     if (tool.priceFree === true) return true;
     if (budget === "free" && tool.priceFree === false) return false;
     const price = Number(tool.price);
@@ -37,14 +68,10 @@
     return price <= limit;
   }
 
-  function withinBudget(tool, budget) {
-    return budgetFit(tool, budget) === true;
-  }
-
   function rankTools(tools, profile) {
     const safeTools = Array.isArray(tools) ? tools : [];
     const p = profile || {};
-    const category = safeTools.filter(tool => !p.need || tool.cat === p.need);
+    const category = safeTools.filter(tool => categoryMatches(tool, p.need));
     let candidates = category.filter(tool => budgetFit(tool, p.budget || "any") !== false);
     const budgetFallback = candidates.length === 0 && category.length > 0;
     if (budgetFallback) candidates = category.slice();
@@ -58,7 +85,7 @@
         if (condition) { points += value; if (reason) reasons.push(reason); }
       };
 
-      add(Boolean(p.need) && tool.cat === p.need, 25, "Matches your selected category");
+      add(Boolean(p.need) && categoryMatches(tool, p.need), 25, "Matches your selected software category");
       if (p.team && p.team !== "any") {
         const fit = patterns[p.team] && patterns[p.team].test(text);
         add(fit, 15, "Its stated audience aligns with your team size");
@@ -71,9 +98,9 @@
       } else points += 8;
       if (p.budget && p.budget !== "any") {
         const fit = budgetFit(tool, p.budget);
-        add(fit === true, 20, "Fits the budget filter using verified catalog price fields");
-        if (fit === false) cautions.push("Listed price is outside your selected budget");
-        if (fit === null) cautions.push("Current pricing is not verified in the catalog; confirm it with the vendor");
+        add(fit === true, 20, "Listed price is marked verified and fits your budget");
+        if (fit === false) cautions.push("Verified listed price is outside your selected budget");
+        if (fit === null) cautions.push("Pricing is not independently verified; confirm current price, billing terms, and plan limits with the vendor");
       } else points += 10;
       if (p.priority && p.priority !== "balanced") {
         const fit = patterns[p.priority] && patterns[p.priority].test(text);
@@ -100,5 +127,5 @@
     };
   }
 
-  return { rankTools, withinBudget };
+  return { rankTools, withinBudget: (tool, budget) => budgetFit(tool, budget) === true };
 });

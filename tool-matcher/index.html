@@ -65,12 +65,18 @@
           <section class="question active" data-question="0">
             <h3>What are you trying to get done?</h3><p class="hint">Choose the area where the right software would make the biggest difference.</p>
             <div class="option-grid" id="category-options">
-              <button class="option" data-value="AI Assistants"><span class="option-icon">✦</span><span><strong>AI assistants</strong><small>General-purpose knowledge and work support</small></span><i class="radio"></i></button>
-              <button class="option" data-value="AI Research & Search"><span class="option-icon">⌕</span><span><strong>AI research & search</strong><small>Web research and source-led answers</small></span><i class="radio"></i></button>
-              <button class="option" data-value="AI Developer Tools"><span class="option-icon">⌘</span><span><strong>AI developer tools</strong><small>Code editing and development agents</small></span><i class="radio"></i></button>
-              <button class="option" data-value="Product & Project Management"><span class="option-icon">▦</span><span><strong>Product management</strong><small>Plan and coordinate product work</small></span><i class="radio"></i></button>
-              <button class="option" data-value="Website Builders"><span class="option-icon">▧</span><span><strong>Website builders</strong><small>Design and publish websites</small></span><i class="radio"></i></button>
-              <button class="option" data-value="App Development Platforms"><span class="option-icon">◇</span><span><strong>App development platforms</strong><small>Build, run, and publish applications</small></span><i class="radio"></i></button>
+              <button class="option" data-value="AI & Automation"><span class="option-icon">✦</span><span><strong>AI & automation</strong><small>AI assistants, agents, search and automation</small></span><i class="radio"></i></button>
+              <button class="option" data-value="Marketing & Sales"><span class="option-icon">↗</span><span><strong>Marketing & sales</strong><small>CRM, campaigns, sales and customer support</small></span><i class="radio"></i></button>
+              <button class="option" data-value="Productivity & Collaboration"><span class="option-icon">▦</span><span><strong>Productivity & collaboration</strong><small>Projects, tasks, teamwork and workflows</small></span><i class="radio"></i></button>
+              <button class="option" data-value="Website & App Development"><span class="option-icon">◇</span><span><strong>Website & app development</strong><small>Websites, apps, CMS and developer tools</small></span><i class="radio"></i></button>
+              <button class="option" data-value="Commerce & Payments"><span class="option-icon">◈</span><span><strong>Commerce & payments</strong><small>Ecommerce, billing, POS and payments</small></span><i class="radio"></i></button>
+              <button class="option" data-value="Finance & Accounting"><span class="option-icon">$</span><span><strong>Finance & accounting</strong><small>Accounting, invoices, expenses and finance</small></span><i class="radio"></i></button>
+              <button class="option" data-value="HR & Learning"><span class="option-icon">◎</span><span><strong>HR & learning</strong><small>Recruiting, payroll, training and education</small></span><i class="radio"></i></button>
+              <button class="option" data-value="Data & Analytics"><span class="option-icon">▤</span><span><strong>Data & analytics</strong><small>BI, dashboards, databases and reporting</small></span><i class="radio"></i></button>
+              <button class="option" data-value="Design & Content"><span class="option-icon">✧</span><span><strong>Design & content</strong><small>Creative tools, media and digital assets</small></span><i class="radio"></i></button>
+              <button class="option" data-value="IT & Security"><span class="option-icon">⌘</span><span><strong>IT & security</strong><small>Cloud, infrastructure and security tools</small></span><i class="radio"></i></button>
+              <button class="option" data-value="Business Operations"><span class="option-icon">▣</span><span><strong>Business operations</strong><small>Legal, procurement and business operations</small></span><i class="radio"></i></button>
+              <button class="option" data-value="Other Software"><span class="option-icon">＋</span><span><strong>Other software</strong><small>Explore tools outside the main groups</small></span><i class="radio"></i></button>
             </div>
             <p class="hint" style="margin-top:15px">More categories are available in the full catalog. Your selection narrows the current shortlist.</p>
           </section>
@@ -148,7 +154,20 @@
       const labels = ["Let's understand your work.", "A little context about your team.", "Let's set a sensible budget.", "Choose your comfort zone.", "What matters most to you?", "One final detail."];
       const keys = ["need", "team", "budget", "skill", "priority", "mustHave"];
       const answerLabels = {
-        need: { "AI Assistants":"AI assistants", "AI Research & Search":"AI research & search", "AI Developer Tools":"AI developer tools", "Product & Project Management":"Product management", "Website Builders":"Website builders", "App Development Platforms":"App development platforms", "AI Assistants & Coding Agents":"AI work & coding agents" },
+        need: {
+          "AI & Automation":"AI & automation",
+          "Marketing & Sales":"Marketing & sales",
+          "Productivity & Collaboration":"Productivity & collaboration",
+          "Website & App Development":"Website & app development",
+          "Commerce & Payments":"Commerce & payments",
+          "Finance & Accounting":"Finance & accounting",
+          "HR & Learning":"HR & learning",
+          "Data & Analytics":"Data & analytics",
+          "Design & Content":"Design & content",
+          "IT & Security":"IT & security",
+          "Business Operations":"Business operations",
+          "Other Software":"Other software"
+        },
         team: { solo:"Just me", small:"Small team · 2–10", medium:"Growing team · 11–50", large:"Large organisation · 50+" },
         budget: { free:"Free plan available", under25:"Under $25 / month", under50:"Under $50 / month", under100:"Under $100 / month", any:"Flexible" },
         skill: { beginner:"Keep it simple", intermediate:"A little flexibility", expert:"Advanced capability", any:"No preference" },
@@ -218,7 +237,8 @@
         }
         list.innerHTML = result.matches.map((match, i) => {
           const t = match.tool;
-          const price = t.priceFree ? "Free-plan flag in catalog" : (Number.isFinite(Number(t.price)) ? "Listed from $" + esc(t.price) + " / mo" : "Price not listed");
+          const priceVerified = String(t.priceVerificationStatus || "").toLowerCase() === "verified";
+          const price = priceVerified ? (t.priceFree ? "Verified free-plan listing" : (Number.isFinite(Number(t.price)) ? "Verified from $" + esc(t.price) + " / mo" : "Verified price not listed")) : (t.priceFree ? "Free-plan indicator · unverified" : (Number.isFinite(Number(t.price)) ? "Catalog price · unverified: $" + esc(t.price) + " / mo" : "Pricing not verified"));
           const reasons = match.reasons.length ? match.reasons : ["Appears in your selected category"];
           const cautions = match.cautions.length ? match.cautions : ["Check current plan limits and vendor terms"];
           const official = (() => { const value = t.officialWebsiteUrl || t.officialUrl || t.websiteUrl || ""; try { const url = new URL(value); return url.protocol === "https:" ? url.href : ""; } catch (_) { return ""; } })();
@@ -226,7 +246,7 @@
         }).join("");
         panel.scrollIntoView({ behavior: "smooth", block: "start" });
       }
-      fetch("/tool-matcher/catalog.json", { headers: { Accept: "application/json" } })
+      fetch("/features/catalog.json", { headers: { Accept: "application/json" } })
         .then(response => { if (!response.ok) throw new Error("Catalog unavailable"); return response.json(); })
         .then(data => { state.catalog = Array.isArray(data) ? data : []; state.catalogReady = true; renderStep(); })
         .catch(() => {
