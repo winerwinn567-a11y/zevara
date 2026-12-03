@@ -1,6 +1,6 @@
 const test=require("node:test");
 const assert=require("node:assert/strict");
-const {normalizeGraph,analyzeOutage,analyzeGraph}=require("../features/dependency-intelligence.js");
+const {normalizeGraph,analyzeOutage,analyzeGraph,buildRecoveryPlan}=require("../features/dependency-intelligence.js");
 
 test("normalizes nodes and directed dependency edges",()=>{
   const graph=normalizeGraph({nodes:[{id:"crm",name:"CRM",criticality:4},{id:"mail",name:"Email",criticality:3}],edges:[{from:"crm",to:"mail"}]});
@@ -40,4 +40,45 @@ test("identifies high fan-in dependencies as concentration risks",()=>{
   const graph=normalizeGraph({nodes:[{id:"core",name:"Core"},{id:"a",name:"A"},{id:"b",name:"B"},{id:"c",name:"C"}],edges:[{from:"a",to:"core"},{from:"b",to:"core"},{from:"c",to:"core"}]});
   assert.equal(analyzeGraph(graph).concentrationRisks[0].id,"core");
   assert.equal(analyzeGraph(graph).concentrationRisks[0].dependentCount,3);
+});
+
+test("builds a dependency-first recovery sequence with prerequisites",()=>{
+ const graph=normalizeGraph({nodes:[
+  {id:"store",name:"Storefront",criticality:5},
+  {id:"pay",name:"Payments",criticality:4},
+  {id:"identity",name:"Identity",criticality:5},
+  {id:"crm",name:"CRM",criticality:3},
+  {id:"mail",name:"Email",criticality:2}
+ ],edges:[
+  {from:"store",to:"pay"},{from:"store",to:"identity"},
+  {from:"crm",to:"identity"},{from:"mail",to:"crm"}
+ ]});
+ const plan=buildRecoveryPlan(graph);
+ assert.deepEqual(plan.sequence.map(item=>item.id),["identity","pay","store","crm","mail"]);
+ assert.deepEqual(plan.sequence.find(item=>item.id==="store").prerequisiteIds,["pay","identity"]);
+ assert.equal(plan.sequence.find(item=>item.id==="store").step,3);
+ assert.equal(plan.unresolved.length,0);
+ assert.equal(plan.cyclesDetected,false);
+});
+test("reports cycles and dependent systems blocked behind unresolved prerequisites",()=>{
+ const graph=normalizeGraph({nodes:[
+  {id:"a",name:"A"},{id:"b",name:"B"},{id:"c",name:"C"},{id:"d",name:"D"},{id:"free",name:"Independent"}
+ ],edges:[{from:"a",to:"b"},{from:"b",to:"a"},{from:"c",to:"a"},{from:"d",to:"c"}]});
+ const plan=buildRecoveryPlan(graph);
+ assert.deepEqual(plan.sequence.map(item=>item.id),["free"]);
+ assert.deepEqual(plan.unresolved.map(item=>item.id).sort(),["a","b","c","d"]);
+ assert.equal(plan.cyclesDetected,true);
+ assert.deepEqual(plan.unresolved.find(item=>item.id==="c").unresolvedPrerequisiteIds,["a"]);
+});
+test("rejects malformed dependency graphs before sequencing recovery",()=>{
+ assert.throws(()=>buildRecoveryPlan(null),/graph/i);
+ assert.throws(()=>buildRecoveryPlan({nodes:[],edges:[{from:"x",to:"y"}]}),/unknown/i);
+});
+
+test("dependency intelligence page exposes the recovery sequencer",()=>{
+ const fs=require("node:fs");
+ const page=fs.readFileSync(require.resolve("../dependency-intelligence/index.html"),"utf8");
+ for(const id of ["recovery-plan","recovery-view"])assert.ok(page.includes('id="'+id+'"'),"missing "+id);
+ assert.match(page,/buildRecoveryPlan/);
+ assert.match(page,/dependencies first/);
 });
