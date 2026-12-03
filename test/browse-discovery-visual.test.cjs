@@ -8,7 +8,7 @@ const html = fs.readFileSync(path.join(__dirname, '..', 'browse', 'index.html'),
 test('Browse Tools has its own discovery-universe hero identity', () => {
   assert.match(html, /class="discovery-hero"/);
   assert.match(html, /class="discovery-orbit"/);
-  assert.match(html, /Explore the software universe/i);
+  assert.match(html, /DISCOVERY UNIVERSE/i);
   assert.match(html, /prefers-reduced-motion/);
 });
 
