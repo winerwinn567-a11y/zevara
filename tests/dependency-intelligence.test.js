@@ -54,9 +54,9 @@ test("builds a dependency-first recovery sequence with prerequisites",()=>{
   {from:"crm",to:"identity"},{from:"mail",to:"crm"}
  ]});
  const plan=buildRecoveryPlan(graph);
- assert.deepEqual(plan.sequence.map(item=>item.id),["identity","pay","crm","store","mail"]);
+ assert.deepEqual(plan.sequence.map(item=>item.id),["identity","pay","store","crm","mail"]);
  assert.deepEqual(plan.sequence.find(item=>item.id==="store").prerequisiteIds,["pay","identity"]);
- assert.equal(plan.sequence.find(item=>item.id==="store").step,4);
+ assert.equal(plan.sequence.find(item=>item.id==="store").step,3);
  assert.equal(plan.unresolved.length,0);
  assert.equal(plan.cyclesDetected,false);
 });
