@@ -35,7 +35,7 @@ footer{border-top:1px solid var(--line);padding:23px 0 32px;color:#8993a8;font-s
 <div class="recommendation-controls"><select id="recommendation-product" aria-label="Choose a software product"><option value="">Choose a product to explore</option></select></div>
 <div id="recommendation-results" class="recommendation-grid" aria-live="polite"><p class="recommendation-empty">Select a product to see related recommendations.</p></div>
 </section>
-<div class="toolbar"><label class="search"><input id="query" type="search" placeholder="Search tools, categories, or what you need…" aria-label="Search software catalog"></label><select id="sort" aria-label="Sort results"><option value="relevance">Most relevant</option><option value="name">Name: A to Z</option></select><select id="category" aria-label="Filter by category"><option value="all">All categories</option></select></div>
+<div class="toolbar"><label class="search"><input id="query" type="search" placeholder="Search tools, categories, or what you need…" aria-label="Search software catalog"></label><select id="sort" aria-label="Sort results"><option value="relevance">Most relevant</option><option value="name">Name: A to Z</option><option value="category">Category: A to Z</option></select><select id="category" aria-label="Filter by category"><option value="all">All categories</option></select></div>
 <div class="categories" id="chips" aria-label="Software categories"></div>
 <div class="resultbar"><span id="result-count" aria-live="polite">Preparing your catalog…</span><span>Choose a product to view its record</span></div>
 <div class="grid" id="results"></div>
@@ -66,6 +66,7 @@ function draw(){
  let items=state.personalized?BENITEZHFeatureEngine.personalizeCatalog(state.personalized,state.catalog,100):(state.query?BENITEZHFeatureEngine.searchCatalog(state.query,state.catalog,100):state.catalog.slice());
  if(state.category!=="all")items=items.filter(t=>(t.cat||t.category)===state.category);
  if(state.sort==="name")items.sort((a,b)=>a.name.localeCompare(b.name));
+ else if(state.sort==="category")items.sort((a,b)=>(a.cat||a.category||"").localeCompare(b.cat||b.category||"")||a.name.localeCompare(b.name));
  else if(!state.query&&!state.personalized)items.sort((a,b)=>a.name.localeCompare(b.name));
  $("result-count").textContent=items.length+" software "+(items.length===1?"record":"records")+" shown";
  const host=$("results");host.replaceChildren();
