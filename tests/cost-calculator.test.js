@@ -21,3 +21,10 @@ test('calculator exposes validation feedback accessibly', () => {
   assert.match(html, /aria-live="polite"/);
   assert.match(html, /\$\('status'\)\.textContent\s*=\s*error\.message/);
 });
+
+
+test("calculator labels whole-account costs and explains tool-seat averaging", () => {
+  assert.match(html, /whole-account subscription/i);
+  assert.match(html, /not per-seat prices/i);
+  assert.match(html, /tool-seat/i);
+});

@@ -29,7 +29,7 @@ header{height:76px;display:flex;align-items:center;justify-content:space-between
 <section class="hero"><div><div class="eyebrow">Decision tools · Cost clarity</div><h1>Know the real cost of your <span>software stack.</span></h1><p>Bring subscriptions, usage charges, setup fees and estimated tax into one transparent view. Use your own figures to model the commitment before you buy.</p></div><aside class="hero-note"><strong>Built for better decisions</strong><br>Compare a consistent time period, include the costs vendors may list separately, and see an estimated cost per seat.</aside></section>
 <main class="layout">
 <section class="panel">
-<div class="panel-head"><div><h2>Your cost assumptions</h2><div class="sub">Enter vendor prices or your own estimates. No price is pre-filled.</div></div></div>
+<div class="panel-head"><div><h2>Your cost assumptions</h2><div class="sub">Enter whole-account subscription costs or your own estimates—not per-seat prices. No vendor price is pre-filled.</div></div></div>
 <div class="fields">
 <div class="field"><label for="months">Planning period</label><select id="months"><option value="1">1 month</option><option value="3">3 months</option><option value="6">6 months</option><option value="12" selected>12 months</option><option value="24">24 months</option><option value="36">36 months</option><option value="60">60 months</option></select></div>
 <div class="field"><label for="tax">Estimated tax (%)</label><input id="tax" type="number" min="0" max="100" step="0.1" value="0"></div>
@@ -47,9 +47,9 @@ header{height:76px;display:flex;align-items:center;justify-content:space-between
 <div class="line"><span>Estimated tax</span><strong id="tax-total">$0.00</strong></div>
 <div class="line total-line"><span>Total estimate</span><strong id="total-small">$0.00</strong></div>
 </div>
-<div class="per-seat"><strong id="per-seat">$0.00</strong><span>Estimated cost per seat / month</span></div>
+<div class="per-seat"><strong id="per-seat">$0.00</strong><span>Estimated average cost per tool-seat / month</span></div>
 <p class="disclaimer" id="status">Add at least one tool. Estimates use the values you enter and do not represent a vendor quote.</p>
-<p class="disclaimer">Annual billing is counted as one annual invoice per 12-month block (rounded up). Taxes are applied to subscription, usage and setup estimates. Currency conversion, discounts, renewals, contract minimums and overages are not inferred.</p>
+<p class="disclaimer">Annual billing is counted as one annual invoice per 12-month block (rounded up). Taxes are applied to subscription, usage and setup estimates. The per-tool-seat figure divides total stack cost by all tool-seat months; it is not a per-employee quote. Currency conversion, discounts, renewals, contract minimums and overages are not inferred.</p>
 </aside>
 </main>
 <section class="panel scenario-panel" aria-labelledby="scenarios-title">
@@ -65,10 +65,10 @@ header{height:76px;display:flex;align-items:center;justify-content:space-between
 <div class="tool-fields">
 <div class="field"><label>Tool name</label><input data-key="name" type="text" maxlength="60" placeholder="e.g. CRM platform"></div>
 <div class="field"><label>Billing cycle</label><select data-key="billingCycle"><option value="monthly">Monthly</option><option value="annual">Annual</option></select></div>
-<div class="field"><label>Monthly price</label><input data-key="monthlyPrice" type="number" min="0" step="0.01" value="0"></div>
-<div class="field"><label>Annual price</label><input data-key="annualPrice" type="number" min="0" step="0.01" value="0"></div>
-<div class="field"><label>Monthly usage cost</label><input data-key="usageMonthly" type="number" min="0" step="0.01" value="0"></div>
-<div class="field"><label>One-time setup</label><input data-key="setupFee" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label>Monthly subscription (whole account)</label><input data-key="monthlyPrice" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label>Annual subscription (whole account)</label><input data-key="annualPrice" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label>Monthly usage (whole account)</label><input data-key="usageMonthly" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label>One-time setup (whole account)</label><input data-key="setupFee" type="number" min="0" step="0.01" value="0"></div>
 <div class="field"><label>Seats / users</label><input data-key="seats" type="number" min="1" step="1" value="1"></div>
 </div></article></template>
 <script src="cost-engine.js"></script>
