@@ -74,3 +74,11 @@ test("rejects malformed dependency graphs before sequencing recovery",()=>{
  assert.throws(()=>buildRecoveryPlan(null),/graph/i);
  assert.throws(()=>buildRecoveryPlan({nodes:[],edges:[{from:"x",to:"y"}]}),/unknown/i);
 });
+
+test("dependency intelligence page exposes the recovery sequencer",()=>{
+ const fs=require("node:fs");
+ const page=fs.readFileSync(require.resolve("../dependency-intelligence/index.html"),"utf8");
+ for(const id of ["recovery-plan","recovery-view"])assert.ok(page.includes('id="'+id+'"'),"missing "+id);
+ assert.match(page,/buildRecoveryPlan/);
+ assert.match(page,/dependencies first/);
+});
