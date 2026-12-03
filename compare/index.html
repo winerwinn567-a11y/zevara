@@ -113,6 +113,17 @@ footer{border-top:1px solid #e9e6e2;padding:22px 0 30px;display:flex;justify-con
 .analytics-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:15px}
 .analytics-head h3{font-family:Georgia,serif;font-size:24px;font-weight:500;letter-spacing:-.03em;margin:5px 0 0}
 .analytics-head p{font-size:9px;line-height:1.5;color:#8c929d;margin:0;text-align:right;max-width:310px}
+.comparison-analytics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:10px}
+.analytics-tool-card{min-width:0;padding:14px;border:1px solid #e9e6e2;border-radius:14px;background:rgba(255,255,255,.82)}
+.analytics-tool-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px}
+.analytics-tool-name{font-size:12px;font-weight:850;color:#4d5665;overflow-wrap:anywhere}
+.analytics-tool-index{font-size:8px;letter-spacing:.1em;color:#9298a2;font-weight:850}
+.analytics-tool-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.analytics-tool-metric{padding:9px;border-radius:10px;background:#f8f7fa}
+.analytics-tool-metric strong{display:block;font:500 19px Georgia,serif;color:#4e5d74}
+.analytics-tool-metric span{display:block;margin-top:3px;font-size:8px;line-height:1.4;color:#858c97}
+.analytics-tool-status{display:inline-flex;margin-top:10px;padding:5px 8px;border-radius:99px;background:#f5f2fb;color:#766a9c;font-size:8px;font-weight:800}
+
 .metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
 .metric-card{min-width:0;padding:13px;border:1px solid #e9e6e2;border-radius:13px;background:rgba(255,255,255,.82)}
 .metric-label{font-size:8px;letter-spacing:.09em;color:#969ba5;text-transform:uppercase;font-weight:850;line-height:1.4}
@@ -166,7 +177,7 @@ header{background:#fbf9ffbd;border-bottom-color:#ffffffd9;backdrop-filter:blur(2
 .decision-node b{font:700 24px Georgia,serif;color:#7058ef}.decision-node span{font-size:7px;letter-spacing:.12em;color:#8a83a4;font-weight:900}
 .node-a{top:13%;left:8%}.node-b{top:21%;right:2%;animation-delay:-1.5s}.node-c{bottom:13%;left:11%;animation-delay:-2.7s}
 .decision-orbit-label{position:absolute;bottom:3%;font-size:7px;letter-spacing:.19em;color:#9992b8;font-weight:900}
-.contender-showcase{display:grid;grid-template-columns:minmax(0,1fr) 78px minmax(0,1fr);align-items:stretch;gap:12px;margin:17px 0 15px}
+.contender-showcase{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-items:stretch;gap:12px;margin:17px 0 15px}
 .contender-card{position:relative;min-width:0;padding:22px;border:1px solid #ffffffed;border-radius:24px;background:linear-gradient(145deg,#ffffffd9,#f7f4ffb8);backdrop-filter:blur(22px) saturate(1.4);box-shadow:0 18px 48px #54478f13;overflow:hidden}
 .contender-card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#8067f5,#20bfd0)}
 .contender-b:before{background:linear-gradient(90deg,#f19a9a,#a47af0,#20bfd0)}
@@ -243,25 +254,12 @@ header{background:#fbf9ffbd;border-bottom-color:#ffffffd9;backdrop-filter:blur(2
 <button class="tab" type="button" role="tab" data-tab="integrations" aria-selected="false">Integrations</button>
 <button class="tab" type="button" role="tab" data-tab="security" aria-selected="false">Security</button>
 </div>
-<div class="contender-showcase" id="contender-showcase" aria-label="Selected software contenders">
-<article class="contender-card contender-a"><div class="contender-topline"><span class="contender-index">CONTENDER 01</span><span class="contender-orb">A</span></div><div class="contender-brand"><div class="page-monogram" id="page-mark-a">A</div><div><h3 id="page-name-a">ActiveCampaign</h3><div class="page-category" id="page-category-a">EMAIL MARKETING</div></div></div><p class="contender-description" id="page-desc-a">A closer look at the first product in your comparison.</p><div class="contender-detail"><span>BEST FOR</span><strong id="page-best-a">Use case from catalog</strong></div><div class="contender-detail"><span>CATALOG SIGNALS</span><div class="page-points" id="page-points-a"><span class="page-point">Strengths and trade-offs</span></div></div></article>
-<div class="contender-vs"><span>VS</span><small>HEAD TO HEAD</small></div>
-<article class="contender-card contender-b"><div class="contender-topline"><span class="contender-index">CONTENDER 02</span><span class="contender-orb">B</span></div><div class="contender-brand"><div class="page-monogram" id="page-mark-b">B</div><div><h3 id="page-name-b">Mailchimp</h3><div class="page-category" id="page-category-b">EMAIL MARKETING</div></div></div><p class="contender-description" id="page-desc-b">A closer look at the second product in your comparison.</p><div class="contender-detail"><span>BEST FOR</span><strong id="page-best-b">Use case from catalog</strong></div><div class="contender-detail"><span>CATALOG SIGNALS</span><div class="page-points" id="page-points-b"><span class="page-point">Strengths and trade-offs</span></div></div></article>
-</div>
+<div class="contender-showcase" id="contender-showcase" aria-label="Selected software contenders"></div>
 <div class="arena-grid" id="arena-grid"><div class="arena-empty">Choose two products, then build your comparison. The board will show available catalog details and clearly label missing information.</div></div>
 <section class="analytics-panel" id="analytics-panel" aria-label="Comparison analytics">
-<div class="analytics-head"><div><div class="card-kicker">THE ANALYTICS DESK · CATALOG SIGNALS</div><h3>Look beyond the feature list.</h3></div><p>These indicators count what the current catalog records. They are not independent product ratings or measured performance results.</p></div>
-<div class="metric-grid">
-<div class="metric-card"><div class="metric-label">Listed strengths</div><div class="metric-values"><div><div class="metric-value" id="metric-pros-a">—</div><div class="metric-caption" id="metric-pros-name-a">Contender one</div></div><div><div class="metric-value" id="metric-pros-b">—</div><div class="metric-caption" id="metric-pros-name-b">Contender two</div></div></div></div>
-<div class="metric-card"><div class="metric-label">Listed trade-offs</div><div class="metric-values"><div><div class="metric-value" id="metric-cons-a">—</div><div class="metric-caption">Contender one</div></div><div><div class="metric-value" id="metric-cons-b">—</div><div class="metric-caption">Contender two</div></div></div></div>
-<div class="metric-card"><div class="metric-label">Catalog completeness</div><div class="metric-values"><div><div class="metric-value" id="metric-complete-a">—</div><div class="metric-caption">Contender one</div></div><div><div class="metric-value" id="metric-complete-b">—</div><div class="metric-caption">Contender two</div></div></div></div>
-<div class="metric-card"><div class="metric-label">Listed price field</div><div class="metric-values"><div><div class="metric-value" id="metric-price-a">—</div><div class="metric-caption">Contender one</div></div><div><div class="metric-value" id="metric-price-b">—</div><div class="metric-caption">Contender two</div></div></div></div>
-</div>
-<div class="comparison-bars">
-<div class="bar-column"><div class="bar-title" id="bar-title-a">Contender one · catalog entries</div><div class="bar-line"><span>Strengths</span><div class="bar-track"><div class="bar-fill" id="bar-pros-a" style="width:0%"></div></div><span class="bar-count" id="bar-pros-count-a">0</span></div><div class="bar-line"><span>Trade-offs</span><div class="bar-track"><div class="bar-fill" id="bar-cons-a" style="width:0%"></div></div><span class="bar-count" id="bar-cons-count-a">0</span></div></div>
-<div class="bar-column"><div class="bar-title" id="bar-title-b">Contender two · catalog entries</div><div class="bar-line"><span>Strengths</span><div class="bar-track"><div class="bar-fill" id="bar-pros-b" style="width:0%"></div></div><span class="bar-count" id="bar-pros-count-b">0</span></div><div class="bar-line"><span>Trade-offs</span><div class="bar-track"><div class="bar-fill" id="bar-cons-b" style="width:0%"></div></div><span class="bar-count" id="bar-cons-count-b">0</span></div></div>
-</div>
-<p class="analytics-foot">Catalog completeness = number of populated fields among category, best-for, description, strengths, trade-offs and price. A larger count does not mean a better product. Listed prices are catalog snapshots; confirm current billing, currency, tiers and terms with each vendor.</p>
+<div class="analytics-head"><div><div class="card-kicker">THE ANALYTICS DESK · CATALOG SIGNALS</div><h3>Every contender, on equal terms.</h3></div><p>These indicators describe fields currently recorded by BENITEZH. They are not independent product ratings, measured performance results, or proof that a missing capability does not exist.</p></div>
+<div class="comparison-analytics-grid" id="comparison-analytics-grid" aria-live="polite"></div>
+<p class="analytics-foot">Catalog coverage counts populated category, best-for, overview, listed strengths, listed limitations, and verified pricing fields. An unverified price does not increase coverage. A higher count does not mean a better product.</p>
 </section>
 <div class="verdict-grid">
 <article class="verdict-card"><div class="card-kicker">THE VERDICT · NO ARTIFICIAL WINNER</div><h3 id="verdict-title">The right choice depends on your workflow.</h3><p id="verdict-copy">Once you select two products, this space will summarize the available differences without inventing a score or declaring a winner unsupported by evidence.</p><div class="use-cases" id="use-cases"><div class="use-case"><strong>What to look for</strong><span>Match the product to the job you need done.</span></div><div class="use-case"><strong>Before you buy</strong><span>Confirm current terms and pricing with the vendor.</span></div></div></article>
