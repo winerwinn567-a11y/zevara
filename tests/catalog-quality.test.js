@@ -44,7 +44,7 @@ test("catalog quality workspace loads the catalog, exposes findings filters, and
  assert.match(page,/auditCatalogQuality/);
  assert.match(page,/no vendor websites were contacted/i);
  assert.match(page,/Needs manual review/);
- assert.match(page,/report.categories.slice\\(0,20\\)/);
+ assert.ok(page.includes("report.categories.slice(0,20)"));
 });
 test("capability directory links to the catalog quality audit",()=>{
  const fs=require("node:fs");
