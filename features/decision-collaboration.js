@@ -99,7 +99,7 @@
         if (current.status === "resolved" || current.status === "rejected") throw new Error("Comments are closed for this decision.");
         return addEvent(text(opts.note, "Comment", 2000));
       case "assign": {
-        requireRole(["owner"]);
+        if (member.id !== current.owner || member.role !== "owner") throw new Error("Only the decision owner can assign this review.");
         if (current.status !== "in-review") throw new Error("Only decisions in review can be assigned.");
         const assignee = memberFor(current, opts.assignee);
         if (assignee.role === "observer") throw new Error("An observer cannot be assigned an action.");
@@ -107,17 +107,17 @@
         return addEvent("Decision review assigned.", { assignee: assignee.id });
       }
       case "approve":
+        if (member.id === current.owner) throw new Error("Owner self-approval is not allowed.");
         requireRole(["approver"]);
         if (current.status !== "in-review") throw new Error("Only decisions in review can be approved.");
-        if (member.id === current.owner) throw new Error("Owner self-approval is not allowed.");
         if (next.approvals.some(item => item.actor === member.id)) throw new Error("This member has already approved the decision.");
         next.approvals.push({ actor: member.id, at });
         if (next.approvals.length >= current.requiredApprovals) next.status = "approved";
         return addEvent("Approval recorded (" + next.approvals.length + "/" + current.requiredApprovals + ").");
       case "reject":
+        if (member.id === current.owner) throw new Error("Owner self-rejection is not allowed.");
         requireRole(["approver"]);
         if (current.status !== "in-review") throw new Error("Only decisions in review can be rejected.");
-        if (member.id === current.owner) throw new Error("Owner self-rejection is not allowed.");
         next.status = "rejected";
         return addEvent();
       case "resolve":
