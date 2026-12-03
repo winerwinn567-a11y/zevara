@@ -10,6 +10,7 @@ const sample=[
 test("audits catalog completeness and link format without claiming URL reachability",()=>{
  const report=auditCatalogQuality(sample);
  assert.equal(report.metrics.total,4);
+ assert.equal(report.metrics.needsReview,2);
  assert.equal(report.metrics.officialUrlValid,2);
  assert.equal(report.metrics.missingOfficialUrl,1);
  assert.equal(report.metrics.invalidOfficialUrl,1);
@@ -43,6 +44,8 @@ test("catalog quality workspace loads the catalog, exposes findings filters, and
  for(const id of ["metrics","categories","search","severity","export","issues"])assert.ok(page.includes('id="'+id+'"'),"missing "+id);
  assert.match(page,/auditCatalogQuality/);
  assert.match(page,/no vendor websites were contacted/i);
+ assert.match(page,/Needs manual review/);
+ assert.match(page,/report.categories.slice\(0,20\)/);
 });
 test("capability directory links to the catalog quality audit",()=>{
  const fs=require("node:fs");
