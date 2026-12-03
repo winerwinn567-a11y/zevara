@@ -104,7 +104,7 @@ test("exports an audit CSV with spreadsheet formula injection protection", () =>
   const submitted = applyDecisionAction(createDecisionRecord(input), "submit", "owner-1");
   const commented = applyDecisionAction(submitted, "comment", "writer-1", { note: " =HYPERLINK(\"https://bad.example\")" });
   const csv = exportDecisionAuditCsv(commented);
-  assert.match(csv, /'\\s*=HYPERLINK/);
+  assert.match(csv, /'=HYPERLINK/);
   assert.match(csv, /"action"/);
 });
 
