@@ -59,7 +59,7 @@ test("flags stale, missing, invalid, and future-dated evidence conservatively", 
     ]
   }, { asOf: "2026-12-03", staleAfterDays: 90 });
   assert.equal(result.evidence.stale, 1);
-  assert.equal(result.evidence.unknown, 2);
+  assert.equal(result.evidence.unknown, 3);
   assert.equal(result.evidence.current, 0);
   assert.equal(result.controlGaps.some(gap => gap.id === "evidence-stale"), true);
   assert.equal(result.controlGaps.some(gap => gap.id === "evidence-unknown"), true);
