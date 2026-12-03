@@ -1,32 +1,48 @@
-# BENITEZH catalog integrity audit — 2026-12-02
+# BENITEZH catalog integrity audit — 2026-12-04
 
 ## Scope
-Audit of the 51 legacy records retained in the 1000-record main catalog, plus the 949 newly added catalog records.
+Read-only structural audit of the current `main` branch catalog at `features/catalog.json`, covering all 1,250 records. This report supersedes the catalog-size and expansion figures in the 2026-12-02 snapshot below; it does not claim that vendor sites or product claims were live-verified.
 
-## Findings
-- Legacy catalog records inspected: **51**.
-- Records marked `needs_review`: **51 / 51**.
-- Legacy records with at least one recorded official source reference: **51 / 51**.
-- Legacy records promoted to `verified`: **0 / 51**; dated source-check references are not equivalent to full verification.
-- Records with a current price verification status: all are `unverified`.
-- Records must not be promoted to `verified` based only on a plausible-looking URL or a known product name.
-- Several legacy pricing/features URLs are generic path assumptions and require direct vendor-page checks before they are relied upon.
-- Existing numeric `price` values are historical/unverified. Browse Tools currently does not render these prices and displays a clear editorial-verification notice; keep that safeguard.
-- The audit does not establish that all products remain active, that each pricing/features URL resolves, or that historical prices are current.
+## Current structural findings
+- Catalog records: **1,250**.
+- Unique, non-empty slugs: **1,250 / 1,250**.
+- Missing product names: **0**.
+- Missing categories: **0**.
+- Missing descriptions: **0**.
+- Official website fields with an absolute HTTPS-form URL: **1,250 / 1,250**.
+- Records with at least one source object: **1,250 / 1,250**.
+- Records with `verificationStatus: verified`: **0 / 1,250**.
+- Records marked `needs_review`: **1,250 / 1,250**.
+- Records with a populated price field: **51**; none is marked price-verified.
+- These are structural checks only. They do not prove that a URL resolves, belongs to the named vendor, is canonical, or supports the associated product/pricing claim.
+
+## Category taxonomy finding — release blocker for discovery quality
+- The 1,250 records currently contain **1,095 distinct raw category labels**.
+- **989 categories are single-record categories**; only 106 labels are used by two or more records.
+- The 1,199-record expansion contributes 1,068 distinct labels, including 975 single-record labels.
+- `browse/index.html` currently derives its category dropdown and chips directly from every distinct `cat`/`category` value. This creates an excessively fragmented taxonomy and makes category discovery/filtering difficult to use at global-catalog scale.
+- Required remediation: introduce a reviewed, stable primary-category taxonomy (with raw vendor/product category retained as secondary metadata), map all 1,250 records deterministically, and test category counts, filter behavior, search, and sort. Do not silently infer or overwrite vendor claims.
+
+## Evidence and pricing guardrails
+- All 1,250 records remain `needs_review`; no product should be represented as fully verified merely because a plausible HTTPS URL or source reference exists.
+- The 51 legacy records contain historical/unverified price values. Browse must continue to avoid presenting these as current verified prices.
+- The 1,199 expansion records must remain candidates until identity, active status, product scope, regional availability, and any displayed pricing are checked against directly relevant evidence.
+- Source URLs and `checkedAt` dates are provenance metadata, not proof that the referenced page was fetched successfully or that every claim was checked.
 
 ## Required remediation
-1. Visit each official product site and confirm product identity, active status, and correct canonical domain.
-2. Check pricing and feature pages independently; use `null` where a current vendor page cannot be established.
-3. Record dated official sources for product identity, pricing, and material feature claims separately.
-4. Confirm country/region availability for the USA, UK, Canada, and Australia where relevant.
-5. Check duplicate identities by normalized product name, canonical domain, and product identity before ingestion.
-6. Keep `needs_review` until the evidence threshold in the catalog contract is met.
-7. Do not publish unverified prices, ratings, BENITEZH scores, testimonials, or unsupported comparisons.
+1. Build and review a controlled primary-category taxonomy; preserve the existing raw category text.
+2. Map all 1,250 records to a primary category with explicit tests for unknown/unmapped values.
+3. Verify vendor identity and canonical official domains, rather than relying only on URL syntax.
+4. Check product status and product-scope claims against the vendor's own pages.
+5. Check pricing separately by plan, billing period, currency, and target region (USA, UK, Canada, Australia); use null when a current price cannot be confirmed.
+6. Record dated official evidence for product identity, pricing, and material feature claims separately.
+7. Keep `needs_review` until the evidence threshold is met; never publish unverified prices, ratings, BENITEZH scores, testimonials, or unsupported comparisons.
+8. Check duplicates by normalized product name, canonical domain, and product identity, not slug alone.
 
-## Current catalog on main
-The main branch contains 1000 catalog entries: 51 legacy products plus 949 additional software products. The 949 new additions remain `needs_review`; no pricing, ratings, or BENITEZH score claims are populated. Official product pages are recorded as candidate identity sources, but these entries are not fully verified for pricing, regional availability, or all feature claims.
+## Method and limitations
+This audit checked the committed JSON structure and category distribution. It did not visit the 1,250 official URLs, validate HTTP response codes, inspect live vendor pages, independently verify product features, test region-specific pricing, or perform browser-based production QA. The 1,250-record count and category statistics are reproducible from the current `main` catalog.
 
-Official source references or official brand-transition evidence have now been added to all 51 of the 51 legacy products: ActiveCampaign, Mailchimp, Brevo, ConvertKit/Kit, Klaviyo, HubSpot, Pipedrive, Zoho CRM, Notion, Monday.com, Asana, ClickUp, Figma, Canva, QuickBooks, Xero, Wave, Slack, Shopify, WooCommerce, PandaDoc, Ahrefs, Loom, Freshdesk, Zendesk, Zapier, ChatGPT, Grammarly, Google Analytics, Gusto, DocuSign, Calendly, Semrush, Make.com, Buffer, Hotjar, Vercel, Dropbox, 1Password, Bitwarden, Typeform, Zoom, Airtable, Webflow, Stripe, Jasper, Intercom, Crisp, NordVPN, Gmail, and Systeme.io. Source-reference coverage is complete for discovery purposes; it does not mean the records or every linked page have been fully verified. All 51 legacy records remain `needs_review`; the presence of source URLs alone does not establish full verification. Regional pricing pages must be treated as region-specific, not universal. Google Analytics has no separate standard-plan pricing URL recorded here; its official product page describes the standard Analytics tools as free of charge, while Analytics 360 is a distinct offering. DocuSign's official eSignature page links to a separate checkout pricing route that could not be fetched, so no pricing URL was retained. Hotjar's former homepage now redirects to Contentsquare's Hotjar successor page; the legacy Hotjar record requires a product-identity/brand-transition review and its old pricing link has been removed pending review. Stripe's generic pricing URL resolved to a Malaysia-localized pricing page during this check, so no pricing URL was retained for the USA/UK/Canada/Australia target markets pending region-specific verification. NordVPN's pricing page was localized to Australian dollars during this check; the link is retained as a regional source only, not as a universal price reference. Gmail's Workspace product page is recorded as a product reference, but no paid Workspace pricing is attributed to consumer Gmail.
-
-## Guardrails
-No changes were made to the homepage, chatbot, newsletter, legacy content, or article automation. Nine hundred and forty-nine additional catalog records are now in the main catalog with official product-page sources or documented brand-transition evidence; their pricing and full product verification remain pending. Catalog updates are in `main`; production deployment remains blocked by the Vercel build-rate limit.
+## Release status
+- The Stage 1 catalog quality-gate change is merged into `main` by PR #137.
+- The PR's recorded CI run reported **362 passed, 0 failed**.
+- The Vercel deployment attempt was blocked by the account's daily free-plan deployment limit. The merged source is in `main`; Production activation remains unconfirmed and must not be claimed.
