@@ -16,7 +16,7 @@ function auditCatalogQuality(catalog) {
   if (!Array.isArray(catalog)) throw new Error("Catalog quality audit expects an array.");
   if (catalog.length > 5000) throw new Error("Catalog quality audit supports up to 5,000 records.");
   const issues=[],ids=new Map(),slugs=new Map(),categoryCounts=new Map();
-  const metrics={total:catalog.length,officialUrlValid:0,missingOfficialUrl:0,invalidOfficialUrl:0,missingDescription:0,missingCategory:0,duplicateIds:0,duplicateSlugs:0,invalidAffiliateUrl:0,affiliateLinkMissing:0,verifiedWithoutEvidence:0,invalidSources:0,needsReview:0};
+  const metrics={total:catalog.length,officialUrlValid:0,missingOfficialUrl:0,invalidOfficialUrl:0,missingDescription:0,missingCategory:0,missingBestFor:0,missingPros:0,missingCons:0,recordsWithoutSources:0,pricesPresent:0,pricesVerified:0,pricesUnverified:0,duplicateIds:0,duplicateSlugs:0,invalidAffiliateUrl:0,affiliateLinkMissing:0,verifiedWithoutEvidence:0,invalidSources:0,needsReview:0};
   const add=(record,index,code,severity,detail,recommendedAction)=>{
     issues.push({recordIndex:index+1,recordId:record&&record.id!=null?String(record.id):"",recordName:String(record&&record.name||"Unnamed record"),slug:String(record&&record.slug||""),code,severity,detail,recommendedAction});
   };
@@ -40,7 +40,7 @@ function auditCatalogQuality(catalog) {
     if(category)categoryCounts.set(category,(categoryCounts.get(category)||0)+1);
     else{metrics.missingCategory++;add(record,index,"missing-category","medium","Product category is missing.","Assign the most accurate existing catalog category.");}
     const description=String(record.desc||record.description||"").trim();
-    if(!description){metrics.missingDescription++;add(record,index,"missing-description","medium","Product description is missing.","Add a concise factual description based on reliable sources.");}
+    if(!description){metrics.missingDescription++;add(record,index,"missing-description","medium","Product description is missing.","Add a concise factual description based on reliable sources.");}\n    if(!String(record.bestFor||"").trim()){metrics.missingBestFor++;add(record,index,"missing-best-for","low","The primary use case is not documented.","Add a specific use case supported by the vendor product scope or reliable independent evidence.");}\n    if(!Array.isArray(record.pros)||record.pros.length===0){metrics.missingPros++;add(record,index,"missing-pros","low","No product advantages are recorded.","Add evidence-backed strengths, or leave this field explicitly unavailable until reviewed.");}\n    if(!Array.isArray(record.cons)||record.cons.length===0){metrics.missingCons++;add(record,index,"missing-cons","low","No product limitations are recorded.","Add evidence-backed limitations, or leave this field explicitly unavailable until reviewed.");}
     const official=String(record.officialWebsiteUrl||"").trim();
     if(!official){metrics.missingOfficialUrl++;add(record,index,"missing-official-url","high","Official website URL is missing.","Find and verify the vendor's own official website; never substitute an affiliate URL.");}
     else if(!isHttpsUrl(official)){metrics.invalidOfficialUrl++;add(record,index,"invalid-official-url","high","Official website field is not a valid absolute HTTPS URL.","Replace it only with a confirmed official HTTPS destination.");}
@@ -56,7 +56,7 @@ function auditCatalogQuality(catalog) {
     if(sources.some(source=>!source||!isHttpsUrl(source.url)||!isDate(source.checkedAt))){
       metrics.invalidSources++;add(record,index,"invalid-source-record","medium","At least one source is missing a valid HTTPS URL or checked date.","Repair the source record and record the date it was actually reviewed.");
     }
-    if(status==="verified"&&(!isDate(record.verifiedAt)||validSources.length===0)){
+    const hasPrice=record.price!==null&&record.price!==undefined&&record.price!=="";\n    if(hasPrice){metrics.pricesPresent++;if(record.priceVerificationStatus==="verified")metrics.pricesVerified++;else{metrics.pricesUnverified++;add(record,index,"unverified-price","medium","A price value is present but is not marked as verified.","Confirm the current plan, billing period, currency, region, and source before displaying this value as current pricing.");}}\n    if(status==="verified"&&(!isDate(record.verifiedAt)||validSources.length===0)){
       metrics.verifiedWithoutEvidence++;add(record,index,"verified-without-evidence","high","Record is marked verified but lacks a valid verification date or dated source evidence.","Downgrade to needs_review until a reviewer records valid, directly relevant evidence.");
     }
   });
