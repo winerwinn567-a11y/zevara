@@ -36,3 +36,11 @@ test("rejects invalid portfolio dates, costs, and non-array inputs",()=>{
  assert.throws(()=>summarizeRenewalPortfolio([{name:"Bad",startDate:"2026-01-01",termMonths:1,noticeDays:0,cost:"-1"}],"2026-01-01"),/cost/i);
  assert.throws(()=>summarizeRenewalPortfolio([],"2026-02-30"),/date/i);
 });
+
+test("renewal planner page exposes portfolio totals and deadline dashboard",()=>{
+ const fs=require("node:fs");
+ const page=fs.readFileSync(require.resolve("../renewal-planner/index.html"),"utf8");
+ assert.ok(page.includes('id="portfolio-summary"'));
+ assert.match(page,/summarizeRenewalPortfolio/);
+ assert.match(page,/Currency totals are kept separate/);
+});
