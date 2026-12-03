@@ -6,7 +6,7 @@ const path = require('node:path');
 const html = fs.readFileSync(path.join(__dirname, '..', 'compare', 'index.html'), 'utf8');
 
 test('Compare has a premium decision-arena hero and distinct animated visual', () => {
-  assert.match(html, /class="decision-hero"/);
+  assert.match(html, /class="hero decision-hero"/);
   assert.match(html, /class="decision-orbit"/);
   assert.match(html, /DECISION ARENA/i);
   assert.match(html, /prefers-reduced-motion/);
