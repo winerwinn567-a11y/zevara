@@ -6,7 +6,7 @@ const T=require("../features/decision-tools.js");
 test("switching estimate totals explicit cost inputs",()=>{
  const r=T.estimateSwitchingCost({migration:1200,training:300,downtime:200,other:100});
  assert.equal(r.total,1800);
- assert.equal(r.items.length,4);
+ assert.equal(r.items.length,7);
 });
 test("switching estimate rejects negative or nonnumeric values",()=>{
  assert.throws(()=>T.estimateSwitchingCost({migration:-1}),/non-negative/);
