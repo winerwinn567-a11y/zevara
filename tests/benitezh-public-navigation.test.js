@@ -109,3 +109,22 @@ test("Tool Matcher does not claim unverified catalog prices fit a user's budget"
   assert.ok(result.matches[0].cautions.some(item => /pricing.*not.*verified/i.test(item)));
   assert.ok(!result.matches[0].reasons.some(item => /fits the budget/i.test(item)));
 });
+
+
+test("homepage legacy feature navigation points to active BENITEZH pages", () => {
+  const routes = {
+    browse: "/browse/",
+    "browse-cats": "/browse/",
+    "top-picks": "/browse/",
+    compare: "/compare/",
+    alternatives: "/alternatives/",
+    quiz: "/tool-matcher/",
+    "decision-os": "/decision-engine/",
+    "saved-stacks": "/saved-stacks/",
+    "zevara-score": "/intelligence-score/"
+  };
+  for (const [anchor, route] of Object.entries(routes)) {
+    assert.ok(home.includes('href="' + route + '"'), "Missing active route " + route);
+    assert.ok(!home.includes('href="#' + anchor + '"'), "Retired anchor still present: " + anchor);
+  }
+});
