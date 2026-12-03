@@ -35,7 +35,8 @@
       id: text(member && member.id, "Member ID", 100),
       role: String(member && member.role || "")
     })) : [];
-    if (!members.length || members.some(member => !ROLES.includes(member.role))) throw new Error("Add members with supported workspace roles.");
+    if (!members.length) throw new Error("The decision owner must be included as a workspace member.");
+    if (members.some(member => !ROLES.includes(member.role))) throw new Error("Members must use supported workspace roles.");
     if (new Set(members.map(member => member.id)).size !== members.length) throw new Error("Workspace member IDs must be unique.");
     const owner = text(x.owner, "Decision owner", 100);
     if (!members.some(member => member.id === owner && member.role === "owner")) throw new Error("The decision owner must be listed with the owner role.");
