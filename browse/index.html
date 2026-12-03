@@ -152,7 +152,9 @@ function drawSmartRecommendations(){
 function showDetail(tool){
  $("listing").hidden=true;$("detail").hidden=false;document.title=tool.name+" | BENITEZH";
  const section=$("detail");section.replaceChildren();const back=make("a","back","← Back to Browse Tools");back.href="/browse/";section.appendChild(back);
- const card=make("article","detailcard");const categoryInfo=BENITEZHCategoryIntelligence.mapPrimaryCategory(tool.cat||tool.category);\n card.append(make("div","eyebrow",categoryInfo.primaryCategory.toUpperCase()),make("h1","",tool.name),make("p","",tool.desc||"No current description has been verified for this product."));\n if(categoryInfo.rawCategory&&categoryInfo.rawCategory!==categoryInfo.primaryCategory){card.appendChild(make("p","", "Original category label: "+categoryInfo.rawCategory+(categoryInfo.reviewRequired?" · Needs category review":"")));}
+ const card=make("article","detailcard");const categoryInfo=BENITEZHCategoryIntelligence.mapPrimaryCategory(tool.cat||tool.category);
+ card.append(make("div","eyebrow",categoryInfo.primaryCategory.toUpperCase()),make("h1","",tool.name),make("p","",tool.desc||"No current description has been verified for this product."));
+ if(categoryInfo.rawCategory&&categoryInfo.rawCategory!==categoryInfo.primaryCategory){card.appendChild(make("p","", "Original category label: "+categoryInfo.rawCategory+(categoryInfo.reviewRequired?" · Needs category review":"")));}
  const grid=make("div","detailgrid");
  const use=make("section","info");use.append(make("h3","","Listed use case"),make("p","",tool.bestFor||"Not documented in the retained catalog."));
  const alternatives=make("section","info");alternatives.append(make("h3","","Related alternatives (legacy record)"));const list=make("ul");(Array.isArray(tool.alternatives)?tool.alternatives:[]).forEach(name=>list.appendChild(make("li","",name)));if(!list.children.length)list.appendChild(make("li","","No alternatives recorded."));alternatives.appendChild(list);grid.append(use,alternatives);card.appendChild(grid);
