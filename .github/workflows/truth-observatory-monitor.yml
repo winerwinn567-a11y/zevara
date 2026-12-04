@@ -57,7 +57,11 @@ jobs:
           cp .truth-observatory/last-run.md /tmp/truth-observatory/last-run.md
           cp features/truth-observatory-monitor.json /tmp/truth-observatory/report.json
 
-          git switch --orphan truth-observatory-state
+          if [ "${{ steps.baseline.outputs.state_exists }}" = "true" ]; then
+            git switch -C truth-observatory-state FETCH_HEAD
+          else
+            git switch --orphan truth-observatory-state
+          fi
           git rm -rf . >/dev/null 2>&1 || true
           mkdir -p .truth-observatory
           cp /tmp/truth-observatory/source-monitor-state.json .truth-observatory/source-monitor-state.json
@@ -65,15 +69,19 @@ jobs:
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "chore(truth-observatory): update source baselines"
           git push --force origin HEAD:truth-observatory-state
 
+          rm -f features/truth-observatory-monitor.json
+          rm -rf .truth-observatory
           git switch main
-          if [ "${{ steps.monitor.outputs.changed }}" = "true" ]; then
+          if [ "${{ steps.monitor.outputs.changed }}" = "true" ] || [ "${{ steps.baseline.outputs.state_exists }}" = "false" ]; then
             cp /tmp/truth-observatory/report.json features/truth-observatory-monitor.json
             git add features/truth-observatory-monitor.json
-            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "chore(truth-observatory): publish detected source changes"
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "chore(truth-observatory): publish monitor baseline or detected changes"
             git push origin main
-            gh issue create \
-              --title "Truth Observatory: official pricing source changes detected" \
-              --body-file /tmp/truth-observatory/last-run.md
+            if [ "${{ steps.monitor.outputs.changed }}" = "true" ]; then
+              gh issue create \
+                --title "Truth Observatory: official pricing source changes detected" \
+                --body-file /tmp/truth-observatory/last-run.md
+            fi
           fi
 
       - name: Add monitoring summary
