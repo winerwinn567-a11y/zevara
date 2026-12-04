@@ -1,0 +1,38 @@
+name: Price Observatory Cloud Regression
+
+on:
+  pull_request:
+    paths:
+      - "price-tracker/**"
+      - "features/price-observatory*.js"
+      - "supabase/migrations/*price_observatory*.sql"
+      - "tests/price-observatory*.test.js"
+      - ".github/workflows/price-observatory-cloud.yml"
+  push:
+    branches:
+      - main
+      - feature/price-observatory-cloud-sync
+    paths:
+      - "price-tracker/**"
+      - "features/price-observatory*.js"
+      - "supabase/migrations/*price_observatory*.sql"
+      - "tests/price-observatory*.test.js"
+      - ".github/workflows/price-observatory-cloud.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  price-observatory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test quote calculations and validation
+        run: node --test tests/price-observatory.test.js tests/price-observatory-history.test.js tests/price-observatory-ui.test.js
+      - name: Test secure cloud schema
+        run: node --test tests/price-observatory-cloud-schema.test.js
+      - name: Test cloud adapter and owner isolation
+        run: node --test tests/price-observatory-cloud.test.js
