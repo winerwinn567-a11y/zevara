@@ -12,8 +12,8 @@ test("cloud quote migration creates owner-scoped records with RLS", () => {
   assert.match(sql, /create table if not exists public\.price_observatory_quotes/i);
   assert.match(sql, /user_id uuid not null references auth\.users\s*\(id\) on delete cascade/i);
   assert.match(sql, /enable row level security/i);
-  assert.match(sql, /grant select, insert, update, delete on public\.price_observatory_quotes to authenticated/i);
-  assert.match(sql, /revoke all on public\.price_observatory_quotes from anon/i);
+  assert.match(sql, /grant select, insert, update, delete on table public\.price_observatory_quotes to authenticated/i);
+  assert.match(sql, /revoke all on table public\.price_observatory_quotes from anon/i);
 });
 
 test("every authenticated operation is constrained to the signed-in owner", () => {
@@ -31,5 +31,5 @@ test("quote schema constrains currencies, country, amounts, seats and source URL
   assert.match(sql, /currency\s+text[^,]*check\s*\(currency\s*~\s*'\^\[A-Z\]\{3\}\$'\)/i);
   assert.match(sql, /amount\s+numeric[^,]*check\s*\(amount\s*>=\s*0\)/i);
   assert.match(sql, /seats\s+integer[^,]*check\s*\(seats\s*>\s*0\)/i);
-  assert.match(sql, /source_url\s+text[^,]*check\s*\(source_url\s*~\s*\*\^https/i);
+  assert.match(sql, /source_url\s+text[^,]*check\s*\(source_url\s*~\*\s*'\^https/i);
 });
