@@ -83,7 +83,7 @@ $("po-save").addEventListener("click",()=>{
 $("po-compare").addEventListener("click",()=>{
  try{
  const r=api.compareQuotes(load());
- if(!r.comparable.length){$("po-results").textContent="Add at least one valid quote first.";return;}
+ if(r.ambiguous){$("po-results").textContent="Comparison paused: multiple equally sized, incompatible groups were found. Save quotes using the same comparison group, country, currency, seat count and pricing basis.";return;}if(!r.comparable.length){$("po-results").textContent="Add at least one valid quote first.";return;}
  $("po-results").innerHTML="<p><b>Comparable set:</b> "+esc(r.comparisonBasis.comparisonGroup)+" · "+esc(r.comparisonBasis.country)+" · "+esc(r.comparisonBasis.currency)+" · "+r.comparisonBasis.seats+" seats · "+esc(r.comparisonBasis.pricingBasis)+"</p><div class='tablewrap'><table><thead><tr><th>Vendor</th><th>Plan</th><th>Observed</th><th>Monthly total</th><th>Per seat</th><th>Evidence</th></tr></thead><tbody>"+r.comparable.map(q=>"<tr><td>"+esc(q.vendor)+"</td><td>"+esc(q.plan)+"</td><td>"+esc(q.observedAt)+"</td><td>"+esc(q.currency+" "+q.monthlyTotal.toFixed(2))+"</td><td>"+esc(q.currency+" "+q.monthlyPerSeat.toFixed(2))+"</td><td>Unverified</td></tr>").join("")+"</tbody></table></div><p class='hint'>"+esc(r.methodology)+" "+r.excluded.length+" quote(s) excluded because they are not directly comparable.</p>";
  }catch(e){$("po-message").textContent=e.message;}
 });
