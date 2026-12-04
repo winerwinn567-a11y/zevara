@@ -47,20 +47,20 @@ jobs:
             echo "state_exists=true" >> "$GITHUB_OUTPUT"
           else
             echo "state_exists=false" >> "$GITHUB_OUTPUT"
-            printf '{"schemaVersion":1,"sources":{}}\n' > .truth-observatory/source-monitor-state.json
+            printf '{"schemaVersion":1,"sources":{},"events":[]}\n' > .truth-observatory/source-monitor-state.json
           fi
 
       - name: Fetch and compare official pricing references
         id: monitor
         run: node scripts/truth-observatory-monitor.cjs
 
-      - name: Preserve state and publish only on detected changes
+      - name: Preserve source baselines and bounded event history; publish report when needed
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           mkdir -p /tmp/truth-observatory
-          cp .truth-observatory/source-monitor-state.json /tmp/truth-observatory/source-monitor-state.json
+          # The bounded events[] log is persisted with source baselines on the dedicated state branch.\n          cp .truth-observatory/source-monitor-state.json /tmp/truth-observatory/source-monitor-state.json
           cp .truth-observatory/last-run.md /tmp/truth-observatory/last-run.md
           cp features/truth-observatory-monitor.json /tmp/truth-observatory/report.json
           git checkout -- features/truth-observatory-monitor.json
