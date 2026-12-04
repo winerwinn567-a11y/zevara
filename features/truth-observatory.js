@@ -270,7 +270,7 @@
 
   function recordReviewDecision(item, input, storage, reviewedAt) {
     const x = input || {};
-    if (!["open", "reviewed", "needs-correction", "source-unavailable", "dismissed"].includes(x.decision)) throw new Error("Review decision must be open, reviewed, needs-correction, or source-unavailable.");
+    if (!["open", "reviewed", "needs-correction", "source-unavailable", "dismissed"].includes(x.decision)) throw new Error("Review decision must be open, reviewed, needs-correction, source-unavailable, or dismissed.");
     const note = String(x.note || "").trim();
     if (note.length > 500) throw new Error("Review note must be 500 characters or fewer.");
     if (x.decision === "dismissed" && !note) throw new Error("A review note is required when dismissing an item.");
