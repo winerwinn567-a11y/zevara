@@ -68,3 +68,12 @@ test("Trust Center exposes the timestamp and bounded local audit-trail count",()
  assert.match(page,/Last updated:/);
  assert.match(page,/local audit event/);
 });
+
+
+test("Trust Center loads the scheduled monitor feed and exposes it as human review work",()=>{
+ assert.match(page,/truth-observatory-monitor\.json/);
+ assert.match(page,/monitorReport\.changes/);
+ assert.match(page,/Scheduled monitor detected a source-text change/);
+ assert.match(page,/Latest published monitoring report/);
+ assert.match(page,/does not interpret the meaning of a change or certify any claim/);
+});
