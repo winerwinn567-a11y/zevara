@@ -120,3 +120,11 @@ test("accepts only a hostname or a clean HTTPS origin for the optional official 
  assert.throws(()=>P.normalizeQuote({...base,officialHost:"https://user@acme.example"}),/hostname only/i);
  assert.throws(()=>P.normalizeQuote({...base,officialHost:"acme.example:8443"}),/hostname only/i);
 });
+
+test("HTML-escapes apostrophes in recorded source URLs before inserting them into quoted attributes",()=>{
+ const hostile="https://acme.example/' onmouseover='alert(1)";
+ const quote=P.normalizeQuote({...base,sourceUrl:hostile});
+ assert.equal(quote.sourceUrl,hostile.replace(" ","%20"));
+ assert.equal(P.escapeHtml(quote.sourceUrl),"https://acme.example/&#39;%20onmouseover=&#39;alert(1)");
+ assert.match(P.escapeHtml("' autofocus onfocus='alert(1)"),/^&#39;.*&#39;$/);
+});
