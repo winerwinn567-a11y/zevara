@@ -187,7 +187,44 @@
     };
   }
 
-  const api = { fingerprintContent, createSnapshot, compareSnapshots, buildReviewQueue };
+  const SNAPSHOT_STORAGE_KEY = "benitezh.truth-observatory.snapshots.v1";
+  const MAX_SNAPSHOTS = 100;
+
+  function readSnapshotHistory(storage) {
+    try {
+      const target = storage || (typeof localStorage !== "undefined" ? localStorage : null);
+      if (!target) return [];
+      const raw = target.getItem(SNAPSHOT_STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(parsed)) return [];
+      return parsed.filter(item =>
+        item && typeof item.url === "string" &&
+        /^https:\/\//i.test(item.url) &&
+        typeof item.fingerprint === "string" &&
+        /^[0-9a-f]{8}$/i.test(item.fingerprint) &&
+        typeof item.capturedAt === "string" &&
+        !Number.isNaN(Date.parse(item.capturedAt)) &&
+        Number.isInteger(item.contentLength) && item.contentLength > 0 &&
+        item.verified === false
+      ).slice(-MAX_SNAPSHOTS);
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function recordSnapshot(input, storage) {
+    const snapshot = createSnapshot(input);
+    const target = storage || (typeof localStorage !== "undefined" ? localStorage : null);
+    if (!target) throw new Error("Snapshot storage is unavailable in this browser.");
+    const history = readSnapshotHistory(target);
+    const previous = history.filter(item => item.url === snapshot.url).slice(-1)[0] || null;
+    const comparison = previous ? compareSnapshots(previous, snapshot) : null;
+    const nextHistory = history.concat(snapshot).slice(-MAX_SNAPSHOTS);
+    target.setItem(SNAPSHOT_STORAGE_KEY, JSON.stringify(nextHistory));
+    return { snapshot, comparison, history: nextHistory };
+  }
+
+  const api = { fingerprintContent, createSnapshot, compareSnapshots, buildReviewQueue, readSnapshotHistory, recordSnapshot };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.BENITEZHTruthObservatory = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
