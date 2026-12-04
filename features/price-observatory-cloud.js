@@ -89,7 +89,17 @@
     };
   }
 
-  const api = { toDatabaseRow, fromDatabaseRow, createAdapter, TABLE };
+  function reconcileQuotes(localQuotes, remoteQuotes, mergeQuotes) {
+    if (!Array.isArray(localQuotes) || !Array.isArray(remoteQuotes) || typeof mergeQuotes !== "function") {
+      throw new Error("Local quotes, remote quotes and a merge function are required.");
+    }
+    const deletedKeys = new Set(remoteQuotes.filter(quote => quote && quote.deletedAt).map(quote => quote.id));
+    const local = localQuotes.filter(quote => !deletedKeys.has(quote.id));
+    const activeRemote = remoteQuotes.filter(quote => quote && !quote.deletedAt);
+    return mergeQuotes(local, activeRemote);
+  }
+
+  const api = { toDatabaseRow, fromDatabaseRow, createAdapter, reconcileQuotes, TABLE };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (root) root.BENITEZHPriceCloud = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
