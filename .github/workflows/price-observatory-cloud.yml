@@ -1,0 +1,93 @@
+name: Price Observatory Cloud Regression
+
+on:
+  pull_request:
+    paths:
+      - "price-tracker/**"
+      - "features/price-observatory*.js"
+      - "supabase/migrations/*price_observatory*.sql"
+      - "tests/price-observatory*.test.js"
+      - "features/price-tracker.js"
+      - "tests/price-tracker.test.js"
+      - "supabase/tests/**"
+      - "scripts/db-test-price-observatory.sh"
+      - "docs/price-observatory-rollback.sql"
+      - "tests/browser/**"
+      - ".github/workflows/price-observatory-cloud.yml"
+  push:
+    branches:
+      - main
+      - feature/price-observatory-cloud-sync
+    paths:
+      - "price-tracker/**"
+      - "features/price-observatory*.js"
+      - "supabase/migrations/*price_observatory*.sql"
+      - "tests/price-observatory*.test.js"
+      - "features/price-tracker.js"
+      - "tests/price-tracker.test.js"
+      - "supabase/tests/**"
+      - "scripts/db-test-price-observatory.sh"
+      - "docs/price-observatory-rollback.sql"
+      - "tests/browser/**"
+      - ".github/workflows/price-observatory-cloud.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  price-observatory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Globs, not a file list: a new price-related test under tests/ is picked up.
+      # tests/price-tracker.test.js covers features/price-tracker.js, which the Price Observatory page loads.
+      - name: Run all Price Observatory unit tests
+        id: unit_tests
+        continue-on-error: true
+        run: |
+          set +e
+          node --test tests/price-observatory*.test.js tests/price-tracker.test.js > po-unit-tests.log 2>&1
+          code=$?
+          cat po-unit-tests.log
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          exit 0
+      - name: Upload test diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: price-observatory-test-diagnostics
+          path: po-unit-tests.log
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Fail if the Price Observatory unit tests failed
+        if: always()
+        env:
+          UNIT_EXIT: ${{ steps.unit_tests.outputs.exit_code }}
+        run: |
+          printf 'unit=%s\n' "$UNIT_EXIT"
+          test "$UNIT_EXIT" = "0"
+
+  price-observatory-database:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      # Runs against the throwaway service container only. The script refuses Supabase hosts.
+      - name: Migration and RLS behaviour checks
+        env:
+          PG_TEST_URL: "host=localhost port=5432 user=postgres password=postgres"
+          PGPASSWORD: postgres
+        run: scripts/db-test-price-observatory.sh
