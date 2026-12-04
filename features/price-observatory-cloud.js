@@ -55,6 +55,15 @@
     };
   }
 
+  const RESTORE_RPC = "restore_price_observatory_quote";
+  function quoteId(quote, normalizeQuote) {
+    if (typeof quote === "string") {
+      if (!quote || quote.length > 1200) throw new Error("A valid quote key is required.");
+      return quote;
+    }
+    return normalizeQuote(quote).id;
+  }
+
   function createAdapter(client, userId, normalizeQuote) {
     if (!client || typeof client.from !== "function") throw new Error("A valid Supabase client is required.");
     if (!userId || typeof userId !== "string") throw new Error("A signed-in user is required for cloud storage.");
@@ -77,13 +86,20 @@
           .upsert(rows, { onConflict: "user_id,quote_key" });
         if (error) throw error;
       },
+      // Deletion is a tombstone only. Clients have no DELETE grant on the table.
       async remove(quote) {
-        const normalized = normalizeQuote(quote);
+        const id = quoteId(quote, normalizeQuote);
         const { error } = await client.from(TABLE)
           .update({ deleted_at: new Date().toISOString() })
           .eq("user_id", userId)
-          .eq("quote_key", normalized.id)
+          .eq("quote_key", id)
           .is("deleted_at", null);
+        if (error) throw error;
+      },
+      // Undelete is allowed only through this RPC, and only for the signed-in owner.
+      async restore(quote) {
+        const id = quoteId(quote, normalizeQuote);
+        const { error } = await client.rpc(RESTORE_RPC, { p_quote_key: id });
         if (error) throw error;
       }
     };
@@ -99,7 +115,7 @@
     return mergeQuotes(local, activeRemote);
   }
 
-  const api = { toDatabaseRow, fromDatabaseRow, createAdapter, reconcileQuotes, TABLE };
+  const api = { toDatabaseRow, fromDatabaseRow, createAdapter, reconcileQuotes, TABLE, RESTORE_RPC };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (root) root.BENITEZHPriceCloud = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

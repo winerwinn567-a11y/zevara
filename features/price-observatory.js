@@ -55,6 +55,10 @@
     return hostname.replace(/^www\./, "");
   }
 
+  // Shared ceiling for the app and the database check constraint. 9e9 with six
+  // decimals keeps every scaled amount inside Number.MAX_SAFE_INTEGER.
+  const MAX_AMOUNT = 9000000000;
+
   function normalizeQuote(input) {
     const x = input || {};
     const vendor = requiredText(x.vendor, "Vendor", 160);
@@ -73,8 +77,8 @@
     }
     const scaledAmount = amount * 1000000;
     const roundedScaledAmount = Math.round(scaledAmount);
-    if (amount > 9007199254.74099 || !Number.isSafeInteger(roundedScaledAmount)) {
-      throw new Error("Quote amount exceeds the maximum supported value.");
+    if (amount > MAX_AMOUNT || !Number.isSafeInteger(roundedScaledAmount)) {
+      throw new Error("Quote amount exceeds the maximum supported value of 9,000,000,000.");
     }
     if (Math.abs(scaledAmount - roundedScaledAmount) > 1e-5) {
       throw new Error("Quote amount must use no more than six decimal places.");
@@ -233,7 +237,7 @@
     }
   }
 
-  const api = { escapeHtml, normalizeQuote, compareQuotes, getPriceHistory, mergeQuotes, exportBackup, importBackup, CLOUD_KEY_MAX_LENGTH, cloudSyncable, assertCloudSyncable };
+  const api = { escapeHtml, MAX_AMOUNT, normalizeQuote, compareQuotes, getPriceHistory, mergeQuotes, exportBackup, importBackup, CLOUD_KEY_MAX_LENGTH, cloudSyncable, assertCloudSyncable };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (root) root.BENITEZHPriceObservatory = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
