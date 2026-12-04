@@ -32,3 +32,11 @@ test("deduplicates imported quotes and caps backup size",()=>{
  assert.equal(result.length,1);
  assert.throws(()=>P.exportBackup(Array.from({length:1001},(_,i)=>({...quote,vendor:"Vendor "+i}))),/1000/i);
 });
+
+test("merges quotes without duplicates and refuses to exceed the storage cap",()=>{
+ const existing=[quote];
+ const merged=P.mergeQuotes(existing,[quote,{...quote,vendor:"Beta"}]);
+ assert.equal(merged.length,2);
+ assert.equal(merged[0].verified,false);
+ assert.throws(()=>P.mergeQuotes(Array.from({length:1000},(_,i)=>({...quote,vendor:"Vendor "+i})),[{...quote,vendor:"New vendor"}]),/1000/i);
+});
