@@ -107,3 +107,12 @@ test("persistent event history container is mounted inside the Trust Center revi
  assert.match(page,/\.event-history\s*\{/);
  assert.match(page,/renderMonitorHistory\(\)/);
 });
+
+
+test("scheduled monitor persists the bounded event log in the dedicated baseline branch",()=>{
+ const workflow=fs.readFileSync(path.join(__dirname,"..",".github","workflows","truth-observatory-monitor.yml"),"utf8");
+ assert.match(workflow,/source-monitor-state\.json/);
+ assert.match(workflow,/truth-observatory-state/);
+ assert.match(workflow,/events/);
+ assert.match(workflow,/report\.json/);
+});
