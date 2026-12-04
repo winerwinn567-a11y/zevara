@@ -115,7 +115,62 @@
     return mergeQuotes(local, activeRemote);
   }
 
-  const api = { toDatabaseRow, fromDatabaseRow, createAdapter, reconcileQuotes, TABLE, RESTORE_RPC };
+  // Pending changes are kept per signed-in account, so a change made for one account
+  // can never be sent to another account on the same browser.
+  function isQuoteKey(value) {
+    return typeof value === "string" && value.length > 0 && value.length <= 1200;
+  }
+  function cleanPending(p) {
+    const source = p && typeof p === "object" ? p : {};
+    return {
+      deletes: (Array.isArray(source.deletes) ? source.deletes : []).filter(isQuoteKey),
+      restores: (Array.isArray(source.restores) ? source.restores : []).filter(isQuoteKey)
+    };
+  }
+  function pendingFor(all, userId) {
+    if (!userId || typeof userId !== "string") return { deletes: [], restores: [] };
+    return cleanPending(all && typeof all === "object" ? all[userId] : null);
+  }
+  function withPending(all, userId, pending) {
+    if (!userId || typeof userId !== "string") throw new Error("A signed-in user is required to record a pending change.");
+    const next = { ...(all && typeof all === "object" ? all : {}) };
+    const cleaned = cleanPending(pending);
+    if (!cleaned.deletes.length && !cleaned.restores.length) delete next[userId];
+    else next[userId] = cleaned;
+    return next;
+  }
+  // Keeps only the entries that were not part of the flushed snapshot, so changes
+  // recorded while a sync was running are not lost.
+  function removeFlushed(current, flushed) {
+    const c = cleanPending(current);
+    const f = cleanPending(flushed);
+    return {
+      deletes: c.deletes.filter(id => !f.deletes.includes(id)),
+      restores: c.restores.filter(id => !f.restores.includes(id))
+    };
+  }
+  // One sync pass: flush pending changes, merge, upload uploadable quotes, confirm.
+  async function runSync(options) {
+    const { adapter, local, pending, mergeQuotes, cloudSyncable, onFlushed } = options || {};
+    if (!adapter || typeof adapter.list !== "function") throw new Error("A cloud adapter is required.");
+    if (!Array.isArray(local)) throw new Error("Local quotes must be an array.");
+    if (typeof mergeQuotes !== "function" || typeof cloudSyncable !== "function") throw new Error("Merge and syncable functions are required.");
+    const flush = cleanPending(pending);
+    for (const id of flush.deletes) await adapter.remove(id);
+    for (const id of flush.restores) await adapter.restore(id);
+    if (typeof onFlushed === "function") await onFlushed();
+    const remote = await adapter.list();
+    const remoteDeleted = new Set(remote.filter(q => q && q.deletedAt).map(q => q.id));
+    const dropped = local.filter(q => q && remoteDeleted.has(q.id)).length;
+    const merged = reconcileQuotes(local, remote, mergeQuotes);
+    const uploadable = merged.filter(cloudSyncable);
+    await adapter.upsert(uploadable);
+    const confirmedRemote = await adapter.list();
+    const confirmed = reconcileQuotes(merged, confirmedRemote, mergeQuotes);
+    return { quotes: confirmed, skipped: merged.length - uploadable.length, dropped };
+  }
+
+  const api = { toDatabaseRow, fromDatabaseRow, createAdapter, reconcileQuotes, TABLE, RESTORE_RPC, pendingFor, withPending, removeFlushed, runSync };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (root) root.BENITEZHPriceCloud = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

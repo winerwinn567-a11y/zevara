@@ -72,14 +72,13 @@ test("migration: undelete requires the restore function and the transaction-loca
 });
 
 // Decisions 1 and 2 in the page: pending changes persist locally and flush before each sync.
-test("page records pending deletes and restores, and flushes them before every sync", () => {
-  assert.match(page, /const pendingKey="benitezh\.price-observatory\.pending-changes\.v1"/);
-  const sync = page.slice(page.indexOf("async function syncCloudQuotes()"), page.indexOf("async function flushPendingChanges()"));
-  assert.match(sync, /await flushPendingChanges\(\);/);
-  assert.ok(sync.indexOf("flushPendingChanges") < sync.indexOf("cloudAdapter.list()"), "flush runs before the remote read");
-  const flush = page.slice(page.indexOf("async function flushPendingChanges()"), page.indexOf("async function persistQuotes("));
-  assert.match(flush, /cloudAdapter\.remove\(id\)/);
-  assert.match(flush, /cloudAdapter\.restore\(id\)/);
+test("page keeps pending changes per account and sync runs through runSync", () => {
+  assert.match(page, /const pendingKey="benitezh\.price-observatory\.pending-changes\.v2"/);
+  const sync = page.slice(page.indexOf("async function syncCloudQuotes()"), page.indexOf("async function persistQuotes("));
+  assert.match(sync, /cloudApi\.runSync\(\{/);
+  assert.match(sync, /pending:snapshot/);
+  assert.match(sync, /loadPending\(userId\)/, "pending is read for the account that is syncing");
+  assert.doesNotMatch(sync, /cloudAdapter\.list\(\)/, "list is delegated to runSync");
 });
 
 test("delete handler no longer deletes remotely inline; it records a pending delete", () => {
@@ -96,7 +95,7 @@ test("explicit re-add cancels a pending delete and queues an undelete", () => {
 });
 
 test("pending-change storage fails closed on unreadable data", () => {
-  const load = page.slice(page.indexOf("function loadPending()"), page.indexOf("function savePending("));
+  const load = page.slice(page.indexOf("function loadPendingAll()"), page.indexOf("function loadPending(userId)"));
   assert.match(load, /Pending sync changes could not be read safely/);
-  assert.doesNotMatch(load, /return\{deletes:\[\],restores:\[\]\};\s*\}\s*catch/, "corrupt data must not reset to empty");
+  assert.doesNotMatch(load, /return\{\};\s*\}\s*catch/, "corrupt data must not reset to empty");
 });

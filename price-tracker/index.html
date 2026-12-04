@@ -89,15 +89,20 @@ const cloudUrl="https://noqdqoqbxakwvymwtbfv.supabase.co";
 const cloudPublishableKey="sb_publishable_Iwqg8IVUVWcF3Bh1xX7LYQ_kehbg3cT";
 let cloudClient=null,cloudAdapter=null,cloudUser=null;
 let cloudEnabled=localStorage.getItem(cloudConsentKey)==="yes";
-// Changes made while cloud sync is off (or while offline) are recorded here and
-// flushed before the next sync, so a deletion reaches the account and an explicit re-add can undelete.
-const pendingKey="benitezh.price-observatory.pending-changes.v1";
-function loadPending(){
+// Pending deletes and restores, kept per signed-in account in this browser. Changes made
+// while signed out are not recorded, so they cannot be applied to a different account later.
+const pendingKey="benitezh.price-observatory.pending-changes.v2";
+let syncInFlight=false;
+function loadPendingAll(){
  let raw=null;
- try{raw=localStorage.getItem(pendingKey);if(raw===null)return{deletes:[],restores:[]};const v=JSON.parse(raw);if(!v||typeof v!=="object")throw new Error("shape");return{deletes:(Array.isArray(v.deletes)?v.deletes:[]).filter(x=>typeof x==="string"),restores:(Array.isArray(v.restores)?v.restores:[]).filter(x=>typeof x==="string")};}
+ try{raw=localStorage.getItem(pendingKey);if(raw===null)return{};const v=JSON.parse(raw);if(!v||typeof v!=="object"||Array.isArray(v))throw new Error("shape");return v;}
  catch(_){throw new Error("Pending sync changes could not be read safely. Export a backup before continuing.");}
 }
-function savePending(p){try{localStorage.setItem(pendingKey,JSON.stringify(p));}catch(error){throw new Error("Browser storage could not record this change. Free browser storage space before trying again.");}}
+function loadPending(userId){return cloudApi.pendingFor(loadPendingAll(),userId);}
+function savePending(userId,pending){
+ try{localStorage.setItem(pendingKey,JSON.stringify(cloudApi.withPending(loadPendingAll(),userId,pending)));}
+ catch(error){throw new Error("Browser storage could not record this change. Free browser storage space before trying again.");}
+}
 function cloudStatus(message){$("po-cloud-status").textContent=message;}
 function updateCloudControls(){
  $("po-cloud-enable").disabled=!cloudUser;
@@ -108,25 +113,20 @@ function updateCloudControls(){
 async function syncCloudQuotes(){
  if(!cloudAdapter||!cloudUser||!cloudEnabled)throw new Error("Sign in and explicitly enable cloud sync first.");
  if(storageReadError)throw new Error("Local quote data cannot be read safely; recover it before syncing.");
- cloudStatus("Syncing private quotes…");
- await flushPendingChanges();
- const remote=await cloudAdapter.list();
- const merged=cloudApi.reconcileQuotes(load(),remote,api.mergeQuotes);
- const uploadable=merged.filter(api.cloudSyncable);
- const skipped=merged.length-uploadable.length;
- await cloudAdapter.upsert(uploadable);
- const confirmedRemote=await cloudAdapter.list();
- const confirmed=cloudApi.reconcileQuotes(merged,confirmedRemote,api.mergeQuotes);
- save(confirmed);
- render();
- cloudStatus("Sync complete: "+confirmed.length+" quote(s) are available in this account. Quotes remain unverified."+(skipped?" "+skipped+" quote(s) are too long to sync and remain only in this browser.":""));
-}
-async function flushPendingChanges(){
- const pending=loadPending();
- if(!pending.deletes.length&&!pending.restores.length)return;
- for(const id of pending.deletes)await cloudAdapter.remove(id);
- for(const id of pending.restores)await cloudAdapter.restore(id);
- savePending({deletes:[],restores:[]});
+ if(syncInFlight)throw new Error("A cloud sync is already running.");
+ syncInFlight=true;
+ const userId=cloudUser.id,adapter=cloudAdapter;
+ try{
+  cloudStatus("Syncing private quotes…");
+  const snapshot=loadPending(userId);
+  const result=await cloudApi.runSync({adapter,local:load(),pending:snapshot,mergeQuotes:api.mergeQuotes,cloudSyncable:api.cloudSyncable,
+   onFlushed:()=>savePending(userId,cloudApi.removeFlushed(loadPending(userId),snapshot))});
+  save(result.quotes);
+  render();
+  cloudStatus("Sync complete: "+result.quotes.length+" quote(s) are available in this account. Quotes remain unverified."
+   +(result.skipped?" "+result.skipped+" quote(s) are too long to sync and remain only in this browser.":"")
+   +(result.dropped?" "+result.dropped+" quote(s) in this browser were deleted from your account earlier and were not restored. Add them again while signed in to restore them.":""));
+ }finally{syncInFlight=false;}
 }
 async function persistQuotes(rows){
  save(rows);
@@ -212,22 +212,25 @@ function render(){
  $("po-results").innerHTML="<p>"+rows.length+" saved quote(s). Use the comparison-group selector when more than one commercial group is saved, or view one vendor plan's dated history.</p><ul>"+rows.slice(-12).reverse().map(q=>"<li><b>"+esc(q.vendor)+"</b> · "+esc(q.plan)+" · "+esc(q.country)+" · "+esc(q.currency)+" "+Number(q.amount).toFixed(2)+" / "+esc(q.billingPeriod)+" · "+esc(q.observedAt)+" · "+(q.sourceHostMatchesOfficial?"host matches supplied vendor host":"source host not matched")+"</li>").join("")+"</ul><p class='hint'>A matching host is a consistency check only, not proof of ownership or authenticity.</p>";
 }
 $("po-save").addEventListener("click",async()=>{
+ if(syncInFlight){$("po-message").textContent="Wait for cloud sync to finish, then save again.";return;}
  try{
  const q=api.normalizeQuote({vendor:$("po-vendor").value,product:$("po-product").value,plan:$("po-plan").value,comparisonGroup:$("po-group").value,country:$("po-country").value,currency:$("po-currency").value,amount:$("po-amount").value,billingPeriod:$("po-period").value,seats:Number($("po-seats").value),pricingBasis:$("po-basis").value,observedAt:$("po-date").value,sourceUrl:$("po-source").value,officialHost:$("po-host").value});
  api.assertCloudSyncable(q);const existing=load(),rows=api.mergeQuotes(existing,[q]);if(rows.length===existing.length)throw new Error("This quote already exists.");
  // An explicit re-add cancels any pending deletion and asks the account to undelete this key.
- const pending=loadPending();if(!pending.restores.includes(q.id))pending.restores.push(q.id);pending.deletes=pending.deletes.filter(x=>x!==q.id);savePending(pending);
+ if(cloudUser){const pending=loadPending(cloudUser.id);if(!pending.restores.includes(q.id))pending.restores.push(q.id);pending.deletes=pending.deletes.filter(x=>x!==q.id);savePending(cloudUser.id,pending);}
  const synced=await persistQuotes(rows);$("po-message").textContent=synced?"Quote saved locally and synced to your private account as unverified evidence.":cloudEnabled?"Quote saved locally; cloud sync did not complete.":"Quote saved locally as unverified evidence.";render();
  }catch(e){$("po-message").textContent=e.message;}
 });
 $("po-delete").addEventListener("click",async()=>{
+ if(syncInFlight){$("po-message").textContent="Wait for cloud sync to finish, then delete again.";return;}
  const selected=$("po-history-select").value,rows=load();
  if(selected===""||!rows[Number(selected)]){$("po-message").textContent="Choose a saved quote to delete.";return;}
  if(!window.confirm("Delete this saved quote from this browser? Export a backup first if you may need it later."))return;
  try{
   const removed=rows[Number(selected)];
-  const pending=loadPending();if(!pending.deletes.includes(removed.id))pending.deletes.push(removed.id);pending.restores=pending.restores.filter(x=>x!==removed.id);savePending(pending);
+  if(cloudUser){const pending=loadPending(cloudUser.id);if(!pending.deletes.includes(removed.id))pending.deletes.push(removed.id);pending.restores=pending.restores.filter(x=>x!==removed.id);savePending(cloudUser.id,pending);}
   rows.splice(Number(selected),1);save(rows);render();
+  if(!cloudUser){$("po-message").textContent="Deleted from this browser only. Sign in with cloud sync to remove it from your account if it was synced.";return;}
   if(cloudEnabled&&cloudAdapter){
    try{await syncCloudQuotes();$("po-message").textContent="Selected quote deleted from this browser and your private account.";}
    catch(error){$("po-message").textContent="Deleted in this browser. Your account will be updated when sync succeeds: "+error.message;}
