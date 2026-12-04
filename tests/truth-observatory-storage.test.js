@@ -132,3 +132,30 @@ test("rejects unsupported review outcomes and oversized notes",()=>{
  assert.throws(()=>O.recordReviewDecision(item,{decision:"reviewed",note:"x".repeat(501)},storage),/500/);
  assert.deepEqual(O.readReviewDecisions(storage),{});
 });
+
+
+test("keeps a bounded local audit trail when review outcomes change",()=>{
+ const storage=memoryStorage();
+ const item={code:"catalog-review",nodeId:"vendor-history",title:"Vendor evidence"};
+ O.recordReviewDecision(item,{decision:"needs-correction",note:"Pricing mismatch"},storage,"2026-12-04T05:00:00Z");
+ O.recordReviewDecision(item,{decision:"reviewed",note:"Corrected pricing checked"},storage,"2026-12-04T06:00:00Z");
+ const saved=O.readReviewDecisions(storage)[O.reviewItemKey(item)];
+ assert.equal(saved.history.length,2);
+ assert.equal(saved.history[0].decision,"needs-correction");
+ assert.equal(saved.history[1].previousDecision,"needs-correction");
+ assert.equal(saved.history[1].decision,"reviewed");
+ assert.equal(saved.history[1].note,"Corrected pricing checked");
+ assert.equal(saved.verified,false);
+});
+
+test("limits each local review audit trail to the latest 50 events",()=>{
+ const storage=memoryStorage();
+ const item={code:"catalog-review",nodeId:"vendor-history-limit",title:"Vendor evidence"};
+ for(let i=0;i<55;i++){
+  O.recordReviewDecision(item,{decision:i%2?"reviewed":"needs-correction",note:"event "+i},storage,new Date(Date.UTC(2026,11,4,0,0,i)).toISOString());
+ }
+ const saved=O.readReviewDecisions(storage)[O.reviewItemKey(item)];
+ assert.equal(saved.history.length,50);
+ assert.equal(saved.history[0].note,"event 5");
+ assert.equal(saved.history.at(-1).note,"event 54");
+});
