@@ -92,3 +92,11 @@ test("Trust Center surfaces recovered official sources without treating recovery
  assert.match(page,/recoveredAt/);
  assert.match(page,/not evidence that the vendor claim is verified/i);
 });
+
+
+test("Trust Center displays persistent monitor event history without implying verification",()=>{
+ assert.match(page,/monitorReport\.events/);
+ assert.match(page,/Persistent source event history/);
+ assert.match(page,/Showing up to 100 of the latest 500 retained events/);
+ assert.match(page,/none verifies a vendor claim/i);
+});
