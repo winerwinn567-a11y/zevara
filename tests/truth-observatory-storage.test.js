@@ -1,0 +1,42 @@
+"use strict";
+const test=require("node:test");
+const assert=require("node:assert/strict");
+const O=require("../features/truth-observatory.js");
+
+function memoryStorage(){
+ const values=new Map();
+ return {getItem:key=>values.has(key)?values.get(key):null,setItem:(key,value)=>values.set(key,String(value))};
+}
+
+test("records snapshots and compares a new capture with the previous snapshot for the same URL",()=>{
+ const storage=memoryStorage();
+ const first=O.recordSnapshot({url:"https://vendor.example/pricing",content:"Starter $10",capturedAt:"2026-12-01T00:00:00Z"},storage);
+ const second=O.recordSnapshot({url:"https://vendor.example/pricing",content:"Starter $12",capturedAt:"2026-12-04T00:00:00Z"},storage);
+ assert.equal(first.comparison,null);
+ assert.equal(second.comparison.changed,true);
+ assert.equal(second.comparison.requiresHumanReview,true);
+ assert.equal(second.history.length,2);
+ assert.equal(second.history[0].verified,false);
+});
+
+test("keeps separate histories for different URLs and bounds stored history",()=>{
+ const storage=memoryStorage();
+ O.recordSnapshot({url:"https://vendor.example/a",content:"A",capturedAt:"2026-12-01T00:00:00Z"},storage);
+ O.recordSnapshot({url:"https://vendor.example/b",content:"B",capturedAt:"2026-12-02T00:00:00Z"},storage);
+ const result=O.recordSnapshot({url:"https://vendor.example/a",content:"A",capturedAt:"2026-12-03T00:00:00Z"},storage);
+ assert.equal(result.comparison.changed,false);
+ assert.equal(result.history.length,3);
+ assert.equal(O.readSnapshotHistory(storage).length,3);
+});
+
+test("rejects malformed stored history instead of trusting it",()=>{
+ const storage=memoryStorage();
+ storage.setItem("benitezh.truth-observatory.snapshots.v1","not-json");
+ assert.deepEqual(O.readSnapshotHistory(storage),[]);
+});
+
+test("rejects snapshots with invalid URL or timestamps before storing",()=>{
+ const storage=memoryStorage();
+ assert.throws(()=>O.recordSnapshot({url:"http://vendor.example",content:"x"},storage),/HTTPS/);
+ assert.equal(O.readSnapshotHistory(storage).length,0);
+});
