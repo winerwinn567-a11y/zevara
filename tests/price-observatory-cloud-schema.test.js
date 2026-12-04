@@ -29,7 +29,7 @@ test("quote schema constrains currencies, country, amounts, seats and source URL
   const sql = fs.readFileSync(migrationPath, "utf8");
   assert.match(sql, /country\s+text[^,]*check\s*\(country\s*~\s*'\^\[A-Z\]\{2\}\$'\)/i);
   assert.match(sql, /currency\s+text[^,]*check\s*\(currency\s*~\s*'\^\[A-Z\]\{3\}\$'\)/i);
-  assert.match(sql, /amount\s+numeric[^,]*check\s*\(amount\s*>=\s*0\)/i);
-  assert.match(sql, /seats\s+integer[^,]*check\s*\(seats\s*>\s*0\)/i);
+  assert.match(sql, /amount\s+numeric(?:\(\d+,\d+\))?\s+not null check\s*\(amount\s*>=\s*0\)/i);
+  assert.match(sql, /seats\s+integer\s+not null check\s*\(seats\s*>\s*0/i);
   assert.match(sql, /source_url\s+text[^,]*check\s*\(source_url\s*~\*\s*'\^https/i);
 });
