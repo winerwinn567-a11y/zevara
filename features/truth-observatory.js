@@ -169,8 +169,8 @@
           code: "source-content-changed",
           nodeId: change.nodeId || null,
           sourceUrl: change.url || null,
-          title: "Source content changed",
-          detail: "Review the new snapshot and update affected claims if needed."
+          title: String(change.title || "Source content changed"),
+          detail: String(change.detail || "Review the new snapshot and update affected claims if needed.")
         });
       }
     });
