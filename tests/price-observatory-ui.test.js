@@ -52,3 +52,10 @@ test("corrupt local quote storage blocks comparison, history, and empty backup e
  assert.match(page,/history is unavailable until it is recovered/);
  assert.match(page,/Comparison unavailable: saved quote data could not be read/);
 });
+
+test("comparison UI offers exact commercial-group selection rather than auto-picking a majority",()=>{
+ assert.match(page,/id="po-group-filter"/);
+ assert.match(page,/api\.compareQuotes\(rows\)/);
+ assert.match(page,/Choose the exact comparison group above before comparing/);
+ assert.match(page,/api\.compareQuotes\(load\(\),\$\("po-group-filter"\)\.value\|\|undefined\)/);
+});
