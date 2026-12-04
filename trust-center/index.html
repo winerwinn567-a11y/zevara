@@ -67,6 +67,14 @@ let catalog=[],reviewQueueItems=[],monitorReport={changes:[],failures:[],generat
 function esc(value){return String(value==null?"":value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function safeLink(label,value,kind){try{const url=new URL(value);if(url.protocol!=="https:")return null;return '<a class="'+(kind||"")+'" href="'+esc(url.href)+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>';}catch(_){return null;}}
 function evidenceCount(record){return api.countValidSources(record)}
+function renderMonitorHistory(){
+ const root=$("monitor-history");if(!root)return;
+ const events=Array.isArray(monitorReport.events)?monitorReport.events.slice(-100).reverse():[];
+ const labels={"source-added":"New baseline","source-changed":"Source text changed","source-failed":"Retrieval failed","source-recovered":"Retrieval recovered"};
+ root.innerHTML='<h3>Persistent source event history</h3>'+ (events.length
+  ? '<ol>'+events.map(event=>'<li><strong>'+esc(labels[event.type]||event.type)+'</strong> · '+esc(event.vendor||"Unknown vendor")+'<p class="category">'+esc(event.detail||"")+'</p><small>'+esc(event.occurredAt||"")+'</small> '+(safeLink("Open source",event.url)||"")+'</li>').join("")+'</ol>'
+  : '<p class="category">No monitor events have been recorded yet.</p>')+'<p class="category">Showing up to 100 of the latest 500 retained events. Event records describe source monitoring only; none verifies a vendor claim.</p>';
+}
 function renderReviewQueue(records){
  const alerts=[],sources=[],sourceNodeByUrl=new Map();
  records.forEach(record=>{
@@ -102,6 +110,7 @@ function renderReviewQueue(records){
    detail:"Scheduled monitor detected a source-text change on "+new Date(change.changedAt).toLocaleString()+". Previous: "+String(change.previousExcerpt||"(no prior excerpt)").slice(0,240)+" Current: "+String(change.currentExcerpt||"(no current excerpt)").slice(0,240)+". Human review required; no claim is automatically verified."
   });
  });
+ renderMonitorHistory();
  $("monitor-status").textContent=monitorReport.generatedAt
   ? "Latest published monitoring report: "+new Date(monitorReport.generatedAt).toLocaleString()+" · "+Number(monitorReport.summary&&monitorReport.summary.attempted||0)+" source attempts · "+Number(monitorReport.summary&&monitorReport.summary.monitored||0)+" successful captures · "+Number(monitorReport.summary&&monitorReport.summary.changed||0)+" change alerts · "+Number(monitorReport.summary&&monitorReport.summary.failed||0)+" fetch failures. Checks run daily; unchanged runs do not publish a new report."
   : "Scheduled monitoring is configured. The first baseline will appear after its first successful scheduled run.";
@@ -166,7 +175,7 @@ $("snapshot-form").addEventListener("submit",event=>{
  }catch(error){status.textContent=error.message||"Snapshot could not be saved.";}
 });
 renderSnapshotHistory();
-fetch("/features/truth-observatory-monitor.json",{headers:{Accept:"application/json"}}).then(response=>{if(!response.ok)throw new Error("Monitor report unavailable");return response.json();}).then(data=>{monitorReport=data&&data.schemaVersion===1?data:monitorReport;if(catalog.length)renderReviewQueue(catalog);}).catch(()=>{$("monitor-status").textContent="Scheduled monitor status is temporarily unavailable; existing catalog and manual review tools remain available.";});
+fetch("/features/truth-observatory-monitor.json",{headers:{Accept:"application/json"}}).then(response=>{if(!response.ok)throw new Error("Monitor report unavailable");return response.json();}).then(data=>{monitorReport=data&&data.schemaVersion===1?data:monitorReport;renderMonitorHistory();if(catalog.length)renderReviewQueue(catalog);}).catch(()=>{$("monitor-status").textContent="Scheduled monitor status is temporarily unavailable; existing catalog and manual review tools remain available.";});
 fetch("/features/catalog.json",{headers:{Accept:"application/json"}}).then(response=>{if(!response.ok)throw new Error("Catalog unavailable");return response.json();}).then(data=>{
  catalog=Array.isArray(data)?data:[];
  renderSummary(api.buildTrustSummary(catalog));
