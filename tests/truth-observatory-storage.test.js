@@ -83,3 +83,32 @@ test("does not trust malformed excerpts loaded from browser storage",()=>{
  ]));
  assert.equal(O.readSnapshotHistory(storage).length,0);
 });
+
+
+test("stores human review decisions separately from source verification",()=>{
+ const storage=memoryStorage();
+ const item={code:"source-content-changed",nodeId:"vendor-a",sourceUrl:"https://vendor.example/pricing",title:"Source content changed"};
+ const result=O.recordReviewDecision(item,{decision:"reviewed",note:"Checked official pricing page."},storage,"2026-12-04T02:00:00Z");
+ assert.equal(result.decision,"reviewed");
+ assert.equal(result.note,"Checked official pricing page.");
+ assert.equal(result.verified,false);
+ assert.equal(O.readReviewDecisions(storage)[result.key].decision,"reviewed");
+});
+
+test("keeps review decisions distinct by evidence item and validates decision input",()=>{
+ const storage=memoryStorage();
+ const a={code:"source-content-changed",nodeId:"vendor-a",sourceUrl:"https://vendor.example/a",title:"A changed"};
+ const b={code:"source-content-changed",nodeId:"vendor-a",sourceUrl:"https://vendor.example/b",title:"B changed"};
+ O.recordReviewDecision(a,{decision:"reviewed"},storage,"2026-12-04T02:00:00Z");
+ assert.equal(O.readReviewDecisions(storage)[O.reviewItemKey(b)],undefined);
+ assert.throws(()=>O.recordReviewDecision(b,{decision:"approved"},storage),/decision/i);
+});
+
+test("supports reopening a previously reviewed item",()=>{
+ const storage=memoryStorage();
+ const item={code:"catalog-review",nodeId:"vendor-b",title:"Vendor review"};
+ O.recordReviewDecision(item,{decision:"reviewed"},storage,"2026-12-04T02:00:00Z");
+ const reopened=O.recordReviewDecision(item,{decision:"open"},storage,"2026-12-04T03:00:00Z");
+ assert.equal(reopened.decision,"open");
+ assert.equal(O.readReviewDecisions(storage)[reopened.key].decision,"open");
+});
