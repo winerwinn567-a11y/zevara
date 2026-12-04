@@ -177,3 +177,24 @@ test("records source recovery after a prior fetch failure without changing verif
  assert.equal(result.state.sources[url].lastError,undefined);
  assert.equal(result.state.sources[url].verified,false);
 });
+
+
+test("keeps a bounded append-only event history across monitor runs", async () => {
+ const url="https://vendor.example/pricing";
+ const catalog=[{name:"Vendor",slug:"vendor",sources:[{kind:"official_pricing_reference",url}]}];
+ const first=await monitorSources({
+  catalog,state:{schemaVersion:1,sources:{}},now:"2026-12-04T09:00:00.000Z",
+  fetchImpl:async()=>new Response("<p>First version</p>",{status:200,headers:{"content-type":"text/html"}})
+ });
+ assert.equal(first.report.events.length,1);
+ assert.equal(first.report.events[0].type,"source-added");
+ const second=await monitorSources({
+  catalog,state:first.state,now:"2026-12-05T09:00:00.000Z",
+  fetchImpl:async()=>new Response("<p>Second version</p>",{status:200,headers:{"content-type":"text/html"}})
+ });
+ assert.equal(second.report.events.length,2);
+ assert.equal(second.report.events[1].type,"source-changed");
+ assert.equal(second.report.events[0].id,first.report.events[0].id);
+ assert.equal(second.report.events.every(event=>event.verified===false),true);
+ assert.equal(second.state.events.length,2);
+});
