@@ -47,7 +47,7 @@ test("cloud quote deletions retain a tombstone for stale-device reconciliation",
 });
 
 test("cloud amount constraints preserve six decimals and bound JavaScript-safe numeric values", () => {
-  const precisionMigration = fs.readFileSync(path.join(__dirname, "../supabase/migrations/20261204121500_price_observatory_amount_precision.sql"), "utf8");
+  const precisionMigration = fs.readFileSync(path.join(__dirname, "../supabase/migrations/20261204112756_price_observatory_amount_precision.sql"), "utf8");
   assert.match(precisionMigration, /amount\s*=\s*round\(amount,\s*6\)/i);
   assert.match(precisionMigration, /amount\s*<=\s*9007199254\.74099/i);
 });
