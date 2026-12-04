@@ -100,7 +100,7 @@ function renderReviewQueue(records){
   });
  });
  $("monitor-status").textContent=monitorReport.generatedAt
-  ? "Latest published monitoring report: "+new Date(monitorReport.generatedAt).toLocaleString()+" · "+Number(monitorReport.summary&&monitorReport.summary.monitored||0)+" official pricing pages checked · "+Number(monitorReport.summary&&monitorReport.summary.changed||0)+" change alerts · "+Number(monitorReport.summary&&monitorReport.summary.failed||0)+" fetch failures. Checks run daily; unchanged runs do not publish a new report."
+  ? "Latest published monitoring report: "+new Date(monitorReport.generatedAt).toLocaleString()+" · "+Number(monitorReport.summary&&monitorReport.summary.attempted||0)+" source attempts · "+Number(monitorReport.summary&&monitorReport.summary.monitored||0)+" successful captures · "+Number(monitorReport.summary&&monitorReport.summary.changed||0)+" change alerts · "+Number(monitorReport.summary&&monitorReport.summary.failed||0)+" fetch failures. Checks run daily; unchanged runs do not publish a new report."
   : "Scheduled monitoring is configured. The first baseline will appear after its first successful scheduled run.";
  const queue=observatory.buildReviewQueue({alerts,sources,changes},{staleAfterDays:90});
  reviewQueueItems=queue.items;
