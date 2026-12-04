@@ -73,27 +73,31 @@
     return [q.comparisonGroup.toLowerCase(), q.country, q.currency, q.seats, q.pricingBasis].join("|");
   }
 
-  function compareQuotes(rows) {
+  function compareQuotes(rows, selectedGroupKey) {
     const normalized = (Array.isArray(rows) ? rows : []).map(normalizeQuote);
-    if (!normalized.length) return { comparable: [], excluded: [], methodology: "Only quotes matching comparison group, country, currency, seat count and pricing basis are compared. Yearly amounts are shown as monthly equivalents; taxes, discounts, usage and contract terms may differ." };
     const groups = new Map();
     normalized.forEach(q => {
       const key = comparisonKey(q);
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key).push(q);
     });
-    const rankedGroups = Array.from(groups.values()).sort((a, b) => b.length - a.length);
-    const tiedForLargest = rankedGroups.length > 1 && rankedGroups[0].length === rankedGroups[1].length;
-    if (tiedForLargest) {
-      return {
-        comparable: [],
-        excluded: normalized.map(q => ({ ...q, excludedReason: "Multiple equally sized comparison groups exist. Filter to one comparison group before comparing." })),
-        ambiguous: true,
-        methodology: "No comparison was selected because multiple incompatible groups have equal representation. Choose one comparison group to avoid a misleading result."
-      };
+    const availableGroups = Array.from(groups.entries()).map(([key, items]) => ({
+      key,
+      comparisonGroup: items[0].comparisonGroup,
+      country: items[0].country,
+      currency: items[0].currency,
+      seats: items[0].seats,
+      pricingBasis: items[0].pricingBasis,
+      count: items.length
+    })).sort((a, b) => a.comparisonGroup.localeCompare(b.comparisonGroup) || a.country.localeCompare(b.country) || a.currency.localeCompare(b.currency) || a.seats-b.seats || a.pricingBasis.localeCompare(b.pricingBasis));
+    const methodology = "Only quotes matching comparison group, country, currency, seat count and pricing basis are compared. Yearly amounts are shown as monthly equivalents; taxes, discounts, usage and contract terms may differ.";
+    if (!normalized.length) return { comparable: [], excluded: [], availableGroups, methodology };
+    if (availableGroups.length > 1 && !selectedGroupKey) {
+      return { comparable: [], excluded: normalized.map(q => ({ ...q, excludedReason: "Choose one comparison group before comparing incompatible quotes." })), availableGroups, ambiguous: true, methodology: "Multiple commercial groups are present. Select the exact group to avoid a misleading comparison." };
     }
-    const selected = rankedGroups[0];
-    const selectedKey = comparisonKey(selected[0]);
+    const selectedKey = selectedGroupKey || availableGroups[0].key;
+    const selected = groups.get(selectedKey);
+    if (!selected) throw new Error("Choose a valid comparison group from the saved quotes.");
     const comparable = selected.slice().sort((a, b) => a.monthlyTotal - b.monthlyTotal || a.vendor.localeCompare(b.vendor));
     const excluded = normalized.filter(q => comparisonKey(q) !== selectedKey).map(q => ({
       ...q,
@@ -103,6 +107,7 @@
       comparable,
       excluded,
       ambiguous: false,
+      availableGroups,
       comparisonBasis: {
         comparisonGroup: selected[0].comparisonGroup,
         country: selected[0].country,
@@ -110,7 +115,7 @@
         seats: selected[0].seats,
         pricingBasis: selected[0].pricingBasis
       },
-      methodology: "Only quotes matching comparison group, country, currency, seat count and pricing basis are compared. Yearly amounts are shown as monthly equivalents; taxes, discounts, usage and contract terms may differ."
+      methodology
     };
   }
 
