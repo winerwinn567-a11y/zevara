@@ -1,0 +1,193 @@
+"use strict";
+
+/*
+ * Truth Observatory foundations.
+ * This module detects recorded changes and organizes review work. It does
+ * not fetch external pages, interpret semantic changes, or certify claims.
+ */
+(function(root) {
+  const PRIORITY = Object.freeze({
+    "conflicting-evidence": "high",
+    "orphan-claim": "high",
+    "source-content-changed": "high",
+    "stale-source": "medium",
+    "unused-source": "low"
+  });
+
+  function httpsUrl(value) {
+    let url;
+    try { url = new URL(String(value || "")); }
+    catch (_) { throw new Error("Source URL must be a valid HTTPS URL."); }
+    if (url.protocol !== "https:" || !url.hostname) {
+      throw new Error("Source URL must use HTTPS.");
+    }
+    return url.href;
+  }
+
+  function normalizeContent(value) {
+    return String(value == null ? "" : value).replace(/\r\n?/g, "\n").trim().replace(/[ \t]+/g, " ");
+  }
+
+  // Small deterministic non-cryptographic fingerprint for change comparison.
+  // It is not a security hash or proof of publisher identity.
+  function fingerprintContent(value) {
+    const content = normalizeContent(value);
+    let hash = 0x811c9dc5;
+    for (let i = 0; i < content.length; i++) {
+      hash ^= content.charCodeAt(i);
+      hash = Math.imul(hash, 0x01000193);
+    }
+    return (hash >>> 0).toString(16).padStart(8, "0");
+  }
+
+  function validTimestamp(value, label) {
+    const raw = String(value || "");
+    if (!raw || Number.isNaN(Date.parse(raw))) {
+      throw new Error(label + " must be a valid ISO date-time.");
+    }
+    return new Date(raw).toISOString();
+  }
+
+  function createSnapshot(input) {
+    const x = input || {};
+    const url = httpsUrl(x.url);
+    const content = normalizeContent(x.content);
+    if (!content || content.length > 100000) {
+      throw new Error("Snapshot content is required and must be 100,000 characters or fewer.");
+    }
+    return {
+      url,
+      capturedAt: validTimestamp(x.capturedAt || new Date().toISOString(), "Capture date"),
+      fingerprint: fingerprintContent(content),
+      contentLength: content.length,
+      captureMethod: "user-or-integrated-fetch",
+      verified: false
+    };
+  }
+
+  function compareSnapshots(previous, current) {
+    if (!previous || !current) throw new Error("Provide both previous and current source snapshots.");
+    const previousUrl = httpsUrl(previous.url);
+    const currentUrl = httpsUrl(current.url);
+    if (previousUrl !== currentUrl) throw new Error("Snapshots must refer to the same source URL.");
+    const previousFingerprint = String(previous.fingerprint || fingerprintContent(previous.content || ""));
+    const currentFingerprint = String(current.fingerprint || fingerprintContent(current.content || ""));
+    const changed = previousFingerprint !== currentFingerprint;
+    return {
+      url: previousUrl,
+      changed,
+      changeType: changed ? "content-changed" : "unchanged",
+      previousFingerprint,
+      currentFingerprint,
+      previousCapturedAt: previous.capturedAt || null,
+      currentCapturedAt: current.capturedAt || null,
+      semanticConclusion: null,
+      requiresHumanReview: changed,
+      verified: false
+    };
+  }
+
+  function buildReviewQueue(graph, options) {
+    const g = graph || {};
+    const o = options || {};
+    const todayValue = String(o.today || new Date().toISOString().slice(0, 10));
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(todayValue) || Number.isNaN(Date.parse(todayValue + "T00:00:00Z"))) {
+      throw new Error("Today must use a valid YYYY-MM-DD date.");
+    }
+    const staleAfterDays = Number(o.staleAfterDays == null ? 90 : o.staleAfterDays);
+    if (!Number.isInteger(staleAfterDays) || staleAfterDays < 1 || staleAfterDays > 3650) {
+      throw new Error("Stale-source window must be a whole number from 1–3,650 days.");
+    }
+
+    const items = [];
+    const seen = new Set();
+    const add = item => {
+      const key = [item.code, item.nodeId || "", item.sourceUrl || ""].join("|");
+      if (seen.has(key)) return;
+      seen.add(key);
+      items.push({
+        ...item,
+        priority: item.priority || PRIORITY[item.code] || "medium",
+        status: "needs-human-review",
+        verified: false
+      });
+    };
+
+    (Array.isArray(g.alerts) ? g.alerts : []).forEach(alert => {
+      add({
+        code: String(alert.code || "review-needed"),
+        nodeId: alert.nodeId || null,
+        title: String(alert.title || "Evidence review needed"),
+        detail: String(alert.detail || "")
+      });
+    });
+
+    const claims = Array.isArray(g.claims) ? g.claims : [];
+    const sourceMap = new Map();
+    claims.forEach(claim => {
+      (Array.isArray(claim.evidence) ? claim.evidence : []).forEach(source => {
+        if (source && source.id) sourceMap.set(String(source.id), source);
+      });
+    });
+    (Array.isArray(g.sources) ? g.sources : []).forEach(source => {
+      if (source && source.id) sourceMap.set(String(source.id), source);
+    });
+
+    const todayMs = Date.parse(todayValue + "T00:00:00Z");
+    sourceMap.forEach(source => {
+      const checkedAt = String(source.checkedAt || "");
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(checkedAt)) {
+        add({
+          code: "stale-source",
+          nodeId: String(source.id),
+          sourceUrl: source.url || null,
+          title: "Source check date missing",
+          detail: "Record a valid last-checked date and review the source."
+        });
+        return;
+      }
+      const checkedMs = Date.parse(checkedAt + "T00:00:00Z");
+      const ageDays = Math.floor((todayMs - checkedMs) / 86400000);
+      if (ageDays > staleAfterDays || ageDays < 0) {
+        add({
+          code: "stale-source",
+          nodeId: String(source.id),
+          sourceUrl: source.url || null,
+          title: ageDays < 0 ? "Source check date is in the future" : "Source check may be stale",
+          detail: ageDays < 0 ? "Confirm the recorded date." : "Recheck the source; last check was " + ageDays + " days ago."
+        });
+      }
+    });
+
+    (Array.isArray(g.changes) ? g.changes : []).forEach(change => {
+      if (change && change.changed) {
+        add({
+          code: "source-content-changed",
+          nodeId: change.nodeId || null,
+          sourceUrl: change.url || null,
+          title: "Source content changed",
+          detail: "Review the new snapshot and update affected claims if needed."
+        });
+      }
+    });
+
+    const rank = { high: 0, medium: 1, low: 2 };
+    items.sort((a, b) => rank[a.priority] - rank[b.priority] || a.code.localeCompare(b.code) || String(a.nodeId || "").localeCompare(String(b.nodeId || "")));
+    const highPriority = items.filter(item => item.priority === "high").length;
+    return {
+      items,
+      metrics: {
+        total: items.length,
+        highPriority,
+        mediumPriority: items.filter(item => item.priority === "medium").length,
+        lowPriority: items.filter(item => item.priority === "low").length,
+        verifiedClaims: claims.filter(claim => claim.verified === true).length
+      },
+      methodology: "This queue prioritizes recorded evidence issues for human review. It does not fetch pages, infer the meaning of changes, or establish whether a claim is true."
+    };
+  }
+
+  const api = { fingerprintContent, createSnapshot, compareSnapshots, buildReviewQueue };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  root.BENITEZHTruthObservatory = api;
+})(typeof globalThis !== "undefined" ? globalThis : this);
