@@ -1,0 +1,90 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const {
+  selectMonitorSources,
+  extractReadableText,
+  isAllowedSourceUrl,
+  monitorSources
+} = require("../scripts/truth-observatory-monitor.cjs");
+
+test("selects only unique official pricing references with safe HTTPS URLs", () => {
+  const catalog = [
+    { name: "A", slug: "a", sources: [
+      { kind: "official_pricing_reference", url: "https://vendor.example/pricing" },
+      { kind: "official_product_page", url: "https://vendor.example/product" }
+    ] },
+    { name: "A duplicate", slug: "a2", sources: [
+      { kind: "official_pricing_reference", url: "https://vendor.example/pricing" }
+    ] },
+    { name: "Unsafe", slug: "bad", sources: [
+      { kind: "official_pricing_reference", url: "http://bad.example/pricing" },
+      { kind: "official_pricing_reference", url: "https://127.0.0.1/pricing" }
+    ] }
+  ];
+  assert.deepEqual(selectMonitorSources(catalog), [
+    { url: "https://vendor.example/pricing", vendor: "A", slug: "a" }
+  ]);
+});
+
+test("extracts readable text and removes scripts, styles, and markup", () => {
+  const text = extractReadableText("<html><style>hide me</style><script>secret()</script><h1>Pricing &amp; plans</h1><p>Free tier</p></html>");
+  assert.equal(text, "Pricing & plans Free tier");
+});
+
+test("rejects unsafe URL protocols, credentials, localhost, and private IP ranges", () => {
+  for (const url of [
+    "http://vendor.example/",
+    "file:///etc/passwd",
+    "https://user:pass@vendor.example/",
+    "https://localhost/pricing",
+    "https://10.0.0.1/pricing",
+    "https://192.168.1.1/pricing",
+    "https://172.16.0.2/pricing"
+  ]) assert.equal(isAllowedSourceUrl(url), false, url);
+  assert.equal(isAllowedSourceUrl("https://vendor.example/pricing"), true);
+});
+
+test("records first successful snapshot without reporting a change", async () => {
+  const result = await monitorSources({
+    catalog: [{ name: "Vendor", slug: "vendor", sources: [{ kind: "official_pricing_reference", url: "https://vendor.example/pricing" }] }],
+    state: { schemaVersion: 1, sources: {} },
+    now: "2026-12-04T09:00:00.000Z",
+    fetchImpl: async () => new Response("<h1>Plans</h1><p>$10 per month</p>", { status: 200, headers: { "content-type": "text/html" } })
+  });
+  assert.equal(result.report.changes.length, 0);
+  assert.equal(result.report.sources.length, 1);
+  assert.equal(result.state.sources["https://vendor.example/pricing"].verified, false);
+  assert.match(result.state.sources["https://vendor.example/pricing"].sha256, /^[a-f0-9]{64}$/);
+});
+
+test("detects source text changes and retains excerpts for human review", async () => {
+  const url = "https://vendor.example/pricing";
+  const state = { schemaVersion: 1, sources: { [url]: {
+    vendor: "Vendor", slug: "vendor", sha256: "old-hash", checkedAt: "2026-12-03T09:00:00.000Z",
+    excerpt: "Old pricing", verified: false
+  } } };
+  const result = await monitorSources({
+    catalog: [{ name: "Vendor", slug: "vendor", sources: [{ kind: "official_pricing_reference", url }] }],
+    state, now: "2026-12-04T09:00:00.000Z",
+    fetchImpl: async () => new Response("<h1>New pricing</h1><p>$15 per month</p>", { status: 200, headers: { "content-type": "text/html" } })
+  });
+  assert.equal(result.report.changes.length, 1);
+  assert.equal(result.report.changes[0].url, url);
+  assert.match(result.report.changes[0].currentExcerpt, /New pricing/);
+  assert.equal(result.state.sources[url].verified, false);
+});
+
+test("preserves last good baseline when a source fetch fails", async () => {
+  const url = "https://vendor.example/pricing";
+  const previous = { vendor: "Vendor", slug: "vendor", sha256: "known-hash", checkedAt: "2026-12-03T09:00:00.000Z", excerpt: "Baseline", verified: false };
+  const result = await monitorSources({
+    catalog: [{ name: "Vendor", slug: "vendor", sources: [{ kind: "official_pricing_reference", url }] }],
+    state: { schemaVersion: 1, sources: { [url]: previous } },
+    now: "2026-12-04T09:00:00.000Z",
+    fetchImpl: async () => new Response("Unavailable", { status: 503 })
+  });
+  assert.equal(result.report.failures.length, 1);
+  assert.equal(result.state.sources[url].sha256, "known-hash");
+  assert.equal(result.state.sources[url].verified, false);
+});
