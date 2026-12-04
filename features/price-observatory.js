@@ -11,9 +11,12 @@
     })[character]);
   }
 
-  function requiredText(value, label) {
+  function requiredText(value, label, maxLength) {
     const result = String(value == null ? "" : value).trim();
     if (!result) throw new Error(label + " is required.");
+    if (maxLength && result.length > maxLength) {
+      throw new Error(label + " must be " + maxLength + " characters or fewer.");
+    }
     return result;
   }
 
@@ -54,10 +57,10 @@
 
   function normalizeQuote(input) {
     const x = input || {};
-    const vendor = requiredText(x.vendor, "Vendor");
-    const product = requiredText(x.product, "Product");
-    const plan = requiredText(x.plan, "Plan");
-    const comparisonGroup = requiredText(x.comparisonGroup, "Comparison group");
+    const vendor = requiredText(x.vendor, "Vendor", 160);
+    const product = requiredText(x.product, "Product", 160);
+    const plan = requiredText(x.plan, "Plan", 160);
+    const comparisonGroup = requiredText(x.comparisonGroup, "Comparison group", 120);
     const country = requiredText(x.country, "Country code").toUpperCase();
     if (!/^[A-Z]{2}$/.test(country)) throw new Error("Country must be a two-letter ISO code.");
     const currency = String(x.currency || "USD").trim().toUpperCase();
@@ -68,16 +71,21 @@
     if (x.amount === "" || x.amount == null || !Number.isFinite(amount) || amount < 0) {
       throw new Error("Quote amount must be a non-negative number.");
     }
+    if (amount > 999999999999.99) throw new Error("Quote amount exceeds the maximum supported value.");
+    if (Math.abs(amount * 100 - Math.round(amount * 100)) > 1e-7) {
+      throw new Error("Quote amount must use no more than two decimal places.");
+    }
     const seats = Number(x.seats);
     if (!Number.isInteger(seats) || seats < 1 || seats > 100000) throw new Error("Seats must be a positive whole number.");
     const pricingBasis = String(x.pricingBasis || "").trim().toLowerCase();
     if (!["per-seat", "account-total"].includes(pricingBasis)) throw new Error("Pricing basis must be per-seat or account-total.");
-    const sourceUrl = requiredText(x.sourceUrl, "Source URL");
+    const sourceUrl = requiredText(x.sourceUrl, "Source URL", 500);
     let parsed;
     try { parsed = new URL(sourceUrl); } catch (_) { throw new Error("Source URL must be a valid HTTPS URL."); }
     if (parsed.protocol !== "https:" || !parsed.hostname || parsed.username || parsed.password) {
       throw new Error("Source URL must be a valid HTTPS URL without embedded credentials.");
     }
+    if (parsed.href.length > 500) throw new Error("Source URL must be 500 characters or fewer.");
     const officialHost = normalizeHost(x.officialHost);
     const sourceHost = parsed.hostname.toLowerCase().replace(/^www\./, "");
     const monthlyTotal = (billingPeriod === "yearly" ? amount / 12 : amount) * (pricingBasis === "per-seat" ? seats : 1);
