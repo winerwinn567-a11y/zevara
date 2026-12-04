@@ -1,0 +1,109 @@
+"use strict";
+
+(function(root) {
+  function requiredText(value, label) {
+    const result = String(value == null ? "" : value).trim();
+    if (!result) throw new Error(label + " is required.");
+    return result;
+  }
+
+  function validDate(value) {
+    const date = String(value || "");
+    const match = date.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!match || new Date(Date.UTC(+match[1], +match[2] - 1, +match[3])).toISOString().slice(0, 10) !== date) {
+      throw new Error("A valid observed date is required.");
+    }
+    return date;
+  }
+
+  function normalizeHost(value) {
+    if (!value) return "";
+    let host = String(value).trim().toLowerCase();
+    try {
+      if (host.includes("://")) host = new URL(host).hostname;
+      else host = new URL("https://" + host).hostname;
+    } catch (_) {
+      throw new Error("Official host must be a valid hostname.");
+    }
+    return host.replace(/^www\./, "");
+  }
+
+  function normalizeQuote(input) {
+    const x = input || {};
+    const vendor = requiredText(x.vendor, "Vendor");
+    const product = requiredText(x.product, "Product");
+    const plan = requiredText(x.plan, "Plan");
+    const comparisonGroup = requiredText(x.comparisonGroup, "Comparison group");
+    const country = requiredText(x.country, "Country code").toUpperCase();
+    if (!/^[A-Z]{2}$/.test(country)) throw new Error("Country must be a two-letter ISO code.");
+    const currency = String(x.currency || "USD").trim().toUpperCase();
+    if (!/^[A-Z]{3}$/.test(currency)) throw new Error("Currency must be a three-letter ISO code.");
+    const billingPeriod = String(x.billingPeriod || "").trim().toLowerCase();
+    if (!["monthly", "yearly"].includes(billingPeriod)) throw new Error("Billing period must be monthly or yearly.");
+    const amount = Number(x.amount);
+    if (x.amount === "" || x.amount == null || !Number.isFinite(amount) || amount < 0) {
+      throw new Error("Quote amount must be a non-negative number.");
+    }
+    const seats = Number(x.seats);
+    if (!Number.isInteger(seats) || seats < 1 || seats > 100000) throw new Error("Seats must be a positive whole number.");
+    const pricingBasis = String(x.pricingBasis || "").trim().toLowerCase();
+    if (!["per-seat", "account-total"].includes(pricingBasis)) throw new Error("Pricing basis must be per-seat or account-total.");
+    const sourceUrl = requiredText(x.sourceUrl, "Source URL");
+    let parsed;
+    try { parsed = new URL(sourceUrl); } catch (_) { throw new Error("Source URL must be a valid HTTPS URL."); }
+    if (parsed.protocol !== "https:" || !parsed.hostname || parsed.username || parsed.password) {
+      throw new Error("Source URL must be a valid HTTPS URL without embedded credentials.");
+    }
+    const officialHost = normalizeHost(x.officialHost);
+    const sourceHost = parsed.hostname.toLowerCase().replace(/^www\./, "");
+    const monthlyTotal = (billingPeriod === "yearly" ? amount / 12 : amount) * (pricingBasis === "per-seat" ? seats : 1);
+    return {
+      id: String(x.id || [vendor, plan, country, currency, validDate(x.observedAt), amount].join("|")),
+      vendor, product, plan, comparisonGroup, country, currency, billingPeriod, amount, seats,
+      pricingBasis, observedAt: validDate(x.observedAt), sourceUrl: parsed.href,
+      sourceHost, officialHost: officialHost || null,
+      sourceHostMatchesOfficial: Boolean(officialHost && sourceHost === officialHost),
+      monthlyTotal, monthlyPerSeat: monthlyTotal / seats,
+      evidenceStatus: "user-recorded-unverified",
+      verified: false
+    };
+  }
+
+  function comparisonKey(q) {
+    return [q.comparisonGroup.toLowerCase(), q.country, q.currency, q.seats, q.pricingBasis].join("|");
+  }
+
+  function compareQuotes(rows) {
+    const normalized = (Array.isArray(rows) ? rows : []).map(normalizeQuote);
+    if (!normalized.length) return { comparable: [], excluded: [], methodology: "Only quotes matching comparison group, country, currency, seat count and pricing basis are compared. Yearly amounts are shown as monthly equivalents; taxes, discounts, usage and contract terms may differ." };
+    const groups = new Map();
+    normalized.forEach(q => {
+      const key = comparisonKey(q);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(q);
+    });
+    const selected = Array.from(groups.values()).sort((a, b) => b.length - a.length)[0];
+    const selectedKey = comparisonKey(selected[0]);
+    const comparable = selected.slice().sort((a, b) => a.monthlyTotal - b.monthlyTotal || a.vendor.localeCompare(b.vendor));
+    const excluded = normalized.filter(q => comparisonKey(q) !== selectedKey).map(q => ({
+      ...q,
+      excludedReason: "Not directly comparable: country, currency, comparison group, seat count or pricing basis differs."
+    }));
+    return {
+      comparable,
+      excluded,
+      comparisonBasis: {
+        comparisonGroup: selected[0].comparisonGroup,
+        country: selected[0].country,
+        currency: selected[0].currency,
+        seats: selected[0].seats,
+        pricingBasis: selected[0].pricingBasis
+      },
+      methodology: "Only quotes matching comparison group, country, currency, seat count and pricing basis are compared. Yearly amounts are shown as monthly equivalents; taxes, discounts, usage and contract terms may differ."
+    };
+  }
+
+  const api = { normalizeQuote, compareQuotes };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  if (root) root.BENITEZHPriceObservatory = api;
+})(typeof globalThis !== "undefined" ? globalThis : this);
