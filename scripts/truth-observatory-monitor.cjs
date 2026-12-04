@@ -123,7 +123,7 @@ async function monitorSources(options) {
   const state = opts.state && opts.state.schemaVersion === 1 && opts.state.sources
     ? { schemaVersion: 1, lastRunAt: opts.state.lastRunAt || null, sources: { ...opts.state.sources } }
     : { schemaVersion: 1, lastRunAt: null, sources: {} };
-  const sources = [], changes = [], failures = [];
+  const sources = [], changes = [], failures = [], newSources = [];
   for (const source of selectMonitorSources(opts.catalog, opts.limit)) {
     try {
       const readable = await fetchSource(source.url, fetchImpl);
@@ -137,6 +137,7 @@ async function monitorSources(options) {
         captureMethod: "scheduled-official-pricing-fetch",
         verified: false
       };
+      if (!previous) newSources.push({ vendor: source.vendor, slug: source.slug, url: source.url, firstCheckedAt: now });
       if (previous && previous.sha256 && previous.sha256 !== sha256) {
         changes.push({
           vendor: source.vendor, slug: source.slug, url: source.url,
@@ -158,8 +159,8 @@ async function monitorSources(options) {
   const report = {
     schemaVersion: 1, generatedAt: now,
     monitor: { method: "Scheduled fetch of catalogued official pricing references and official pricing pages", interval: "daily", maximumSources: MAX_SOURCES, sourceKinds: MONITORED_SOURCE_KINDS },
-    sources, changes, failures,
-    summary: { monitored: sources.length, changed: changes.length, failed: failures.length, verified: 0 }
+    sources, changes, failures, newSources,
+    summary: { monitored: sources.length, changed: changes.length, failed: failures.length, newlyTracked: newSources.length, verified: 0 }
   };
   return { state, report };
 }
@@ -202,6 +203,7 @@ async function main() {
   await fs.writeFile(path.join(directory, "last-run.md"), issueLines.join("\n") + "\n");
   if (process.env.GITHUB_OUTPUT) {
     await fs.appendFile(process.env.GITHUB_OUTPUT, "changed=" + (report.changes.length ? "true" : "false") + "\n");
+    await fs.appendFile(process.env.GITHUB_OUTPUT, "publish=" + (report.changes.length || report.newSources.length ? "true" : "false") + "\n");
   }
   process.stdout.write(JSON.stringify(report.summary) + "\n");
 }
