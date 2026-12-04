@@ -233,6 +233,7 @@
 
 
   const REVIEW_STORAGE_KEY = "benitezh.truth-observatory.reviews.v1";
+  const MAX_REVIEW_EVENTS = 50;
 
   function reviewItemKey(item) {
     const x = item || {};
@@ -252,7 +253,13 @@
         if (!/^[0-9a-f]{8}$/i.test(key) || !item || !["open", "reviewed", "needs-correction", "source-unavailable"].includes(item.decision) ||
             typeof item.reviewedAt !== "string" || Number.isNaN(Date.parse(item.reviewedAt)) ||
             typeof item.note !== "string" || item.note.length > 500 || item.verified !== false) return;
-        clean[key] = item;
+        const history = Array.isArray(item.history) ? item.history.filter(event =>
+          event && ["open", "reviewed", "needs-correction", "source-unavailable"].includes(event.decision) &&
+          (event.previousDecision === null || ["open", "reviewed", "needs-correction", "source-unavailable"].includes(event.previousDecision)) &&
+          typeof event.reviewedAt === "string" && !Number.isNaN(Date.parse(event.reviewedAt)) &&
+          typeof event.note === "string" && event.note.length <= 500 && event.verified === false
+        ).slice(-MAX_REVIEW_EVENTS) : [];
+        clean[key] = { ...item, history };
       });
       return clean;
     } catch (_) {
@@ -268,13 +275,18 @@
     const target = storage || (typeof localStorage !== "undefined" ? localStorage : null);
     if (!target) throw new Error("Review decision storage is unavailable in this browser.");
     const key = reviewItemKey(item);
-    const entry = {
+    const decisions = readReviewDecisions(target);
+    const previous = decisions[key] || null;
+    const timestamp = validTimestamp(reviewedAt || new Date().toISOString(), "Review date");
+    const event = {
+      previousDecision: previous ? previous.decision : null,
       decision: x.decision,
       note,
-      reviewedAt: validTimestamp(reviewedAt || new Date().toISOString(), "Review date"),
+      reviewedAt: timestamp,
       verified: false
     };
-    const decisions = readReviewDecisions(target);
+    const history = (previous && Array.isArray(previous.history) ? previous.history : []).concat(event).slice(-MAX_REVIEW_EVENTS);
+    const entry = { decision: x.decision, note, reviewedAt: timestamp, history, verified: false };
     decisions[key] = entry;
     target.setItem(REVIEW_STORAGE_KEY, JSON.stringify(decisions));
     return { key, ...entry };
