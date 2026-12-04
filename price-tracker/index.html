@@ -113,7 +113,7 @@ async function syncCloudQuotes(){
 async function persistQuotes(rows){
  save(rows);
  if(cloudEnabled&&cloudAdapter){
-  try{await cloudAdapter.upsert(rows);return true;}
+  try{await syncCloudQuotes();return true;}
   catch(error){cloudStatus("Cloud sync failed: "+error.message+" Your local quote is still saved.");return false;}
  }
  return false;
