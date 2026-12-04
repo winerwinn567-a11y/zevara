@@ -84,3 +84,11 @@ test("scheduled source change cards include the official source link and review 
  assert.match(page,/previousExcerpt/);
  assert.match(page,/currentExcerpt/);
 });
+
+
+test("Trust Center surfaces recovered official sources without treating recovery as verification",()=>{
+ assert.match(page,/monitorReport\.recoveries/);
+ assert.match(page,/Source retrieval recovered/);
+ assert.match(page,/recoveredAt/);
+ assert.match(page,/not evidence that the vendor claim is verified/i);
+});
