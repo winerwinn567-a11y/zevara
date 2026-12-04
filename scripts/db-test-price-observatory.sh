@@ -41,9 +41,12 @@ check() { # label command...: pass when the command exits 0
   local label=$1; shift; local out
   if out=$("$@" 2>&1); then echo "ok - $label"; else echo "FAIL - $label"; printf '%s\n' "$out" | tail -6 | sed 's/^/    /'; fail=1; fi
 }
-expect_fail() { # label command...: pass when the command exits nonzero
-  local label=$1; shift
-  if "$@" >/dev/null 2>&1; then echo "FAIL - $label (command unexpectedly succeeded)"; fail=1; else echo "ok - $label"; fi
+expect_fail() { # label needle command...: pass only when the command fails AND its output names the expected reason
+  local label=$1 needle=$2; shift 2; local out
+  out=$("$@" 2>&1); rc=$?
+  if [ $rc -eq 0 ]; then echo "FAIL - $label (command unexpectedly succeeded)"; fail=1
+  elif printf '%s' "$out" | grep -q -- "$needle"; then echo "ok - $label"
+  else echo "FAIL - $label (failed, but not for the expected reason: $needle)"; printf '%s\n' "$out" | tail -4 | sed 's/^/    /'; fail=1; fi
 }
 fresh() { # db: drop, create, stub Supabase objects, apply every prior migration
   local db=$1
@@ -87,7 +90,7 @@ insert into public.price_observatory_quotes (user_id,vendor,product,plan,compari
 values ('00000000-0000-0000-0000-00000000000c','V','P','L','G','US','USD',9000000001,'monthly',1,'per-seat','2026-12-01','https://example.com/x','k');
 SQL
 then
-  expect_fail "migration refuses to apply over out-of-range rows" run "$pre" -f "$NEW"
+  expect_fail "migration refuses to apply over out-of-range rows" "exceed 9000000000" run "$pre" -f "$NEW"
   policy=$(run "$pre" -t -A -c "select count(*) from pg_policies where policyname='Users can delete their own price quotes'" 2>/dev/null)
   if [ "$policy" = "1" ]; then echo "ok - refused run left the DELETE policy untouched"; else echo "FAIL - refused run changed state"; fail=1; fi
 else echo "FAIL - setup of precheck database"; fail=1; fi
