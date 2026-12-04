@@ -1,0 +1,79 @@
+name: Truth Observatory scheduled source monitor
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: truth-observatory-source-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor-official-pricing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out Main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Restore last successful source baselines
+        shell: bash
+        run: |
+          mkdir -p .truth-observatory
+          if git ls-remote --exit-code --heads origin truth-observatory-state >/dev/null 2>&1; then
+            git fetch origin truth-observatory-state
+            git show origin/truth-observatory-state:.truth-observatory/source-monitor-state.json > .truth-observatory/source-monitor-state.json
+          else
+            printf '{"schemaVersion":1,"sources":{}}\n' > .truth-observatory/source-monitor-state.json
+          fi
+
+      - name: Fetch and compare official pricing references
+        id: monitor
+        run: node scripts/truth-observatory-monitor.cjs
+
+      - name: Preserve state and publish only on detected changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          mkdir -p /tmp/truth-observatory
+          cp .truth-observatory/source-monitor-state.json /tmp/truth-observatory/source-monitor-state.json
+          cp .truth-observatory/last-run.md /tmp/truth-observatory/last-run.md
+          cp features/truth-observatory-monitor.json /tmp/truth-observatory/report.json
+
+          git switch --orphan truth-observatory-state
+          git rm -rf . >/dev/null 2>&1 || true
+          mkdir -p .truth-observatory
+          cp /tmp/truth-observatory/source-monitor-state.json .truth-observatory/source-monitor-state.json
+          git add .truth-observatory/source-monitor-state.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "chore(truth-observatory): update source baselines"
+          git push --force origin HEAD:truth-observatory-state
+
+          git switch main
+          if [ "${{ steps.monitor.outputs.changed }}" = "true" ]; then
+            cp /tmp/truth-observatory/report.json features/truth-observatory-monitor.json
+            git add features/truth-observatory-monitor.json
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "chore(truth-observatory): publish detected source changes"
+            git push origin main
+            gh issue create \
+              --title "Truth Observatory: official pricing source changes detected" \
+              --body-file /tmp/truth-observatory/last-run.md
+          fi
+
+      - name: Add monitoring summary
+        if: always()
+        run: |
+          echo "Scheduled official-pricing source monitoring finished. Review any reported failures or change alerts above." >> "$GITHUB_STEP_SUMMARY"
