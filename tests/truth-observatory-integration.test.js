@@ -54,8 +54,10 @@ test("Trust Center script tags are separated by real newlines, not literal escap
 test("Trust Center exposes persistent human review and reopen actions",()=>{
  assert.match(page,/observatory\.readReviewDecisions\(\)/);
  assert.match(page,/observatory\.recordReviewDecision/);
- assert.match(page,/data-review-action/);
- assert.match(page,/Mark reviewed/);
- assert.match(page,/Reopen review/);
+ assert.match(page,/data-review-save/);
+ assert.match(page,/class="review-decision"/);
+ assert.match(page,/needs-correction/);
+ assert.match(page,/source-unavailable/);
+ assert.match(page,/Save review outcome/);
  assert.match(page,/not proof that the claim is true/i);
 });
