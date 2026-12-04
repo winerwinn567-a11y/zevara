@@ -21,6 +21,8 @@ test("Price Observatory page scripts are ordered and syntactically valid", () =>
 
 test("cloud UI requires sign-in and explicit consent while preserving local fallback", () => {
   const html = fs.readFileSync(pagePath, "utf8");
+  const ids = [...html.matchAll(/\\bid="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(new Set(ids).size, ids.length, "page element IDs must be unique");
   assert.match(html, /id="po-cloud-email"/);
   assert.match(html, /signInWithOtp/);
   assert.match(html, /id="po-cloud-enable" type="checkbox" disabled/);
