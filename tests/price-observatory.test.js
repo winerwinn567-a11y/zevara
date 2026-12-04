@@ -50,7 +50,7 @@ test("compares only quotes with matching country, currency, comparison group, se
     {...base, vendor:"Different seats", seats:10, amount:240},
     {...base, vendor:"Different basis", pricingBasis:"per-seat", amount:20}
   ];
-  const result = P.compareQuotes(quotes, "small-business-crm|US|USD|5|account-total");
+  const result = P.compareQuotes(quotes, JSON.stringify(["small-business-crm","US","USD",5,"account-total"]));
   assert.equal(result.comparable.length, 2);
   assert.deepEqual(result.comparable.map(q=>q.vendor), ["Acme","Beta"]);
   assert.equal(result.comparable[0].monthlyTotal, 10);
@@ -97,7 +97,18 @@ test("requires an explicit comparison-group choice when saved quotes span multip
  assert.equal(pending.ambiguous,true);
  assert.equal(pending.comparable.length,0);
  assert.equal(pending.availableGroups.length,2);
- const selected=P.compareQuotes(quotes,"project-management|US|USD|5|account-total");
+ const selected=P.compareQuotes(quotes,JSON.stringify(["project-management","US","USD",5,"account-total"]));
  assert.equal(selected.ambiguous,false);
  assert.deepEqual(selected.comparable.map(q=>q.vendor),["Beta","Gamma"]);
+});
+
+test("canonical quote and comparison keys do not collide when user text contains delimiters",()=>{
+ const a=P.normalizeQuote({...base,vendor:"A|B",product:"C"});
+ const b=P.normalizeQuote({...base,vendor:"A",product:"B|C"});
+ assert.notEqual(a.id,b.id);
+ const left={...base,comparisonGroup:"crm|US"};
+ const right={...base,comparisonGroup:"crm",country:"US"};
+ const result=P.compareQuotes([left,right]);
+ assert.equal(result.ambiguous,true);
+ assert.equal(result.availableGroups.length,2);
 });
