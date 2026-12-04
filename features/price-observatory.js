@@ -71,9 +71,13 @@
     if (x.amount === "" || x.amount == null || !Number.isFinite(amount) || amount < 0) {
       throw new Error("Quote amount must be a non-negative number.");
     }
-    if (amount > 999999999999.99) throw new Error("Quote amount exceeds the maximum supported value.");
-    if (Math.abs(amount * 100 - Math.round(amount * 100)) > 1e-7) {
-      throw new Error("Quote amount must use no more than two decimal places.");
+    const scaledAmount = amount * 1000000;
+    const roundedScaledAmount = Math.round(scaledAmount);
+    if (amount > 9007199254.74099 || !Number.isSafeInteger(roundedScaledAmount)) {
+      throw new Error("Quote amount exceeds the maximum supported value.");
+    }
+    if (Math.abs(scaledAmount - roundedScaledAmount) > 1e-5) {
+      throw new Error("Quote amount must use no more than six decimal places.");
     }
     const seats = Number(x.seats);
     if (!Number.isInteger(seats) || seats < 1 || seats > 100000) throw new Error("Seats must be a positive whole number.");
