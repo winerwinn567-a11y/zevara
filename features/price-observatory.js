@@ -131,7 +131,7 @@
       )
       .sort((a, b) => a.observedAt.localeCompare(b.observedAt) || a.id.localeCompare(b.id));
     let latestChange = null;
-    if (observations.length > 1) {
+    if (observations.length > 1 && observations[observations.length - 2].observedAt !== observations[observations.length - 1].observedAt) {
       const previous = observations[observations.length - 2];
       const latest = observations[observations.length - 1];
       const amountDifference = latest.monthlyTotal - previous.monthlyTotal;
