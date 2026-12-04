@@ -55,12 +55,12 @@ test("page exposes browser-only import, accessible chart controls and exports", 
 });
 
 test("inline browser application script parses without syntax errors", () => {
-  const scripts = [...page.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)];
+  const scripts = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)];
   assert.equal(scripts.length, 1);
   assert.doesNotThrow(() => new vm.Script(scripts[0][1]));
 });
 
 test("Data Studio is reachable from the existing Features hub", () => {
   const hub = fs.readFileSync(path.join(__dirname, "../features/index.html"), "utf8");
-  assert.match(hub, /href="\\/data-visualization\\/">Data Studio/);
+  assert.match(hub, /href="\/data-visualization\/">Data Studio/);
 });
