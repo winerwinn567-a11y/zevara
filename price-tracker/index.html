@@ -16,6 +16,18 @@
 <section class="panel"><h2>Review price history</h2><p class="hint">Choose the same product, plan and currency to calculate a meaningful change.</p><div class="field"><label>Product</label><input id="filterProduct" placeholder="Product name"></div><div class="field"><label>Plan</label><input id="filterPlan" placeholder="Plan name"></div><div class="field"><label>Currency</label><input id="filterCurrency" value="USD" maxlength="3"></div><div class="actions"><button id="review">Review history</button><button class="secondary" id="export">Export CSV</button></div><div id="summary" class="empty">Add records, then review a product and plan.</div></section></div>
 
 <section class="panel" id="po-source-watch"><h2>Official pricing-page watch</h2><p class="hint">Connected to Truth Observatory. It detects page-text changes and retrieval failures—not confirmed price changes.</p><div id="po-watch-status" class="empty">Loading latest source-monitor report…</div><div id="po-watch-changes"></div></section>
+<section class="panel" id="po-cloud-sync">
+<h2>Private cloud sync · optional</h2>
+<p class="hint">Sign in with an email link, then explicitly enable sync to merge this browser's quotes with your private account. Your quotes remain unverified; this does not fetch vendor prices.</p>
+<div class="grid">
+<div class="field"><label for="po-cloud-email">Email address</label><input id="po-cloud-email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+<div class="field"><label>Account</label><div class="actions"><button id="po-cloud-send">Send secure sign-in link</button><button id="po-cloud-signout" class="secondary" hidden>Sign out</button></div></div>
+</div>
+<div class="field"><label><input id="po-cloud-enable" type="checkbox" disabled> I want to enable private cloud sync for this account and merge quotes on this device.</label></div>
+<div class="actions"><button id="po-cloud-sync" class="secondary" disabled>Sync now</button></div>
+<p class="hint" id="po-cloud-status" aria-live="polite">Cloud sync is off. Quotes stay in this browser unless you sign in and opt in.</p>
+</section>
+
 <section class="panel" id="price-observatory">
 <h2>Price Observatory · Compare vendor quotes</h2>
 <p class="hint">Record dated quotes from different vendors. Only like-for-like country, currency, seat count, comparison group and pricing basis are compared. All entries remain local to this browser.</p>
@@ -41,7 +53,7 @@
 
 <section class="panel"><h2>Saved observations</h2><p class="hint">Stored on this device/browser. Export a CSV backup if you want to keep a separate copy.</p><div class="tablewrap"><table><thead><tr><th>Date</th><th>Product</th><th>Plan</th><th>Price</th><th>Source</th><th></th></tr></thead><tbody id="rows"></tbody></table></div><div id="empty" class="empty">No observations saved yet.</div></section>
 </main><footer class="wrap foot">BENITEZH · Evidence-led software decisions</footer>
-<script src="/features/price-tracker.js"></script><script src="/features/price-observatory.js"></script><script>
+<script src="/features/price-tracker.js"></script><script src="/features/price-observatory.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/features/price-observatory-cloud.js"></script><script>
 (function(){
 "use strict";
 const api=window.BENITEZHPriceTracker,storageKey="benitezh.price-observations.v1";
@@ -71,6 +83,103 @@ let storageReadError=null;
 const load=()=>{try{const raw=localStorage.getItem(key);if(raw===null)return[];const v=JSON.parse(raw);if(!Array.isArray(v))throw new Error("Saved quote data is not a valid list.");return v;}catch(error){storageReadError=error;return[]}};
 const save=rows=>{if(storageReadError)throw new Error("Saved data could not be read safely. Export or recover the browser data before making changes.");if(!Array.isArray(rows)||rows.length>1000)throw new Error("Price Observatory can store at most 1000 quotes.");try{localStorage.setItem(key,JSON.stringify(rows));}catch(error){throw new Error("Browser storage could not save these quotes. Free browser storage space or export a backup before trying again.");}};
 const esc=api.escapeHtml;
+const cloudApi=window.BENITEZHPriceCloud;
+const cloudConsentKey="benitezh.price-observatory.cloud-consent.v1";
+const cloudUrl="https://noqdqoqbxakwvymwtbfv.supabase.co";
+const cloudPublishableKey="sb_publishable_Iwqg8IVUVWcF3Bh1xX7LYQ_kehbg3cT";
+let cloudClient=null,cloudAdapter=null,cloudUser=null;
+let cloudEnabled=localStorage.getItem(cloudConsentKey)==="yes";
+function cloudStatus(message){$("po-cloud-status").textContent=message;}
+function updateCloudControls(){
+ $("po-cloud-enable").disabled=!cloudUser;
+ $("po-cloud-enable").checked=Boolean(cloudUser&&cloudEnabled);
+ $("po-cloud-sync").disabled=!(cloudUser&&cloudEnabled);
+ $("po-cloud-signout").hidden=!cloudUser;
+}
+async function syncCloudQuotes(){
+ if(!cloudAdapter||!cloudUser||!cloudEnabled)throw new Error("Sign in and explicitly enable cloud sync first.");
+ if(storageReadError)throw new Error("Local quote data cannot be read safely; recover it before syncing.");
+ cloudStatus("Syncing private quotes…");
+ const remote=await cloudAdapter.list();
+ const merged=api.mergeQuotes(load(),remote);
+ await cloudAdapter.upsert(merged);
+ save(merged);
+ render();
+ cloudStatus("Sync complete: "+merged.length+" quote(s) are available in this account. Quotes remain unverified.");
+}
+async function persistQuotes(rows){
+ save(rows);
+ if(cloudEnabled&&cloudAdapter){
+  try{await cloudAdapter.upsert(rows);}
+  catch(error){throw new Error("Saved on this device, but cloud sync failed: "+error.message);}
+ }
+}
+function applyCloudSession(session){
+ cloudUser=session&&session.user?session.user:null;
+ cloudAdapter=cloudUser?cloudApi.createAdapter(cloudClient,cloudUser.id,api.normalizeQuote):null;
+ updateCloudControls();
+ if(cloudUser){
+  cloudStatus("Signed in as "+cloudUser.email+". Cloud sync "+(cloudEnabled?"is enabled.":"is off until you opt in."));
+  if(cloudEnabled)Promise.resolve().then(()=>syncCloudQuotes()).catch(error=>cloudStatus("Cloud sync failed: "+error.message+" Local data has not been discarded."));
+ }else{
+  cloudEnabled=false;
+  localStorage.removeItem(cloudConsentKey);
+  cloudStatus("Signed out. Your cloud records remain private in your account; this browser is local-only.");
+ }
+}
+function initCloudSync(){
+ if(!cloudApi||!window.supabase||typeof window.supabase.createClient!=="function"){
+  cloudStatus("Cloud sign-in library could not load. Local quote features remain available.");
+  return;
+ }
+ cloudClient=window.supabase.createClient(cloudUrl,cloudPublishableKey,{
+  auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
+ });
+ cloudClient.auth.getSession().then(({data,error})=>{
+  if(error)throw error;
+  applyCloudSession(data.session);
+ }).catch(error=>cloudStatus("Could not read sign-in session: "+error.message));
+ cloudClient.auth.onAuthStateChange((_event,session)=>applyCloudSession(session));
+ $("po-cloud-send").addEventListener("click",async()=>{
+  const email=$("po-cloud-email").value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+   cloudStatus("Enter a valid email address first.");return;
+  }
+  $("po-cloud-send").disabled=true;
+  cloudStatus("Sending a one-time sign-in link…");
+  try{
+   const {error}=await cloudClient.auth.signInWithOtp({
+    email,
+    options:{emailRedirectTo:window.location.origin+window.location.pathname}
+   });
+   if(error)throw error;
+   cloudStatus("Sign-in link sent. Open the email on this device and return to this page. If the link is rejected, the site URL must be added to Supabase Auth redirect URLs.");
+  }catch(error){cloudStatus("Could not send sign-in link: "+error.message);}
+  finally{$("po-cloud-send").disabled=false;}
+ });
+ $("po-cloud-signout").addEventListener("click",async()=>{
+  try{const {error}=await cloudClient.auth.signOut();if(error)throw error;}
+  catch(error){cloudStatus("Sign out failed: "+error.message);}
+ });
+ $("po-cloud-enable").addEventListener("change",async event=>{
+  if(!cloudUser||!cloudAdapter){event.target.checked=false;cloudStatus("Sign in before enabling cloud sync.");return;}
+  if(!event.target.checked){
+   cloudEnabled=false;localStorage.removeItem(cloudConsentKey);
+   updateCloudControls();cloudStatus("Cloud sync disabled. Existing cloud records are not deleted.");return;
+  }
+  if(!window.confirm("Enable private cloud sync for this account? Quotes from this browser will be merged and uploaded to your account.")){
+   event.target.checked=false;return;
+  }
+  cloudEnabled=true;localStorage.setItem(cloudConsentKey,"yes");updateCloudControls();
+  try{await syncCloudQuotes();}
+  catch(error){cloudStatus("Sync could not finish: "+error.message+" Local quotes remain in this browser.");}
+ });
+ $("po-cloud-sync").addEventListener("click",async()=>{
+  try{await syncCloudQuotes();}
+  catch(error){cloudStatus("Sync failed: "+error.message+" Local quotes remain available.");}
+ });
+ updateCloudControls();
+}
 $("po-date").value=new Date().toISOString().slice(0,10);
 function render(){
  const rows=load();
@@ -80,17 +189,17 @@ function render(){
  if(!rows.length){$("po-results").textContent="No quotes recorded yet.";return;}
  $("po-results").innerHTML="<p>"+rows.length+" saved quote(s). Use the comparison-group selector when more than one commercial group is saved, or view one vendor plan's dated history.</p><ul>"+rows.slice(-12).reverse().map(q=>"<li><b>"+esc(q.vendor)+"</b> · "+esc(q.plan)+" · "+esc(q.country)+" · "+esc(q.currency)+" "+Number(q.amount).toFixed(2)+" / "+esc(q.billingPeriod)+" · "+esc(q.observedAt)+" · "+(q.sourceHostMatchesOfficial?"host matches supplied vendor host":"source host not matched")+"</li>").join("")+"</ul><p class='hint'>A matching host is a consistency check only, not proof of ownership or authenticity.</p>";
 }
-$("po-save").addEventListener("click",()=>{
+$("po-save").addEventListener("click",async()=>{
  try{
  const q=api.normalizeQuote({vendor:$("po-vendor").value,product:$("po-product").value,plan:$("po-plan").value,comparisonGroup:$("po-group").value,country:$("po-country").value,currency:$("po-currency").value,amount:$("po-amount").value,billingPeriod:$("po-period").value,seats:Number($("po-seats").value),pricingBasis:$("po-basis").value,observedAt:$("po-date").value,sourceUrl:$("po-source").value,officialHost:$("po-host").value});
- const existing=load(),rows=api.mergeQuotes(existing,[q]);if(rows.length===existing.length)throw new Error("This quote already exists.");save(rows);$("po-message").textContent="Quote saved locally as unverified evidence.";render();
+ const existing=load(),rows=api.mergeQuotes(existing,[q]);if(rows.length===existing.length)throw new Error("This quote already exists.");await persistQuotes(rows);$("po-message").textContent=cloudEnabled?"Quote saved locally and synced to your private account as unverified evidence.":"Quote saved locally as unverified evidence.";render();
  }catch(e){$("po-message").textContent=e.message;}
 });
-$("po-delete").addEventListener("click",()=>{
+$("po-delete").addEventListener("click",async()=>{
  const selected=$("po-history-select").value,rows=load();
  if(selected===""||!rows[Number(selected)]){$("po-message").textContent="Choose a saved quote to delete.";return;}
  if(!window.confirm("Delete this saved quote from this browser? Export a backup first if you may need it later."))return;
- try{rows.splice(Number(selected),1);save(rows);render();$("po-message").textContent="Selected quote deleted from this browser.";}catch(error){$("po-message").textContent=error.message;}
+ try{if(cloudEnabled&&cloudAdapter)await cloudAdapter.remove(rows[Number(selected)]);rows.splice(Number(selected),1);save(rows);render();$("po-message").textContent=cloudEnabled?"Selected quote deleted from this browser and your private account.":"Selected quote deleted from this browser.";}catch(error){$("po-message").textContent=error.message;}
 });
 $("po-history").addEventListener("click",()=>{
  if(storageReadError){$("po-message").textContent="Saved quote data could not be read; history is unavailable until it is recovered.";return;}
@@ -121,7 +230,7 @@ $("po-import-file").addEventListener("change",async event=>{
  try{
   const incoming=api.importBackup(JSON.parse(await file.text()));
   const existing=load(),merged=api.mergeQuotes(existing,incoming);
-  save(merged);render();
+  await persistQuotes(merged);render();
   $("po-message").textContent=(merged.length-existing.length)+" new quote(s) imported. All remain unverified.";
  }catch(e){$("po-message").textContent="Import failed: "+e.message;}
  finally{event.target.value="";}
@@ -135,6 +244,7 @@ $("po-compare").addEventListener("click",()=>{
  }catch(e){$("po-message").textContent=e.message;}
 });
 render();
+initCloudSync();
 if(storageReadError)$("po-message").textContent="Saved quote data could not be read. No data has been overwritten; avoid saving until the browser data is recovered.";
 const watchStatus=$("po-watch-status"),watchChanges=$("po-watch-changes");
 const safeLink=url=>{try{const u=new URL(url,location.origin);return u.protocol==="https:"?u.href:"#"}catch(_){return "#"}};
