@@ -162,15 +162,24 @@ async function monitorSources(options) {
     sources, changes, failures, newSources,
     summary: { attempted: sources.length + failures.length, monitored: sources.length, changed: changes.length, failed: failures.length, newlyTracked: newSources.length, verified: 0 }
   };
-  return { state, report };
+  const published = opts.publishedReport || {};
+  const previousKinds = JSON.stringify(published.monitor && published.monitor.sourceKinds || []);
+  const currentKinds = JSON.stringify(report.monitor.sourceKinds);
+  const coverageChanged = Number(published.summary && published.summary.attempted || 0) !== report.summary.attempted ||
+    previousKinds !== currentKinds;
+  report.coverageChanged = coverageChanged;
+  report.publish = Boolean(changes.length || newSources.length || coverageChanged);
+  return { state, report, publish: report.publish };
 }
 
 async function main() {
   const root = path.resolve(__dirname, "..");
   const catalog = JSON.parse(await fs.readFile(path.join(root, "features/catalog.json"), "utf8"));
   let state = { schemaVersion: 1, sources: {} };
+  let publishedReport = {};
   try { state = JSON.parse(await fs.readFile(path.join(root, ".truth-observatory/source-monitor-state.json"), "utf8")); } catch (_) {}
-  const { state: nextState, report } = await monitorSources({ catalog, state });
+  try { publishedReport = JSON.parse(await fs.readFile(path.join(root, "features/truth-observatory-monitor.json"), "utf8")); } catch (_) {}
+  const { state: nextState, report } = await monitorSources({ catalog, state, publishedReport });
   const directory = path.join(root, ".truth-observatory");
   await fs.mkdir(directory, { recursive: true });
   await fs.writeFile(path.join(directory, "source-monitor-state.json"), JSON.stringify(nextState, null, 2) + "\n");
@@ -204,7 +213,7 @@ async function main() {
   if (process.env.GITHUB_STEP_SUMMARY) await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, issueLines.join("\n") + "\n");
   if (process.env.GITHUB_OUTPUT) {
     await fs.appendFile(process.env.GITHUB_OUTPUT, "changed=" + (report.changes.length ? "true" : "false") + "\n");
-    await fs.appendFile(process.env.GITHUB_OUTPUT, "publish=" + (report.changes.length || report.newSources.length ? "true" : "false") + "\n");
+    await fs.appendFile(process.env.GITHUB_OUTPUT, "publish=" + (report.publish ? "true" : "false") + "\n");
   }
   process.stdout.write(JSON.stringify(report.summary) + "\n");
 }
