@@ -249,7 +249,7 @@
       const clean = {};
       Object.keys(parsed).forEach(key => {
         const item = parsed[key];
-        if (!/^[0-9a-f]{8}$/i.test(key) || !item || !["open", "reviewed"].includes(item.decision) ||
+        if (!/^[0-9a-f]{8}$/i.test(key) || !item || !["open", "reviewed", "needs-correction", "source-unavailable"].includes(item.decision) ||
             typeof item.reviewedAt !== "string" || Number.isNaN(Date.parse(item.reviewedAt)) ||
             typeof item.note !== "string" || item.note.length > 500 || item.verified !== false) return;
         clean[key] = item;
@@ -262,7 +262,7 @@
 
   function recordReviewDecision(item, input, storage, reviewedAt) {
     const x = input || {};
-    if (!["open", "reviewed"].includes(x.decision)) throw new Error("Review decision must be open or reviewed.");
+    if (!["open", "reviewed", "needs-correction", "source-unavailable"].includes(x.decision)) throw new Error("Review decision must be open, reviewed, needs-correction, or source-unavailable.");
     const note = String(x.note || "").trim();
     if (note.length > 500) throw new Error("Review note must be 500 characters or fewer.");
     const target = storage || (typeof localStorage !== "undefined" ? localStorage : null);
