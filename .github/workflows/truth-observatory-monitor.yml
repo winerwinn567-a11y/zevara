@@ -22,7 +22,8 @@ concurrency:
 jobs:
   monitor-official-pricing:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    # Allow slow vendor pages and bounded redirect retries across the 30-source batch.
+    timeout-minutes: 20
     steps:
       - name: Check out Main
         uses: actions/checkout@v4
