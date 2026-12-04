@@ -159,3 +159,21 @@ test("publishes a new monitor report when coverage changes, but not on unchanged
  });
  assert.equal(next.publish,false);
 });
+
+
+test("records source recovery after a prior fetch failure without changing verification", async () => {
+ const url="https://vendor.example/pricing";
+ const previous={vendor:"Vendor",slug:"vendor",url,sha256:"known-hash",checkedAt:"2026-12-03T09:00:00.000Z",excerpt:"Baseline",lastAttemptAt:"2026-12-03T10:00:00.000Z",lastError:"Source returned HTTP 503.",verified:false};
+ const result=await monitorSources({
+  catalog:[{name:"Vendor",slug:"vendor",sources:[{kind:"official_pricing_reference",url}]}],
+  state:{schemaVersion:1,sources:{[url]:previous}},
+  now:"2026-12-04T09:00:00.000Z",
+  fetchImpl:async()=>new Response("<p>Baseline</p>",{status:200,headers:{"content-type":"text/html"}})
+ });
+ assert.equal(result.report.recoveries.length,1);
+ assert.equal(result.report.recoveries[0].vendor,"Vendor");
+ assert.equal(result.report.recoveries[0].previousError,"Source returned HTTP 503.");
+ assert.equal(result.report.summary.recovered,1);
+ assert.equal(result.state.sources[url].lastError,undefined);
+ assert.equal(result.state.sources[url].verified,false);
+});
