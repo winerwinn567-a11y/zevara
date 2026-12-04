@@ -100,3 +100,10 @@ test("Trust Center displays persistent monitor event history without implying ve
  assert.match(page,/Showing up to 100 of the latest 500 retained events/);
  assert.match(page,/none verifies a vendor claim/i);
 });
+
+
+test("persistent event history container is mounted inside the Trust Center review panel",()=>{
+ assert.match(page,/<div class="event-history" id="monitor-history"/);
+ assert.match(page,/\.event-history\s*\{/);
+ assert.match(page,/renderMonitorHistory\(\)/);
+});
