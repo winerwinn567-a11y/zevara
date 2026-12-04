@@ -142,3 +142,20 @@ test("does not flag already baselined sources as newly tracked on unchanged runs
  assert.equal(first.report.newSources.length,0);
  assert.equal(first.report.summary.newlyTracked,0);
 });
+
+
+test("publishes a new monitor report when coverage changes, but not on unchanged runs", async () => {
+ const url="https://vendor.example/pricing";
+ const catalog=[{name:"Vendor",slug:"vendor",sources:[{kind:"official_pricing_reference",url}]}];
+ const first=await monitorSources({
+  catalog,state:{schemaVersion:1,sources:{}},now:"2026-12-04T09:00:00.000Z",
+  publishedReport:{schemaVersion:1,summary:{attempted:0},monitor:{sourceKinds:[]}},
+  fetchImpl:async()=>new Response("<p>Stable</p>",{status:200,headers:{"content-type":"text/html"}})
+ });
+ assert.equal(first.publish,true);
+ const next=await monitorSources({
+  catalog,state:first.state,now:"2026-12-05T09:00:00.000Z",publishedReport:first.report,
+  fetchImpl:async()=>new Response("<p>Stable</p>",{status:200,headers:{"content-type":"text/html"}})
+ });
+ assert.equal(next.publish,false);
+});
