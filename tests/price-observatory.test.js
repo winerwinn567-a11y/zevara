@@ -112,3 +112,11 @@ test("canonical quote and comparison keys do not collide when user text contains
  assert.equal(result.ambiguous,true);
  assert.equal(result.availableGroups.length,2);
 });
+
+test("accepts only a hostname or a clean HTTPS origin for the optional official host",()=>{
+ assert.equal(P.normalizeQuote({...base,officialHost:"www.acme.example"}).officialHost,"acme.example");
+ assert.equal(P.normalizeQuote({...base,officialHost:"https://www.acme.example/"}).officialHost,"acme.example");
+ assert.throws(()=>P.normalizeQuote({...base,officialHost:"https://acme.example/pricing"}),/hostname only/i);
+ assert.throws(()=>P.normalizeQuote({...base,officialHost:"https://user@acme.example"}),/hostname only/i);
+ assert.throws(()=>P.normalizeQuote({...base,officialHost:"acme.example:8443"}),/hostname only/i);
+});
