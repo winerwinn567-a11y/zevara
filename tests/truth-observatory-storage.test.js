@@ -40,3 +40,13 @@ test("rejects snapshots with invalid URL or timestamps before storing",()=>{
  assert.throws(()=>O.recordSnapshot({url:"http://vendor.example",content:"x"},storage),/HTTPS/);
  assert.equal(O.readSnapshotHistory(storage).length,0);
 });
+
+test("caps browser-local history at the latest 100 snapshots",()=>{
+ const storage=memoryStorage();
+ for(let i=0;i<105;i++){
+  O.recordSnapshot({url:"https://vendor.example/pricing",content:"Plan "+i,capturedAt:new Date(Date.UTC(2026,0,1,0,0,i)).toISOString()},storage);
+ }
+ const history=O.readSnapshotHistory(storage);
+ assert.equal(history.length,100);
+ assert.equal(history.at(-1).fingerprint,O.fingerprintContent("Plan 104"));
+});
