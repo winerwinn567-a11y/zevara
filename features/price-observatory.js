@@ -114,6 +114,40 @@
     };
   }
 
+  function getPriceHistory(rows, reference) {
+    const target = normalizeQuote(reference);
+    const observations = (Array.isArray(rows) ? rows : [])
+      .map(normalizeQuote)
+      .filter(q =>
+        q.vendor.toLowerCase() === target.vendor.toLowerCase() &&
+        q.product.toLowerCase() === target.product.toLowerCase() &&
+        q.plan.toLowerCase() === target.plan.toLowerCase() &&
+        q.comparisonGroup.toLowerCase() === target.comparisonGroup.toLowerCase() &&
+        q.country === target.country &&
+        q.currency === target.currency &&
+        q.seats === target.seats &&
+        q.pricingBasis === target.pricingBasis
+      )
+      .sort((a, b) => a.observedAt.localeCompare(b.observedAt) || a.id.localeCompare(b.id));
+    let latestChange = null;
+    if (observations.length > 1) {
+      const previous = observations[observations.length - 2];
+      const latest = observations[observations.length - 1];
+      const amountDifference = latest.monthlyTotal - previous.monthlyTotal;
+      latestChange = {
+        from: previous.observedAt,
+        to: latest.observedAt,
+        previousMonthlyTotal: previous.monthlyTotal,
+        latestMonthlyTotal: latest.monthlyTotal,
+        amountDifference,
+        percentChange: previous.monthlyTotal === 0 ? null : (amountDifference / previous.monthlyTotal) * 100,
+        currency: latest.currency,
+        verified: false
+      };
+    }
+    return { observations, latestChange, verified: false };
+  }
+
   function exportBackup(rows, exportedAt = new Date().toISOString()) {
     if (!Array.isArray(rows) || rows.length > 1000) throw new Error("Backup can contain at most 1000 quotes.");
     const quotes = rows.map(normalizeQuote);
@@ -134,7 +168,7 @@
     return [...unique.values()];
   }
 
-  const api = { normalizeQuote, compareQuotes, exportBackup, importBackup };
+  const api = { normalizeQuote, compareQuotes, getPriceHistory, exportBackup, importBackup };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (root) root.BENITEZHPriceObservatory = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
