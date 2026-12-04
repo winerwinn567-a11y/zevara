@@ -31,3 +31,9 @@ test("returns no price-change claim when only one matching observation exists",(
  assert.equal(history.observations.length,1);
  assert.equal(history.latestChange,null);
 });
+
+test("does not infer chronological movement from two prices recorded on the same date",()=>{
+ const history=P.getPriceHistory([{...quote,amount:20,observedAt:"2026-12-02"},{...quote,amount:30,observedAt:"2026-12-02",sourceUrl:"https://acme.example/other"}],quote);
+ assert.equal(history.observations.length,2);
+ assert.equal(history.latestChange,null);
+});
