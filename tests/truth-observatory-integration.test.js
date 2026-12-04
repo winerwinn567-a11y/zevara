@@ -61,3 +61,10 @@ test("Trust Center exposes persistent human review and reopen actions",()=>{
  assert.match(page,/Save review outcome/);
  assert.match(page,/not proof that the claim is true/i);
 });
+
+
+test("Trust Center exposes the timestamp and bounded local audit-trail count",()=>{
+ assert.match(page,/decision\.history/);
+ assert.match(page,/Last updated:/);
+ assert.match(page,/local audit event/);
+});
