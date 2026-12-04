@@ -34,7 +34,7 @@
 <div class="field"><label>Official vendor host (optional)</label><input id="po-host" placeholder="e.g. vendor.com"></div>
 <div class="field full"><label>Source URL</label><input id="po-source" type="url" placeholder="https://vendor.com/pricing"></div>
 </div>
-<div class="actions"><button id="po-save">Save quote</button><button class="secondary" id="po-compare">Compare saved quotes</button><button class="secondary" id="po-export">Export backup</button><button class="secondary" id="po-import">Import backup</button><select id="po-history-select" aria-label="Choose a vendor quote for price history"><option value="">Choose quote history</option></select><button class="secondary" id="po-history">View price history</button><input id="po-import-file" type="file" accept="application/json,.json" hidden></div>
+<div class="actions"><button id="po-save">Save quote</button><button class="secondary" id="po-compare">Compare saved quotes</button><button class="secondary" id="po-export">Export backup</button><button class="secondary" id="po-import">Import backup</button><select id="po-history-select" aria-label="Choose a vendor quote for price history"><option value="">Choose quote history</option></select><button class="secondary" id="po-history">View price history</button><button class="secondary" id="po-delete">Delete selected quote</button><input id="po-import-file" type="file" accept="application/json,.json" hidden></div>
 <p class="hint" id="po-message" aria-live="polite"></p>
 <div id="po-results" class="empty">No quotes recorded in this browser yet.</div>
 </section>
@@ -82,6 +82,12 @@ $("po-save").addEventListener("click",()=>{
  const q=api.normalizeQuote({vendor:$("po-vendor").value,product:$("po-product").value,plan:$("po-plan").value,comparisonGroup:$("po-group").value,country:$("po-country").value,currency:$("po-currency").value,amount:$("po-amount").value,billingPeriod:$("po-period").value,seats:Number($("po-seats").value),pricingBasis:$("po-basis").value,observedAt:$("po-date").value,sourceUrl:$("po-source").value,officialHost:$("po-host").value});
  const existing=load(),rows=api.mergeQuotes(existing,[q]);if(rows.length===existing.length)throw new Error("This quote already exists.");save(rows);$("po-message").textContent="Quote saved locally as unverified evidence.";render();
  }catch(e){$("po-message").textContent=e.message;}
+});
+$("po-delete").addEventListener("click",()=>{
+ const selected=$("po-history-select").value,rows=load();
+ if(selected===""||!rows[Number(selected)]){$("po-message").textContent="Choose a saved quote to delete.";return;}
+ if(!window.confirm("Delete this saved quote from this browser? Export a backup first if you may need it later."))return;
+ rows.splice(Number(selected),1);save(rows);render();$("po-message").textContent="Selected quote deleted from this browser.";
 });
 $("po-history").addEventListener("click",()=>{
  const index=Number($("po-history-select").value),rows=load();
