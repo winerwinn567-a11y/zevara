@@ -39,15 +39,15 @@ test("routes changed browser snapshots into the human evidence review queue",()=
 });
 
 test("Trust Center inline JavaScript parses without syntax errors",()=>{
- const scripts=[...page.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)]
+ const scripts=[...page.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
   .map(match=>match[1]).filter(source=>source.trim());
  assert.ok(scripts.length>0);
  scripts.forEach((source,index)=>assert.doesNotThrow(()=>new vm.Script(source,{filename:"trust-center-inline-"+index+".js"})));
 });
 
 test("Trust Center script tags are separated by real newlines, not literal escape text",()=>{
- assert.doesNotMatch(page,/<\\/script>\\\\n<script/);
- assert.doesNotMatch(page,/renderSummary\\([^;]+;\\\\n\\s*renderReviewQueue/);
+ assert.doesNotMatch(page,/<\/script>\\n<script/);
+ assert.doesNotMatch(page,/renderSummary\([^;]+;\\n\s*renderReviewQueue/);
 });
 
 
