@@ -5,7 +5,7 @@
   const COLUMNS = [
     "vendor", "product", "plan", "comparison_group", "country", "currency",
     "amount", "billing_period", "seats", "pricing_basis", "observed_at",
-    "source_url", "official_host", "evidence_status"
+    "source_url", "official_host", "evidence_status", "deleted_at"
   ];
 
   function toDatabaseRow(quote, userId) {
@@ -27,7 +27,8 @@
       observed_at: q.observedAt,
       source_url: q.sourceUrl,
       official_host: q.officialHost || "",
-      evidence_status: "user-recorded-unverified"
+      evidence_status: "user-recorded-unverified",
+      deleted_at: null
     };
   }
 
@@ -49,6 +50,7 @@
       sourceUrl: r.source_url,
       officialHost: r.official_host || "",
       evidenceStatus: r.evidence_status,
+      deletedAt: r.deleted_at || null,
       verified: false
     };
   }
@@ -65,7 +67,7 @@
           .eq("user_id", userId)
           .order("observed_at", { ascending: true });
         if (error) throw error;
-        return (data || []).map(row => normalizeQuote(fromDatabaseRow(row)));
+        return (data || []).map(row => ({ ...normalizeQuote(fromDatabaseRow(row)), deletedAt: row.deleted_at || null }));
       },
       async upsert(quotes) {
         if (!Array.isArray(quotes)) throw new Error("Cloud quotes must be an array.");
@@ -78,9 +80,10 @@
       async remove(quote) {
         const normalized = normalizeQuote(quote);
         const { error } = await client.from(TABLE)
-          .delete()
+          .update({ deleted_at: new Date().toISOString() })
           .eq("user_id", userId)
-          .eq("quote_key", normalized.id);
+          .eq("quote_key", normalized.id)
+          .is("deleted_at", null);
         if (error) throw error;
       }
     };
