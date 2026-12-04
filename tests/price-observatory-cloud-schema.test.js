@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 
-const migrationPath = path.join(__dirname, "../supabase/migrations/20261204000100_price_observatory_cloud.sql");
+const migrationPath = path.join(__dirname, "../supabase/migrations/20261204104102_price_observatory_cloud_quotes.sql");
 
 test("cloud quote migration creates owner-scoped records with RLS", () => {
   assert.ok(fs.existsSync(migrationPath), "Price Observatory cloud migration must exist");
