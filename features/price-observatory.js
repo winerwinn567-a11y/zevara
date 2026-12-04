@@ -114,7 +114,25 @@
     };
   }
 
-  const api = { normalizeQuote, compareQuotes };
+  function exportBackup(rows, exportedAt = new Date().toISOString()) {
+    if (!Array.isArray(rows) || rows.length > 1000) throw new Error("Backup can contain at most 1000 quotes.");
+    const quotes = rows.map(normalizeQuote);
+    return { schema: "benitezh-price-observatory", version: 1, exportedAt: validDate(String(exportedAt).slice(0, 10)) === String(exportedAt).slice(0, 10) ? exportedAt : exportedAt, quotes };
+  }
+
+  function importBackup(input) {
+    if (!input || input.schema !== "benitezh-price-observatory") throw new Error("This is not a BENITEZH Price Observatory backup.");
+    if (input.version !== 1) throw new Error("Unsupported Price Observatory backup version.");
+    if (!Array.isArray(input.quotes) || input.quotes.length > 1000) throw new Error("Backup must contain no more than 1000 quotes.");
+    const unique = new Map();
+    input.quotes.forEach(row => {
+      const quote = normalizeQuote(row);
+      if (!unique.has(quote.id)) unique.set(quote.id, quote);
+    });
+    return [...unique.values()];
+  }
+
+  const api = { normalizeQuote, compareQuotes, exportBackup, importBackup };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (root) root.BENITEZHPriceObservatory = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
