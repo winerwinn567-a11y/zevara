@@ -24,7 +24,7 @@ test("selects only unique official pricing references with safe HTTPS URLs", () 
     ] }
   ];
   assert.deepEqual(selectMonitorSources(catalog), [
-    { url: "https://vendor.example/pricing", vendor: "A", slug: "a" }
+    { url: "https://vendor.example/pricing", kind: "official_pricing_reference", vendor: "A", slug: "a" }
   ]);
 });
 
@@ -108,4 +108,19 @@ test("rejects non-HTML responses instead of hashing opaque or binary content", a
   })),
   /Unsupported source content type/
  );
+});
+
+
+test("includes catalogued official pricing page variants but excludes product and candidate pages",()=>{
+ const catalog=[
+  {name:"Reference",slug:"reference",sources:[{kind:"official_pricing_reference",url:"https://a.example/pricing"}]},
+  {name:"US",slug:"us",sources:[{kind:"official_us_pricing_page",url:"https://b.example/us-pricing"}]},
+  {name:"Plans",slug:"plans",sources:[{kind:"official_plans_page",url:"https://c.example/plans"}]},
+  {name:"Product",slug:"product",sources:[{kind:"official_product_page",url:"https://d.example/product"}]},
+  {name:"Candidate",slug:"candidate",sources:[{kind:"official_product_page_candidate",url:"https://e.example/product"}]}
+ ];
+ const sources=selectMonitorSources(catalog);
+ assert.deepEqual(sources.map(source=>source.kind),[
+  "official_pricing_reference","official_us_pricing_page","official_plans_page"
+ ]);
 });
