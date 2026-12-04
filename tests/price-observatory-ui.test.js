@@ -15,3 +15,11 @@ test("Price Observatory surfaces Truth Observatory page changes without calling 
  assert.match(page,/page-text changes—not confirmed price changes/i);
  assert.match(page,/does not identify which changed or certify a price/i);
 });
+
+test("Price Observatory provides JSON backup export and restore with a bounded file size",()=>{
+ assert.match(page,/id="po-export"/);
+ assert.match(page,/id="po-import"/);
+ assert.match(page,/accept="application\/json,\.json"/);
+ assert.match(page,/file\.size>2\*1024\*1024/);
+ assert.match(page,/api\.importBackup/);
+});
