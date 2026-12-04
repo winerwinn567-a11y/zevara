@@ -83,6 +83,9 @@ function renderReviewQueue(records){
  (Array.isArray(monitorReport.failures)?monitorReport.failures:[]).forEach(failure=>{
   alerts.push({code:"source-fetch-failed",severity:"medium",nodeId:failure.slug||failure.url,sourceUrl:failure.url,title:String(failure.vendor||"Official source")+" · Scheduled check failed",detail:"Automated source retrieval failed: "+String(failure.error||"Unknown fetch error")});
  });
+ (Array.isArray(monitorReport.recoveries)?monitorReport.recoveries:[]).forEach(recovery=>{
+  alerts.push({code:"source-recovered",severity:"low",nodeId:recovery.slug||recovery.url,sourceUrl:recovery.url,title:String(recovery.vendor||"Official source")+" · Source retrieval recovered",detail:"The scheduled monitor successfully retrieved this source again on "+new Date(recovery.recoveredAt).toLocaleString()+". Previous retrieval error: "+String(recovery.previousError||"Not recorded")+". This confirms retrieval availability only; it is not evidence that the vendor claim is verified."});
+ });
  const snapshots=observatory.readSnapshotHistory(),byUrl=new Map();
  snapshots.forEach(snapshot=>{if(!byUrl.has(snapshot.url))byUrl.set(snapshot.url,[]);byUrl.get(snapshot.url).push(snapshot);});
  const changes=[];
