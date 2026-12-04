@@ -77,3 +77,10 @@ test("Trust Center loads the scheduled monitor feed and exposes it as human revi
  assert.match(page,/Latest published monitoring report/);
  assert.match(page,/does not interpret the meaning of a change or certify any claim/);
 });
+
+
+test("scheduled source change cards include the official source link and review excerpts",()=>{
+ assert.match(page,/Open source/);
+ assert.match(page,/previousExcerpt/);
+ assert.match(page,/currentExcerpt/);
+});
