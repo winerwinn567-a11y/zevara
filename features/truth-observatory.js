@@ -231,7 +231,56 @@
     return { snapshot, comparison, history: nextHistory };
   }
 
-  const api = { fingerprintContent, createSnapshot, compareSnapshots, buildReviewQueue, readSnapshotHistory, recordSnapshot };
+
+  const REVIEW_STORAGE_KEY = "benitezh.truth-observatory.reviews.v1";
+
+  function reviewItemKey(item) {
+    const x = item || {};
+    return fingerprintContent([x.code || "", x.nodeId || "", x.sourceUrl || "", x.title || ""].join("|"));
+  }
+
+  function readReviewDecisions(storage) {
+    try {
+      const target = storage || (typeof localStorage !== "undefined" ? localStorage : null);
+      if (!target) return {};
+      const raw = target.getItem(REVIEW_STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+      const clean = {};
+      Object.keys(parsed).forEach(key => {
+        const item = parsed[key];
+        if (!/^[0-9a-f]{8}$/i.test(key) || !item || !["open", "reviewed"].includes(item.decision) ||
+            typeof item.reviewedAt !== "string" || Number.isNaN(Date.parse(item.reviewedAt)) ||
+            typeof item.note !== "string" || item.note.length > 500 || item.verified !== false) return;
+        clean[key] = item;
+      });
+      return clean;
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function recordReviewDecision(item, input, storage, reviewedAt) {
+    const x = input || {};
+    if (!["open", "reviewed"].includes(x.decision)) throw new Error("Review decision must be open or reviewed.");
+    const note = String(x.note || "").trim();
+    if (note.length > 500) throw new Error("Review note must be 500 characters or fewer.");
+    const target = storage || (typeof localStorage !== "undefined" ? localStorage : null);
+    if (!target) throw new Error("Review decision storage is unavailable in this browser.");
+    const key = reviewItemKey(item);
+    const entry = {
+      decision: x.decision,
+      note,
+      reviewedAt: validTimestamp(reviewedAt || new Date().toISOString(), "Review date"),
+      verified: false
+    };
+    const decisions = readReviewDecisions(target);
+    decisions[key] = entry;
+    target.setItem(REVIEW_STORAGE_KEY, JSON.stringify(decisions));
+    return { key, ...entry };
+  }
+
+  const api = { fingerprintContent, createSnapshot, compareSnapshots, buildReviewQueue, readSnapshotHistory, recordSnapshot, reviewItemKey, readReviewDecisions, recordReviewDecision };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.BENITEZHTruthObservatory = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
