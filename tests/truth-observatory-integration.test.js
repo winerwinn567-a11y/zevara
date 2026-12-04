@@ -1,0 +1,21 @@
+"use strict";
+const test=require("node:test");
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const path=require("node:path");
+const page=fs.readFileSync(path.join(__dirname,"..","trust-center","index.html"),"utf8");
+
+test("Trust Center loads Truth Observatory and renders a human review queue",()=>{
+ assert.match(page,/features\/truth-observatory\.js/);
+ assert.match(page,/Truth Observatory · Review Queue/);
+ assert.match(page,/renderReviewQueue\(catalog\)/);
+ assert.match(page,/does not automatically fetch websites, interpret price changes, or certify claims/i);
+});
+
+test("Truth Observatory review queue is visibly connected to current catalog records",()=>{
+ assert.match(page,/id="review-total"/);
+ assert.match(page,/id="review-items"/);
+ assert.match(page,/record\.sources/);
+ assert.match(page,/record\.pricingUrl/);
+ assert.match(page,/record\.verificationStatus/);
+});
