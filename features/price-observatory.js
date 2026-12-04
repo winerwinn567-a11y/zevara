@@ -58,7 +58,7 @@
     const sourceHost = parsed.hostname.toLowerCase().replace(/^www\./, "");
     const monthlyTotal = (billingPeriod === "yearly" ? amount / 12 : amount) * (pricingBasis === "per-seat" ? seats : 1);
     return {
-      id: [vendor, product, plan, comparisonGroup, country, currency, billingPeriod, seats, pricingBasis, validDate(x.observedAt), amount, parsed.href].join("|"),
+      id: JSON.stringify([vendor, product, plan, comparisonGroup, country, currency, billingPeriod, seats, pricingBasis, validDate(x.observedAt), amount, parsed.href]),
       vendor, product, plan, comparisonGroup, country, currency, billingPeriod, amount, seats,
       pricingBasis, observedAt: validDate(x.observedAt), sourceUrl: parsed.href,
       sourceHost, officialHost: officialHost || null,
@@ -70,7 +70,7 @@
   }
 
   function comparisonKey(q) {
-    return [q.comparisonGroup.toLowerCase(), q.country, q.currency, q.seats, q.pricingBasis].join("|");
+    return JSON.stringify([q.comparisonGroup.toLowerCase(), q.country, q.currency, q.seats, q.pricingBasis]);
   }
 
   function compareQuotes(rows, selectedGroupKey) {
