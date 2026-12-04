@@ -128,3 +128,13 @@ test("HTML-escapes apostrophes in recorded source URLs before inserting them int
  assert.equal(P.escapeHtml(quote.sourceUrl),"https://acme.example/&#39;%20onmouseover=&#39;alert(1)");
  assert.match(P.escapeHtml("' autofocus onfocus='alert(1)"),/^&#39;.*&#39;$/);
 });
+
+test("rejects quote values that the cloud schema cannot store without precision loss", () => {
+  assert.throws(() => P.normalizeQuote({...base, amount: 12.345}), /two decimal places/i);
+  assert.throws(() => P.normalizeQuote({...base, amount: 1000000000000}), /maximum supported/i);
+  assert.throws(() => P.normalizeQuote({...base, vendor: "V".repeat(161)}), /vendor.*160/i);
+  assert.throws(() => P.normalizeQuote({...base, product: "P".repeat(161)}), /product.*160/i);
+  assert.throws(() => P.normalizeQuote({...base, plan: "P".repeat(161)}), /plan.*160/i);
+  assert.throws(() => P.normalizeQuote({...base, comparisonGroup: "G".repeat(121)}), /comparison group.*120/i);
+  assert.throws(() => P.normalizeQuote({...base, sourceUrl: "https://acme.example/" + "x".repeat(600)}), /source URL.*500/i);
+});
