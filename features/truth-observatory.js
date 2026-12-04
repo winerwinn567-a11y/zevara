@@ -121,6 +121,7 @@
       add({
         code: String(alert.code || "review-needed"),
         nodeId: alert.nodeId || null,
+        sourceUrl: alert.sourceUrl || null,
         title: String(alert.title || "Evidence review needed"),
         detail: String(alert.detail || "")
       });
