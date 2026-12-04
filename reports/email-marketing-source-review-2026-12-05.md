@@ -75,3 +75,29 @@ The old catalog's single numeric `price` and boolean `priceFree` fields are insu
 ## Scope limitation
 
 Only two products were reviewed in this first source pass. No public catalog JSON was changed, no prices were promoted to verified, and no claim is made that the remaining 1,248 records have been checked.
+
+
+## 4. Follow-up source check — 2026-12-05
+
+Official pricing pages were rechecked for the two records above.
+
+### ActiveCampaign — current official references
+- Pricing page: https://www.activecampaign.com/pricing
+- Plan overview (updated August 20, 2026): https://help.activecampaign.com/hc/en-us/articles/14251311251356-Overview-of-ActiveCampaign-plans
+- The pricing page currently uses selectors for channel, email contacts and currency and presents configured prices rather than one universal list price.
+- The Help Center distinguishes Starter, Plus, Professional and Enterprise Email plans, and describes separate WhatsApp plans and optional add-ons. The 14-day trial is a trial, not a permanent free plan.
+- The plan overview documents differences in automation capabilities, segmentation, reporting, support and CRM integrations. Do not flatten plan-specific entitlements into a universal feature list.
+- Disposition: no fixed starting price until target market, currency, contact quantity, plan and billing cadence are recorded.
+
+### Mailchimp — current official references
+- Pricing page: https://mailchimp.com/pricing/marketing/
+- Plan details: https://mailchimp.com/help/about-mailchimp-pricing-plans/
+- The Free plan is currently described as up to 250 contacts and 500 monthly sends (daily limit 250). This conflicts with the legacy catalog bullet “Free up to 500 contacts”.
+- Standard is presented with a 14-day trial and a displayed starting price of $20/month in the retrieved USD pricing view; the page's base selection is 500 contacts and actual pricing changes with contact count. Essentials is displayed starting at $13/month in the USD view. These are plan-specific starting figures, not interchangeable universal prices.
+- The old catalog value 13 could coincide with an Essentials starting figure in this USD view, but the old record has no plan, contact quantity, currency or billing metadata. It must remain unverified and must not be silently reinterpreted.
+- Disposition: separate Free plan from paid-plan trials; store pricing only with explicit plan, USD/market, contact count, billing interval and checked date.
+
+### Evidence boundaries
+- These sources establish vendor-published plan/pricing descriptions only. They do not prove usability, deliverability, comparative value, support quality or customer satisfaction.
+- Editorial pros/cons and ratings still need independent review-platform evidence or hands-on testing.
+- Search-result snapshots are discovery aids; before publishing a price, a reviewer must inspect the live vendor page with a fixed market and pricing configuration and record the actual checked date.
