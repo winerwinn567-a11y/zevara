@@ -71,7 +71,7 @@ function evidenceCount(record){return api.countValidSources(record)}
 function renderMonitorHistory(){
  const root=$("monitor-history");if(!root)return;
  const events=Array.isArray(monitorReport.events)?monitorReport.events.slice(-100).reverse():[];
- const labels={"source-added":"New baseline","source-changed":"Source text changed","source-failed":"Retrieval failed","source-recovered":"Retrieval recovered"};
+ const labels={"baseline-imported":"Existing baseline imported","source-added":"New baseline","source-changed":"Source text changed","source-failed":"Retrieval failed","source-recovered":"Retrieval recovered"};
  root.innerHTML='<h3>Persistent source event history</h3>'+ (events.length
   ? '<ol>'+events.map(event=>'<li><strong>'+esc(labels[event.type]||event.type)+'</strong> · '+esc(event.vendor||"Unknown vendor")+'<p class="category">'+esc(event.detail||"")+'</p><small>'+esc(event.occurredAt||"")+'</small> '+(safeLink("Open source",event.url)||"")+'</li>').join("")+'</ol>'
   : '<p class="category">No monitor events have been recorded yet.</p>')+'<p class="category">Showing up to 100 of the latest 500 retained events. Event records describe source monitoring only; none verifies a vendor claim.</p>';
