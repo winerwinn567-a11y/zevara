@@ -51,3 +51,13 @@ test("decision results show listed source references and the actual reason verif
   assert.match(page, /verificationReasons/);
   assert.match(page, /rel="noopener noreferrer"/);
 });
+
+
+test("AI Decision Engine closes its stylesheet before the document head", () => {
+  const styleOpen = page.indexOf("<style>");
+  const styleClose = page.indexOf("</style>", styleOpen);
+  const headClose = page.indexOf("</head>");
+  assert.ok(styleOpen >= 0, "Missing page stylesheet");
+  assert.ok(styleClose > styleOpen, "Stylesheet must have a closing </style> tag");
+  assert.ok(headClose > styleClose, "Document head must close after the stylesheet");
+});
