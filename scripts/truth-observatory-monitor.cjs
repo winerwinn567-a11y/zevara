@@ -144,7 +144,7 @@ async function monitorSources(options) {
         captureMethod: "scheduled-official-pricing-fetch",
         verified: false
       };
-      if (!previous) newSources.push({ vendor: source.vendor, slug: source.slug, url: source.url, firstCheckedAt: now });
+      if (!previous || !previous.sha256) newSources.push({ vendor: source.vendor, slug: source.slug, url: source.url, firstCheckedAt: now });
       if (previous && previous.sha256 && previous.sha256 !== sha256) {
         changes.push({
           vendor: source.vendor, slug: source.slug, url: source.url,
@@ -159,7 +159,9 @@ async function monitorSources(options) {
     } catch (error) {
       failures.push({ vendor: source.vendor, slug: source.slug, url: source.url, checkedAt: now, error: String(error && error.message || error).slice(0, 240) });
       const previous = state.sources[source.url];
-      if (previous) state.sources[source.url] = { ...previous, lastAttemptAt: now, lastError: String(error && error.message || error).slice(0, 240), verified: false };
+      state.sources[source.url] = previous
+        ? { ...previous, lastAttemptAt: now, lastError: String(error && error.message || error).slice(0, 240), verified: false }
+        : { vendor: source.vendor, slug: source.slug, url: source.url, lastAttemptAt: now, lastError: String(error && error.message || error).slice(0, 240), verified: false };
     }
   }
   const addEvent = (type, item, detail) => {
