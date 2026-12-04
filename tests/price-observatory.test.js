@@ -1,0 +1,71 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const P = require("../features/price-observatory.js");
+
+const base = {
+  vendor: "Acme",
+  product: "CRM",
+  plan: "Pro",
+  comparisonGroup: "small-business-crm",
+  country: "US",
+  currency: "USD",
+  billingPeriod: "yearly",
+  amount: 120,
+  seats: 5,
+  pricingBasis: "account-total",
+  observedAt: "2026-12-01",
+  sourceUrl: "https://acme.example/pricing",
+  officialHost: "acme.example"
+};
+
+test("normalizes a dated quote and keeps source evidence explicitly unverified", () => {
+  const q = P.normalizeQuote(base);
+  assert.equal(q.monthlyTotal, 10);
+  assert.equal(q.monthlyPerSeat, 2);
+  assert.equal(q.sourceHostMatchesOfficial, true);
+  assert.equal(q.verified, false);
+  assert.equal(q.evidenceStatus, "user-recorded-unverified");
+});
+
+test("rejects non-HTTPS sources, invalid countries, currencies, and billing periods", () => {
+  assert.throws(() => P.normalizeQuote({...base, sourceUrl:"http://acme.example/pricing"}), /HTTPS/i);
+  assert.throws(() => P.normalizeQuote({...base, country:"USA"}), /country/i);
+  assert.throws(() => P.normalizeQuote({...base, currency:"US"}), /currency/i);
+  assert.throws(() => P.normalizeQuote({...base, billingPeriod:"quarterly"}), /billing period/i);
+});
+
+test("does not call a host official when it differs from the supplied official host", () => {
+  const q = P.normalizeQuote({...base, sourceUrl:"https://pricing-aggregator.example/acme"});
+  assert.equal(q.sourceHostMatchesOfficial, false);
+  assert.equal(q.verified, false);
+});
+
+test("compares only quotes with matching country, currency, comparison group, seat count and pricing basis", () => {
+  const quotes = [
+    base,
+    {...base, vendor:"Beta", amount:180, billingPeriod:"yearly"},
+    {...base, vendor:"Other country", country:"GB", amount:60},
+    {...base, vendor:"Other currency", currency:"EUR", amount:60},
+    {...base, vendor:"Different seats", seats:10, amount:240},
+    {...base, vendor:"Different basis", pricingBasis:"per-seat", amount:20}
+  ];
+  const result = P.compareQuotes(quotes);
+  assert.equal(result.comparable.length, 2);
+  assert.deepEqual(result.comparable.map(q=>q.vendor), ["Acme","Beta"]);
+  assert.equal(result.comparable[0].monthlyTotal, 10);
+  assert.equal(result.comparable[1].monthlyTotal, 15);
+  assert.equal(result.excluded.length, 4);
+});
+
+test("normalizes per-seat quotes without confusing them with account totals", () => {
+  const q = P.normalizeQuote({...base, amount:24, billingPeriod:"monthly", pricingBasis:"per-seat"});
+  assert.equal(q.monthlyTotal, 120);
+  assert.equal(q.monthlyPerSeat, 24);
+});
+
+test("requires positive integer seats and valid calendar dates", () => {
+  assert.throws(() => P.normalizeQuote({...base, seats:0}), /seats/i);
+  assert.throws(() => P.normalizeQuote({...base, seats:1.5}), /seats/i);
+  assert.throws(() => P.normalizeQuote({...base, observedAt:"2026-02-30"}), /date/i);
+});
