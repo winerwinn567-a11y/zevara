@@ -60,6 +60,8 @@
       capturedAt: validTimestamp(x.capturedAt || new Date().toISOString(), "Capture date"),
       fingerprint: fingerprintContent(content),
       contentLength: content.length,
+      excerpt: content.slice(0, 1200),
+      excerptTruncated: content.length > 1200,
       captureMethod: "user-or-integrated-fetch",
       verified: false
     };
@@ -81,6 +83,8 @@
       currentFingerprint,
       previousCapturedAt: previous.capturedAt || null,
       currentCapturedAt: current.capturedAt || null,
+      previousExcerpt: typeof previous.excerpt === "string" ? previous.excerpt : null,
+      currentExcerpt: typeof current.excerpt === "string" ? current.excerpt : null,
       semanticConclusion: null,
       requiresHumanReview: changed,
       verified: false
@@ -204,7 +208,9 @@
             typeof item.capturedAt !== "string" ||
             Number.isNaN(Date.parse(item.capturedAt)) ||
             !Number.isInteger(item.contentLength) || item.contentLength < 1 ||
-            item.verified !== false) return false;
+            item.verified !== false ||
+            (item.excerpt !== undefined && (typeof item.excerpt !== "string" || item.excerpt.length > 1200)) ||
+            (item.excerptTruncated !== undefined && typeof item.excerptTruncated !== "boolean")) return false;
         try { return new URL(item.url).protocol === "https:"; }
         catch (_) { return false; }
       }).slice(-MAX_SNAPSHOTS);
