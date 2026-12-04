@@ -81,7 +81,7 @@ function renderReviewQueue(records){
   });
  });
  (Array.isArray(monitorReport.failures)?monitorReport.failures:[]).forEach(failure=>{
-  alerts.push({code:"source-fetch-failed",severity:"medium",nodeId:failure.slug||failure.url,title:String(failure.vendor||"Official source")+" · Scheduled check failed",detail:"Automated source retrieval failed: "+String(failure.error||"Unknown fetch error")});
+  alerts.push({code:"source-fetch-failed",severity:"medium",nodeId:failure.slug||failure.url,sourceUrl:failure.url,title:String(failure.vendor||"Official source")+" · Scheduled check failed",detail:"Automated source retrieval failed: "+String(failure.error||"Unknown fetch error")});
  });
  const snapshots=observatory.readSnapshotHistory(),byUrl=new Map();
  snapshots.forEach(snapshot=>{if(!byUrl.has(snapshot.url))byUrl.set(snapshot.url,[]);byUrl.get(snapshot.url).push(snapshot);});
