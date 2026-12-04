@@ -32,21 +32,41 @@ footer{border-top:1px solid var(--line);padding:23px 0 32px;color:#8993a8;font-s
 <article class="metric"><small>Price verified</small><strong id="m-prices">—</strong><span>Price status marked verified</span></article>
 </section>
 <section class="notice" id="evidence-gaps" aria-live="polite"><strong>Evidence gaps to review:</strong> <span id="gap-attention">—</span> catalog records need attention. Missing official destinations: <span id="gap-official">—</span>; missing pricing references: <span id="gap-pricing">—</span>; no dated HTTPS source: <span id="gap-sources">—</span>; price not marked verified: <span id="gap-price">—</span>. These are completeness indicators, not quality scores or proof that a vendor is unreliable.</section>
+<section class="panel" aria-label="Human evidence review queue">
+<div class="vendor-head"><div><h2>Truth Observatory · Review Queue</h2><div class="category">Prioritized evidence gaps and source checks that need a human decision.</div></div><span class="status needs_review" id="review-total">Preparing…</span></div>
+<div class="facts" id="review-metrics" aria-live="polite"></div>
+<div id="review-items" aria-live="polite"><div class="empty">Loading review queue…</div></div>
+<p class="category">Change detection compares recorded source snapshots only. It does not automatically fetch websites, interpret price changes, or certify claims.</p>
+</section>
 <section class="panel" aria-label="Vendor evidence records">
 <div class="toolbar"><input id="search" type="search" placeholder="Search vendor, product, or category…" aria-label="Search vendor records"><select id="status" aria-label="Filter by verification status"><option value="all">All verification states</option><option value="verified">Verified</option><option value="needs_review">Needs review</option><option value="outdated">Outdated</option><option value="discontinued">Discontinued</option><option value="unconfirmed">Unconfirmed</option><option value="unknown">Unknown status</option></select></div>
 <div class="count" id="count" aria-live="polite">Loading evidence records…</div><div class="grid" id="records" aria-live="polite"><div class="empty">Loading catalog evidence…</div></div>
 </section>
 </main>
 <footer><div class="wrap">BENITEZH · Evidence-led · Transparent · Independent · <a href="/methodology.html">Methodology</a> · <a href="/affiliate-disclosure.html">Affiliate disclosure</a></div></footer>
-<script src="/features/trust-report.js"></script>
+<script src="/features/trust-report.js"></script>\n<script src="/features/truth-observatory.js"></script>
 <script>
 (function(){
 "use strict";
-const $=id=>document.getElementById(id),api=window.BENITEZHTrustReport;
+const $=id=>document.getElementById(id),api=window.BENITEZHTrustReport,observatory=window.BENITEZHTruthObservatory;
 let catalog=[];
 function esc(value){return String(value==null?"":value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function safeLink(label,value,kind){try{const url=new URL(value);if(url.protocol!=="https:")return null;return '<a class="'+(kind||"")+'" href="'+esc(url.href)+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>';}catch(_){return null;}}
 function evidenceCount(record){return api.countValidSources(record)}
+function renderReviewQueue(records){
+ const alerts=[],sources=[];
+ records.forEach(record=>{
+  const name=String(record.name||"Unnamed software");
+  if(!record.officialWebsiteUrl||!/^https:\/\//i.test(String(record.officialWebsiteUrl)))alerts.push({code:"missing-official-source",severity:"medium",nodeId:record.slug||name,title:name+" · Official source missing",detail:"Add and review an official vendor website URL."});
+  if(!record.pricingUrl||!/^https:\/\//i.test(String(record.pricingUrl)))alerts.push({code:"missing-pricing-source",severity:"medium",nodeId:record.slug||name,title:name+" · Pricing source missing",detail:"Add a current pricing reference before presenting price claims."});
+  if(["outdated","needs_review","unconfirmed"].includes(record.verificationStatus))alerts.push({code:"catalog-review",severity:"high",nodeId:record.slug||name,title:name+" · "+String(record.verificationStatus).replace(/_/g," "),detail:"Review the vendor record and its supporting evidence."});
+  (Array.isArray(record.sources)?record.sources:[]).forEach((source,index)=>sources.push({id:(record.slug||name)+"-source-"+index,title:source.title||name+" source",url:source.url,checkedAt:source.checkedAt}));
+ });
+ const queue=observatory.buildReviewQueue({alerts,sources},{staleAfterDays:90});
+ $("review-total").textContent=queue.metrics.total.toLocaleString("en-US")+" review items";
+ $("review-metrics").innerHTML="<span>"+queue.metrics.highPriority+" high priority</span><span>"+queue.metrics.mediumPriority+" medium priority</span><span>"+queue.metrics.lowPriority+" low priority</span>";
+ $("review-items").innerHTML=queue.items.length?queue.items.slice(0,12).map(item=>'<article class="vendor"><div class="vendor-head"><h2>'+esc(item.title)+'</h2><span class="status needs_review">'+esc(item.priority)+'</span></div><div class="category">'+esc(item.detail)+'</div></article>').join(""):'<div class="empty">No evidence review items were generated from the current catalog records.</div>';
+}
 function renderSummary(summary){$("m-total").textContent=summary.total.toLocaleString("en-US");$("m-verified").textContent=summary.verified.toLocaleString("en-US");$("m-sources").textContent=summary.sourceBackedCount.toLocaleString("en-US");$("m-prices").textContent=summary.priceVerifiedCount.toLocaleString("en-US");}
 function render(){
  const status=$("status").value,query=$("search").value;
@@ -65,7 +85,7 @@ function render(){
 $("search").addEventListener("input",render);$("status").addEventListener("change",render);
 fetch("/features/catalog.json",{headers:{Accept:"application/json"}}).then(response=>{if(!response.ok)throw new Error("Catalog unavailable");return response.json();}).then(data=>{
  catalog=Array.isArray(data)?data:[];
- renderSummary(api.buildTrustSummary(catalog));
+ renderSummary(api.buildTrustSummary(catalog));\n renderReviewQueue(catalog);
  const gaps=api.buildEvidenceGapReport(catalog);
  $("gap-attention").textContent=gaps.needsAttention.toLocaleString("en-US");
  $("gap-official").textContent=gaps.missingOfficialWebsite.toLocaleString("en-US");
