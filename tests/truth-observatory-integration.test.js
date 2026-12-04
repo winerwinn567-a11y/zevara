@@ -3,6 +3,7 @@ const test=require("node:test");
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const path=require("node:path");
+const vm=require("node:vm");
 const page=fs.readFileSync(path.join(__dirname,"..","trust-center","index.html"),"utf8");
 
 test("Trust Center loads Truth Observatory and renders a human review queue",()=>{
@@ -35,4 +36,16 @@ test("routes changed browser snapshots into the human evidence review queue",()=
  assert.match(page,/observatory\.readSnapshotHistory\(\)/);
  assert.match(page,/observatory\.compareSnapshots\(previous,current\)/);
  assert.match(page,/buildReviewQueue\(\{alerts,sources,changes\}/);
+});
+
+test("Trust Center inline JavaScript parses without syntax errors",()=>{
+ const scripts=[...page.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)]
+  .map(match=>match[1]).filter(source=>source.trim());
+ assert.ok(scripts.length>0);
+ scripts.forEach((source,index)=>assert.doesNotThrow(()=>new vm.Script(source,{filename:"trust-center-inline-"+index+".js"})));
+});
+
+test("Trust Center script tags are separated by real newlines, not literal escape text",()=>{
+ assert.doesNotMatch(page,/<\\/script>\\\\n<script/);
+ assert.doesNotMatch(page,/renderSummary\\([^;]+;\\\\n\\s*renderReviewQueue/);
 });
