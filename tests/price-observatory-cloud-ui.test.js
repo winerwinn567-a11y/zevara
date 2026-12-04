@@ -8,7 +8,7 @@ const pagePath = path.join(__dirname, "../price-tracker/index.html");
 
 test("Price Observatory page scripts are ordered and syntactically valid", () => {
   const html = fs.readFileSync(pagePath, "utf8");
-  const cdn = html.indexOf('src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2"');
+  const cdn = html.indexOf('src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3"');
   const adapter = html.indexOf('src="/features/price-observatory-cloud.js"');
   const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
     .filter(match => !/\bsrc\s*=/.test(match[1]) && !/type=["']application\/ld\+json["']/.test(match[1]))
