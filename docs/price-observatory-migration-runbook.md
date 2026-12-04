@@ -11,13 +11,17 @@ Project: `noqdqoqbxakwvymwtbfv` (zevara). This is the only Supabase project, and
    - `select count(*) from public.price_observatory_quotes;` expect 0
    - `select max(amount) from public.price_observatory_quotes;` expect null
    - advisors: `get_advisors` type security, expect no lints
-3. Keep `price-observatory-rollback.sql` (kept outside the repo, scratchpad) available.
+3. Keep `docs/price-observatory-rollback.sql` available. It is in the repo.
 
 ## 2. Apply
 
 Apply only the single file `supabase/migrations/20261205120000_price_observatory_cloud_decisions.sql`. It is idempotent, so a second run is safe. It refuses to run if any row exceeds 9000000000 or has more than six decimals.
 
-## 3. Verify after applying (read-only)
+## 3. Local rehearsal (no production)
+
+Run `PG_TEST_URL="host=localhost port=5432 user=postgres password=..." scripts/db-test-price-observatory.sh` against a throwaway Postgres 16. The script refuses Supabase hosts, non-local hosts, and any server that already has an `auth` schema or Price Observatory tables. It exits nonzero on any failure.
+
+## 3b. Verify after applying (read-only)
 
 - Constraint: `pg_get_constraintdef` for `price_observatory_quotes_amount_precision_check` shows `amount <= 9000000000`.
 - Policy: no policy named "Users can delete their own price quotes" exists.
@@ -40,7 +44,7 @@ Use a dedicated Supabase Auth test user, created only after owner approval (crea
 
 ## 5. Rollback
 
-Run `price-observatory-rollback.sql` only with owner approval. It restores the policy, grant, constraint, and trigger body, and drops the restore function.
+Run `docs/price-observatory-rollback.sql` only with owner approval. It restores the policy, grant, constraint, and trigger body, and drops the restore function.
 
 ## Results
 
