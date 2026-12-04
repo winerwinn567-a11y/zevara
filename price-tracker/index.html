@@ -34,7 +34,7 @@
 <div class="field"><label>Official vendor host (optional)</label><input id="po-host" placeholder="e.g. vendor.com"></div>
 <div class="field full"><label>Source URL</label><input id="po-source" type="url" placeholder="https://vendor.com/pricing"></div>
 </div>
-<div class="actions"><button id="po-save">Save quote</button><button class="secondary" id="po-compare">Compare saved quotes</button><button class="secondary" id="po-export">Export backup</button><button class="secondary" id="po-import">Import backup</button><select id="po-history-select" aria-label="Choose a vendor quote for price history"><option value="">Choose quote history</option></select><button class="secondary" id="po-history">View price history</button><button class="secondary" id="po-delete">Delete selected quote</button><input id="po-import-file" type="file" accept="application/json,.json" hidden></div>
+<div class="actions"><button id="po-save">Save quote</button><select id="po-group-filter" aria-label="Choose exact pricing comparison group"><option value="">Choose comparison group if needed</option></select><button class="secondary" id="po-compare">Compare saved quotes</button><button class="secondary" id="po-export">Export backup</button><button class="secondary" id="po-import">Import backup</button><select id="po-history-select" aria-label="Choose a vendor quote for price history"><option value="">Choose quote history</option></select><button class="secondary" id="po-history">View price history</button><button class="secondary" id="po-delete">Delete selected quote</button><input id="po-import-file" type="file" accept="application/json,.json" hidden></div>
 <p class="hint" id="po-message" aria-live="polite"></p>
 <div id="po-results" class="empty">No quotes recorded in this browser yet.</div>
 </section>
@@ -76,6 +76,7 @@ function render(){
  const rows=load();
  if(storageReadError){$("po-history-select").innerHTML='<option value="">Saved data unavailable</option>';$("po-results").textContent="Saved quote data could not be read. No changes have been made. Recover the data or use a valid backup before continuing.";return;}
  $("po-history-select").innerHTML='<option value="">Choose quote history</option>'+rows.map((q,i)=>'<option value="'+i+'">'+esc(q.vendor)+' · '+esc(q.plan)+' · '+esc(q.country)+' · '+esc(q.observedAt)+'</option>').join("");
+ const grouped=api.compareQuotes(rows);const groupSelect=$("po-group-filter");groupSelect.innerHTML='<option value="">Choose comparison group if needed</option>'+(grouped.availableGroups||[]).map(g=>'<option value="'+esc(g.key)+'">'+esc(g.comparisonGroup)+' · '+esc(g.country)+' · '+esc(g.currency)+' · '+g.seats+' seats · '+esc(g.pricingBasis)+' (' +g.count+')</option>').join("");groupSelect.disabled=(grouped.availableGroups||[]).length<=1;
  if(!rows.length){$("po-results").textContent="No quotes recorded yet.";return;}
  $("po-results").innerHTML="<p>"+rows.length+" saved quote(s). Use Compare saved quotes to compare the largest like-for-like group, or view one vendor plan's dated history.</p><ul>"+rows.slice(-12).reverse().map(q=>"<li><b>"+esc(q.vendor)+"</b> · "+esc(q.plan)+" · "+esc(q.country)+" · "+esc(q.currency)+" "+Number(q.amount).toFixed(2)+" / "+esc(q.billingPeriod)+" · "+esc(q.observedAt)+" · "+(q.sourceHostMatchesOfficial?"host matches supplied vendor host":"source host not matched")+"</li>").join("")+"</ul><p class='hint'>A matching host is a consistency check only, not proof of ownership or authenticity.</p>";
 }
@@ -128,8 +129,8 @@ $("po-import-file").addEventListener("change",async event=>{
 $("po-compare").addEventListener("click",()=>{
  if(storageReadError){$("po-message").textContent="Comparison unavailable: saved quote data could not be read.";return;}
  try{
- const r=api.compareQuotes(load());
- if(r.ambiguous){$("po-results").textContent="Comparison paused: multiple equally sized, incompatible groups were found. Save quotes using the same comparison group, country, currency, seat count and pricing basis.";return;}if(!r.comparable.length){$("po-results").textContent="Add at least one valid quote first.";return;}
+ const r=api.compareQuotes(load(),$("po-group-filter").value||undefined);
+ if(r.ambiguous){$("po-results").textContent="Comparison paused: multiple incompatible pricing groups were found. Choose the exact comparison group above before comparing.";return;}if(!r.comparable.length){$("po-results").textContent="Add at least one valid quote first.";return;}
  $("po-results").innerHTML="<p><b>Comparable set:</b> "+esc(r.comparisonBasis.comparisonGroup)+" · "+esc(r.comparisonBasis.country)+" · "+esc(r.comparisonBasis.currency)+" · "+r.comparisonBasis.seats+" seats · "+esc(r.comparisonBasis.pricingBasis)+"</p><div class='tablewrap'><table><thead><tr><th>Vendor</th><th>Plan</th><th>Observed</th><th>Monthly total</th><th>Per seat</th><th>Evidence</th></tr></thead><tbody>"+r.comparable.map(q=>"<tr><td>"+esc(q.vendor)+"</td><td>"+esc(q.plan)+"</td><td>"+esc(q.observedAt)+"</td><td>"+esc(q.currency+" "+q.monthlyTotal.toFixed(2))+"</td><td>"+esc(q.currency+" "+q.monthlyPerSeat.toFixed(2))+"</td><td>Unverified</td></tr>").join("")+"</tbody></table></div><p class='hint'>"+esc(r.methodology)+" "+r.excluded.length+" quote(s) excluded because they are not directly comparable.</p>";
  }catch(e){$("po-message").textContent=e.message;}
 });
