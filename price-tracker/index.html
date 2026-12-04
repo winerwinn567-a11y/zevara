@@ -15,6 +15,7 @@
 <div class="actions"><button id="save">Save observation</button></div><p id="message" class="hint" aria-live="polite"></p></section>
 <section class="panel"><h2>Review price history</h2><p class="hint">Choose the same product, plan and currency to calculate a meaningful change.</p><div class="field"><label>Product</label><input id="filterProduct" placeholder="Product name"></div><div class="field"><label>Plan</label><input id="filterPlan" placeholder="Plan name"></div><div class="field"><label>Currency</label><input id="filterCurrency" value="USD" maxlength="3"></div><div class="actions"><button id="review">Review history</button><button class="secondary" id="export">Export CSV</button></div><div id="summary" class="empty">Add records, then review a product and plan.</div></section></div>
 
+<section class="panel" id="po-source-watch"><h2>Official pricing-page watch</h2><p class="hint">Connected to Truth Observatory. It detects page-text changes and retrieval failures—not confirmed price changes.</p><div id="po-watch-status" class="empty">Loading latest source-monitor report…</div><div id="po-watch-changes"></div></section>
 <section class="panel" id="price-observatory">
 <h2>Price Observatory · Compare vendor quotes</h2>
 <p class="hint">Record dated quotes from different vendors. Only like-for-like country, currency, seat count, comparison group and pricing basis are compared. All entries remain local to this browser.</p>
@@ -88,6 +89,19 @@ $("po-compare").addEventListener("click",()=>{
  }catch(e){$("po-message").textContent=e.message;}
 });
 render();
+const watchStatus=$("po-watch-status"),watchChanges=$("po-watch-changes");
+const safeLink=url=>{try{const u=new URL(url,location.origin);return u.protocol==="https:"?u.href:"#"}catch(_){return "#"}};
+fetch("/features/truth-observatory-monitor.json",{cache:"no-store"})
+ .then(response=>{if(!response.ok)throw new Error("Monitor report is not available ("+response.status+").");return response.json();})
+ .then(report=>{
+  const summary=report.summary||{},generated=report.generatedAt?new Date(report.generatedAt).toLocaleString():"Date unavailable";
+  watchStatus.innerHTML="<b>Latest report:</b> "+esc(generated)+" · "+Number(summary.monitored||0)+" sources monitored · "+Number(summary.changed||0)+" page-text changes · "+Number(summary.failed||0)+" retrieval failures.";
+  const changes=Array.isArray(report.changes)?report.changes:[],failures=Array.isArray(report.failures)?report.failures:[];
+  const changeHtml=changes.length?"<h3>Page-text changes for human review</h3><ul>"+changes.map(x=>"<li><b>"+esc(x.vendor)+"</b> · "+esc(x.changedAt||"Date unavailable")+" · <a href='"+esc(safeLink(x.url))+"' target='_blank' rel='noopener noreferrer'>Open source</a></li>").join("")+"</ul>":"<p class='hint'>No page-text changes are listed in this report.</p>";
+  const failureHtml=failures.length?"<h3>Sources not retrieved</h3><ul>"+failures.map(x=>"<li><b>"+esc(x.vendor)+"</b> · "+esc(x.error||"Retrieval failed")+" · <a href='"+esc(safeLink(x.url))+"' target='_blank' rel='noopener noreferrer'>Open source</a></li>").join("")+"</ul>":"";
+  watchChanges.innerHTML=changeHtml+failureHtml+"<p class='hint'>A changed page can reflect navigation, layout, copy or pricing content. This report does not identify which changed or certify a price. Retrieval failures are not evidence that a vendor changed its price. Review the official source before updating a quote.</p>";
+ })
+ .catch(error=>{watchStatus.textContent="Source-monitor report unavailable: "+error.message;});
 })();
 
 </script></body></html>
