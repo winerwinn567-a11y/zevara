@@ -9,6 +9,7 @@ test("builds chronological price history only for the same vendor plan and comme
   {...quote,amount:24,observedAt:"2026-12-03"},
   {...quote,amount:20,observedAt:"2026-12-01"},
   {...quote,vendor:"Beta",amount:10,observedAt:"2026-12-02"},
+  {...quote,billingPeriod:"yearly",amount:120,observedAt:"2026-12-04"},
   {...quote,country:"GB",amount:10,observedAt:"2026-12-02"}
  ],quote);
  assert.equal(history.observations.length,2);
