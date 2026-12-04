@@ -1,0 +1,92 @@
+"use strict";
+
+(function(root) {
+  const TABLE = "price_observatory_quotes";
+  const COLUMNS = [
+    "vendor", "product", "plan", "comparison_group", "country", "currency",
+    "amount", "billing_period", "seats", "pricing_basis", "observed_at",
+    "source_url", "official_host", "evidence_status"
+  ];
+
+  function toDatabaseRow(quote, userId) {
+    if (!userId || typeof userId !== "string") throw new Error("A signed-in user is required for cloud storage.");
+    const q = quote || {};
+    return {
+      user_id: userId,
+      quote_key: String(q.id || ""),
+      vendor: q.vendor,
+      product: q.product,
+      plan: q.plan,
+      comparison_group: q.comparisonGroup,
+      country: q.country,
+      currency: q.currency,
+      amount: q.amount,
+      billing_period: q.billingPeriod,
+      seats: q.seats,
+      pricing_basis: q.pricingBasis,
+      observed_at: q.observedAt,
+      source_url: q.sourceUrl,
+      official_host: q.officialHost || "",
+      evidence_status: "user-recorded-unverified"
+    };
+  }
+
+  function fromDatabaseRow(row) {
+    const r = row || {};
+    return {
+      id: r.quote_key,
+      vendor: r.vendor,
+      product: r.product,
+      plan: r.plan,
+      comparisonGroup: r.comparison_group,
+      country: r.country,
+      currency: r.currency,
+      amount: Number(r.amount),
+      billingPeriod: r.billing_period,
+      seats: Number(r.seats),
+      pricingBasis: r.pricing_basis,
+      observedAt: r.observed_at,
+      sourceUrl: r.source_url,
+      officialHost: r.official_host || "",
+      evidenceStatus: r.evidence_status,
+      verified: false
+    };
+  }
+
+  function createAdapter(client, userId, normalizeQuote) {
+    if (!client || typeof client.from !== "function") throw new Error("A valid Supabase client is required.");
+    if (!userId || typeof userId !== "string") throw new Error("A signed-in user is required for cloud storage.");
+    if (typeof normalizeQuote !== "function") throw new Error("A quote normalizer is required.");
+
+    return {
+      async list() {
+        const { data, error } = await client.from(TABLE)
+          .select(COLUMNS.join(",") + ",quote_key")
+          .eq("user_id", userId)
+          .order("observed_at", { ascending: true });
+        if (error) throw error;
+        return (data || []).map(row => normalizeQuote(fromDatabaseRow(row)));
+      },
+      async upsert(quotes) {
+        if (!Array.isArray(quotes)) throw new Error("Cloud quotes must be an array.");
+        if (!quotes.length) return;
+        const rows = quotes.map(quote => toDatabaseRow(normalizeQuote(quote), userId));
+        const { error } = await client.from(TABLE)
+          .upsert(rows, { onConflict: "user_id,quote_key" });
+        if (error) throw error;
+      },
+      async remove(quote) {
+        const normalized = normalizeQuote(quote);
+        const { error } = await client.from(TABLE)
+          .delete()
+          .eq("user_id", userId)
+          .eq("quote_key", normalized.id);
+        if (error) throw error;
+      }
+    };
+  }
+
+  const api = { toDatabaseRow, fromDatabaseRow, createAdapter, TABLE };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  if (root) root.BENITEZHPriceCloud = api;
+})(typeof globalThis !== "undefined" ? globalThis : this);
