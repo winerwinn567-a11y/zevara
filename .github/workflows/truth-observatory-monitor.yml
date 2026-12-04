@@ -1,6 +1,12 @@
 name: Truth Observatory scheduled source monitor
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/truth-observatory-monitor.yml"
+      - "scripts/truth-observatory-monitor.cjs"
+      - "features/catalog.json"
   schedule:
     - cron: "17 6 * * *"
   workflow_dispatch:
