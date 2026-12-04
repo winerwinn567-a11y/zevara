@@ -5,7 +5,8 @@ const {
   selectMonitorSources,
   extractReadableText,
   isAllowedSourceUrl,
-  monitorSources
+  monitorSources,
+  fetchSource
 } = require("../scripts/truth-observatory-monitor.cjs");
 
 test("selects only unique official pricing references with safe HTTPS URLs", () => {
@@ -40,7 +41,8 @@ test("rejects unsafe URL protocols, credentials, localhost, and private IP range
     "https://localhost/pricing",
     "https://10.0.0.1/pricing",
     "https://192.168.1.1/pricing",
-    "https://172.16.0.2/pricing"
+    "https://172.16.0.2/pricing",
+    "https://8.8.8.8/pricing"
   ]) assert.equal(isAllowedSourceUrl(url), false, url);
   assert.equal(isAllowedSourceUrl("https://vendor.example/pricing"), true);
 });
@@ -87,4 +89,23 @@ test("preserves last good baseline when a source fetch fails", async () => {
   assert.equal(result.report.failures.length, 1);
   assert.equal(result.state.sources[url].sha256, "known-hash");
   assert.equal(result.state.sources[url].verified, false);
+});
+
+
+test("blocks cross-host redirects rather than following an untrusted destination", async () => {
+ await assert.rejects(
+  fetchSource("https://vendor.example/pricing", async () => new Response("", {
+   status: 302, headers: { location: "https://other.example/collect" }
+  })),
+  /Cross-host redirect blocked/
+ );
+});
+
+test("rejects non-HTML responses instead of hashing opaque or binary content", async () => {
+ await assert.rejects(
+  fetchSource("https://vendor.example/pricing", async () => new Response("binary", {
+   status: 200, headers: { "content-type": "application/pdf" }
+  })),
+  /Unsupported source content type/
+ );
 });
