@@ -84,3 +84,9 @@ test("keeps distinct billing terms as distinct quote records", () => {
   const perSeat = P.normalizeQuote({...base, pricingBasis:"per-seat"});
   assert.notEqual(annual.id, perSeat.id);
 });
+
+test("does not trust imported IDs when creating canonical quote identity",()=>{
+ const normal=P.normalizeQuote(base);
+ const forged=P.normalizeQuote({...base,id:"attacker-controlled-id"});
+ assert.equal(forged.id,normal.id);
+});
