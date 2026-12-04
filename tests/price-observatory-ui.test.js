@@ -31,3 +31,9 @@ test("Price Observatory exposes same-plan dated history with unverified evidence
  assert.match(page,/History only compares the same vendor/);
  assert.match(page,/Evidence<\/th>/);
 });
+
+test("Price Observatory provides a user-confirmed delete action for one selected quote",()=>{
+ assert.match(page,/id="po-delete"/);
+ assert.match(page,/window\.confirm\(/);
+ assert.match(page,/rows\.splice\(Number\(selected\),1\)/);
+});
