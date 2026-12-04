@@ -1,0 +1,35 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const migrationPath = path.join(__dirname, "../supabase/migrations/20261204000100_price_observatory_cloud.sql");
+
+test("cloud quote migration creates owner-scoped records with RLS", () => {
+  assert.ok(fs.existsSync(migrationPath), "Price Observatory cloud migration must exist");
+  const sql = fs.readFileSync(migrationPath, "utf8");
+  assert.match(sql, /create table if not exists public\.price_observatory_quotes/i);
+  assert.match(sql, /user_id uuid not null references auth\.users\s*\(id\) on delete cascade/i);
+  assert.match(sql, /enable row level security/i);
+  assert.match(sql, /grant select, insert, update, delete on public\.price_observatory_quotes to authenticated/i);
+  assert.match(sql, /revoke all on public\.price_observatory_quotes from anon/i);
+});
+
+test("every authenticated operation is constrained to the signed-in owner", () => {
+  const sql = fs.readFileSync(migrationPath, "utf8");
+  for (const operation of ["select", "insert", "update", "delete"]) {
+    assert.match(sql, new RegExp("create policy [^;]+ for " + operation, "i"));
+  }
+  assert.match(sql, /\(select auth\.uid\(\)\)\s*=\s*user_id/i);
+  assert.match(sql, /with check\s*\(\s*\(select auth\.uid\(\)\)\s*=\s*user_id\s*\)/i);
+});
+
+test("quote schema constrains currencies, country, amounts, seats and source URLs", () => {
+  const sql = fs.readFileSync(migrationPath, "utf8");
+  assert.match(sql, /country\s+text[^,]*check\s*\(country\s*~\s*'\^\[A-Z\]\{2\}\$'\)/i);
+  assert.match(sql, /currency\s+text[^,]*check\s*\(currency\s*~\s*'\^\[A-Z\]\{3\}\$'\)/i);
+  assert.match(sql, /amount\s+numeric[^,]*check\s*\(amount\s*>=\s*0\)/i);
+  assert.match(sql, /seats\s+integer[^,]*check\s*\(seats\s*>\s*0\)/i);
+  assert.match(sql, /source_url\s+text[^,]*check\s*\(source_url\s*~\s*\*\^https/i);
+});
