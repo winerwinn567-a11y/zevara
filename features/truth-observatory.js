@@ -251,12 +251,12 @@
       const clean = {};
       Object.keys(parsed).forEach(key => {
         const item = parsed[key];
-        if (!/^[0-9a-f]{8}$/i.test(key) || !item || !["open", "reviewed", "needs-correction", "source-unavailable"].includes(item.decision) ||
+        if (!/^[0-9a-f]{8}$/i.test(key) || !item || !["open", "reviewed", "needs-correction", "source-unavailable", "dismissed"].includes(item.decision) ||
             typeof item.reviewedAt !== "string" || Number.isNaN(Date.parse(item.reviewedAt)) ||
             typeof item.note !== "string" || item.note.length > 500 || item.verified !== false) return;
         const history = Array.isArray(item.history) ? item.history.filter(event =>
-          event && ["open", "reviewed", "needs-correction", "source-unavailable"].includes(event.decision) &&
-          (event.previousDecision === null || ["open", "reviewed", "needs-correction", "source-unavailable"].includes(event.previousDecision)) &&
+          event && ["open", "reviewed", "needs-correction", "source-unavailable", "dismissed"].includes(event.decision) &&
+          (event.previousDecision === null || ["open", "reviewed", "needs-correction", "source-unavailable", "dismissed"].includes(event.previousDecision)) &&
           typeof event.reviewedAt === "string" && !Number.isNaN(Date.parse(event.reviewedAt)) &&
           typeof event.note === "string" && event.note.length <= 500 && event.verified === false
         ).slice(-MAX_REVIEW_EVENTS) : [];
@@ -270,9 +270,10 @@
 
   function recordReviewDecision(item, input, storage, reviewedAt) {
     const x = input || {};
-    if (!["open", "reviewed", "needs-correction", "source-unavailable"].includes(x.decision)) throw new Error("Review decision must be open, reviewed, needs-correction, or source-unavailable.");
+    if (!["open", "reviewed", "needs-correction", "source-unavailable", "dismissed"].includes(x.decision)) throw new Error("Review decision must be open, reviewed, needs-correction, or source-unavailable.");
     const note = String(x.note || "").trim();
     if (note.length > 500) throw new Error("Review note must be 500 characters or fewer.");
+    if (x.decision === "dismissed" && !note) throw new Error("A review note is required when dismissing an item.");
     const target = storage || (typeof localStorage !== "undefined" ? localStorage : null);
     if (!target) throw new Error("Review decision storage is unavailable in this browser.");
     const key = reviewItemKey(item);
