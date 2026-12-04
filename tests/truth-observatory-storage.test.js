@@ -59,3 +59,27 @@ test("drops malformed HTTPS URLs from browser storage",()=>{
  ]));
  assert.equal(O.readSnapshotHistory(storage).length,1);
 });
+
+
+test("retains a bounded source excerpt so reviewers can inspect captured evidence",()=>{
+ const storage=memoryStorage();
+ const source="Pricing page: Starter $10. "+"x".repeat(2000);
+ const result=O.recordSnapshot({url:"https://vendor.example/pricing",content:source,capturedAt:"2026-12-04T00:00:00Z"},storage);
+ assert.equal(result.snapshot.excerpt,source.slice(0,1200));
+ assert.equal(result.snapshot.excerptTruncated,true);
+ assert.equal(result.snapshot.fingerprint,O.fingerprintContent(source));
+});
+
+test("marks short source excerpts as complete",()=>{
+ const snapshot=O.createSnapshot({url:"https://vendor.example/pricing",content:"Starter $10",capturedAt:"2026-12-04T00:00:00Z"});
+ assert.equal(snapshot.excerpt,"Starter $10");
+ assert.equal(snapshot.excerptTruncated,false);
+});
+
+test("does not trust malformed excerpts loaded from browser storage",()=>{
+ const storage=memoryStorage();
+ storage.setItem("benitezh.truth-observatory.snapshots.v1",JSON.stringify([
+  {url:"https://vendor.example/pricing",fingerprint:"1234abcd",capturedAt:"2026-12-01T00:00:00Z",contentLength:5,verified:false,excerpt:7,excerptTruncated:false}
+ ]));
+ assert.equal(O.readSnapshotHistory(storage).length,0);
+});
