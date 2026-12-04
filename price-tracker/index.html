@@ -79,7 +79,7 @@ function render(){
 $("po-save").addEventListener("click",()=>{
  try{
  const q=api.normalizeQuote({vendor:$("po-vendor").value,product:$("po-product").value,plan:$("po-plan").value,comparisonGroup:$("po-group").value,country:$("po-country").value,currency:$("po-currency").value,amount:$("po-amount").value,billingPeriod:$("po-period").value,seats:Number($("po-seats").value),pricingBasis:$("po-basis").value,observedAt:$("po-date").value,sourceUrl:$("po-source").value,officialHost:$("po-host").value});
- const rows=load();if(rows.some(x=>x.id===q.id))throw new Error("This quote already exists.");rows.push(q);save(rows);$("po-message").textContent="Quote saved locally as unverified evidence.";render();
+ const existing=load(),rows=api.mergeQuotes(existing,[q]);if(rows.length===existing.length)throw new Error("This quote already exists.");save(rows);$("po-message").textContent="Quote saved locally as unverified evidence.";render();
  }catch(e){$("po-message").textContent=e.message;}
 });
 $("po-history").addEventListener("click",()=>{
@@ -108,11 +108,9 @@ $("po-import-file").addEventListener("change",async event=>{
  if(file.size>2*1024*1024){$("po-message").textContent="Backup file exceeds the 2 MB limit.";event.target.value="";return;}
  try{
   const incoming=api.importBackup(JSON.parse(await file.text()));
-  const existing=load(),byId=new Map(existing.map(q=>[q.id,q]));
-  incoming.forEach(q=>{if(!byId.has(q.id))byId.set(q.id,q);});
-  if(byId.size>1000)throw new Error("Import would exceed the 1000 quote limit.");
-  save([...byId.values()]);render();
-  $("po-message").textContent=(byId.size-existing.length)+" new quote(s) imported. All remain unverified.";
+  const existing=load(),merged=api.mergeQuotes(existing,incoming);
+  save(merged);render();
+  $("po-message").textContent=(merged.length-existing.length)+" new quote(s) imported. All remain unverified.";
  }catch(e){$("po-message").textContent="Import failed: "+e.message;}
  finally{event.target.value="";}
 });
