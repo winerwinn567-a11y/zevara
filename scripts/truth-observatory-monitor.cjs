@@ -160,7 +160,7 @@ async function monitorSources(options) {
     schemaVersion: 1, generatedAt: now,
     monitor: { method: "Scheduled fetch of catalogued official pricing references and official pricing pages", interval: "daily", maximumSources: MAX_SOURCES, sourceKinds: MONITORED_SOURCE_KINDS },
     sources, changes, failures, newSources,
-    summary: { monitored: sources.length, changed: changes.length, failed: failures.length, newlyTracked: newSources.length, verified: 0 }
+    summary: { attempted: sources.length + failures.length, monitored: sources.length, changed: changes.length, failed: failures.length, newlyTracked: newSources.length, verified: 0 }
   };
   return { state, report };
 }
