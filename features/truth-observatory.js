@@ -107,7 +107,7 @@
       seen.add(key);
       items.push({
         ...item,
-        priority: item.priority || PRIORITY[item.code] || "medium",
+        priority: item.priority || (item.severity === "high" ? "high" : item.severity === "low" ? "low" : null) || PRIORITY[item.code] || "medium",
         status: "needs-human-review",
         verified: false
       });
