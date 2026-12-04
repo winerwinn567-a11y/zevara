@@ -210,6 +210,7 @@ test("records retrieval failures and recoveries in persistent history without ve
  assert.equal(failed.report.events.length,1);
  assert.equal(failed.report.events[0].type,"source-failed");
  assert.equal(failed.report.events[0].verified,false);
+ assert.equal(failed.state.sources[url].lastError,"Source returned HTTP 503.");
  const recovered=await monitorSources({
   catalog,state:failed.state,now:"2026-12-05T09:00:00.000Z",
   fetchImpl:async()=>new Response("<p>Recovered</p>",{status:200,headers:{"content-type":"text/html"}})
@@ -218,6 +219,8 @@ test("records retrieval failures and recoveries in persistent history without ve
  assert.equal(recovered.report.events[1].type,"source-recovered");
  assert.equal(recovered.report.events[1].verified,false);
  assert.equal(recovered.report.summary.recovered,1);
+ assert.equal(recovered.report.newSources.length,0);
+ assert.equal(recovered.state.sources[url].lastError,undefined);
 });
 
 test("caps retained monitor history at 500 events",async()=>{
