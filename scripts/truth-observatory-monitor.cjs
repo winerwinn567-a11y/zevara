@@ -144,7 +144,7 @@ async function monitorSources(options) {
         captureMethod: "scheduled-official-pricing-fetch",
         verified: false
       };
-      if (!previous || !previous.sha256) newSources.push({ vendor: source.vendor, slug: source.slug, url: source.url, firstCheckedAt: now });
+      if (!previous) newSources.push({ vendor: source.vendor, slug: source.slug, url: source.url, firstCheckedAt: now });
       if (previous && previous.sha256 && previous.sha256 !== sha256) {
         changes.push({
           vendor: source.vendor, slug: source.slug, url: source.url,
