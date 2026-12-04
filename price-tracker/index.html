@@ -101,7 +101,10 @@ async function syncCloudQuotes(){
  if(storageReadError)throw new Error("Local quote data cannot be read safely; recover it before syncing.");
  cloudStatus("Syncing private quotes…");
  const remote=await cloudAdapter.list();
- const merged=api.mergeQuotes(load(),remote);
+ const deletedKeys=new Set(remote.filter(q=>q.deletedAt).map(q=>q.id));
+ const activeRemote=remote.filter(q=>!q.deletedAt);
+ const local=load().filter(q=>!deletedKeys.has(q.id));
+ const merged=api.mergeQuotes(local,activeRemote);
  await cloudAdapter.upsert(merged);
  save(merged);
  render();
