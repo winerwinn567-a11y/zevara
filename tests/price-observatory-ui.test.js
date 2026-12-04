@@ -37,3 +37,11 @@ test("Price Observatory provides a user-confirmed delete action for one selected
  assert.match(page,/window\.confirm\(/);
  assert.match(page,/rows\.splice\(Number\(selected\),1\)/);
 });
+
+test("storage corruption and browser quota errors are surfaced without silently replacing saved quote data",()=>{
+ assert.match(page,/let storageReadError=null/);
+ assert.match(page,/Saved quote data is not a valid list/);
+ assert.match(page,/Saved data could not be read safely/);
+ assert.match(page,/Browser storage could not save these quotes/);
+ assert.match(page,/catch\(error\)\{\$\("po-message"\)\.textContent=error\.message;\}/);
+});
