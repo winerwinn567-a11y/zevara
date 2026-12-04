@@ -43,6 +43,6 @@ test("cloud sync rechecks remote tombstones after upsert before saving local sta
   assert.ok(start >= 0 && end > start, "cloud sync function must be present");
   const sync = html.slice(start, end);
   assert.ok(sync.indexOf("await cloudAdapter.upsert(merged)") < sync.indexOf("const confirmedRemote=await cloudAdapter.list()"));
-  assert.match(sync, /cloudApi\.reconcileQuotes\(merged, confirmedRemote, api\.mergeQuotes\)/);
+  assert.match(sync, /cloudApi\.reconcileQuotes\(\s*merged,\s*confirmedRemote,\s*api\.mergeQuotes\)/);
   assert.match(sync, /save\(confirmed\)/);
 });
