@@ -27,6 +27,7 @@ test("database mapping round-trips quote fields without marking evidence verifie
   assert.equal(roundTrip.plan, quote.plan);
   assert.equal(roundTrip.amount, quote.amount);
   assert.equal(roundTrip.verified, false);
+  assert.equal(roundTrip.deletedAt, null);
   assert.equal(quotes.normalizeQuote(roundTrip).id, quote.id);
 });
 
@@ -59,7 +60,8 @@ test("adapter reads and deletes only rows scoped to its authenticated owner", as
           calls.push(["order", column, options]);
           return Promise.resolve({ data: [row], error: null });
         },
-        delete() { calls.push(["delete"]); return this; }
+        update(values) { calls.push(["update", values]); return this; },
+        is(column, value) { calls.push(["is", column, value]); return Promise.resolve({ error: null }); }
       };
     }
   };
@@ -70,4 +72,6 @@ test("adapter reads and deletes only rows scoped to its authenticated owner", as
   assert.ok(calls.some(call => call[0] === "eq" && call[1] === "user_id" && call[2] === "trusted-user"));
   await adapter.remove(quote);
   assert.ok(calls.some(call => call[0] === "eq" && call[1] === "quote_key" && call[2] === quote.id));
+  assert.ok(calls.some(call => call[0] === "update" && call[1].deleted_at));
+  assert.ok(calls.some(call => call[0] === "is" && call[1] === "deleted_at" && call[2] === null));
 });
