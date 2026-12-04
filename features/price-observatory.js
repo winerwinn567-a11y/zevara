@@ -18,14 +18,28 @@
 
   function normalizeHost(value) {
     if (!value) return "";
-    let host = String(value).trim().toLowerCase();
+    const input = String(value).trim().toLowerCase();
+    let parsed;
     try {
-      if (host.includes("://")) host = new URL(host).hostname;
-      else host = new URL("https://" + host).hostname;
+      parsed = new URL(input.includes("://") ? input : "https://" + input);
     } catch (_) {
-      throw new Error("Official host must be a valid hostname.");
+      throw new Error("Official host must contain only a hostname, or a clean HTTPS origin.");
     }
-    return host.replace(/^www\./, "");
+    const hostname = parsed.hostname.toLowerCase();
+    const validHostname = /^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
+    if (
+      parsed.protocol !== "https:" ||
+      parsed.username ||
+      parsed.password ||
+      parsed.port ||
+      parsed.pathname !== "/" ||
+      parsed.search ||
+      parsed.hash ||
+      !validHostname.test(hostname)
+    ) {
+      throw new Error("Official host must contain only a hostname, or a clean HTTPS origin.");
+    }
+    return hostname.replace(/^www\./, "");
   }
 
   function normalizeQuote(input) {
