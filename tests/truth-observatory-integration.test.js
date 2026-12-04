@@ -10,7 +10,7 @@ test("Trust Center loads Truth Observatory and renders a human review queue",()=
  assert.match(page,/features\/truth-observatory\.js/);
  assert.match(page,/Truth Observatory · Review Queue/);
  assert.match(page,/renderReviewQueue\(catalog\)/);
- assert.match(page,/does not automatically fetch websites, interpret price changes, or certify claims/i);
+ assert.match(page,/does not interpret the meaning of a change or certify any claim/i);
 });
 
 test("Truth Observatory review queue is visibly connected to current catalog records",()=>{
