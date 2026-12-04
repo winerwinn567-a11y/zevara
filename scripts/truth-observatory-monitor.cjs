@@ -6,6 +6,11 @@ const path = require("node:path");
 const net = require("node:net");
 
 const MAX_SOURCES = 30;
+const MONITORED_SOURCE_KINDS = Object.freeze([
+  "official_pricing_reference", "official_us_pricing_page", "official_regional_pricing_page",
+  "official_localized_pricing_page", "official_consumer_pricing_page", "official_plans_page",
+  "official_pricing_page"
+]);
 const MAX_RESPONSE_BYTES = 2 * 1024 * 1024;
 const MAX_EXCERPT_CHARS = 1200;
 const MAX_REDIRECTS = 3;
@@ -27,15 +32,18 @@ function selectMonitorSources(catalog, limit = MAX_SOURCES) {
   const selected = new Map();
   (Array.isArray(catalog) ? catalog : []).forEach(record => {
     (Array.isArray(record && record.sources) ? record.sources : []).forEach(source => {
-      if (!source || source.kind !== "official_pricing_reference" || !isAllowedSourceUrl(source.url)) return;
+      if (!source || !MONITORED_SOURCE_KINDS.includes(source.kind) || !isAllowedSourceUrl(source.url)) return;
       const url = new URL(source.url).href;
-      if (!selected.has(url)) selected.set(url, {
-        url, vendor: String(record.name || "Unknown vendor").slice(0, 120),
+      const candidate = {
+        url, kind: source.kind,
+        vendor: String(record.name || "Unknown vendor").slice(0, 120),
         slug: String(record.slug || "").slice(0, 120)
-      });
+      };
+      const previous = selected.get(url);
+      if (!previous || MONITORED_SOURCE_KINDS.indexOf(candidate.kind) < MONITORED_SOURCE_KINDS.indexOf(previous.kind)) selected.set(url, candidate);
     });
   });
-  return [...selected.values()].slice(0, Math.max(0, Math.min(MAX_SOURCES, Number(limit) || MAX_SOURCES)));
+  return [...selected.values()].sort((a, b) => MONITORED_SOURCE_KINDS.indexOf(a.kind) - MONITORED_SOURCE_KINDS.indexOf(b.kind) || a.vendor.localeCompare(b.vendor)).slice(0, Math.max(0, Math.min(MAX_SOURCES, Number(limit) || MAX_SOURCES)));
 }
 
 function extractReadableText(html) {
@@ -149,7 +157,7 @@ async function monitorSources(options) {
   state.lastRunAt = now;
   const report = {
     schemaVersion: 1, generatedAt: now,
-    monitor: { method: "Scheduled fetch of catalogued official pricing references", interval: "daily", maximumSources: MAX_SOURCES },
+    monitor: { method: "Scheduled fetch of catalogued official pricing references and official pricing pages", interval: "daily", maximumSources: MAX_SOURCES, sourceKinds: MONITORED_SOURCE_KINDS },
     sources, changes, failures,
     summary: { monitored: sources.length, changed: changes.length, failed: failures.length, verified: 0 }
   };
@@ -198,5 +206,5 @@ async function main() {
   process.stdout.write(JSON.stringify(report.summary) + "\n");
 }
 
-module.exports = { isAllowedSourceUrl, selectMonitorSources, extractReadableText, fetchSource, monitorSources };
+module.exports = { isAllowedSourceUrl, selectMonitorSources, extractReadableText, fetchSource, monitorSources, MONITORED_SOURCE_KINDS };
 if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });
