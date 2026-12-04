@@ -12,7 +12,7 @@ test("Price Observatory loads its quote engine and keeps quote capture in the ex
 
 test("Price Observatory surfaces Truth Observatory page changes without calling them price changes",()=>{
  assert.match(page,/truth-observatory-monitor\.json/);
- assert.match(page,/page-text changes—not confirmed price changes/i);
+ assert.match(page,/page-text changes and retrieval failures—not confirmed price changes/i);
  assert.match(page,/does not identify which changed or certify a price/i);
 });
 
