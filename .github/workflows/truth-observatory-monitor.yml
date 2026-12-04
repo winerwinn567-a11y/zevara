@@ -80,7 +80,7 @@ jobs:
           rm -f features/truth-observatory-monitor.json
           rm -rf .truth-observatory
           git switch main
-          if [ "${{ steps.monitor.outputs.changed }}" = "true" ] || [ "${{ steps.baseline.outputs.state_exists }}" = "false" ]; then
+          if [ "${{ steps.monitor.outputs.changed }}" = "true" ] || [ "${{ steps.monitor.outputs.publish }}" = "true" ] || [ "${{ steps.baseline.outputs.state_exists }}" = "false" ]; then
             cp /tmp/truth-observatory/report.json features/truth-observatory-monitor.json
             git add features/truth-observatory-monitor.json
             git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "chore(truth-observatory): publish monitor baseline or detected changes"
@@ -95,4 +95,5 @@ jobs:
       - name: Add monitoring summary
         if: always()
         run: |
-          echo "Scheduled official-pricing source monitoring finished. Review any reported failures or change alerts above." >> "$GITHUB_STEP_SUMMARY"
+          echo "Scheduled official-pricing source monitoring finished." >> "$GITHUB_STEP_SUMMARY"
+          if [ -f .truth-observatory/last-run.md ]; then cat .truth-observatory/last-run.md >> "$GITHUB_STEP_SUMMARY"; fi
