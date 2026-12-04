@@ -1,6 +1,16 @@
 "use strict";
 
 (function(root) {
+  function escapeHtml(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, character => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[character]);
+  }
+
   function requiredText(value, label) {
     const result = String(value == null ? "" : value).trim();
     if (!result) throw new Error(label + " is required.");
@@ -199,7 +209,7 @@
     return [...unique.values()];
   }
 
-  const api = { normalizeQuote, compareQuotes, getPriceHistory, mergeQuotes, exportBackup, importBackup };
+  const api = { escapeHtml, normalizeQuote, compareQuotes, getPriceHistory, mergeQuotes, exportBackup, importBackup };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (root) root.BENITEZHPriceObservatory = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
