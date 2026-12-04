@@ -22,7 +22,11 @@ function tokens(value) {
 
 function interpretQuery(query) {
   const normalized = ' ' + normalize(query) + ' ';
-  const discovery = typeof window !== 'undefined' && window.BenitezSoftwareUniverse\n    ? window.BenitezSoftwareUniverse.resolveDiscoveryIntent(query)\n    : null;\n  const expandedQuery = discovery ? discovery.expandedQuery : query;\n  const queryTokens = tokens(expandedQuery);
+  const discovery = typeof window !== 'undefined' && window.BenitezSoftwareUniverse
+    ? window.BenitezSoftwareUniverse.resolveDiscoveryIntent(query)
+    : null;
+  const expandedQuery = discovery ? discovery.expandedQuery : query;
+  const queryTokens = tokens(expandedQuery);
   const categories = [];
   const matchedTerms = [];
   for (const intent of INTENTS) {
@@ -37,7 +41,13 @@ function interpretQuery(query) {
   }
   const freeRequested = /\b(free|no cost|zero cost|without paying)\b/.test(normalized);
   const budget = /\b(cheap|affordable|low cost|budget)\b/.test(normalized);
-  if (discovery) {\n    for (const category of discovery.categories) {\n      if (!categories.includes(category)) categories.push(category);\n    }\n    matchedTerms.push(...discovery.topics);\n  }\n  return { primary: categories[0] || null, categories, matchedTerms, tokens: queryTokens, freeRequested, budgetRequested: budget };
+  if (discovery) {
+    for (const category of discovery.categories) {
+      if (!categories.includes(category)) categories.push(category);
+    }
+    matchedTerms.push(...discovery.topics);
+  }
+  return { primary: categories[0] || null, categories, matchedTerms, tokens: queryTokens, freeRequested, budgetRequested: budget };
 }
 
 function scoreTool(tool, intent) {
