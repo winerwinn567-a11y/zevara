@@ -33,7 +33,7 @@ const CATEGORY_LINKS = Object.freeze({
   "Finance & Accounting": ["Business Operations", "Ecommerce & Retail", "Data & Analytics"],
   "Marketing & Growth": ["CRM & Sales", "Customer Experience", "Website & Content"],
   "Product & Project Management": ["Developer Tools", "Design & Creative", "Productivity & Collaboration"],
-  "Productivity & Collaboration": ["HR & Recruiting", "Project & Project Management", "Automation & Integration"],
+  "Productivity & Collaboration": ["HR & Recruiting", "Product & Project Management", "Automation & Integration"],
   "Website & Content": ["Design & Creative", "Marketing & Growth", "Ecommerce & Retail"]
 });
 
