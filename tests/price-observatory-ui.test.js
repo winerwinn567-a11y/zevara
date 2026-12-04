@@ -45,3 +45,10 @@ test("storage corruption and browser quota errors are surfaced without silently 
  assert.match(page,/Browser storage could not save these quotes/);
  assert.match(page,/catch\(error\)\{\$\("po-message"\)\.textContent=error\.message;\}/);
 });
+
+test("corrupt local quote storage blocks comparison, history, and empty backup export",()=>{
+ assert.match(page,/Saved data unavailable/);
+ assert.match(page,/No empty backup was created/);
+ assert.match(page,/history is unavailable until it is recovered/);
+ assert.match(page,/Comparison unavailable: saved quote data could not be read/);
+});
