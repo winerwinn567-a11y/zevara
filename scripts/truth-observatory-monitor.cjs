@@ -190,7 +190,7 @@ async function monitorSources(options) {
   const coverageChanged = Number(published.summary && published.summary.attempted || 0) !== report.summary.attempted ||
     previousKinds !== currentKinds;
   report.coverageChanged = coverageChanged;
-  report.publish = Boolean(changes.length || newSources.length || recoveries.length || coverageChanged);
+  report.publish = Boolean(changes.length || failures.length || newSources.length || recoveries.length || coverageChanged);
   return { state, report, publish: report.publish };
 }
 
