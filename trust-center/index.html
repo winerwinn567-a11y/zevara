@@ -37,7 +37,7 @@ footer{border-top:1px solid var(--line);padding:23px 0 32px;color:#8993a8;font-s
 <div class="vendor-head"><div><h2>Truth Observatory · Review Queue</h2><div class="category">Prioritized evidence gaps and source checks that need a human decision.</div></div><span class="status needs_review" id="review-total">Preparing…</span></div>
 <div class="facts" id="review-metrics" aria-live="polite"></div>
 <div id="review-items" aria-live="polite"><div class="empty">Loading review queue…</div></div>
-<p class="category">Change detection compares recorded source snapshots only. It does not automatically fetch websites, interpret price changes, or certify claims.</p>
+<p class="category" id="monitor-status" role="status" aria-live="polite">Loading scheduled source-monitor status…</p><p class="category">The scheduled monitor checks catalogued official pricing references once per day. Text changes and retrieval failures are sent to this human review queue. It does not interpret the meaning of a change or certify any claim.</p>
 </section>
 <section class="panel" aria-label="Manual source snapshot capture">
 <div class="vendor-head"><div><h2>Source Snapshot Lab</h2><div class="category">Save a dated copy of source text, then compare later captures for content changes.</div></div><span class="status">Local history</span></div>
@@ -63,7 +63,7 @@ footer{border-top:1px solid var(--line);padding:23px 0 32px;color:#8993a8;font-s
 (function(){
 "use strict";
 const $=id=>document.getElementById(id),api=window.BENITEZHTrustReport,observatory=window.BENITEZHTruthObservatory;
-let catalog=[],reviewQueueItems=[];
+let catalog=[],reviewQueueItems=[],monitorReport={changes:[],failures:[],generatedAt:null,summary:null};
 function esc(value){return String(value==null?"":value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function safeLink(label,value,kind){try{const url=new URL(value);if(url.protocol!=="https:")return null;return '<a class="'+(kind||"")+'" href="'+esc(url.href)+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>';}catch(_){return null;}}
 function evidenceCount(record){return api.countValidSources(record)}
@@ -80,6 +80,9 @@ function renderReviewQueue(records){
    if(source.url)sourceNodeByUrl.set(source.url,id);
   });
  });
+ (Array.isArray(monitorReport.failures)?monitorReport.failures:[]).forEach(failure=>{
+  alerts.push({code:"source-fetch-failed",severity:"medium",nodeId:failure.slug||failure.url,title:String(failure.vendor||"Official source")+" · Scheduled check failed",detail:"Automated source retrieval failed: "+String(failure.error||"Unknown fetch error")});
+ });
  const snapshots=observatory.readSnapshotHistory(),byUrl=new Map();
  snapshots.forEach(snapshot=>{if(!byUrl.has(snapshot.url))byUrl.set(snapshot.url,[]);byUrl.get(snapshot.url).push(snapshot);});
  const changes=[];
@@ -89,6 +92,16 @@ function renderReviewQueue(records){
   const comparison=observatory.compareSnapshots(previous,current);
   if(comparison.changed)changes.push({changed:true,url,nodeId:sourceNodeByUrl.get(url)||null});
  });
+ (Array.isArray(monitorReport.changes)?monitorReport.changes:[]).forEach(change=>{
+  if(change&&change.url&&change.verified===false)changes.push({
+   changed:true,url:change.url,nodeId:change.slug||null,
+   title:String(change.vendor||"Vendor")+" · Official pricing source changed",
+   detail:"Scheduled monitor detected a source-text change on "+new Date(change.changedAt).toLocaleString()+". Review the previous and current excerpts; no claim is automatically verified."
+  });
+ });
+ $("monitor-status").textContent=monitorReport.generatedAt
+  ? "Latest published monitoring report: "+new Date(monitorReport.generatedAt).toLocaleString()+" · "+Number(monitorReport.summary&&monitorReport.summary.monitored||0)+" official pricing pages checked · "+Number(monitorReport.summary&&monitorReport.summary.changed||0)+" change alerts · "+Number(monitorReport.summary&&monitorReport.summary.failed||0)+" fetch failures. Checks run daily; unchanged runs do not publish a new report."
+  : "Scheduled monitoring is configured. The first baseline will appear after its first successful scheduled run.";
  const queue=observatory.buildReviewQueue({alerts,sources,changes},{staleAfterDays:90});
  reviewQueueItems=queue.items;
  const decisions=observatory.readReviewDecisions();
@@ -149,6 +162,7 @@ $("snapshot-form").addEventListener("submit",event=>{
  }catch(error){status.textContent=error.message||"Snapshot could not be saved.";}
 });
 renderSnapshotHistory();
+fetch("/features/truth-observatory-monitor.json",{headers:{Accept:"application/json"}}).then(response=>{if(!response.ok)throw new Error("Monitor report unavailable");return response.json();}).then(data=>{monitorReport=data&&data.schemaVersion===1?data:monitorReport;if(catalog.length)renderReviewQueue(catalog);}).catch(()=>{$("monitor-status").textContent="Scheduled monitor status is temporarily unavailable; existing catalog and manual review tools remain available.";});
 fetch("/features/catalog.json",{headers:{Accept:"application/json"}}).then(response=>{if(!response.ok)throw new Error("Catalog unavailable");return response.json();}).then(data=>{
  catalog=Array.isArray(data)?data:[];
  renderSummary(api.buildTrustSummary(catalog));
