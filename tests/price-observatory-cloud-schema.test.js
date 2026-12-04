@@ -61,7 +61,7 @@ test("cloud tombstones cannot be cleared by a stale-device upsert", () => {
 
 
 test("cloud amount column uses a six-decimal database scale, not only a check constraint", () => {
-  const scaleMigration = fs.readFileSync(path.join(__dirname, "../supabase/migrations/20261205090000_price_observatory_amount_scale.sql"), "utf8");
+  const scaleMigration = fs.readFileSync(path.join(__dirname, "../supabase/migrations/20261204174515_price_observatory_amount_scale.sql"), "utf8");
   assert.match(scaleMigration, /alter\s+table\s+public\.price_observatory_quotes/i);
   assert.match(scaleMigration, /alter\s+column\s+amount\s+type\s+numeric\s*\(\s*16\s*,\s*6\s*\)/i);
   assert.match(scaleMigration, /using\s+amount::numeric\s*\(\s*16\s*,\s*6\s*\)/i);
