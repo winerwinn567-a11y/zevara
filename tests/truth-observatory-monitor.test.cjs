@@ -56,6 +56,7 @@ test("records first successful snapshot without reporting a change", async () =>
   });
   assert.equal(result.report.changes.length, 0);
   assert.equal(result.report.sources.length, 1);
+  assert.equal(result.report.summary.attempted, 1);
   assert.equal(result.report.newSources.length, 1);
   assert.equal(result.report.summary.newlyTracked, 1);
   assert.equal(result.state.sources["https://vendor.example/pricing"].verified, false);
@@ -89,6 +90,7 @@ test("preserves last good baseline when a source fetch fails", async () => {
     fetchImpl: async () => new Response("Unavailable", { status: 503 })
   });
   assert.equal(result.report.failures.length, 1);
+  assert.equal(result.report.summary.attempted, 1);
   assert.equal(result.state.sources[url].sha256, "known-hash");
   assert.equal(result.state.sources[url].verified, false);
 });
