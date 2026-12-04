@@ -197,16 +197,17 @@
       const raw = target.getItem(SNAPSHOT_STORAGE_KEY);
       const parsed = raw ? JSON.parse(raw) : [];
       if (!Array.isArray(parsed)) return [];
-      return parsed.filter(item =>
-        item && typeof item.url === "string" &&
-        /^https:\/\//i.test(item.url) &&
-        typeof item.fingerprint === "string" &&
-        /^[0-9a-f]{8}$/i.test(item.fingerprint) &&
-        typeof item.capturedAt === "string" &&
-        !Number.isNaN(Date.parse(item.capturedAt)) &&
-        Number.isInteger(item.contentLength) && item.contentLength > 0 &&
-        item.verified === false
-      ).slice(-MAX_SNAPSHOTS);
+      return parsed.filter(item => {
+        if (!item || typeof item.url !== "string" ||
+            typeof item.fingerprint !== "string" ||
+            !/^[0-9a-f]{8}$/i.test(item.fingerprint) ||
+            typeof item.capturedAt !== "string" ||
+            Number.isNaN(Date.parse(item.capturedAt)) ||
+            !Number.isInteger(item.contentLength) || item.contentLength < 1 ||
+            item.verified !== false) return false;
+        try { return new URL(item.url).protocol === "https:"; }
+        catch (_) { return false; }
+      }).slice(-MAX_SNAPSHOTS);
     } catch (_) {
       return [];
     }
