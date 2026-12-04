@@ -116,7 +116,7 @@ function renderSnapshotHistory(){
  target.innerHTML=history.slice().reverse().slice(0,8).map((item,index)=>{
   const previous=history.slice(0,history.indexOf(item)).filter(old=>old.url===item.url).slice(-1)[0];
   const changed=previous&&previous.fingerprint!==item.fingerprint;
-  return '<article class="snapshot-row"><div><strong>'+esc(new URL(item.url).hostname+new URL(item.url).pathname)+'</strong><small>'+esc(new Date(item.capturedAt).toLocaleString())+' · '+item.contentLength.toLocaleString('en-US')+' chars</small></div><span class="status '+(changed?'outdated':'')+'">'+(changed?'Changed':'Saved')+'</span></article>';
+  return '<article class="snapshot-row"><div><strong>'+esc(new URL(item.url).hostname+new URL(item.url).pathname)+'</strong><small>'+esc(new Date(item.capturedAt).toLocaleString())+' · '+item.contentLength.toLocaleString('en-US')+' chars</small><small>'+esc(item.excerpt||"Older snapshot: excerpt not retained")+(item.excerptTruncated?" … [excerpt shortened]":"")+'</small></div><span class="status '+(changed?'outdated':'')+'">'+(changed?'Changed':'Saved')+'</span></article>';
  }).join("");
 }
 $("snapshot-form").addEventListener("submit",event=>{
