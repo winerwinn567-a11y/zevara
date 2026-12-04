@@ -63,6 +63,7 @@ jobs:
           cp .truth-observatory/last-run.md /tmp/truth-observatory/last-run.md
           cp features/truth-observatory-monitor.json /tmp/truth-observatory/report.json
           git checkout -- features/truth-observatory-monitor.json
+          rm -rf .truth-observatory
 
           if [ "${{ steps.baseline.outputs.state_exists }}" = "true" ]; then
             git switch -C truth-observatory-state FETCH_HEAD
