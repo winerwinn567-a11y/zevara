@@ -59,3 +59,8 @@ test("comparison UI offers exact commercial-group selection rather than auto-pic
  assert.match(page,/Choose the exact comparison group above before comparing/);
  assert.match(page,/api\.compareQuotes\(load\(\),\$\("po-group-filter"\)\.value\|\|undefined\)/);
 });
+
+test("helper copy explains that multiple pricing groups require deliberate selection",()=>{
+ assert.match(page,/Use the comparison-group selector when more than one commercial group is saved/);
+ assert.doesNotMatch(page,/compare the largest like-for-like group/);
+});
