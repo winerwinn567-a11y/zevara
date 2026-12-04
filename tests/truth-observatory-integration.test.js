@@ -19,3 +19,13 @@ test("Truth Observatory review queue is visibly connected to current catalog rec
  assert.match(page,/record\.pricingUrl/);
  assert.match(page,/record\.verificationStatus/);
 });
+
+test("Trust Center provides a manual snapshot capture and local comparison workflow",()=>{
+ assert.match(page,/id="snapshot-form"/);
+ assert.match(page,/id="snapshot-url"/);
+ assert.match(page,/id="snapshot-content"/);
+ assert.match(page,/observatory\.recordSnapshot/);
+ assert.match(page,/observatory\.readSnapshotHistory/);
+ assert.match(page,/does not automatically visit the URL/i);
+ assert.match(page,/not synced across devices/i);
+});
