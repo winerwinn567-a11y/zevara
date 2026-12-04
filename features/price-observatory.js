@@ -117,7 +117,7 @@
   function exportBackup(rows, exportedAt = new Date().toISOString()) {
     if (!Array.isArray(rows) || rows.length > 1000) throw new Error("Backup can contain at most 1000 quotes.");
     const quotes = rows.map(normalizeQuote);
-    return { schema: "benitezh-price-observatory", version: 1, exportedAt: validDate(String(exportedAt).slice(0, 10)) === String(exportedAt).slice(0, 10) ? exportedAt : exportedAt, quotes };
+    const timestamp = new Date(exportedAt);\n    if (!Number.isFinite(timestamp.getTime())) throw new Error("Backup export timestamp must be valid.");\n    return { schema: "benitezh-price-observatory", version: 1, exportedAt: timestamp.toISOString(), quotes };
   }
 
   function importBackup(input) {
