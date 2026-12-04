@@ -123,3 +123,9 @@ test("scheduled monitor copies the state file before switching to the state bran
  assert.match(workflow,/^\s*cp \.truth-observatory\/source-monitor-state\.json \/tmp\/truth-observatory\/source-monitor-state\.json\s*$/m);
  assert.doesNotMatch(workflow,/^\s*#.*\\n\s*cp \.truth-observatory\/source-monitor-state\.json/m);
 });
+
+
+test("Trust Center labels imported legacy source baselines distinctly",()=>{
+ assert.match(page,/baseline-imported/);
+ assert.match(page,/Existing baseline imported/);
+});
