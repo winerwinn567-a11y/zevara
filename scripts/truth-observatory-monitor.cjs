@@ -16,14 +16,9 @@ function isAllowedSourceUrl(value) {
     if (url.protocol !== "https:" || !url.hostname || url.username || url.password) return false;
     const host = url.hostname.toLowerCase().replace(/^\[|\]$/g, "");
     if (host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local")) return false;
-    if (net.isIP(host)) {
-      if (host.includes(":")) return host === "::1" ? false : !/^f[cd]|^fe[89ab]/i.test(host);
-      const parts = host.split(".").map(Number);
-      return !(parts[0] === 10 || parts[0] === 127 || parts[0] === 0 ||
-        (parts[0] === 169 && parts[1] === 254) ||
-        (parts[0] === 172 && parts[1] >= 16 && parts[1] <= 31) ||
-        (parts[0] === 192 && parts[1] === 168) || parts[0] >= 224);
-    }
+    // Monitor only named public hosts from the catalog; reject every IP literal.
+    // This avoids private, loopback, link-local, and IPv4-mapped IPv6 targets.
+    if (net.isIP(host)) return false;
     return true;
   } catch (_) { return false; }
 }
