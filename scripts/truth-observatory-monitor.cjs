@@ -120,6 +120,7 @@ async function monitorSources(options) {
   const now = new Date(opts.now || new Date().toISOString()).toISOString();
   const fetchImpl = opts.fetchImpl || globalThis.fetch;
   if (typeof fetchImpl !== "function") throw new Error("Fetch is not available in this Node runtime.");
+  const legacyEventHistory = Boolean(opts.state && opts.state.schemaVersion === 1 && opts.state.sources && !Array.isArray(opts.state.events));
   const state = opts.state && opts.state.schemaVersion === 1 && opts.state.sources
     ? { schemaVersion: 1, lastRunAt: opts.state.lastRunAt || null, sources: { ...opts.state.sources }, events: Array.isArray(opts.state.events) ? opts.state.events.slice(-500) : [] }
     : { schemaVersion: 1, lastRunAt: null, sources: {}, events: [] };
@@ -164,16 +165,26 @@ async function monitorSources(options) {
         : { vendor: source.vendor, slug: source.slug, url: source.url, lastAttemptAt: now, lastError: String(error && error.message || error).slice(0, 240), verified: false };
     }
   }
-  const addEvent = (type, item, detail) => {
+  const addEvent = (type, item, detail, occurredAt) => {
     const event = {
       type, vendor: item.vendor, slug: item.slug, url: item.url,
-      occurredAt: item.changedAt || item.checkedAt || item.firstCheckedAt || item.recoveredAt || now,
+      occurredAt: occurredAt || item.changedAt || item.checkedAt || item.firstCheckedAt || item.recoveredAt || now,
       detail: String(detail || "").slice(0, 300),
       verified: false
     };
     event.id = crypto.createHash("sha256").update(JSON.stringify(event)).digest("hex");
     state.events.push(event);
   };
+  if (legacyEventHistory) {
+    Object.values(state.sources).filter(item => item && item.checkedAt && item.url).forEach(item => {
+      addEvent(
+        "baseline-imported",
+        item,
+        "Existing source baseline imported into persistent history; original snapshot date: " + String(item.checkedAt).slice(0, 10) + ".",
+        now
+      );
+    });
+  }
   newSources.forEach(item => addEvent("source-added", item, "First successful official-source snapshot recorded."));
   changes.forEach(item => addEvent("source-changed", item, "Source text fingerprint changed; human review required."));
   failures.forEach(item => addEvent("source-failed", item, item.error));
@@ -192,7 +203,8 @@ async function monitorSources(options) {
   const coverageChanged = Number(published.summary && published.summary.attempted || 0) !== report.summary.attempted ||
     previousKinds !== currentKinds;
   report.coverageChanged = coverageChanged;
-  report.publish = Boolean(changes.length || failures.length || newSources.length || recoveries.length || coverageChanged);
+  report.historyInitialized = legacyEventHistory;
+  report.publish = Boolean(legacyEventHistory || changes.length || failures.length || newSources.length || recoveries.length || coverageChanged);
   return { state, report, publish: report.publish };
 }
 
