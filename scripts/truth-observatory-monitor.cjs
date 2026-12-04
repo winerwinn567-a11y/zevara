@@ -123,13 +123,20 @@ async function monitorSources(options) {
   const state = opts.state && opts.state.schemaVersion === 1 && opts.state.sources
     ? { schemaVersion: 1, lastRunAt: opts.state.lastRunAt || null, sources: { ...opts.state.sources } }
     : { schemaVersion: 1, lastRunAt: null, sources: {} };
-  const sources = [], changes = [], failures = [], newSources = [];
+  const sources = [], changes = [], failures = [], newSources = [], recoveries = [];
   for (const source of selectMonitorSources(opts.catalog, opts.limit)) {
     try {
       const readable = await fetchSource(source.url, fetchImpl);
       const sha256 = crypto.createHash("sha256").update(readable, "utf8").digest("hex");
       const previous = state.sources[source.url];
       const excerpt = readable.slice(0, MAX_EXCERPT_CHARS);
+      if (previous && previous.lastError) {
+        recoveries.push({
+          vendor: source.vendor, slug: source.slug, url: source.url,
+          recoveredAt: now, previousError: String(previous.lastError).slice(0, 240),
+          verified: false, requiresHumanReview: false
+        });
+      }
       const current = {
         vendor: source.vendor, slug: source.slug, url: source.url,
         sha256, checkedAt: now, contentLength: readable.length,
@@ -159,8 +166,8 @@ async function monitorSources(options) {
   const report = {
     schemaVersion: 1, generatedAt: now,
     monitor: { method: "Scheduled fetch of catalogued official pricing references and official pricing pages", interval: "daily", maximumSources: MAX_SOURCES, sourceKinds: MONITORED_SOURCE_KINDS },
-    sources, changes, failures, newSources,
-    summary: { attempted: sources.length + failures.length, monitored: sources.length, changed: changes.length, failed: failures.length, newlyTracked: newSources.length, verified: 0 }
+    sources, changes, failures, newSources, recoveries,
+    summary: { attempted: sources.length + failures.length, monitored: sources.length, changed: changes.length, failed: failures.length, newlyTracked: newSources.length, recovered: recoveries.length, verified: 0 }
   };
   const published = opts.publishedReport || {};
   const previousKinds = JSON.stringify(published.monitor && published.monitor.sourceKinds || []);
@@ -168,7 +175,7 @@ async function monitorSources(options) {
   const coverageChanged = Number(published.summary && published.summary.attempted || 0) !== report.summary.attempted ||
     previousKinds !== currentKinds;
   report.coverageChanged = coverageChanged;
-  report.publish = Boolean(changes.length || newSources.length || coverageChanged);
+  report.publish = Boolean(changes.length || newSources.length || recoveries.length || coverageChanged);
   return { state, report, publish: report.publish };
 }
 
@@ -207,6 +214,7 @@ async function main() {
       "Current SHA-256: " + change.currentSha256,
       ""
     ]),
+    ...(report.recoveries.length ? ["## Recovered sources", "", ...report.recoveries.map(item => "- " + item.vendor + " — " + item.url + " (previous error: " + item.previousError + ")")] : []),
     ...(report.failures.length ? ["## Fetch failures", "", ...report.failures.map(item => "- " + item.vendor + " — " + item.url + ": " + item.error)] : [])
   ];
   await fs.writeFile(path.join(directory, "last-run.md"), issueLines.join("\n") + "\n");
