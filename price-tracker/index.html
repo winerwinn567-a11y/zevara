@@ -103,9 +103,11 @@ async function syncCloudQuotes(){
  const remote=await cloudAdapter.list();
  const merged=cloudApi.reconcileQuotes(load(),remote,api.mergeQuotes);
  await cloudAdapter.upsert(merged);
- save(merged);
+ const confirmedRemote=await cloudAdapter.list();
+ const confirmed=cloudApi.reconcileQuotes(merged,confirmedRemote,api.mergeQuotes);
+ save(confirmed);
  render();
- cloudStatus("Sync complete: "+merged.length+" quote(s) are available in this account. Quotes remain unverified.");
+ cloudStatus("Sync complete: "+confirmed.length+" quote(s) are available in this account. Quotes remain unverified.");
 }
 async function persistQuotes(rows){
  save(rows);
