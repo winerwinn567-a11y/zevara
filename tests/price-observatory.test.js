@@ -50,7 +50,7 @@ test("compares only quotes with matching country, currency, comparison group, se
     {...base, vendor:"Different seats", seats:10, amount:240},
     {...base, vendor:"Different basis", pricingBasis:"per-seat", amount:20}
   ];
-  const result = P.compareQuotes(quotes);
+  const result = P.compareQuotes(quotes, "small-business-crm|US|USD|5|account-total");
   assert.equal(result.comparable.length, 2);
   assert.deepEqual(result.comparable.map(q=>q.vendor), ["Acme","Beta"]);
   assert.equal(result.comparable[0].monthlyTotal, 10);
