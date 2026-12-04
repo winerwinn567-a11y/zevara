@@ -25,7 +25,7 @@
   }
 
   function normalizeContent(value) {
-    return String(value == null ? "" : value).replace(/\r\n?/g, "\n").trim().replace(/[ \t]+/g, " ");
+    return String(value == null ? "" : value).replace(/\r\n?/g, "\n").trim().replace(/\s+/g, " ");
   }
 
   // Small deterministic non-cryptographic fingerprint for change comparison.
