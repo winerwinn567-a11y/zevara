@@ -29,3 +29,10 @@ test("Trust Center provides a manual snapshot capture and local comparison workf
  assert.match(page,/does not automatically visit the URL/i);
  assert.match(page,/not synced across devices/i);
 });
+
+test("routes changed browser snapshots into the human evidence review queue",()=>{
+ assert.match(page,/sourceNodeByUrl/);
+ assert.match(page,/observatory\.readSnapshotHistory\(\)/);
+ assert.match(page,/observatory\.compareSnapshots\(previous,current\)/);
+ assert.match(page,/buildReviewQueue\(\{alerts,sources,changes\}/);
+});
