@@ -56,6 +56,8 @@ test("records first successful snapshot without reporting a change", async () =>
   });
   assert.equal(result.report.changes.length, 0);
   assert.equal(result.report.sources.length, 1);
+  assert.equal(result.report.newSources.length, 1);
+  assert.equal(result.report.summary.newlyTracked, 1);
   assert.equal(result.state.sources["https://vendor.example/pricing"].verified, false);
   assert.match(result.state.sources["https://vendor.example/pricing"].sha256, /^[a-f0-9]{64}$/);
 });
@@ -123,4 +125,18 @@ test("includes catalogued official pricing page variants but excludes product an
  assert.deepEqual(sources.map(source=>source.kind),[
   "official_pricing_reference","official_us_pricing_page","official_plans_page"
  ]);
+});
+
+
+test("does not flag already baselined sources as newly tracked on unchanged runs", async () => {
+ const url="https://vendor.example/pricing";
+ const prior={vendor:"Vendor",slug:"vendor",url,sha256:"",checkedAt:"2026-12-03T09:00:00.000Z",excerpt:"",verified:false};
+ const first=await monitorSources({
+  catalog:[{name:"Vendor",slug:"vendor",sources:[{kind:"official_pricing_reference",url}]}],
+  state:{schemaVersion:1,sources:{[url]:prior}},
+  now:"2026-12-04T09:00:00.000Z",
+  fetchImpl:async()=>new Response("<p>Same</p>",{status:200,headers:{"content-type":"text/html"}})
+ });
+ assert.equal(first.report.newSources.length,0);
+ assert.equal(first.report.summary.newlyTracked,0);
 });
