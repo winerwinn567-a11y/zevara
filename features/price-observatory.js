@@ -148,6 +148,17 @@
     return { observations, latestChange, verified: false };
   }
 
+  function mergeQuotes(existing, incoming) {
+    if (!Array.isArray(existing) || !Array.isArray(incoming)) throw new Error("Quotes to merge must be arrays.");
+    const unique = new Map();
+    existing.concat(incoming).forEach(row => {
+      const quote = normalizeQuote(row);
+      if (!unique.has(quote.id)) unique.set(quote.id, quote);
+    });
+    if (unique.size > 1000) throw new Error("Price Observatory can store at most 1000 quotes.");
+    return [...unique.values()];
+  }
+
   function exportBackup(rows, exportedAt = new Date().toISOString()) {
     if (!Array.isArray(rows) || rows.length > 1000) throw new Error("Backup can contain at most 1000 quotes.");
     const quotes = rows.map(normalizeQuote);
@@ -168,7 +179,7 @@
     return [...unique.values()];
   }
 
-  const api = { normalizeQuote, compareQuotes, getPriceHistory, exportBackup, importBackup };
+  const api = { normalizeQuote, compareQuotes, getPriceHistory, mergeQuotes, exportBackup, importBackup };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (root) root.BENITEZHPriceObservatory = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
