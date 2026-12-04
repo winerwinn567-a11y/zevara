@@ -34,7 +34,7 @@
 <div class="field"><label>Official vendor host (optional)</label><input id="po-host" placeholder="e.g. vendor.com"></div>
 <div class="field full"><label>Source URL</label><input id="po-source" type="url" placeholder="https://vendor.com/pricing"></div>
 </div>
-<div class="actions"><button id="po-save">Save quote</button><button class="secondary" id="po-compare">Compare saved quotes</button></div>
+<div class="actions"><button id="po-save">Save quote</button><button class="secondary" id="po-compare">Compare saved quotes</button><button class="secondary" id="po-export">Export backup</button><button class="secondary" id="po-import">Import backup</button><input id="po-import-file" type="file" accept="application/json,.json" hidden></div>
 <p class="hint" id="po-message" aria-live="polite"></p>
 <div id="po-results" class="empty">No quotes recorded in this browser yet.</div>
 </section>
@@ -80,6 +80,29 @@ $("po-save").addEventListener("click",()=>{
  const q=api.normalizeQuote({vendor:$("po-vendor").value,product:$("po-product").value,plan:$("po-plan").value,comparisonGroup:$("po-group").value,country:$("po-country").value,currency:$("po-currency").value,amount:$("po-amount").value,billingPeriod:$("po-period").value,seats:Number($("po-seats").value),pricingBasis:$("po-basis").value,observedAt:$("po-date").value,sourceUrl:$("po-source").value,officialHost:$("po-host").value});
  const rows=load();if(rows.some(x=>x.id===q.id))throw new Error("This quote already exists.");rows.push(q);save(rows);$("po-message").textContent="Quote saved locally as unverified evidence.";render();
  }catch(e){$("po-message").textContent=e.message;}
+});
+$("po-export").addEventListener("click",()=>{
+ try{
+  const backup=api.exportBackup(load());
+  const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="benitezh-price-observatory-backup.json";a.click();URL.revokeObjectURL(url);
+  $("po-message").textContent="JSON backup exported. Keep it somewhere safe; quotes are still unverified.";
+ }catch(e){$("po-message").textContent=e.message;}
+});
+$("po-import").addEventListener("click",()=>$("po-import-file").click());
+$("po-import-file").addEventListener("change",async event=>{
+ const file=event.target.files&&event.target.files[0];if(!file)return;
+ if(file.size>2*1024*1024){$("po-message").textContent="Backup file exceeds the 2 MB limit.";event.target.value="";return;}
+ try{
+  const incoming=api.importBackup(JSON.parse(await file.text()));
+  const existing=load(),byId=new Map(existing.map(q=>[q.id,q]));
+  incoming.forEach(q=>{if(!byId.has(q.id))byId.set(q.id,q);});
+  if(byId.size>1000)throw new Error("Import would exceed the 1000 quote limit.");
+  save([...byId.values()]);render();
+  $("po-message").textContent=(byId.size-existing.length)+" new quote(s) imported. All remain unverified.";
+ }catch(e){$("po-message").textContent="Import failed: "+e.message;}
+ finally{event.target.value="";}
 });
 $("po-compare").addEventListener("click",()=>{
  try{
