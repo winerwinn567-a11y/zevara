@@ -90,3 +90,14 @@ test("does not trust imported IDs when creating canonical quote identity",()=>{
  const forged=P.normalizeQuote({...base,id:"attacker-controlled-id"});
  assert.equal(forged.id,normal.id);
 });
+
+test("requires an explicit comparison-group choice when saved quotes span multiple commercial groups",()=>{
+ const quotes=[{...base,vendor:"Acme"},{...base,vendor:"Beta",comparisonGroup:"project-management"},{...base,vendor:"Gamma",comparisonGroup:"project-management"}];
+ const pending=P.compareQuotes(quotes);
+ assert.equal(pending.ambiguous,true);
+ assert.equal(pending.comparable.length,0);
+ assert.equal(pending.availableGroups.length,2);
+ const selected=P.compareQuotes(quotes,"project-management|US|USD|5|account-total");
+ assert.equal(selected.ambiguous,false);
+ assert.deepEqual(selected.comparable.map(q=>q.vendor),["Beta","Gamma"]);
+});
