@@ -67,15 +67,28 @@ function esc(value){return String(value==null?"":value).replace(/[&<>"']/g,c=>({
 function safeLink(label,value,kind){try{const url=new URL(value);if(url.protocol!=="https:")return null;return '<a class="'+(kind||"")+'" href="'+esc(url.href)+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>';}catch(_){return null;}}
 function evidenceCount(record){return api.countValidSources(record)}
 function renderReviewQueue(records){
- const alerts=[],sources=[];
+ const alerts=[],sources=[],sourceNodeByUrl=new Map();
  records.forEach(record=>{
   const name=String(record.name||"Unnamed software");
   if(!record.officialWebsiteUrl||!/^https:\/\//i.test(String(record.officialWebsiteUrl)))alerts.push({code:"missing-official-source",severity:"medium",nodeId:record.slug||name,title:name+" · Official source missing",detail:"Add and review an official vendor website URL."});
   if(!record.pricingUrl||!/^https:\/\//i.test(String(record.pricingUrl)))alerts.push({code:"missing-pricing-source",severity:"medium",nodeId:record.slug||name,title:name+" · Pricing source missing",detail:"Add a current pricing reference before presenting price claims."});
   if(["outdated","needs_review","unconfirmed"].includes(record.verificationStatus))alerts.push({code:"catalog-review",severity:"high",nodeId:record.slug||name,title:name+" · "+String(record.verificationStatus).replace(/_/g," "),detail:"Review the vendor record and its supporting evidence."});
-  (Array.isArray(record.sources)?record.sources:[]).forEach((source,index)=>sources.push({id:(record.slug||name)+"-source-"+index,title:source.title||name+" source",url:source.url,checkedAt:source.checkedAt}));
+  (Array.isArray(record.sources)?record.sources:[]).forEach((source,index)=>{
+   const id=(record.slug||name)+"-source-"+index;
+   sources.push({id,title:source.title||name+" source",url:source.url,checkedAt:source.checkedAt});
+   if(source.url)sourceNodeByUrl.set(source.url,id);
+  });
  });
- const queue=observatory.buildReviewQueue({alerts,sources},{staleAfterDays:90});
+ const snapshots=observatory.readSnapshotHistory(),byUrl=new Map();
+ snapshots.forEach(snapshot=>{if(!byUrl.has(snapshot.url))byUrl.set(snapshot.url,[]);byUrl.get(snapshot.url).push(snapshot);});
+ const changes=[];
+ byUrl.forEach((history,url)=>{
+  if(history.length<2)return;
+  const previous=history[history.length-2],current=history[history.length-1];
+  const comparison=observatory.compareSnapshots(previous,current);
+  if(comparison.changed)changes.push({changed:true,url,nodeId:sourceNodeByUrl.get(url)||null});
+ });
+ const queue=observatory.buildReviewQueue({alerts,sources,changes},{staleAfterDays:90});
  $("review-total").textContent=queue.metrics.total.toLocaleString("en-US")+" review items";
  $("review-metrics").innerHTML="<span>"+queue.metrics.highPriority+" high priority</span><span>"+queue.metrics.mediumPriority+" medium priority</span><span>"+queue.metrics.lowPriority+" low priority</span>";
  $("review-items").innerHTML=queue.items.length?queue.items.slice(0,12).map(item=>'<article class="vendor"><div class="vendor-head"><h2>'+esc(item.title)+'</h2><span class="status needs_review">'+esc(item.priority)+'</span></div><div class="category">'+esc(item.detail)+'</div></article>').join(""):'<div class="empty">No evidence review items were generated from the current catalog records.</div>';
