@@ -64,3 +64,9 @@ test("helper copy explains that multiple pricing groups require deliberate selec
  assert.match(page,/Use the comparison-group selector when more than one commercial group is saved/);
  assert.doesNotMatch(page,/compare the largest like-for-like group/);
 });
+
+test("Price Observatory HTML rendering uses a shared escaper that encodes apostrophes in quoted links",()=>{
+ assert.match(page,/const esc=api\.escapeHtml/);
+ assert.match(page,/esc\(q\.sourceUrl\)/);
+ assert.match(page,/esc\(safeLink\(x\.url\)\)/);
+});
