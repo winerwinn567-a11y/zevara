@@ -30,13 +30,16 @@ jobs:
           node-version: "20"
 
       - name: Restore last successful source baselines
+        id: baseline
         shell: bash
         run: |
           mkdir -p .truth-observatory
           if git ls-remote --exit-code --heads origin truth-observatory-state >/dev/null 2>&1; then
             git fetch origin truth-observatory-state
             git show origin/truth-observatory-state:.truth-observatory/source-monitor-state.json > .truth-observatory/source-monitor-state.json
+            echo "state_exists=true" >> "$GITHUB_OUTPUT"
           else
+            echo "state_exists=false" >> "$GITHUB_OUTPUT"
             printf '{"schemaVersion":1,"sources":{}}\n' > .truth-observatory/source-monitor-state.json
           fi
 
