@@ -23,7 +23,7 @@
     try {
       parsed = new URL(input.includes("://") ? input : "https://" + input);
     } catch (_) {
-      throw new Error("Official host must contain only a hostname, or a clean HTTPS origin.");
+      throw new Error("Official host must be a hostname only, or a clean HTTPS origin.");
     }
     const hostname = parsed.hostname.toLowerCase();
     const validHostname = /^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
@@ -37,7 +37,7 @@
       parsed.hash ||
       !validHostname.test(hostname)
     ) {
-      throw new Error("Official host must contain only a hostname, or a clean HTTPS origin.");
+      throw new Error("Official host must be a hostname only, or a clean HTTPS origin.");
     }
     return hostname.replace(/^www\./, "");
   }
