@@ -67,8 +67,9 @@ const api=window.BENITEZHPriceObservatory;
 if(!api)return;
 const key="benitezh.price-observatory.quotes.v1";
 const $=id=>document.getElementById(id);
-const load=()=>{try{const v=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(v)?v:[]}catch(_){return[]}};
-const save=rows=>localStorage.setItem(key,JSON.stringify(rows));
+let storageReadError=null;
+const load=()=>{try{const raw=localStorage.getItem(key);if(raw===null)return[];const v=JSON.parse(raw);if(!Array.isArray(v))throw new Error("Saved quote data is not a valid list.");return v;}catch(error){storageReadError=error;return[]}};
+const save=rows=>{if(storageReadError)throw new Error("Saved data could not be read safely. Export or recover the browser data before making changes.");if(!Array.isArray(rows)||rows.length>1000)throw new Error("Price Observatory can store at most 1000 quotes.");try{localStorage.setItem(key,JSON.stringify(rows));}catch(error){throw new Error("Browser storage could not save these quotes. Free browser storage space or export a backup before trying again.");}};
 const esc=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 $("po-date").value=new Date().toISOString().slice(0,10);
 function render(){
@@ -87,7 +88,7 @@ $("po-delete").addEventListener("click",()=>{
  const selected=$("po-history-select").value,rows=load();
  if(selected===""||!rows[Number(selected)]){$("po-message").textContent="Choose a saved quote to delete.";return;}
  if(!window.confirm("Delete this saved quote from this browser? Export a backup first if you may need it later."))return;
- rows.splice(Number(selected),1);save(rows);render();$("po-message").textContent="Selected quote deleted from this browser.";
+ try{rows.splice(Number(selected),1);save(rows);render();$("po-message").textContent="Selected quote deleted from this browser.";}catch(error){$("po-message").textContent=error.message;}
 });
 $("po-history").addEventListener("click",()=>{
  const index=Number($("po-history-select").value),rows=load();
@@ -129,6 +130,7 @@ $("po-compare").addEventListener("click",()=>{
  }catch(e){$("po-message").textContent=e.message;}
 });
 render();
+if(storageReadError)$("po-message").textContent="Saved quote data could not be read. No data has been overwritten; avoid saving until the browser data is recovered.";
 const watchStatus=$("po-watch-status"),watchChanges=$("po-watch-changes");
 const safeLink=url=>{try{const u=new URL(url,location.origin);return u.protocol==="https:"?u.href:"#"}catch(_){return "#"}};
 fetch("/features/truth-observatory-monitor.json",{cache:"no-store"})
