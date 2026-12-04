@@ -172,3 +172,15 @@ test("turns scheduled monitor changes into named human review queue items",()=>{
  assert.equal(queue.items[0].sourceUrl,"https://vendor.example/pricing");
  assert.equal(queue.items[0].verified,false);
 });
+
+
+test("preserves source URLs on scheduled retrieval failure review alerts",()=>{
+ const queue=O.buildReviewQueue({alerts:[{
+  code:"source-fetch-failed",nodeId:"vendor-a",
+  sourceUrl:"https://vendor.example/pricing",
+  title:"Vendor A · Scheduled check failed",
+  detail:"HTTP 403"
+ }]});
+ assert.equal(queue.items[0].sourceUrl,"https://vendor.example/pricing");
+ assert.equal(queue.items[0].verified,false);
+});
