@@ -40,3 +40,8 @@ test("cloud upserts have a stable unique key per authenticated owner", () => {
   assert.match(keyMigration, /create unique index if not exists price_observatory_quotes_user_quote_key_uidx/i);
   assert.match(keyMigration, /on public\.price_observatory_quotes\s*\(user_id, quote_key\)/i);
 });
+
+test("cloud quote deletions retain a tombstone for stale-device reconciliation", () => {
+  const tombstoneMigration = fs.readFileSync(path.join(__dirname, "../supabase/migrations/20261204113000_price_observatory_quote_tombstones.sql"), "utf8");
+  assert.match(tombstoneMigration, /add column if not exists deleted_at timestamptz/i);
+});
