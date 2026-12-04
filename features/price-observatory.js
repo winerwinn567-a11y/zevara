@@ -221,7 +221,19 @@
     return [...unique.values()];
   }
 
-  const api = { escapeHtml, normalizeQuote, compareQuotes, getPriceHistory, mergeQuotes, exportBackup, importBackup };
+  // The cloud table caps quote_key at 1200 characters. The key is a JSON string,
+  // so quote marks in names are escaped and can roughly double their length.
+  const CLOUD_KEY_MAX_LENGTH = 1200;
+  function cloudSyncable(quote) {
+    return Boolean(quote) && typeof quote.id === "string" && quote.id.length <= CLOUD_KEY_MAX_LENGTH;
+  }
+  function assertCloudSyncable(quote) {
+    if (!cloudSyncable(quote)) {
+      throw new Error("This quote is too long to sync to your account. Shorten the vendor, product, plan or comparison group name, or remove quote marks from them.");
+    }
+  }
+
+  const api = { escapeHtml, normalizeQuote, compareQuotes, getPriceHistory, mergeQuotes, exportBackup, importBackup, CLOUD_KEY_MAX_LENGTH, cloudSyncable, assertCloudSyncable };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (root) root.BENITEZHPriceObservatory = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

@@ -102,12 +102,14 @@ async function syncCloudQuotes(){
  cloudStatus("Syncing private quotes…");
  const remote=await cloudAdapter.list();
  const merged=cloudApi.reconcileQuotes(load(),remote,api.mergeQuotes);
- await cloudAdapter.upsert(merged);
+ const uploadable=merged.filter(api.cloudSyncable);
+ const skipped=merged.length-uploadable.length;
+ await cloudAdapter.upsert(uploadable);
  const confirmedRemote=await cloudAdapter.list();
  const confirmed=cloudApi.reconcileQuotes(merged,confirmedRemote,api.mergeQuotes);
  save(confirmed);
  render();
- cloudStatus("Sync complete: "+confirmed.length+" quote(s) are available in this account. Quotes remain unverified.");
+ cloudStatus("Sync complete: "+confirmed.length+" quote(s) are available in this account. Quotes remain unverified."+(skipped?" "+skipped+" quote(s) are too long to sync and remain only in this browser.":""));
 }
 async function persistQuotes(rows){
  save(rows);
@@ -195,7 +197,7 @@ function render(){
 $("po-save").addEventListener("click",async()=>{
  try{
  const q=api.normalizeQuote({vendor:$("po-vendor").value,product:$("po-product").value,plan:$("po-plan").value,comparisonGroup:$("po-group").value,country:$("po-country").value,currency:$("po-currency").value,amount:$("po-amount").value,billingPeriod:$("po-period").value,seats:Number($("po-seats").value),pricingBasis:$("po-basis").value,observedAt:$("po-date").value,sourceUrl:$("po-source").value,officialHost:$("po-host").value});
- const existing=load(),rows=api.mergeQuotes(existing,[q]);if(rows.length===existing.length)throw new Error("This quote already exists.");const synced=await persistQuotes(rows);$("po-message").textContent=synced?"Quote saved locally and synced to your private account as unverified evidence.":cloudEnabled?"Quote saved locally; cloud sync did not complete.":"Quote saved locally as unverified evidence.";render();
+ api.assertCloudSyncable(q);const existing=load(),rows=api.mergeQuotes(existing,[q]);if(rows.length===existing.length)throw new Error("This quote already exists.");const synced=await persistQuotes(rows);$("po-message").textContent=synced?"Quote saved locally and synced to your private account as unverified evidence.":cloudEnabled?"Quote saved locally; cloud sync did not complete.":"Quote saved locally as unverified evidence.";render();
  }catch(e){$("po-message").textContent=e.message;}
 });
 $("po-delete").addEventListener("click",async()=>{
