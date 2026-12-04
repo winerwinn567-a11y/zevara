@@ -29,7 +29,7 @@ test("cloud UI requires sign-in and explicit consent while preserving local fall
   assert.match(html, /I want to enable private cloud sync/);
   assert.match(html, /localStorage\.setItem\(key,JSON\.stringify\(rows\)\)/);
   assert.match(html, /const save=rows=>/);
-  assert.match(html, /save\(merged\)/);
+  assert.match(html, /save\(confirmed\)/);
   assert.match(html, /save\(rows\)/);
   assert.match(html, /cloudApi\.reconcileQuotes/);
   assert.match(html, /price-observatory\.cloud-consent\.v1/);
@@ -42,7 +42,7 @@ test("cloud sync rechecks remote tombstones after upsert before saving local sta
   const end = html.indexOf("async function persistQuotes(", start);
   assert.ok(start >= 0 && end > start, "cloud sync function must be present");
   const sync = html.slice(start, end);
-  assert.ok(sync.indexOf("await cloudAdapter.upsert(merged)") < sync.indexOf("const confirmedRemote = await cloudAdapter.list()"));
+  assert.ok(sync.indexOf("await cloudAdapter.upsert(merged)") < sync.indexOf("const confirmedRemote=await cloudAdapter.list()"));
   assert.match(sync, /cloudApi\.reconcileQuotes\(merged, confirmedRemote, api\.mergeQuotes\)/);
   assert.match(sync, /save\(confirmed\)/);
 });
