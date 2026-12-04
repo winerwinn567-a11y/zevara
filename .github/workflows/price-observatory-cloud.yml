@@ -7,6 +7,10 @@ on:
       - "features/price-observatory*.js"
       - "supabase/migrations/*price_observatory*.sql"
       - "tests/price-observatory*.test.js"
+      - "supabase/tests/**"
+      - "scripts/db-test-price-observatory.sh"
+      - "docs/price-observatory-rollback.sql"
+      - "tests/browser/**"
       - ".github/workflows/price-observatory-cloud.yml"
   push:
     branches:
@@ -17,6 +21,10 @@ on:
       - "features/price-observatory*.js"
       - "supabase/migrations/*price_observatory*.sql"
       - "tests/price-observatory*.test.js"
+      - "supabase/tests/**"
+      - "scripts/db-test-price-observatory.sh"
+      - "docs/price-observatory-rollback.sql"
+      - "tests/browser/**"
       - ".github/workflows/price-observatory-cloud.yml"
 
 permissions:
@@ -30,34 +38,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Test quote calculations and validation
-        id: quote_tests
+      # Glob, not a file list, so a new Price Observatory test cannot be silently skipped.
+      - name: Run all Price Observatory unit tests
+        id: unit_tests
         continue-on-error: true
         run: |
           set +e
-          node --test tests/price-observatory.test.js tests/price-observatory-history.test.js tests/price-observatory-ui.test.js > po-quote-tests.log 2>&1
+          node --test tests/price-observatory*.test.js > po-unit-tests.log 2>&1
           code=$?
-          cat po-quote-tests.log
-          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
-          exit 0
-      - name: Test secure cloud schema
-        id: schema_tests
-        continue-on-error: true
-        run: |
-          set +e
-          node --test tests/price-observatory-cloud-schema.test.js > po-schema-tests.log 2>&1
-          code=$?
-          cat po-schema-tests.log
-          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
-          exit 0
-      - name: Test cloud adapter and owner isolation
-        id: cloud_tests
-        continue-on-error: true
-        run: |
-          set +e
-          node --test tests/price-observatory-cloud.test.js tests/price-observatory-cloud-ui.test.js > po-cloud-tests.log 2>&1
-          code=$?
-          cat po-cloud-tests.log
+          cat po-unit-tests.log
           echo "exit_code=$code" >> "$GITHUB_OUTPUT"
           exit 0
       - name: Upload test diagnostics
@@ -65,18 +54,35 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: price-observatory-test-diagnostics
-          path: |
-            po-quote-tests.log
-            po-schema-tests.log
-            po-cloud-tests.log
+          path: po-unit-tests.log
           if-no-files-found: warn
           retention-days: 7
-      - name: Fail if any Price Observatory test group failed
+      - name: Fail if the Price Observatory unit tests failed
         if: always()
         env:
-          QUOTE_EXIT: ${{ steps.quote_tests.outputs.exit_code }}
-          SCHEMA_EXIT: ${{ steps.schema_tests.outputs.exit_code }}
-          CLOUD_EXIT: ${{ steps.cloud_tests.outputs.exit_code }}
+          UNIT_EXIT: ${{ steps.unit_tests.outputs.exit_code }}
         run: |
-          printf 'quote=%s schema=%s cloud=%s\n' "$QUOTE_EXIT" "$SCHEMA_EXIT" "$CLOUD_EXIT"
-          test "$QUOTE_EXIT" = "0" && test "$SCHEMA_EXIT" = "0" && test "$CLOUD_EXIT" = "0"
+          printf 'unit=%s\n' "$UNIT_EXIT"
+          test "$UNIT_EXIT" = "0"
+
+  price-observatory-database:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      # Runs against the throwaway service container only. The script refuses Supabase hosts.
+      - name: Migration and RLS behaviour checks
+        env:
+          PG_TEST_URL: "host=localhost port=5432 user=postgres password=postgres"
+          PGPASSWORD: postgres
+        run: scripts/db-test-price-observatory.sh

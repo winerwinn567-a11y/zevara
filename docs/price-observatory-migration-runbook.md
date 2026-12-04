@@ -44,4 +44,9 @@ Run `price-observatory-rollback.sql` only with owner approval. It restores the p
 
 ## Results
 
-- (none yet)
+Local evidence (2026-12-05), on a throwaway local Postgres 16 cluster and a local browser run. No production change.
+
+- `scripts/db-test-price-observatory.sh` (throwaway Postgres only; refuses Supabase hosts): migration applies over all prior migrations; second apply is a no-op; 14 behaviour checks pass (RLS per user, DELETE refused for `authenticated`, tombstone guard, owner-only restore, anon denied, amount ceiling, service role hard delete); precheck refuses out-of-range rows and leaves the DELETE policy untouched; rollback restores the DELETE policy and drops the restore function.
+- `tests/browser/qa.js` against the page with a fake Supabase client: 25/25 checks on desktop and phone viewports. This does not exercise real Supabase, magic links or JWT-based RLS.
+- Unit tests: `node --test tests/price-observatory*.test.js`: 72 pass, 0 fail.
+- Not run: GitHub Actions (blocked by billing); migration on the live project; magic link; two real devices; Vercel preview.
