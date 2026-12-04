@@ -80,6 +80,7 @@ jobs:
           rm -f features/truth-observatory-monitor.json
           rm -rf .truth-observatory
           git switch main
+          git pull --ff-only origin main
           if [ "${{ steps.monitor.outputs.changed }}" = "true" ] || [ "${{ steps.monitor.outputs.publish }}" = "true" ] || [ "${{ steps.baseline.outputs.state_exists }}" = "false" ]; then
             cp /tmp/truth-observatory/report.json features/truth-observatory-monitor.json
             git add features/truth-observatory-monitor.json
