@@ -198,3 +198,36 @@ test("keeps a bounded append-only event history across monitor runs", async () =
  assert.equal(second.report.events.every(event=>event.verified===false),true);
  assert.equal(second.state.events.length,2);
 });
+
+
+test("records retrieval failures and recoveries in persistent history without verification",async()=>{
+ const url="https://vendor.example/pricing";
+ const catalog=[{name:"Vendor",slug:"vendor",sources:[{kind:"official_pricing_reference",url}]}];
+ const failed=await monitorSources({
+  catalog,state:{schemaVersion:1,sources:{}},now:"2026-12-04T09:00:00.000Z",
+  fetchImpl:async()=>new Response("Unavailable",{status:503})
+ });
+ assert.equal(failed.report.events.length,1);
+ assert.equal(failed.report.events[0].type,"source-failed");
+ assert.equal(failed.report.events[0].verified,false);
+ const recovered=await monitorSources({
+  catalog,state:failed.state,now:"2026-12-05T09:00:00.000Z",
+  fetchImpl:async()=>new Response("<p>Recovered</p>",{status:200,headers:{"content-type":"text/html"}})
+ });
+ assert.equal(recovered.report.events.length,2);
+ assert.equal(recovered.report.events[1].type,"source-recovered");
+ assert.equal(recovered.report.events[1].verified,false);
+ assert.equal(recovered.report.summary.recovered,1);
+});
+
+test("caps retained monitor history at 500 events",async()=>{
+ const events=Array.from({length:505},(_,i)=>({id:"event-"+i,type:"source-added",occurredAt:"2026-12-01T00:00:00.000Z",verified:false}));
+ const result=await monitorSources({
+  catalog:[],state:{schemaVersion:1,sources:{},events},
+  now:"2026-12-04T09:00:00.000Z",
+  fetchImpl:async()=>{throw new Error("not called")}
+ });
+ assert.equal(result.state.events.length,500);
+ assert.equal(result.state.events[0].id,"event-5");
+ assert.equal(result.report.events.length,500);
+});
