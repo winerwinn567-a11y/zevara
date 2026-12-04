@@ -75,3 +75,16 @@ test("adapter reads and deletes only rows scoped to its authenticated owner", as
   assert.ok(calls.some(call => call[0] === "update" && call[1].deleted_at));
   assert.ok(calls.some(call => call[0] === "is" && call[1] === "deleted_at" && call[2] === null));
 });
+
+test("reconciliation prevents a stale local device from resurrecting a cloud-deleted quote", () => {
+  const deleted = sample();
+  const another = quotes.normalizeQuote({
+    vendor: "Other", product: "CRM", plan: "Starter", comparisonGroup: "small-crm",
+    country: "US", currency: "USD", amount: 10, billingPeriod: "monthly",
+    seats: 3, pricingBasis: "per-seat", observedAt: "2026-12-04",
+    sourceUrl: "https://other.example/pricing"
+  });
+  const remote = [{ ...deleted, deletedAt: "2026-12-04T10:00:00.000Z" }, another];
+  const merged = cloud.reconcileQuotes([deleted, another], remote, quotes.mergeQuotes);
+  assert.deepEqual(merged.map(q => q.id), [another.id]);
+});
