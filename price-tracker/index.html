@@ -14,9 +14,32 @@
 <div class="field"><label>Source URL or reference</label><input id="source" type="url" placeholder="https://vendor.com/pricing"></div><div class="field"><label>Notes (optional)</label><textarea id="notes" placeholder="Seats, annual commitment, promotion, taxes excluded…"></textarea></div>
 <div class="actions"><button id="save">Save observation</button></div><p id="message" class="hint" aria-live="polite"></p></section>
 <section class="panel"><h2>Review price history</h2><p class="hint">Choose the same product, plan and currency to calculate a meaningful change.</p><div class="field"><label>Product</label><input id="filterProduct" placeholder="Product name"></div><div class="field"><label>Plan</label><input id="filterPlan" placeholder="Plan name"></div><div class="field"><label>Currency</label><input id="filterCurrency" value="USD" maxlength="3"></div><div class="actions"><button id="review">Review history</button><button class="secondary" id="export">Export CSV</button></div><div id="summary" class="empty">Add records, then review a product and plan.</div></section></div>
-<section class="panel"><h2>Saved observations</h2><p class="hint">Stored on this device/browser. Export a CSV backup if you want to keep a separate copy.</p><div class="tablewrap"><table><thead><tr><th>Date</th><th>Product</th><th>Plan</th><th>Price</th><th>Source</th><th></th></tr></thead><tbody id="rows"></tbody></table></div><div id="empty" class="empty">No observations saved yet.</div></section>
+
+<section class="panel" id="price-observatory">
+<h2>Price Observatory · Compare vendor quotes</h2>
+<p class="hint">Record dated quotes from different vendors. Only like-for-like country, currency, seat count, comparison group and pricing basis are compared. All entries remain local to this browser.</p>
+<div class="grid">
+<div class="field"><label>Vendor</label><input id="po-vendor" placeholder="e.g. Acme"></div>
+<div class="field"><label>Product</label><input id="po-product" placeholder="e.g. CRM"></div>
+<div class="field"><label>Plan</label><input id="po-plan" placeholder="e.g. Pro"></div>
+<div class="field"><label>Comparison group</label><input id="po-group" placeholder="e.g. small-business-crm"></div>
+<div class="field"><label>Country (ISO 2-letter)</label><input id="po-country" value="US" maxlength="2"></div>
+<div class="field"><label>Currency</label><input id="po-currency" value="USD" maxlength="3"></div>
+<div class="field"><label>Amount</label><input id="po-amount" type="number" min="0" step="0.01" placeholder="e.g. 29"></div>
+<div class="field"><label>Billing period</label><select id="po-period"><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select></div>
+<div class="field"><label>Seats</label><input id="po-seats" type="number" min="1" step="1" value="1"></div>
+<div class="field"><label>Pricing basis</label><select id="po-basis"><option value="per-seat">Per seat</option><option value="account-total">Account total</option></select></div>
+<div class="field"><label>Observed date</label><input id="po-date" type="date"></div>
+<div class="field"><label>Official vendor host (optional)</label><input id="po-host" placeholder="e.g. vendor.com"></div>
+<div class="field full"><label>Source URL</label><input id="po-source" type="url" placeholder="https://vendor.com/pricing"></div>
+</div>
+<div class="actions"><button id="po-save">Save quote</button><button class="secondary" id="po-compare">Compare saved quotes</button></div>
+<p class="hint" id="po-message" aria-live="polite"></p>
+<div id="po-results" class="empty">No quotes recorded in this browser yet.</div>
+</section>
+\n<section class="panel"><h2>Saved observations</h2><p class="hint">Stored on this device/browser. Export a CSV backup if you want to keep a separate copy.</p><div class="tablewrap"><table><thead><tr><th>Date</th><th>Product</th><th>Plan</th><th>Price</th><th>Source</th><th></th></tr></thead><tbody id="rows"></tbody></table></div><div id="empty" class="empty">No observations saved yet.</div></section>
 </main><footer class="wrap foot">BENITEZH · Evidence-led software decisions</footer>
-<script src="/features/price-tracker.js"></script><script>
+<script src="/features/price-tracker.js"></script><script src="/features/price-observatory.js"></script><script>
 (function(){
 "use strict";
 const api=window.BENITEZHPriceTracker,storageKey="benitezh.price-observations.v1";
@@ -35,4 +58,35 @@ $("rows").addEventListener("click",e=>{const id=e.target&&e.target.getAttribute(
 $("export").addEventListener("click",()=>{try{const rows=api.exportHistory(load());if(!rows.length){$("message").textContent="There are no observations to export.";return;}const cols=["date","product","plan","price","currency","source","notes"];const csv=[cols.join(","),...rows.map(r=>cols.map(k=>'"'+String(r[k]??"").replace(/"/g,'""')+'"').join(","))].join("\r\n");const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="benitezh-price-history.csv";a.click();URL.revokeObjectURL(url);$("message").textContent="CSV export prepared.";}catch(e){$("message").textContent=e.message;}});
 render();
 })();
-</script></body></html>
+
+(function(){
+"use strict";
+const api=window.BENITEZHPriceObservatory;
+if(!api)return;
+const key="benitezh.price-observatory.quotes.v1";
+const $=id=>document.getElementById(id);
+const load=()=>{try{const v=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(v)?v:[]}catch(_){return[]}};
+const save=rows=>localStorage.setItem(key,JSON.stringify(rows));
+const esc=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+$("po-date").value=new Date().toISOString().slice(0,10);
+function render(){
+ const rows=load();
+ if(!rows.length){$("po-results").textContent="No quotes recorded yet.";return;}
+ $("po-results").innerHTML="<p>"+rows.length+" saved quote(s). Use Compare saved quotes to compare the largest like-for-like group.</p><ul>"+rows.slice(-12).reverse().map(q=>"<li><b>"+esc(q.vendor)+"</b> · "+esc(q.plan)+" · "+esc(q.country)+" · "+esc(q.currency)+" "+Number(q.amount).toFixed(2)+" / "+esc(q.billingPeriod)+" · "+esc(q.observedAt)+" · "+(q.sourceHostMatchesOfficial?"host matches supplied vendor host":"source host not matched")+"</li>").join("")+"</ul><p class='hint'>A matching host is a consistency check only, not proof of ownership or authenticity.</p>";
+}
+$("po-save").addEventListener("click",()=>{
+ try{
+ const q=api.normalizeQuote({vendor:$("po-vendor").value,product:$("po-product").value,plan:$("po-plan").value,comparisonGroup:$("po-group").value,country:$("po-country").value,currency:$("po-currency").value,amount:$("po-amount").value,billingPeriod:$("po-period").value,seats:Number($("po-seats").value),pricingBasis:$("po-basis").value,observedAt:$("po-date").value,sourceUrl:$("po-source").value,officialHost:$("po-host").value});
+ const rows=load();if(rows.some(x=>x.id===q.id))throw new Error("This quote already exists.");rows.push(q);save(rows);$("po-message").textContent="Quote saved locally as unverified evidence.";render();
+ }catch(e){$("po-message").textContent=e.message;}
+});
+$("po-compare").addEventListener("click",()=>{
+ try{
+ const r=api.compareQuotes(load());
+ if(!r.comparable.length){$("po-results").textContent="Add at least one valid quote first.";return;}
+ $("po-results").innerHTML="<p><b>Comparable set:</b> "+esc(r.comparisonBasis.comparisonGroup)+" · "+esc(r.comparisonBasis.country)+" · "+esc(r.comparisonBasis.currency)+" · "+r.comparisonBasis.seats+" seats · "+esc(r.comparisonBasis.pricingBasis)+"</p><div class='tablewrap'><table><thead><tr><th>Vendor</th><th>Plan</th><th>Observed</th><th>Monthly total</th><th>Per seat</th><th>Evidence</th></tr></thead><tbody>"+r.comparable.map(q=>"<tr><td>"+esc(q.vendor)+"</td><td>"+esc(q.plan)+"</td><td>"+esc(q.observedAt)+"</td><td>"+esc(q.currency+" "+q.monthlyTotal.toFixed(2))+"</td><td>"+esc(q.currency+" "+q.monthlyPerSeat.toFixed(2))+"</td><td>Unverified</td></tr>").join("")+"</tbody></table></div><p class='hint'>"+esc(r.methodology)+" "+r.excluded.length+" quote(s) excluded because they are not directly comparable.</p>";
+ }catch(e){$("po-message").textContent=e.message;}
+});
+render();
+})();
+\n</script></body></html>
