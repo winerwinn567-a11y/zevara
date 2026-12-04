@@ -58,7 +58,7 @@
     const sourceHost = parsed.hostname.toLowerCase().replace(/^www\./, "");
     const monthlyTotal = (billingPeriod === "yearly" ? amount / 12 : amount) * (pricingBasis === "per-seat" ? seats : 1);
     return {
-      id: String(x.id || [vendor, plan, country, currency, validDate(x.observedAt), amount].join("|")),
+      id: String(x.id || [vendor, product, plan, comparisonGroup, country, currency, billingPeriod, seats, pricingBasis, validDate(x.observedAt), amount, parsed.href].join("|")),
       vendor, product, plan, comparisonGroup, country, currency, billingPeriod, amount, seats,
       pricingBasis, observedAt: validDate(x.observedAt), sourceUrl: parsed.href,
       sourceHost, officialHost: officialHost || null,
@@ -82,7 +82,17 @@
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key).push(q);
     });
-    const selected = Array.from(groups.values()).sort((a, b) => b.length - a.length)[0];
+    const rankedGroups = Array.from(groups.values()).sort((a, b) => b.length - a.length);
+    const tiedForLargest = rankedGroups.length > 1 && rankedGroups[0].length === rankedGroups[1].length;
+    if (tiedForLargest) {
+      return {
+        comparable: [],
+        excluded: normalized.map(q => ({ ...q, excludedReason: "Multiple equally sized comparison groups exist. Filter to one comparison group before comparing." })),
+        ambiguous: true,
+        methodology: "No comparison was selected because multiple incompatible groups have equal representation. Choose one comparison group to avoid a misleading result."
+      };
+    }
+    const selected = rankedGroups[0];
     const selectedKey = comparisonKey(selected[0]);
     const comparable = selected.slice().sort((a, b) => a.monthlyTotal - b.monthlyTotal || a.vendor.localeCompare(b.vendor));
     const excluded = normalized.filter(q => comparisonKey(q) !== selectedKey).map(q => ({
@@ -92,6 +102,7 @@
     return {
       comparable,
       excluded,
+      ambiguous: false,
       comparisonBasis: {
         comparisonGroup: selected[0].comparisonGroup,
         country: selected[0].country,
