@@ -58,7 +58,7 @@
     const sourceHost = parsed.hostname.toLowerCase().replace(/^www\./, "");
     const monthlyTotal = (billingPeriod === "yearly" ? amount / 12 : amount) * (pricingBasis === "per-seat" ? seats : 1);
     return {
-      id: String(x.id || [vendor, product, plan, comparisonGroup, country, currency, billingPeriod, seats, pricingBasis, validDate(x.observedAt), amount, parsed.href].join("|")),
+      id: [vendor, product, plan, comparisonGroup, country, currency, billingPeriod, seats, pricingBasis, validDate(x.observedAt), amount, parsed.href].join("|"),
       vendor, product, plan, comparisonGroup, country, currency, billingPeriod, amount, seats,
       pricingBasis, observedAt: validDate(x.observedAt), sourceUrl: parsed.href,
       sourceHost, officialHost: officialHost || null,
@@ -122,6 +122,7 @@
         q.vendor.toLowerCase() === target.vendor.toLowerCase() &&
         q.product.toLowerCase() === target.product.toLowerCase() &&
         q.plan.toLowerCase() === target.plan.toLowerCase() &&
+        q.billingPeriod === target.billingPeriod &&
         q.comparisonGroup.toLowerCase() === target.comparisonGroup.toLowerCase() &&
         q.country === target.country &&
         q.currency === target.currency &&
