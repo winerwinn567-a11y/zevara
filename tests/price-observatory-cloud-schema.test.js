@@ -33,3 +33,10 @@ test("quote schema constrains currencies, country, amounts, seats and source URL
   assert.match(sql, /seats\s+integer\s+not null check\s*\(seats\s*>\s*0/i);
   assert.match(sql, /source_url\s+text[^,]*check\s*\(source_url\s*~\*\s*'\^https/i);
 });
+
+test("cloud upserts have a stable unique key per authenticated owner", () => {
+  const keyMigration = fs.readFileSync(path.join(__dirname, "../supabase/migrations/20261204110000_price_observatory_quote_keys.sql"), "utf8");
+  assert.match(keyMigration, /add column if not exists quote_key text/i);
+  assert.match(keyMigration, /create unique index if not exists price_observatory_quotes_user_quote_key_uidx/i);
+  assert.match(keyMigration, /on public\.price_observatory_quotes\s*\(user_id, quote_key\)/i);
+});
