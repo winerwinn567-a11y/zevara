@@ -34,7 +34,7 @@
 <div class="field"><label>Official vendor host (optional)</label><input id="po-host" placeholder="e.g. vendor.com"></div>
 <div class="field full"><label>Source URL</label><input id="po-source" type="url" placeholder="https://vendor.com/pricing"></div>
 </div>
-<div class="actions"><button id="po-save">Save quote</button><button class="secondary" id="po-compare">Compare saved quotes</button><button class="secondary" id="po-export">Export backup</button><button class="secondary" id="po-import">Import backup</button><input id="po-import-file" type="file" accept="application/json,.json" hidden></div>
+<div class="actions"><button id="po-save">Save quote</button><button class="secondary" id="po-compare">Compare saved quotes</button><button class="secondary" id="po-export">Export backup</button><button class="secondary" id="po-import">Import backup</button><select id="po-history-select" aria-label="Choose a vendor quote for price history"><option value="">Choose quote history</option></select><button class="secondary" id="po-history">View price history</button><input id="po-import-file" type="file" accept="application/json,.json" hidden></div>
 <p class="hint" id="po-message" aria-live="polite"></p>
 <div id="po-results" class="empty">No quotes recorded in this browser yet.</div>
 </section>
@@ -72,13 +72,25 @@ const esc=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 $("po-date").value=new Date().toISOString().slice(0,10);
 function render(){
  const rows=load();
+ $("po-history-select").innerHTML='<option value="">Choose quote history</option>'+rows.map((q,i)=>'<option value="'+i+'">'+esc(q.vendor)+' · '+esc(q.plan)+' · '+esc(q.country)+' · '+esc(q.observedAt)+'</option>').join("");
  if(!rows.length){$("po-results").textContent="No quotes recorded yet.";return;}
- $("po-results").innerHTML="<p>"+rows.length+" saved quote(s). Use Compare saved quotes to compare the largest like-for-like group.</p><ul>"+rows.slice(-12).reverse().map(q=>"<li><b>"+esc(q.vendor)+"</b> · "+esc(q.plan)+" · "+esc(q.country)+" · "+esc(q.currency)+" "+Number(q.amount).toFixed(2)+" / "+esc(q.billingPeriod)+" · "+esc(q.observedAt)+" · "+(q.sourceHostMatchesOfficial?"host matches supplied vendor host":"source host not matched")+"</li>").join("")+"</ul><p class='hint'>A matching host is a consistency check only, not proof of ownership or authenticity.</p>";
+ $("po-results").innerHTML="<p>"+rows.length+" saved quote(s). Use Compare saved quotes to compare the largest like-for-like group, or view one vendor plan's dated history.</p><ul>"+rows.slice(-12).reverse().map(q=>"<li><b>"+esc(q.vendor)+"</b> · "+esc(q.plan)+" · "+esc(q.country)+" · "+esc(q.currency)+" "+Number(q.amount).toFixed(2)+" / "+esc(q.billingPeriod)+" · "+esc(q.observedAt)+" · "+(q.sourceHostMatchesOfficial?"host matches supplied vendor host":"source host not matched")+"</li>").join("")+"</ul><p class='hint'>A matching host is a consistency check only, not proof of ownership or authenticity.</p>";
 }
 $("po-save").addEventListener("click",()=>{
  try{
  const q=api.normalizeQuote({vendor:$("po-vendor").value,product:$("po-product").value,plan:$("po-plan").value,comparisonGroup:$("po-group").value,country:$("po-country").value,currency:$("po-currency").value,amount:$("po-amount").value,billingPeriod:$("po-period").value,seats:Number($("po-seats").value),pricingBasis:$("po-basis").value,observedAt:$("po-date").value,sourceUrl:$("po-source").value,officialHost:$("po-host").value});
  const rows=load();if(rows.some(x=>x.id===q.id))throw new Error("This quote already exists.");rows.push(q);save(rows);$("po-message").textContent="Quote saved locally as unverified evidence.";render();
+ }catch(e){$("po-message").textContent=e.message;}
+});
+$("po-history").addEventListener("click",()=>{
+ const index=Number($("po-history-select").value),rows=load();
+ if($("po-history-select").value===""||!rows[index]){$("po-message").textContent="Choose a saved quote first.";return;}
+ try{
+  const h=api.getPriceHistory(rows,rows[index]);
+  if(!h.observations.length){$("po-results").textContent="No matching observations.";return;}
+  const latest=h.latestChange;
+  const delta=latest?(latest.amountDifference>0?"+":"")+latest.currency+" "+latest.amountDifference.toFixed(2)+" monthly total"+(latest.percentChange===null?" (percentage unavailable)": " · "+latest.percentChange.toFixed(1)+"%"):"Only one matching observation; no change can be calculated.";
+  $("po-results").innerHTML="<h3>"+esc(rows[index].vendor)+" · "+esc(rows[index].product)+" · "+esc(rows[index].plan)+" price history</h3><p><b>Latest movement:</b> "+esc(delta)+"</p><div class='tablewrap'><table><thead><tr><th>Observed</th><th>Monthly total</th><th>Monthly per seat</th><th>Source</th><th>Evidence</th></tr></thead><tbody>"+h.observations.map(q=>"<tr><td>"+esc(q.observedAt)+"</td><td>"+esc(q.currency+" "+q.monthlyTotal.toFixed(2))+"</td><td>"+esc(q.currency+" "+q.monthlyPerSeat.toFixed(2))+"</td><td><a href='"+esc(q.sourceUrl)+"' target='_blank' rel='noopener noreferrer'>Open source</a></td><td>Unverified</td></tr>").join("")+"</tbody></table></div><p class='hint'>History only compares the same vendor, product, plan, country, currency, seat count and pricing basis. It does not prove a vendor changed its advertised price.</p>";
  }catch(e){$("po-message").textContent=e.message;}
 });
 $("po-export").addEventListener("click",()=>{
