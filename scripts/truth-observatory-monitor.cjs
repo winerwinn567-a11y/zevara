@@ -201,6 +201,7 @@ async function main() {
     ...(report.failures.length ? ["## Fetch failures", "", ...report.failures.map(item => "- " + item.vendor + " — " + item.url + ": " + item.error)] : [])
   ];
   await fs.writeFile(path.join(directory, "last-run.md"), issueLines.join("\n") + "\n");
+  if (process.env.GITHUB_STEP_SUMMARY) await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, issueLines.join("\n") + "\n");
   if (process.env.GITHUB_OUTPUT) {
     await fs.appendFile(process.env.GITHUB_OUTPUT, "changed=" + (report.changes.length ? "true" : "false") + "\n");
     await fs.appendFile(process.env.GITHUB_OUTPUT, "publish=" + (report.changes.length || report.newSources.length ? "true" : "false") + "\n");
