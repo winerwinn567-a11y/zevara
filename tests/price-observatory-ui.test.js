@@ -23,3 +23,11 @@ test("Price Observatory provides JSON backup export and restore with a bounded f
  assert.match(page,/file\.size>2\*1024\*1024/);
  assert.match(page,/api\.importBackup/);
 });
+
+test("Price Observatory exposes same-plan dated history with unverified evidence labels",()=>{
+ assert.match(page,/id="po-history-select"/);
+ assert.match(page,/id="po-history"/);
+ assert.match(page,/api\.getPriceHistory/);
+ assert.match(page,/History only compares the same vendor/);
+ assert.match(page,/Evidence<\/th>/);
+});
