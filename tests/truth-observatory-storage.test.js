@@ -112,3 +112,23 @@ test("supports reopening a previously reviewed item",()=>{
  assert.equal(reopened.decision,"open");
  assert.equal(O.readReviewDecisions(storage)[reopened.key].decision,"open");
 });
+
+
+test("supports explicit review outcomes without changing verification state",()=>{
+ const storage=memoryStorage();
+ const item={code:"catalog-review",nodeId:"vendor-c",title:"Vendor evidence"};
+ for(const decision of ["needs-correction","source-unavailable"]){
+  const result=O.recordReviewDecision(item,{decision,note:"Follow-up required"},storage,"2026-12-04T04:00:00Z");
+  assert.equal(result.decision,decision);
+  assert.equal(result.verified,false);
+  assert.equal(O.readReviewDecisions(storage)[result.key].verified,false);
+ }
+});
+
+test("rejects unsupported review outcomes and oversized notes",()=>{
+ const storage=memoryStorage();
+ const item={code:"catalog-review",nodeId:"vendor-d",title:"Vendor evidence"};
+ assert.throws(()=>O.recordReviewDecision(item,{decision:"approved"},storage),/decision/i);
+ assert.throws(()=>O.recordReviewDecision(item,{decision:"reviewed",note:"x".repeat(501)},storage),/500/);
+ assert.deepEqual(O.readReviewDecisions(storage),{});
+});
