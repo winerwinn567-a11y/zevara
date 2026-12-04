@@ -69,3 +69,18 @@ test("requires positive integer seats and valid calendar dates", () => {
   assert.throws(() => P.normalizeQuote({...base, seats:1.5}), /seats/i);
   assert.throws(() => P.normalizeQuote({...base, observedAt:"2026-02-30"}), /date/i);
 });
+
+test("does not silently choose between equally sized, incompatible comparison groups", () => {
+  const groupA = {...base, vendor:"A", comparisonGroup:"crm"};
+  const groupB = {...base, vendor:"B", comparisonGroup:"project-management"};
+  const result = P.compareQuotes([groupA, groupB]);
+  assert.equal(result.ambiguous, true);
+  assert.equal(result.comparable.length, 0);
+  assert.equal(result.excluded.length, 2);
+});
+
+test("keeps distinct billing terms as distinct quote records", () => {
+  const annual = P.normalizeQuote(base);
+  const perSeat = P.normalizeQuote({...base, pricingBasis:"per-seat"});
+  assert.notEqual(annual.id, perSeat.id);
+});
