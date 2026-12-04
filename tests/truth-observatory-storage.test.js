@@ -50,3 +50,12 @@ test("caps browser-local history at the latest 100 snapshots",()=>{
  assert.equal(history.length,100);
  assert.equal(history.at(-1).fingerprint,O.fingerprintContent("Plan 104"));
 });
+
+test("drops malformed HTTPS URLs from browser storage",()=>{
+ const storage=memoryStorage();
+ storage.setItem("benitezh.truth-observatory.snapshots.v1",JSON.stringify([
+  {url:"https://%zz",fingerprint:"1234abcd",capturedAt:"2026-12-01T00:00:00Z",contentLength:5,verified:false},
+  {url:"https://vendor.example/pricing",fingerprint:"1234abcd",capturedAt:"2026-12-01T00:00:00Z",contentLength:5,verified:false}
+ ]));
+ assert.equal(O.readSnapshotHistory(storage).length,1);
+});
