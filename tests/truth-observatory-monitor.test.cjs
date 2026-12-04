@@ -234,3 +234,24 @@ test("caps retained monitor history at 500 events",async()=>{
  assert.equal(result.state.events[0].id,"event-5");
  assert.equal(result.report.events.length,500);
 });
+
+
+test("migrates existing source baselines into event history when legacy state has no events",async()=>{
+ const url="https://vendor.example/pricing";
+ const prior={vendor:"Vendor",slug:"vendor",url,sha256:"",checkedAt:"2026-12-03T09:00:00.000Z",excerpt:"Existing snapshot",verified:false};
+ const result=await monitorSources({
+  catalog:[{name:"Vendor",slug:"vendor",sources:[{kind:"official_pricing_reference",url}]}],
+  state:{schemaVersion:1,lastRunAt:"2026-12-03T09:00:00.000Z",sources:{[url]:prior}},
+  now:"2026-12-04T09:00:00.000Z",
+  publishedReport:{summary:{attempted:1},monitor:{sourceKinds:["official_pricing_reference"]}},
+  fetchImpl:async()=>new Response("<p>Existing snapshot</p>",{status:200,headers:{"content-type":"text/html"}})
+ });
+ assert.equal(result.state.events.length,1);
+ assert.equal(result.state.events[0].type,"baseline-imported");
+ assert.equal(result.state.events[0].occurredAt,"2026-12-04T09:00:00.000Z");
+ assert.match(result.state.events[0].detail,/original snapshot date: 2026-12-03/);
+ assert.equal(result.state.events[0].verified,false);
+ assert.equal(result.report.events.length,1);
+ assert.equal(result.publish,true);
+ assert.equal(result.report.newSources.length,0);
+});
