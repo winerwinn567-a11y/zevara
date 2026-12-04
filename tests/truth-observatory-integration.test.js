@@ -116,3 +116,10 @@ test("scheduled monitor persists the bounded event log in the dedicated baseline
  assert.match(workflow,/events/);
  assert.match(workflow,/report\.json/);
 });
+
+
+test("scheduled monitor copies the state file before switching to the state branch",()=>{
+ const workflow=fs.readFileSync(path.join(__dirname,"..",".github","workflows","truth-observatory-monitor.yml"),"utf8");
+ assert.match(workflow,/^\s*cp \.truth-observatory\/source-monitor-state\.json \/tmp\/truth-observatory\/source-monitor-state\.json\s*$/m);
+ assert.doesNotMatch(workflow,/^\s*#.*\\n\s*cp \.truth-observatory\/source-monitor-state\.json/m);
+});
