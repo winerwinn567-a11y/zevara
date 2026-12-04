@@ -184,3 +184,16 @@ test("preserves source URLs on scheduled retrieval failure review alerts",()=>{
  assert.equal(queue.items[0].sourceUrl,"https://vendor.example/pricing");
  assert.equal(queue.items[0].verified,false);
 });
+
+
+test("requires an audit note when dismissing a review item and keeps it unverified",()=>{
+ const storage=memoryStorage();
+ const item={code:"catalog-review",nodeId:"vendor-dismiss",title:"Vendor evidence"};
+ assert.throws(()=>O.recordReviewDecision(item,{decision:"dismissed"},storage,"2026-12-04T07:00:00Z"),/note/i);
+ const result=O.recordReviewDecision(item,{decision:"dismissed",note:"Not applicable: source is a duplicate."},storage,"2026-12-04T07:01:00Z");
+ assert.equal(result.decision,"dismissed");
+ assert.equal(result.note,"Not applicable: source is a duplicate.");
+ assert.equal(result.verified,false);
+ assert.equal(O.readReviewDecisions(storage)[result.key].decision,"dismissed");
+ assert.equal(O.readReviewDecisions(storage)[result.key].verified,false);
+});
