@@ -121,8 +121,8 @@ async function monitorSources(options) {
   const fetchImpl = opts.fetchImpl || globalThis.fetch;
   if (typeof fetchImpl !== "function") throw new Error("Fetch is not available in this Node runtime.");
   const state = opts.state && opts.state.schemaVersion === 1 && opts.state.sources
-    ? { schemaVersion: 1, lastRunAt: opts.state.lastRunAt || null, sources: { ...opts.state.sources } }
-    : { schemaVersion: 1, lastRunAt: null, sources: {} };
+    ? { schemaVersion: 1, lastRunAt: opts.state.lastRunAt || null, sources: { ...opts.state.sources }, events: Array.isArray(opts.state.events) ? opts.state.events.slice(-500) : [] }
+    : { schemaVersion: 1, lastRunAt: null, sources: {}, events: [] };
   const sources = [], changes = [], failures = [], newSources = [], recoveries = [];
   for (const source of selectMonitorSources(opts.catalog, opts.limit)) {
     try {
@@ -162,11 +162,26 @@ async function monitorSources(options) {
       if (previous) state.sources[source.url] = { ...previous, lastAttemptAt: now, lastError: String(error && error.message || error).slice(0, 240), verified: false };
     }
   }
+  const addEvent = (type, item, detail) => {
+    const event = {
+      type, vendor: item.vendor, slug: item.slug, url: item.url,
+      occurredAt: item.changedAt || item.checkedAt || item.firstCheckedAt || item.recoveredAt || now,
+      detail: String(detail || "").slice(0, 300),
+      verified: false
+    };
+    event.id = crypto.createHash("sha256").update(JSON.stringify(event)).digest("hex");
+    state.events.push(event);
+  };
+  newSources.forEach(item => addEvent("source-added", item, "First successful official-source snapshot recorded."));
+  changes.forEach(item => addEvent("source-changed", item, "Source text fingerprint changed; human review required."));
+  failures.forEach(item => addEvent("source-failed", item, item.error));
+  recoveries.forEach(item => addEvent("source-recovered", item, "Source retrieval succeeded again; this is not claim verification."));
+  state.events = state.events.slice(-500);
   state.lastRunAt = now;
   const report = {
     schemaVersion: 1, generatedAt: now,
     monitor: { method: "Scheduled fetch of catalogued official pricing references and official pricing pages", interval: "daily", maximumSources: MAX_SOURCES, sourceKinds: MONITORED_SOURCE_KINDS },
-    sources, changes, failures, newSources, recoveries,
+    sources, changes, failures, newSources, recoveries, events: state.events,
     summary: { attempted: sources.length + failures.length, monitored: sources.length, changed: changes.length, failed: failures.length, newlyTracked: newSources.length, recovered: recoveries.length, verified: 0 }
   };
   const published = opts.publishedReport || {};
