@@ -74,6 +74,7 @@ const esc=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 $("po-date").value=new Date().toISOString().slice(0,10);
 function render(){
  const rows=load();
+ if(storageReadError){$("po-history-select").innerHTML='<option value="">Saved data unavailable</option>';$("po-results").textContent="Saved quote data could not be read. No changes have been made. Recover the data or use a valid backup before continuing.";return;}
  $("po-history-select").innerHTML='<option value="">Choose quote history</option>'+rows.map((q,i)=>'<option value="'+i+'">'+esc(q.vendor)+' · '+esc(q.plan)+' · '+esc(q.country)+' · '+esc(q.observedAt)+'</option>').join("");
  if(!rows.length){$("po-results").textContent="No quotes recorded yet.";return;}
  $("po-results").innerHTML="<p>"+rows.length+" saved quote(s). Use Compare saved quotes to compare the largest like-for-like group, or view one vendor plan's dated history.</p><ul>"+rows.slice(-12).reverse().map(q=>"<li><b>"+esc(q.vendor)+"</b> · "+esc(q.plan)+" · "+esc(q.country)+" · "+esc(q.currency)+" "+Number(q.amount).toFixed(2)+" / "+esc(q.billingPeriod)+" · "+esc(q.observedAt)+" · "+(q.sourceHostMatchesOfficial?"host matches supplied vendor host":"source host not matched")+"</li>").join("")+"</ul><p class='hint'>A matching host is a consistency check only, not proof of ownership or authenticity.</p>";
@@ -91,6 +92,7 @@ $("po-delete").addEventListener("click",()=>{
  try{rows.splice(Number(selected),1);save(rows);render();$("po-message").textContent="Selected quote deleted from this browser.";}catch(error){$("po-message").textContent=error.message;}
 });
 $("po-history").addEventListener("click",()=>{
+ if(storageReadError){$("po-message").textContent="Saved quote data could not be read; history is unavailable until it is recovered.";return;}
  const index=Number($("po-history-select").value),rows=load();
  if($("po-history-select").value===""||!rows[index]){$("po-message").textContent="Choose a saved quote first.";return;}
  try{
@@ -102,6 +104,7 @@ $("po-history").addEventListener("click",()=>{
  }catch(e){$("po-message").textContent=e.message;}
 });
 $("po-export").addEventListener("click",()=>{
+ if(storageReadError){$("po-message").textContent="Backup export stopped: saved quote data could not be read. No empty backup was created.";return;}
  try{
   const backup=api.exportBackup(load());
   const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
@@ -123,6 +126,7 @@ $("po-import-file").addEventListener("change",async event=>{
  finally{event.target.value="";}
 });
 $("po-compare").addEventListener("click",()=>{
+ if(storageReadError){$("po-message").textContent="Comparison unavailable: saved quote data could not be read.";return;}
  try{
  const r=api.compareQuotes(load());
  if(r.ambiguous){$("po-results").textContent="Comparison paused: multiple equally sized, incompatible groups were found. Save quotes using the same comparison group, country, currency, seat count and pricing basis.";return;}if(!r.comparable.length){$("po-results").textContent="Add at least one valid quote first.";return;}
