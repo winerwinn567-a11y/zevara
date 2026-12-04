@@ -6,7 +6,7 @@
 </style></head><body>
 <header class="wrap nav"><a class="brand" href="/">BENITEZH<i>✦</i></a><nav class="navlinks"><a href="/browse/">Browse</a><a href="/compare/">Compare</a><a href="/features/">All Features</a></nav></header>
 <main class="wrap"><section class="hero"><span class="tag">Pricing & Market Intelligence</span><h1 id="title">Know what changed.<br><span style="color:#837cdb">Keep the evidence.</span></h1><p id="intro">Build your own dated record of software plan prices, with source references and clear comparisons over time.</p></section>
-<div class="notice"><b>Data transparency:</b> This tool does not monitor vendor websites or fetch live prices. Records are entered by you and saved in this browser only. Always confirm current prices, billing terms, taxes, seat limits and currency on the vendor's official pricing page before buying.</div>
+<div class="notice"><b>Data transparency:</b> This tool does not monitor vendor websites or fetch live prices. Observations stay in this browser. Price Observatory quotes can optionally sync to your private account after email sign-in and explicit opt-in. Always confirm current prices, billing terms, taxes, seat limits and currency on the vendor's official pricing page before buying.</div>
 <div class="grid"><section class="panel"><h2>Add a price observation</h2><p class="hint">Record the exact plan, amount, currency, date and where you observed it.</p>
 <div class="field"><label>Software / vendor name</label><input id="product" placeholder="e.g. Example CRM"></div><div class="field"><label>Plan name</label><input id="plan" placeholder="e.g. Pro"></div>
 <div class="grid"><div class="field"><label>Price</label><input id="price" type="number" min="0" step="0.01" placeholder="e.g. 29"></div><div class="field"><label>Currency (ISO code)</label><input id="currency" value="USD" maxlength="3"></div></div>
@@ -30,7 +30,7 @@
 
 <section class="panel" id="price-observatory">
 <h2>Price Observatory · Compare vendor quotes</h2>
-<p class="hint">Record dated quotes from different vendors. Only like-for-like country, currency, seat count, comparison group and pricing basis are compared. All entries remain local to this browser.</p>
+<p class="hint">Record dated quotes from different vendors. Only like-for-like country, currency, seat count, comparison group and pricing basis are compared. Quotes are local by default; private cloud sync is optional.</p>
 <div class="grid">
 <div class="field"><label>Vendor</label><input id="po-vendor" placeholder="e.g. Acme"></div>
 <div class="field"><label>Product</label><input id="po-product" placeholder="e.g. CRM"></div>
@@ -110,9 +110,10 @@ async function syncCloudQuotes(){
 async function persistQuotes(rows){
  save(rows);
  if(cloudEnabled&&cloudAdapter){
-  try{await cloudAdapter.upsert(rows);}
-  catch(error){throw new Error("Saved on this device, but cloud sync failed: "+error.message);}
+  try{await cloudAdapter.upsert(rows);return true;}
+  catch(error){cloudStatus("Cloud sync failed: "+error.message+" Your local quote is still saved.");return false;}
  }
+ return false;
 }
 function applyCloudSession(session){
  cloudUser=session&&session.user?session.user:null;
@@ -192,7 +193,7 @@ function render(){
 $("po-save").addEventListener("click",async()=>{
  try{
  const q=api.normalizeQuote({vendor:$("po-vendor").value,product:$("po-product").value,plan:$("po-plan").value,comparisonGroup:$("po-group").value,country:$("po-country").value,currency:$("po-currency").value,amount:$("po-amount").value,billingPeriod:$("po-period").value,seats:Number($("po-seats").value),pricingBasis:$("po-basis").value,observedAt:$("po-date").value,sourceUrl:$("po-source").value,officialHost:$("po-host").value});
- const existing=load(),rows=api.mergeQuotes(existing,[q]);if(rows.length===existing.length)throw new Error("This quote already exists.");await persistQuotes(rows);$("po-message").textContent=cloudEnabled?"Quote saved locally and synced to your private account as unverified evidence.":"Quote saved locally as unverified evidence.";render();
+ const existing=load(),rows=api.mergeQuotes(existing,[q]);if(rows.length===existing.length)throw new Error("This quote already exists.");const synced=await persistQuotes(rows);$("po-message").textContent=synced?"Quote saved locally and synced to your private account as unverified evidence.":cloudEnabled?"Quote saved locally; cloud sync did not complete.":"Quote saved locally as unverified evidence.";render();
  }catch(e){$("po-message").textContent=e.message;}
 });
 $("po-delete").addEventListener("click",async()=>{
@@ -230,8 +231,8 @@ $("po-import-file").addEventListener("change",async event=>{
  try{
   const incoming=api.importBackup(JSON.parse(await file.text()));
   const existing=load(),merged=api.mergeQuotes(existing,incoming);
-  await persistQuotes(merged);render();
-  $("po-message").textContent=(merged.length-existing.length)+" new quote(s) imported. All remain unverified.";
+  const synced=await persistQuotes(merged);render();
+  $("po-message").textContent=(merged.length-existing.length)+" new quote(s) imported locally"+(synced?" and synced to your account":"")+". All remain unverified.";
  }catch(e){$("po-message").textContent="Import failed: "+e.message;}
  finally{event.target.value="";}
 });
