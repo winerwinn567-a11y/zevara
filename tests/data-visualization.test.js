@@ -3,6 +3,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const vm = require("node:vm");
 const studio = require("../data-visualization/engine.js");
 const page = fs.readFileSync(path.join(__dirname, "../data-visualization/index.html"), "utf8");
 
@@ -51,4 +52,15 @@ test("page exposes browser-only import, accessible chart controls and exports", 
   assert.match(page, /Export filtered CSV/);
   assert.match(page, /file\.size>5\*1024\*1024/);
   assert.match(page, /BENITEZHDataStudio\.parseCSV/);
+});
+
+test("inline browser application script parses without syntax errors", () => {
+  const scripts = [...page.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)];
+  assert.equal(scripts.length, 1);
+  assert.doesNotThrow(() => new vm.Script(scripts[0][1]));
+});
+
+test("Data Studio is reachable from the existing Features hub", () => {
+  const hub = fs.readFileSync(path.join(__dirname, "../features/index.html"), "utf8");
+  assert.match(hub, /href="\\/data-visualization\\/">Data Studio/);
 });
