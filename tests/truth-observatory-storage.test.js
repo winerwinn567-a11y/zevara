@@ -159,3 +159,16 @@ test("limits each local review audit trail to the latest 50 events",()=>{
  assert.equal(saved.history[0].note,"event 5");
  assert.equal(saved.history.at(-1).note,"event 54");
 });
+
+
+test("turns scheduled monitor changes into named human review queue items",()=>{
+ const queue=O.buildReviewQueue({changes:[{
+  changed:true,url:"https://vendor.example/pricing",nodeId:"vendor-a",
+  title:"Vendor A · Official pricing source changed",
+  detail:"Scheduled source monitor detected a change. Human review required."
+ }]});
+ assert.equal(queue.items.length,1);
+ assert.equal(queue.items[0].title,"Vendor A · Official pricing source changed");
+ assert.equal(queue.items[0].sourceUrl,"https://vendor.example/pricing");
+ assert.equal(queue.items[0].verified,false);
+});
