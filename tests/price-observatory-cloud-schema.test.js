@@ -53,7 +53,7 @@ test("cloud amount constraints preserve six decimals and bound JavaScript-safe n
 });
 
 test("cloud tombstones cannot be cleared by a stale-device upsert", () => {
-  const guard = fs.readFileSync(path.join(__dirname, "../supabase/migrations/20261204120000_price_observatory_tombstone_guard.sql"), "utf8");
+  const guard = fs.readFileSync(path.join(__dirname, "../supabase/migrations/20261204113134_price_observatory_tombstone_guard.sql"), "utf8");
   assert.match(guard, /before update on public\.price_observatory_quotes/i);
   assert.match(guard, /old\.deleted_at is not null/i);
   assert.match(guard, /new\.deleted_at\s*:=\s*old\.deleted_at/i);
