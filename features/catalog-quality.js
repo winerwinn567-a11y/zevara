@@ -93,7 +93,7 @@ function auditCatalogQuality(catalog) {
     },
     categories:Array.from(categoryCounts,([name,count])=>({name,count})).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name)),
     issues,
-    methodology:"This is a structural catalog-quality audit. It checks required fields, URL format, duplicate IDs/slugs, category and description completeness, and whether a verified label has dated source evidence. It does not visit URLs, test whether websites are reachable, confirm vendor ownership, validate current prices, or independently prove product claims. A syntactically valid HTTPS URL is not proof that it is the correct official destination."
+    methodology:"This is a structural catalog-quality audit. It checks required fields, URL format, duplicate IDs/slugs, category and description completeness, and whether verified product and price labels have dated, directly relevant evidence. A verified price additionally requires a populated price, a valid official pricing URL, and a matching dated official pricing/plans source. It does not visit URLs, test whether websites are reachable, confirm vendor ownership, validate current prices, or independently prove product claims. A syntactically valid HTTPS URL is not proof that it is the correct official destination."
   };
 }
 function serializeFindingsCsv(findings) {
