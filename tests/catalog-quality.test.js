@@ -160,3 +160,26 @@ test("reports pricing URL and alternative coverage without inventing missing pro
  assert.ok(report.issues.some(issue=>issue.code==="invalid-pricing-url"&&issue.recordId==="23"));
  assert.ok(report.issues.filter(issue=>issue.code==="missing-alternatives").length===2);
 });
+
+
+test("records current official pricing-page evidence for the first researched tool batch",()=>{
+ const catalog=require("../features/catalog.json");
+ const expected=[
+  [52,"Claude","https://claude.com/pricing"],
+  [53,"Miro","https://miro.com/pricing/"],
+  [54,"OpenRouter","https://openrouter.ai/pricing"],
+  [55,"Lovable","https://lovable.dev/pricing"],
+  [57,"n8n","https://n8n.io/pricing/"],
+  [58,"Perplexity","https://www.perplexity.ai/pro"],
+  [61,"Grok","https://grok.com/help/account-and-billing/pricing"]
+ ];
+ for(const [id,name,url] of expected){
+  const record=catalog.find(item=>item.id===id);
+  assert.ok(record, "missing catalog record "+id);
+  assert.equal(record.name,name);
+  assert.equal(record.pricingUrl,url);
+  assert.equal(record.pricingLink,url);
+  assert.ok(record.sources.some(source=>source.url===url&&source.kind==="official_pricing_page"&&source.checkedAt==="2026-12-06"),name+" missing dated official pricing evidence");
+  assert.equal(record.priceVerificationStatus,"unverified",name+" price must remain unverified until plan, billing period, currency and region are normalized");
+ }
+});
