@@ -57,3 +57,56 @@ test("capability directory links to the catalog quality audit",()=>{
  assert.match(page,/\/catalog-quality\//);
  assert.match(page,/Thirty-five connected capabilities/);
 });
+
+
+test("counts a verified price only when a dated official pricing source matches the pricing URL",()=>{
+ const verified={
+  id:10,name:"Price-backed Tool",slug:"price-backed-tool",cat:"CRM",desc:"A sales platform",
+  officialWebsiteUrl:"https://vendor.example/",pricingUrl:"https://vendor.example/pricing",
+  price:19,priceVerificationStatus:"verified",verificationStatus:"needs_review",
+  sources:[{url:"https://vendor.example/pricing",checkedAt:"2026-12-05",kind:"official_pricing_page"}]
+ };
+ const report=auditCatalogQuality([verified]);
+ assert.equal(report.metrics.pricesVerified,1);
+ assert.equal(report.metrics.pricesUnverified,0);
+ assert.equal(report.metrics.verifiedPriceWithoutEvidence,0);
+});
+
+test("rejects verified price labels without a matching dated official pricing source",()=>{
+ const cases=[
+  {price:19,pricingUrl:"https://vendor.example/pricing",sources:[{url:"https://vendor.example/product",checkedAt:"2026-12-05",kind:"official_product_page"}]},
+  {price:19,pricingUrl:"https://vendor.example/pricing",sources:[{url:"https://other.example/pricing",checkedAt:"2026-12-05",kind:"official_pricing_page"}]},
+  {price:19,pricingUrl:"https://vendor.example/pricing",sources:[{url:"https://vendor.example/pricing",checkedAt:"",kind:"official_pricing_page"}]},
+  {price:19,pricingUrl:"",sources:[{url:"https://vendor.example/pricing",checkedAt:"2026-12-05",kind:"official_pricing_page"}]},
+  {price:null,pricingUrl:"https://vendor.example/pricing",sources:[{url:"https://vendor.example/pricing",checkedAt:"2026-12-05",kind:"official_pricing_page"}]}
+ ];
+ for(const item of cases){
+  const report=auditCatalogQuality([{
+   id:11,name:"Unsupported Price",slug:"unsupported-price",cat:"CRM",desc:"A sales platform",
+   officialWebsiteUrl:"https://vendor.example/",priceVerificationStatus:"verified",verificationStatus:"needs_review",
+   ...item
+  }]);
+  assert.equal(report.metrics.pricesVerified,0);
+  assert.equal(report.metrics.pricesUnverified,1);
+  assert.equal(report.metrics.verifiedPriceWithoutEvidence,1);
+  assert.ok(report.issues.some(issue=>issue.code==="verified-price-without-evidence"&&issue.severity==="high"));
+ }
+});
+
+test("accepts a zero-cost verified price only with matching dated official pricing evidence",()=>{
+ const report=auditCatalogQuality([{
+  id:12,name:"Free Tool",slug:"free-tool",cat:"CRM",desc:"A sales platform",
+  officialWebsiteUrl:"https://vendor.example/",pricingUrl:"https://vendor.example/plans",
+  price:0,priceFree:true,priceVerificationStatus:"verified",verificationStatus:"needs_review",
+  sources:[{url:"https://vendor.example/plans",checkedAt:"2026-12-05",kind:"official_plans_page"}]
+ }]);
+ assert.equal(report.metrics.pricesVerified,1);
+ assert.equal(report.metrics.verifiedPriceWithoutEvidence,0);
+});
+
+test("catalog quality workspace surfaces unsupported verified-price claims",()=>{
+ const fs=require("node:fs");
+ const page=fs.readFileSync(require.resolve("../catalog-quality/index.html"),"utf8");
+ assert.match(page,/m\.verifiedPriceWithoutEvidence/);
+ assert.ok(page.includes("Verified prices missing evidence"));
+});
