@@ -229,3 +229,22 @@ test("records current official pricing references for the third researched tool 
   assert.equal(record.priceVerificationStatus,"unverified",name+" price must remain unverified until plan, billing period, currency and region are normalized");
  }
 });
+
+
+test("records web-checked official pricing pages for the fourth researched tool batch",()=>{
+ const catalog=require("../features/catalog.json");
+ const expected=[
+  [81,"folk","https://www.folk.app/pricing"],
+  [88,"Wrike","https://www.wrike.com/price/"],
+  [90,"Teamwork","https://www.teamwork.com/pricing/"]
+ ];
+ for(const [id,name,url] of expected){
+  const record=catalog.find(item=>item.id===id);
+  assert.ok(record, "missing catalog record "+id);
+  assert.equal(record.name,name);
+  assert.equal(record.pricingUrl,url);
+  assert.equal(record.pricingLink,url);
+  assert.ok(record.sources.some(source=>source.url===url&&source.kind==="official_pricing_page"&&source.checkedAt==="2026-12-06"),name+" missing dated official pricing evidence");
+  assert.equal(record.priceVerificationStatus,"unverified",name+" price must remain unverified until plan, billing period, currency and region are normalized");
+ }
+});
