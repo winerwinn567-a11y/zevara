@@ -10,6 +10,10 @@ function sameHttpsUrl(left,right) {
   if (!isHttpsUrl(left) || !isHttpsUrl(right)) return false;
   try { return new URL(left).href === new URL(right).href; } catch (_) { return false; }
 }
+function isPricingPath(value) {
+  if (!isHttpsUrl(value)) return false;
+  try { return /(?:^|\\/)(?:pricing|plans?)(?:\\/|$)/i.test(new URL(value).pathname); } catch (_) { return false; }
+}
 function isDate(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const [year,month,day] = value.split("-").map(Number);
@@ -70,7 +74,7 @@ function auditCatalogQuality(catalog) {
     const pricingReference=String(record.pricingUrl||record.pricingLink||"").trim();
     const hasDatedOfficialPricingEvidence=isHttpsUrl(pricingReference)&&validSources.some(source=>{
       const kind=String(source.kind||"").toLowerCase();
-      return kind.startsWith("official_")&&/(pricing|plans?)/.test(kind)&&sameHttpsUrl(source.url,pricingReference);
+      return kind.startsWith("official_")&&(/(pricing|plans?)/.test(kind)||isPricingPath(source.url))&&sameHttpsUrl(source.url,pricingReference);
     });
     if(priceStatus==="verified"){
       if(hasPrice&&hasDatedOfficialPricingEvidence)metrics.pricesVerified++;
