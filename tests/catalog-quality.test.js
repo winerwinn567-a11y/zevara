@@ -183,3 +183,27 @@ test("records current official pricing-page evidence for the first researched to
   assert.equal(record.priceVerificationStatus,"unverified",name+" price must remain unverified until plan, billing period, currency and region are normalized");
  }
 });
+
+
+test("records current official pricing references for the second researched tool batch",()=>{
+ const catalog=require("../features/catalog.json");
+ const expected=[
+  [63,"Mistral Le Chat","https://mistral.ai/pricing/"],
+  [64,"Microsoft Power BI","https://www.microsoft.com/en-us/microsoft-fabric/features/power-bi/pricing"],
+  [65,"Tableau","https://www.tableau.com/pricing"],
+  [66,"Linear","https://linear.app/pricing"],
+  [67,"Cursor","https://prod.cursor.com/help/account-and-billing/pricing"],
+  [69,"Framer","https://www.framer.com/pricing"],
+  [70,"Squarespace","https://www.squarespace.com/pricing"],
+  [71,"Discord","https://support.discord.com/hc/en-us/articles/115000435108-What-are-Nitro-Nitro-Basic"]
+ ];
+ for(const [id,name,url] of expected){
+  const record=catalog.find(item=>item.id===id);
+  assert.ok(record, "missing catalog record "+id);
+  assert.equal(record.name,name);
+  assert.equal(record.pricingUrl,url);
+  assert.equal(record.pricingLink,url);
+  assert.ok(record.sources.some(source=>source.url===url&&source.kind==="official_pricing_page"&&source.checkedAt==="2026-12-06"),name+" missing dated official pricing evidence");
+  assert.equal(record.priceVerificationStatus,"unverified",name+" price must remain unverified until plan, billing period, currency and region are normalized");
+ }
+});
