@@ -133,3 +133,14 @@ test("accepts an exact official pricing URL even when legacy source kind is gene
  assert.equal(report.metrics.pricesVerified,1);
  assert.equal(report.metrics.verifiedPriceWithoutEvidence,0);
 });
+
+
+test("recognizes exact pricing and plans URL paths without accepting unrelated paths",()=>{
+ const {isPricingPath}=require("../features/catalog-quality.js");
+ assert.equal(isPricingPath("https://vendor.example/pricing"),true);
+ assert.equal(isPricingPath("https://vendor.example/plans"),true);
+ assert.equal(isPricingPath("https://vendor.example/pricing/annual"),true);
+ assert.equal(isPricingPath("https://vendor.example/product"),false);
+ assert.equal(isPricingPath("https://vendor.example/pricing-guide"),false);
+ assert.equal(isPricingPath("http://vendor.example/pricing"),false);
+});
