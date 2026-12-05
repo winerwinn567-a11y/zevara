@@ -176,7 +176,8 @@ async function monitorSources(options) {
     state.events.push(event);
   };
   if (legacyEventHistory) {
-    Object.values(state.sources).filter(item => item && item.checkedAt && item.url).forEach(item => {
+    // Import only sources that existed before this run; sources added or updated during this run must not be re-labelled as imported baselines.
+    Object.values(opts.state.sources).filter(item => item && item.checkedAt && item.url).forEach(item => {
       addEvent(
         "baseline-imported",
         item,
