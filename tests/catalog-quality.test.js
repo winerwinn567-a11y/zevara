@@ -121,3 +121,15 @@ test("current 1,250-record catalog does not count legacy unverified prices as ve
  assert.equal(report.metrics.pricesUnverified,populatedPrices);
  assert.equal(report.metrics.verifiedPriceWithoutEvidence,0);
 });
+
+
+test("accepts an exact official pricing URL even when legacy source kind is generic product-page metadata",()=>{
+ const report=auditCatalogQuality([{
+  id:13,name:"Legacy Kind Tool",slug:"legacy-kind-tool",cat:"CRM",desc:"A sales platform",
+  officialWebsiteUrl:"https://vendor.example/",pricingUrl:"https://vendor.example/pricing",
+  price:29,priceVerificationStatus:"verified",verificationStatus:"needs_review",
+  sources:[{url:"https://vendor.example/pricing",checkedAt:"2026-12-05",kind:"official_product_page"}]
+ }]);
+ assert.equal(report.metrics.pricesVerified,1);
+ assert.equal(report.metrics.verifiedPriceWithoutEvidence,0);
+});
