@@ -117,6 +117,6 @@ function serializeFindingsCsv(findings) {
   };
   return rows.map(row => row.map(cell).join(",")).join("\r\n");
 }
-const api = {auditCatalogQuality,isHttpsUrl,isDate,serializeFindingsCsv};
+const api = {auditCatalogQuality,isHttpsUrl,isDate,isPricingPath,serializeFindingsCsv};
 if (typeof module !== "undefined" && module.exports) module.exports = api;
 if (typeof globalThis !== "undefined") globalThis.BENITEZHCatalogQuality = api;
