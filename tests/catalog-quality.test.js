@@ -248,3 +248,26 @@ test("records web-checked official pricing pages for the fourth researched tool 
   assert.equal(record.priceVerificationStatus,"unverified",name+" price must remain unverified until plan, billing period, currency and region are normalized");
  }
 });
+
+
+test("stores evidence-backed pros, cons and review links for researched tools",()=>{
+ const catalog=require("../features/catalog.json");
+ const expected=[
+  {id:81,name:"folk",pros:3,cons:3,alternatives:["Attio","Pipedrive","Zoho CRM","Copper","HubSpot CRM","Airtable"],g2:"https://www.g2.com/products/folk-folk/reviews",capterra:"https://www.capterra.com/p/251534/folk/"},
+  {id:88,name:"Wrike",pros:3,cons:3,alternatives:[],g2:"https://www.g2.com/products/wrike/reviews",capterra:"https://www.capterra.com/p/76113/Wrike/"},
+  {id:90,name:"Teamwork",pros:3,cons:3,alternatives:[],g2:"https://www.g2.com/products/teamwork-com/reviews",capterra:"https://www.capterra.com/p/120390/Teamwork-Projects/"}
+ ];
+ for(const item of expected){
+  const record=catalog.find(x=>x.id===item.id);
+  assert.ok(record,"missing "+item.name);
+  assert.equal(record.name,item.name);
+  assert.equal(record.pros.length,item.pros);
+  assert.equal(record.cons.length,item.cons);
+  assert.deepEqual(record.alternatives,item.alternatives);
+  assert.equal(record.g2Link,item.g2);
+  assert.equal(record.capterraLink,item.capterra);
+  assert.ok(record.sources.some(s=>s.url===item.g2&&s.kind==="independent_review"&&s.checkedAt==="2026-12-06"));
+  assert.ok(record.sources.some(s=>s.url===item.capterra&&s.kind==="independent_review"&&s.checkedAt==="2026-12-06"));
+  assert.equal(record.verificationStatus,"needs_review");
+ }
+});
