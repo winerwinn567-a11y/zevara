@@ -110,3 +110,14 @@ test("catalog quality workspace surfaces unsupported verified-price claims",()=>
  assert.match(page,/m\.verifiedPriceWithoutEvidence/);
  assert.ok(page.includes("Verified prices missing evidence"));
 });
+
+
+test("current 1,250-record catalog does not count legacy unverified prices as verified",()=>{
+ const catalog=require("../features/catalog.json");
+ const report=auditCatalogQuality(catalog);
+ const populatedPrices=catalog.filter(record=>record.price!==null&&record.price!==undefined&&record.price!=="").length;
+ assert.equal(catalog.length,1250);
+ assert.equal(report.metrics.pricesVerified,0);
+ assert.equal(report.metrics.pricesUnverified,populatedPrices);
+ assert.equal(report.metrics.verifiedPriceWithoutEvidence,0);
+});
