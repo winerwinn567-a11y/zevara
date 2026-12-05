@@ -254,7 +254,7 @@ test("stores evidence-backed pros, cons and review links for researched tools",(
  const catalog=require("../features/catalog.json");
  const expected=[
   {id:81,name:"folk",pros:3,cons:3,alternatives:["Attio","Pipedrive","Zoho CRM","Copper","HubSpot CRM","Airtable"],g2:"https://www.g2.com/products/folk-folk/reviews",capterra:"https://www.capterra.com/p/251534/folk/"},
-  {id:88,name:"Wrike",pros:3,cons:3,alternatives:[],g2:"https://www.g2.com/products/wrike/reviews",capterra:"https://www.capterra.com/p/76113/Wrike/"},
+  {id:88,name:"Wrike",pros:3,cons:3,alternatives:["ClickUp","monday.com","Asana","Smartsheet","Trello"],g2:"https://vendor.g2.com/vendors/wrike-inc/wrike",capterra:"https://www.capterra.com/p/76113/Wrike/"},
   {id:90,name:"Teamwork",pros:3,cons:3,alternatives:[],g2:"https://www.g2.com/products/teamwork-com/reviews",capterra:"https://www.capterra.com/p/120390/Teamwork-Projects/"}
  ];
  for(const item of expected){
