@@ -144,3 +144,19 @@ test("recognizes exact pricing and plans URL paths without accepting unrelated p
  assert.equal(isPricingPath("https://vendor.example/pricing-guide"),false);
  assert.equal(isPricingPath("http://vendor.example/pricing"),false);
 });
+
+
+test("reports pricing URL and alternative coverage without inventing missing product data",()=>{
+ const report=auditCatalogQuality([
+  {id:21,name:"Pricing Ready",slug:"pricing-ready",cat:"CRM",desc:"CRM tool",officialWebsiteUrl:"https://vendor.example/",pricingUrl:"https://vendor.example/pricing",alternatives:["Other CRM"],sources:[]},
+  {id:22,name:"Pricing Unknown",slug:"pricing-unknown",cat:"CRM",desc:"CRM tool",officialWebsiteUrl:"https://vendor2.example/",pricingUrl:"",alternatives:[],sources:[]},
+  {id:23,name:"Invalid Pricing URL",slug:"invalid-pricing-url",cat:"CRM",desc:"CRM tool",officialWebsiteUrl:"https://vendor3.example/",pricingUrl:"http://vendor3.example/pricing",alternatives:[],sources:[]}
+ ]);
+ assert.equal(report.metrics.pricingUrlPresent,1);
+ assert.equal(report.metrics.missingPricingUrl,1);
+ assert.equal(report.metrics.invalidPricingUrl,1);
+ assert.equal(report.metrics.missingAlternatives,2);
+ assert.ok(report.issues.some(issue=>issue.code==="missing-pricing-url"&&issue.recordId==="22"));
+ assert.ok(report.issues.some(issue=>issue.code==="invalid-pricing-url"&&issue.recordId==="23"));
+ assert.ok(report.issues.filter(issue=>issue.code==="missing-alternatives").length===2);
+});
