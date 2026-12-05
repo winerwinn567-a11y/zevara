@@ -271,3 +271,22 @@ test("stores evidence-backed pros, cons and review links for researched tools",(
   assert.equal(record.verificationStatus,"needs_review");
  }
 });
+
+
+test("records web-checked official pricing references for the fifth researched tool batch",()=>{
+ const catalog=require("../features/catalog.json");
+ const expected=[
+  [82,"Omnisend","https://www.omnisend.com/pricing/"],
+  [85,"Tidio","https://help.tidio.com/articles/pricing/"],
+  [87,"Basecamp","https://basecamp.com/pricing"]
+ ];
+ for(const [id,name,url] of expected){
+  const record=catalog.find(item=>item.id===id);
+  assert.ok(record, "missing catalog record "+id);
+  assert.equal(record.name,name);
+  assert.equal(record.pricingUrl,url);
+  assert.equal(record.pricingLink,url);
+  assert.ok(record.sources.some(source=>source.url===url&&source.kind==="official_pricing_page"&&source.checkedAt==="2026-12-06"),name+" missing dated official pricing evidence");
+  assert.equal(record.priceVerificationStatus,"unverified",name+" price must remain unverified until plan, billing period, currency and region are normalized");
+ }
+});
