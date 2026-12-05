@@ -207,3 +207,25 @@ test("records current official pricing references for the second researched tool
   assert.equal(record.priceVerificationStatus,"unverified",name+" price must remain unverified until plan, billing period, currency and region are normalized");
  }
 });
+
+
+test("records current official pricing references for the third researched tool batch",()=>{
+ const catalog=require("../features/catalog.json");
+ const expected=[
+  [73,"Jira","https://www.atlassian.com/en/software/jira/pricing"],
+  [74,"Confluence","https://www.atlassian.com/en/software/confluence/pricing"],
+  [76,"BambooHR","https://www.bamboohr.com/pricing/"],
+  [78,"Close","https://close.com/pricing"],
+  [79,"Copper","https://www.copper.com/pricing"],
+  [80,"Attio","https://attio.com/pricing"]
+ ];
+ for(const [id,name,url] of expected){
+  const record=catalog.find(item=>item.id===id);
+  assert.ok(record, "missing catalog record "+id);
+  assert.equal(record.name,name);
+  assert.equal(record.pricingUrl,url);
+  assert.equal(record.pricingLink,url);
+  assert.ok(record.sources.some(source=>source.url===url&&source.kind==="official_pricing_page"&&source.checkedAt==="2026-12-06"),name+" missing dated official pricing evidence");
+  assert.equal(record.priceVerificationStatus,"unverified",name+" price must remain unverified until plan, billing period, currency and region are normalized");
+ }
+});
