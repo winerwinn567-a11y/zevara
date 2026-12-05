@@ -24,7 +24,7 @@ function auditCatalogQuality(catalog) {
   if (!Array.isArray(catalog)) throw new Error("Catalog quality audit expects an array.");
   if (catalog.length > 5000) throw new Error("Catalog quality audit supports up to 5,000 records.");
   const issues=[],ids=new Map(),slugs=new Map(),categoryCounts=new Map();
-  const metrics={total:catalog.length,officialUrlValid:0,missingOfficialUrl:0,invalidOfficialUrl:0,missingDescription:0,missingCategory:0,missingBestFor:0,missingPros:0,missingCons:0,recordsWithoutSources:0,pricesPresent:0,pricesVerified:0,pricesUnverified:0,verifiedPriceWithoutEvidence:0,duplicateIds:0,duplicateSlugs:0,invalidAffiliateUrl:0,affiliateLinkMissing:0,verifiedWithoutEvidence:0,invalidSources:0,needsReview:0};
+  const metrics={total:catalog.length,officialUrlValid:0,missingOfficialUrl:0,invalidOfficialUrl:0,missingDescription:0,missingCategory:0,missingBestFor:0,missingPros:0,missingCons:0,missingAlternatives:0,pricingUrlPresent:0,missingPricingUrl:0,invalidPricingUrl:0,recordsWithoutSources:0,pricesPresent:0,pricesVerified:0,pricesUnverified:0,verifiedPriceWithoutEvidence:0,duplicateIds:0,duplicateSlugs:0,invalidAffiliateUrl:0,affiliateLinkMissing:0,verifiedWithoutEvidence:0,invalidSources:0,needsReview:0};
   const add=(record,index,code,severity,detail,recommendedAction)=>{
     issues.push({recordIndex:index+1,recordId:record&&record.id!=null?String(record.id):"",recordName:String(record&&record.name||"Unnamed record"),slug:String(record&&record.slug||""),code,severity,detail,recommendedAction});
   };
@@ -52,10 +52,15 @@ function auditCatalogQuality(catalog) {
     if(!String(record.bestFor||"").trim()){metrics.missingBestFor++;add(record,index,"missing-best-for","low","The primary use case is not documented.","Add a specific use case supported by the vendor product scope or reliable independent evidence.");}
     if(!Array.isArray(record.pros)||record.pros.length===0){metrics.missingPros++;add(record,index,"missing-pros","low","No product advantages are recorded.","Add evidence-backed strengths, or leave this field explicitly unavailable until reviewed.");}
     if(!Array.isArray(record.cons)||record.cons.length===0){metrics.missingCons++;add(record,index,"missing-cons","low","No product limitations are recorded.","Add evidence-backed limitations, or leave this field explicitly unavailable until reviewed.");}
+    if(!Array.isArray(record.alternatives)||record.alternatives.length===0){metrics.missingAlternatives++;add(record,index,"missing-alternatives","low","No alternative products are recorded.","Add relevant alternatives only after confirming product overlap and documenting supporting sources.");}
     const official=String(record.officialWebsiteUrl||"").trim();
     if(!official){metrics.missingOfficialUrl++;add(record,index,"missing-official-url","high","Official website URL is missing.","Find and verify the vendor's own official website; never substitute an affiliate URL.");}
     else if(!isHttpsUrl(official)){metrics.invalidOfficialUrl++;add(record,index,"invalid-official-url","high","Official website field is not a valid absolute HTTPS URL.","Replace it only with a confirmed official HTTPS destination.");}
     else metrics.officialUrlValid++;
+    const pricingUrl=String(record.pricingUrl||record.pricingLink||"").trim();
+    if(!pricingUrl){metrics.missingPricingUrl++;add(record,index,"missing-pricing-url","low","No pricing-page URL is recorded.","Locate the vendor's official pricing or plans page; leave unavailable if the vendor does not publish one.");}
+    else if(!isHttpsUrl(pricingUrl)){metrics.invalidPricingUrl++;add(record,index,"invalid-pricing-url","medium","Pricing-page URL is not a valid absolute HTTPS URL.","Replace it only with a confirmed official HTTPS pricing or plans destination.");}
+    else metrics.pricingUrlPresent++;
     const affiliate=String(record.affiliateUrl||"").trim();
     if(affiliate&&!isHttpsUrl(affiliate)){metrics.invalidAffiliateUrl++;add(record,index,"invalid-affiliate-url","high","Affiliate URL is not a valid absolute HTTPS URL.","Confirm the approved affiliate destination or remove the invalid link.");}
     if(record.affiliate===true&&!affiliate){metrics.affiliateLinkMissing++;add(record,index,"affiliate-link-missing","medium","Affiliate is marked active but no affiliate URL is recorded.","Confirm program status and add the approved tracking URL, or change the affiliate flag.");}
@@ -97,7 +102,7 @@ function auditCatalogQuality(catalog) {
     metrics:{
       ...metrics,uniqueCategories:categoryCounts.size,issueCount:issues.length,highIssues:issues.filter(x=>x.severity==="high").length,
       mediumIssues:issues.filter(x=>x.severity==="medium").length,officialUrlCoverage:percent(metrics.officialUrlValid),
-      descriptionCoverage:percent(metrics.total-metrics.missingDescription),categoryCoverage:percent(metrics.total-metrics.missingCategory)
+      descriptionCoverage:percent(metrics.total-metrics.missingDescription),categoryCoverage:percent(metrics.total-metrics.missingCategory),pricingUrlCoverage:percent(metrics.pricingUrlPresent),alternativesCoverage:percent(metrics.total-metrics.missingAlternatives)
     },
     categories:Array.from(categoryCounts,([name,count])=>({name,count})).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name)),
     issues,
