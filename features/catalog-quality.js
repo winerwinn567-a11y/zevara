@@ -12,7 +12,7 @@ function sameHttpsUrl(left,right) {
 }
 function isPricingPath(value) {
   if (!isHttpsUrl(value)) return false;
-  try { return /(?:^|\\/)(?:pricing|plans?)(?:\\/|$)/i.test(new URL(value).pathname); } catch (_) { return false; }
+  try { return /(?:^|\/)(?:pricing|plans?)(?:\/|$)/i.test(new URL(value).pathname); } catch (_) { return false; }
 }
 function isDate(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
