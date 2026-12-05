@@ -44,7 +44,7 @@ test("catalog quality workspace loads the catalog, exposes findings filters, and
  assert.match(page,/auditCatalogQuality/);
  assert.match(page,/no vendor websites were contacted/i);
  assert.match(page,/Needs manual review/);
- for(const label of ["Verified with dated evidence","Missing best-for","Missing pros","Missing cons","No dated sources","Unverified prices","Verified prices"])assert.ok(page.includes(label),"missing metric "+label);
+ for(const label of ["Verified with dated evidence","Missing best-for","Missing pros","Missing cons","Missing alternatives","Missing pricing URLs","Invalid pricing URLs","Pricing URL coverage","Alternatives coverage","No dated sources","Unverified prices","Verified prices"])assert.ok(page.includes(label),"missing metric "+label);
  assert.match(page,/m\.pricesUnverified/);
  assert.match(page,/m\.verifiedWithoutEvidence/);
  assert.match(page,/m\.recordsWithoutSources/);
