@@ -6,7 +6,11 @@ function isHttpsUrl(value) {
   try { const url = new URL(value); return url.protocol === "https:" && Boolean(url.hostname); }
   catch (_) { return false; }
 }
-function sameHttpsUrl(left,right) {\n  if (!isHttpsUrl(left) || !isHttpsUrl(right)) return false;\n  try { return new URL(left).href === new URL(right).href; } catch (_) { return false; }\n}\nfunction isDate(value) {
+function sameHttpsUrl(left,right) {
+  if (!isHttpsUrl(left) || !isHttpsUrl(right)) return false;
+  try { return new URL(left).href === new URL(right).href; } catch (_) { return false; }
+}
+function isDate(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const [year,month,day] = value.split("-").map(Number);
   const parsed = new Date(Date.UTC(year,month-1,day));
