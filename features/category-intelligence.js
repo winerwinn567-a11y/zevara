@@ -1,4 +1,6 @@
+(function () {
 "use strict";
+
 
 /*
  * BENITEZH controlled discovery taxonomy.
@@ -186,3 +188,4 @@ function buildCategoryIndex(catalog) {
 const api = { PRIMARY_CATEGORIES, normalizeCategory, mapPrimaryCategory, buildCategoryIndex };
 if (typeof module !== "undefined" && module.exports) module.exports = api;
 if (typeof globalThis !== "undefined") globalThis.BENITEZHCategoryIntelligence = api;
+})();
