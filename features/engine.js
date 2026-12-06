@@ -1,21 +1,59 @@
 (function(root){
   "use strict";
   function words(value){return String(value||"").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g," ").trim().split(/\s+/).filter(Boolean);}
+  // Hybrid relevance ranking (weighted, not pure AND, not unweighted OR).
+  // Signals, strongest first: exact product name; whole query phrase in name/category/use-case/description;
+  // each query word by the strongest field it appears in (name > category > use case > description > pros > alternatives);
+  // generic words (tools, software, platform...) count far less; coverage of the query words adds a bonus.
+  // Gate: a tool is kept when the exact name or the query phrase matches, or a specific query word appears in
+  // name/category/use case, or two or more specific query words all appear in strong fields, or an all-generic query
+  // matches in strong fields. Partial matches are kept but score lower. Description-only single-word matches are dropped.
+  const STOP=new Set(["a","an","and","the","of","for","to","in","on","with","by","or","my","our","your","best","top"]);
+  const GENERIC=new Set(["tool","tools","software","platform","app","apps","solution","solutions"]);
+  const FIELD_WEIGHT={name:12,category:8,bestFor:6,description:3,pros:1.5,alternatives:1};
+  const PHRASE_BONUS={name:60,category:40,bestFor:30,description:10};
+  const HIGH_VALUE=["name","category","bestFor"];
+  const STRONG=["name","category","bestFor","description"];
+  function phraseIn(fieldWords,phraseWords){
+    for(let i=0;i+phraseWords.length<=fieldWords.length;i++){
+      let ok=true;
+      for(let j=0;j<phraseWords.length;j++){if(fieldWords[i+j]!==phraseWords[j]){ok=false;break;}}
+      if(ok)return true;
+    }
+    return false;
+  }
   function searchCatalog(query,catalog,limit){
-    const terms=words(query); if(!terms.length)return [];
+    const allWords=words(query); if(!allWords.length)return [];
+    const unique=[...new Set(allWords)];
+    const qTerms=unique.filter(t=>!STOP.has(t)).length?unique.filter(t=>!STOP.has(t)):unique;
+    const specific=qTerms.filter(t=>!GENERIC.has(t));
+    const phrase=allWords.filter(t=>!STOP.has(t)).length?allWords.filter(t=>!STOP.has(t)):allWords;
+    const phraseIsSpecific=phrase.every(t=>!GENERIC.has(t));
+    const coverageTerms=specific.length?specific:qTerms;
     return (catalog||[]).map(tool=>{
       const fields={name:words(tool.name),category:words(tool.cat||tool.category),bestFor:words(tool.bestFor),description:words(tool.desc),pros:words((tool.pros||[]).join(" ")),alternatives:words((tool.alternatives||[]).join(" "))};
+      const exactName=fields.name.length>0&&fields.name.join(" ")===phrase.join(" ");
+      const exactCategory=phrase.length>0&&fields.category.join(" ")===phrase.join(" ");
+      const phraseFields=phraseIsSpecific?STRONG:HIGH_VALUE;
+      const phraseField=phrase.length>1?phraseFields.find(f=>phraseIn(fields[f],phrase)):null;
+      const specificHigh=specific.some(t=>HIGH_VALUE.some(f=>fields[f].includes(t)));
+      const specificInDescription=specific.length>=2&&specific.every(t=>STRONG.some(f=>fields[f].includes(t)));
+      const genericOnly=specific.length===0&&qTerms.every(t=>STRONG.some(f=>fields[f].includes(t)));
+      if(!(exactName||phraseField||specificHigh||specificInDescription||genericOnly))return null;
       let score=0;
-      terms.forEach(term=>{
-        if(fields.name.includes(term))score+=12;
-        if(fields.category.includes(term))score+=5;
-        if(fields.bestFor.includes(term))score+=4;
-        if(fields.description.includes(term))score+=3;
-        if(fields.pros.includes(term))score+=2;
-        if(fields.alternatives.includes(term))score+=1;
+      if(exactName)score+=100;
+      if(phraseField)score+=PHRASE_BONUS[phraseField];
+      if(exactCategory)score+=10;
+      let matched=0;
+      qTerms.forEach(term=>{
+        let best=0;
+        Object.keys(FIELD_WEIGHT).forEach(f=>{if(fields[f].includes(term))best=Math.max(best,FIELD_WEIGHT[f]);});
+        if(best){score+=best*(GENERIC.has(term)?0.3:1);}
+        if(best&&coverageTerms.includes(term))matched++;
       });
-      return {tool,score};
-    }).filter(item=>item.score>0).sort((a,b)=>b.score-a.score||a.tool.name.localeCompare(b.tool.name)).slice(0,Math.max(1,limit||12)).map(item=>({...item.tool,relevance:item.score}));
+      score+=10*(matched/coverageTerms.length);
+      return {tool,score:Math.round(score*100)/100};
+    }).filter(Boolean).filter(item=>item.score>0).sort((a,b)=>b.score-a.score||a.tool.name.localeCompare(b.tool.name)).slice(0,Math.max(1,limit||12)).map(item=>({...item.tool,relevance:item.score}));
   }
   function compareCatalogTools(firstSlug,secondSlug,catalog){
     if(!firstSlug||!secondSlug)throw new Error("Choose two software products to compare.");
