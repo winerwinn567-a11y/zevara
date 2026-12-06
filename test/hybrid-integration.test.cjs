@@ -32,10 +32,10 @@ test('the Hybrid navigation preserves the approved grouped menus and exposes all
   const positions = groups.map((label, index) => index === 0 ? nav.indexOf('>Home</a>') : nav.indexOf('<summary>' + label));
   assert.ok(positions.every(position => position >= 0), 'a primary navigation group is missing');
   assert.deepEqual(positions, [...positions].sort((a, b) => a - b), 'primary navigation groups are out of order');
-  for (const label of ['Browse All SaaS Tools', 'Browse by Category', 'Compare Tools', 'Tool Matcher', 'Decision OS', 'Saved Stacks', 'BENITEZH Score', 'Free Buyer Checklist', 'SaaS Cost Calculator', 'SaaS Evaluation Scorecard', 'Newsletter', 'About Zevara', 'Research Methodology', 'Privacy Policy', 'Terms of Service']) {
+  for (const label of ['Browse All SaaS Tools', 'Browse by Category', 'Compare Tools', 'Tool Matcher', 'Decision OS', 'Saved Stacks', 'BENITEZH Score', 'Free Buyer Checklist', 'SaaS Cost Calculator', 'SaaS Evaluation Scorecard', 'Newsletter', 'About BENITEZH', 'Research Methodology', 'Privacy Policy', 'Terms of Service']) {
     assert.ok(nav.includes(label), 'missing menu destination: ' + label);
   }
-  assert.ok(nav.includes('<a href="#saved-stacks">Saved Stacks</a>'));
+  assert.ok(nav.includes('<a href="/saved-stacks/">Saved Stacks</a>'));
   assert.doesNotMatch(nav, /AI Chatbot/);
 });
 
@@ -66,7 +66,7 @@ test('legacy features open inside the Hybrid content slot rather than below the 
 });
 
 test('Saved Stacks opens the preserved Decision OS app in its saved view', () => {
-  assert.ok(html.includes('<a href="#saved-stacks">Saved Stacks</a>'));
+  assert.ok(html.includes('<a href="/saved-stacks/">Saved Stacks</a>'));
   assert.ok(html.includes("raw==='saved-stacks'"));
   assert.ok(html.includes('zevara:open-saved-stacks'));
   assert.ok(html.includes('window.addEventListener("zevara:open-saved-stacks"'));
@@ -104,7 +104,7 @@ test('affiliate program brands are shown with identifiable marks and clear trade
 
 test('every published article card has a relevant generated-cover fallback', () => {
   assert.match(html, /\/api\/article-cover\?slug=/);
-  assert.match(html, /Zevara editorial cover/);
+  assert.match(html, /BENITEZH editorial cover/);
   assert.match(html, /article\.image_url/);
 });
 
@@ -123,8 +123,8 @@ test('Featured Guides use matching article cover images instead of generic topic
 
 test('each Hybrid menu destination opens its own matching feature view', () => {
   const nav = html.slice(html.indexOf('<nav class="hybrid-links" aria-label="Primary navigation">'));
-  assert.match(nav, /<a href="#saved-stacks">Saved Stacks<\/a>/);
-  assert.match(html, /var hybridRoutes=new Set\(\['reviews','guides','popular-guides','comparisons'\]\)/);
+  assert.match(nav, /<a href="\/saved-stacks\/">Saved Stacks<\/a>/);
+  assert.match(html, /var hybridRoutes=new Set\(\['reviews','guides','popular-guides','hybrid-alternatives-card'\]\)/);
   assert.match(html, /function showHybridPage\(id\)/);
   for (const id of ['reviews', 'guides', 'popular-guides', 'hybrid-alternatives-card']) {
     assert.match(html, new RegExp("id=['\\\"]" + id + "['\\\"]"));
@@ -136,7 +136,7 @@ test('each Hybrid menu destination opens its own matching feature view', () => {
 });
 
 test('Saved Stacks has a distinct menu action and opens its saved view', () => {
-  assert.match(html, /<a href="#saved-stacks">Saved Stacks<\/a>/);
+  assert.match(html, /<a href="\/saved-stacks\/">Saved Stacks<\/a>/);
   assert.match(html, /raw==='saved-stacks'[\s\S]*?zevara:open-saved-stacks/);
   assert.match(html, /window\.addEventListener\(["']zevara:open-saved-stacks["']/);
 });

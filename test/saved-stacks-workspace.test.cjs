@@ -40,5 +40,5 @@ test("workspace route shares the legacy local storage key and is reachable from 
  const engine=fs.readFileSync(path.join(__dirname,"../saved-stacks/workspace-engine.js"),"utf8");
  const legacy=fs.readFileSync(path.join(__dirname,"../index.html"),"utf8");
  assert.match(engine,/zevara-decision-os-saved-stacks-v1/);
- assert.match(legacy,/href:"\/saved-stacks\/"/);
+ assert.match(legacy,/<a href="\/saved-stacks\/"/);
 });

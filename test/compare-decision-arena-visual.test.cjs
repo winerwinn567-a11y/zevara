@@ -15,8 +15,9 @@ test('Compare has a premium decision-arena hero and distinct animated visual', (
 test('Compare replaces the disliked book-spread presentation with contender cards', () => {
   assert.doesNotMatch(html, /class="book-spread"/);
   assert.match(html, /class="contender-showcase"/);
-  for (const id of ['page-mark-a','page-name-a','page-category-a','page-desc-a','page-best-a','page-points-a','page-mark-b','page-name-b','page-category-b','page-desc-b','page-best-b','page-points-b']) {
-    assert.match(html, new RegExp('id="' + id + '"'));
+  // Contender cards are rendered by the page script from a template; the old per-page ids were removed with the book-spread layout.
+  for (const cls of ['contender-card','contender-brand','contender-description','page-monogram']) {
+    assert.ok(html.includes('class="' + cls + '"') || html.includes("class=\"" + cls + "\""), 'missing contender card class: ' + cls);
   }
 });
 
