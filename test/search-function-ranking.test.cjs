@@ -16,7 +16,11 @@ const catalog = require("../features/catalog.json");
 // 5. Signature, result shape, relevance field and sort order are unchanged. Existing tests stay green.
 
 const KEYWORDS = ["CRM", "email marketing", "project management", "analytics", "automation", "AI tools", "SEO tools", "accounting software"];
-const CORE_AUTOMATION = ["Make.com", "Zapier", "n8n", "Activepieces", "Workato", "Tray.ai", "Pabbly Connect", "IFTTT", "Zoho Flow", "Pipedream"];
+// Catalog-evidence core list: workflow, integration or process automation is the product's main function
+// according to its own description. Gumloop ("platform for building work automations that connect business
+// applications") and Nintex ("process automation capabilities") were added after reading their descriptions.
+// Taskade (AI workspace), Copy.ai (content), Accelo (professional services) and Box are not core.
+const CORE_AUTOMATION = ["Make.com", "Zapier", "n8n", "Activepieces", "Workato", "Tray.ai", "Pabbly Connect", "IFTTT", "Zoho Flow", "Pipedream", "Gumloop", "Nintex"];
 
 const top = (query, n) => searchCatalog(query, catalog, catalog.length).slice(0, n).map((t) => t.name);
 const all = (query) => searchCatalog(query, catalog, catalog.length).map((t) => t.name);

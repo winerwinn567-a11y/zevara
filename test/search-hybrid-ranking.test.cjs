@@ -23,7 +23,11 @@ const strongFields = (tool) => [tool.name, tool.cat || tool.category, tool.bestF
 function isJustifiedMatch(tool, query) {
   const qTerms = [...new Set(terms(query))];
   const specific = qTerms.filter((term) => !GENERIC.includes(term));
-  const highValue = [tool.name, tool.cat || tool.category, tool.bestFor];
+  // Description-first (approved): the head of the description (the clause before with/for/built/that/to or a comma,
+  // with AI-powered/native/... removed) counts as a high-value field. Later description mentions do not.
+  const head = String(tool.desc || "").replace(/\bai[- ](?:powered|native|enabled|driven|first|assisted)\b/gi, " ").split(/[.;:,]|\s(?:with|for|built|that|to|from|in|across|using)\s/i)[0];
+  const headWords = head.toLowerCase() + (/bookkeeping/i.test(head) ? " accounting" : "");
+  const highValue = [tool.name, tool.cat || tool.category, tool.bestFor, headWords];
   const exactName = has(tool.name, qTerms.join(" ")) && norm(tool.name).trim() === qTerms.join(" ");
   const phrase = qTerms.length > 1 && strongFields(tool).some((field) => has(field, qTerms.join(" ")));
   const specificHighValue = specific.some((term) => highValue.some((field) => has(field, term)));

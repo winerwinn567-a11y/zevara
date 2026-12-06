@@ -1,19 +1,45 @@
 (function(root){
   "use strict";
   function words(value){return String(value||"").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g," ").trim().split(/\s+/).filter(Boolean);}
-  // Hybrid relevance ranking (weighted, not pure AND, not unweighted OR).
-  // Signals, strongest first: exact product name; whole query phrase in name/category/use-case/description;
-  // each query word by the strongest field it appears in (name > category > use case > description > pros > alternatives);
-  // generic words (tools, software, platform...) count far less; coverage of the query words adds a bonus.
-  // Gate: a tool is kept when the exact name or the query phrase matches, or a specific query word appears in
-  // name/category/use case, or two or more specific query words all appear in strong fields, or an all-generic query
-  // matches in strong fields. Partial matches are kept but score lower. Description-only single-word matches are dropped.
+  // Function-first hybrid ranking.
+  // Signals per query word (best field wins): exact name; head of the description (the product's main function,
+  // medium-high weight); primary category (strong); raw category (strong only when the primary category agrees,
+  // otherwise weak, so an accidental word in a category name cannot beat the product's function); use case (bestFor);
+  // description elsewhere (medium-low); pros and alternatives (low). Generic words count at 0.3.
+  // AI-powered / AI-native / AI-enabled / AI-driven / AI-first / AI-assisted describe a feature or positioning and are
+  // removed from the head before matching: they do not make a product an AI tool. A bare AI in the head does.
+  // Gate: exact name, whole phrase, a specific word in name / category / primary category / use case / head, two or
+  // more specific words in strong fields, or an all-generic query. Description-only single-word mentions are dropped.
   const STOP=new Set(["a","an","and","the","of","for","to","in","on","with","by","or","my","our","your","best","top"]);
   const GENERIC=new Set(["tool","tools","software","platform","app","apps","solution","solutions"]);
-  const FIELD_WEIGHT={name:12,category:8,bestFor:6,description:3,pros:1.5,alternatives:1};
-  const PHRASE_BONUS={name:60,category:40,bestFor:30,description:10};
-  const HIGH_VALUE=["name","category","bestFor"];
-  const STRONG=["name","category","bestFor","description"];
+  const FIELD_WEIGHT={name:12,primary:10,head:7,bestFor:6,description:3,pros:1.5,alternatives:1};
+  const RAW_CATEGORY_WEIGHT=5;
+  const PHRASE_BONUS={name:60,category:40,bestFor:30,head:20,description:10};
+  // Admission uses the raw category, name, use case and head only. The primary category is a scoring signal and
+  // cannot admit a product alone (a mapping error such as Stripe -> Finance & Accounting must not add a result).
+  const HIGH_VALUE=["name","category","bestFor","head"];
+  const STRONG=["name","category","bestFor","head","description"];
+  const AI_MODIFIER=/\bai[- ](?:powered|native|enabled|driven|first|assisted)\b/gi;
+  const HEAD_STOP=/[.;:,]|\s(?:with|for|built|that|to|from|in|across|using)\s/i;
+  const SYNONYMS={accounting:["bookkeeping"],automation:["automating","automate"]}; // genuine function synonyms, head only
+  const CONFIRM_BONUS=4; // function confirmed by two agreeing signals: head or function phrase, plus primary category
+  // Function phrases separate workflow/integration automation from marketing, customer-service, professional-services
+  // or generic automation. They count when they appear in the head or the raw category.
+  const FUNCTION_PHRASES={automation:["workflow automation","automation and integration","integration and automation","integration automation","automation platform"]};
+  // Resolved at call time: in the browser engine.js loads before category-intelligence.js.
+  function categoryIntel(){
+    if(typeof module!=="undefined"&&module.exports)return require("./category-intelligence.js");
+    return (typeof globalThis!=="undefined"&&globalThis.BENITEZHCategoryIntelligence)||null;
+  }
+  function headOf(desc){
+    const cleaned=String(desc||"").replace(AI_MODIFIER," ");
+    return cleaned.split(HEAD_STOP)[0].split(/\s+/).filter(Boolean).slice(0,12).join(" ");
+  }
+  function primaryOf(tool){
+    const CI=categoryIntel();
+    if(!CI||typeof CI.mapPrimaryCategory!=="function")return null;
+    try{return CI.mapPrimaryCategory(tool.cat||tool.category).primaryCategory||null;}catch(error){return null;}
+  }
   function phraseIn(fieldWords,phraseWords){
     for(let i=0;i+phraseWords.length<=fieldWords.length;i++){
       let ok=true;
@@ -31,23 +57,35 @@
     const phraseIsSpecific=phrase.every(t=>!GENERIC.has(t));
     const coverageTerms=specific.length?specific:qTerms;
     return (catalog||[]).map(tool=>{
-      const fields={name:words(tool.name),category:words(tool.cat||tool.category),bestFor:words(tool.bestFor),description:words(tool.desc),pros:words((tool.pros||[]).join(" ")),alternatives:words((tool.alternatives||[]).join(" "))};
+      const headWords=words(headOf(tool.desc));
+      Object.keys(SYNONYMS).forEach(key=>{if(SYNONYMS[key].some(s=>headWords.includes(s)))headWords.push(key);});
+      const primaryLabel=primaryOf(tool);
+      const fields={name:words(tool.name),category:words(tool.cat||tool.category),primary:words(primaryLabel||""),head:headWords,bestFor:words(tool.bestFor),description:words(tool.desc),pros:words((tool.pros||[]).join(" ")),alternatives:words((tool.alternatives||[]).join(" "))};
+      const primaryKnown=fields.primary.length>0;
       const exactName=fields.name.length>0&&fields.name.join(" ")===phrase.join(" ");
       const exactCategory=phrase.length>0&&fields.category.join(" ")===phrase.join(" ");
       const phraseFields=phraseIsSpecific?STRONG:HIGH_VALUE;
       const phraseField=phrase.length>1?phraseFields.find(f=>phraseIn(fields[f],phrase)):null;
+      const phraseBonusKey=phraseField==="primary"?"category":phraseField;
       const specificHigh=specific.some(t=>HIGH_VALUE.some(f=>fields[f].includes(t)));
-      const specificInDescription=specific.length>=2&&specific.every(t=>STRONG.some(f=>fields[f].includes(t)));
+      const specificInStrong=specific.length>=2&&specific.every(t=>STRONG.some(f=>fields[f].includes(t)));
       const genericOnly=specific.length===0&&qTerms.every(t=>STRONG.some(f=>fields[f].includes(t)));
-      if(!(exactName||phraseField||specificHigh||specificInDescription||genericOnly))return null;
+      if(!(exactName||phraseField||specificHigh||specificInStrong||genericOnly))return null;
       let score=0;
       if(exactName)score+=100;
-      if(phraseField)score+=PHRASE_BONUS[phraseField];
+      if(phraseField)score+=PHRASE_BONUS[phraseBonusKey];
       if(exactCategory)score+=10;
       let matched=0;
       qTerms.forEach(term=>{
+        const primaryHit=fields.primary.includes(term),rawHit=fields.category.includes(term),headHit=fields.head.includes(term);
         let best=0;
-        Object.keys(FIELD_WEIGHT).forEach(f=>{if(fields[f].includes(term))best=Math.max(best,FIELD_WEIGHT[f]);});
+        if(fields.name.includes(term))best=Math.max(best,FIELD_WEIGHT.name);
+        if(primaryHit)best=Math.max(best,FIELD_WEIGHT.primary);
+        else if(rawHit)best=Math.max(best,primaryKnown?RAW_CATEGORY_WEIGHT:FIELD_WEIGHT.primary);
+        if(headHit)best=Math.max(best,FIELD_WEIGHT.head);
+        ["bestFor","description","pros","alternatives"].forEach(f=>{if(fields[f].includes(term))best=Math.max(best,FIELD_WEIGHT[f]);});
+        const fnPhrase=(FUNCTION_PHRASES[term]||[]).some(p=>(" "+fields.head.join(" ")+" ").includes(" "+p+" ")||(" "+fields.category.join(" ")+" ").includes(" "+p+" "));
+        if(best&&primaryKnown&&primaryHit&&(headHit||fnPhrase))best+=CONFIRM_BONUS;
         if(best){score+=best*(GENERIC.has(term)?0.3:1);}
         if(best&&coverageTerms.includes(term))matched++;
       });
