@@ -1,0 +1,130 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { searchCatalog } = require("../features/engine.js");
+const catalog = require("../features/catalog.json");
+
+// Function-first ranking contract (features/engine.js searchCatalog).
+// 1. Description-first: a query word counts from the head of the description (the product's main function,
+//    the clause before "with/for/built/that/to" or a comma), at medium weight. Later description mentions
+//    (feature lists) do not count on their own.
+// 2. "AI-powered / AI-native / AI-enabled / AI-driven / AI-first / AI-assisted" describe a feature or
+//    positioning. They do not make a product an AI tool. A bare "AI" in the head (e.g. "An AI writing platform") does.
+// 3. A category word counts strongly only when the primary category agrees, and it cannot beat a product whose
+//    head names the function. A word that appears in a category name by accident (Professional Services
+//    Automation) is not workflow automation.
+// 4. Make.com and Zapier stay on top for "automation". Core workflow-automation platforms stay in the top 15.
+// 5. Signature, result shape, relevance field and sort order are unchanged. Existing tests stay green.
+
+const KEYWORDS = ["CRM", "email marketing", "project management", "analytics", "automation", "AI tools", "SEO tools", "accounting software"];
+const CORE_AUTOMATION = ["Make.com", "Zapier", "n8n", "Activepieces", "Workato", "Tray.ai", "Pabbly Connect", "IFTTT", "Zoho Flow", "Pipedream"];
+
+const top = (query, n) => searchCatalog(query, catalog, catalog.length).slice(0, n).map((t) => t.name);
+const all = (query) => searchCatalog(query, catalog, catalog.length).map((t) => t.name);
+
+test("description-first: a function named in the head of the description is found", () => {
+  assert.ok(all("analytics").includes("Qlik"), "Qlik: 'A data integration and analytics platform' must match analytics");
+  assert.ok(all("accounting software").includes("Dext"), "Dext: 'A bookkeeping automation platform' must match accounting (bookkeeping)");
+  assert.ok(all("accounting software").includes("Pilot"), "Pilot: 'A finance and accounting service' must match accounting software");
+  assert.ok(all("CRM").includes("ActiveCampaign"), "ActiveCampaign: 'email marketing and CRM platform' must match CRM");
+});
+
+test("description-first: a feature mentioned later in a list does not count (Framer is not an SEO tool)", () => {
+  assert.equal(all("SEO tools").includes("Framer"), false);
+});
+
+test("description-first: a word only in a later part of the description does not match on its own", () => {
+  const fixture = [
+    { name: "Notes Pro", slug: "notes-pro", cat: "Notes", bestFor: "Writers", desc: "A note-taking app with templates and analytics for teams" }
+  ];
+  assert.deepEqual(searchCatalog("analytics", fixture, 10), []);
+});
+
+test("AI: an AI-powered feature does not make a product an AI tool", () => {
+  const fixture = [
+    { name: "Contract Hub", slug: "contract-hub", cat: "Contract Management", bestFor: "Legal teams", desc: "An AI-powered contract platform for managing agreements" },
+    { name: "Scribe Studio", slug: "scribe-studio", cat: "Writing", bestFor: "Writers", desc: "An AI writing platform for drafting content" }
+  ];
+  const names = searchCatalog("AI tools", fixture, 10).map((t) => t.name);
+  assert.equal(names.includes("Contract Hub"), false, "AI-powered feature-only products must not match AI tools");
+  assert.ok(names.includes("Scribe Studio"), "a product whose head is AI-native must match AI tools");
+});
+
+test("function beats a category word that appears by accident", () => {
+  const fixture = [
+    { name: "Ledger Board", slug: "ledger-board", cat: "Professional Services Automation", bestFor: "Service firms", desc: "An AI-powered professional services automation platform for projects and billing" },
+    { name: "Flow Forge", slug: "flow-forge", cat: "Workflow Automation", bestFor: "Operations teams", desc: "A workflow automation platform for connecting apps" }
+  ];
+  const names = searchCatalog("automation", fixture, 10).map((t) => t.name);
+  assert.equal(names[0], "Flow Forge");
+});
+
+test("automation: Make.com and Zapier stay on top", () => {
+  const first = top("automation", 2);
+  assert.deepEqual([...first].sort(), ["Make.com", "Zapier"].sort());
+});
+
+test("automation: core workflow-automation platforms are in the top 15", () => {
+  const first15 = top("automation", 15);
+  ["n8n", "Workato", "Tray.ai", "Zoho Flow"].forEach((name) => {
+    assert.ok(catalog.some((t) => t.name === name), name + " must exist in the catalog");
+    assert.ok(first15.includes(name), name + " must rank in the top 15 for automation");
+  });
+});
+
+test("automation: Accelo does not enter the top 10 because its category contains 'Automation'", () => {
+  assert.equal(top("automation", 10).includes("Accelo"), false);
+});
+
+test("automation precision@10 against the catalog-evidence core list is at least 80%", () => {
+  const first10 = top("automation", 10);
+  const hits = first10.filter((name) => CORE_AUTOMATION.includes(name)).length;
+  assert.ok(hits / 10 >= 0.8, "precision@10 = " + hits + "/10 for automation; top 10: " + first10.join(", "));
+});
+
+test("automation recall: every core workflow-automation platform in the catalog is returned", () => {
+  const found = all("automation");
+  const present = CORE_AUTOMATION.filter((name) => catalog.some((t) => t.name === name));
+  const missing = present.filter((name) => !found.includes(name));
+  assert.deepEqual(missing, []);
+});
+
+test("SEO precision@10: every top-10 result is an SEO product by name or category", () => {
+  const first10 = searchCatalog("SEO tools", catalog, catalog.length).slice(0, 10);
+  first10.forEach((t) => {
+    const cat = String(t.cat || t.category || "");
+    assert.ok(/seo/i.test(t.name) || /seo/i.test(cat), t.name + " should be an SEO product by name or category");
+  });
+});
+
+test("keyword recall: every product whose name or category contains a specific query word is still returned", () => {
+  const specificByQuery = {
+    "CRM": ["crm"],
+    "email marketing": ["email", "marketing"],
+    "project management": ["project", "management"],
+    "analytics": ["analytics"],
+    "automation": ["automation"],
+    "AI tools": ["ai"],
+    "SEO tools": ["seo"],
+    "accounting software": ["accounting"]
+  };
+  const norm = (value) => " " + String(value || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, " ").trim() + " ";
+  const missed = [];
+  KEYWORDS.forEach((query) => {
+    const found = new Set(searchCatalog(query, catalog, catalog.length).map((t) => t.slug));
+    catalog.forEach((t) => {
+      const terms = specificByQuery[query];
+      const hit = terms.every((term) => norm(t.name).includes(" " + term + " ") || norm(t.cat || t.category).includes(" " + term + " "));
+      if (hit && !found.has(t.slug)) missed.push(query + " -> " + t.name);
+    });
+  });
+  assert.deepEqual(missed, []);
+});
+
+test("compatibility: searchCatalog keeps its shape, numeric relevance and sort order", () => {
+  assert.equal(searchCatalog.length, 3);
+  const results = searchCatalog("accounting software", catalog, 25);
+  results.forEach((t, index) => {
+    assert.equal(typeof t.relevance, "number");
+    if (index > 0) assert.ok(results[index - 1].relevance >= t.relevance);
+  });
+});
