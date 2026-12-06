@@ -25,11 +25,21 @@ const CORE_AUTOMATION = ["Make.com", "Zapier", "n8n", "Activepieces", "Workato",
 const top = (query, n) => searchCatalog(query, catalog, catalog.length).slice(0, n).map((t) => t.name);
 const all = (query) => searchCatalog(query, catalog, catalog.length).map((t) => t.name);
 
-test("description-first: a function named in the head of the description is found", () => {
-  assert.ok(all("analytics").includes("Qlik"), "Qlik: 'A data integration and analytics platform' must match analytics");
-  assert.ok(all("accounting software").includes("Dext"), "Dext: 'A bookkeeping automation platform' must match accounting (bookkeeping)");
-  assert.ok(all("accounting software").includes("Pilot"), "Pilot: 'A finance and accounting service' must match accounting software");
-  assert.ok(all("CRM").includes("ActiveCampaign"), "ActiveCampaign: 'email marketing and CRM platform' must match CRM");
+// Split from one combined test (audit 2026-12-07) so each product failure is reported on its own.
+test("description-first: Qlik is found for analytics ('A data integration and analytics platform')", () => {
+  assert.ok(all("analytics").includes("Qlik"));
+});
+
+test("description-first: Dext is found for accounting software ('A bookkeeping automation platform')", () => {
+  assert.ok(all("accounting software").includes("Dext"));
+});
+
+test("description-first: Pilot is found for accounting software ('A finance and accounting service')", () => {
+  assert.ok(all("accounting software").includes("Pilot"));
+});
+
+test("description-first: ActiveCampaign is found for CRM ('email marketing and CRM platform')", () => {
+  assert.ok(all("CRM").includes("ActiveCampaign"));
 });
 
 test("description-first: a feature mentioned later in a list does not count (Framer is not an SEO tool)", () => {
@@ -100,6 +110,15 @@ test("SEO precision@10: every top-10 result is an SEO product by name or categor
   });
 });
 
+// Definition change (audit fixes B1 and B4, approved 2026-12-07). For "automation" and "AI tools" the recall
+// requirement is no longer "name or category contains the word". A category word alone (e.g. "Procurement &
+// Purchasing Automation", "AI Agents & Business Automation") is not evidence of the function, and a ".ai" name
+// suffix ("Windsor.ai", "Beautiful.ai") is not an AI signal. For these two queries a product must have the word in
+// its name (without the .ai suffix) or in its head (the main function clause of the description).
+// The other six queries keep the original name-or-category requirement unchanged.
+const HEAD_ONLY_QUERIES = new Set(["automation", "AI tools"]);
+const headClause = (desc) => String(desc || "").replace(/\bai[- ](?:powered|native|enabled|driven|first|assisted)\b/gi, " ").split(/[.;:,]|\s(?:with|for|built|that|to|from|in|across|using)\s/i)[0];
+
 test("keyword recall: every product whose name or category contains a specific query word is still returned", () => {
   const specificByQuery = {
     "CRM": ["crm"],
@@ -117,7 +136,10 @@ test("keyword recall: every product whose name or category contains a specific q
     const found = new Set(searchCatalog(query, catalog, catalog.length).map((t) => t.slug));
     catalog.forEach((t) => {
       const terms = specificByQuery[query];
-      const hit = terms.every((term) => norm(t.name).includes(" " + term + " ") || norm(t.cat || t.category).includes(" " + term + " "));
+      const nameText = String(t.name || "").replace(/\.ai\b/gi, "");
+      const hit = HEAD_ONLY_QUERIES.has(query)
+        ? terms.every((term) => norm(nameText).includes(" " + term + " ") || norm(headClause(t.desc)).includes(" " + term + " "))
+        : terms.every((term) => norm(t.name).includes(" " + term + " ") || norm(t.cat || t.category).includes(" " + term + " "));
       if (hit && !found.has(t.slug)) missed.push(query + " -> " + t.name);
     });
   });
