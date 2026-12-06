@@ -20,7 +20,9 @@ const KEYWORDS = ["CRM", "email marketing", "project management", "analytics", "
 // according to its own description. Gumloop ("platform for building work automations that connect business
 // applications") and Nintex ("process automation capabilities") were added after reading their descriptions.
 // Taskade (AI workspace), Copy.ai (content), Accelo (professional services) and Box are not core.
-const CORE_AUTOMATION = ["Make.com", "Zapier", "n8n", "Activepieces", "Workato", "Tray.ai", "Pabbly Connect", "IFTTT", "Zoho Flow", "Pipedream", "Gumloop", "Nintex"];
+// Gumloop is open: its main function is not verified (official site unreadable; a third-party listing says "AI agent
+// platform"). It is removed from the required list until verified, and is tracked as a skipped test in search-audit-fixes.
+const CORE_AUTOMATION = ["Make.com", "Zapier", "n8n", "Activepieces", "Workato", "Tray.ai", "Pabbly Connect", "IFTTT", "Zoho Flow", "Pipedream", "Nintex"];
 
 const top = (query, n) => searchCatalog(query, catalog, catalog.length).slice(0, n).map((t) => t.name);
 const all = (query) => searchCatalog(query, catalog, catalog.length).map((t) => t.name);
@@ -117,7 +119,12 @@ test("SEO precision@10: every top-10 result is an SEO product by name or categor
 // its name (without the .ai suffix) or in its head (the main function clause of the description).
 // The other six queries keep the original name-or-category requirement unchanged.
 const HEAD_ONLY_QUERIES = new Set(["automation", "AI tools"]);
-const headClause = (desc) => String(desc || "").replace(/\bai[- ](?:powered|native|enabled|driven|first|assisted)\b/gi, " ").split(/[.;:,]|\s(?:with|for|built|that|to|from|in|across|using)\s/i)[0];
+// For "automation" the head must also carry workflow or integration context (audit B4): "Document automation platform"
+// or "webinar automation capabilities" describe a feature, not workflow automation.
+const HEAD_AUTOMATION_CONTEXT = ["connect", "connects", "connecting", "connected", "integrate", "integrates", "integrating", "integration", "integrations", "workflow", "workflows", "process", "builder", "orchestrating", "orchestration", "sync", "syncing"];
+// Non-workflow automation qualifiers (audit B4) are not "automation" for this test, as in the engine.
+const NON_WORKFLOW = /\b(?:professional services|procurement|purchasing|marketing|customer service|customer support|sales|email|expense)\s+automation\b/gi;
+const headClause = (desc) => String(desc || "").replace(/\bai[- ](?:powered|native|enabled|driven|first|assisted)\b/gi, " ").replace(NON_WORKFLOW, " nonworkflow ").split(/[.;:,]|\s(?:with|for|built|that|to|from|in|across|using)\s/i)[0];
 
 test("keyword recall: every product whose name or category contains a specific query word is still returned", () => {
   const specificByQuery = {
@@ -137,8 +144,10 @@ test("keyword recall: every product whose name or category contains a specific q
     catalog.forEach((t) => {
       const terms = specificByQuery[query];
       const nameText = String(t.name || "").replace(/\.ai\b/gi, "");
+      const headText = headClause(t.desc);
+      const headHasContext = HEAD_AUTOMATION_CONTEXT.some((w) => norm(headText).includes(" " + w + " "));
       const hit = HEAD_ONLY_QUERIES.has(query)
-        ? terms.every((term) => norm(nameText).includes(" " + term + " ") || norm(headClause(t.desc)).includes(" " + term + " "))
+        ? terms.every((term) => norm(nameText).includes(" " + term + " ") || (norm(headText).includes(" " + term + " ") && (term !== "automation" || headHasContext)))
         : terms.every((term) => norm(t.name).includes(" " + term + " ") || norm(t.cat || t.category).includes(" " + term + " "));
       if (hit && !found.has(t.slug)) missed.push(query + " -> " + t.name);
     });
