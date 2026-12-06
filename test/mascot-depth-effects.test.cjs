@@ -64,8 +64,9 @@ test('expression controller draws transparent facial details without rectangular
   assert.doesNotMatch(mascotJs, /<rect/);
 });
 
-test('mascot keeps Claude’s original artwork and never fabricates replacement arms', () => {
-  assert.ok(html.includes('src="/assets/zevara-mascot-hero.jpg"'));
+test('mascot is not displayed and no replacement arms are fabricated', () => {
+  assert.ok(!html.includes('zevara-mascot-hero.jpg'));
+  assert.ok(!html.includes('class="zm-stage'));
   assert.ok(!html.includes('zevara-mascot-arm-motion-v1'));
   assert.ok(!html.includes('zm-arm-wave-left'));
   assert.ok(!html.includes('zm-arm-wave-right'));
@@ -73,15 +74,13 @@ test('mascot keeps Claude’s original artwork and never fabricates replacement 
   assert.ok(!html.includes('.zm-stage::after'));
 });
 
-test('mascot artwork itself moves while its surrounding hero panel stays invisible', () => {
+test('the hero panel stays invisible and no mascot artwork is rendered', () => {
+  // Product decision: no mascot on the homepage. The hero panel keeps its invisible background.
   const live = html.slice(html.indexOf('<style id="zevara-mascot-direct-artwork-motion">'));
-  assert.ok(live.includes('.zm-stage img'));
-  assert.ok(live.includes('animation:zevara-artwork-float'));
-  assert.ok(live.includes('@keyframes zevara-artwork-float'));
   assert.ok(live.includes('.hybrid-hero-photo{'));
   assert.ok(live.includes('background:none!important'));
   assert.ok(live.includes('.hybrid-hero-photo:before,') && live.includes('.hybrid-hero-photo:after{'));
-  assert.ok(live.includes('.zm-character{animation:none!important'));
+  assert.doesNotMatch(html, /class="zm-stage|class="zm-character/);
 });
 
 test('tap reactions animate the original mascot artwork for each expression and remove the hero box', () => {

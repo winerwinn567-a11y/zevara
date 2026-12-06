@@ -5181,104 +5181,14 @@ document.addEventListener('DOMContentLoaded',function(){
 
 
 
-<script id="zevara-mascot-script">
-(function(){
-  var root=document.getElementById('zevara-mascot');if(!root||root.dataset.ready)return;root.dataset.ready='1';
-  var character=root.querySelector('.zm-character'),bubble=root.querySelector('.zm-speech'),message=root.querySelector('.zm-message'),close=root.querySelector('.zm-close'),timer;
-  function say(text,emotion,duration){root.classList.remove('celebrate','sad','surprised');if(emotion)root.classList.add(emotion);message.textContent=text;bubble.hidden=false;clearTimeout(timer);if(duration)timer=setTimeout(function(){bubble.hidden=true;root.classList.remove('celebrate','sad','surprised')},duration)}
-  close.addEventListener('click',function(e){e.stopPropagation();bubble.hidden=true});
-  character.addEventListener('click',function(){say('Need a hand finding the right tool? I’m here!','',0)});
-  try{if(!sessionStorage.getItem('zevara-mascot-welcomed')){setTimeout(function(){say('Hey there! Welcome to BENITEZH! ✨','',6500);sessionStorage.setItem('zevara-mascot-welcomed','1')},1100)}}catch(e){setTimeout(function(){say('Hey there! Welcome to BENITEZH! ✨','',6500)},1100)}
-  document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[rel~="sponsored"],a[data-affiliate="true"]'):null;if(a){say('Yay! Thanks for supporting BENITEZH! 💙','celebrate',4200)}},true);
-  window.addEventListener('offline',function(){say('Oops, connection trouble. I’ll be right here when you’re back!','sad',6000)});
-  window.addEventListener('online',function(){say('You’re back! Let’s keep exploring! 💫','celebrate',3500)});
-  window.addEventListener('error',function(){say('Oops! Something didn’t go as planned. Let’s try again.','surprised',5000)});
-})();
-</script>
 
 
 
 
 
 
-<script id="zevara-mascot-expression-init">
-(function(){
-  function initMascotExpressions(){
-    var root=document.getElementById('zevara-mascot');
-    var button=root&&root.querySelector('.zm-character');
-    if(!root||!button)return false;
-    if(!window.ZevaraHeroMascot||typeof window.ZevaraHeroMascot.create!=='function')return false;
-    if(root.dataset.expressionReady==='1')return true;
-    root.dataset.expressionReady='1';
-    var bubble=root.querySelector('.zm-speech');
-    var message=root.querySelector('.zm-message');
-    var mascot=window.ZevaraHeroMascot.create(button,{start:'welcome',base:'welcome'});
-    var expressions=['happy','curious','excited','thinking','surprised','sleepy','celebrating','welcome'];
-    var speechQueue=[
-      {text:'Hi! I’m BENITEZH’s little guide. Welcome! ✨',face:'happy'},
-      {text:'Looking for the right software? Let’s find your best fit.',face:'curious'},
-      {text:'I can help you compare tools, features, and pricing.',face:'thinking'},
-      {text:'Tap me anytime and I’ll share a tip! 💜',face:'excited'}
-    ];
-    var speechIndex=0, expressionIndex=0, speechTimer;
-    function speech(text,face,duration){
-      if(message)message.textContent=text;
-      if(bubble)bubble.hidden=false;
-      root.classList.remove('celebrate','sad','surprised');
-      if(face==='celebrating')root.classList.add('celebrate');
-      if(face==='sad')root.classList.add('sad');
-      if(face==='surprised')root.classList.add('surprised');
-      mascot.set(face||'welcome',duration||3200);
-      clearTimeout(speechTimer);
-      if(duration!==0)speechTimer=setTimeout(function(){if(bubble)bubble.hidden=true;},duration||5200);
-    }
-    var close=root.querySelector('.zm-close');
-    if(close)close.addEventListener('click',function(e){e.stopPropagation();if(bubble)bubble.hidden=true;});
-    button.addEventListener('click',function(){
-      var item=speechQueue[speechIndex%speechQueue.length];speechIndex++;
-      speech(item.text,item.face,6000);
-    });
-    document.addEventListener('click',function(event){
-      var link=event.target&&event.target.closest?event.target.closest('a[rel~="sponsored"],a[data-affiliate="true"]'):null;
-      if(link)speech('Yay! Thanks for supporting BENITEZH! 💙','celebrating',4500);
-    },true);
-    document.addEventListener('zevara:search',function(){
-      setTimeout(function(){
-        var grid=document.getElementById('browse-grid');
-        if(!grid)return;
-        var empty=/No tools match|No tools in this category/i.test(grid.textContent||'');
-        speech(empty?'Hmm, no matches yet. Try another filter.':'Ooh, let’s explore these matches!',empty?'sad':'curious',3500);
-      },0);
-    });
-    document.addEventListener('zevara:loading',function(event){
-      var active=!!(event.detail&&event.detail.active);
-      if(active)mascot.set('thinking');
-      else mascot.set('welcome');
-    });
-    window.addEventListener('offline',function(){speech('Connection paused. I’ll be right here when you’re back.','sad',6000);});
-    window.addEventListener('online',function(){speech('You’re back! Let’s keep exploring! 💫','celebrating',4000);});
-    window.setInterval(function(){
-      if(document.hidden|| (bubble&& !bubble.hidden))return;
-      mascot.set(expressions[expressionIndex%expressions.length],2200);
-      expressionIndex++;
-    },4200);
-    window.setInterval(function(){
-      if(document.hidden|| (bubble&& !bubble.hidden))return;
-      var item=speechQueue[speechIndex%speechQueue.length];speechIndex++;
-      speech(item.text,item.face,4800);
-    },14500);
-    window.setTimeout(function(){speech('Hey there! Welcome to BENITEZH! ✨','happy',6500);},900);
-    return true;
-  }
-  var attempts=0;
-  (function waitForMascotLibrary(){
-    if(initMascotExpressions())return;
-    attempts++;
-    if(attempts<80)window.setTimeout(waitForMascotLibrary,100);
-  })();
-  window.initBENITEZHMascotExpressions=initMascotExpressions;
-})();
-</script>
+
+
 
 
 
@@ -5308,104 +5218,14 @@ document.addEventListener('DOMContentLoaded',function(){
 
 
 
-<script id="zevara-mascot-script">
-(function(){
-  var root=document.getElementById('zevara-mascot');if(!root||root.dataset.ready)return;root.dataset.ready='1';
-  var character=root.querySelector('.zm-character'),bubble=root.querySelector('.zm-speech'),message=root.querySelector('.zm-message'),close=root.querySelector('.zm-close'),timer;
-  function say(text,emotion,duration){root.classList.remove('celebrate','sad','surprised');if(emotion)root.classList.add(emotion);message.textContent=text;bubble.hidden=false;clearTimeout(timer);if(duration)timer=setTimeout(function(){bubble.hidden=true;root.classList.remove('celebrate','sad','surprised')},duration)}
-  close.addEventListener('click',function(e){e.stopPropagation();bubble.hidden=true});
-  character.addEventListener('click',function(){say('Need a hand finding the right tool? I’m here!','',0)});
-  try{if(!sessionStorage.getItem('zevara-mascot-welcomed')){setTimeout(function(){say('Hey there! Welcome to BENITEZH! ✨','',6500);sessionStorage.setItem('zevara-mascot-welcomed','1')},1100)}}catch(e){setTimeout(function(){say('Hey there! Welcome to BENITEZH! ✨','',6500)},1100)}
-  document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[rel~="sponsored"],a[data-affiliate="true"]'):null;if(a){say('Yay! Thanks for supporting BENITEZH! 💙','celebrate',4200)}},true);
-  window.addEventListener('offline',function(){say('Oops, connection trouble. I’ll be right here when you’re back!','sad',6000)});
-  window.addEventListener('online',function(){say('You’re back! Let’s keep exploring! 💫','celebrate',3500)});
-  window.addEventListener('error',function(){say('Oops! Something didn’t go as planned. Let’s try again.','surprised',5000)});
-})();
-</script>
 
 
 
 
 
 
-<script id="zevara-mascot-expression-init">
-(function(){
-  function initMascotExpressions(){
-    var root=document.getElementById('zevara-mascot');
-    var button=root&&root.querySelector('.zm-character');
-    if(!root||!button)return false;
-    if(!window.ZevaraHeroMascot||typeof window.ZevaraHeroMascot.create!=='function')return false;
-    if(root.dataset.expressionReady==='1')return true;
-    root.dataset.expressionReady='1';
-    var bubble=root.querySelector('.zm-speech');
-    var message=root.querySelector('.zm-message');
-    var mascot=window.ZevaraHeroMascot.create(button,{start:'welcome',base:'welcome'});
-    var expressions=['happy','curious','excited','thinking','surprised','sleepy','celebrating','welcome'];
-    var speechQueue=[
-      {text:'Hi! I’m BENITEZH’s little guide. Welcome! ✨',face:'happy'},
-      {text:'Looking for the right software? Let’s find your best fit.',face:'curious'},
-      {text:'I can help you compare tools, features, and pricing.',face:'thinking'},
-      {text:'Tap me anytime and I’ll share a tip! 💜',face:'excited'}
-    ];
-    var speechIndex=0, expressionIndex=0, speechTimer;
-    function speech(text,face,duration){
-      if(message)message.textContent=text;
-      if(bubble)bubble.hidden=false;
-      root.classList.remove('celebrate','sad','surprised');
-      if(face==='celebrating')root.classList.add('celebrate');
-      if(face==='sad')root.classList.add('sad');
-      if(face==='surprised')root.classList.add('surprised');
-      mascot.set(face||'welcome',duration||3200);
-      clearTimeout(speechTimer);
-      if(duration!==0)speechTimer=setTimeout(function(){if(bubble)bubble.hidden=true;},duration||5200);
-    }
-    var close=root.querySelector('.zm-close');
-    if(close)close.addEventListener('click',function(e){e.stopPropagation();if(bubble)bubble.hidden=true;});
-    button.addEventListener('click',function(){
-      var item=speechQueue[speechIndex%speechQueue.length];speechIndex++;
-      speech(item.text,item.face,6000);
-    });
-    document.addEventListener('click',function(event){
-      var link=event.target&&event.target.closest?event.target.closest('a[rel~="sponsored"],a[data-affiliate="true"]'):null;
-      if(link)speech('Yay! Thanks for supporting BENITEZH! 💙','celebrating',4500);
-    },true);
-    document.addEventListener('zevara:search',function(){
-      setTimeout(function(){
-        var grid=document.getElementById('browse-grid');
-        if(!grid)return;
-        var empty=/No tools match|No tools in this category/i.test(grid.textContent||'');
-        speech(empty?'Hmm, no matches yet. Try another filter.':'Ooh, let’s explore these matches!',empty?'sad':'curious',3500);
-      },0);
-    });
-    document.addEventListener('zevara:loading',function(event){
-      var active=!!(event.detail&&event.detail.active);
-      if(active)mascot.set('thinking');
-      else mascot.set('welcome');
-    });
-    window.addEventListener('offline',function(){speech('Connection paused. I’ll be right here when you’re back.','sad',6000);});
-    window.addEventListener('online',function(){speech('You’re back! Let’s keep exploring! 💫','celebrating',4000);});
-    window.setInterval(function(){
-      if(document.hidden|| (bubble&& !bubble.hidden))return;
-      mascot.set(expressions[expressionIndex%expressions.length],2200);
-      expressionIndex++;
-    },4200);
-    window.setInterval(function(){
-      if(document.hidden|| (bubble&& !bubble.hidden))return;
-      var item=speechQueue[speechIndex%speechQueue.length];speechIndex++;
-      speech(item.text,item.face,4800);
-    },14500);
-    window.setTimeout(function(){speech('Hey there! Welcome to BENITEZH! ✨','happy',6500);},900);
-    return true;
-  }
-  var attempts=0;
-  (function waitForMascotLibrary(){
-    if(initMascotExpressions())return;
-    attempts++;
-    if(attempts<80)window.setTimeout(waitForMascotLibrary,100);
-  })();
-  window.initBENITEZHMascotExpressions=initMascotExpressions;
-})();
-</script>
+
+
 
 
 <style id="zevara-mascot-direct-artwork-motion">

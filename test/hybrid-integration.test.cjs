@@ -73,17 +73,12 @@ test('Saved Stacks opens the preserved Decision OS app in its saved view', () =>
   assert.ok(html.includes('n("saved")'));
 });
 
-test('the hero uses Claude’s original mascot artwork and expression engine, not the CSS placeholder', () => {
-  assert.ok(html.includes('src="/assets/zevara-mascot-hero.jpg"'));
+test('the hero does not display a mascot: no CSS placeholder and no unused mascot artwork is referenced', () => {
+  // Product decision (BENITEZH design direction): the mascot is not shown on the homepage.
   assert.doesNotMatch(html, /<span class="zm-body">/);
-  assert.ok(html.includes('src="/assets/zevara-hero-mascot.js"'));
-  const mascotScript = fs.readFileSync(path.join(__dirname, '..', 'assets', 'zevara-hero-mascot.js'), 'utf8');
-  for (const state of ['welcome','happy','excited','curious','surprised','thinking','sad','sleepy','angry','celebrating']) {
-    assert.match(mascotScript, new RegExp(state + ':'));
-  }
-  for (const asset of ['zevara-mascot-hero.jpg','zevara-mascot-icon.jpg']) {
-    assert.ok(fs.statSync(path.join(__dirname, '..', 'assets', asset)).size > 1000, asset + ' should be present as a real image');
-  }
+  assert.ok(!html.includes('id="zevara-mascot"'));
+  assert.ok(!html.includes('zevara-mascot-hero.jpg'));
+  assert.ok(!html.includes('zevara-mascot-icon.jpg'));
 });
 
 
