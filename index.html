@@ -4110,6 +4110,7 @@ document.addEventListener('DOMContentLoaded', function(){
      +'<div style="font-size:10px;color:#9ca3af;margin-top:6px;text-align:center;">'+(aff?'Affiliate link — we earn commission at no extra cost to you':'No affiliate relationship — editorial listing')+'</div></div></div>';
   }
   function render(){
+    if(!document.getElementById('browse-grid'))return; // Browse section is not part of the current homepage
     var q=state.query.toLowerCase(); var list=T.filter(function(t){if(state.cat!=='All'&&bucket(t)!==state.cat)return false;if(!q)return true;var hay=[t.name,t.slug,t.cat,t.desc,t.bestFor].concat(t.pros||[],t.cons||[],t.alternatives||[]).join(' ').toLowerCase();return hay.indexOf(q)>-1;});
     var shown=(!state.all&&list.length>LIMIT)?list.slice(0,LIMIT):list;
     document.getElementById('browse-grid').innerHTML=shown.length?shown.map(card).join(''):'<p style="grid-column:1/-1;text-align:center;color:#6b7280;">'+(state.query?'No tools match “'+esc(state.query)+'”. Try another search.':'No tools in this category yet.')+'</p>';
@@ -4125,7 +4126,7 @@ document.addEventListener('DOMContentLoaded', function(){
   }
   document.addEventListener('zevara:search',function(event){state.cat='All';state.query=String(event.detail&&event.detail.query||'').trim();state.all=!!state.query;render();});
   document.addEventListener('DOMContentLoaded',function(){
-    document.getElementById('browse-more').addEventListener('click',function(){state.all=true;render();});
+    var moreButton=document.getElementById('browse-more');if(moreButton)moreButton.addEventListener('click',function(){state.all=true;render();});
     render();
     fetch('/features/catalog.json',{headers:{Accept:'application/json'}}).then(function(response){if(!response.ok)throw new Error('Shared catalog unavailable');return response.json();}).then(function(data){
       if(!Array.isArray(data))throw new Error('Shared catalog format invalid');
