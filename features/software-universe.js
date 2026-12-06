@@ -1,4 +1,6 @@
+(function () {
 "use strict";
+
 
 /*
  * Software Universe Explorer: deterministic discovery helpers shared by
@@ -91,3 +93,4 @@ function buildUniverse(catalog) {
 const api = { expandQuery, resolveDiscoveryIntent, relatedCategories, buildUniverse };
 if (typeof module !== "undefined" && module.exports) module.exports = api;
 if (typeof window !== "undefined") window.BenitezSoftwareUniverse = api;
+})();
