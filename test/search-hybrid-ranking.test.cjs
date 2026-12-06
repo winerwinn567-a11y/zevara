@@ -69,7 +69,7 @@ test("generic words alone do not create matches", () => {
 test("tools whose only evidence is a pros or alternatives mention are dropped", () => {
   const fixture = [
     { name: "Plain Notes", slug: "plain-notes", cat: "Notes", bestFor: "Writers", desc: "Write things down", pros: ["automation"], alternatives: [] },
-    { name: "Auto Sync", slug: "auto-sync", cat: "Automation", bestFor: "Ops", desc: "Sync data", pros: [], alternatives: [] }
+    { name: "Auto Sync", slug: "auto-sync", cat: "Automation", bestFor: "Ops", desc: "Workflow automation that syncs data", pros: [], alternatives: [] }
   ];
   const names = searchCatalog("automation", fixture, 10).map((tool) => tool.name);
   assert.deepEqual(names, ["Auto Sync"]);

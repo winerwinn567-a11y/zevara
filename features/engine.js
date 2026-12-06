@@ -11,13 +11,35 @@
   // Gate: exact name, whole phrase, a specific word in name / category / primary category / use case / head, two or
   // more specific words in strong fields, or an all-generic query. Description-only single-word mentions are dropped.
   const STOP=new Set(["a","an","and","the","of","for","to","in","on","with","by","or","my","our","your","best","top"]);
-  const GENERIC=new Set(["tool","tools","software","platform","app","apps","solution","solutions"]);
+  // "management" alone is too generic to prove project-management relevance (audit B3); the whole phrase still counts.
+  const GENERIC=new Set(["tool","tools","software","platform","app","apps","solution","solutions","management"]);
   const FIELD_WEIGHT={name:12,primary:10,head:7,bestFor:6,description:3,pros:1.5,alternatives:1};
   const RAW_CATEGORY_WEIGHT=5;
   const PHRASE_BONUS={name:60,category:40,bestFor:30,head:20,description:10};
   // Admission uses the raw category, name, use case and head only. The primary category is a scoring signal and
   // cannot admit a product alone (a mapping error such as Stripe -> Finance & Accounting must not add a result).
   const HIGH_VALUE=["name","category","bestFor","head"];
+  // Words that are often used as a modifier in category names ("Procurement & Purchasing Automation", "AI Presentation
+  // Software"). For these a category match alone does not admit a product: the function must appear in the name, use
+  // case or head (audit B1 and B4). Other category words keep admitting as before (e.g. "CRM", "Analytics").
+  const CATEGORY_NEEDS_FUNCTION=new Set(["automation","ai"]);
+  // Context that makes an "automation" word a workflow or integration claim (audit B4). In the head (the product's
+  // main function) workflow words count. In the use case only connection words count: "automating ... workflows" there
+  // often names the object of a vertical feature ("clinical documentation and care workflows").
+  const HEAD_CONTEXT=new Set(["connect","connects","connecting","connected","integrate","integrates","integrating","integration","integrations","workflow","workflows","process","builder","orchestrating","orchestration","sync","syncing"]);
+  const USE_CONTEXT=new Set(["connect","connects","connecting","integrate","integrates","integrating","integration","integrations","sync","syncing"]);
+  function hasContext(list,context){
+    if(list.some(w=>context.has(w)))return true;
+    return context===USE_CONTEXT&&(" "+list.join(" ")+" ").includes(" no code ");
+  }
+  function automationAdmitted(fields){
+    if(fields.name.includes("automation"))return true;
+    const headHasAutomation=fields.head.includes("automation");
+    const useHasAutomation=fields.bestFor.includes("automation");
+    if(headHasAutomation&&(hasContext(fields.head,HEAD_CONTEXT)||hasContext(fields.bestFor,USE_CONTEXT)))return true;
+    return useHasAutomation&&hasContext(fields.bestFor,USE_CONTEXT);
+  }
+  const ADMIT=["name","bestFor","head"];
   const STRONG=["name","category","bestFor","head","description"];
   const AI_MODIFIER=/\bai[- ](?:powered|native|enabled|driven|first|assisted)\b/gi;
   const HEAD_STOP=/[.;:,]|\s(?:with|for|built|that|to|from|in|across|using)\s/i;
@@ -31,6 +53,24 @@
     if(typeof module!=="undefined"&&module.exports)return require("./category-intelligence.js");
     return (typeof globalThis!=="undefined"&&globalThis.BENITEZHCategoryIntelligence)||null;
   }
+  // Automation qualified by a non-workflow function is not workflow automation (audit B4): professional services,
+  // procurement, marketing, customer service, sales, email and expense automation. The phrase is replaced by one neutral
+  // token in the catalog text only. The query is not rewritten: "email automation" still means email, and a product must
+  // say workflow automation in its own text to be admitted for the word "automation".
+  const NON_WORKFLOW_AUTOMATION=/\b(?:professional services|procurement|purchasing|marketing|customer service|customer support|sales|email|expense)\s+automation\b/gi;
+  function fieldWords(value){return words(String(value||"").replace(NON_WORKFLOW_AUTOMATION," nonworkflowautomation "));}
+  // A ".ai" name suffix is not an AI signal (audit B1). The name itself is kept; only the suffix is ignored.
+  function nameWords(name){return words(String(name||"").replace(/\.ai\b/gi,""));}
+  // A use case is split at a connection target ("connecting X to Y"). The function part is normal weight; the target
+  // part names what is connected and only counts weakly (audit B2). Without a connection verb nothing is split.
+  const CONNECT_VERB=/\b(?:connect|connects|connecting|integrate|integrates|integrating|sync|syncing|link|linking)\b/i;
+  const CONNECT_TARGET=/\s(?:to|with|into|from)\s/i;
+  function useCaseParts(text){
+    const value=String(text||"");
+    if(CONNECT_VERB.test(value)){const at=value.search(CONNECT_TARGET);if(at>=0)return [value.slice(0,at),value.slice(at)];}
+    return [value,""];
+  }
+  function addSynonyms(list){Object.keys(SYNONYMS).forEach(key=>{if(SYNONYMS[key].some(s=>list.includes(s)))list.push(key);});return list;}
   function headOf(desc){
     const cleaned=String(desc||"").replace(AI_MODIFIER," ");
     return cleaned.split(HEAD_STOP)[0].split(/\s+/).filter(Boolean).slice(0,12).join(" ");
@@ -57,17 +97,25 @@
     const phraseIsSpecific=phrase.every(t=>!GENERIC.has(t));
     const coverageTerms=specific.length?specific:qTerms;
     return (catalog||[]).map(tool=>{
-      const headWords=words(headOf(tool.desc));
-      Object.keys(SYNONYMS).forEach(key=>{if(SYNONYMS[key].some(s=>headWords.includes(s)))headWords.push(key);});
+      const headWords=addSynonyms(fieldWords(headOf(tool.desc)));
+      const [useMain,useTail]=useCaseParts(tool.bestFor);
+      const useWords=addSynonyms(fieldWords(useMain));
       const primaryLabel=primaryOf(tool);
-      const fields={name:words(tool.name),category:words(tool.cat||tool.category),primary:words(primaryLabel||""),head:headWords,bestFor:words(tool.bestFor),description:words(tool.desc),pros:words((tool.pros||[]).join(" ")),alternatives:words((tool.alternatives||[]).join(" "))};
+      const fields={name:nameWords(tool.name),category:fieldWords(tool.cat||tool.category),primary:words(primaryLabel||""),head:headWords,bestFor:useWords,bestForTail:fieldWords(useTail),description:fieldWords(tool.desc),pros:fieldWords((tool.pros||[]).join(" ")),alternatives:fieldWords((tool.alternatives||[]).join(" "))};
       const primaryKnown=fields.primary.length>0;
       const exactName=fields.name.length>0&&fields.name.join(" ")===phrase.join(" ");
       const exactCategory=phrase.length>0&&fields.category.join(" ")===phrase.join(" ");
       const phraseFields=phraseIsSpecific?STRONG:HIGH_VALUE;
       const phraseField=phrase.length>1?phraseFields.find(f=>phraseIn(fields[f],phrase)):null;
       const phraseBonusKey=phraseField==="primary"?"category":phraseField;
-      const specificHigh=specific.some(t=>HIGH_VALUE.some(f=>fields[f].includes(t)));
+      // "automation" in the head or use case admits only with workflow or integration context in the same fields
+      // (audit B4: "webinar automation", "document automation" or "email marketing and automation" are features).
+      const admitsTerm=(t)=>{
+        if(t==="automation")return automationAdmitted(fields);
+        return ADMIT.some(f=>fields[f].includes(t))||(!CATEGORY_NEEDS_FUNCTION.has(t)&&fields.category.includes(t));
+      };
+      // Whole-phrase matches in the category still admit (phraseField above).
+      const specificHigh=specific.some(admitsTerm);
       const specificInStrong=specific.length>=2&&specific.every(t=>STRONG.some(f=>fields[f].includes(t)));
       const genericOnly=specific.length===0&&qTerms.every(t=>STRONG.some(f=>fields[f].includes(t)));
       if(!(exactName||phraseField||specificHigh||specificInStrong||genericOnly))return null;
@@ -84,6 +132,7 @@
         else if(rawHit)best=Math.max(best,primaryKnown?RAW_CATEGORY_WEIGHT:FIELD_WEIGHT.primary);
         if(headHit)best=Math.max(best,FIELD_WEIGHT.head);
         ["bestFor","description","pros","alternatives"].forEach(f=>{if(fields[f].includes(term))best=Math.max(best,FIELD_WEIGHT[f]);});
+        if(fields.bestForTail.includes(term))best=Math.max(best,FIELD_WEIGHT.description);
         const fnPhrase=(FUNCTION_PHRASES[term]||[]).some(p=>(" "+fields.head.join(" ")+" ").includes(" "+p+" ")||(" "+fields.category.join(" ")+" ").includes(" "+p+" "));
         if(best&&primaryKnown&&primaryHit&&(headHit||fnPhrase))best+=CONFIRM_BONUS;
         if(best){score+=best*(GENERIC.has(term)?0.3:1);}
