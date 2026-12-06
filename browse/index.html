@@ -119,7 +119,7 @@ function drawPagination(total,pageCount){
 function setCategory(value){state.category=value;state.page=1;$("category").value=value;document.querySelectorAll(".chip").forEach(el=>el.classList.toggle("active",el.dataset.category===value));syncBrowseUrl("push");draw();}
 function draw(){
  let items=state.personalized?BENITEZHFeatureEngine.personalizeCatalog(state.personalized,state.catalog,state.catalog.length):(state.query?BENITEZHFeatureEngine.searchCatalog(state.query,state.catalog,state.catalog.length):state.catalog.slice());
- if(state.query&&window.BenitezSoftwareUniverse){const expanded=window.BenitezSoftwareUniverse.expandQuery(state.query);if(expanded!==state.query){const expandedItems=BENITEZHFeatureEngine.searchCatalog(expanded,state.catalog,state.catalog.length);const merged=new Map();[...items,...expandedItems].forEach(tool=>merged.set(tool.slug||tool.name,tool));items=[...merged.values()];}}
+ if(state.query&&window.BenitezSoftwareUniverse){const relevant=window.BenitezSoftwareUniverse.relevantExpansion(state.query,state.catalog,primaryCategory);const merged=new Map();[...items,...relevant].forEach(tool=>merged.set(tool.slug||tool.name,tool));items=[...merged.values()];}
  if(state.category!=="all")items=items.filter(t=>primaryCategory(t)===state.category);
  if(state.sort==="name")items.sort((a,b)=>a.name.localeCompare(b.name));
  else if(state.sort==="category")items.sort((a,b)=>primaryCategory(a).localeCompare(primaryCategory(b))||a.name.localeCompare(b.name));

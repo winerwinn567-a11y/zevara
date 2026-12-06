@@ -43,18 +43,23 @@ function normalize(value) {
   return String(value || "").toLowerCase().replace(/[^a-z0-9+#.\s-]/g, " ").replace(/\s+/g, " ").trim();
 }
 
+// Whole-phrase match on word boundaries. "ai" must not match inside "email".
+function containsPhrase(text, phrase) {
+  return (" " + normalize(text) + " ").includes(" " + normalize(phrase) + " ");
+}
+
+function matchedTopics(query) {
+  return Object.keys(ALIASES).filter((topic) => containsPhrase(query, topic));
+}
+
 function expandQuery(query) {
-  const normalized = normalize(query);
   const additions = [];
-  for (const [phrase, aliases] of Object.entries(ALIASES)) {
-    if (normalized.includes(phrase)) additions.push(...aliases);
-  }
+  for (const topic of matchedTopics(query)) additions.push(...ALIASES[topic]);
   return [String(query || ""), ...additions].join(" ").trim();
 }
 
 function resolveDiscoveryIntent(query) {
-  const expanded = normalize(expandQuery(query));
-  const topics = Object.keys(ALIASES).filter((phrase) => expanded.includes(phrase));
+  const topics = matchedTopics(query);
   const categoryHints = [];
   const rules = [
     [/\b(crm|sales|lead management)\b/, "CRM & Sales"],
@@ -70,8 +75,29 @@ function resolveDiscoveryIntent(query) {
     [/\b(website|cms|landing pages)\b/, "Website & Content"],
     [/\b(ai|artificial intelligence|machine learning)\b/, "AI & Machine Learning"]
   ];
-  for (const [pattern, category] of rules) if (pattern.test(expanded)) categoryHints.push(category);
+  const normalizedQuery = normalize(query);
+  for (const [pattern, category] of rules) if (pattern.test(normalizedQuery)) categoryHints.push(category);
   return { expandedQuery: expandQuery(query), topics, categories: [...new Set(categoryHints)] };
+}
+
+// Extra results for a query, limited to tools whose primary category matches the
+// query's category hint AND whose text contains an alias phrase as a whole phrase.
+// Generic alias words (for example "management" or "team") alone never add results.
+function relevantExpansion(query, catalog, primaryCategoryOf) {
+  const topics = matchedTopics(query);
+  const records = Array.isArray(catalog) ? catalog : [];
+  if (!topics.length || !records.length) return [];
+  const hints = new Set(resolveDiscoveryIntent(query).categories);
+  if (!hints.size) return [];
+  const phrases = topics.flatMap((topic) => ALIASES[topic]);
+  return records.filter((tool) => {
+    const category = typeof primaryCategoryOf === "function"
+      ? primaryCategoryOf(tool)
+      : String(tool.cat || tool.category || "");
+    if (!hints.has(category)) return false;
+    const text = [tool.name, tool.cat || tool.category, tool.bestFor, tool.desc].filter(Boolean).join(" ");
+    return phrases.some((phrase) => containsPhrase(text, phrase));
+  });
 }
 
 function relatedCategories(category) {
@@ -90,7 +116,7 @@ function buildUniverse(catalog) {
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 }
 
-const api = { expandQuery, resolveDiscoveryIntent, relatedCategories, buildUniverse };
+const api = { expandQuery, resolveDiscoveryIntent, relatedCategories, buildUniverse, relevantExpansion };
 if (typeof module !== "undefined" && module.exports) module.exports = api;
 if (typeof window !== "undefined") window.BenitezSoftwareUniverse = api;
 })();
