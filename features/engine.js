@@ -15,7 +15,7 @@
   const GENERIC=new Set(["tool","tools","software","platform","app","apps","solution","solutions","management"]);
   const FIELD_WEIGHT={name:12,primary:10,head:7,bestFor:6,description:3,pros:1.5,alternatives:1};
   const RAW_CATEGORY_WEIGHT=5;
-  const PHRASE_BONUS={name:60,category:40,bestFor:30,head:20,description:10};
+  const PHRASE_BONUS={name:60,category:40,bestFor:30,head:20,description:10,portfolio:20};
   // Admission uses the raw category, name, use case and head only. The primary category is a scoring signal and
   // cannot admit a product alone (a mapping error such as Stripe -> Finance & Accounting must not add a result).
   const HIGH_VALUE=["name","category","bestFor","head"];
@@ -78,7 +78,25 @@
     const headWords=words(String(tool.desc||"").replace(AI_MODIFIER," ").split(PM_HEAD_STOP)[0]);
     if(pmFunctionAdmits(headWords))return "head";
     if(pmFunctionAdmits(words(useMain)))return "bestFor";
+    if(pmPortfolioAdmits(tool))return "portfolio";
     return null;
+  }
+  // Portfolio rule (approved 2026-12-07): "portfolio management" in the raw category or a description sentence, with an
+  // explicit project or program object in a sentence about a management function (manage, prioritise, govern,
+  // allocate, resource, deliver, plan). Investment, financial, finance, asset or fund portfolio management never
+  // qualifies. The word "portfolio" alone does not admit. Strategic wording alone does not admit either.
+  const PORTFOLIO_PHRASE=/\bportfolio management\b/;
+  const PORTFOLIO_OBJECT=/\b(?:projects?|programs?|project delivery)\b/;
+  const PORTFOLIO_FUNCTION=/\b(?:manage|management|managing|prioriti[sz]\w*|govern\w*|governance|allocat\w*|resourc\w*|deliver\w*|oversee\w*|plan\w*)\b/;
+  const PORTFOLIO_EXCLUDED=/\b(?:investment|investments|investor|investors|financial|finance|asset|assets|wealth|fund|funds)\b/;
+  function pmPortfolioAdmits(tool){
+    const cat=String(tool.cat||tool.category||"").toLowerCase();
+    const sentences=String(tool.desc||"").toLowerCase().split(/[.!?;\n]+/).map(x=>x.trim()).filter(Boolean);
+    const all=[cat,...sentences];
+    const signal=all.filter(x=>PORTFOLIO_PHRASE.test(x));
+    if(!signal.length)return false;
+    if(signal.some(x=>PORTFOLIO_EXCLUDED.test(x)))return false;
+    return all.some(x=>PORTFOLIO_OBJECT.test(x)&&PORTFOLIO_FUNCTION.test(x));
   }
   const STRONG=["name","category","bestFor","head","description"];
   const AI_MODIFIER=/\bai[- ](?:powered|native|enabled|driven|first|assisted)\b/gi;
