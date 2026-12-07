@@ -124,8 +124,18 @@ for (const group of Object.keys(GROUPS)) {
   });
 }
 
-test("known false negative is recorded, not hidden: IBM Targetprocess in external-1", () => {
-  const tools = loadGroup("external-1");
-  const missed = tools.filter(x => x.label === "CORE" && !engine.admits(QUERY, x)).map(x => x.name);
-  assert.deepEqual(missed, ["IBM Targetprocess"]);
+test("external-1: IBM Targetprocess is admitted through the general rule using its official IBM wording", () => {
+  const data = JSON.parse(fs.readFileSync(path.join(ROOT, GROUPS["external-1"]), "utf8"));
+  const tp = data.products.find(p => p.name === "IBM Targetprocess");
+  assert.ok(tp.officialEvidence && tp.officialEvidence.url.startsWith("https://www.ibm.com/"), "official source recorded");
+  assert.ok(tp.fixtureInitial, "initial fixture text kept as a record");
+  const tool = { name: tp.name, slug: tp.slug, cat: tp.fixture.cat, bestFor: tp.fixture.bestFor, desc: tp.fixture.desc };
+  assert.equal(engine.admits(QUERY, tool), true);
+});
+
+test("external-1: the initial Targetprocess text (strategic only, no project or program object) stays refused", () => {
+  const data = JSON.parse(fs.readFileSync(path.join(ROOT, GROUPS["external-1"]), "utf8"));
+  const tp = data.products.find(p => p.name === "IBM Targetprocess");
+  const tool = { name: tp.name, slug: tp.slug, cat: tp.fixtureInitial.cat, bestFor: tp.fixtureInitial.bestFor, desc: tp.fixtureInitial.desc };
+  assert.equal(engine.admits(QUERY, tool), false);
 });
