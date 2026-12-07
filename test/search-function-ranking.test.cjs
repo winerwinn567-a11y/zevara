@@ -146,9 +146,15 @@ test("keyword recall: every product whose name or category contains a specific q
       const nameText = String(t.name || "").replace(/\.ai\b/gi, "");
       const headText = headClause(t.desc);
       const headHasContext = HEAD_AUTOMATION_CONTEXT.some((w) => norm(headText).includes(" " + w + " "));
-      const hit = HEAD_ONLY_QUERIES.has(query)
-        ? terms.every((term) => norm(nameText).includes(" " + term + " ") || (norm(headText).includes(" " + term + " ") && (term !== "automation" || headHasContext)))
-        : terms.every((term) => norm(t.name).includes(" " + term + " ") || norm(t.cat || t.category).includes(" " + term + " "));
+      // Project management (audit 2026-12-07, Tugas 2): the requirement is the whole phrase "project management" in the
+      // name or category, not the two words anywhere. A category with an industry word (Construction Project Management)
+      // or with time tracking (AI Project & Time Management) is a vertical or another function: RELATED, not required.
+      const pmPhraseRequired = (cat) => /(^|\s)project management(\s|$)/.test(norm(cat)) && !/\b(construction|residential|time|contractor)\b/i.test(cat);
+      const hit = query === "project management"
+        ? norm(t.name).includes(" project management ") || pmPhraseRequired(t.cat || t.category)
+        : HEAD_ONLY_QUERIES.has(query)
+          ? terms.every((term) => norm(nameText).includes(" " + term + " ") || (norm(headText).includes(" " + term + " ") && (term !== "automation" || headHasContext)))
+          : terms.every((term) => norm(t.name).includes(" " + term + " ") || norm(t.cat || t.category).includes(" " + term + " "));
       if (hit && !found.has(t.slug)) missed.push(query + " -> " + t.name);
     });
   });

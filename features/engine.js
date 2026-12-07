@@ -40,10 +40,46 @@
     return useHasAutomation&&hasContext(fields.bestFor,USE_CONTEXT);
   }
   const ADMIT=["name","bestFor","head"];
-  // Management functions that make a product a project-management tool (decision 2026-12-07). Whole phrases only.
-  const PM_FUNCTIONS=["project management","product management","work management","task management"];
-  // Checked in this order; the strongest field wins for the score (category, then use case, then head).
-  const PM_FUNCTION_FIELDS=["category","bestFor","head"];
+  // Project-management function (audit 2026-12-07). A product is a project-management tool when project, product or
+  // work management is the function its category, head or use case names, as a phrase. "task management" is not an
+  // admission route: it describes personal task lists and planners (Todoist, TickTick, Sunsama, Akiflow), which are
+  // reviewed as RELATED. A phrase preceded by an industry word (Construction Project Management) is a vertical, not
+  // the general function. A head is cut at connecting words, so a feature list ("combining project management") is not
+  // the main function.
+  const PM_HEAD_STOP=/[.;:,]|\s(?:combining|connecting|including|plus|with|for|built|that|to|from|in|across|using)\s/i;
+  const PM_VERTICAL=new Set(["construction","residential","commercial","legal","restaurant","professional","field","service","services","agency","contractor","contractors","building","healthcare","hospitality","real","estate"]);
+  // The function word ("project", "product" or "work") followed by up to three words and "management", as in
+  // "project management", "project and knowledge management", "work management". Returns the index of the function
+  // word, or -1.
+  // Words between the function word and "management" must not name another function ("project time management"
+  // is time tracking). "Planning" and "scheduling" end a project-planning function (Gantt tools).
+  const PM_NON_FUNCTION=new Set(["time","tracking","billing","invoicing","budget","budgeting","expense","expenses","resource","resources","resourcing","people","hr","payroll","attendance","workforce","timesheet","timesheets"]);
+  const PM_END=new Set(["management","planning","scheduling"]);
+  function pmFunctionIndex(list){
+    for(let i=0;i<list.length;i++){
+      if(!["project","product","work"].includes(list[i]))continue;
+      for(let j=i+1;j<=Math.min(list.length-1,i+3);j++){
+        const between=list.slice(i+1,j);
+        if(between.some(w=>PM_NON_FUNCTION.has(w)))break;
+        if(list[j]==="management"||list[i]==="project")if(PM_END.has(list[j]))return i;
+        if(["project","product","work"].includes(list[j]))break;
+      }
+    }
+    return -1;
+  }
+  function pmFunctionAdmits(list){
+    const at=pmFunctionIndex(list);
+    if(at<0)return false;
+    return !list.slice(0,at).some(w=>PM_VERTICAL.has(w));
+  }
+  function pmFunctionField(tool,useMain){
+    const categoryWords=words(tool.cat||tool.category);
+    if(pmFunctionAdmits(categoryWords))return "category";
+    const headWords=words(String(tool.desc||"").replace(AI_MODIFIER," ").split(PM_HEAD_STOP)[0]);
+    if(pmFunctionAdmits(headWords))return "head";
+    if(pmFunctionAdmits(words(useMain)))return "bestFor";
+    return null;
+  }
   const STRONG=["name","category","bestFor","head","description"];
   const AI_MODIFIER=/\bai[- ](?:powered|native|enabled|driven|first|assisted)\b/gi;
   const HEAD_STOP=/[.;:,]|\s(?:with|for|built|that|to|from|in|across|using)\s/i;
@@ -100,6 +136,9 @@
     const phrase=allWords.filter(t=>!STOP.has(t)).length?allWords.filter(t=>!STOP.has(t)):allWords;
     const phraseIsSpecific=phrase.every(t=>!GENERIC.has(t));
     const coverageTerms=specific.length?specific:qTerms;
+    // Project-management query (audit 2026-12-07): "project" alone describes features ("project costs", "project time"),
+    // so only a management function phrase, or the name, admits a product.
+    const pmQuery=phrase.length===2&&phrase[0]==="project"&&phrase[1]==="management";
     return (catalog||[]).map(tool=>{
       const headWords=addSynonyms(fieldWords(headOf(tool.desc)));
       const [useMain,useTail]=useCaseParts(tool.bestFor);
@@ -109,13 +148,14 @@
       const primaryKnown=fields.primary.length>0;
       const exactName=fields.name.length>0&&fields.name.join(" ")===phrase.join(" ");
       const exactCategory=phrase.length>0&&fields.category.join(" ")===phrase.join(" ");
-      const phraseFields=phraseIsSpecific?STRONG:HIGH_VALUE;
+      const phraseFields=pmQuery?["name"]:(phraseIsSpecific?STRONG:HIGH_VALUE);
       const phraseField=phrase.length>1?phraseFields.find(f=>phraseIn(fields[f],phrase)):null;
       const phraseBonusKey=phraseField==="primary"?"category":phraseField;
       // "automation" in the head or use case admits only with workflow or integration context in the same fields
       // (audit B4: "webinar automation", "document automation" or "email marketing and automation" are features).
       const admitsTerm=(t)=>{
         if(t==="automation")return automationAdmitted(fields);
+        if(pmQuery&&t==="project")return false; // the name route is exactName only (The Noun Project, audit 2026-12-07)
         return ADMIT.some(f=>fields[f].includes(t))||(!CATEGORY_NEEDS_FUNCTION.has(t)&&fields.category.includes(t));
       };
       // Whole-phrase matches in the category still admit (phraseField above).
@@ -125,7 +165,7 @@
       // Project-management recall (decision 2026-12-07): for the query "project management", a product whose raw
       // category, head or use case names a management function (project, product, work or task management) is
       // admitted. The bare word "management" never admits anything; HR, property, contract and asset management stay out.
-      const pmField=phrase.join(" ")==="project management"?PM_FUNCTION_FIELDS.find(f=>PM_FUNCTIONS.some(p=>phraseIn(fields[f],p.split(" ")))):null;
+      const pmField=pmQuery?pmFunctionField(tool,useMain):null;
       if(!(exactName||phraseField||specificHigh||specificInStrong||genericOnly||pmField))return null;
       let score=0;
       if(exactName)score+=100;
