@@ -85,9 +85,11 @@ test("the bare word 'management' does not admit unrelated software", () => {
   assert.deepEqual(names, []);
 });
 
-test("project management function phrase in the head admits the product (task management)", () => {
+// Updated 2026-12-07: "task management" is no longer an admission route (Todoist, TickTick, Sunsama, Akiflow are RELATED).
+// The head route is still tested with the project-management phrase.
+test("project management function phrase in the head admits the product", () => {
   const fixture = [
-    { name: "Task Board", slug: "task-board", cat: "Productivity", bestFor: "Small teams", desc: "A task management application for boards" }
+    { name: "Task Board", slug: "task-board", cat: "Productivity", bestFor: "Small teams", desc: "A project management application for boards" }
   ];
   assert.deepEqual(engine.searchCatalog("project management", fixture, 10).map((t) => t.name), ["Task Board"]);
 });
