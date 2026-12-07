@@ -40,6 +40,14 @@ header{background:#faf8ffb3;backdrop-filter:blur(24px) saturate(1.5);border-bott
 @media(max-width:480px){.discovery-hero h1{font-size:clamp(44px,14vw,62px)}.orbit-node{padding:7px 8px;font-size:7px}.node-one{left:1%}.node-two{right:-1%}.node-three{left:-2%}.node-four{right:0}.category-tile{min-height:69px;padding:9px;gap:8px}.category-icon{flex-basis:33px;width:33px;height:33px}}
 @media(prefers-reduced-motion:reduce){.ring-a,.ring-b,.orbit-node,.category-tile,.tool{animation:none;transition:none}}
 @media(max-width:700px){header{background:#fbfcff;backdrop-filter:none;-webkit-backdrop-filter:none}}
+.related-section{margin:32px 0 0;padding-top:20px;border-top:1px solid #d9dee8}
+.related-section h2{font-size:18px;margin:0 0 4px}
+.related-section .related-note{margin:0 0 14px;color:#4b5563;font-size:14px}
+.related-list{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.related-item{border:1px solid #d9dee8;border-radius:12px;padding:14px;background:#fff;min-width:0;overflow-wrap:anywhere}
+.related-item h3{font-size:16px;margin:0 0 6px}
+.related-item p{margin:0 0 8px;font-size:14px;color:#374151}
+@media(max-width:480px){.related-list{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -59,6 +67,7 @@ header{background:#faf8ffb3;backdrop-filter:blur(24px) saturate(1.5);border-bott
 <div class="resultbar"><span id="result-count" aria-live="polite">Preparing your catalog…</span><span>Choose a product to view its record</span></div>
 <div class="grid" id="results"></div>
 <div id="pagination" class="pagination" role="navigation" aria-label="Catalog pagination" hidden></div>
+<section id="related-results" class="related-section" aria-label="Related tools" hidden></section>
 <div class="notice"><strong>Catalog transparency:</strong> This first release displays records retained from BENITEZH's legacy catalog. Descriptions, use cases, alternatives, and vendor links have not yet completed a fresh editorial verification pass. Historical prices, ratings, scores, and promotional claims are intentionally not displayed. Always confirm current details directly with the vendor.</div>
 </section>
 <section id="detail" hidden></section>
@@ -67,6 +76,7 @@ header{background:#faf8ffb3;backdrop-filter:blur(24px) saturate(1.5);border-bott
 <script src="/features/engine.js"></script>
 <script src="/features/category-intelligence.js"></script>
 <script src="/features/software-universe.js"></script>
+<script src="/features/related-tools.js"></script>
 <script>
 (function(){
 "use strict";
@@ -118,7 +128,17 @@ function drawPagination(total,pageCount){
  nav.append(previous,status,next);
 }
 function setCategory(value){state.category=value;state.page=1;$("category").value=value;document.querySelectorAll(".chip").forEach(el=>el.classList.toggle("active",el.dataset.category===value));syncBrowseUrl("push");draw();}
+function drawRelated(){
+ const box=$("related-results");if(!box)return;box.replaceChildren();
+ const rows=(state.personalized||state.category!=="all"||!window.BENITEZHRelatedTools)?[]:window.BENITEZHRelatedTools.forQuery(state.query,state.catalog);
+ box.hidden=!rows.length;if(!rows.length)return;
+ box.append(make("h2","","Related tools — not core project management"),make("p","related-note","Shown separately from the core results above. They are not counted in them."));
+ const list=make("div","related-list");
+ rows.forEach(row=>{const item=make("article","related-item");const link=make("a","","View product record →");link.href="?tool="+encodeURIComponent(row.tool.slug);item.append(make("h3","",row.tool.name),make("p","",row.reason),link);list.append(item);});
+ box.append(list);
+}
 function draw(){
+ drawRelated();
  let items=state.personalized?BENITEZHFeatureEngine.personalizeCatalog(state.personalized,state.catalog,state.catalog.length):(state.query?BENITEZHFeatureEngine.searchCatalog(state.query,state.catalog,state.catalog.length):state.catalog.slice());
  if(state.query&&window.BenitezSoftwareUniverse){const relevant=window.BenitezSoftwareUniverse.relevantExpansion(state.query,state.catalog,primaryCategory);const merged=new Map();[...items,...relevant].forEach(tool=>merged.set(tool.slug||tool.name,tool));items=[...merged.values()];}
  if(state.category!=="all")items=items.filter(t=>primaryCategory(t)===state.category);
