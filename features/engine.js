@@ -133,12 +133,14 @@
     const unique=[...new Set(allWords)];
     const qTerms=unique.filter(t=>!STOP.has(t)).length?unique.filter(t=>!STOP.has(t)):unique;
     const specific=qTerms.filter(t=>!GENERIC.has(t));
-    const phrase=allWords.filter(t=>!STOP.has(t)).length?allWords.filter(t=>!STOP.has(t)):allWords;
+    const phraseAll=allWords.filter(t=>!STOP.has(t)).length?allWords.filter(t=>!STOP.has(t)):allWords;
+    // Same intent as "project management": trailing product nouns (tool, software, app...) are dropped first.
+    const pmQuery=isProjectManagementIntent(query);
+    const phrase=pmQuery?["project","management"]:phraseAll;
     const phraseIsSpecific=phrase.every(t=>!GENERIC.has(t));
     const coverageTerms=specific.length?specific:qTerms;
     // Project-management query (audit 2026-12-07): "project" alone describes features ("project costs", "project time"),
     // so only a management function phrase, or the name, admits a product.
-    const pmQuery=phrase.length===2&&phrase[0]==="project"&&phrase[1]==="management";
     return (catalog||[]).map(tool=>{
       const headWords=addSynonyms(fieldWords(headOf(tool.desc)));
       const [useMain,useTail]=useCaseParts(tool.bestFor);
@@ -285,7 +287,16 @@
   // The one relevance gate. Any other module that adds products to a query result (such as software-universe
   // relevantExpansion) must use this, so it can never admit a product the engine rejects.
   function admits(query,tool){return searchCatalog(query,[tool],1).length>0;}
-  const api={searchCatalog,admits,compareCatalogTools,findAlternatives,recommendTools,personalizeCatalog,recommendRelatedTools};
+  // Shared intent check for "project management" and its variants. Only trailing product nouns are removed;
+  // any other word ("time", "construction") keeps the query on its own path.
+  const PRODUCT_NOUNS=new Set(["tool","tools","software","app","apps","platform","solution","solutions"]);
+  function isProjectManagementIntent(query){
+    const words=String(query||"").toLowerCase().match(/[a-z0-9]+/g)||[];
+    const kept=words.filter(t=>!STOP.has(t));
+    while(kept.length>2&&PRODUCT_NOUNS.has(kept[kept.length-1]))kept.pop();
+    return kept.length===2&&kept[0]==="project"&&kept[1]==="management";
+  }
+  const api={searchCatalog,admits,isProjectManagementIntent,compareCatalogTools,findAlternatives,recommendTools,personalizeCatalog,recommendRelatedTools};
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
   root.BENITEZHFeatureEngine=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
