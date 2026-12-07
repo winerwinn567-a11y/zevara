@@ -24,13 +24,18 @@
 
   const QUERY = "project management";
 
-  function normalise(query) {
-    return String(query || "").trim().toLowerCase().replace(/\s+/g, " ");
+  // Same intent check as the engine, so RELATED and CORE agree on which queries are project management.
+  const engineApi = (typeof module === "object" && module.exports) ? require("./engine.js")
+    : (typeof window !== "undefined" ? window.BENITEZHFeatureEngine : null);
+
+  function isPmIntent(query) {
+    if (engineApi && typeof engineApi.isProjectManagementIntent === "function") return engineApi.isProjectManagementIntent(query);
+    return String(query || "").trim().toLowerCase().replace(/\s+/g, " ") === QUERY;
   }
 
   // Returns the RELATED rows for the exact "project management" query, in list order.
   function forQuery(query, catalog) {
-    if (normalise(query) !== QUERY || !Array.isArray(catalog)) return [];
+    if (!isPmIntent(query) || !Array.isArray(catalog)) return [];
     return Object.keys(RELATED).map(function (name) {
       const tool = catalog.find(function (t) { return t.name === name; });
       return tool ? { tool: tool, reason: RELATED[name] } : null;
