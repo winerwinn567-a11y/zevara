@@ -40,6 +40,10 @@
     return useHasAutomation&&hasContext(fields.bestFor,USE_CONTEXT);
   }
   const ADMIT=["name","bestFor","head"];
+  // Management functions that make a product a project-management tool (decision 2026-12-07). Whole phrases only.
+  const PM_FUNCTIONS=["project management","product management","work management","task management"];
+  // Checked in this order; the strongest field wins for the score (category, then use case, then head).
+  const PM_FUNCTION_FIELDS=["category","bestFor","head"];
   const STRONG=["name","category","bestFor","head","description"];
   const AI_MODIFIER=/\bai[- ](?:powered|native|enabled|driven|first|assisted)\b/gi;
   const HEAD_STOP=/[.;:,]|\s(?:with|for|built|that|to|from|in|across|using)\s/i;
@@ -118,10 +122,15 @@
       const specificHigh=specific.some(admitsTerm);
       const specificInStrong=specific.length>=2&&specific.every(t=>STRONG.some(f=>fields[f].includes(t)));
       const genericOnly=specific.length===0&&qTerms.every(t=>STRONG.some(f=>fields[f].includes(t)));
-      if(!(exactName||phraseField||specificHigh||specificInStrong||genericOnly))return null;
+      // Project-management recall (decision 2026-12-07): for the query "project management", a product whose raw
+      // category, head or use case names a management function (project, product, work or task management) is
+      // admitted. The bare word "management" never admits anything; HR, property, contract and asset management stay out.
+      const pmField=phrase.join(" ")==="project management"?PM_FUNCTION_FIELDS.find(f=>PM_FUNCTIONS.some(p=>phraseIn(fields[f],p.split(" ")))):null;
+      if(!(exactName||phraseField||specificHigh||specificInStrong||genericOnly||pmField))return null;
       let score=0;
       if(exactName)score+=100;
       if(phraseField)score+=PHRASE_BONUS[phraseBonusKey];
+      if(pmField)score+=PHRASE_BONUS[pmField];
       if(exactCategory)score+=10;
       let matched=0;
       qTerms.forEach(term=>{
@@ -233,7 +242,10 @@
       return {tool:item,score,reasons};
     }).filter(item=>item.score>0).sort((a,b)=>b.score-a.score||a.tool.name.localeCompare(b.tool.name)).slice(0,Math.max(1,limit||6));
   }
-  const api={searchCatalog,compareCatalogTools,findAlternatives,recommendTools,personalizeCatalog,recommendRelatedTools};
+  // The one relevance gate. Any other module that adds products to a query result (such as software-universe
+  // relevantExpansion) must use this, so it can never admit a product the engine rejects.
+  function admits(query,tool){return searchCatalog(query,[tool],1).length>0;}
+  const api={searchCatalog,admits,compareCatalogTools,findAlternatives,recommendTools,personalizeCatalog,recommendRelatedTools};
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
   root.BENITEZHFeatureEngine=api;
 })(typeof globalThis!=="undefined"?globalThis:this);

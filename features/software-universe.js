@@ -80,23 +80,30 @@ function resolveDiscoveryIntent(query) {
   return { expandedQuery: expandQuery(query), topics, categories: [...new Set(categoryHints)] };
 }
 
-// Extra results for a query, limited to tools whose primary category matches the
-// query's category hint AND whose text contains an alias phrase as a whole phrase.
-// Generic alias words (for example "management" or "team") alone never add results.
+// The search engine's relevance gate. Browse merges these extra results with the engine's own results, so
+// expansion uses the same gate (engine.admits) and can never add a product the engine rejects (decision 2026-12-07,
+// option C). Alias phrases are not a second gate: they only shape the query, and the engine decides.
+function engineGate() {
+  if (typeof module !== "undefined" && module.exports) {
+    try { return require("./engine.js"); } catch (error) { return null; }
+  }
+  return (typeof window !== "undefined" && window.BENITEZHFeatureEngine) || null;
+}
+
+// Extra results for a query: records the engine admits for this query, whose primary category matches the query's
+// category hint. Each result is also a result of the engine, so Browse (engine plus expansion, deduplicated) shows
+// no product the engine would not show.
 function relevantExpansion(query, catalog, primaryCategoryOf) {
-  const topics = matchedTopics(query);
+  const engine = engineGate();
   const records = Array.isArray(catalog) ? catalog : [];
-  if (!topics.length || !records.length) return [];
+  if (!engine || typeof engine.admits !== "function" || !records.length || !String(query || "").trim()) return [];
   const hints = new Set(resolveDiscoveryIntent(query).categories);
   if (!hints.size) return [];
-  const phrases = topics.flatMap((topic) => ALIASES[topic]);
   return records.filter((tool) => {
     const category = typeof primaryCategoryOf === "function"
       ? primaryCategoryOf(tool)
       : String(tool.cat || tool.category || "");
-    if (!hints.has(category)) return false;
-    const text = [tool.name, tool.cat || tool.category, tool.bestFor, tool.desc].filter(Boolean).join(" ");
-    return phrases.some((phrase) => containsPhrase(text, phrase));
+    return hints.has(category) && engine.admits(query, tool);
   });
 }
 
