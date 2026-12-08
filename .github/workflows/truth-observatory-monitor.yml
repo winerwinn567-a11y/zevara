@@ -20,6 +20,7 @@ env:
   LAST_RUN_PATH: .truth-observatory/last-run.md
   PROPOSAL_BRANCH: truth-observatory/report
   PROPOSAL_ARTIFACT: truth-observatory-proposal
+  LEGACY_STATE_BRANCH: truth-observatory-state
 
 jobs:
   collect:
@@ -31,6 +32,7 @@ jobs:
       publish: ${{ steps.monitor.outputs.publish }}
       changed: ${{ steps.monitor.outputs.changed }}
       unchanged: ${{ steps.compare.outputs.unchanged }}
+      base_sha: ${{ steps.base.outputs.sha }}
     steps:
       - name: Check out main (read only)
         uses: actions/checkout@v4
@@ -43,6 +45,33 @@ jobs:
         with:
           node-version: "20"
 
+      - name: Record the main commit this collection is based on
+        id: base
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore the source baseline (main first, then the existing legacy state branch)
+        id: baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p .truth-observatory
+          LEGACY_STATUS=unknown
+          if gh api "repos/$GITHUB_REPOSITORY/branches/$LEGACY_STATE_BRANCH" --jq .name > "$RUNNER_TEMP/legacy-branch.txt" 2> "$RUNNER_TEMP/legacy-branch.err"; then
+            LEGACY_STATUS=present
+            gh api "repos/$GITHUB_REPOSITORY/contents/$STATE_PATH?ref=$LEGACY_STATE_BRANCH" --jq .content | base64 -d > "$RUNNER_TEMP/legacy-state.json"
+          elif grep -q 'HTTP 404' "$RUNNER_TEMP/legacy-branch.err"; then
+            LEGACY_STATUS=absent
+          else
+            cat "$RUNNER_TEMP/legacy-branch.err"
+            echo "Could not check the legacy state branch; stopping without a baseline."
+            exit 1
+          fi
+          MAIN_STATE="$STATE_PATH"
+          [ -f "$MAIN_STATE" ] || MAIN_STATE=-
+          node scripts/truth-observatory-baseline.cjs select "$MAIN_STATE" "$RUNNER_TEMP/legacy-state.json" "$LEGACY_STATUS" "$RUNNER_TEMP/baseline.json" "$GITHUB_OUTPUT"
+          cp "$RUNNER_TEMP/baseline.json" "$STATE_PATH"
+
       - name: Keep a copy of the published report before collection overwrites it
         run: |
           if [ -f "$REPORT_PATH" ]; then cp "$REPORT_PATH" "$RUNNER_TEMP/published.json"; fi
@@ -50,6 +79,9 @@ jobs:
       - name: Fetch and compare official pricing references
         id: monitor
         run: node scripts/truth-observatory-monitor.cjs
+
+      - name: Check that the new state keeps every baseline source
+        run: node scripts/truth-observatory-baseline.cjs verify "$RUNNER_TEMP/baseline.json" "$STATE_PATH"
 
       - name: Decide whether the proposed report differs from the published one
         id: compare
@@ -82,6 +114,19 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+
+      - name: Stop when main moved since collection (never apply stale results)
+        if: needs.collect.outputs.unchanged == 'false'
+        env:
+          BASE_SHA: ${{ needs.collect.outputs.base_sha }}
+        run: |
+          set -euo pipefail
+          CURRENT=$(git rev-parse HEAD)
+          if [ -z "$BASE_SHA" ] || [ "$CURRENT" != "$BASE_SHA" ]; then
+            echo "main moved from ${BASE_SHA:-unknown} to $CURRENT after collection; stopping without changes."
+            echo "The next scheduled run collects again from the current main."
+            exit 1
+          fi
 
       - name: Download staged proposal
         uses: actions/download-artifact@v4
