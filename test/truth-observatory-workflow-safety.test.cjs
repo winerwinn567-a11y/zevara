@@ -96,9 +96,9 @@ test("the staged artifact is validated for exact contents, no symlinks and parse
 
 test("the timestamp-only comparison helper ignores *At fields and treats a missing baseline as changed", () => {
   const { sameReport, unchangedFromFiles } = require("../scripts/truth-observatory-compare.cjs");
-  const base = { schemaVersion: 1, generatedAt: "2026-12-01T00:00:00Z", sources: [{ url: "u", sha256: "a", checkedAt: "x" }], summary: { changed: 0 } };
-  const retimed = { ...base, generatedAt: "2026-12-02T00:00:00Z", sources: [{ url: "u", sha256: "a", checkedAt: "y" }] };
-  const edited = { ...base, sources: [{ url: "u", sha256: "b", checkedAt: "y" }] };
+  const base = { schemaVersion: 1, generatedAt: "2026-12-01T00:00:00Z", sources: [{ url: "u", sha256: "a", checkedAt: "2026-12-01T00:00:00Z" }], summary: { changed: 0 } };
+  const retimed = { ...base, generatedAt: "2026-12-02T00:00:00Z", sources: [{ url: "u", sha256: "a", checkedAt: "2026-12-02T00:00:00Z" }] };
+  const edited = { ...base, sources: [{ url: "u", sha256: "b", checkedAt: "2026-12-02T00:00:00Z" }] };
   assert.equal(sameReport(base, retimed), true);
   assert.equal(sameReport(base, edited), false);
   assert.equal(unchangedFromFiles(path.join(root, "does-not-exist.json"), path.join(root, "features", "truth-observatory-monitor.json")), false);
