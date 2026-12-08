@@ -34,12 +34,74 @@ test("default token permissions are empty and each job declares its own", () => 
   assert.doesNotMatch(job("collect"), /contents: write|pull-requests: write|issues: write/);
 });
 
-test("only the propose job holds write permissions, and only when publishing", () => {
+test("only propose and reconcile hold write permissions, each gated on collect", () => {
   const propose = job("propose");
   assert.match(propose, /needs: collect/);
   assert.match(propose, /if: needs\.collect\.outputs\.publish == 'true'/);
   assert.match(propose, /contents: write/);
   assert.match(propose, /pull-requests: write/);
+
+  const reconcile = job("reconcile");
+  assert.match(reconcile, /needs: collect/);
+  assert.match(reconcile, /pull-requests: write/);
+  assert.doesNotMatch(reconcile, /contents: write|issues: write/);
+});
+
+test("collect is the only place the unchanged decision is made, and propose and reconcile read it", () => {
+  assert.match(job("collect"), /unchanged: \$\{\{ steps\.compare\.outputs\.unchanged \}\}/);
+  assert.match(job("collect"), /node scripts\/truth-observatory-compare\.cjs/);
+  assert.doesNotMatch(job("propose"), /GITHUB_OUTPUT/);
+  assert.match(job("propose"), /needs\.collect\.outputs\.unchanged == 'false'/);
+  assert.match(job("reconcile"), /needs\.collect\.outputs\.unchanged == 'true'/);
+});
+
+test("the published report is snapshotted before collection overwrites it", () => {
+  const collect = job("collect");
+  const snapshot = collect.indexOf('cp "$REPORT_PATH" "$RUNNER_TEMP/published.json"');
+  const monitor = collect.indexOf("node scripts/truth-observatory-monitor.cjs");
+  assert.ok(snapshot > -1, "snapshot step exists");
+  assert.ok(monitor > -1 && snapshot < monitor, "snapshot runs before the monitor");
+});
+
+test("a stale proposal is closed without merging or deleting its branch", () => {
+  const reconcile = job("reconcile");
+  assert.match(reconcile, /gh pr close "\$NUMBER"/);
+  assert.doesNotMatch(reconcile, /gh pr merge|--delete-branch|git push/);
+  assert.match(reconcile, /needs\.collect\.result == 'success'/);
+});
+
+test("git commands on the publish path never swallow failures", () => {
+  assert.doesNotMatch(workflow, /git [^\n]*\|\| true/);
+  assert.doesNotMatch(workflow, /git push origin "\$PROPOSAL_BRANCH" --ff-only/);
+  assert.doesNotMatch(workflow, /--ff-only/);
+});
+
+test("the remote branch is detected with ls-remote and an ancestor check runs before the push", () => {
+  const update = workflow.slice(workflow.indexOf("Update the review branch"));
+  assert.match(update, /git ls-remote --exit-code --heads origin "\$PROPOSAL_BRANCH"/);
+  assert.match(update, /"\$LS_STATUS" -eq 2/);
+  const ancestor = update.indexOf('git merge-base --is-ancestor "refs/remotes/origin/$PROPOSAL_BRANCH" HEAD');
+  const push = update.indexOf('git push origin "$PROPOSAL_BRANCH"');
+  assert.ok(ancestor > -1 && push > -1 && ancestor < push, "ancestor check precedes push");
+});
+
+test("the staged artifact is validated for exact contents, no symlinks and parseable JSON", () => {
+  const propose = job("propose");
+  assert.match(propose, /find \. -mindepth 1 -printf/);
+  assert.match(propose, /find \. -type l/);
+  assert.match(propose, /Symbolic links are not allowed/);
+  assert.match(propose, /JSON\.parse\(fs\.readFileSync\(file, "utf8"\)\)/);
+  assert.match(propose, /Unexpected artifact contents/);
+});
+
+test("the timestamp-only comparison helper ignores *At fields and treats a missing baseline as changed", () => {
+  const { sameReport, unchangedFromFiles } = require("../scripts/truth-observatory-compare.cjs");
+  const base = { schemaVersion: 1, generatedAt: "2026-12-01T00:00:00Z", sources: [{ url: "u", sha256: "a", checkedAt: "x" }], summary: { changed: 0 } };
+  const retimed = { ...base, generatedAt: "2026-12-02T00:00:00Z", sources: [{ url: "u", sha256: "a", checkedAt: "y" }] };
+  const edited = { ...base, sources: [{ url: "u", sha256: "b", checkedAt: "y" }] };
+  assert.equal(sameReport(base, retimed), true);
+  assert.equal(sameReport(base, edited), false);
+  assert.equal(unchangedFromFiles(path.join(root, "does-not-exist.json"), path.join(root, "features", "truth-observatory-monitor.json")), false);
 });
 
 test("collect job never commits or pushes", () => {

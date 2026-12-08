@@ -17,6 +17,7 @@ concurrency:
 env:
   REPORT_PATH: features/truth-observatory-monitor.json
   STATE_PATH: .truth-observatory/source-monitor-state.json
+  LAST_RUN_PATH: .truth-observatory/last-run.md
   PROPOSAL_BRANCH: truth-observatory/report
   PROPOSAL_ARTIFACT: truth-observatory-proposal
 
@@ -29,6 +30,7 @@ jobs:
     outputs:
       publish: ${{ steps.monitor.outputs.publish }}
       changed: ${{ steps.monitor.outputs.changed }}
+      unchanged: ${{ steps.compare.outputs.unchanged }}
     steps:
       - name: Check out main (read only)
         uses: actions/checkout@v4
@@ -41,9 +43,17 @@ jobs:
         with:
           node-version: "20"
 
+      - name: Keep a copy of the published report before collection overwrites it
+        run: |
+          if [ -f "$REPORT_PATH" ]; then cp "$REPORT_PATH" "$RUNNER_TEMP/published.json"; fi
+
       - name: Fetch and compare official pricing references
         id: monitor
         run: node scripts/truth-observatory-monitor.cjs
+
+      - name: Decide whether the proposed report differs from the published one
+        id: compare
+        run: node scripts/truth-observatory-compare.cjs "$RUNNER_TEMP/published.json" "$REPORT_PATH" "$GITHUB_OUTPUT"
 
       - name: Stage proposal files as an artifact
         uses: actions/upload-artifact@v4
@@ -79,35 +89,39 @@ jobs:
           name: ${{ env.PROPOSAL_ARTIFACT }}
           path: ${{ runner.temp }}/proposal
 
-      - name: Skip when the report is unchanged apart from its timestamp
-        id: diff
-        env:
-          PROPOSED: ${{ runner.temp }}/proposal/features/truth-observatory-monitor.json
-        run: |
-          node -e '
-            const fs = require("fs");
-            const strip = (r) => { const c = JSON.parse(JSON.stringify(r)); delete c.generatedAt; return c; };
-            const proposed = JSON.parse(fs.readFileSync(process.env.PROPOSED, "utf8"));
-            let same = false;
-            try {
-              const published = JSON.parse(fs.readFileSync(process.env.REPORT_PATH, "utf8"));
-              same = JSON.stringify(strip(published)) === JSON.stringify(strip(proposed));
-            } catch (_) { same = false; }
-            fs.appendFileSync(process.env.GITHUB_OUTPUT, "unchanged=" + (same ? "true" : "false") + "\n");
-          '
-
-      - name: Stop here when nothing changed
-        if: steps.diff.outputs.unchanged == 'true'
-        run: echo "Report is unchanged apart from generatedAt; no pull request needed."
-
-      - name: Apply only the allowed files and verify the change set
-        if: steps.diff.outputs.unchanged != 'true'
+      - name: Validate the staged artifact before using it
         run: |
           set -euo pipefail
-          cp "$RUNNER_TEMP/proposal/features/truth-observatory-monitor.json" "$REPORT_PATH"
+          ROOT="$RUNNER_TEMP/proposal"
+          EXPECTED=$(printf '%s\n' \
+            ./.truth-observatory \
+            ./.truth-observatory/last-run.md \
+            ./.truth-observatory/source-monitor-state.json \
+            ./features \
+            "./$REPORT_PATH" | sort)
+          ACTUAL=$(cd "$ROOT" && find . -mindepth 1 -printf '%p\n' | sort)
+          if [ "$ACTUAL" != "$EXPECTED" ]; then
+            echo "Unexpected artifact contents:"; echo "$ACTUAL"; exit 1
+          fi
+          SYMLINKS=$(cd "$ROOT" && find . -type l)
+          if [ -n "$SYMLINKS" ]; then echo "Symbolic links are not allowed:"; echo "$SYMLINKS"; exit 1; fi
+          for FILE in "$REPORT_PATH" "$STATE_PATH" "$LAST_RUN_PATH"; do
+            if [ ! -f "$ROOT/$FILE" ]; then echo "Not a regular file: $FILE"; exit 1; fi
+          done
+          node -e '
+            const fs = require("fs");
+            for (const file of process.argv.slice(1)) JSON.parse(fs.readFileSync(file, "utf8"));
+          ' "$ROOT/$REPORT_PATH" "$ROOT/$STATE_PATH"
+
+      - name: Apply only the allowed files and verify the change set
+        if: needs.collect.outputs.unchanged == 'false'
+        run: |
+          set -euo pipefail
+          ROOT="$RUNNER_TEMP/proposal"
+          cp "$ROOT/$REPORT_PATH" "$REPORT_PATH"
           mkdir -p .truth-observatory
-          cp "$RUNNER_TEMP/proposal/.truth-observatory/source-monitor-state.json" "$STATE_PATH"
-          cp "$RUNNER_TEMP/proposal/.truth-observatory/last-run.md" "$RUNNER_TEMP/last-run.md"
+          cp "$ROOT/$STATE_PATH" "$STATE_PATH"
+          cp "$ROOT/$LAST_RUN_PATH" "$RUNNER_TEMP/last-run.md"
           ALLOWED=$(printf '%s\n%s\n' "$REPORT_PATH" "$STATE_PATH" | sort)
           CHANGED=$(git status --porcelain=v1 --untracked-files=all | awk '{print $2}' | sort)
           if [ "$CHANGED" != "$ALLOWED" ]; then
@@ -119,19 +133,28 @@ jobs:
           rm -rf .truth-observatory
           git status --porcelain
 
-      - name: Open or update the review branch (fast-forward only, never force)
-        if: steps.diff.outputs.unchanged != 'true'
+      - name: Update the review branch (fast-forward push only, never force)
+        if: needs.collect.outputs.unchanged == 'false'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch --no-tags origin "+refs/heads/$PROPOSAL_BRANCH:refs/remotes/origin/$PROPOSAL_BRANCH" 2>/dev/null || true
-          if git rev-parse --verify --quiet "refs/remotes/origin/$PROPOSAL_BRANCH" >/dev/null; then
+          set +e
+          git ls-remote --exit-code --heads origin "$PROPOSAL_BRANCH" > "$RUNNER_TEMP/remote-head.txt"
+          LS_STATUS=$?
+          set -e
+          if [ "$LS_STATUS" -eq 0 ]; then
+            # Fetch failures are not ignored: a missing remote branch was already ruled out above.
+            git fetch --no-tags origin "+refs/heads/$PROPOSAL_BRANCH:refs/remotes/origin/$PROPOSAL_BRANCH"
             git switch -c "$PROPOSAL_BRANCH" "origin/$PROPOSAL_BRANCH"
-          else
+            REMOTE_EXISTS=true
+          elif [ "$LS_STATUS" -eq 2 ]; then
             git switch -c "$PROPOSAL_BRANCH"
+            REMOTE_EXISTS=false
+          else
+            echo "Could not read the remote branch list (exit $LS_STATUS); stopping."; exit 1
           fi
           mkdir -p .truth-observatory
           cp "$RUNNER_TEMP/report.json" "$REPORT_PATH"
@@ -141,11 +164,15 @@ jobs:
             echo "Review branch already contains this proposal."
           else
             git commit -m "chore(truth-observatory): propose source monitor report"
+            if [ "$REMOTE_EXISTS" = true ]; then
+              git merge-base --is-ancestor "refs/remotes/origin/$PROPOSAL_BRANCH" HEAD \
+                || { echo "Local commit does not extend origin/$PROPOSAL_BRANCH; refusing to push."; exit 1; }
+            fi
             git push origin "$PROPOSAL_BRANCH"
           fi
 
       - name: Open a pull request when none is open
-        if: steps.diff.outputs.unchanged != 'true'
+        if: needs.collect.outputs.unchanged == 'false'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -181,3 +208,24 @@ jobs:
             exit 0
           fi
           gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/last-run.md"
+
+  reconcile:
+    # Closes a still-open proposal once the sources match the published report again, so a stale
+    # pull request cannot be merged over a baseline it no longer describes. The branch is kept.
+    needs: collect
+    if: needs.collect.result == 'success' && needs.collect.outputs.unchanged == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Close open proposals that no longer differ from the published report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh pr list --base main --head "$PROPOSAL_BRANCH" --state open --json number --jq '.[].number' > "$RUNNER_TEMP/open-prs.txt"
+          while read -r NUMBER; do
+            [ -n "$NUMBER" ] || continue
+            gh pr close "$NUMBER" --comment "The source monitor now matches the published report on main, so this proposal is out of date. Nothing was merged; the branch is kept and a new proposal will open if the sources change again."
+          done < "$RUNNER_TEMP/open-prs.txt"
