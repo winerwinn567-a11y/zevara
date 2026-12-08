@@ -109,19 +109,24 @@ test("persistent event history container is mounted inside the Trust Center revi
 });
 
 
-test("scheduled monitor persists the bounded event log in the dedicated baseline branch",()=>{
+test("scheduled monitor persists the bounded event log only through the reviewed proposal branch",()=>{
+ // Updated for the reviewed-PR design: the baseline and report reach main via a pull request, never a direct push.
  const workflow=fs.readFileSync(path.join(__dirname,"..",".github","workflows","truth-observatory-monitor.yml"),"utf8");
+ const script=fs.readFileSync(path.join(__dirname,"..","scripts","truth-observatory-monitor.cjs"),"utf8");
  assert.match(workflow,/source-monitor-state\.json/);
- assert.match(workflow,/truth-observatory-state/);
- assert.match(workflow,/events/);
- assert.match(workflow,/report\.json/);
+ assert.match(workflow,/truth-observatory\/report/);
+ assert.match(script,/events: state\.events/);
+ assert.match(workflow,/truth-observatory-monitor\.json/);
 });
 
 
-test("scheduled monitor copies the state file before switching to the state branch",()=>{
+test("scheduled monitor stages the state file as an artifact and proposes it from a separate job",()=>{
+ // Updated for the reviewed-PR design: the collect job uploads the state; the propose job downloads and applies it.
  const workflow=fs.readFileSync(path.join(__dirname,"..",".github","workflows","truth-observatory-monitor.yml"),"utf8");
- assert.match(workflow,/^\s*cp \.truth-observatory\/source-monitor-state\.json \/tmp\/truth-observatory\/source-monitor-state\.json\s*$/m);
- assert.doesNotMatch(workflow,/^\s*#.*\\n\s*cp \.truth-observatory\/source-monitor-state\.json/m);
+ assert.match(workflow,/upload-artifact@v4/);
+ assert.match(workflow,/download-artifact@v4/);
+ assert.match(workflow,/^\s*\.truth-observatory\/source-monitor-state\.json\s*$/m);
+ assert.doesNotMatch(workflow,/git push[^\n]*\bmain\b/);
 });
 
 

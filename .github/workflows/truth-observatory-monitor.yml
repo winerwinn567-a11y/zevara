@@ -1,102 +1,183 @@
 name: Truth Observatory scheduled source monitor
 
+# Collection runs on a schedule or manually. It never pushes to main and never force-pushes.
+# Proposed report and baseline changes reach main only through a reviewed pull request.
 on:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/truth-observatory-monitor.yml"
-      - "scripts/truth-observatory-monitor.cjs"
-      - "features/catalog.json"
   schedule:
     - cron: "17 6 * * *"
   workflow_dispatch:
 
-permissions:
-  contents: write
-  issues: write
+# No default token permissions; each job declares only what it needs.
+permissions: {}
 
 concurrency:
   group: truth-observatory-source-monitor
   cancel-in-progress: false
 
+env:
+  REPORT_PATH: features/truth-observatory-monitor.json
+  STATE_PATH: .truth-observatory/source-monitor-state.json
+  PROPOSAL_BRANCH: truth-observatory/report
+  PROPOSAL_ARTIFACT: truth-observatory-proposal
+
 jobs:
-  monitor-official-pricing:
+  collect:
     runs-on: ubuntu-latest
-    # Allow slow vendor pages and bounded redirect retries across the 30-source batch.
     timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      publish: ${{ steps.monitor.outputs.publish }}
+      changed: ${{ steps.monitor.outputs.changed }}
     steps:
-      - name: Check out Main
+      - name: Check out main (read only)
         uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 0
+          persist-credentials: false
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "20"
 
-      - name: Restore last successful source baselines
-        id: baseline
-        shell: bash
-        run: |
-          mkdir -p .truth-observatory
-          if git ls-remote --exit-code --heads origin truth-observatory-state >/dev/null 2>&1; then
-            git fetch origin truth-observatory-state
-            git show origin/truth-observatory-state:.truth-observatory/source-monitor-state.json > .truth-observatory/source-monitor-state.json
-            echo "state_exists=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "state_exists=false" >> "$GITHUB_OUTPUT"
-            printf '{"schemaVersion":1,"sources":{},"events":[]}\n' > .truth-observatory/source-monitor-state.json
-          fi
-
       - name: Fetch and compare official pricing references
         id: monitor
         run: node scripts/truth-observatory-monitor.cjs
 
-      - name: Preserve source baselines and bounded event history; publish report when needed
+      - name: Stage proposal files as an artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.PROPOSAL_ARTIFACT }}
+          include-hidden-files: true
+          retention-days: 14
+          if-no-files-found: error
+          path: |
+            features/truth-observatory-monitor.json
+            .truth-observatory/source-monitor-state.json
+            .truth-observatory/last-run.md
+
+  propose:
+    needs: collect
+    if: needs.collect.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Download staged proposal
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ env.PROPOSAL_ARTIFACT }}
+          path: ${{ runner.temp }}/proposal
+
+      - name: Skip when the report is unchanged apart from its timestamp
+        id: diff
+        env:
+          PROPOSED: ${{ runner.temp }}/proposal/features/truth-observatory-monitor.json
+        run: |
+          node -e '
+            const fs = require("fs");
+            const strip = (r) => { const c = JSON.parse(JSON.stringify(r)); delete c.generatedAt; return c; };
+            const proposed = JSON.parse(fs.readFileSync(process.env.PROPOSED, "utf8"));
+            let same = false;
+            try {
+              const published = JSON.parse(fs.readFileSync(process.env.REPORT_PATH, "utf8"));
+              same = JSON.stringify(strip(published)) === JSON.stringify(strip(proposed));
+            } catch (_) { same = false; }
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, "unchanged=" + (same ? "true" : "false") + "\n");
+          '
+
+      - name: Stop here when nothing changed
+        if: steps.diff.outputs.unchanged == 'true'
+        run: echo "Report is unchanged apart from generatedAt; no pull request needed."
+
+      - name: Apply only the allowed files and verify the change set
+        if: steps.diff.outputs.unchanged != 'true'
+        run: |
+          set -euo pipefail
+          cp "$RUNNER_TEMP/proposal/features/truth-observatory-monitor.json" "$REPORT_PATH"
+          mkdir -p .truth-observatory
+          cp "$RUNNER_TEMP/proposal/.truth-observatory/source-monitor-state.json" "$STATE_PATH"
+          cp "$RUNNER_TEMP/proposal/.truth-observatory/last-run.md" "$RUNNER_TEMP/last-run.md"
+          ALLOWED=$(printf '%s\n%s\n' "$REPORT_PATH" "$STATE_PATH" | sort)
+          CHANGED=$(git status --porcelain=v1 --untracked-files=all | awk '{print $2}' | sort)
+          if [ "$CHANGED" != "$ALLOWED" ]; then
+            echo "Unexpected change set:"; echo "$CHANGED"; exit 1
+          fi
+          cp "$REPORT_PATH" "$RUNNER_TEMP/report.json"
+          cp "$STATE_PATH" "$RUNNER_TEMP/state.json"
+          git checkout -- .
+          rm -rf .truth-observatory
+          git status --porcelain
+
+      - name: Open or update the review branch (fast-forward only, never force)
+        if: steps.diff.outputs.unchanged != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        shell: bash
         run: |
-          mkdir -p /tmp/truth-observatory
-          # The bounded events[] log is persisted with source baselines on the dedicated state branch.
-          cp .truth-observatory/source-monitor-state.json /tmp/truth-observatory/source-monitor-state.json
-          cp .truth-observatory/last-run.md /tmp/truth-observatory/last-run.md
-          cp features/truth-observatory-monitor.json /tmp/truth-observatory/report.json
-          git checkout -- features/truth-observatory-monitor.json
-          rm -rf .truth-observatory
-
-          if [ "${{ steps.baseline.outputs.state_exists }}" = "true" ]; then
-            git switch -C truth-observatory-state FETCH_HEAD
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --no-tags origin "+refs/heads/$PROPOSAL_BRANCH:refs/remotes/origin/$PROPOSAL_BRANCH" 2>/dev/null || true
+          if git rev-parse --verify --quiet "refs/remotes/origin/$PROPOSAL_BRANCH" >/dev/null; then
+            git switch -c "$PROPOSAL_BRANCH" "origin/$PROPOSAL_BRANCH"
           else
-            git switch --orphan truth-observatory-state
+            git switch -c "$PROPOSAL_BRANCH"
           fi
-          git rm -rf . >/dev/null 2>&1 || true
           mkdir -p .truth-observatory
-          cp /tmp/truth-observatory/source-monitor-state.json .truth-observatory/source-monitor-state.json
-          git add .truth-observatory/source-monitor-state.json
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "chore(truth-observatory): update source baselines"
-          git push --force origin HEAD:truth-observatory-state
-
-          rm -f features/truth-observatory-monitor.json
-          rm -rf .truth-observatory
-          git switch main
-          git pull --ff-only origin main
-          if [ "${{ steps.monitor.outputs.changed }}" = "true" ] || [ "${{ steps.monitor.outputs.publish }}" = "true" ] || [ "${{ steps.baseline.outputs.state_exists }}" = "false" ]; then
-            cp /tmp/truth-observatory/report.json features/truth-observatory-monitor.json
-            git add features/truth-observatory-monitor.json
-            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "chore(truth-observatory): publish monitor baseline or detected changes"
-            git push origin main
-            if [ "${{ steps.monitor.outputs.changed }}" = "true" ]; then
-              gh issue create \
-                --title "Truth Observatory: official pricing source changes detected" \
-                --body-file /tmp/truth-observatory/last-run.md
-            fi
+          cp "$RUNNER_TEMP/report.json" "$REPORT_PATH"
+          cp "$RUNNER_TEMP/state.json" "$STATE_PATH"
+          git add -- "$REPORT_PATH" "$STATE_PATH"
+          if git diff --cached --quiet; then
+            echo "Review branch already contains this proposal."
+          else
+            git commit -m "chore(truth-observatory): propose source monitor report"
+            git push origin "$PROPOSAL_BRANCH"
           fi
 
-      - name: Add monitoring summary
-        if: always()
+      - name: Open a pull request when none is open
+        if: steps.diff.outputs.unchanged != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          echo "Scheduled official-pricing source monitoring finished." >> "$GITHUB_STEP_SUMMARY"
-          if [ -f .truth-observatory/last-run.md ]; then cat .truth-observatory/last-run.md >> "$GITHUB_STEP_SUMMARY"; fi
+          set -euo pipefail
+          EXISTING=$(gh pr list --base main --head "$PROPOSAL_BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            echo "Pull request #$EXISTING already open; the branch was updated."
+            exit 0
+          fi
+          BODY="$RUNNER_TEMP/pr-body.md"
+          {
+            echo "Automated Truth Observatory proposal. It changes only the two files below and needs human review before merge."
+            echo
+            echo "- $REPORT_PATH (published report)"
+            echo "- $STATE_PATH (source baseline and bounded event log)"
+            echo
+            cat "$RUNNER_TEMP/last-run.md"
+          } > "$BODY"
+          gh pr create --base main --head "$PROPOSAL_BRANCH" \
+            --title "Truth Observatory: review source monitor report" \
+            --body-file "$BODY"
+
+      - name: Open a deduplicated issue for detected changes
+        if: needs.collect.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TITLE="Truth Observatory: official pricing source changes detected"
+          OPEN=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq 'length')
+          if [ "$OPEN" -gt 0 ]; then
+            echo "An open issue with this title already exists; not creating another."
+            exit 0
+          fi
+          gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/last-run.md"
