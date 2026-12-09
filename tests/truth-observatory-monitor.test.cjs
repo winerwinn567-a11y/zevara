@@ -255,3 +255,21 @@ test("migrates existing source baselines into event history when legacy state ha
  assert.equal(result.publish,true);
  assert.equal(result.report.newSources.length,0);
 });
+
+test("legacy baseline is imported exactly once across repeated monitor runs",async()=>{
+ const url="https://vendor.example/pricing";
+ const prior={vendor:"Vendor",slug:"vendor",url,sha256:"",checkedAt:"2026-12-03T09:00:00.000Z",excerpt:"Existing snapshot",verified:false};
+ const catalog=[{name:"Vendor",slug:"vendor",sources:[{kind:"official_pricing_reference",url}]}];
+ const first=await monitorSources({
+  catalog,state:{schemaVersion:1,lastRunAt:"2026-12-03T09:00:00.000Z",sources:{[url]:prior}},
+  now:"2026-12-04T09:00:00.000Z",
+  fetchImpl:async()=>new Response("<p>Existing snapshot</p>",{status:200,headers:{"content-type":"text/html"}})
+ });
+ const second=await monitorSources({
+  catalog,state:first.state,now:"2026-12-05T09:00:00.000Z",
+  fetchImpl:async()=>new Response("<p>Existing snapshot</p>",{status:200,headers:{"content-type":"text/html"}})
+ });
+ assert.equal(first.state.events.filter(e=>e.type==="baseline-imported").length,1);
+ assert.equal(second.state.events.filter(e=>e.type==="baseline-imported").length,1);
+ assert.equal(second.state.events.length,1);
+});
