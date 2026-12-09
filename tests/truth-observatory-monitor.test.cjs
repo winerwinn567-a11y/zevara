@@ -248,7 +248,7 @@ test("migrates existing source baselines into event history when legacy state ha
  });
  assert.equal(result.state.events.length,1);
  assert.equal(result.state.events[0].type,"baseline-imported");
- assert.equal(result.state.events[0].occurredAt,"2026-12-04T09:00:00.000Z");
+ assert.equal(result.state.events[0].occurredAt,"2026-12-03T09:00:00.000Z");
  assert.match(result.state.events[0].detail,/original snapshot date: 2026-12-03/);
  assert.equal(result.state.events[0].verified,false);
  assert.equal(result.report.events.length,1);
@@ -272,4 +272,60 @@ test("legacy baseline is imported exactly once across repeated monitor runs",asy
  assert.equal(first.state.events.filter(e=>e.type==="baseline-imported").length,1);
  assert.equal(second.state.events.filter(e=>e.type==="baseline-imported").length,1);
  assert.equal(second.state.events.length,1);
+});
+
+function legacyBaselines(count) {
+  const sources = {};
+  const catalog = [];
+  for (let i = 0; i < count; i++) {
+    const url = "https://vendor" + i + ".example/pricing";
+    const checkedAt = "2026-11-" + String(10 + i).padStart(2, "0") + "T08:00:00.000Z";
+    sources[url] = { vendor: "Vendor " + i, slug: "vendor-" + i, url, sha256: String(i).padStart(64, "b"), checkedAt, contentLength: 500 + i, excerpt: "Snapshot " + i, verified: false };
+    catalog.push({ name: "Vendor " + i, slug: "vendor-" + i, sources: [{ kind: "official_pricing_reference", url }] });
+  }
+  return { state: { schemaVersion: 1, lastRunAt: "2026-11-30T00:00:00.000Z", sources }, catalog };
+}
+
+test("baseline-imported events carry each source's historical snapshot date, not the run date", async () => {
+  const { state, catalog } = legacyBaselines(4);
+  const result = await monitorSources({
+    catalog, state, now: "2026-12-10T00:00:00.000Z",
+    fetchImpl: async () => { throw new Error("offline"); }
+  });
+  const imported = result.state.events.filter(e => e.type === "baseline-imported");
+  assert.equal(imported.length, 4);
+  for (const event of imported) {
+    const legacy = state.sources[event.url];
+    assert.equal(event.occurredAt, legacy.checkedAt, "occurredAt must equal the legacy checkedAt for " + event.url);
+    assert.notEqual(event.occurredAt, "2026-12-10T00:00:00.000Z");
+    assert.equal(event.occurredAt.slice(0, 10), event.detail.match(/original snapshot date: (\d{4}-\d{2}-\d{2})/)[1]);
+  }
+});
+
+test("a repeated run does not duplicate the migrated events or change their dates", async () => {
+  const { state, catalog } = legacyBaselines(3);
+  const offline = async () => { throw new Error("offline"); };
+  const first = await monitorSources({ catalog, state, now: "2026-12-10T00:00:00.000Z", fetchImpl: offline });
+  const second = await monitorSources({ catalog, state: first.state, now: "2026-12-11T00:00:00.000Z", fetchImpl: offline });
+  const before = first.state.events.filter(e => e.type === "baseline-imported");
+  const after = second.state.events.filter(e => e.type === "baseline-imported");
+  assert.equal(after.length, 3);
+  assert.deepEqual(after.map(e => [e.url, e.occurredAt, e.id]), before.map(e => [e.url, e.occurredAt, e.id]));
+});
+
+test("legacy source metadata survives a run that cannot fetch the source", async () => {
+  const { state, catalog } = legacyBaselines(3);
+  const result = await monitorSources({
+    catalog, state, now: "2026-12-10T00:00:00.000Z",
+    fetchImpl: async () => { throw new Error("offline"); }
+  });
+  for (const [url, legacy] of Object.entries(state.sources)) {
+    const kept = result.state.sources[url];
+    for (const field of Object.keys(legacy)) {
+      if (field === "verified") continue;
+      assert.deepEqual(kept[field], legacy[field], "field " + field + " changed for " + url);
+    }
+    assert.equal(kept.verified, false);
+    assert.equal(typeof kept.lastError, "string");
+  }
 });

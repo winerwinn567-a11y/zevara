@@ -186,7 +186,7 @@ async function monitorSources(options) {
         "baseline-imported",
         item,
         "Existing source baseline imported into persistent history; original snapshot date: " + String(item.checkedAt).slice(0, 10) + ".",
-        now
+        item.checkedAt
       );
     });
   }
