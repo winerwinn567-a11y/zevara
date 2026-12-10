@@ -71,13 +71,13 @@ server_version="$(psql -X -At -d postgres -c 'show server_version')"
 echo "server_version=$server_version (D1.2 target: 17)"
 
 # Disposable database, recreated every run.
-# Use psql's identifier quoting in addition to the allowlist. The allowlist is
-# the security boundary; quoting prevents shell/SQL identifier injection if the
-# command is changed in the future.
+# Quote the identifier in SQL in addition to the allowlist. The allowlist is
+# the security boundary; doubling any embedded quotes keeps this safe if the
+# allowlist is expanded in the future.
+quoted_db_ident="\"${DB//\"/\"\"}\""
 psql -X -v ON_ERROR_STOP=1 -q -d postgres \
-  -v d1_2_test_db="$DB" \
-  -c 'DROP DATABASE IF EXISTS :"d1_2_test_db";' \
-  -c 'CREATE DATABASE :"d1_2_test_db";'
+  -c "DROP DATABASE IF EXISTS $quoted_db_ident;" \
+  -c "CREATE DATABASE $quoted_db_ident;"
 export PGDATABASE="$DB"
 
 # Supabase role stubs (roles are cluster-wide, so tolerate reruns on a shared server).
