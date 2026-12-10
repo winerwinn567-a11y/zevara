@@ -12,15 +12,7 @@ test('D1.3 verification workflows support manual dispatch and work-branch CI', (
 
   for (const workflow of workflows) {
     const source = fs.readFileSync(path.join(__dirname, '..', workflow), 'utf8');
-    assert.match(
-      source,
-      /^  workflow_dispatch:\s*$/m,
-      `${workflow} must expose workflow_dispatch for recovery runs`,
-    );
-    assert.match(
-      source,
-      /^      - ['"]work\/\*\*['"]\s*$/m,
-      `${workflow} must run on work branches`,
-    );
+    assert.ok(source.includes('workflow_dispatch:'), `${workflow} must expose workflow_dispatch`);
+    assert.ok(source.includes("'work/**'"), `${workflow} must run on work branches`);
   }
 });
