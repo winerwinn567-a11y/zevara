@@ -41,19 +41,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Verify destructive database guard
-        run: bash scripts/run-d1-2-catalog-tests.sh --self-test
       - name: Install PostgreSQL client
         run: |
           sudo apt-get update
           sudo apt-get install -y postgresql-client
-      - name: Create Supabase role stubs for isolated policy tests
-        run: |
-          psql -v ON_ERROR_STOP=1 -c "CREATE ROLE anon NOLOGIN;"
-          psql -v ON_ERROR_STOP=1 -c "CREATE ROLE authenticated NOLOGIN;"
-      - name: Apply draft base schema to disposable database
-        run: psql -v ON_ERROR_STOP=1 -f supabase/drafts/20261210_catalog_foundation_v2_DRAFT.sql
-      - name: Apply D1.2 security hardening patch
-        run: psql -v ON_ERROR_STOP=1 -f supabase/drafts/20261210_catalog_foundation_hardening_DRAFT.sql
-      - name: Run D1.2 behavior and RLS tests
-        run: psql -v ON_ERROR_STOP=1 -f supabase/drafts/20261210_catalog_foundation_hardening_DRAFT_tests.sql
+      - name: Run guarded D1.2 schema, hardening, and RLS suite
+        run: bash scripts/run-d1-2-catalog-tests.sh
