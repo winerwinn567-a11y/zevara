@@ -156,6 +156,7 @@ The Supabase linter also reports a duplicate category index on `articles`. These
 ## 10. D1.2 implementation artifacts
 
 The following draft-only artifacts now exist on `work/d1-2-data-architecture-20261210`:
+- `supabase/drafts/20261210_catalog_foundation_v2_DRAFT.sql`: isolated copy of the 18-table base schema with explicit `extensions` schema setup for `pg_trgm` and qualified trigram operator classes. The live project has the `extensions` schema and lists `pg_trgm` as available but not installed.
 - `supabase/drafts/20261210_catalog_foundation_hardening_DRAFT.sql`: hardens active-tool publication, verified-price evidence/public visibility, field-level evidence gates for features/relations/integrations/API/security claims, source exposure, category parent integrity, affiliate revocation, alias visibility, and relation visibility.
 - `supabase/drafts/20261210_catalog_foundation_hardening_DRAFT_tests.sql`: self-contained behavioral checks for those gates, including fixture rows, active/unverified rejection, verified-price evidence, category-parent integrity, affiliate revocation, private-source/alias isolation, and feature/relation publication transitions.
 - These files are not in `supabase/migrations/` and have not been executed.
