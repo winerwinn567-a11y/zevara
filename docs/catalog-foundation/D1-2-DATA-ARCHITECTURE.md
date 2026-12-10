@@ -93,7 +93,7 @@ The SQL draft contains 18 catalog tables and useful constraints/RLS foundations.
 - **Stale source fingerprint:** PR #161 summary uses a source SHA from an older catalog snapshot. Regenerate report and summary from current Main before any import is prepared.
 - **Test harness:** PR #161's SQL test file has not been run against an isolated Postgres/Supabase preview. Static reading is not a passing database test.
 - **Migration hygiene:** PR #161 includes historical migration files and unrelated Price Observatory test changes. Keep those out of the catalog schema migration.
-- **Extension setup:** the live project lists `pg_trgm` as available but not installed. Explicitly install it in the chosen extension schema and qualify/validate `gin_trgm_ops` so the migration does not depend on an implicit search_path.
+- **Extension setup:** the live project lists `pg_trgm` as available but not installed. D1.2 v2 removes that optional dependency; full-text search remains through built-in `tsvector`. Revisit trigram only in D1.8 if measured fuzzy-search requirements justify it.
 
 ## 7. Migration and rollback sequence (future stage; not authorized now)
 
@@ -149,14 +149,14 @@ Read-only inspection of `pg_policies` found:
 - `articles`: published-content SELECT policy plus a legacy service-role ALL policy; the linter flags duplicate permissive SELECT paths and an init-plan performance issue.
 - `price_observatory_quotes`: SELECT/INSERT/UPDATE/DELETE are owner-scoped using `(select auth.uid()) = user_id`.
 - No catalog policy or table exists in Production.
-- `pg_trgm` is available in the project extension catalog but is not currently installed. The draft requests it; the migration must explicitly choose its schema and confirm operator-class resolution/search_path before use.
+- `pg_trgm` is available in the project extension catalog but is not currently installed. D1.2 v2 deliberately defers trigram indexes; the built-in `tsvector` search index is sufficient for the foundation. If fuzzy search later needs trigram support, install the extension explicitly as part of D1.8 and test its schema/search_path there.
 
 The Supabase linter also reports a duplicate category index on `articles`. These are existing observations, not D1.2 fixes; article rows and policies were not changed.
 
 ## 10. D1.2 implementation artifacts
 
 The following draft-only artifacts now exist on `work/d1-2-data-architecture-20261210`:
-- `supabase/drafts/20261210_catalog_foundation_v2_DRAFT.sql`: isolated copy of the 18-table base schema with explicit `extensions` schema setup for `pg_trgm` and qualified trigram operator classes. The live project has the `extensions` schema and lists `pg_trgm` as available but not installed.
+- `supabase/drafts/20261210_catalog_foundation_v2_DRAFT.sql`: isolated copy of the 18-table base schema. Optional `pg_trgm` indexes are deferred; the schema retains built-in `tsvector` search indexing to avoid an unnecessary extension dependency in the foundation.
 - `supabase/drafts/20261210_catalog_foundation_hardening_DRAFT.sql`: hardens active-tool publication, verified-price evidence/public visibility, field-level evidence gates for features/relations/integrations/API/security claims, source exposure, category parent integrity, affiliate revocation, alias visibility, and relation visibility.
 - `supabase/drafts/20261210_catalog_foundation_hardening_DRAFT_tests.sql`: self-contained behavioral checks for those gates, including fixture rows, active/unverified rejection, verified-price evidence, category-parent integrity, affiliate revocation, private-source/alias isolation, and feature/relation publication transitions.
 - These files are not in `supabase/migrations/` and have not been executed.
