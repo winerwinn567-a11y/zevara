@@ -116,9 +116,41 @@ The SQL draft contains 18 catalog tables and useful constraints/RLS foundations.
 - [x] Migration/rollback path specified without touching Production.
 - [ ] Revised SQL schema and executable tests created on an isolated branch.
 - [ ] Tests run successfully on a disposable/preview Postgres database.
-- [ ] Supabase migration history and schema drift reconciled against the live project.
+- [x] Read-only Supabase production inventory captured: project active/healthy on Postgres 17.11; 2 public tables; 10 recorded migrations; 379 article rows; 0 price quote rows; no catalog tables present. No write operation performed.
+- [x] Existing public RLS policies inspected; current article table has two permissive SELECT policies for anon/authenticated and a legacy service-role policy that triggers performance linter warnings. Existing quote policies are owner-scoped using (select auth.uid()).
+- [ ] Repository migration history reconciled file-by-file against all 10 live migration versions; the PR #161 branch's historical copies are incomplete (e.g. live migration 20261127194124_restrict_public_article_writes is not in its changed-file list).
 - [ ] Architecture accepted and D1.2 QA passed before D1.3 begins.
 
-## 9. Current result
+## 9. Live Supabase inventory (read-only, 2026-12-10)
+
+Project `zevara` (`noqdqoqbxakwvymwtbfv`) is `ACTIVE_HEALTHY`, Postgres 17.11.0.018.
+
+| Public table | Rows | RLS | D1.2 implication |
+|---|---:|---|---|
+| `articles` | 379 | enabled | Preserve unchanged; current schema includes image-rights and affiliate disclosure fields |
+| `price_observatory_quotes` | 0 | enabled | Preserve unchanged; user-owned quote records are private and explicitly unverified |
+
+There are no catalog tables in the current public schema. Supabase reports 10 applied migrations:
+- 20261108003713 create_articles_table
+- 20261117021632 add_article_affiliate_disclosure_flag
+- 20261127194124 restrict_public_article_writes
+- 20261129145942 add_article_image_rights_metadata
+- 20261204104102 price_observatory_cloud_quotes
+- 20261204104605 price_observatory_quote_keys
+- 20261204105043 price_observatory_quote_tombstones
+- 20261204112756 price_observatory_amount_precision
+- 20261204113134 price_observatory_tombstone_guard
+- 20261204174515 price_observatory_amount_scale
+
+PR #161's changed-file list contains only 9 historical migration copies and omits `20261127194124_restrict_public_article_writes`. This confirms that PR #161 is not a complete migration-history mirror and must not be used as a blanket migration reconciliation.
+
+Read-only inspection of `pg_policies` found:
+- `articles`: published-content SELECT policy plus a legacy service-role ALL policy; the linter flags duplicate permissive SELECT paths and an init-plan performance issue.
+- `price_observatory_quotes`: SELECT/INSERT/UPDATE/DELETE are owner-scoped using `(select auth.uid()) = user_id`.
+- No catalog policy or table exists in Production.
+
+The Supabase linter also reports a duplicate category index on `articles`. These are existing observations, not D1.2 fixes; article rows and policies were not changed.
+
+## 10. Current result
 
 This document completes the architecture/design portion of D1.2. D1.2 is still in progress because revised SQL and real database tests are required. No claim of schema implementation, database migration, or Production readiness is made.
