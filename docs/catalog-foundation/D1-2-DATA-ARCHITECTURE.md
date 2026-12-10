@@ -93,6 +93,7 @@ The SQL draft contains 18 catalog tables and useful constraints/RLS foundations.
 - **Stale source fingerprint:** PR #161 summary uses a source SHA from an older catalog snapshot. Regenerate report and summary from current Main before any import is prepared.
 - **Test harness:** PR #161's SQL test file has not been run against an isolated Postgres/Supabase preview. Static reading is not a passing database test.
 - **Migration hygiene:** PR #161 includes historical migration files and unrelated Price Observatory test changes. Keep those out of the catalog schema migration.
+- **Extension setup:** the live project lists `pg_trgm` as available but not installed. Explicitly install it in the chosen extension schema and qualify/validate `gin_trgm_ops` so the migration does not depend on an implicit search_path.
 
 ## 7. Migration and rollback sequence (future stage; not authorized now)
 
@@ -148,6 +149,7 @@ Read-only inspection of `pg_policies` found:
 - `articles`: published-content SELECT policy plus a legacy service-role ALL policy; the linter flags duplicate permissive SELECT paths and an init-plan performance issue.
 - `price_observatory_quotes`: SELECT/INSERT/UPDATE/DELETE are owner-scoped using `(select auth.uid()) = user_id`.
 - No catalog policy or table exists in Production.
+- `pg_trgm` is available in the project extension catalog but is not currently installed. The draft requests it; the migration must explicitly choose its schema and confirm operator-class resolution/search_path before use.
 
 The Supabase linter also reports a duplicate category index on `articles`. These are existing observations, not D1.2 fixes; article rows and policies were not changed.
 
