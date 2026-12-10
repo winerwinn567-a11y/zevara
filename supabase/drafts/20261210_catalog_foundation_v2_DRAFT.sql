@@ -6,9 +6,6 @@
 -- Lives in supabase/drafts/ (NOT supabase/migrations/) so it cannot be applied by accident.
 -- =====================================================================
 
-create schema if not exists extensions;
-create extension if not exists pg_trgm with schema extensions;
-
 -- ---------- Controlled vocabularies (enforced with CHECK, easy to extend) ----------
 -- Using text + CHECK instead of Postgres ENUM so new values need no type migration.
 
@@ -275,12 +272,10 @@ alter table public.catalog_tools
   foreign key (import_batch_id) references public.catalog_import_batches(id) on delete set null;
 
 -- ---------- Search support ----------
-create index if not exists catalog_tools_name_trgm on public.catalog_tools using gin (name extensions.gin_trgm_ops);
 create index if not exists catalog_tools_active on public.catalog_tools(status, verification_status) where deleted_at is null;
 create index if not exists catalog_tools_vendor on public.catalog_tools(vendor_id);
 create index if not exists catalog_tools_primary_category on public.catalog_tools(primary_category_id);
 create index if not exists catalog_tool_categories_category on public.catalog_tool_categories(category_id);
-create index if not exists catalog_tool_aliases_alias_trgm on public.catalog_tool_aliases using gin (alias extensions.gin_trgm_ops);
 alter table public.catalog_tools add column if not exists search_tsv tsvector
   generated always as (
     setweight(to_tsvector('simple', coalesce(name,'')), 'A') ||
