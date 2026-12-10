@@ -1,0 +1,8 @@
+name: Local composite startup probe
+description: Minimal repository-local composite action used to isolate external action policy.
+runs:
+  using: composite
+  steps:
+    - name: Confirm local action execution
+      shell: bash
+      run: echo "repository-local composite action passed"
