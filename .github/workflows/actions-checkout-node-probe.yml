@@ -1,0 +1,24 @@
+name: Actions checkout and Node setup probe
+
+on:
+  push:
+    branches:
+      - diagnostics/actions-startup-probe-20261211
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checkout-node-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Verify Node runtime
+        run: node --version
