@@ -12,8 +12,39 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DRAFTS="$ROOT/supabase/drafts"
-DB="${PGDATABASE:-benitezh_catalog_test}"
 export PGHOST="${PGHOST:-localhost}" PGPORT="${PGPORT:-5432}" PGUSER="${PGUSER:-postgres}" PGPASSWORD="${PGPASSWORD:-postgres}"
+
+# This runner is allowed to destroy only the disposable CI database named here.
+# Do not derive the allowlist from PGDATABASE: that would make the guard
+# self-authorizing and could destroy a production or shared database.
+readonly D1_2_ALLOWED_TEST_DATABASE="benitezh_catalog_test"
+
+require_allowed_test_database() {
+  local candidate="${1:-}"
+  if [[ "$candidate" != "$D1_2_ALLOWED_TEST_DATABASE" ]]; then
+    echo "refusing destructive test setup: database '$candidate' is not the explicit D1.2 test database '$D1_2_ALLOWED_TEST_DATABASE'" >&2
+    return 1
+  fi
+}
+
+run_self_test() {
+  require_allowed_test_database "$D1_2_ALLOWED_TEST_DATABASE"
+  for forbidden in postgres template1 benitezh_catalog_prod 'benitezh_catalog_test; DROP DATABASE postgres; --'; do
+    if require_allowed_test_database "$forbidden" 2>/dev/null; then
+      echo "self-test failed: accepted forbidden database '$forbidden'" >&2
+      return 1
+    fi
+  done
+  echo "D1.2 database guard self-test passed: only '$D1_2_ALLOWED_TEST_DATABASE' is accepted"
+}
+
+if [[ "${1:-}" == "--self-test" ]]; then
+  run_self_test
+  exit 0
+fi
+
+DB="${PGDATABASE:-$D1_2_ALLOWED_TEST_DATABASE}"
+require_allowed_test_database "$DB"
 
 if [[ "${1:-}" == "--docker-ready" ]]; then
   for _ in $(seq 1 60); do
@@ -26,7 +57,13 @@ server_version="$(psql -X -At -d postgres -c 'show server_version')"
 echo "server_version=$server_version (D1.2 target: 17)"
 
 # Disposable database, recreated every run.
-psql -X -v ON_ERROR_STOP=1 -q -d postgres -c "DROP DATABASE IF EXISTS $DB;" -c "CREATE DATABASE $DB;"
+# Use psql's identifier quoting in addition to the allowlist. The allowlist is
+# the security boundary; quoting prevents shell/SQL identifier injection if the
+# command is changed in the future.
+psql -X -v ON_ERROR_STOP=1 -q -d postgres \
+  -v d1_2_test_db="$DB" \
+  -c 'DROP DATABASE IF EXISTS :"d1_2_test_db";' \
+  -c 'CREATE DATABASE :"d1_2_test_db";'
 export PGDATABASE="$DB"
 
 # Supabase role stubs (roles are cluster-wide, so tolerate reruns on a shared server).
