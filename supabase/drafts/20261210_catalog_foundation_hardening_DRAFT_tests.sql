@@ -4,14 +4,25 @@
 
 \set ON_ERROR_STOP 1
 
-create or replace function pg_temp.expect_fail(sql text, label text)
+-- Passes only when the statement is rejected for the EXPECTED reason:
+-- same SQLSTATE and the expected constraint name or message fragment.
+-- Any other error (e.g. a missing column or an unrelated check) fails the test.
+create or replace function pg_temp.expect_fail(sql text, label text, expect_state text, expect_detail text)
 returns void language plpgsql as $$
+declare
+  v_state text; v_cname text; v_msg text;
 begin
   execute sql;
   raise exception 'UNEXPECTED PASS (should be rejected): %', label;
 exception when others then
   if sqlerrm like 'UNEXPECTED PASS%' then raise; end if;
-  raise notice 'PASS rejected as expected: %', label;
+  get stacked diagnostics v_state = returned_sqlstate, v_cname = constraint_name, v_msg = message_text;
+  if v_state is distinct from expect_state
+     or (coalesce(v_cname,'') is distinct from expect_detail and position(expect_detail in v_msg) = 0) then
+    raise exception 'WRONG REJECTION (%): expected % / %, got % / % / %',
+      label, expect_state, expect_detail, v_state, coalesce(v_cname,'-'), v_msg;
+  end if;
+  raise notice 'PASS rejected as expected: % [%, %]', label, v_state, expect_detail;
 end $$;
 
 -- Fixtures.
@@ -92,7 +103,8 @@ where t.slug='d12-active-verified' and s.url='https://internal.example/review';
 select pg_temp.expect_fail(
   $$insert into public.catalog_tools (slug,name,official_url,status,verification_status)
     values ('d12-active-unverified','D12 Tool','https://d12.example','active','unverified')$$,
-  'active tool with unverified state'
+  'active tool with unverified state',
+  '23514', 'catalog_tools_active_requires_verified'
 );
 
 -- 2. Verified pricing requires source and observation date.
@@ -100,7 +112,8 @@ select pg_temp.expect_fail(
   $$insert into public.catalog_pricing_plans (tool_id,plan_name,verification_status)
     select id,'D12 Pro','verified'
     from public.catalog_tools where slug='d12-active-verified'$$,
-  'verified price without evidence'
+  'verified price without evidence',
+  '23514', 'catalog_pricing_verified_requires_evidence'
 );
 
 -- 3. A level-2 category cannot use a level-2 parent.
@@ -108,7 +121,8 @@ select pg_temp.expect_fail(
   $$insert into public.catalog_categories (slug,name,level,parent_id)
     select 'd12-level-three','Invalid',2,id
     from public.catalog_categories where slug='d12-child'$$,
-  'level-2 category whose parent is level 2'
+  'level-2 category whose parent is level 2',
+  'P0001', 'level-2 category must reference a level-1 parent'
 );
 
 -- 4. An approved affiliate program losing approval deactivates its links.
