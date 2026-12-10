@@ -45,5 +45,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y postgresql-client
+      - name: Run D1.2 database guard and SQL quoting self-tests
+        run: bash scripts/run-d1-2-catalog-tests.sh --self-test
       - name: Run guarded D1.2 schema, hardening, and RLS suite
         run: bash scripts/run-d1-2-catalog-tests.sh
