@@ -1,0 +1,56 @@
+name: D1.2 Catalog Schema Tests
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "supabase/drafts/20261210_catalog_foundation_v2_DRAFT.sql"
+      - "supabase/drafts/20261210_catalog_foundation_hardening_DRAFT.sql"
+      - "supabase/drafts/20261210_catalog_foundation_hardening_DRAFT_tests.sql"
+      - ".github/workflows/d1-2-catalog-schema-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  catalog-schema-tests:
+    name: Disposable PostgreSQL 17 schema and RLS tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: benitezh_catalog_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d benitezh_catalog_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: benitezh_catalog_test
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+      - name: Create Supabase role stubs for isolated policy tests
+        run: |
+          psql -v ON_ERROR_STOP=1 -c "CREATE ROLE anon NOLOGIN;"
+          psql -v ON_ERROR_STOP=1 -c "CREATE ROLE authenticated NOLOGIN;"
+      - name: Apply draft base schema to disposable database
+        run: psql -v ON_ERROR_STOP=1 -f supabase/drafts/20261210_catalog_foundation_v2_DRAFT.sql
+      - name: Apply D1.2 security hardening patch
+        run: psql -v ON_ERROR_STOP=1 -f supabase/drafts/20261210_catalog_foundation_hardening_DRAFT.sql
+      - name: Run D1.2 behavior and RLS tests
+        run: psql -v ON_ERROR_STOP=1 -f supabase/drafts/20261210_catalog_foundation_hardening_DRAFT_tests.sql
