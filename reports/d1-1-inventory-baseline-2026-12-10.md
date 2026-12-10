@@ -77,3 +77,66 @@ Google Drive is unavailable/locked and is not a dependency for this repository i
 - [ ] Attach/record the final canonical artifact map and baseline in Notion, then mark D1.1 QA passed only after the remaining inventory check is closed.
 
 This report is an evidence inventory, not a claim that the catalog is verified or that Stage 1 is complete.
+
+
+## 7. Wider open-PR and branch sweep
+
+A repository-wide open-PR search returned 20 open PRs. In addition to #157–#162, the relevant adjacent/legacy items are:
+
+| PR | Scope | Relationship to D1.1 |
+|---|---|---|
+| #156 | Local CSV Data Studio | Adjacent data capability; not part of catalog baseline. Keep separate. |
+| #154 | Price Observatory cloud storage/sync | Adjacent pricing infrastructure; not the catalog verification source. Production migration remains unapproved. |
+| #153 | Stage 4 category-priority fix | Category-rule work; preserve separately and review for taxonomy overlap later. |
+| #129 | Public feature-readiness/execution map | Existing documentation baseline; compare with Notion, do not recreate. |
+| #85 | Feature roadmap and decision-report fixes | Later feature work; outside D1.1. |
+| #81 | Marketplace foundation | Later marketplace work; outside D1.1. |
+| #56 | Saved Stacks workspace | Marked superseded by merged PR #60; cleanup only. |
+| #51 | Browse discovery experience | Adjacent catalog discovery UX; outside D1.1 implementation. |
+| #12 | Legacy/Hybrid trust and disclosure audit | Existing trust audit; preserve for later D5 review. |
+| #10 | Secure article publishing | Article pipeline; outside D1.1. |
+| #8 | Internal Command Center | Later internal tooling; outside D1.1. |
+| #3 | Hybrid layout preservation | UI work; outside D1.1. |
+| #2 | Matcher/comparison/chat QA | Existing product QA; preserve, do not mix into catalog foundation. |
+
+The remaining open-PR search results were #157–#162 already inventoried above. No PR was merged or modified by this sweep.
+
+### Catalog/stage-1 branch search
+The catalog-keyword branch search returned these 24 existing branches (some have no open PR and must not be treated as merged work):
+
+- `benitezh/catalog-enrichment-batch-001-20261205`
+- `benitezh/catalog-network-import`
+- `benitezh/catalog-pricing-evidence-gate-v1`
+- `benitezh/catalog-quality-audit`
+- `benitezh/catalog-quality-audit-v2`
+- `benitezh/catalog-quality-coverage`
+- `benitezh-catalog-csv-safety`
+- `benitezh-stage1-catalog-batch-20261202`
+- `benitezh-stage1-catalog-integrity`
+- `feat/catalog-foundation-schema-draft`
+- `feat/catalog-verification-pilot`
+- `feature/browse-catalog-mainline`
+- `feature/conversational-discovery-catalog-20261202`
+- `feature/homepage-browse-catalog-1250`
+- `feature/semantic-search-full-catalog-20261202`
+- `fix/catalog-count-score-transparency-2026-11-29`
+- `fix/catalog-official-url-provenance-20261202`
+- `fix/catalog-quality-date-validation-stage1`
+- `fix/legacy-catalog-score-claims-2026-11-29`
+- `fix/remove-unverified-catalog-ratings-scores-2026-11-29`
+- `fix/tool-matcher-full-catalog`
+- `publish/tool-catalog-1250-20261202`
+- `stage1-catalog-quality-dashboard-20261204`
+- `work/catalog-enrichment-foundation-2026-12-05`
+
+A separate stage1-keyword search returned 8 branches, all already represented in the list above except `stage1-browse-pagination-20261204`, `stage1-foundation-quality-gates-20261204`, and `feature/category-intelligence-stage1`. These three are additional stage-1-adjacent branches to preserve and map before any cherry-pick or merge. This branch search is keyword-scoped, not a claim that every repository branch has been enumerated.
+
+## 8. D1.1 inventory disposition after wider sweep
+- All 20 open PRs returned by the repository-wide search have now been classified at a high level.
+- Catalog/stage-1 keyword branches have been recorded; no branch has been merged or deleted.
+- Existing implementation work is assigned to its current PR/branch rather than recreated.
+- Claude's 44-file candidate remains an external, inaccessible artifact. It is explicitly an unknown/unintegrated source, not a hidden assumption.
+- The new D1.1 report itself is on isolated branch `work/d1-1-inventory-baseline-20261210`, commit `59a9f95664d04e6b22ab38c4bbe9911f2df10c45`; Main and Production remain untouched.
+
+### Remaining D1.1 closure gate
+The technical inventory is now documented. Before marking D1.1 complete, the report must be reviewed against the existing Notion task record and the report branch must receive a focused validation (Markdown/link/path sanity plus confirmation that its source references resolve). The external Claude candidate cannot be verified unless it is exported or pushed; no user action is needed to continue with the repository-accessible evidence, but it must remain explicitly excluded.
