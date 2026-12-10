@@ -27,15 +27,29 @@ require_allowed_test_database() {
   fi
 }
 
+# Internal, connection-free entry point used by the self-test to exercise the
+# exact PGDATABASE -> DB validation path before any psql command can run.
+if [[ "${1:-}" == "--guard-check" ]]; then
+  DB="${PGDATABASE:-$D1_2_ALLOWED_TEST_DATABASE}"
+  require_allowed_test_database "$DB"
+  exit 0
+fi
+
 run_self_test() {
-  require_allowed_test_database "$D1_2_ALLOWED_TEST_DATABASE"
+  # The allowed default and explicit allowed value must pass the same entry point
+  # used by normal execution.
+  env -u PGDATABASE bash "$0" --guard-check
+  PGDATABASE="$D1_2_ALLOWED_TEST_DATABASE" bash "$0" --guard-check
+
+  # Dangerous database names and SQL-injection-shaped values must fail before
+  # the script can reach psql or any destructive command.
   for forbidden in postgres template1 benitezh_catalog_prod 'benitezh_catalog_test; DROP DATABASE postgres; --'; do
-    if require_allowed_test_database "$forbidden" 2>/dev/null; then
+    if PGDATABASE="$forbidden" bash "$0" --guard-check >/dev/null 2>&1; then
       echo "self-test failed: accepted forbidden database '$forbidden'" >&2
       return 1
     fi
   done
-  echo "D1.2 database guard self-test passed: only '$D1_2_ALLOWED_TEST_DATABASE' is accepted"
+  echo "D1.2 database guard self-test passed: PGDATABASE accepts only '$D1_2_ALLOWED_TEST_DATABASE'"
 }
 
 if [[ "${1:-}" == "--self-test" ]]; then
@@ -67,8 +81,8 @@ psql -X -v ON_ERROR_STOP=1 -q -d postgres \
 export PGDATABASE="$DB"
 
 # Supabase role stubs (roles are cluster-wide, so tolerate reruns on a shared server).
-psql -X -v ON_ERROR_STOP=1 -q -c "DO \$\$ BEGIN CREATE ROLE anon NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END \$\$;" \
-     -c "DO \$\$ BEGIN CREATE ROLE authenticated NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END \$\$;"
+psql -X -v ON_ERROR_STOP=1 -q -c "DO \\$\\$ BEGIN CREATE ROLE anon NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END \\$\\$;" \
+     -c "DO \\$\\$ BEGIN CREATE ROLE authenticated NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END \\$\\$;"
 
 for f in 20261210_catalog_foundation_v2_DRAFT.sql \
          20261210_catalog_foundation_hardening_DRAFT.sql \
