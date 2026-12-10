@@ -207,7 +207,12 @@ drop policy if exists catalog_tool_relations_public_read on public.catalog_tool_
 create policy catalog_tool_relations_public_read on public.catalog_tool_relations
   for select to anon, authenticated
   using (
-    exists (
+    verification_status = 'verified'
+    and exists (
+      select 1 from public.catalog_sources s
+      where s.id = source_id and s.is_public = true
+    )
+    and exists (
       select 1 from public.catalog_tools source_tool
       where source_tool.id = tool_id
         and source_tool.status = 'active'
