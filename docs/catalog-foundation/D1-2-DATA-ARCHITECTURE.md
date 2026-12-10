@@ -171,7 +171,7 @@ The following draft-only artifacts now exist on `work/d1-2-data-architecture-202
 - `.github/workflows/d1-2-catalog-schema-tests.yml`: isolated PostgreSQL 17 CI workflow, now merged to Main via PR #166 (commit `d6d2b6ee7c84ea9c521ba38bb3a7412b62b25fe6`). The D1.2 PR has been updated after that merge so GitHub can run the workflow from the base branch.
 - These SQL files remain in `supabase/drafts/` (not `supabase/migrations/`). They were executed only against the disposable PostgreSQL 17.12 CI service; Supabase Production was not modified.
 
-Static review notes: the tests require the PR #161 base catalog schema first, then the D1.2 hardening patch, then the test file, in that order. The tests must run on a disposable database with the same Postgres major version and required extensions. No test pass is claimed.
+Static review and execution evidence: the test runner applies the PR #161 base catalog schema first, then the D1.2 hardening patch, then the behavioral test file. This exact sequence passed on disposable PostgreSQL 17.12 in GitHub Actions run [48630337856](https://github.com/winerwinn567-a11y/zevara/actions/runs/48630337856). The run is not a Production migration and does not authorize applying these drafts to Supabase.
 
 ## 12. Current result
 
