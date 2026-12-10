@@ -92,8 +92,8 @@ psql -X -v ON_ERROR_STOP=1 -q -d postgres \
 export PGDATABASE="$DB"
 
 # Supabase role stubs (roles are cluster-wide, so tolerate reruns on a shared server).
-psql -X -v ON_ERROR_STOP=1 -q -c "DO \\$\\$ BEGIN CREATE ROLE anon NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END \\$\\$;" \
-     -c "DO \\$\\$ BEGIN CREATE ROLE authenticated NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END \\$\\$;"
+psql -X -v ON_ERROR_STOP=1 -q -c 'DO $ BEGIN CREATE ROLE anon NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $;' \
+     -c 'DO $ BEGIN CREATE ROLE authenticated NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $;'
 
 for f in 20261210_catalog_foundation_v2_DRAFT.sql \
          20261210_catalog_foundation_hardening_DRAFT.sql \
