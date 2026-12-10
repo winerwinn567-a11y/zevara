@@ -116,7 +116,7 @@ The SQL draft contains 18 catalog tables and useful constraints/RLS foundations.
 - [x] Critical defects in PR #161 draft identified.
 - [x] Migration/rollback path specified without touching Production.
 - [x] Draft SQL hardening patch and self-contained behavioral test file created on isolated branch: `supabase/drafts/20261210_catalog_foundation_hardening_DRAFT.sql` and `_tests.sql`.
-- [ ] Tests run successfully on a disposable/preview Postgres database.
+- [ ] Tests run successfully on a disposable/preview Postgres database. A Supabase development branch quote is $0.01344/hour; no branch was created and no charge incurred because cost approval is required.
 - [x] Read-only Supabase production inventory captured: project active/healthy on Postgres 17.11; 2 public tables; 10 recorded migrations; 379 article rows; 0 price quote rows; no catalog tables present. No write operation performed.
 - [x] Existing public RLS policies inspected; current article table has two permissive SELECT policies for anon/authenticated and a legacy service-role policy that triggers performance linter warnings. Existing quote policies are owner-scoped using (select auth.uid()).
 - [ ] Repository migration history reconciled file-by-file against all 10 live migration versions; the PR #161 branch's historical copies are incomplete (e.g. live migration 20261127194124_restrict_public_article_writes is not in its changed-file list).
@@ -165,4 +165,4 @@ Static review notes: the tests require the PR #161 base catalog schema first, th
 
 ## 11. Current result
 
-The architecture, live database inventory, hardening proposal, and executable test script have been prepared. D1.2 remains in progress because SQL syntax/behavior, RLS behavior, and constraints have not been executed on a disposable Postgres database, and the complete 10-version production migration history still needs a file-by-file reconciliation. No claim of schema implementation, database migration, or Production readiness is made.
+The architecture, live database inventory, revised base schema draft, hardening patch, and behavioral test script have been prepared and statically checked for required tables, policies, extension setup, hardening gates, and test cases. D1.2 remains in progress because SQL syntax/behavior, RLS behavior, and constraints have not been executed on a disposable Postgres database, and the complete 10-version production migration history still needs a file-by-file reconciliation. The connected Supabase organization quoted a development branch at USD 0.01344/hour; no branch was created and no charge incurred. Do not use Production as a test environment. No claim of schema implementation, database migration, or Production readiness is made.
