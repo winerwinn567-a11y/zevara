@@ -1,0 +1,17 @@
+name: Repository-local action diagnostic
+
+on:
+  push:
+    branches:
+      - diagnostics/actions-startup-probe-20261211
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  local-action-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Run repository-local composite action
+        uses: ./.github/actions/local-startup-probe
