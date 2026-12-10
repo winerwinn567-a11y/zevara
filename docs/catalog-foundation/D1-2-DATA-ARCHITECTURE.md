@@ -154,8 +154,8 @@ The Supabase linter also reports a duplicate category index on `articles`. These
 ## 10. D1.2 implementation artifacts
 
 The following draft-only artifacts now exist on `work/d1-2-data-architecture-20261210`:
-- `supabase/drafts/20261210_catalog_foundation_hardening_DRAFT.sql`: hardens active-tool publication, verified-price evidence/public visibility, source exposure, category parent integrity, affiliate revocation, alias visibility, and relation visibility.
-- `supabase/drafts/20261210_catalog_foundation_hardening_DRAFT_tests.sql`: self-contained behavioral checks for those gates, including fixture rows and anon visibility checks.
+- `supabase/drafts/20261210_catalog_foundation_hardening_DRAFT.sql`: hardens active-tool publication, verified-price evidence/public visibility, field-level evidence gates for features/relations/integrations/API/security claims, source exposure, category parent integrity, affiliate revocation, alias visibility, and relation visibility.
+- `supabase/drafts/20261210_catalog_foundation_hardening_DRAFT_tests.sql`: self-contained behavioral checks for those gates, including fixture rows, active/unverified rejection, verified-price evidence, category-parent integrity, affiliate revocation, private-source/alias isolation, and feature/relation publication transitions.
 - These files are not in `supabase/migrations/` and have not been executed.
 
 Static review notes: the tests require the PR #161 base catalog schema first, then the D1.2 hardening patch, then the test file, in that order. The tests must run on a disposable database with the same Postgres major version and required extensions. No test pass is claimed.
