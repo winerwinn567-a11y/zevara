@@ -12,11 +12,20 @@ function isDate(value) {
   const parsed = new Date(Date.UTC(year,month-1,day));
   return parsed.getUTCFullYear()===year&&parsed.getUTCMonth()===month-1&&parsed.getUTCDate()===day;
 }
+function normalizeProductName(value) {
+  return String(value || "").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase()
+    .replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");
+}
+function canonicalOfficialDomain(value) {
+  if (!isHttpsUrl(value)) return "";
+  const match = String(value).match(/^https:\/\/([^/:?#]+)/i);
+  return match ? match[1].toLowerCase().replace(/^www\./,"").replace(/\.$/,"") : "";
+}
 function auditCatalogQuality(catalog) {
   if (!Array.isArray(catalog)) throw new Error("Catalog quality audit expects an array.");
   if (catalog.length > 5000) throw new Error("Catalog quality audit supports up to 5,000 records.");
-  const issues=[],ids=new Map(),slugs=new Map(),categoryCounts=new Map();
-  const metrics={total:catalog.length,officialUrlValid:0,missingOfficialUrl:0,invalidOfficialUrl:0,missingDescription:0,missingCategory:0,missingBestFor:0,missingPros:0,missingCons:0,recordsWithoutSources:0,pricesPresent:0,pricesVerified:0,pricesUnverified:0,duplicateIds:0,duplicateSlugs:0,invalidAffiliateUrl:0,affiliateLinkMissing:0,verifiedWithoutEvidence:0,invalidSources:0,needsReview:0};
+  const issues=[],ids=new Map(),slugs=new Map(),categoryCounts=new Map(),normalizedNames=new Map(),officialDomains=new Map();
+  const metrics={total:catalog.length,officialUrlValid:0,missingOfficialUrl:0,invalidOfficialUrl:0,missingDescription:0,missingCategory:0,missingBestFor:0,missingPros:0,missingCons:0,recordsWithoutSources:0,pricesPresent:0,pricesVerified:0,pricesUnverified:0,duplicateIds:0,duplicateSlugs:0,duplicateNameGroups:0,duplicateNameRecords:0,sharedOfficialDomainGroups:0,sharedOfficialDomainRecords:0,invalidAffiliateUrl:0,affiliateLinkMissing:0,verifiedWithoutEvidence:0,invalidSources:0,needsReview:0};
   const add=(record,index,code,severity,detail,recommendedAction)=>{
     issues.push({recordIndex:index+1,recordId:record&&record.id!=null?String(record.id):"",recordName:String(record&&record.name||"Unnamed record"),slug:String(record&&record.slug||""),code,severity,detail,recommendedAction});
   };
@@ -26,6 +35,10 @@ function auditCatalogQuality(catalog) {
     }
     const name=String(record.name||"").trim(),slug=String(record.slug||"").trim(),category=String(record.category||record.cat||"").trim();
     if(!name)add(record,index,"missing-name","high","Software name is missing.","Add the product's correct public name.");
+    if(name){
+      const normalizedName=normalizeProductName(name);
+      if(normalizedName){if(!normalizedNames.has(normalizedName))normalizedNames.set(normalizedName,[]);normalizedNames.get(normalizedName).push({record,index});}
+    }
     if(!slug)add(record,index,"missing-slug","high","Stable catalog slug is missing.","Add a unique, URL-safe slug.");
     if(record.id!=null&&record.id!==""){
       const key=String(record.id);
@@ -48,6 +61,8 @@ function auditCatalogQuality(catalog) {
     if(!official){metrics.missingOfficialUrl++;add(record,index,"missing-official-url","high","Official website URL is missing.","Find and verify the vendor's own official website; never substitute an affiliate URL.");}
     else if(!isHttpsUrl(official)){metrics.invalidOfficialUrl++;add(record,index,"invalid-official-url","high","Official website field is not a valid absolute HTTPS URL.","Replace it only with a confirmed official HTTPS destination.");}
     else metrics.officialUrlValid++;
+    const domain=canonicalOfficialDomain(official);
+    if(domain){if(!officialDomains.has(domain))officialDomains.set(domain,[]);officialDomains.get(domain).push({record,index});}
     const affiliate=String(record.affiliateUrl||"").trim();
     if(affiliate&&!isHttpsUrl(affiliate)){metrics.invalidAffiliateUrl++;add(record,index,"invalid-affiliate-url","high","Affiliate URL is not a valid absolute HTTPS URL.","Confirm the approved affiliate destination or remove the invalid link.");}
     if(record.affiliate===true&&!affiliate){metrics.affiliateLinkMissing++;add(record,index,"affiliate-link-missing","medium","Affiliate is marked active but no affiliate URL is recorded.","Confirm program status and add the approved tracking URL, or change the affiliate flag.");}
@@ -66,6 +81,18 @@ function auditCatalogQuality(catalog) {
       metrics.verifiedWithoutEvidence++;add(record,index,"verified-without-evidence","high","Record is marked verified but lacks a valid verification date or dated source evidence.","Downgrade to needs_review until a reviewer records valid, directly relevant evidence.");
     }
   });
+  for(const entries of normalizedNames.values()){
+    if(entries.length<2)continue;
+    metrics.duplicateNameGroups++;
+    metrics.duplicateNameRecords+=entries.length;
+    entries.slice(1).forEach(({record,index})=>add(record,index,"duplicate-normalized-name","medium","Product name matches another catalog entry after case, punctuation, and Unicode normalization.","Compare vendor, product scope, official destination, and plan identity; merge only after a human confirms these are the same product."));
+  }
+  for(const [domain,entries] of officialDomains.entries()){
+    if(entries.length<2)continue;
+    metrics.sharedOfficialDomainGroups++;
+    metrics.sharedOfficialDomainRecords+=entries.length;
+    entries.forEach(({record,index})=>add(record,index,"shared-official-domain","low","Multiple catalog products use the same canonical official domain ("+domain+"). This may be a legitimate multi-product vendor and is not proof of duplication.","Review the exact product pages and vendor relationship. Keep distinct products separate unless evidence confirms they are duplicates."));
+  }
   const severityOrder={high:0,medium:1,low:2};
   issues.sort((a,b)=>severityOrder[a.severity]-severityOrder[b.severity]||a.recordIndex-b.recordIndex||a.code.localeCompare(b.code));
   const percent=value=>metrics.total?Math.round(value/metrics.total*100):0;
@@ -77,7 +104,7 @@ function auditCatalogQuality(catalog) {
     },
     categories:Array.from(categoryCounts,([name,count])=>({name,count})).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name)),
     issues,
-    methodology:"This is a structural catalog-quality audit. It checks required fields, URL format, duplicate IDs/slugs, category and description completeness, and whether a verified label has dated source evidence. It does not visit URLs, test whether websites are reachable, confirm vendor ownership, validate current prices, or independently prove product claims. A syntactically valid HTTPS URL is not proof that it is the correct official destination."
+    methodology:"This is a structural catalog-quality audit. It checks required fields, URL format, duplicate IDs/slugs and normalized product names, shared official domains as low-severity review signals, category and description completeness, and whether a verified label has dated source evidence. Shared domains are not treated as duplicate products. It does not visit URLs, test whether websites are reachable, confirm vendor ownership, validate current prices, or independently prove product claims. A syntactically valid HTTPS URL is not proof that it is the correct official destination."
   };
 }
 function serializeFindingsCsv(findings) {
