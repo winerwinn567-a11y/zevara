@@ -37,8 +37,13 @@ test("product review queue maps one-to-one to the unchanged 1,250-record main ca
     const source = catalogById.get(id);
     assert.ok(source, "queue product missing from catalog: " + id);
     assert.equal(product.slug, source.slug, "slug mismatch for product ID " + id);
-    assert.ok(taxonomy.categories.some(category => category.id === product.candidatePrimaryCategoryId),
-      "unknown candidate category for product ID " + id);
+    if (product.candidatePrimaryCategoryId === null) {
+      assert.equal(product.mappingBasis, "ambiguous_or_unmapped_legacy_label");
+      assert.equal(product.reviewStatus, "needs_product_review");
+    } else {
+      assert.ok(taxonomy.categories.some(category => category.id === product.candidatePrimaryCategoryId),
+        "unknown candidate category for product ID " + id);
+    }
   }
   assert.equal(queueIds.size, catalogById.size);
 });
