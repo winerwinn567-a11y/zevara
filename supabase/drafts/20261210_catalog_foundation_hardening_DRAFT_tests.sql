@@ -33,6 +33,32 @@ insert into public.catalog_affiliate_programs (vendor_id,network,program_status,
 select id,'d12-test-network','approved',now()
 from public.catalog_vendors where slug='d12-vendor';
 
+insert into public.catalog_tools
+  (slug,name,official_url,status,verification_status,verified_at)
+values
+  ('d12-related-verified','D12 Related Tool','https://related.d12.example','active','verified',now());
+
+insert into public.catalog_features (slug,name)
+values ('d12-test-feature','D12 Test Feature');
+
+insert into public.catalog_tool_features (tool_id,feature_id,availability,source_id)
+select t.id,f.id,'included',s.id
+from public.catalog_tools t
+cross join public.catalog_features f
+cross join public.catalog_sources s
+where t.slug='d12-active-verified'
+  and f.slug='d12-test-feature'
+  and s.url='https://d12.example/pricing';
+
+insert into public.catalog_tool_relations (tool_id,related_tool_id,relation,source_id)
+select t.id,r.id,'alternative',s.id
+from public.catalog_tools t
+cross join public.catalog_tools r
+cross join public.catalog_sources s
+where t.slug='d12-active-verified'
+  and r.slug='d12-related-verified'
+  and s.url='https://d12.example/pricing';
+
 insert into public.catalog_tool_affiliate_links (tool_id,program_id,tracking_url,is_active)
 select t.id,p.id,'https://tracking.example/d12',true
 from public.catalog_tools t
@@ -103,6 +129,15 @@ end $$;
 
 -- 5. Public roles cannot read internal aliases or private source records.
 set role anon;
+do $
+begin
+  if exists (select 1 from public.catalog_tool_features) then
+    raise exception 'unverified feature claim visible to anon';
+  end if;
+  if exists (select 1 from public.catalog_tool_relations) then
+    raise exception 'unverified relation claim visible to anon';
+  end if;
+end $;
 select pg_temp.expect_fail(
   $$select * from public.catalog_tool_aliases limit 1$$,
   'anon cannot read internal aliases'
@@ -118,6 +153,30 @@ begin
     raise exception 'private source records visible to anon';
   end if;
 end $$;
+reset role;
+
+-- Once the reviewer marks a claim verified and supplies a checked date,
+-- it becomes eligible for public read when its source is public.
+update public.catalog_tool_features
+set verification_status='verified', checked_at=current_date
+where tool_id=(select id from public.catalog_tools where slug='d12-active-verified')
+  and feature_id=(select id from public.catalog_features where slug='d12-test-feature');
+
+update public.catalog_tool_relations
+set verification_status='verified', checked_at=current_date
+where tool_id=(select id from public.catalog_tools where slug='d12-active-verified')
+  and related_tool_id=(select id from public.catalog_tools where slug='d12-related-verified');
+
+set role anon;
+do $
+begin
+  if (select count(*) from public.catalog_tool_features) <> 1 then
+    raise exception 'verified feature claim not publicly visible';
+  end if;
+  if (select count(*) from public.catalog_tool_relations) <> 1 then
+    raise exception 'verified relation claim not publicly visible';
+  end if;
+end $;
 reset role;
 
 select 'D1.2 HARDENING TESTS COMPLETE' as result;
