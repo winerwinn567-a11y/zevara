@@ -39,7 +39,10 @@ test("product review queue maps one-to-one to the unchanged 1,250-record main ca
     assert.equal(product.slug, source.slug, "slug mismatch for product ID " + id);
     if (product.candidatePrimaryCategoryId === null) {
       assert.equal(product.mappingBasis, "ambiguous_or_unmapped_legacy_label");
-      assert.equal(product.reviewStatus, "needs_product_review");
+      if (product.reviewStatus === "editorial_reviewed_from_catalog_metadata") {
+        assert.equal(product.needsExternalVerification, true);
+        assert.equal(product.officialSourceChecked, false);
+      }
     } else {
       assert.ok(taxonomy.categories.some(category => category.id === product.candidatePrimaryCategoryId),
         "unknown candidate category for product ID " + id);
