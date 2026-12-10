@@ -38,6 +38,11 @@ insert into public.catalog_tools
 values
   ('d12-related-verified','D12 Related Tool','https://related.d12.example','active','verified',now());
 
+insert into public.catalog_sources (url,source_kind,is_official,checked_at,is_public)
+values
+  ('https://d12.example/pricing','official_pricing_page',true,current_date,true),
+  ('https://internal.example/review','other',false,current_date,false);
+
 insert into public.catalog_features (slug,name)
 values ('d12-test-feature','D12 Test Feature');
 
@@ -64,11 +69,6 @@ select t.id,p.id,'https://tracking.example/d12',true
 from public.catalog_tools t
 cross join public.catalog_affiliate_programs p
 where t.slug='d12-active-verified' and p.network='d12-test-network';
-
-insert into public.catalog_sources (url,source_kind,is_official,checked_at,is_public)
-values
-  ('https://d12.example/pricing','official_pricing_page',true,current_date,true),
-  ('https://internal.example/review','other',false,current_date,false);
 
 insert into public.catalog_pricing_plans
   (tool_id,plan_name,is_free_tier,price_amount,currency,billing_period,pricing_basis,
