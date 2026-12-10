@@ -119,7 +119,7 @@ The SQL draft contains 18 catalog tables and useful constraints/RLS foundations.
 - [ ] Tests run successfully on a disposable/preview Postgres database. A Supabase development branch quote is $0.01344/hour; no branch was created and no charge incurred because cost approval is required.
 - [x] Read-only Supabase production inventory captured: project active/healthy on Postgres 17.11; 2 public tables; 10 recorded migrations; 379 article rows; 0 price quote rows; no catalog tables present. No write operation performed.
 - [x] Existing public RLS policies inspected; current article table has two permissive SELECT policies for anon/authenticated and a legacy service-role policy that triggers performance linter warnings. Existing quote policies are owner-scoped using (select auth.uid()).
-- [ ] Repository migration history reconciled file-by-file against all 10 live migration versions; the PR #161 branch's historical copies are incomplete (e.g. live migration 20261127194124_restrict_public_article_writes is not in its changed-file list).
+- [x] Live migration history reconciled against repository SQL: all 10 versions/names in `supabase_migrations.schema_migrations` were enumerated, and each stored SQL statement matched its corresponding file in PR #161's branch or Main after normalizing comments/whitespace/semicolons. Main contains 1 of 10 files; PR #161's branch contains the other 9. This is content-level evidence, not a byte-for-byte comparison.
 - [ ] Architecture accepted and D1.2 QA passed before D1.3 begins.
 
 ## 9. Live Supabase inventory (read-only, 2026-12-10)
@@ -153,7 +153,16 @@ Read-only inspection of `pg_policies` found:
 
 The Supabase linter also reports a duplicate category index on `articles`. These are existing observations, not D1.2 fixes; article rows and policies were not changed.
 
-## 10. D1.2 implementation artifacts
+## 10. Migration-history reconciliation
+
+The live `supabase_migrations.schema_migrations` table contains 10 applied versions. A read-only query retrieved each version, name, and stored SQL statement array. The corresponding SQL file was fetched from the PR #161 branch or Main, and every stored statement matched the file after normalizing comments, whitespace, and semicolons (10/10).
+
+- Main already contains `20261127194124_restrict_public_article_writes.sql`.
+- The PR #161 branch contains the other 9 historical migration files.
+- The SQL content is already applied in Production. These files are historical records only and must never be re-applied.
+- PR #161 remains mixed-scope. If repository history is synchronized, copy only the 9 missing historical files in a separate narrowly scoped PR, not by merging PR #161 wholesale.
+
+## 11. D1.2 implementation artifacts
 
 The following draft-only artifacts now exist on `work/d1-2-data-architecture-20261210`:
 - `supabase/drafts/20261210_catalog_foundation_v2_DRAFT.sql`: isolated copy of the 18-table base schema. Optional `pg_trgm` indexes are deferred; the schema retains built-in `tsvector` search indexing to avoid an unnecessary extension dependency in the foundation.
@@ -163,6 +172,6 @@ The following draft-only artifacts now exist on `work/d1-2-data-architecture-202
 
 Static review notes: the tests require the PR #161 base catalog schema first, then the D1.2 hardening patch, then the test file, in that order. The tests must run on a disposable database with the same Postgres major version and required extensions. No test pass is claimed.
 
-## 11. Current result
+## 12. Current result
 
 The architecture, live database inventory, revised base schema draft, hardening patch, and behavioral test script have been prepared and statically checked for required tables, policies, extension setup, hardening gates, and test cases. D1.2 remains in progress because SQL syntax/behavior, RLS behavior, and constraints have not been executed on a disposable Postgres database, and the complete 10-version production migration history still needs a file-by-file reconciliation. The connected Supabase organization quoted a development branch at USD 0.01344/hour; no branch was created and no charge incurred. Do not use Production as a test environment. No claim of schema implementation, database migration, or Production readiness is made.
