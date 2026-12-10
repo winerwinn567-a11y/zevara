@@ -117,6 +117,87 @@ create trigger catalog_affiliate_revoke_guard
   after update of program_status on public.catalog_affiliate_programs
   for each row execute function public.catalog_affiliate_revoke_guard();
 
+-- Field-level verification for factual claims beyond the tool's identity.
+-- A verified claim requires a dated evidence source and a source deliberately marked public.
+alter table public.catalog_tool_features
+  add column if not exists verification_status text not null default 'needs_review'
+    check (verification_status in ('unverified','needs_review','verified','disputed','stale')),
+  add column if not exists checked_at date,
+  add constraint catalog_tool_features_verified_requires_evidence
+    check (verification_status <> 'verified' or (source_id is not null and checked_at is not null));
+
+alter table public.catalog_tool_relations
+  add column if not exists verification_status text not null default 'needs_review'
+    check (verification_status in ('unverified','needs_review','verified','disputed','stale')),
+  add column if not exists checked_at date,
+  add constraint catalog_tool_relations_verified_requires_evidence
+    check (verification_status <> 'verified' or (source_id is not null and checked_at is not null));
+
+alter table public.catalog_integrations
+  add column if not exists verification_status text not null default 'needs_review'
+    check (verification_status in ('unverified','needs_review','verified','disputed','stale')),
+  add column if not exists checked_at date,
+  add constraint catalog_integrations_verified_requires_evidence
+    check (verification_status <> 'verified' or (source_id is not null and checked_at is not null));
+
+alter table public.catalog_api_info
+  add column if not exists verification_status text not null default 'needs_review'
+    check (verification_status in ('unverified','needs_review','verified','disputed','stale')),
+  add constraint catalog_api_info_verified_requires_evidence
+    check (verification_status <> 'verified' or (source_id is not null and checked_at is not null));
+
+alter table public.catalog_security_facts
+  add column if not exists verification_status text not null default 'needs_review'
+    check (verification_status in ('unverified','needs_review','verified','disputed','stale'));
+
+drop policy if exists catalog_tool_features_public_read on public.catalog_tool_features;
+create policy catalog_tool_features_public_read on public.catalog_tool_features
+  for select to anon, authenticated
+  using (
+    verification_status = 'verified'
+    and exists (select 1 from public.catalog_sources s
+      where s.id = source_id and s.is_public = true)
+    and exists (select 1 from public.catalog_tools t
+      where t.id = tool_id and t.status = 'active'
+        and t.verification_status = 'verified' and t.deleted_at is null)
+  );
+
+drop policy if exists catalog_integrations_public_read on public.catalog_integrations;
+create policy catalog_integrations_public_read on public.catalog_integrations
+  for select to anon, authenticated
+  using (
+    verification_status = 'verified'
+    and exists (select 1 from public.catalog_sources s
+      where s.id = source_id and s.is_public = true)
+    and exists (select 1 from public.catalog_tools t
+      where t.id = tool_id and t.status = 'active'
+        and t.verification_status = 'verified' and t.deleted_at is null)
+  );
+
+drop policy if exists catalog_api_info_public_read on public.catalog_api_info;
+create policy catalog_api_info_public_read on public.catalog_api_info
+  for select to anon, authenticated
+  using (
+    verification_status = 'verified'
+    and exists (select 1 from public.catalog_sources s
+      where s.id = source_id and s.is_public = true)
+    and exists (select 1 from public.catalog_tools t
+      where t.id = tool_id and t.status = 'active'
+        and t.verification_status = 'verified' and t.deleted_at is null)
+  );
+
+drop policy if exists catalog_security_facts_public_read on public.catalog_security_facts;
+create policy catalog_security_facts_public_read on public.catalog_security_facts
+  for select to anon, authenticated
+  using (
+    verification_status = 'verified'
+    and exists (select 1 from public.catalog_sources s
+      where s.id = source_id and s.is_public = true and s.is_official = true)
+    and exists (select 1 from public.catalog_tools t
+      where t.id = tool_id and t.status = 'active'
+        and t.verification_status = 'verified' and t.deleted_at is null)
+  );
+
 -- Keep aliases internal until a separate alias-verification/publication contract exists.
 drop policy if exists catalog_tool_aliases_public_read on public.catalog_tool_aliases;
 revoke select on public.catalog_tool_aliases from anon, authenticated;
