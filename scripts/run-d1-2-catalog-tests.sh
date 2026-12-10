@@ -49,14 +49,15 @@ run_self_test() {
       return 1
     fi
   done
-  # Regression guard: PostgreSQL must receive literal dollar quotes.
-  # A backslash before either dollar produces invalid SQL (DO \$\$).
-  if grep -Fq 'DO \\$\\$' "$0"; then
+  # Regression guard: inspect only the role-bootstrap block, not this test itself.
+  local role_bootstrap_sql
+  role_bootstrap_sql="$(sed -n '/^# Supabase role stubs/,/^for f/p' "$0")"
+  if grep -Fq 'DO \\$\\$' <<<"$role_bootstrap_sql"; then
     echo "self-test failed: role bootstrap SQL contains escaped dollar quotes" >&2
     return 1
   fi
-  if ! grep -Fq "DO \$\$ BEGIN CREATE ROLE anon NOLOGIN" "$0" ||
-     ! grep -Fq "DO \$\$ BEGIN CREATE ROLE authenticated NOLOGIN" "$0"; then
+  if ! grep -Fq "DO \$\$ BEGIN CREATE ROLE anon NOLOGIN" <<<"$role_bootstrap_sql" ||
+     ! grep -Fq "DO \$\$ BEGIN CREATE ROLE authenticated NOLOGIN" <<<"$role_bootstrap_sql"; then
     echo "self-test failed: role bootstrap SQL is missing literal PostgreSQL dollar quotes" >&2
     return 1
   fi
