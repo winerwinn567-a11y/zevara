@@ -44,6 +44,24 @@ values
   ('https://d12.example/pricing','official_pricing_page',true,current_date,true),
   ('https://internal.example/review','other',false,current_date,false);
 
+insert into public.catalog_pricing_plans
+  (tool_id,plan_name,is_free_tier,price_amount,currency,billing_period,pricing_basis,
+   price_is_public,source_id,verification_status,observed_at)
+select t.id,'D12 Verified Pro',false,49.00,'USD','monthly','per_seat',
+       true,s.id,'verified',current_date
+from public.catalog_tools t
+cross join public.catalog_sources s
+where t.slug='d12-active-verified' and s.url='https://d12.example/pricing';
+
+insert into public.catalog_pricing_plans
+  (tool_id,plan_name,is_free_tier,price_amount,currency,billing_period,pricing_basis,
+   price_is_public,source_id,verification_status,observed_at)
+select t.id,'D12 Unverified',false,99.00,'USD','monthly','per_seat',
+       true,s.id,'unverified',current_date
+from public.catalog_tools t
+cross join public.catalog_sources s
+where t.slug='d12-active-verified' and s.url='https://internal.example/review';
+
 -- 1. Active tools cannot be unverified.
 select pg_temp.expect_fail(
   $$insert into public.catalog_tools (slug,name,official_url,status,verification_status)
@@ -89,8 +107,13 @@ select pg_temp.expect_fail(
   $$select * from public.catalog_tool_aliases limit 1$$,
   'anon cannot read internal aliases'
 );
-do $$
+do $
+declare public_price_count integer;
 begin
+  select count(*) into public_price_count from public.catalog_pricing_plans;
+  if public_price_count <> 1 then
+    raise exception 'expected exactly one verified/public price, found %', public_price_count;
+  end if;
   if exists (select 1 from public.catalog_sources where is_public=false) then
     raise exception 'private source records visible to anon';
   end if;
