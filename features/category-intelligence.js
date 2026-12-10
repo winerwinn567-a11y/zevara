@@ -62,6 +62,9 @@ const RULES = [
  * the original catalog values remain untouched.
  */
 const REVIEWED_CATEGORY_OVERRIDES = Object.freeze({
+  "Spend Management & Corporate Finance": "Finance & Accounting",
+  "Learning Management & Workforce Training": "Education & Learning",
+  "Employee Experience & People Analytics": "HR & Recruiting",
   "Academic Literature Discovery & Visualization": "Data & Analytics",
   "Academic Search & Discovery": "Data & Analytics",
   "Animated Presentations": "Design & Creative",
