@@ -49,6 +49,17 @@ run_self_test() {
       return 1
     fi
   done
+  # Regression guard: PostgreSQL must receive literal dollar quotes.
+  # A backslash before either dollar produces invalid SQL (DO \$\$).
+  if grep -Fq 'DO \\$\\$' "$0"; then
+    echo "self-test failed: role bootstrap SQL contains escaped dollar quotes" >&2
+    return 1
+  fi
+  if ! grep -Fq "DO \$\$ BEGIN CREATE ROLE anon NOLOGIN" "$0" ||
+     ! grep -Fq "DO \$\$ BEGIN CREATE ROLE authenticated NOLOGIN" "$0"; then
+    echo "self-test failed: role bootstrap SQL is missing literal PostgreSQL dollar quotes" >&2
+    return 1
+  fi
   echo "D1.2 database guard self-test passed: PGDATABASE accepts only '$D1_2_ALLOWED_TEST_DATABASE'"
 }
 
