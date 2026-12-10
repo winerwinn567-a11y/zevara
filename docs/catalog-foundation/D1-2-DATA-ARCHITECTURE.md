@@ -160,7 +160,7 @@ The live `supabase_migrations.schema_migrations` table contains 10 applied versi
 - Main already contains `20261127194124_restrict_public_article_writes.sql`.
 - The PR #161 branch contains the other 9 historical migration files.
 - The SQL content is already applied in Production. These files are historical records only and must never be re-applied.
-- PR #161 remains mixed-scope. If repository history is synchronized, copy only the 9 missing historical files in a separate narrowly scoped PR, not by merging PR #161 wholesale.
+- PR #161 remains mixed-scope. The 9 missing historical files were copied in isolated PR #165 and merged to Main as repository-only history synchronization (commit `b7076b06dcd1e01d700a184621263f66f35f1ec4`); PR #161 itself remains unmerged.
 
 ## 11. D1.2 implementation artifacts
 
@@ -168,6 +168,7 @@ The following draft-only artifacts now exist on `work/d1-2-data-architecture-202
 - `supabase/drafts/20261210_catalog_foundation_v2_DRAFT.sql`: isolated copy of the 18-table base schema. Optional `pg_trgm` indexes are deferred; the schema retains built-in `tsvector` search indexing to avoid an unnecessary extension dependency in the foundation.
 - `supabase/drafts/20261210_catalog_foundation_hardening_DRAFT.sql`: hardens active-tool publication, verified-price evidence/public visibility, field-level evidence gates for features/relations/integrations/API/security claims, source exposure, category parent integrity, affiliate revocation, alias visibility, and relation visibility.
 - `supabase/drafts/20261210_catalog_foundation_hardening_DRAFT_tests.sql`: self-contained behavioral checks for those gates, including fixture rows, active/unverified rejection, verified-price evidence, category-parent integrity, affiliate revocation, private-source/alias isolation, and feature/relation publication transitions.
+- `.github/workflows/d1-2-catalog-schema-tests.yml`: isolated PostgreSQL 17 CI workflow. It is present on the D1.2 PR branch, but GitHub does not run a pull-request workflow that exists only in the PR head; add it to Main via a separate safe CI-only PR before expecting a run.
 - These files are not in `supabase/migrations/` and have not been executed.
 
 Static review notes: the tests require the PR #161 base catalog schema first, then the D1.2 hardening patch, then the test file, in that order. The tests must run on a disposable database with the same Postgres major version and required extensions. No test pass is claimed.
