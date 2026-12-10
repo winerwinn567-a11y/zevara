@@ -1,0 +1,20 @@
+name: Actions startup diagnostic probe
+
+on:
+  push:
+    branches:
+      - diagnostics/actions-startup-probe-20261211
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  startup-probe:
+    name: Verify GitHub-hosted runner admission
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Confirm runner started
+        run: |
+          echo "BENITEZH Actions startup probe"
+          echo "runner admission succeeded"
