@@ -129,7 +129,7 @@ end $$;
 
 -- 5. Public roles cannot read internal aliases or private source records.
 set role anon;
-do $
+do $$
 begin
   if exists (select 1 from public.catalog_tool_features) then
     raise exception 'unverified feature claim visible to anon';
@@ -137,8 +137,8 @@ begin
   if exists (select 1 from public.catalog_tool_relations) then
     raise exception 'unverified relation claim visible to anon';
   end if;
-end $;
-do $
+end $$;
+do $$
 begin
   begin
     perform * from public.catalog_tool_aliases limit 1;
@@ -146,8 +146,8 @@ begin
   exception when insufficient_privilege then
     raise notice 'PASS: anon cannot read internal aliases';
   end;
-end $;
-do $
+end $$;
+do $$
 declare public_price_count integer;
 begin
   select count(*) into public_price_count from public.catalog_pricing_plans;
@@ -173,7 +173,7 @@ where tool_id=(select id from public.catalog_tools where slug='d12-active-verifi
   and related_tool_id=(select id from public.catalog_tools where slug='d12-related-verified');
 
 set role anon;
-do $
+do $$
 begin
   if (select count(*) from public.catalog_tool_features) <> 1 then
     raise exception 'verified feature claim not publicly visible';
@@ -181,7 +181,7 @@ begin
   if (select count(*) from public.catalog_tool_relations) <> 1 then
     raise exception 'verified relation claim not publicly visible';
   end if;
-end $;
+end $$;
 reset role;
 
 select 'D1.2 HARDENING TESTS COMPLETE' as result;
