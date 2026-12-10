@@ -114,7 +114,7 @@ The SQL draft contains 18 catalog tables and useful constraints/RLS foundations.
 - [x] Initial RLS/security contract defined.
 - [x] Critical defects in PR #161 draft identified.
 - [x] Migration/rollback path specified without touching Production.
-- [ ] Revised SQL schema and executable tests created on an isolated branch.
+- [x] Draft SQL hardening patch and self-contained behavioral test file created on isolated branch: `supabase/drafts/20261210_catalog_foundation_hardening_DRAFT.sql` and `_tests.sql`.
 - [ ] Tests run successfully on a disposable/preview Postgres database.
 - [x] Read-only Supabase production inventory captured: project active/healthy on Postgres 17.11; 2 public tables; 10 recorded migrations; 379 article rows; 0 price quote rows; no catalog tables present. No write operation performed.
 - [x] Existing public RLS policies inspected; current article table has two permissive SELECT policies for anon/authenticated and a legacy service-role policy that triggers performance linter warnings. Existing quote policies are owner-scoped using (select auth.uid()).
@@ -151,6 +151,15 @@ Read-only inspection of `pg_policies` found:
 
 The Supabase linter also reports a duplicate category index on `articles`. These are existing observations, not D1.2 fixes; article rows and policies were not changed.
 
-## 10. Current result
+## 10. D1.2 implementation artifacts
 
-This document completes the architecture/design portion of D1.2. D1.2 is still in progress because revised SQL and real database tests are required. No claim of schema implementation, database migration, or Production readiness is made.
+The following draft-only artifacts now exist on `work/d1-2-data-architecture-20261210`:
+- `supabase/drafts/20261210_catalog_foundation_hardening_DRAFT.sql`: hardens active-tool publication, verified-price evidence/public visibility, source exposure, category parent integrity, affiliate revocation, alias visibility, and relation visibility.
+- `supabase/drafts/20261210_catalog_foundation_hardening_DRAFT_tests.sql`: self-contained behavioral checks for those gates, including fixture rows and anon visibility checks.
+- These files are not in `supabase/migrations/` and have not been executed.
+
+Static review notes: the tests require the PR #161 base catalog schema first, then the D1.2 hardening patch, then the test file, in that order. The tests must run on a disposable database with the same Postgres major version and required extensions. No test pass is claimed.
+
+## 11. Current result
+
+The architecture, live database inventory, hardening proposal, and executable test script have been prepared. D1.2 remains in progress because SQL syntax/behavior, RLS behavior, and constraints have not been executed on a disposable Postgres database, and the complete 10-version production migration history still needs a file-by-file reconciliation. No claim of schema implementation, database migration, or Production readiness is made.
