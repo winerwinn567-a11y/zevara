@@ -138,10 +138,15 @@ begin
     raise exception 'unverified relation claim visible to anon';
   end if;
 end $;
-select pg_temp.expect_fail(
-  $$select * from public.catalog_tool_aliases limit 1$$,
-  'anon cannot read internal aliases'
-);
+do $
+begin
+  begin
+    perform * from public.catalog_tool_aliases limit 1;
+    raise exception 'UNEXPECTED PASS: anon can read internal aliases';
+  exception when insufficient_privilege then
+    raise notice 'PASS: anon cannot read internal aliases';
+  end;
+end $;
 do $
 declare public_price_count integer;
 begin
