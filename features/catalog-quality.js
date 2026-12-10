@@ -13,12 +13,12 @@ function isDate(value) {
   return parsed.getUTCFullYear()===year&&parsed.getUTCMonth()===month-1&&parsed.getUTCDate()===day;
 }
 function normalizeProductName(value) {
-  return String(value || "").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase()
-    .replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim().replace(/\\s+/g," ");
+  return String(value || "").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase()
+    .replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");
 }
 function canonicalOfficialDomain(value) {
   if (!isHttpsUrl(value)) return "";
-  try { return new URL(value).hostname.toLowerCase().replace(/^www\\./,"").replace(/\\.$/,""); }
+  try { return new URL(value).hostname.toLowerCase().replace(/^www\./,"").replace(/\.$/,""); }
   catch (_) { return ""; }
 }
 function auditCatalogQuality(catalog) {
