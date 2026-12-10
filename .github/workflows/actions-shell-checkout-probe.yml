@@ -1,0 +1,30 @@
+name: Shell-only checkout diagnostic
+
+on:
+  push:
+    branches:
+      - diagnostics/actions-startup-probe-20261211
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  shell-checkout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Fetch this ref without external actions
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          auth="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
+          git -c http.extraheader="AUTHORIZATION: basic $auth" clone --no-checkout --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" source
+          git -C source fetch --depth=1 origin "$GITHUB_REF"
+          git -C source checkout --detach FETCH_HEAD
+          cd source
+          echo "Node runtime:"
+          node --version
+          echo "Git runtime:"
+          git --version
