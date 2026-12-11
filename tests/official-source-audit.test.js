@@ -30,7 +30,8 @@ test("rejects unsafe, non-HTTPS and off-domain catalog candidates", () => {
     featuresUrl: "javascript:alert(1)"
   });
   assert.equal(targets.homepage.url, "https://vendor.example/");
-  assert.equal(targets.pricing.length, 0);
+  assert.equal(targets.pricing.length, 1);
+  assert.equal(targets.pricing[0].trust, "catalog_candidate_domain_review_required");
   assert.equal(targets.rejectedCandidates.length, 2);
 });
 
