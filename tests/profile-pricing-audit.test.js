@@ -145,3 +145,18 @@ test("audits all 59 existing profiles without mutating any batch", () => {
   assert.equal(report.errors.length, 0, JSON.stringify(report.errors.slice(0, 20), null, 2));
   assert.equal(JSON.stringify(batches), before);
 });
+
+test("CLI audits the real pricing batches and emits machine-readable JSON", () => {
+  const { spawnSync } = require("node:child_process");
+  const root = pathLib.join(__dirname, "..");
+  const result = spawnSync(process.execPath, [
+    pathLib.join(root, "scripts/audit-profile-pricing.js"),
+    "--today=2026-12-12"
+  ], { encoding: "utf8" });
+  assert.equal(result.status, 0, result.stderr || result.stdout);
+  const report = JSON.parse(result.stdout);
+  assert.equal(report.metrics.profileCount, 59);
+  assert.equal(report.metrics.planCount, 225);
+  assert.equal(report.metrics.availablePlansWithoutPrice, 25);
+  assert.equal(report.errors.length, 0);
+});
