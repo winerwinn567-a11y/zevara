@@ -189,7 +189,11 @@ test("audits all 59 existing profiles without mutating any batch", () => {
   assert.equal(report.metrics.planCount, 225);
   assert.equal(report.metrics.availablePlans, 192);
   assert.equal(report.metrics.customQuotePlans, 33);
-  assert.equal(report.metrics.availablePlansWithoutPrice, 26);
+  assert.equal(report.metrics.availablePlansWithoutPrice, 7);
+  assert.equal(report.metrics.formulaPricedPlans, 12);
+  assert.equal(report.metrics.priceOptionCount, 21);
+  assert.equal(report.metrics.limitRecords, 30);
+  assert.equal(report.metrics.regionalPricingRecords, 1);
   assert.equal(report.errors.length, 0, JSON.stringify(report.errors.slice(0, 20), null, 2));
   assert.equal(JSON.stringify(batches), before);
 });
