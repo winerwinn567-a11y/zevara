@@ -198,6 +198,31 @@ test("audits all 59 existing profiles without mutating any batch", () => {
   assert.equal(JSON.stringify(batches), before);
 });
 
+test("reports full catalog pricing-profile coverage and missing IDs without inventing prices", () => {
+  const batches = [
+    { file: "one.json", data: { records: [{ catalogId: 1, profile: { reviewState: "in_progress", evidence: [], pricing: {} } }] } }
+  ];
+  const catalog = [{ id: 1, name: "A" }, { id: 2, name: "B" }, { id: 3, name: "C" }];
+  const report = auditProfilePricing({ batches, catalog, today: "2026-12-12" });
+  assert.equal(report.catalogCoverage.catalogCount, 3);
+  assert.equal(report.catalogCoverage.profilesMatchedToCatalog, 1);
+  assert.equal(report.catalogCoverage.catalogIdsWithoutProfile, 2);
+  assert.deepEqual(report.catalogCoverage.missingProfileCatalogIds, [2, 3]);
+  assert.equal(report.catalogCoverage.coveragePercent, 33.33);
+  assert.ok(report.warnings.some(issue => issue.code === "catalog-pricing-profile-missing"));
+  assert.equal(report.errors.length, 0);
+});
+
+test("flags duplicate catalog IDs and duplicate profile mappings", () => {
+  const batches = [{ file: "one.json", data: { records: [
+    { catalogId: 1, profile: { reviewState: "in_progress", evidence: [], pricing: {} } },
+    { catalogId: 1, profile: { reviewState: "in_progress", evidence: [], pricing: {} } }
+  ] } }];
+  const report = auditProfilePricing({ batches, catalog: [{ id: 1 }, { id: 1 }], today: "2026-12-12" });
+  assert.ok(report.errors.some(issue => issue.code === "duplicate-catalog-id"));
+  assert.ok(report.errors.some(issue => issue.code === "duplicate-profile-catalog-id"));
+});
+
 test("CLI audits the real pricing batches and emits machine-readable JSON", () => {
   const { spawnSync } = require("node:child_process");
   const root = pathLib.join(__dirname, "..");
