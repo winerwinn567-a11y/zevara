@@ -55,11 +55,11 @@ test("attaches existing profile evidence without treating catalog URLs as eviden
     catalog: [{ id: 1, name: "Vendor", officialWebsiteUrl: "https://vendor.example", pricingUrl: "https://vendor.example/pricing" }],
     batches: [{ file: "pilot.json", data: { records: [{ catalogId: 1, profile: {
       reviewState: "in_progress",
-      evidence: [{ id: "official-price", url: "https://vendor.example/pricing", sourceType: "official_pricing_page", checkedAt: "2026-12-12" }]
+      evidence: [{ id: "official-price", url: "https://vendor.example/pricing", sourceType: "official_pricing_page", checkedAt: "2026-12-12", evidenceLevel: "primary" }]
     } }] } }]
   });
   assert.equal(queue.items[0].profileStatus, "in_progress");
-  assert.deepEqual(queue.items[0].verifiedEvidenceUrls, ["https://vendor.example/pricing"]);
+  assert.deepEqual(queue.items[0].primaryEvidenceUrls, ["https://vendor.example/pricing"]);
   assert.equal(queue.items[0].pricingCandidateStatus, "candidate_only_not_verified");
   assert.equal(queue.items[0].candidateIsEvidence, false);
 });
