@@ -1,0 +1,177 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const pathLib = require("node:path");
+const { auditProfilePricing } = require("../features/profile-pricing-audit.js");
+const { validateAgainstSchema } = require("../scripts/validate-catalog-profiles.js");
+
+function fixture(overrides = {}) {
+  const profile = {
+    reviewState: "in_progress",
+    evidence: [
+      { id: "price-source", url: "https://vendor.example/pricing", sourceType: "official_pricing_page", checkedAt: "2026-12-05", evidenceLevel: "primary", supports: ["Starter plan price"] },
+      { id: "trial-source", url: "https://vendor.example/trial", sourceType: "official_pricing_page", checkedAt: "2026-12-05", evidenceLevel: "primary", supports: ["14-day trial"] },
+      { id: "us-price-source", url: "https://vendor.example/us/pricing", sourceType: "official_pricing_page", checkedAt: "2026-12-05", evidenceLevel: "primary", supports: ["US regional price"] },
+      { id: "product-source", url: "https://vendor.example/product", sourceType: "official_product_page", checkedAt: "2026-12-05", evidenceLevel: "primary", supports: ["Product capabilities"] }
+    ],
+    pricing: {
+      status: "current",
+      pricingPageUrl: "https://vendor.example/pricing",
+      checkedAt: "2026-12-05",
+      freePlan: "yes",
+      freePlanEvidenceRefs: ["price-source"],
+      freeTrial: "yes",
+      freeTrialEvidenceRefs: ["trial-source"],
+      trialDetails: { durationDays: 14, creditCardRequired: "no", trialType: "full_featured", evidenceRefs: ["trial-source"] },
+      plans: [{ name: "Starter", status: "available", price: 10, currency: "USD", billingInterval: "monthly", evidenceRefs: ["price-source"] }],
+      limits: [{ metric: "seats", planName: "Free", value: 2, unit: "users", period: null, appliesTo: "free_plan", status: "available", evidenceRefs: ["price-source"] }],
+      regionalPricing: [{
+        region: "United States", countryCode: "US", currency: "USD", status: "current",
+        pricingPageUrl: "https://vendor.example/us/pricing", checkedAt: "2026-12-05",
+        startingPrice: 10, billingInterval: "monthly", evidenceRefs: ["us-price-source"]
+      }]
+    }
+  };
+  return [{ file: "fixture.json", data: { records: [{ catalogId: 1, name: "Vendor", profile: { ...profile, ...overrides, pricing: { ...profile.pricing, ...(overrides.pricing || {}) } } }] } }];
+}
+
+test("accepts a fully evidenced plan, trial, limit, and regional price", () => {
+  const report = auditProfilePricing({ batches: fixture(), today: "2026-12-12" });
+  assert.equal(report.errors.length, 0, JSON.stringify(report.errors, null, 2));
+  assert.equal(report.metrics.planCount, 1);
+  assert.equal(report.metrics.trialDetailsProfiles, 1);
+  assert.equal(report.metrics.limitRecords, 1);
+  assert.equal(report.metrics.regionalPricingRecords, 1);
+});
+
+
+test("flags plans whose references do not include an official pricing page", () => {
+  const batches = fixture({ pricing: { plans: [{ name: "Starter", status: "available", price: 10, currency: "USD", billingInterval: "monthly", evidenceRefs: ["product-source"] }] } });
+  const report = auditProfilePricing({ batches, today: "2026-12-12" });
+  assert.ok(report.warnings.some(issue => issue.code === "plan-without-pricing-page-evidence"));
+});
+
+test("flags available plans with missing numeric prices without inventing a value", () => {
+  const batches = fixture({ pricing: { plans: [{ name: "Enterprise", status: "available", price: null, currency: "USD", billingInterval: "custom", evidenceRefs: ["price-source"] }] } });
+  const before = JSON.stringify(batches);
+  const report = auditProfilePricing({ batches, today: "2026-12-12" });
+  assert.ok(report.warnings.some(issue => issue.code === "available-plan-price-missing"));
+  assert.equal(JSON.stringify(batches), before);
+});
+
+test("requires plan currency and billing interval when a numeric price is supplied", () => {
+  const batches = fixture({ pricing: { plans: [{ name: "Starter", status: "available", price: 10, evidenceRefs: ["price-source"] }] } });
+  const report = auditProfilePricing({ batches, today: "2026-12-12" });
+  assert.ok(report.errors.some(issue => issue.code === "priced-plan-missing-currency"));
+  assert.ok(report.errors.some(issue => issue.code === "priced-plan-missing-billing-interval"));
+});
+
+
+test("allows a zero-cost plan without a recurring billing interval", () => {
+  const batches = fixture({ pricing: { plans: [{ name: "Free", status: "available", price: 0, currency: "USD", billingInterval: "unknown", evidenceRefs: ["price-source"] }] } });
+  const report = auditProfilePricing({ batches, today: "2026-12-12" });
+  assert.ok(!report.errors.some(issue => issue.code === "priced-plan-missing-billing-interval"));
+});
+
+test("flags free-plan and free-trial claims without field-level evidence", () => {
+  const batches = fixture({ pricing: { freePlanEvidenceRefs: [], freeTrialEvidenceRefs: [] } });
+  const report = auditProfilePricing({ batches, today: "2026-12-12" });
+  assert.ok(report.warnings.some(issue => issue.code === "free-plan-evidence-missing"));
+  assert.ok(report.warnings.some(issue => issue.code === "free-trial-evidence-missing"));
+});
+
+test("does not demand evidence for an unknown trial state", () => {
+  const batches = fixture({ pricing: { freeTrial: "unknown", freeTrialEvidenceRefs: [] } });
+  const report = auditProfilePricing({ batches, today: "2026-12-12" });
+  assert.ok(!report.warnings.some(issue => issue.code === "free-trial-evidence-missing"));
+});
+
+test("requires a trial duration to be supported by trial evidence", () => {
+  const batches = fixture({ pricing: { freeTrial: "yes", freeTrialEvidenceRefs: ["trial-source"], trialDetails: null } });
+  const report = auditProfilePricing({ batches, today: "2026-12-12" });
+  assert.ok(report.warnings.some(issue => issue.code === "trial-duration-unknown"));
+});
+
+test("flags limited free plans without structured free-plan limits", () => {
+  const batches = fixture({ pricing: { freePlan: "limited", limits: [] } });
+  const report = auditProfilePricing({ batches, today: "2026-12-12" });
+  assert.ok(report.warnings.some(issue => issue.code === "limited-free-plan-without-limits"));
+});
+
+test("rejects regional prices without a matching dated official pricing source", () => {
+  const batches = fixture({ pricing: { regionalPricing: [{
+    region: "United Kingdom", countryCode: "GB", currency: "GBP", status: "current",
+    pricingPageUrl: "https://vendor.example/uk/pricing", checkedAt: "2026-12-05",
+    startingPrice: 12, billingInterval: "monthly", evidenceRefs: ["price-source"]
+  }] } });
+  const report = auditProfilePricing({ batches, today: "2026-12-12" });
+  assert.ok(report.errors.some(issue => issue.code === "regional-price-without-matching-evidence"));
+});
+
+test("requires unique country-region records and resolved limit evidence", () => {
+  const batches = fixture({ pricing: {
+    limits: [{ metric: "seats", appliesTo: "free_plan", status: "available", evidenceRefs: ["missing"] }],
+    regionalPricing: [
+      { region: "United States", countryCode: "US", currency: "USD", status: "unknown", pricingPageUrl: "https://vendor.example/us", checkedAt: "2026-12-05", evidenceRefs: ["price-source"] },
+      { region: "United States", countryCode: "US", currency: "USD", status: "unknown", pricingPageUrl: "https://vendor.example/us-2", checkedAt: "2026-12-05", evidenceRefs: ["price-source"] }
+    ]
+  } });
+  const report = auditProfilePricing({ batches, today: "2026-12-12" });
+  assert.ok(report.errors.some(issue => issue.code === "unresolved-pricing-evidence-reference"));
+  assert.ok(report.errors.some(issue => issue.code === "duplicate-regional-price"));
+});
+
+test("schema accepts D1.6 pricing structures and rejects invalid country codes", () => {
+  const root = pathLib.join(__dirname, "..");
+  const schema = JSON.parse(fs.readFileSync(pathLib.join(root, "schemas/catalog-profile.schema.json"), "utf8"));
+  const pricingSchema = schema.properties.profile.properties.pricing;
+  const valid = {
+    status: "current",
+    pricingPageUrl: "https://vendor.example/pricing",
+    checkedAt: "2026-12-05",
+    freePlan: "yes",
+    freePlanEvidenceRefs: ["price-source"],
+    freeTrial: "yes",
+    freeTrialEvidenceRefs: ["trial-source"],
+    trialDetails: { durationDays: 14, creditCardRequired: "no", trialType: "full_featured", evidenceRefs: ["trial-source"] },
+    plans: [{ name: "Starter", status: "available", price: 10, currency: "USD", billingInterval: "monthly", evidenceRefs: ["price-source"] }],
+    limits: [{ metric: "seats", appliesTo: "free_plan", status: "available", evidenceRefs: ["price-source"] }],
+    regionalPricing: [{ region: "United States", countryCode: "US", currency: "USD", status: "current", pricingPageUrl: "https://vendor.example/us", checkedAt: "2026-12-05", evidenceRefs: ["us-price-source"] }]
+  };
+  assert.deepEqual(validateAgainstSchema(valid, pricingSchema, schema, "pricing"), []);
+  valid.regionalPricing[0].countryCode = "USA";
+  assert.ok(validateAgainstSchema(valid, pricingSchema, schema, "pricing").some(error => error.includes("countryCode")));
+});
+
+test("audits all 59 existing profiles without mutating any batch", () => {
+  const root = pathLib.join(__dirname, "..");
+  const dir = pathLib.join(root, "reports/enrichment-batches");
+  const batches = fs.readdirSync(dir).filter(file => file.endsWith(".json")).sort().map(file => ({
+    file, data: JSON.parse(fs.readFileSync(pathLib.join(dir, file), "utf8"))
+  }));
+  const before = JSON.stringify(batches);
+  const report = auditProfilePricing({ batches, today: "2026-12-12" });
+  assert.equal(report.metrics.profileCount, 59);
+  assert.equal(report.metrics.planCount, 225);
+  assert.equal(report.metrics.availablePlans, 192);
+  assert.equal(report.metrics.customQuotePlans, 33);
+  assert.equal(report.metrics.availablePlansWithoutPrice, 26);
+  assert.equal(report.errors.length, 0, JSON.stringify(report.errors.slice(0, 20), null, 2));
+  assert.equal(JSON.stringify(batches), before);
+});
+
+test("CLI audits the real pricing batches and emits machine-readable JSON", () => {
+  const { spawnSync } = require("node:child_process");
+  const root = pathLib.join(__dirname, "..");
+  const result = spawnSync(process.execPath, [
+    pathLib.join(root, "scripts/audit-profile-pricing.js"),
+    "--today=2026-12-12"
+  ], { encoding: "utf8" });
+  assert.equal(result.status, 0, result.stderr || result.stdout);
+  const report = JSON.parse(result.stdout);
+  assert.equal(report.metrics.profileCount, 59);
+  assert.equal(report.metrics.planCount, 225);
+  assert.equal(report.metrics.availablePlansWithoutPrice, 26);
+  assert.equal(report.errors.length, 0);
+});

@@ -296,6 +296,81 @@
               "items": {
                 "$ref": "#/$defs/plan"
               }
+            },
+            "freePlanEvidenceRefs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "freeTrialEvidenceRefs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "trialDetails": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "evidenceRefs"
+              ],
+              "properties": {
+                "durationDays": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 1,
+                  "maximum": 365
+                },
+                "creditCardRequired": {
+                  "enum": [
+                    "yes",
+                    "no",
+                    "unknown"
+                  ]
+                },
+                "trialType": {
+                  "enum": [
+                    "full_featured",
+                    "limited",
+                    "demo_only",
+                    "contact_sales",
+                    "unknown"
+                  ]
+                },
+                "notes": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "evidenceRefs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                }
+              }
+            },
+            "limits": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/pricingLimit"
+              }
+            },
+            "regionalPricing": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/regionalPricing"
+              }
             }
           }
         },
@@ -823,6 +898,158 @@
             "string",
             "null"
           ]
+        }
+      }
+    },
+    "pricingLimit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metric",
+        "appliesTo",
+        "status",
+        "evidenceRefs"
+      ],
+      "properties": {
+        "metric": {
+          "type": "string",
+          "minLength": 1
+        },
+        "planName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "value": {
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "period": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "appliesTo": {
+          "enum": [
+            "free_plan",
+            "free_trial",
+            "plan",
+            "all"
+          ]
+        },
+        "status": {
+          "enum": [
+            "available",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "regionalPricing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "region",
+        "countryCode",
+        "currency",
+        "status",
+        "pricingPageUrl",
+        "checkedAt",
+        "evidenceRefs"
+      ],
+      "properties": {
+        "region": {
+          "type": "string",
+          "minLength": 1
+        },
+        "countryCode": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "status": {
+          "enum": [
+            "current",
+            "requires_confirmation",
+            "not_public",
+            "unknown"
+          ]
+        },
+        "pricingPageUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "checkedAt": {
+          "type": "string",
+          "format": "date"
+        },
+        "startingPrice": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "billingInterval": {
+          "enum": [
+            "monthly",
+            "annually",
+            "quarterly",
+            "one_time",
+            "usage_based",
+            "custom",
+            "unknown"
+          ]
+        },
+        "billingUnit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "minimumSeats": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "plans": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/plan"
+          }
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
         }
       }
     }
