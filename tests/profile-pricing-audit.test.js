@@ -232,8 +232,12 @@ test("CLI audits the real pricing batches and emits machine-readable JSON", () =
   ], { encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr || result.stdout);
   const report = JSON.parse(result.stdout);
-  assert.equal(report.metrics.profileCount, 59);
-  assert.equal(report.metrics.planCount, 225);
+  assert.equal(report.metrics.profileCount, 66);
+  assert.equal(report.metrics.planCount, 247);
+  assert.equal(report.catalogCoverage.catalogCount, 1250);
+  assert.equal(report.catalogCoverage.profilesMatchedToCatalog, 66);
+  assert.equal(report.catalogCoverage.catalogIdsWithoutProfile, 1184);
+  assert.equal(report.catalogCoverage.coveragePercent, 5.28);
   assert.equal(report.metrics.availablePlansWithoutPrice, 7);
   assert.equal(report.errors.length, 0);
 });
