@@ -54,7 +54,7 @@ function buildCatalogSourceDiscoveryQueue({ catalog, batches } = {}) {
       ? safeHttpsUrl(rawPricingUrl)
       : null;
     const evidence = profile && Array.isArray(profile.evidence) ? profile.evidence : [];
-    const verifiedEvidenceUrls = [...new Set(evidence
+    const primaryEvidenceUrls = [...new Set(evidence
       .filter(source => source && source.evidenceLevel === "primary" && safeHttpsUrl(source.url))
       .map(source => safeHttpsUrl(source.url)))].sort();
 
@@ -69,8 +69,8 @@ function buildCatalogSourceDiscoveryQueue({ catalog, batches } = {}) {
       candidateIsEvidence: false,
       profileStatus: profile && profile.reviewState || (match ? "profile_missing_review_state" : "not_started"),
       sourceBatch: match && match.file || null,
-      verifiedEvidenceUrls,
-      evidenceUrlCount: verifiedEvidenceUrls.length,
+      primaryEvidenceUrls,
+      evidenceUrlCount: primaryEvidenceUrls.length,
       nextAction: pricingCandidateUrl
         ? "fetch_candidate_then_review_page_identity_and_extract_claims"
         : "discover_vendor_owned_pricing_or_product_documentation"
