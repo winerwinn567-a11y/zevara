@@ -14,7 +14,8 @@ function runCli() {
     file,
     data: JSON.parse(fs.readFileSync(path.join(batchDir, file), "utf8"))
   }));
-  const report = auditProfileEvidence({ catalog, batches, today });
+  const requireCatalogCoverage = process.argv.includes("--require-catalog-coverage");
+  const report = auditProfileEvidence({ catalog, batches, today, requireCatalogCoverage });
   console.log(JSON.stringify(report, null, 2));
   if (report.errors.length) process.exitCode = 1;
 }
