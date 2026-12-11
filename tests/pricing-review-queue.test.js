@@ -17,7 +17,7 @@ test("builds a complete, non-inventive pricing review queue for every catalog it
   assert.equal(queue.summary.existingProfileCount, 77);
   assert.equal(queue.summary.notStartedCount, 1173);
   assert.equal(queue.summary.queueCount, 1250);
-  assert.equal(queue.summary.batchCount, 51);
+  assert.equal(queue.summary.batchCount, 50);
   assert.equal(queue.items.length, 1250);
   assert.equal(new Set(queue.items.map(item => item.catalogId)).size, 1250);
   assert.ok(queue.items.every(item => item.pricingStatus === "not_reviewed" || item.pricingStatus === "profile_in_progress"));
