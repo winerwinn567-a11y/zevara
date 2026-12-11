@@ -3,6 +3,23 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { buildCatalogSourceDiscoveryQueue } = require("../features/catalog-source-discovery.js");
 
+test("covers the complete live catalog and every existing enrichment batch", () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const root = path.join(__dirname, "..");
+  const catalog = JSON.parse(fs.readFileSync(path.join(root, "features/catalog.json"), "utf8"));
+  const dir = path.join(root, "reports/enrichment-batches");
+  const batches = fs.readdirSync(dir).filter(name => name.endsWith(".json")).sort().map(file => ({
+    file, data: JSON.parse(fs.readFileSync(path.join(dir, file), "utf8"))
+  }));
+  const queue = buildCatalogSourceDiscoveryQueue({ catalog, batches });
+  assert.equal(queue.summary.catalogCount, catalog.length);
+  assert.equal(queue.items.length, catalog.length);
+  assert.equal(new Set(queue.items.map(item => item.catalogId)).size, catalog.length);
+  assert.equal(queue.summary.candidateUrlsAreEvidence, false);
+  assert.ok(queue.items.every(item => item.candidateIsEvidence === false));
+});
+
 test("creates one safe official-source research record for every catalog item", () => {
   const queue = buildCatalogSourceDiscoveryQueue({
     catalog: [
