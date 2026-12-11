@@ -16,7 +16,8 @@ Represent software pricing as plan-level, time-bound, region-aware evidence. Dis
 - PR #174 added a first source-backed enrichment pass to selected profiles and structured price options, pricing formulas and usage limits.
 - The current automated pricing test asserts 73 profiles and 272 plan records: 237 available and 35 custom-quote plans.
 - The same test asserts 7 available plans without a numeric current price or explicit formula, 16 formula-priced plans, 21 price options, 41 structured limit records, and 1 regional pricing record.
-- The global source-discovery CI run now covers all 1,250 catalog IDs: 1,250 have HTTPS official homepages, 46 have same-domain pricing URL candidates, 1,204 need pricing-source discovery, and 73 draft profiles have primary evidence references. Candidate URLs and draft evidence references are not independently re-verified.
+- The global source-discovery CI run covers all 1,250 catalog IDs: 1,250 have HTTPS official homepages, 46 have same-domain pricing URL candidates, 1,204 have no pricing URL candidate, and 73 draft profiles have primary evidence references (not necessarily pricing-page evidence).
+- The full pricing-gap CI report assigns every ID a disposition: 1,177 `needs_source_discovery`, 48 `in_progress_needs_independent_review`, and 25 `requires_confirmation`. It found draft pricing-model values for 73 tools, free-plan values for 71, free-trial values for 34, starting prices for 64, plan records for 73, official pricing-page evidence references for 72, trial details for 8, structured limits for 15, and regional pricing records for 1. These are draft-presence counts, not independent verification or publishability.
 - The audit test asserts zero structural errors for those 73 draft profiles. This does not mean all pricing claims were independently verified or that all warnings/review work are resolved.
 
 ## Important correction to earlier baseline notes
