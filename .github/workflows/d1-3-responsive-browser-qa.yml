@@ -1,0 +1,43 @@
+name: D1.3 desktop and mobile preview QA
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches:
+      - 'work/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  responsive-browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Fetch repository ref without external actions
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          auth="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
+          git -c http.extraheader="AUTHORIZATION: basic $auth" clone --no-checkout --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" source
+          git -C source config http.https://github.com/.extraheader "AUTHORIZATION: basic $auth"
+          git -C source fetch --depth=1 origin "$GITHUB_REF"
+          git -C source config --unset-all http.https://github.com/.extraheader
+          git -C source checkout --detach FETCH_HEAD
+      - name: Install Chromium test runtime
+        working-directory: source
+        run: |
+          set -euo pipefail
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Verify desktop and mobile preview
+        working-directory: source
+        env:
+          BENITEZH_PREVIEW_URL: https://benitezh-git-work-d1-3-identity-taxonomy-20261211-winerwinn.vercel.app
+        run: |
+          set -euo pipefail
+          node --version
+          node scripts/qa-d1-3-visual.cjs
