@@ -13,7 +13,8 @@ function runCli() {
     file,
     data: JSON.parse(fs.readFileSync(path.join(batchDir, file), "utf8"))
   }));
-  const report = auditProfilePricing({ batches, today });
+  const catalog = JSON.parse(fs.readFileSync(path.join(root, "features/catalog.json"), "utf8"));
+  const report = auditProfilePricing({ batches, catalog, today });
   console.log(JSON.stringify(report, null, 2));
   if (report.errors.length) process.exitCode = 1;
 }
