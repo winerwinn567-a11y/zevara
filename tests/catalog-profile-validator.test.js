@@ -1,0 +1,73 @@
+"use strict";
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const {
+  validateAgainstSchema,
+  auditEnrichmentBatches
+} = require("../scripts/validate-catalog-profiles.js");
+
+const root = path.join(__dirname, "..");
+const schema = JSON.parse(fs.readFileSync(path.join(root, "schemas/catalog-profile.schema.json"), "utf8"));
+const catalog = JSON.parse(fs.readFileSync(path.join(root, "features/catalog.json"), "utf8"));
+const batchDir = path.join(root, "reports/enrichment-batches");
+const batchFiles = fs.readdirSync(batchDir).filter(name => name.endsWith(".json")).sort();
+const batches = batchFiles.map(name => ({
+  file: name,
+  data: JSON.parse(fs.readFileSync(path.join(batchDir, name), "utf8"))
+}));
+
+test("all 59 enrichment profiles conform to the complete additive profile schema", () => {
+  const report = auditEnrichmentBatches({ catalog, batches, schema });
+  assert.equal(report.profileCount, 59);
+  assert.equal(report.schemaErrors.length, 0, JSON.stringify(report.schemaErrors.slice(0, 12), null, 2));
+});
+
+test("every profile maps to one existing catalog ID and no ID is enriched twice", () => {
+  const report = auditEnrichmentBatches({ catalog, batches, schema });
+  assert.equal(report.missingCatalogIds.length, 0);
+  assert.equal(report.duplicateCatalogIds.length, 0);
+  assert.equal(report.matchedCatalogIds, 59);
+});
+
+test("every evidence reference resolves to evidence inside the same profile", () => {
+  const report = auditEnrichmentBatches({ catalog, batches, schema });
+  assert.equal(report.unresolvedEvidenceRefs.length, 0,
+    JSON.stringify(report.unresolvedEvidenceRefs.slice(0, 12), null, 2));
+});
+
+test("identity disagreements are surfaced as review warnings, never silently rewritten", () => {
+  const report = auditEnrichmentBatches({ catalog, batches, schema });
+  assert.ok(report.identityWarnings.length >= 1);
+  assert.ok(report.identityWarnings.every(item => item.severity === "warning"));
+});
+
+test("schema validator rejects missing required fields, unknown profile fields and invalid evidence URLs", () => {
+  const profileSchema = schema.properties.profile;
+  const missing = validateAgainstSchema({ schemaVersion: "1.0" }, profileSchema, schema, "$.profile");
+  assert.ok(missing.some(item => item.includes("reviewState")));
+
+  const unknown = validateAgainstSchema({
+    schemaVersion: "1.0", reviewState: "in_progress", unexpectedField: true
+  }, profileSchema, schema, "$.profile");
+  assert.ok(unknown.some(item => item.includes("unexpectedField")));
+
+  const invalid = validateAgainstSchema({
+    schemaVersion: "1.0",
+    reviewState: "in_progress",
+    evidence: [{
+      id: "bad-url", url: "javascript:alert(1)", sourceType: "other",
+      checkedAt: "2026-12-05", supports: ["A claim"]
+    }]
+  }, profileSchema, schema, "$.profile");
+  assert.ok(invalid.some(item => /URI/i.test(item)), JSON.stringify(invalid, null, 2));
+});
+
+test("validation is read-only and does not promote in-progress profiles", () => {
+  const before = JSON.stringify(batches);
+  const report = auditEnrichmentBatches({ catalog, batches, schema });
+  assert.equal(JSON.stringify(batches), before);
+  assert.equal(report.reviewStates.in_progress, 59);
+});

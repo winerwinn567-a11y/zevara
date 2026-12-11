@@ -1,0 +1,830 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://benitezh.vercel.app/schemas/catalog-profile.schema.json",
+  "title": "BENITEZH Enriched Software Profile",
+  "description": "Additive, evidence-led profile extension for existing catalog records. Legacy fields remain unchanged; unknown facts must remain null or explicitly unknown.",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "reviewState"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0"
+        },
+        "reviewState": {
+          "enum": [
+            "not_started",
+            "in_progress",
+            "needs_independent_check",
+            "reviewed",
+            "outdated",
+            "discontinued"
+          ]
+        },
+        "identity": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "vendorName": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "productName": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "productUrl": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri"
+            },
+            "officialHomepageUrl": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri"
+            },
+            "lifecycleStatus": {
+              "enum": [
+                "active",
+                "beta",
+                "limited_availability",
+                "acquired",
+                "renamed",
+                "discontinued",
+                "unknown"
+              ]
+            },
+            "formerlyKnownAs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            }
+          }
+        },
+        "overview": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "shortDescription": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 320
+            },
+            "primaryJobToBeDone": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "useCases": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            },
+            "customerSegments": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "individual",
+                  "freelancer",
+                  "startup",
+                  "small_business",
+                  "mid_market",
+                  "enterprise",
+                  "nonprofit",
+                  "education",
+                  "government",
+                  "unknown"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "industries": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            }
+          }
+        },
+        "capabilities": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "features": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/feature"
+              }
+            },
+            "integrations": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/integration"
+              }
+            },
+            "platforms": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "web",
+                  "windows",
+                  "macos",
+                  "linux",
+                  "ios",
+                  "android",
+                  "browser_extension",
+                  "api",
+                  "unknown"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "deploymentModels": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "cloud_saas",
+                  "self_hosted",
+                  "on_premise",
+                  "hybrid",
+                  "open_source",
+                  "unknown"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "apiAvailability": {
+              "enum": [
+                "public_api",
+                "private_api",
+                "no_public_api",
+                "unknown"
+              ]
+            }
+          }
+        },
+        "pricing": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "pricingModel": {
+              "enum": [
+                "free",
+                "freemium",
+                "free_trial",
+                "subscription",
+                "usage_based",
+                "per_seat",
+                "per_unit",
+                "one_time",
+                "custom_quote",
+                "mixed",
+                "unknown"
+              ]
+            },
+            "freePlan": {
+              "enum": [
+                "yes",
+                "no",
+                "limited",
+                "unknown"
+              ]
+            },
+            "freeTrial": {
+              "enum": [
+                "yes",
+                "no",
+                "demo_only",
+                "contact_sales",
+                "unknown"
+              ]
+            },
+            "currency": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[A-Z]{3}$"
+            },
+            "region": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "startingPrice": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "billingInterval": {
+              "enum": [
+                "monthly",
+                "annually",
+                "quarterly",
+                "one_time",
+                "usage_based",
+                "custom",
+                "unknown"
+              ]
+            },
+            "billingUnit": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "minimumSeats": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "pricingPageUrl": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri"
+            },
+            "checkedAt": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            },
+            "status": {
+              "enum": [
+                "current",
+                "custom_quote",
+                "not_public",
+                "unknown",
+                "outdated",
+                "requires_confirmation"
+              ]
+            },
+            "plans": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/plan"
+              }
+            }
+          }
+        },
+        "trust": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "securityClaims": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/claim"
+              }
+            },
+            "complianceClaims": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/claim"
+              }
+            },
+            "dataResidency": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            },
+            "statusPageUrl": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri"
+            },
+            "documentationUrl": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri"
+            }
+          }
+        },
+        "support": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "channels": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "email",
+                  "chat",
+                  "phone",
+                  "community",
+                  "ticket",
+                  "documentation",
+                  "account_manager",
+                  "unknown"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "availability": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "supportUrl": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri"
+            }
+          }
+        },
+        "market": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "alternatives": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/alternative"
+              }
+            },
+            "ratings": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/rating"
+              }
+            }
+          }
+        },
+        "monetization": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "affiliateStatus": {
+              "enum": [
+                "not_checked",
+                "not_offered",
+                "not_applied",
+                "applied",
+                "approved",
+                "rejected",
+                "paused",
+                "terminated",
+                "unknown"
+              ]
+            },
+            "affiliateNetwork": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "approvedTrackingUrl": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri"
+            },
+            "approvalCheckedAt": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            },
+            "disclosureRequired": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "review": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "reviewedAt": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            },
+            "reviewer": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "nextReviewAt": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            },
+            "method": {
+              "enum": [
+                "official_source_review",
+                "independent_source_review",
+                "hands_on_test",
+                "vendor_confirmation",
+                "mixed",
+                "not_reviewed"
+              ]
+            },
+            "notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "feature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "evidenceRefs"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "availability": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "integration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "evidenceRefs"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "integrationType": {
+          "enum": [
+            "native",
+            "via_api",
+            "via_automation",
+            "third_party",
+            "unknown"
+          ]
+        },
+        "direction": {
+          "enum": [
+            "one_way",
+            "two_way",
+            "event_based",
+            "unknown"
+          ]
+        },
+        "documentationUrl": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "status",
+        "evidenceRefs"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "available",
+            "legacy",
+            "custom_quote",
+            "not_public",
+            "unknown"
+          ]
+        },
+        "price": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "currency": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Z]{3}$"
+        },
+        "billingInterval": {
+          "enum": [
+            "monthly",
+            "annually",
+            "quarterly",
+            "one_time",
+            "usage_based",
+            "custom",
+            "unknown"
+          ]
+        },
+        "billingUnit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "minimumQuantity": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "region": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claim",
+        "evidenceRefs"
+      ],
+      "properties": {
+        "claim": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "validUntil": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "alternative": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "productName",
+        "reason",
+        "evidenceRefs"
+      ],
+      "properties": {
+        "productName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tradeoff": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "rating": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "platform",
+        "rating",
+        "reviewCount",
+        "checkedAt",
+        "sourceUrl"
+      ],
+      "properties": {
+        "platform": {
+          "enum": [
+            "G2",
+            "Capterra",
+            "Trustpilot",
+            "GetApp",
+            "Product Hunt",
+            "Google Play",
+            "Apple App Store",
+            "other"
+          ]
+        },
+        "rating": {
+          "type": "number",
+          "minimum": 0
+        },
+        "ratingScale": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "reviewCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "checkedAt": {
+          "type": "string",
+          "format": "date"
+        },
+        "sourceUrl": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "url",
+        "sourceType",
+        "checkedAt",
+        "supports"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "sourceType": {
+          "enum": [
+            "official_product_page",
+            "official_pricing_page",
+            "official_documentation",
+            "official_security_page",
+            "official_status_page",
+            "official_integration_page",
+            "vendor_confirmation",
+            "independent_review",
+            "review_platform",
+            "hands_on_test",
+            "other"
+          ]
+        },
+        "checkedAt": {
+          "type": "string",
+          "format": "date"
+        },
+        "supports": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "evidenceLevel": {
+          "enum": [
+            "primary",
+            "independent",
+            "observed",
+            "vendor_supplied",
+            "unverified"
+          ]
+        },
+        "reviewer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}
