@@ -1,0 +1,60 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { buildCatalogSourceDiscoveryQueue } = require("../features/catalog-source-discovery.js");
+
+test("creates one safe official-source research record for every catalog item", () => {
+  const queue = buildCatalogSourceDiscoveryQueue({
+    catalog: [
+      { id: 1, name: "Vendor A", officialWebsiteUrl: "https://vendor-a.example/", pricingUrl: "https://vendor-a.example/pricing" },
+      { id: 2, name: "Vendor B", officialWebsiteUrl: "https://vendor-b.example/" }
+    ],
+    batches: []
+  });
+  assert.equal(queue.summary.catalogCount, 2);
+  assert.equal(queue.items.length, 2);
+  assert.deepEqual(queue.items.map(item => item.catalogId), [1, 2]);
+  assert.equal(queue.items[0].pricingCandidateUrl, "https://vendor-a.example/pricing");
+  assert.equal(queue.items[0].pricingCandidateStatus, "candidate_only_not_verified");
+  assert.equal(queue.items[1].pricingCandidateUrl, null);
+  assert.equal(queue.items[1].pricingCandidateStatus, "not_found");
+});
+
+test("rejects pricing URLs outside the vendor official domain and unsafe schemes", () => {
+  const queue = buildCatalogSourceDiscoveryQueue({
+    catalog: [
+      { id: 1, name: "Vendor", officialWebsiteUrl: "https://vendor.example", pricingUrl: "https://vendor.example.attacker.test/pricing" },
+      { id: 2, name: "Vendor 2", officialWebsiteUrl: "https://vendor2.example", pricingUrl: "javascript:alert(1)" }
+    ],
+    batches: []
+  });
+  assert.equal(queue.items[0].pricingCandidateUrl, null);
+  assert.equal(queue.items[0].pricingCandidateStatus, "needs_manual_source_discovery");
+  assert.equal(queue.items[1].pricingCandidateUrl, null);
+});
+
+test("attaches existing profile evidence without treating catalog URLs as evidence", () => {
+  const queue = buildCatalogSourceDiscoveryQueue({
+    catalog: [{ id: 1, name: "Vendor", officialWebsiteUrl: "https://vendor.example", pricingUrl: "https://vendor.example/pricing" }],
+    batches: [{ file: "pilot.json", data: { records: [{ catalogId: 1, profile: {
+      reviewState: "in_progress",
+      evidence: [{ id: "official-price", url: "https://vendor.example/pricing", sourceType: "official_pricing_page", checkedAt: "2026-12-12" }]
+    } }] } }]
+  });
+  assert.equal(queue.items[0].profileStatus, "in_progress");
+  assert.deepEqual(queue.items[0].verifiedEvidenceUrls, ["https://vendor.example/pricing"]);
+  assert.equal(queue.items[0].pricingCandidateStatus, "candidate_only_not_verified");
+  assert.equal(queue.items[0].candidateIsEvidence, false);
+});
+
+test("rejects duplicate catalog IDs, duplicate profile IDs, and profiles outside catalog", () => {
+  assert.throws(() => buildCatalogSourceDiscoveryQueue({ catalog: [{ id: 1 }, { id: 1 }], batches: [] }), /duplicate catalog ID/);
+  assert.throws(() => buildCatalogSourceDiscoveryQueue({
+    catalog: [{ id: 1 }],
+    batches: [{ data: { records: [{ catalogId: 1, profile: {} }, { catalogId: 1, profile: {} }] } }]
+  }), /duplicate profile/);
+  assert.throws(() => buildCatalogSourceDiscoveryQueue({
+    catalog: [{ id: 1 }],
+    batches: [{ data: { records: [{ catalogId: 2, profile: {} }] } }]
+  }), /outside catalog/);
+});
