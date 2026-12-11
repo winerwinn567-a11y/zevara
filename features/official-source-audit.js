@@ -1,0 +1,114 @@
+"use strict";
+
+function safeHttpsUrl(value) {
+  if (typeof value !== "string" || !value.trim()) return null;
+  try {
+    const url = new URL(value.trim());
+    if (url.protocol !== "https:" || url.username || url.password) return null;
+    if (url.hostname === "localhost" || url.hostname.endsWith(".localhost") || url.hostname.endsWith(".local")) return null;
+    url.hash = "";
+    return url.toString();
+  } catch {
+    return null;
+  }
+}
+
+function normalizedHost(value) {
+  try { return new URL(value).hostname.toLowerCase().replace(/^www\./, ""); }
+  catch { return ""; }
+}
+
+function isSameOfficialHost(candidate, homepage) {
+  const a = normalizedHost(candidate);
+  const b = normalizedHost(homepage);
+  return Boolean(a && b && (a === b || a.endsWith("." + b)));
+}
+
+function buildSourceTargets(item) {
+  const homepage = safeHttpsUrl(item && (item.officialWebsiteUrl || item.website));
+  const rawCandidates = [
+    ["pricing", item && (item.pricingUrl || item.pricingLink)],
+    ["features", item && (item.featuresUrl || item.featuresLink)]
+  ];
+  const pricing = [];
+  const features = [];
+  const rejectedCandidates = [];
+  for (const [kind, raw] of rawCandidates) {
+    if (!raw) continue;
+    const url = safeHttpsUrl(raw);
+    if (!url) {
+      rejectedCandidates.push({ kind, candidate: String(raw), reason: "unsafe_or_non_https" });
+      continue;
+    }
+    if (!homepage || !isSameOfficialHost(url, homepage)) {
+      if (kind === "pricing") pricing.push({ url, trust: "catalog_candidate_domain_review_required" });
+      else rejectedCandidates.push({ kind, candidate: url, reason: "official_domain_not_confirmed" });
+      continue;
+    }
+    (kind === "pricing" ? pricing : features).push({ url, trust: "catalog_candidate_same_official_host" });
+  }
+  return {
+    homepage: homepage ? { url: homepage, trust: "catalog_official_homepage_field" } : null,
+    pricing,
+    features,
+    rejectedCandidates
+  };
+}
+
+function decodeHtml(value) {
+  return String(value || "")
+    .replace(/&amp;/gi, "&").replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'").replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">").replace(/&#x2f;/gi, "/");
+}
+
+function extractPricingLinks(html, baseUrl, max = 3) {
+  const base = safeHttpsUrl(baseUrl);
+  if (!base || typeof html !== "string" || !Number.isInteger(max) || max < 1) return [];
+  const found = [];
+  const seen = new Set();
+  const anchorPattern = /<a\b([^>]*?)>([\s\S]*?)<\/a\s*>/gi;
+  let match;
+  while ((match = anchorPattern.exec(html)) !== null && found.length < max * 4) {
+    const attrs = match[1];
+    const hrefMatch = attrs.match(/\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
+    if (!hrefMatch) continue;
+    const rawHref = decodeHtml(hrefMatch[1] || hrefMatch[2] || hrefMatch[3] || "").trim();
+    const label = decodeHtml(match[2].replace(/<[^>]*>/g, " ")).toLowerCase();
+    let url;
+    try { url = safeHttpsUrl(new URL(rawHref, base).toString()); } catch { url = null; }
+    if (!url || !isSameOfficialHost(url, base)) continue;
+    const pathAndQuery = (new URL(url).pathname + " " + new URL(url).search).toLowerCase();
+    if (!/(pricing|price|plans?|billing|subscription|料金|precios|tarifs|preise)/i.test(pathAndQuery + " " + label)) continue;
+    if (seen.has(url)) continue;
+    seen.add(url);
+    found.push(url);
+    if (found.length >= max) break;
+  }
+  return found;
+}
+
+function summarizeSourceAudit(items) {
+  if (!Array.isArray(items)) throw new TypeError("items must be an array");
+  const pages = items.flatMap(item => Array.isArray(item.pages) ? item.pages : []);
+  const count = predicate => items.filter(predicate).length;
+  return {
+    schemaVersion: "1.0",
+    purpose: "Live access audit of vendor-owned source candidates. Reachability, page metadata and extracted links are not verification of pricing claims.",
+    summary: {
+      catalogCount: items.length,
+      homepageReachableCount: count(item => item.pages.some(page => page.kind === "homepage" && page.status === "http_ok_html")),
+      pricingPageReachableCount: count(item => item.pages.some(page => page.kind === "pricing" && page.status === "http_ok_html")),
+      homepageOnlyCount: count(item => item.pages.some(page => page.kind === "homepage" && page.status === "http_ok_html") && !item.pages.some(page => page.kind === "pricing" && page.status === "http_ok_html")),
+      noReachablePageCount: count(item => !item.pages.some(page => page.status === "http_ok_html")),
+      fetchErrorPageCount: pages.filter(page => page.status === "fetch_error" || page.status === "timeout" || page.status === "dns_error").length,
+      nonHtmlPageCount: pages.filter(page => page.status === "non_html").length,
+      externalRedirectCount: pages.filter(page => page.status === "redirect_external").length,
+      discoveredPricingLinkCount: items.reduce((sum, item) => sum + (item.discoveredPricingLinks || []).length, 0),
+      sourceClaimsVerified: false
+    },
+    items
+  };
+}
+
+module.exports = { safeHttpsUrl, isSameOfficialHost, buildSourceTargets, extractPricingLinks, summarizeSourceAudit };
