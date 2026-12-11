@@ -150,11 +150,24 @@ function host(value) {
 function auditEnrichmentBatches({ catalog, batches, schema }) {
   if (!Array.isArray(catalog) || !Array.isArray(batches))
     throw new TypeError("catalog and batches must be arrays");
-  const catalogById = new Map(catalog.map(record => [String(record.id), record]));
+  const catalogById = new Map();
+  const duplicateSourceCatalogIds = [];
+  for (const record of catalog) {
+    const id = String(record.id);
+    if (catalogById.has(id)) duplicateSourceCatalogIds.push(id);
+    else catalogById.set(id, record);
+  }
   const seenIds = new Set();
   const report = {
+    catalogCount: catalog.length,
+    uniqueCatalogCount: catalogById.size,
     profileCount: 0,
     matchedCatalogIds: 0,
+    coveredCatalogIds: 0,
+    missingProfileCatalogIds: [],
+    duplicateSourceCatalogIds,
+    coveragePercent: 0,
+    isCatalogComplete: false,
     schemaErrors: [],
     missingCatalogIds: [],
     duplicateCatalogIds: [],
@@ -205,6 +218,16 @@ function auditEnrichmentBatches({ catalog, batches, schema }) {
       report.unresolvedEvidenceRefs.push(...collectEvidenceReferenceErrors(profile, location));
     }
   }
+  report.coveredCatalogIds = [...seenIds].filter(id => catalogById.has(id)).length;
+  report.missingProfileCatalogIds = [...catalogById.keys()]
+    .filter(id => !seenIds.has(id))
+    .sort((a, b) => Number(a) - Number(b));
+  report.coveragePercent = report.catalogCount
+    ? Math.round((report.coveredCatalogIds / report.catalogCount) * 10000) / 100
+    : 100;
+  report.isCatalogComplete = report.missingProfileCatalogIds.length === 0 &&
+    report.duplicateSourceCatalogIds.length === 0 &&
+    report.duplicateCatalogIds.length === 0;
   return report;
 }
 
@@ -218,8 +241,11 @@ function runCli() {
   }));
   const report = auditEnrichmentBatches({ catalog, batches, schema });
   console.log(JSON.stringify(report, null, 2));
+  const requireComplete = process.argv.includes("--require-complete");
   if (report.schemaErrors.length || report.missingCatalogIds.length ||
-      report.duplicateCatalogIds.length || report.unresolvedEvidenceRefs.length) process.exitCode = 1;
+      report.duplicateCatalogIds.length || report.duplicateSourceCatalogIds.length ||
+      report.unresolvedEvidenceRefs.length ||
+      (requireComplete && !report.isCatalogComplete)) process.exitCode = 1;
 }
 
 if (require.main === module) runCli();
