@@ -161,7 +161,7 @@ test("schema accepts D1.6 pricing structures and rejects invalid country codes",
     freeTrial: "yes",
     freeTrialEvidenceRefs: ["trial-source"],
     trialDetails: { durationDays: 14, creditCardRequired: "no", trialType: "full_featured", evidenceRefs: ["trial-source"] },
-    plans: [{ name: "Starter", status: "available", price: 10, currency: "USD", billingInterval: "monthly", evidenceRefs: ["price-source"] }],
+    plans: [{ name: "Starter", status: "available", price: 10, currency: "USD", billingInterval: "monthly", priceFormula: null, priceNotes: null, priceOptions: [{ price: 10, currency: "USD", billingInterval: "monthly", status: "current", checkedAt: "2026-12-05", evidenceRefs: ["price-source"] }], evidenceRefs: ["price-source"] }],
     limits: [{ metric: "seats", appliesTo: "free_plan", status: "available", evidenceRefs: ["price-source"] }],
     regionalPricing: [{ region: "United States", countryCode: "US", currency: "USD", status: "current", pricingPageUrl: "https://vendor.example/us", checkedAt: "2026-12-05", evidenceRefs: ["us-price-source"] }]
   };
