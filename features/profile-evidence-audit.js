@@ -77,6 +77,7 @@ function auditProfileEvidence({ catalog, batches, today, pricingFreshnessDays = 
   const seenCatalogIds = new Set();
   const metrics = {
     profileCount: 0,
+    profilesWithEvidence: 0,
     evidenceCount: 0,
     evidenceReferenceCount: 0,
     currentPricingProfiles: 0,
@@ -119,6 +120,7 @@ function auditProfileEvidence({ catalog, batches, today, pricingFreshnessDays = 
       if (state === "verified") metrics.verifiedProfiles++;
       const evidence = Array.isArray(profile.evidence) ? profile.evidence : [];
       metrics.evidenceCount += evidence.length;
+      if (evidence.length) metrics.profilesWithEvidence++;
       metrics.evidenceReferenceCount += countEvidenceReferences(profile);
 
       const evidenceIds = new Set();
@@ -234,7 +236,7 @@ function auditProfileEvidence({ catalog, batches, today, pricingFreshnessDays = 
   return {
     metrics: {
       ...metrics,
-      evidenceCoverage: metrics.profileCount ? Math.round((metrics.evidenceCount > 0 ? 1 : 0) * 100) : 0,
+      evidenceCoverage: metrics.profileCount ? Math.round(metrics.profilesWithEvidence / metrics.profileCount * 100) : 0,
       currentPricingEvidenceCoverage: metrics.currentPricingProfiles
         ? Math.round(metrics.currentPricingEvidenceMatched / metrics.currentPricingProfiles * 100)
         : 100
