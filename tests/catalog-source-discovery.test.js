@@ -75,3 +75,38 @@ test("rejects duplicate catalog IDs, duplicate profile IDs, and profiles outside
     batches: [{ data: { records: [{ catalogId: 2, profile: {} }] } }]
   }), /outside catalog/);
 });
+
+test("builds explicit pricing-field dispositions for every catalog ID", () => {
+  const { buildCatalogPricingGapReport } = require("../features/catalog-pricing-gap-report.js");
+  const report = buildCatalogPricingGapReport({
+    catalog: [
+      { id: 1, name: "Draft vendor", officialWebsiteUrl: "https://draft.example" },
+      { id: 2, name: "Unprofiled vendor", officialWebsiteUrl: "https://unprofiled.example" }
+    ],
+    batches: [{
+      file: "draft.json",
+      data: { records: [{ catalogId: 1, profile: {
+        reviewState: "in_progress",
+        evidence: [{ id: "price", url: "https://draft.example/pricing", sourceType: "official_pricing_page", checkedAt: "2026-12-12", evidenceLevel: "primary" }],
+        pricing: {
+          pricingModel: "freemium", freePlan: "yes", freeTrial: "unknown",
+          currency: "USD", startingPrice: 10, billingInterval: "monthly",
+          pricingPageUrl: "https://draft.example/pricing", checkedAt: "2026-12-12",
+          plans: [{ name: "Starter", status: "available", price: 10, currency: "USD", billingInterval: "monthly", evidenceRefs: ["price"] }],
+          freePlanEvidenceRefs: ["price"], limits: [], regionalPricing: []
+        }
+      } }] }
+    }]
+  });
+  assert.equal(report.summary.catalogCount, 2);
+  assert.equal(report.summary.profiledCount, 1);
+  assert.equal(report.summary.notStartedCount, 1);
+  assert.equal(report.items.length, 2);
+  assert.equal(report.items[0].pricingReviewState, "in_progress_needs_independent_review");
+  assert.equal(report.items[0].fields.pricingModel.status, "present");
+  assert.equal(report.items[0].fields.freeTrial.status, "unknown");
+  assert.equal(report.items[0].fields.plans.count, 1);
+  assert.equal(report.items[0].fields.freePlanEvidence.status, "linked");
+  assert.equal(report.items[1].pricingReviewState, "needs_source_discovery");
+  assert.equal(report.items[1].fields.pricingPage.status, "not_found");
+});
