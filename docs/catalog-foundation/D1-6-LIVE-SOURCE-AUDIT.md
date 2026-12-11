@@ -44,3 +44,7 @@ The live run processed all 1,250 catalog IDs and persisted the full report at `r
 There were 14 fetch-error pages, 2 non-HTML pages, and 38 external redirects that were not followed. Counts for pages are page-level; counts for catalog tools are tool-level.
 
 The report was structurally checked: 1,250 unique catalog IDs, all page destinations HTTPS, and all 5,623 signals remain `candidate_needs_review` with `verified: false`. No extracted price or term was promoted to a verified claim. The 749 reachable pricing pages and 5,623 signals are the evidence-review backlog, not the number of completed profiles.
+
+## Per-tool evidence review queue
+
+Every live scan now also generates `reports/d1-6-pricing-evidence-review-queue.json` on the dedicated `d1-6-audit-reports` branch. It contains exactly one item per catalog ID, groups pricing-page evidence and extracted text signals by tool, preserves the current draft profile state, and marks each field as either `draft_value_needs_independent_review` or `unknown`. Each item includes a next action, so the review backlog can be processed in batches without inventing missing prices or silently promoting candidates.
