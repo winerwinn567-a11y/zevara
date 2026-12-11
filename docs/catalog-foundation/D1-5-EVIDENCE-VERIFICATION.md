@@ -1,7 +1,7 @@
 # D1.5 — Evidence & Verification Quality Gates
 
 Date: 2026-12-12
-Status: Implemented on an isolated branch; pending merge after CI.
+Status: Completed; merged to Main in PR #172 on 2026-12-12. Post-merge tests passed and the Production deployment is READY.
 Base: Main after D1.4 merge `901244c61057fecb03226aef41cf2bba8a61fd20`.
 
 ## Objective
@@ -51,5 +51,5 @@ Connect each enriched profile fact to dated evidence and keep factual verificati
 - [x] Affiliate approval and human-review metadata gates are enforced.
 - [x] Read-only behavior is covered by tests.
 - [x] The full 59-profile batch audit and CLI are covered by tests.
-- [ ] Fresh GitHub Actions CI passes on the final PR head.
-- [ ] PR is merged to Main and post-merge checks pass.
+- [x] Fresh GitHub Actions CI passes on the final PR head (510/510 catalog tests, 510/510 BENITEZH regression tests, 573/573 Zevara source regression tests).
+- [x] PR #172 is merged to Main; post-merge tests pass (510/510 and 573/573). Production deployment is READY.
