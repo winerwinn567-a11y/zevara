@@ -75,7 +75,7 @@ The pre-enrichment PR #173 baseline reported 26 available plans without numeric 
 - [x] Regional current pricing requires a matching dated official source.
 - [x] Pricing model/audit and first source-backed enrichment merged (PR #173 and #174).
 - [x] Added 7 official-pricing-page profiles for catalog IDs 52, 53, 60, 61, 63, 73 and 74 in `pricing-2026-12-official-source-001.json`.
-- [x] Updated pricing auditor tests to expect 73 profiles, 272 plans, 239 available plans, 41 structured limit records and 5.84% catalog profile coverage.
+- [x] Updated pricing auditor tests to expect 73 profiles, 272 plans, 237 available plans, 41 structured limit records and 5.84% catalog profile coverage.
 - [x] CI and Vercel Preview passed on the PR #174 merge checks.
 - [ ] Current field-level pricing/evidence gap report regenerated after the latest enrichment batch.
 - [ ] Pricing audit covers all 1,250 catalog IDs.
