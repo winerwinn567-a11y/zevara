@@ -1,0 +1,785 @@
+{
+  "batchId": "pricing-2026-12-official-source-005",
+  "createdAt": "2026-12-11",
+  "scope": "Initial official pricing-page evidence capture for four additional catalog records (IDs 535, 987, 1104 and 1161). Internal review artifacts only; not public catalog replacements.",
+  "targetMarket": "Global where source permits; currency is left null when the official page does not state an ISO currency code.",
+  "rules": [
+    "Only claims visible on official vendor pricing pages are recorded.",
+    "Numeric prices are populated only when the source explicitly supports ISO currency and billing basis.",
+    "Ambiguous currency, region, billing selector or trial terms remain raw text/unknown.",
+    "All profiles remain in_progress; no profile is verified or publicly promoted."
+  ],
+  "records": [
+    {
+      "catalogId": 535,
+      "name": "Pumble",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Pumble",
+          "productName": "Pumble",
+          "productUrl": "https://pumble.com/",
+          "officialHomepageUrl": "https://pumble.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "unknown",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "unknown",
+          "billingUnit": "Pro $2.49/seat/month billed annually or $2.99 monthly; Business $3.99 annually or $4.99 monthly; Enterprise $6.99 annually or $7.99 monthly; Productivity Suite $12.99 annually or $15.99 monthly. Currency code not explicit.",
+          "pricingPageUrl": "https://pumble.com/pricing",
+          "checkedAt": "2026-12-11",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "Free plan; features and limits shown on official page",
+              "evidenceRefs": [
+                "pumble-price"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "$2.49 per seat/month billed annually or $2.99 monthly",
+              "evidenceRefs": [
+                "pumble-price"
+              ]
+            },
+            {
+              "name": "Business",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "$3.99 per seat/month billed annually or $4.99 monthly",
+              "evidenceRefs": [
+                "pumble-price"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "$6.99 per seat/month billed annually or $7.99 monthly",
+              "evidenceRefs": [
+                "pumble-price"
+              ]
+            },
+            {
+              "name": "Productivity Suite",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "$12.99 per seat/month billed annually or $15.99 monthly",
+              "evidenceRefs": [
+                "pumble-price"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "pumble-price"
+          ],
+          "limits": [
+            {
+              "metric": "File storage",
+              "planName": "Pro",
+              "value": 10,
+              "unit": "GB per seat",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "pumble-price"
+              ]
+            },
+            {
+              "metric": "File storage",
+              "planName": "Business",
+              "value": 20,
+              "unit": "GB per seat",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "pumble-price"
+              ]
+            },
+            {
+              "metric": "File storage",
+              "planName": "Enterprise",
+              "value": 100,
+              "unit": "GB per seat",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "pumble-price"
+              ]
+            }
+          ],
+          "pricingNotes": "Every active or invited member in Manage members occupies a paid seat. The page includes a free 30-minute tailored onboarding session after upgrade. Currency code and regional pricing are not explicit; numeric price fields remain null."
+        },
+        "evidence": [
+          {
+            "id": "pumble-price",
+            "url": "https://pumble.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-11",
+            "supports": [
+              "Pumble offers a Free plan and paid Pro, Business, Enterprise and Productivity Suite plans",
+              "Pro $2.49/seat/month billed annually or $2.99 monthly",
+              "Business $3.99/seat/month billed annually or $4.99 monthly",
+              "Enterprise $6.99/seat/month billed annually or $7.99 monthly",
+              "Productivity Suite $12.99/seat/month billed annually or $15.99 monthly",
+              "Pro includes 10GB storage per seat, Business 20GB, Enterprise 100GB",
+              "Every active or invited member occupies a paid seat"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Dollar currency code and regional applicability are not explicitly stated."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-11",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "First-pass capture from official pricing page; currency, billing view, or trial terms require confirmation where stated."
+        }
+      }
+    },
+    {
+      "catalogId": 987,
+      "name": "Overleaf",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Overleaf",
+          "productName": "Overleaf",
+          "productUrl": "https://www.overleaf.com/",
+          "officialHomepageUrl": "https://www.overleaf.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "yes",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "unknown",
+          "billingUnit": "Student Free $0/month; Student $8.25/month equivalent ($98/year) or $13 monthly; Standard $16.75/month equivalent ($199/year) or $25 monthly; Pro $33.25/month equivalent ($399/year) or $45 monthly. Currency code not explicit.",
+          "pricingPageUrl": "https://www.overleaf.com/user/subscription/plans",
+          "checkedAt": "2026-12-11",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Student Free",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "$0/month; available to students currently enrolled at a degree-granting institution",
+              "evidenceRefs": [
+                "overleaf-price"
+              ]
+            },
+            {
+              "name": "Student",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "$8.25/month equivalent ($98/year) or $13/month; student plan",
+              "evidenceRefs": [
+                "overleaf-price"
+              ]
+            },
+            {
+              "name": "Standard",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "$16.75/month equivalent ($199/year) or $25/month",
+              "evidenceRefs": [
+                "overleaf-price"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "$33.25/month equivalent ($399/year) or $45/month",
+              "evidenceRefs": [
+                "overleaf-price"
+              ]
+            },
+            {
+              "name": "Organizations",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Academic, government and enterprise plans for 20+ users; contact sales",
+              "evidenceRefs": [
+                "overleaf-price"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "overleaf-price"
+          ],
+          "freeTrialEvidenceRefs": [
+            "overleaf-price"
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "unknown",
+            "notes": "Standard and Pro CTAs say Try for free instead; no duration or card requirement is shown.",
+            "evidenceRefs": [
+              "overleaf-price"
+            ]
+          },
+          "limits": [
+            {
+              "metric": "Collaborators per project",
+              "planName": "Student Free",
+              "value": 1,
+              "unit": "collaborator",
+              "period": "per project",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "overleaf-price"
+              ]
+            },
+            {
+              "metric": "AI uses",
+              "planName": "Student Free",
+              "value": 5,
+              "unit": "uses",
+              "period": "per day",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "overleaf-price"
+              ]
+            },
+            {
+              "metric": "Collaborators per project",
+              "planName": "Student",
+              "value": 10,
+              "unit": "collaborators",
+              "period": "per project",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "overleaf-price"
+              ]
+            },
+            {
+              "metric": "AI uses",
+              "planName": "Student",
+              "value": 5,
+              "unit": "uses",
+              "period": "per day",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "overleaf-price"
+              ]
+            },
+            {
+              "metric": "Collaborators per project",
+              "planName": "Standard",
+              "value": 10,
+              "unit": "collaborators",
+              "period": "per project",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "overleaf-price"
+              ]
+            },
+            {
+              "metric": "AI uses",
+              "planName": "Standard",
+              "value": 10,
+              "unit": "uses",
+              "period": "per day",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "overleaf-price"
+              ]
+            },
+            {
+              "metric": "Collaborators per project",
+              "planName": "Pro",
+              "value": "unlimited",
+              "unit": "collaborators",
+              "period": "per project",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "overleaf-price"
+              ]
+            }
+          ],
+          "pricingNotes": "Yearly billing is selected in the captured page and advertises 3+ months free. Academic discounts and group discounts are also shown; eligibility and billing details need direct review. Currency code and region are not explicit."
+        },
+        "evidence": [
+          {
+            "id": "overleaf-price",
+            "url": "https://www.overleaf.com/user/subscription/plans",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-11",
+            "supports": [
+              "Student Free is $0/month and is available to students currently enrolled at a degree-granting institution",
+              "Student paid plan lists $8.25/month, $98/year and $13/month",
+              "Standard lists $16.75/month, $199/year and $25/month",
+              "Pro lists $33.25/month, $399/year and $45/month",
+              "Organizations plans are for 20+ users and require contacting sales",
+              "Free plan includes 1 collaborator/project and 5 AI uses/day; Standard includes 10 collaborators/project and 10 AI uses/day; Pro has unlimited collaborators",
+              "Standard and Pro CTAs include Try for free instead; no duration shown"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Currency code not explicit; numeric prices remain raw strings."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-11",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "First-pass capture from official pricing page; currency, billing view, or trial terms require confirmation where stated."
+        }
+      }
+    },
+    {
+      "catalogId": 1104,
+      "name": "Zulip",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Zulip",
+          "productName": "Zulip",
+          "productUrl": "https://zulip.com/",
+          "officialHomepageUrl": "https://zulip.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "unknown",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "unknown",
+          "billingUnit": "Standard $6.67/user/month billed annually or $8 monthly; Standard Plus $10/user/month annually or $12 monthly; Business $3.50/user/month monthly for eligible non-workplace users. Currency code not explicit.",
+          "pricingPageUrl": "https://zulip.com/plans/",
+          "checkedAt": "2026-12-11",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Zulip Cloud Free",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "Free Cloud plan; 10,000 messages of search history and 5GB total file storage",
+              "evidenceRefs": [
+                "zulip-price"
+              ]
+            },
+            {
+              "name": "Zulip Cloud Standard",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "$6.67/user/month billed annually or $8/user/month billed monthly; 5GB file storage per user",
+              "evidenceRefs": [
+                "zulip-price"
+              ]
+            },
+            {
+              "name": "Zulip Cloud Standard Plus",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "10 users minimum; $10/user/month billed annually or $12/user/month monthly; 25GB storage per user",
+              "minimumQuantity": 10,
+              "evidenceRefs": [
+                "zulip-price"
+              ]
+            },
+            {
+              "name": "Zulip Self-hosted Free",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "Free open-source self-hosted plan with all Zulip features",
+              "evidenceRefs": [
+                "zulip-price"
+              ]
+            },
+            {
+              "name": "Zulip Business",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "25 users minimum; $3.50/user/month monthly for eligible non-workplace users; page advertises 85%+ discount",
+              "minimumQuantity": 25,
+              "evidenceRefs": [
+                "zulip-price"
+              ]
+            },
+            {
+              "name": "Zulip Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Contact sales for enterprise pricing",
+              "evidenceRefs": [
+                "zulip-price"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "zulip-price"
+          ],
+          "limits": [
+            {
+              "metric": "Search history",
+              "planName": "Zulip Cloud Free",
+              "value": 10000,
+              "unit": "messages",
+              "period": "history",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "zulip-price"
+              ]
+            },
+            {
+              "metric": "File storage",
+              "planName": "Zulip Cloud Free",
+              "value": 5,
+              "unit": "GB total",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "zulip-price"
+              ]
+            },
+            {
+              "metric": "File storage",
+              "planName": "Zulip Cloud Standard",
+              "value": 5,
+              "unit": "GB per user",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "zulip-price"
+              ]
+            },
+            {
+              "metric": "File storage",
+              "planName": "Zulip Cloud Standard Plus",
+              "value": 25,
+              "unit": "GB per user",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "zulip-price"
+              ]
+            },
+            {
+              "metric": "Minimum seats",
+              "planName": "Zulip Cloud Standard Plus",
+              "value": 10,
+              "unit": "users",
+              "period": "minimum",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "zulip-price"
+              ]
+            },
+            {
+              "metric": "Minimum seats",
+              "planName": "Zulip Business",
+              "value": 25,
+              "unit": "users",
+              "period": "minimum",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "zulip-price"
+              ]
+            }
+          ],
+          "pricingNotes": "Many organizations may qualify for a free Standard plan through open-source, academic research, conferences, nonprofits or other eligibility. Business pricing is a special discounted rate for eligible non-workplace users and should not be generalized. Currency code and region are not explicit."
+        },
+        "evidence": [
+          {
+            "id": "zulip-price",
+            "url": "https://zulip.com/plans/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-11",
+            "supports": [
+              "Zulip Cloud Free includes 10,000 messages of search history and 5GB total file storage",
+              "Standard is $6.67/user/month billed annually or $8/user/month monthly",
+              "Standard Plus has a 10-user minimum, $10/user/month annually or $12/user/month monthly, and 25GB storage per user",
+              "Business has a 25-user minimum and $3.50/user/month discounted rate for eligible non-workplace users",
+              "Enterprise pricing requires contacting sales",
+              "Self-hosted plan is free and includes all Zulip features"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Dollar currency code is not explicit; special discount eligibility must not be generalized."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-11",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "First-pass capture from official pricing page; currency, billing view, or trial terms require confirmation where stated."
+        }
+      }
+    },
+    {
+      "catalogId": 1161,
+      "name": "Pictory",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Pictory",
+          "productName": "Pictory",
+          "productUrl": "https://pictory.ai/",
+          "officialHomepageUrl": "https://pictory.ai/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "subscription",
+          "freePlan": "unknown",
+          "freeTrial": "yes",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "unknown",
+          "billingUnit": "Starter $25/month billed annually or $29 monthly; Professional $35/month billed annually or $59 monthly; Teams $119/month billed annually or $199 monthly. Currency code not explicit.",
+          "pricingPageUrl": "https://pictory.ai/pricing/",
+          "checkedAt": "2026-12-11",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Starter",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "$25/month billed annually or $29/month billed monthly; 24,000 credits/year or 2,000/month; up to 360 video minutes/year or 30/month",
+              "evidenceRefs": [
+                "pictory-price"
+              ]
+            },
+            {
+              "name": "Professional",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "$35/month billed annually or $59/month billed monthly; 72,000 credits/year or 6,000/month; up to 1,080 video minutes/year or 90/month",
+              "evidenceRefs": [
+                "pictory-price"
+              ]
+            },
+            {
+              "name": "Teams",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "$119/month billed annually or $199/month billed monthly; full plan details need direct review",
+              "evidenceRefs": [
+                "pictory-price"
+              ]
+            }
+          ],
+          "freeTrialEvidenceRefs": [
+            "pictory-price"
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "unknown",
+            "notes": "Pricing page includes Start free trial and Try Pictory free CTAs; no duration or card requirement shown.",
+            "evidenceRefs": [
+              "pictory-price"
+            ]
+          },
+          "limits": [
+            {
+              "metric": "Credits",
+              "planName": "Starter",
+              "value": 24000,
+              "unit": "credits",
+              "period": "per year on annual plan",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "pictory-price"
+              ]
+            },
+            {
+              "metric": "Credits",
+              "planName": "Starter",
+              "value": 2000,
+              "unit": "credits",
+              "period": "per month on monthly plan",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "pictory-price"
+              ]
+            },
+            {
+              "metric": "Video minutes",
+              "planName": "Starter",
+              "value": 360,
+              "unit": "minutes",
+              "period": "per year on annual plan",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "pictory-price"
+              ]
+            },
+            {
+              "metric": "Video minutes",
+              "planName": "Starter",
+              "value": 30,
+              "unit": "minutes",
+              "period": "per month on monthly plan",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "pictory-price"
+              ]
+            },
+            {
+              "metric": "Credits",
+              "planName": "Professional",
+              "value": 72000,
+              "unit": "credits",
+              "period": "per year on annual plan",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "pictory-price"
+              ]
+            },
+            {
+              "metric": "Credits",
+              "planName": "Professional",
+              "value": 6000,
+              "unit": "credits",
+              "period": "per month on monthly plan",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "pictory-price"
+              ]
+            },
+            {
+              "metric": "Video minutes",
+              "planName": "Professional",
+              "value": 1080,
+              "unit": "minutes",
+              "period": "per year on annual plan",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "pictory-price"
+              ]
+            },
+            {
+              "metric": "Video minutes",
+              "planName": "Professional",
+              "value": 90,
+              "unit": "minutes",
+              "period": "per month on monthly plan",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "pictory-price"
+              ]
+            }
+          ],
+          "pricingNotes": "The page promotes 40% off Pro Annual with an end date not visible in captured text. Annual plans include a $210 consultation value. Currency code and regional applicability are not explicit, so prices remain raw strings and numeric fields are null."
+        },
+        "evidence": [
+          {
+            "id": "pictory-price",
+            "url": "https://pictory.ai/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-11",
+            "supports": [
+              "Starter is $25/month billed annually or $29/month billed monthly",
+              "Professional is $35/month billed annually or $59/month billed monthly",
+              "Teams is $119/month billed annually or $199/month billed monthly",
+              "Starter includes 24,000 credits/year or 2,000/month and up to 360 video minutes/year or 30/month",
+              "Professional includes 72,000 credits/year or 6,000/month and up to 1,080 video minutes/year or 90/month",
+              "The page has Start free trial and Try Pictory free CTAs; no duration shown",
+              "The page promotes 40% off Pro Annual and annual consultation valued at $210"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Currency code not explicit; offer end date is not visible."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-11",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "First-pass capture from official pricing page; currency, billing view, or trial terms require confirmation where stated."
+        }
+      }
+    }
+  ]
+}
