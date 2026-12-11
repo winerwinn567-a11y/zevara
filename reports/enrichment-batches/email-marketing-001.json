@@ -127,7 +127,7 @@
           "billingUnit": "Contact-count and plan dependent; price must be captured from a fixed live configuration.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://www.activecampaign.com/pricing",
-          "checkedAt": "2026-12-05",
+          "checkedAt": "2026-12-12",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -155,7 +155,9 @@
               "region": "United States",
               "evidenceRefs": [
                 "ac-pricing"
-              ]
+              ],
+              "priceFormula": "Contact-count based pricing; monthly amount scales with the selected contact list and billing term; exact amount not exposed in the current page fetch.",
+              "priceNotes": "Do not publish a numeric amount until the vendor calculator/checkout is checked."
             },
             {
               "name": "Pro",
@@ -168,7 +170,9 @@
               "region": "United States",
               "evidenceRefs": [
                 "ac-pricing"
-              ]
+              ],
+              "priceFormula": "Contact-count based pricing; monthly amount scales with the selected contact list and billing term; exact amount not exposed in the current page fetch.",
+              "priceNotes": "Do not publish a numeric amount until the vendor calculator/checkout is checked."
             },
             {
               "name": "Enterprise",
@@ -181,9 +185,24 @@
               "region": "United States",
               "evidenceRefs": [
                 "ac-pricing"
-              ]
+              ],
+              "priceFormula": "Contact-count based pricing; monthly amount scales with the selected contact list and billing term; exact amount not exposed in the current page fetch.",
+              "priceNotes": "Do not publish a numeric amount until the vendor calculator/checkout is checked."
             }
-          ]
+          ],
+          "freeTrialEvidenceRefs": [
+            "ac-faq"
+          ],
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "Official FAQ says the trial lasts 14 days, includes up to 100 contacts and 100 emails, and exposes Professional-tier features. No charge occurs unless the user manually upgrades; card requirement was not explicit in the fetched FAQ.",
+            "evidenceRefs": [
+              "ac-faq"
+            ]
+          },
+          "pricingNotes": "Paid plan prices depend on contact count and billing term; the current pricing page did not expose stable numeric amounts for Plus, Pro or Enterprise."
         },
         "trust": {
           "securityClaims": [],
@@ -219,13 +238,11 @@
             "id": "ac-pricing",
             "url": "https://www.activecampaign.com/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-05",
+            "checkedAt": "2026-12-12",
             "supports": [
-              "Plan names",
-              "Plan-specific feature availability",
-              "Contact-based pricing structure",
-              "Included integrations",
-              "Support differences"
+              "Plus, Pro and Enterprise plan families and feature availability",
+              "Monthly pricing scales with contact list size; exact amounts depend on selected contacts and billing term",
+              "Plan feature availability and support differ by tier"
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
@@ -235,11 +252,12 @@
             "id": "ac-faq",
             "url": "https://www.activecampaign.com/about/faq",
             "sourceType": "official_product_page",
-            "checkedAt": "2026-12-05",
+            "checkedAt": "2026-12-12",
             "supports": [
-              "14-day trial",
-              "Starting price statement for accounts with fewer than 1,000 contacts",
-              "Monthly versus annual billing explanation"
+              "14-day free trial with up to 100 contacts and 100 emails",
+              "Trial features match the Professional tier",
+              "Trial expires after 14 days; users are not charged unless they manually upgrade",
+              "Annual plans are billed as a single yearly payment; monthly plans are billed monthly"
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
@@ -340,13 +358,13 @@
           "freeTrial": "yes",
           "currency": "USD",
           "region": "United States",
-          "startingPrice": 13,
+          "startingPrice": null,
           "billingInterval": "monthly",
           "billingUnit": "per account at 500 contacts for Essentials; verify exact checkout and applicable taxes",
           "minimumSeats": 1,
           "pricingPageUrl": "https://mailchimp.com/pricing/marketing/",
-          "checkedAt": "2026-12-05",
-          "status": "current",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
           "plans": [
             {
               "name": "Free",
@@ -364,7 +382,7 @@
             {
               "name": "Essentials",
               "status": "available",
-              "price": 13,
+              "price": null,
               "currency": "USD",
               "billingInterval": "monthly",
               "billingUnit": "starting price at 500 contacts; actual price varies by audience size and billing configuration",
@@ -372,12 +390,14 @@
               "region": "United States",
               "evidenceRefs": [
                 "mc-pricing"
-              ]
+              ],
+              "priceFormula": "Contact-tier pricing; amount depends on audience size and billing configuration; current page extraction did not expose a stable numeric amount.",
+              "priceNotes": "Previous draft amount $13/month at 500 contacts; not confirmed in current page fetch."
             },
             {
               "name": "Standard",
               "status": "available",
-              "price": 20,
+              "price": null,
               "currency": "USD",
               "billingInterval": "monthly",
               "billingUnit": "starting price at 500 contacts; page separately offers a 14-day trial",
@@ -385,7 +405,9 @@
               "region": "United States",
               "evidenceRefs": [
                 "mc-pricing"
-              ]
+              ],
+              "priceFormula": "Contact-tier pricing; amount depends on audience size and billing configuration; current page extraction did not expose a stable numeric amount.",
+              "priceNotes": "Previous draft amount $20/month at 500 contacts; not confirmed in current page fetch."
             },
             {
               "name": "Premium",
@@ -396,6 +418,61 @@
               "billingUnit": "higher-volume tier; live price depends on contact selection",
               "minimumQuantity": 1,
               "region": "United States",
+              "evidenceRefs": [
+                "mc-pricing"
+              ],
+              "priceFormula": "Contact-count based; accounts above 250,000 contacts require Sales for custom pricing; exact amount not exposed."
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "mc-pricing"
+          ],
+          "freeTrialEvidenceRefs": [
+            "mc-pricing"
+          ],
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "yes",
+            "trialType": "limited",
+            "notes": "Standard and Essentials trials last 14 days and require valid payment information. Qualified new customers may receive a one-month Premium trial through Sales; terms differ.",
+            "evidenceRefs": [
+              "mc-pricing"
+            ]
+          },
+          "pricingNotes": "Current page confirms free-tier limits and a 14-day Standard/Essentials trial, but the contact-tier price calculator did not expose stable amounts. Prior draft prices ($13 Essentials and $20 Standard at 500 contacts) are retained only in notes and must not be treated as current.",
+          "limits": [
+            {
+              "metric": "Contacts",
+              "planName": "Free",
+              "value": 250,
+              "unit": "contacts",
+              "period": null,
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "mc-pricing"
+              ]
+            },
+            {
+              "metric": "Monthly email sends",
+              "planName": "Free",
+              "value": 500,
+              "unit": "emails",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "mc-pricing"
+              ]
+            },
+            {
+              "metric": "Daily email sends",
+              "planName": "Free",
+              "value": 250,
+              "unit": "emails",
+              "period": "daily",
+              "appliesTo": "free_plan",
+              "status": "available",
               "evidenceRefs": [
                 "mc-pricing"
               ]
@@ -435,13 +512,13 @@
             "id": "mc-pricing",
             "url": "https://mailchimp.com/pricing/marketing/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-05",
+            "checkedAt": "2026-12-12",
             "supports": [
-              "Free plan contact and send limits",
-              "Essentials starting price at 500 contacts",
-              "Standard starting price and trial",
-              "Plan feature distinctions",
-              "Contact-based pricing"
+              "Free plan supports up to 250 contacts, 500 monthly email sends and 250 sends per day",
+              "Standard and Essentials offer a 14-day free trial; valid payment information is required at enrollment",
+              "Qualified new customers may request a one-month Premium trial through Sales",
+              "Premium pricing for more than 250,000 contacts requires Sales; other paid prices depend on selected contact tier",
+              "Overages apply when contact or email-send limits are exceeded"
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
