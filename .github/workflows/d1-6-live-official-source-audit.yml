@@ -1,0 +1,43 @@
+name: D1.6 live official source audit
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 3 * * 0"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: d1-6-live-official-source-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Fetch repository ref without checkout action
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          auth="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
+          git -c http.extraheader="AUTHORIZATION: basic $auth" clone --no-checkout --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" source
+          git -C source config http.https://github.com/.extraheader "AUTHORIZATION: basic $auth"
+          git -C source fetch --depth=1 origin "$GITHUB_REF"
+          git -C source config --unset-all http.https://github.com/.extraheader
+          git -C source checkout --detach FETCH_HEAD
+      - name: Audit official homepages and pricing sources for all catalog tools
+        working-directory: source
+        run: |
+          set -euo pipefail
+          node --version
+          node scripts/audit-official-source-pages.js
+      - name: Upload source audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: d1-6-official-source-audit-${{ github.run_id }}
+          path: source/reports/d1-6-official-source-audit.json
+          if-no-files-found: error
+          retention-days: 30
