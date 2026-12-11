@@ -1,0 +1,699 @@
+{
+  "batchId": "pricing-2026-12-official-source-002",
+  "createdAt": "2026-12-12",
+  "scope": "Official vendor pricing-page first-pass profiles for seven existing catalog records (IDs 54, 55, 56, 57, 58, 59 and 62). Internal review artifacts only; do not replace public catalog records.",
+  "targetMarket": "United States / USD where the vendor page explicitly displays USD. n8n EUR is retained as displayed. Usage-based prices are formula-based; no flat monthly price is inferred.",
+  "rules": [
+    "Official vendor pricing pages or official vendor API pricing documentation only for included claims.",
+    "Billing periods, seat/workspace basis, usage caps, currencies and region scope are recorded as published.",
+    "Where official sources conflict, pricing status is requires_confirmation and the discrepancy is documented.",
+    "Token and credit usage rates are represented as formulas; no flat amount is invented.",
+    "All profiles remain in_progress pending independent review and schema validation."
+  ],
+  "records": [
+    {
+      "catalogId": 54,
+      "name": "OpenRouter",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "OpenRouter",
+          "productName": "OpenRouter",
+          "productUrl": "https://openrouter.ai/",
+          "officialHomepageUrl": "https://openrouter.ai/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "yes",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "United States",
+          "startingPrice": null,
+          "billingInterval": "usage_based",
+          "billingUnit": null,
+          "minimumSeats": null,
+          "pricingPageUrl": "https://openrouter.ai/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Free tier; platform fee not applicable",
+              "evidenceRefs": [
+                "openrouter-price"
+              ]
+            },
+            {
+              "name": "Standard",
+              "status": "available",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "5.5% platform fee on credit purchases; model inference billed at provider rates",
+              "priceFormula": "5.5% fee on credit purchases; model inference billed at provider list rates per token",
+              "evidenceRefs": [
+                "openrouter-price"
+              ]
+            },
+            {
+              "name": "Business",
+              "status": "available",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "8% platform fee on credit purchases; model inference billed at provider rates",
+              "priceFormula": "8% fee on credit purchases; model inference billed at provider list rates per token",
+              "evidenceRefs": [
+                "openrouter-price"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "Contract pricing and fee discounts by agreement",
+              "evidenceRefs": [
+                "openrouter-price"
+              ]
+            }
+          ],
+          "pricingNotes": "Free plan lists 25+ free models and 50 requests/day. Standard and Business fees apply to credit purchases, not individual inference requests. Enterprise fees are contract-defined."
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "evidence": [
+          {
+            "id": "openrouter-price",
+            "url": "https://openrouter.ai/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Free plan lists 25+ free models and 50 requests/day. Standard and Business fees apply to credit purchases, not individual inference requests. Enterprise fees are contract-defined."
+            ],
+            "evidenceLevel": "primary"
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "Initial pricing evidence capture only; independent review and schema validation required before publication."
+        }
+      }
+    },
+    {
+      "catalogId": 55,
+      "name": "Lovable",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Lovable",
+          "productName": "Lovable",
+          "productUrl": "https://lovable.dev/",
+          "officialHomepageUrl": "https://lovable.dev/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "United States",
+          "startingPrice": 25,
+          "billingInterval": "monthly",
+          "billingUnit": null,
+          "minimumSeats": null,
+          "pricingPageUrl": "https://lovable.dev/pricing?product=breeze",
+          "checkedAt": "2026-12-12",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Workspace plan",
+              "evidenceRefs": [
+                "lovable-price"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": 25,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Per workspace per month; 100 monthly credits",
+              "evidenceRefs": [
+                "lovable-price"
+              ]
+            },
+            {
+              "name": "Business",
+              "status": "available",
+              "price": 50,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Per workspace per month; 100 monthly credits",
+              "evidenceRefs": [
+                "lovable-price"
+              ]
+            }
+          ],
+          "pricingNotes": "Free plan includes 5 daily build credits (up to 30/month) and 20 monthly Cloud credits. Paid plan credits are shared at workspace level. Annual pricing selection may differ."
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "evidence": [
+          {
+            "id": "lovable-price",
+            "url": "https://lovable.dev/pricing?product=breeze",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Free plan includes 5 daily build credits (up to 30/month) and 20 monthly Cloud credits. Paid plan credits are shared at workspace level. Annual pricing selection may differ."
+            ],
+            "evidenceLevel": "primary"
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "Initial pricing evidence capture only; independent review and schema validation required before publication."
+        }
+      }
+    },
+    {
+      "catalogId": 56,
+      "name": "CircleCI",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "CircleCI",
+          "productName": "CircleCI",
+          "productUrl": "https://circleci.com/",
+          "officialHomepageUrl": "https://circleci.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "yes",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "United States",
+          "startingPrice": 15,
+          "billingInterval": "monthly",
+          "billingUnit": null,
+          "minimumSeats": null,
+          "pricingPageUrl": "https://circleci.com/pricing/",
+          "checkedAt": "2026-12-12",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Cloud plan",
+              "evidenceRefs": [
+                "circleci-price"
+              ]
+            },
+            {
+              "name": "Performance",
+              "status": "available",
+              "price": 15,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Starting price; usage/credits based",
+              "priceNotes": "Starting at USD 15/month; actual usage varies by credits, active users, resource classes and add-ons.",
+              "evidenceRefs": [
+                "circleci-price"
+              ]
+            },
+            {
+              "name": "Scale",
+              "status": "custom_quote",
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "Custom annual plan",
+              "evidenceRefs": [
+                "circleci-price"
+              ]
+            }
+          ],
+          "pricingNotes": "Free includes up to 6,000 build minutes using small Docker resource class, up to 5 active users/month, and 30x concurrency. Performance includes 30,000 credits and 5 active users."
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "evidence": [
+          {
+            "id": "circleci-price",
+            "url": "https://circleci.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Free includes up to 6,000 build minutes using small Docker resource class, up to 5 active users/month, and 30x concurrency. Performance includes 30,000 credits and 5 active users."
+            ],
+            "evidenceLevel": "primary"
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "Initial pricing evidence capture only; independent review and schema validation required before publication."
+        }
+      }
+    },
+    {
+      "catalogId": 57,
+      "name": "n8n",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "n8n",
+          "productName": "n8n",
+          "productUrl": "https://n8n.io/",
+          "officialHomepageUrl": "https://n8n.io/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "yes",
+          "freeTrial": "yes",
+          "currency": "EUR",
+          "region": "Europe (currency displayed EUR; region/checkout must be confirmed)",
+          "startingPrice": 20,
+          "billingInterval": "annually",
+          "billingUnit": null,
+          "minimumSeats": null,
+          "pricingPageUrl": "https://n8n.io/pricing/",
+          "checkedAt": "2026-12-12",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Community Edition",
+              "status": "available",
+              "price": 0,
+              "currency": "EUR",
+              "billingInterval": "unknown",
+              "billingUnit": "Self-hosted community edition",
+              "evidenceRefs": [
+                "n8n-price"
+              ]
+            },
+            {
+              "name": "Starter",
+              "status": "available",
+              "price": 20,
+              "currency": "EUR",
+              "billingInterval": "annually",
+              "billingUnit": "Per month, billed annually; 2.5K workflow executions",
+              "evidenceRefs": [
+                "n8n-price"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": 50,
+              "currency": "EUR",
+              "billingInterval": "annually",
+              "billingUnit": "Per month, billed annually; 10K workflow executions",
+              "evidenceRefs": [
+                "n8n-price"
+              ]
+            },
+            {
+              "name": "Business",
+              "status": "available",
+              "price": 667,
+              "currency": "EUR",
+              "billingInterval": "annually",
+              "billingUnit": "Per month, billed annually; self-hosted; 40K workflow executions",
+              "evidenceRefs": [
+                "n8n-price"
+              ]
+            }
+          ],
+          "pricingNotes": "Cloud Starter and Pro include free trials. Business is self-hosted only. Starter trial: 1,000 executions, 5 concurrent executions and no card; Business trial is 14 days and requires card. EUR pricing is recorded as displayed, not converted to USD."
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "evidence": [
+          {
+            "id": "n8n-price",
+            "url": "https://n8n.io/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Cloud Starter and Pro include free trials. Business is self-hosted only. Starter trial: 1,000 executions, 5 concurrent executions and no card; Business trial is 14 days and requires card. EUR pricing is recorded as displayed, not converted to USD."
+            ],
+            "evidenceLevel": "primary"
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "Initial pricing evidence capture only; independent review and schema validation required before publication."
+        }
+      }
+    },
+    {
+      "catalogId": 58,
+      "name": "Perplexity",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Perplexity",
+          "productName": "Perplexity",
+          "productUrl": "https://www.perplexity.ai/",
+          "officialHomepageUrl": "https://www.perplexity.ai/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "United States",
+          "startingPrice": 17,
+          "billingInterval": "annually",
+          "billingUnit": null,
+          "minimumSeats": null,
+          "pricingPageUrl": "https://www.perplexity.ai/pro",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Core search and chat",
+              "evidenceRefs": [
+                "perplexity-price"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": 17,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "Monthly equivalent when billed annually; confirm checkout total and terms",
+              "evidenceRefs": [
+                "perplexity-price"
+              ]
+            },
+            {
+              "name": "Max",
+              "status": "available",
+              "price": 167,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "Monthly equivalent when billed annually; confirm checkout total and terms",
+              "evidenceRefs": [
+                "perplexity-price"
+              ]
+            }
+          ],
+          "pricingNotes": "The official Pro page shows USD 17/month billed annually and USD 167/month billed annually for Max, alongside limited-time bonus credits. A separate FAQ currently displays USD 20/month or USD 200/year for Pro; this conflict is deliberately flagged for confirmation."
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "evidence": [
+          {
+            "id": "perplexity-price",
+            "url": "https://www.perplexity.ai/pro",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "The official Pro page shows USD 17/month billed annually and USD 167/month billed annually for Max, alongside limited-time bonus credits. A separate FAQ currently displays USD 20/month or USD 200/year for Pro; this conflict is deliberately flagged for confirmation."
+            ],
+            "evidenceLevel": "primary"
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "Initial pricing evidence capture only; independent review and schema validation required before publication."
+        }
+      }
+    },
+    {
+      "catalogId": 59,
+      "name": "Google Gemini",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Google",
+          "productName": "Google Gemini",
+          "productUrl": "https://gemini.google.com/",
+          "officialHomepageUrl": "https://gemini.google.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "United States",
+          "startingPrice": 4.99,
+          "billingInterval": "monthly",
+          "billingUnit": null,
+          "minimumSeats": null,
+          "pricingPageUrl": "https://gemini.google/us/subscriptions/?hl=en",
+          "checkedAt": "2026-12-12",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Google Account",
+              "evidenceRefs": [
+                "gemini-price"
+              ]
+            },
+            {
+              "name": "Google AI Plus",
+              "status": "available",
+              "price": 4.99,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Individual subscription",
+              "evidenceRefs": [
+                "gemini-price"
+              ]
+            },
+            {
+              "name": "Google AI Pro",
+              "status": "available",
+              "price": 19.99,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Individual subscription",
+              "evidenceRefs": [
+                "gemini-price"
+              ]
+            },
+            {
+              "name": "Google AI Ultra 5x",
+              "status": "available",
+              "price": 99.99,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Individual subscription; 5x usage tier",
+              "evidenceRefs": [
+                "gemini-price"
+              ]
+            },
+            {
+              "name": "Google AI Ultra 20x",
+              "status": "available",
+              "price": 199.99,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Individual subscription; 20x usage tier",
+              "evidenceRefs": [
+                "gemini-price"
+              ]
+            }
+          ],
+          "pricingNotes": "US pricing shown. Plus, Pro and Ultra include different usage limits and bundled storage/features. Availability and feature eligibility vary by country."
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "evidence": [
+          {
+            "id": "gemini-price",
+            "url": "https://gemini.google/us/subscriptions/?hl=en",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "US pricing shown. Plus, Pro and Ultra include different usage limits and bundled storage/features. Availability and feature eligibility vary by country."
+            ],
+            "evidenceLevel": "primary"
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "Initial pricing evidence capture only; independent review and schema validation required before publication."
+        }
+      }
+    },
+    {
+      "catalogId": 62,
+      "name": "DeepSeek",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "DeepSeek",
+          "productName": "DeepSeek",
+          "productUrl": "https://www.deepseek.com/",
+          "officialHomepageUrl": "https://www.deepseek.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "yes",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "United States (API rates shown in USD)",
+          "startingPrice": null,
+          "billingInterval": "usage_based",
+          "billingUnit": null,
+          "minimumSeats": null,
+          "pricingPageUrl": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "checkedAt": "2026-12-12",
+          "status": "current",
+          "plans": [
+            {
+              "name": "DeepSeek Chat",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Web/mobile chat; no API credits included",
+              "evidenceRefs": [
+                "deepseek-price"
+              ]
+            },
+            {
+              "name": "DeepSeek-V4.1-Flash API",
+              "status": "available",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "Per 1M tokens; cache-hit, cache-miss and peak/off-peak rates",
+              "priceFormula": "Off-peak per 1M tokens: input cache hit USD 0.003, input cache miss USD 0.15, output USD 0.60; peak rates are USD 0.006, USD 0.30 and USD 1.20 respectively.",
+              "evidenceRefs": [
+                "deepseek-price"
+              ]
+            },
+            {
+              "name": "DeepSeek-V4-Pro API",
+              "status": "available",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "Per 1M tokens; cache-hit, cache-miss and peak/off-peak rates",
+              "priceFormula": "Off-peak per 1M tokens: input cache hit USD 0.022, input cache miss USD 0.66, output USD 1.98; peak rates are USD 0.044, USD 1.32 and USD 3.96 respectively.",
+              "evidenceRefs": [
+                "deepseek-price"
+              ]
+            }
+          ],
+          "pricingNotes": "API rates vary by model, cache hit/miss and peak/off-peak window. Search and Fetch APIs are separately billed per successful request. Chat app is free; API usage is pay-as-you-go."
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "evidence": [
+          {
+            "id": "deepseek-price",
+            "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "API rates vary by model, cache hit/miss and peak/off-peak window. Search and Fetch APIs are separately billed per successful request. Chat app is free; API usage is pay-as-you-go."
+            ],
+            "evidenceLevel": "primary"
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "Initial pricing evidence capture only; independent review and schema validation required before publication."
+        }
+      }
+    }
+  ]
+}
