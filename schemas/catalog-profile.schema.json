@@ -371,6 +371,12 @@
               "items": {
                 "$ref": "#/$defs/regionalPricing"
               }
+            },
+            "pricingNotes": {
+              "type": [
+                "string",
+                "null"
+              ]
             }
           }
         },
@@ -716,6 +722,24 @@
           },
           "minItems": 1,
           "uniqueItems": true
+        },
+        "priceFormula": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "priceNotes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "priceOptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/priceOption"
+          }
         }
       }
     },
@@ -1042,6 +1066,96 @@
           "items": {
             "$ref": "#/$defs/plan"
           }
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "priceOption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "price",
+        "currency",
+        "billingInterval",
+        "status",
+        "checkedAt",
+        "evidenceRefs"
+      ],
+      "properties": {
+        "price": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "billingInterval": {
+          "enum": [
+            "monthly",
+            "annually",
+            "quarterly",
+            "one_time",
+            "usage_based",
+            "custom",
+            "unknown"
+          ]
+        },
+        "billingUnit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "region": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "countryCode": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Z]{2}$"
+        },
+        "status": {
+          "enum": [
+            "current",
+            "promotional",
+            "requires_confirmation",
+            "not_public",
+            "unknown"
+          ]
+        },
+        "checkedAt": {
+          "type": "string",
+          "format": "date"
+        },
+        "promotionDurationMonths": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 36
+        },
+        "promotionEligibility": {
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "evidenceRefs": {
           "type": "array",
