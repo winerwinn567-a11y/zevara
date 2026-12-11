@@ -131,6 +131,16 @@ test("evidence audit strict mode can require every catalog item to have a profil
   assert.deepEqual(report.missingProfileCatalogIds, []);
 });
 
+
+test("strict catalog coverage rejects an audit with missing profiles", () => {
+  const input = fixture();
+  input.catalog.push({ id: 2, name: "Unprofiled" });
+  const report = auditProfileEvidence({ ...input, today: "2026-12-12", requireCatalogCoverage: true });
+  assert.equal(report.isCatalogEvidenceComplete, false);
+  assert.deepEqual(report.missingProfileCatalogIds, ["2"]);
+  assert.ok(report.errors.some(issue => issue.code === "incomplete-catalog-profile-coverage"));
+});
+
 test("CLI runs the complete evidence audit and emits machine-readable JSON", () => {
   const { spawnSync } = require("node:child_process");
   const root = require("node:path").join(__dirname, "..");
