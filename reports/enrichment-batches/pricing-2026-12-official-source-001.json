@@ -1,0 +1,871 @@
+{
+  "batchId": "pricing-2026-12-official-source-001",
+  "createdAt": "2026-12-12",
+  "scope": "Official pricing-page first-pass evidence for seven existing catalog records (IDs 52, 53, 60, 61, 63, 73, 74). Internal review artifacts only; no public catalog replacements.",
+  "targetMarket": "United States / USD where explicitly shown on the vendor pricing page. Regional prices are not inferred.",
+  "rules": [
+    "Official vendor pricing pages only for included claims.",
+    "Plan prices, billing intervals, user/seat basis, promotional context and usage limits are recorded as displayed.",
+    "Unknown card requirements, missing consumer-vs-business scope and ambiguous prices remain unknown or require confirmation.",
+    "No regional price is inferred from US pricing.",
+    "All profiles remain in_progress pending independent review and schema validation."
+  ],
+  "records": [
+    {
+      "catalogId": 52,
+      "name": "Claude",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Claude",
+          "productName": "Claude",
+          "productUrl": "https://claude.com/",
+          "officialHomepageUrl": "https://claude.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "United States",
+          "startingPrice": 20,
+          "billingInterval": "monthly",
+          "billingUnit": "per individual subscription; monthly billing",
+          "minimumSeats": 1,
+          "pricingPageUrl": "https://claude.com/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "free tier; usage limits apply",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "claude-price"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": 20,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "per individual subscription; annual option is USD 200 billed upfront (equivalent to USD 17/month)",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "claude-price"
+              ]
+            },
+            {
+              "name": "Max",
+              "status": "available",
+              "price": 100,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "per individual subscription",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "claude-price"
+              ]
+            },
+            {
+              "name": "Ultra",
+              "status": "available",
+              "price": 200,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "per individual subscription",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "claude-price"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "claude-price"
+          ],
+          "limits": [
+            {
+              "metric": "usage",
+              "planName": "Free",
+              "value": "Limited usage every 5 hours and every week; amount varies by model and activity",
+              "unit": "usage allowance",
+              "period": "rolling 5-hour and weekly windows",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "claude-price"
+              ]
+            }
+          ],
+          "pricingNotes": "Prices exclude applicable tax. Usage depends on model, conversation length, file size and feature use. Team and Enterprise pricing excluded from this individual-plan summary."
+        },
+        "evidence": [
+          {
+            "id": "claude-price",
+            "url": "https://claude.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Free individual plan at USD 0",
+              "Pro at USD 20 monthly and USD 200 billed annually",
+              "Max at USD 100 monthly",
+              "Ultra at USD 200 monthly",
+              "Free plan and paid plans have usage limits"
+            ],
+            "evidenceLevel": "primary"
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "Initial pricing evidence capture from official vendor pricing page; requires independent review and schema validation before publication."
+        }
+      }
+    },
+    {
+      "catalogId": 53,
+      "name": "Miro",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Miro",
+          "productName": "Miro",
+          "productUrl": "https://miro.com/",
+          "officialHomepageUrl": "https://miro.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "yes",
+          "currency": "USD",
+          "region": "United States",
+          "startingPrice": 8,
+          "billingInterval": "annually",
+          "billingUnit": "per member per month, billed yearly",
+          "minimumSeats": 1,
+          "pricingPageUrl": "https://miro.com/pricing/",
+          "checkedAt": "2026-12-12",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "free tier; 3 editable boards",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "miro-price"
+              ]
+            },
+            {
+              "name": "Starter",
+              "status": "available",
+              "price": 8,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "per member per month, billed yearly",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "miro-price"
+              ]
+            },
+            {
+              "name": "Business",
+              "status": "available",
+              "price": 20,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "per member per month, billed yearly",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "miro-price"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "miro-price"
+          ],
+          "freeTrialEvidenceRefs": [
+            "miro-price"
+          ],
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "unknown",
+            "trialType": "full_featured",
+            "notes": "Business plan free trial; card requirement not stated in the retrieved pricing page text.",
+            "evidenceRefs": [
+              "miro-price"
+            ]
+          },
+          "limits": [
+            {
+              "metric": "editable boards",
+              "planName": "Free",
+              "value": 3,
+              "unit": "boards",
+              "period": null,
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "miro-price"
+              ]
+            },
+            {
+              "metric": "AI credits",
+              "planName": "Starter",
+              "value": 25,
+              "unit": "credits per member",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "miro-price"
+              ]
+            },
+            {
+              "metric": "AI credits",
+              "planName": "Business",
+              "value": 50,
+              "unit": "credits per member",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "miro-price"
+              ]
+            }
+          ],
+          "pricingNotes": "Starter and Business prices are per member per month with yearly billing selected. Business offers a 14-day trial. Enterprise pricing is custom and not included."
+        },
+        "evidence": [
+          {
+            "id": "miro-price",
+            "url": "https://miro.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Free plan includes 3 editable boards",
+              "Starter USD 8 per member per month billed yearly",
+              "Business USD 20 per member per month billed yearly",
+              "Business plan offers a 14-day free trial",
+              "Starter includes 25 AI credits per member per month and Business 50"
+            ],
+            "evidenceLevel": "primary"
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "Initial pricing evidence capture from official vendor pricing page; requires independent review and schema validation before publication."
+        }
+      }
+    },
+    {
+      "catalogId": 60,
+      "name": "Microsoft Copilot",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Microsoft",
+          "productName": "Microsoft Copilot",
+          "productUrl": "https://copilot.microsoft.com/",
+          "officialHomepageUrl": "https://copilot.microsoft.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "subscription",
+          "freePlan": "unknown",
+          "freeTrial": "yes",
+          "currency": "USD",
+          "region": "United States",
+          "startingPrice": 18,
+          "billingInterval": "annually",
+          "billingUnit": "per user per month, billed yearly; promotional starting price displayed",
+          "minimumSeats": 1,
+          "pricingPageUrl": "https://www.microsoft.com/en-us/copilot/pricing/business",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Microsoft 365 Copilot Business",
+              "status": "available",
+              "price": 18,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "per user per month, billed yearly; page displays a promotional price reduced from USD 21",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "mscopilot-price"
+              ]
+            },
+            {
+              "name": "Microsoft 365 Copilot Business (monthly)",
+              "status": "available",
+              "price": 25.2,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "per user per month",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "mscopilot-price"
+              ]
+            }
+          ],
+          "pricingNotes": "This source covers Microsoft 365 Copilot business add-on plans, not the full standalone Copilot consumer experience. Promotional pricing, eligibility and trial terms require confirmation before publishing a starting price."
+        },
+        "evidence": [
+          {
+            "id": "mscopilot-price",
+            "url": "https://www.microsoft.com/en-us/copilot/pricing/business",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Microsoft 365 Copilot Business promotional USD 18 per user per month paid yearly, previously USD 21",
+              "Microsoft 365 Copilot Business USD 25.20 per user per month on monthly billing",
+              "Page displays Try for free and separate trial terms link"
+            ],
+            "evidenceLevel": "primary",
+            "notes": "Pricing scope is business plans bundled as Microsoft 365 Copilot, not necessarily standalone Copilot consumer plans."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "Initial pricing evidence capture from official vendor pricing page; requires independent review and schema validation before publication."
+        }
+      }
+    },
+    {
+      "catalogId": 61,
+      "name": "Grok",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "xAI",
+          "productName": "Grok",
+          "productUrl": "https://grok.com/",
+          "officialHomepageUrl": "https://grok.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "United States",
+          "startingPrice": 8,
+          "billingInterval": "monthly",
+          "billingUnit": "per subscription per month",
+          "minimumSeats": 1,
+          "pricingPageUrl": "https://grok.com/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "limited usage",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "grok-price"
+              ]
+            },
+            {
+              "name": "Plus",
+              "status": "available",
+              "price": 8,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "per subscription",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "grok-price"
+              ]
+            },
+            {
+              "name": "Premium",
+              "status": "available",
+              "price": 30,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "per subscription",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "grok-price"
+              ]
+            },
+            {
+              "name": "Super",
+              "status": "available",
+              "price": 100,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "per subscription",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "grok-price"
+              ]
+            },
+            {
+              "name": "Ultra",
+              "status": "available",
+              "price": 200,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "per subscription",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "grok-price"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "grok-price"
+          ],
+          "limits": [
+            {
+              "metric": "usage",
+              "planName": "Free",
+              "value": "Limited",
+              "unit": "usage tier",
+              "period": null,
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "grok-price"
+              ]
+            }
+          ],
+          "pricingNotes": "Prices exclude tax. Enterprise is custom; annual prices are available for Plus, Premium, Super and Ultra and should be captured in a later pricing-options pass."
+        },
+        "evidence": [
+          {
+            "id": "grok-price",
+            "url": "https://grok.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Free USD 0 with limited usage",
+              "Plus USD 8 per month",
+              "Premium USD 30 per month",
+              "Super USD 100 per month",
+              "Ultra USD 200 per month"
+            ],
+            "evidenceLevel": "primary"
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "Initial pricing evidence capture from official vendor pricing page; requires independent review and schema validation before publication."
+        }
+      }
+    },
+    {
+      "catalogId": 63,
+      "name": "Mistral Le Chat",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Mistral AI",
+          "productName": "Mistral Le Chat",
+          "productUrl": "https://chat.mistral.ai/",
+          "officialHomepageUrl": "https://chat.mistral.ai/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "United States",
+          "startingPrice": 24.99,
+          "billingInterval": "monthly",
+          "billingUnit": "per user per month",
+          "minimumSeats": 1,
+          "pricingPageUrl": "https://mistral.ai/pricing/",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "limited messages, web searches and coding sessions",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "mistral-price"
+              ]
+            },
+            {
+              "name": "Team",
+              "status": "available",
+              "price": 24.99,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "per user per month",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "mistral-price"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "mistral-price"
+          ],
+          "limits": [
+            {
+              "metric": "messages, web searches and coding sessions",
+              "planName": "Free",
+              "value": "Limited; exact allowance not published in page text",
+              "unit": "usage allowance",
+              "period": null,
+              "appliesTo": "free_plan",
+              "status": "unknown",
+              "evidenceRefs": [
+                "mistral-price"
+              ]
+            }
+          ],
+          "pricingNotes": "Pricing page extraction also shows USD 14.99/month adjacent to an Education plan for verified students, valid up to 12 months. It is deliberately not treated as the standard individual Pro price. Team price is USD 24.99 per user per month."
+        },
+        "evidence": [
+          {
+            "id": "mistral-price",
+            "url": "https://mistral.ai/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Free plan with limited messages, web searches and coding sessions",
+              "Team plan USD 24.99 per user per month",
+              "Education plan price USD 14.99 per month with eligibility and duration restrictions"
+            ],
+            "evidenceLevel": "primary",
+            "notes": "The USD 14.99 value is associated with an Education offer in the retrieved page and is not assigned to a general Pro plan."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "Initial pricing evidence capture from official vendor pricing page; requires independent review and schema validation before publication."
+        }
+      }
+    },
+    {
+      "catalogId": 73,
+      "name": "Jira",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Atlassian",
+          "productName": "Jira",
+          "productUrl": "https://www.atlassian.com/software/jira",
+          "officialHomepageUrl": "https://www.atlassian.com/software/jira",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "yes",
+          "currency": "USD",
+          "region": "United States",
+          "startingPrice": 8.48,
+          "billingInterval": "monthly",
+          "billingUnit": "per user per month; Standard plan",
+          "minimumSeats": 1,
+          "pricingPageUrl": "https://www.atlassian.com/en/software/jira/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "up to 10 users; 2 GB storage",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "jira-price"
+              ]
+            },
+            {
+              "name": "Standard",
+              "status": "available",
+              "price": 8.48,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "per user per month",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "jira-price"
+              ]
+            },
+            {
+              "name": "Premium",
+              "status": "available",
+              "price": 15.56,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "per user per month",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "jira-price"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "jira-price"
+          ],
+          "freeTrialEvidenceRefs": [
+            "jira-price"
+          ],
+          "limits": [
+            {
+              "metric": "users",
+              "planName": "Free",
+              "value": 10,
+              "unit": "users",
+              "period": null,
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "jira-price"
+              ]
+            },
+            {
+              "metric": "storage",
+              "planName": "Free",
+              "value": 2,
+              "unit": "GB",
+              "period": null,
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "jira-price"
+              ]
+            },
+            {
+              "metric": "automation steps",
+              "planName": "Free",
+              "value": 150,
+              "unit": "steps per subscription",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "jira-price"
+              ]
+            }
+          ],
+          "pricingNotes": "The pricing page exposes monthly per-user amounts and also supports annual billing. Enterprise price requires annual billing selection and is custom/variable by configuration."
+        },
+        "evidence": [
+          {
+            "id": "jira-price",
+            "url": "https://www.atlassian.com/en/software/jira/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Free forever for up to 10 users",
+              "Free plan 2 GB storage and 150 automation steps per subscription per month",
+              "Standard USD 8.48 per user per month",
+              "Premium USD 15.56 per user per month",
+              "Standard and Premium offer free trial"
+            ],
+            "evidenceLevel": "primary"
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "Initial pricing evidence capture from official vendor pricing page; requires independent review and schema validation before publication."
+        }
+      }
+    },
+    {
+      "catalogId": 74,
+      "name": "Confluence",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Atlassian",
+          "productName": "Confluence",
+          "productUrl": "https://www.atlassian.com/software/confluence",
+          "officialHomepageUrl": "https://www.atlassian.com/software/confluence",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "yes",
+          "currency": "USD",
+          "region": "United States",
+          "startingPrice": 5.78,
+          "billingInterval": "monthly",
+          "billingUnit": "per user per month; Standard plan",
+          "minimumSeats": 1,
+          "pricingPageUrl": "https://www.atlassian.com/en/software/confluence/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "up to 10 users; 2 GB storage",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "confluence-price"
+              ]
+            },
+            {
+              "name": "Standard",
+              "status": "available",
+              "price": 5.78,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "per user per month",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "confluence-price"
+              ]
+            },
+            {
+              "name": "Premium",
+              "status": "available",
+              "price": 11.16,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "per user per month",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "confluence-price"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "confluence-price"
+          ],
+          "freeTrialEvidenceRefs": [
+            "confluence-price"
+          ],
+          "limits": [
+            {
+              "metric": "users",
+              "planName": "Free",
+              "value": 10,
+              "unit": "users",
+              "period": null,
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "confluence-price"
+              ]
+            },
+            {
+              "metric": "storage",
+              "planName": "Free",
+              "value": 2,
+              "unit": "GB",
+              "period": null,
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "confluence-price"
+              ]
+            }
+          ],
+          "pricingNotes": "The page states a 7-day free trial for Standard or Premium; card requirement is not stated in retrieved text. Annual pricing can vary by user tier."
+        },
+        "evidence": [
+          {
+            "id": "confluence-price",
+            "url": "https://www.atlassian.com/en/software/confluence/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Free forever for up to 10 users",
+              "Free plan 2 GB storage",
+              "Standard USD 5.78 per user per month",
+              "Premium USD 11.16 per user per month",
+              "7-day free trial for Standard or Premium"
+            ],
+            "evidenceLevel": "primary"
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "Initial pricing evidence capture from official vendor pricing page; requires independent review and schema validation before publication."
+        }
+      }
+    }
+  ]
+}
