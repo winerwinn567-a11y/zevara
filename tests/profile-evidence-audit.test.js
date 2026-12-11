@@ -102,3 +102,18 @@ test("audits all 59 source-backed profiles without mutating catalog or batches",
   assert.equal(JSON.stringify(catalog), beforeCatalog);
   assert.equal(JSON.stringify(batches), beforeBatches);
 });
+
+test("CLI runs the complete evidence audit and emits machine-readable JSON", () => {
+  const { spawnSync } = require("node:child_process");
+  const root = require("node:path").join(__dirname, "..");
+  const result = spawnSync(process.execPath, [
+    require("node:path").join(root, "scripts/audit-profile-evidence.js"),
+    "--today=2026-12-12"
+  ], { encoding: "utf8" });
+  assert.equal(result.status, 0, result.stderr || result.stdout);
+  const report = JSON.parse(result.stdout);
+  assert.equal(report.metrics.profileCount, 59);
+  assert.equal(report.metrics.evidenceCoverage, 100);
+  assert.equal(report.metrics.currentPricingEvidenceCoverage, 100);
+  assert.equal(report.errors.length, 0);
+});
