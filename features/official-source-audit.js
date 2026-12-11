@@ -100,8 +100,8 @@ function summarizeSourceAudit(items) {
     summary: {
       catalogCount: items.length,
       homepageReachableCount: count(item => item.pages.some(page => page.kind === "homepage" && page.status === "http_ok_html")),
-      pricingPageReachableCount: count(item => item.pages.some(page => page.kind === "pricing" && page.status === "http_ok_html")),
-      homepageOnlyCount: count(item => item.pages.some(page => page.kind === "homepage" && page.status === "http_ok_html") && !item.pages.some(page => page.kind === "pricing" && page.status === "http_ok_html")),
+      pricingPageReachableCount: count(item => item.pages.some(page => page.kind.startsWith("pricing") && page.status === "http_ok_html")),
+      homepageOnlyCount: count(item => item.pages.some(page => page.kind === "homepage" && page.status === "http_ok_html") && !item.pages.some(page => page.kind.startsWith("pricing") && page.status === "http_ok_html")),
       noReachablePageCount: count(item => !item.pages.some(page => page.status === "http_ok_html")),
       fetchErrorPageCount: pages.filter(page => page.status === "fetch_error" || page.status === "timeout" || page.status === "dns_error").length,
       nonHtmlPageCount: pages.filter(page => page.status === "non_html").length,
