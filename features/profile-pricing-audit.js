@@ -66,6 +66,10 @@ function auditProfilePricing({ batches, today, regionalFreshnessDays = 30 } = {}
         metrics.planCount++;
         if (plan.status === "available") metrics.availablePlans++;
         if (plan.status === "custom_quote") metrics.customQuotePlans++;
+        if (!Array.isArray(plan.evidenceRefs) || plan.evidenceRefs.length === 0) {
+          add("error", "plan-without-evidence", location + ":plan=" + plan.name,
+            "Every plan record must cite at least one profile evidence ID.");
+        }
         const hasPrice = typeof plan.price === "number" && Number.isFinite(plan.price);
         if (hasPrice) {
           metrics.pricedPlans++;
@@ -130,6 +134,10 @@ function auditProfilePricing({ batches, today, regionalFreshnessDays = 30 } = {}
       const trialDetails = pricing.trialDetails;
       if (trialDetails && typeof trialDetails === "object") {
         metrics.trialDetailsProfiles++;
+        if (!Array.isArray(trialDetails.evidenceRefs) || trialDetails.evidenceRefs.length === 0) {
+          add("error", "trial-details-without-evidence", location,
+            "Structured trial details must cite at least one profile evidence ID.");
+        }
         if (Number.isInteger(trialDetails.durationDays) && trialDetails.durationDays > 0) metrics.trialDurationsKnown++;
         for (const ref of trialDetails.evidenceRefs || []) {
           if (!evidenceIds.has(ref)) {
@@ -145,6 +153,10 @@ function auditProfilePricing({ batches, today, regionalFreshnessDays = 30 } = {}
       const limits = Array.isArray(pricing.limits) ? pricing.limits : [];
       metrics.limitRecords += limits.length;
       for (const limit of limits) {
+        if (!Array.isArray(limit.evidenceRefs) || limit.evidenceRefs.length === 0) {
+          add("error", "limit-without-evidence", location + ":limit=" + limit.metric,
+            "Every structured plan limit must cite at least one profile evidence ID.");
+        }
         if (limit.appliesTo === "free_plan") metrics.freePlanLimitRecords++;
         for (const ref of limit.evidenceRefs || []) {
           if (!evidenceIds.has(ref)) {
@@ -183,7 +195,8 @@ function auditProfilePricing({ batches, today, regionalFreshnessDays = 30 } = {}
           const match = evidence.find(source =>
             source && source.sourceType === "official_pricing_page" &&
             normalizeHttpsUrl(source.url) === regionalUrl &&
-            source.checkedAt === regional.checkedAt
+            source.checkedAt === regional.checkedAt &&
+            Array.isArray(regional.evidenceRefs) && regional.evidenceRefs.includes(source.id)
           );
           if (!regionalUrl || !match) {
             add("error", "regional-price-without-matching-evidence", regionalLocation,
