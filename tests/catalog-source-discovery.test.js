@@ -110,3 +110,21 @@ test("builds explicit pricing-field dispositions for every catalog ID", () => {
   assert.equal(report.items[1].pricingReviewState, "needs_source_discovery");
   assert.equal(report.items[1].fields.pricingPage.status, "not_found");
 });
+
+test("pricing gap report assigns a disposition to every live catalog ID", () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const { buildCatalogPricingGapReport } = require("../features/catalog-pricing-gap-report.js");
+  const root = path.join(__dirname, "..");
+  const catalog = JSON.parse(fs.readFileSync(path.join(root, "features/catalog.json"), "utf8"));
+  const dir = path.join(root, "reports/enrichment-batches");
+  const batches = fs.readdirSync(dir).filter(name => name.endsWith(".json")).sort().map(file => ({
+    file, data: JSON.parse(fs.readFileSync(path.join(dir, file), "utf8"))
+  }));
+  const report = buildCatalogPricingGapReport({ catalog, batches });
+  assert.equal(report.items.length, catalog.length);
+  assert.equal(new Set(report.items.map(item => item.catalogId)).size, catalog.length);
+  assert.equal(report.summary.catalogCount, catalog.length);
+  assert.equal(report.summary.profiledCount + report.summary.notStartedCount, catalog.length);
+  assert.equal(report.items.every(item => item.pricingReviewState && item.fields && item.nextAction), true);
+});
