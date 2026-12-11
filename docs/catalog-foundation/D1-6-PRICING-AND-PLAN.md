@@ -6,7 +6,7 @@ Dependency: D1.5 evidence foundation merged to Main (PR #172).
 
 ## Objective
 
-Represent software pricing as plan-level, time-bound, region-aware evidence. Distinguish advertised plans from numeric prices, free plans from free trials, usage limits from plan names, and unknown prices from custom quotes. The scope is every existing catalog tool (1,250 at this baseline), not only the 66 initial profile drafts.
+Represent software pricing as plan-level, time-bound, region-aware evidence. Distinguish advertised plans from numeric prices, free plans from free trials, usage limits from plan names, and unknown prices from custom quotes. The scope is every existing catalog tool (1,250 at this baseline), not only the initial pilot profile drafts.
 
 ## Current verified scope
 
@@ -14,7 +14,7 @@ Represent software pricing as plan-level, time-bound, region-aware evidence. Dis
 - Eleven enrichment batches contain 73 draft profiles (66 earlier profiles plus 7 official-pricing-page profiles for catalog IDs 54–59 and 62). These are a pilot/sample, not full catalog coverage.
 - The pricing model and read-only pricing auditor are implemented in PR #173.
 - PR #174 added a first source-backed enrichment pass to selected profiles and structured price options, pricing formulas and usage limits.
-- The existing automated pricing test asserts 66 profiles and 247 plan records: 214 available and 33 custom-quote plans.
+- The current automated pricing test asserts 73 profiles and 272 plan records: 237 available and 35 custom-quote plans.
 - The same test asserts 7 available plans without a numeric current price or explicit formula, 16 formula-priced plans, 21 price options, 41 structured limit records, and 1 regional pricing record.
 - The audit test asserts zero structural errors for those 73 draft profiles. This does not mean all pricing claims were independently verified or that all warnings/review work are resolved.
 
@@ -31,7 +31,7 @@ The pre-enrichment PR #173 baseline reported 26 available plans without numeric 
   - `regionalPricing`: region, ISO country code, currency, status, pricing URL, checked date, starting price, billing interval, plan breakdown and evidence references.
   - `priceOptions` and `priceFormula` for dated billing/promotional options and usage-based or formula pricing.
 - Added `features/profile-pricing-audit.js` and `scripts/audit-profile-pricing.js`.
-- Added tests for numeric prices, currency, billing intervals, price options, promotions, formula pricing, free-plan/trial evidence, trial details, limits, regional source/date matches, duplicate country records, schema constraints, read-only behavior, the 66-profile fixture, and the CLI.
+- Added tests for numeric prices, currency, billing intervals, price options, promotions, formula pricing, free-plan/trial evidence, trial details, limits, regional source/date matches, duplicate country records, schema constraints, read-only behavior, the 73-profile fixture, and the CLI.
 - PR #173 and PR #174 are merged to Main.
 
 ## Audit rules
