@@ -3,7 +3,7 @@
 const { collectEvidenceReferenceErrors } = require("../scripts/validate-catalog-profiles.js");
 const { isValidDate, normalizeHttpsUrl } = require("./profile-evidence-audit.js");
 
-function auditProfilePricing({ batches, today, regionalFreshnessDays = 30 } = {}) {
+function auditProfilePricing({ batches, catalog, today, regionalFreshnessDays = 30 } = {}) {
   if (!Array.isArray(batches)) throw new TypeError("batches must be an array");
   if (!isValidDate(today)) throw new TypeError("today must be a real YYYY-MM-DD date");
   if (!Number.isInteger(regionalFreshnessDays) || regionalFreshnessDays < 1 || regionalFreshnessDays > 3650) {
@@ -35,6 +35,7 @@ function auditProfilePricing({ batches, today, regionalFreshnessDays = 30 } = {}
     profilesWithRegionalPricing: 0
   };
   const reviewStates = {};
+  const profileCatalogIds = [];
   const add = (severity, code, location, message, extra = {}) => {
     const issue = { severity, code, location, message, ...extra };
     (severity === "error" ? errors : warnings).push(issue);
@@ -45,6 +46,7 @@ function auditProfilePricing({ batches, today, regionalFreshnessDays = 30 } = {}
     const records = batch && batch.data && Array.isArray(batch.data.records) ? batch.data.records : [];
     for (const record of records) {
       metrics.profileCount++;
+      if (record && Number.isInteger(record.catalogId)) profileCatalogIds.push(record.catalogId);
       const location = (batch.file || "batch") + ":catalogId=" + String(record && record.catalogId);
       const profile = record && record.profile;
       if (!profile || typeof profile !== "object" || Array.isArray(profile)) {
@@ -269,11 +271,39 @@ function auditProfilePricing({ batches, today, regionalFreshnessDays = 30 } = {}
     }
   }
 
+  let catalogCoverage = null;
+  if (catalog !== undefined) {
+    if (!Array.isArray(catalog)) throw new TypeError("catalog must be an array when provided");
+    const catalogIds = catalog.map(item => item && item.id).filter(Number.isInteger);
+    const catalogIdSet = new Set(catalogIds);
+    const profileIdSet = new Set(profileCatalogIds);
+    const duplicateCatalogIds = catalogIds.filter((id, index) => catalogIds.indexOf(id) !== index);
+    const duplicateProfileIds = profileCatalogIds.filter((id, index) => profileCatalogIds.indexOf(id) !== index);
+    const missingProfileIds = catalogIds.filter(id => !profileIdSet.has(id));
+    const profilesOutsideCatalog = profileCatalogIds.filter(id => !catalogIdSet.has(id));
+    catalogCoverage = {
+      catalogCount: catalog.length,
+      catalogIdsWithValidIntegerId: catalogIds.length,
+      profilesMatchedToCatalog: catalogIds.filter(id => profileIdSet.has(id)).length,
+      catalogIdsWithoutProfile: missingProfileIds.length,
+      missingProfileCatalogIds: missingProfileIds,
+      duplicateCatalogIds: [...new Set(duplicateCatalogIds)],
+      duplicateProfileCatalogIds: [...new Set(duplicateProfileIds)],
+      profileIdsOutsideCatalog: [...new Set(profilesOutsideCatalog)],
+      coveragePercent: catalogIds.length ? Number(((catalogIds.length - missingProfileIds.length) / catalogIds.length * 100).toFixed(2)) : 0
+    };
+    if (duplicateCatalogIds.length) add("error", "duplicate-catalog-id", "catalog", "Catalog contains duplicate numeric IDs.", { ids: [...new Set(duplicateCatalogIds)] });
+    if (duplicateProfileIds.length) add("error", "duplicate-profile-catalog-id", "enrichment-batches", "More than one pricing profile exists for a catalog ID.", { ids: [...new Set(duplicateProfileIds)] });
+    if (profilesOutsideCatalog.length) add("error", "profile-id-not-in-catalog", "enrichment-batches", "Pricing profiles reference catalog IDs that do not exist.", { ids: [...new Set(profilesOutsideCatalog)] });
+    if (missingProfileIds.length) add("warning", "catalog-pricing-profile-missing", "catalog", "Catalog items without a pricing profile remain unreviewed; no pricing facts were inferred.", { count: missingProfileIds.length });
+  }
+
   const warningCounts = {};
   for (const issue of warnings) warningCounts[issue.code] = (warningCounts[issue.code] || 0) + 1;
 
   return {
     metrics,
+    catalogCoverage,
     reviewStates,
     errors,
     warnings,
