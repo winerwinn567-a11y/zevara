@@ -93,3 +93,15 @@ test("does not follow redirects to a different vendor host", async () => {
   assert.equal(result.status, "redirect_external");
   assert.equal(calls, 1);
 });
+
+test("extracts pricing-page signals as review candidates, never verified facts", () => {
+  const { extractPricingSignals } = require("../features/official-source-audit.js");
+  const signals = extractPricingSignals("Starter $19/month billed annually. Free plan includes 500 contacts. Try a 14-day free trial. Enterprise: contact sales.");
+  assert.equal(signals.some(item => item.type === "price" && item.match.includes("$19")), true);
+  assert.equal(signals.some(item => item.type === "billing_interval" && /annually/.test(item.match)), true);
+  assert.equal(signals.some(item => item.type === "free_plan"), true);
+  assert.equal(signals.some(item => item.type === "free_trial"), true);
+  assert.equal(signals.some(item => item.type === "usage_limit" && /500 contacts/.test(item.match)), true);
+  assert.equal(signals.some(item => item.type === "custom_quote"), true);
+  assert.equal(signals.every(item => item.verified === false && item.reviewState === "candidate_needs_review"), true);
+});
