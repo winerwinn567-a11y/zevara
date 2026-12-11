@@ -19,6 +19,8 @@ function auditProfilePricing({ batches, today, regionalFreshnessDays = 30 } = {}
     customQuotePlans: 0,
     availablePlansWithoutPrice: 0,
     pricedPlans: 0,
+    plansWithOfficialPricingEvidence: 0,
+    plansWithoutPricingPageEvidence: 0,
     freePlanClaims: 0,
     freePlanEvidenceLinked: 0,
     freeTrialClaims: 0,
@@ -84,6 +86,15 @@ function auditProfilePricing({ batches, today, regionalFreshnessDays = 30 } = {}
         if (plan.status === "custom_quote" && hasPrice) {
           add("warning", "custom-quote-has-numeric-price", location + ":plan=" + plan.name,
             "A custom-quote plan also has a numeric price; confirm whether this is a published starting price or an internal estimate.");
+        }
+        const planSources = (plan.evidenceRefs || []).map(ref => evidence.find(source => source && source.id === ref)).filter(Boolean);
+        if (planSources.some(source => source.sourceType === "official_pricing_page")) {
+          metrics.plansWithOfficialPricingEvidence++;
+        } else {
+          metrics.plansWithoutPricingPageEvidence++;
+          add("warning", "plan-without-pricing-page-evidence", location + ":plan=" + plan.name,
+            "Plan evidence does not include an official pricing-page source; review whether the cited product/documentation page explicitly supports the plan details.",
+            { sourceTypes: planSources.map(source => source.sourceType) });
         }
         for (const ref of plan.evidenceRefs || []) {
           if (!evidenceIds.has(ref)) {
@@ -177,7 +188,10 @@ function auditProfilePricing({ batches, today, regionalFreshnessDays = 30 } = {}
           }
         }
 
-        if (isValidDate(regional.checkedAt)) {
+        if (!isValidDate(regional.checkedAt)) {
+          add("error", "invalid-regional-pricing-date", regionalLocation,
+            "Regional pricing checkedAt must be a real YYYY-MM-DD date.");
+        } else {
           const ageDays = Math.floor((todayMs - Date.parse(regional.checkedAt + "T00:00:00Z")) / 86400000);
           if (ageDays < 0) {
             add("error", "future-regional-pricing-date", regionalLocation,
