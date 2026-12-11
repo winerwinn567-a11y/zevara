@@ -55,3 +55,40 @@ test("summarizes fetch states without treating a homepage as pricing evidence", 
   assert.equal(report.summary.homepageOnlyCount, 1);
   assert.equal(report.summary.fetchErrorPageCount, 1);
 });
+
+test("audits homepage and follows only same-host pricing links", async () => {
+  const { auditCatalog } = require("../scripts/audit-official-source-pages.js");
+  const calls = [];
+  const fetchImpl = async url => {
+    calls.push(url);
+    if (url === "https://vendor.example/") {
+      return new Response('<html><head><title>Vendor</title><meta name="description" content="Official"></head><body><a href="/pricing">Pricing</a><a href="https://other.example/pricing">External</a></body></html>', {
+        status: 200, headers: { "content-type": "text/html; charset=utf-8" }
+      });
+    }
+    return new Response('<html><head><title>Pricing</title></head><body>$10 per month</body></html>', {
+      status: 200, headers: { "content-type": "text/html" }
+    });
+  };
+  const report = await auditCatalog({
+    catalog: [{ id: 1, name: "Vendor", officialWebsiteUrl: "https://vendor.example/" }],
+    fetchImpl,
+    concurrency: 1
+  });
+  assert.deepEqual(calls, ["https://vendor.example/", "https://vendor.example/pricing"]);
+  assert.equal(report.items[0].pages[0].title, "Vendor");
+  assert.equal(report.summary.homepageReachableCount, 1);
+  assert.equal(report.summary.pricingPageReachableCount, 1);
+  assert.equal(report.summary.sourceClaimsVerified, false);
+});
+
+test("does not follow redirects to a different vendor host", async () => {
+  const { fetchOfficialPage } = require("../scripts/audit-official-source-pages.js");
+  let calls = 0;
+  const result = await fetchOfficialPage("https://vendor.example/pricing", "pricing", "test", async () => {
+    calls += 1;
+    return new Response(null, { status: 302, headers: { location: "https://attacker.example/collect" } });
+  });
+  assert.equal(result.status, "redirect_external");
+  assert.equal(calls, 1);
+});
