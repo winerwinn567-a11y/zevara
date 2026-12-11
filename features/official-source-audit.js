@@ -129,6 +129,9 @@ function extractPricingSignals(text, max = 30) {
 function summarizeSourceAudit(items) {
   if (!Array.isArray(items)) throw new TypeError("items must be an array");
   const pages = items.flatMap(item => Array.isArray(item.pages) ? item.pages : []);
+  const signals = pages.flatMap(page => Array.isArray(page.pricingSignals) ? page.pricingSignals : []);
+  const signalCounts = {};
+  for (const signal of signals) signalCounts[signal.type] = (signalCounts[signal.type] || 0) + 1;
   const count = predicate => items.filter(predicate).length;
   return {
     schemaVersion: "1.0",
@@ -143,6 +146,9 @@ function summarizeSourceAudit(items) {
       nonHtmlPageCount: pages.filter(page => page.status === "non_html").length,
       externalRedirectCount: pages.filter(page => page.status === "redirect_external").length,
       discoveredPricingLinkCount: items.reduce((sum, item) => sum + (item.discoveredPricingLinks || []).length, 0),
+      pricingSignalVendorCount: count(item => item.pages.some(page => Array.isArray(page.pricingSignals) && page.pricingSignals.length > 0)),
+      pricingSignalCount: signals.length,
+      pricingSignalCounts: signalCounts,
       sourceClaimsVerified: false
     },
     items
