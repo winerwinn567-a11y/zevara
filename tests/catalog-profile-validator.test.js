@@ -65,6 +65,24 @@ test("schema validator rejects missing required fields, unknown profile fields a
   assert.ok(invalid.some(item => /URI/i.test(item)), JSON.stringify(invalid, null, 2));
 });
 
+
+test("validator accounts for the full 1,250-product catalog, not only enriched sample batches", () => {
+  const report = auditEnrichmentBatches({ catalog, batches, schema });
+  assert.equal(report.catalogCount, 1250);
+  assert.equal(report.uniqueCatalogCount, 1250);
+  assert.equal(report.profileCount, 59);
+  assert.equal(report.coveredCatalogIds, 59);
+  assert.equal(report.missingProfileCatalogIds.length, 1191);
+  assert.equal(report.coveragePercent, 4.72);
+  assert.ok(report.missingProfileCatalogIds.includes("1250"));
+});
+
+test("strict completeness mode is explicit and separate from incremental batch validation", () => {
+  const report = auditEnrichmentBatches({ catalog, batches, schema });
+  assert.equal(report.isCatalogComplete, false);
+  assert.equal(report.missingProfileCatalogIds.length, 1191);
+});
+
 test("validation is read-only and does not promote in-progress profiles", () => {
   const before = JSON.stringify(batches);
   const report = auditEnrichmentBatches({ catalog, batches, schema });
