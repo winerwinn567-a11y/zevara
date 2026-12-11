@@ -491,7 +491,7 @@
         "pricing": {
           "pricingModel": "freemium",
           "freePlan": "yes",
-          "freeTrial": "unknown",
+          "freeTrial": "yes",
           "currency": "USD",
           "region": "United States",
           "startingPrice": null,
@@ -499,7 +499,7 @@
           "billingUnit": "US price not confirmed in retrieved localized page; pricing varies by individual/family/team plan and billing term.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://www.dropbox.com/plans",
-          "checkedAt": "2026-12-05",
+          "checkedAt": "2026-12-12",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -526,7 +526,8 @@
               "region": "United States",
               "evidenceRefs": [
                 "dropbox-price"
-              ]
+              ],
+              "priceNotes": "Fetched page shows $9.99/month; currency/market not explicit, so numeric price remains unknown."
             },
             {
               "name": "Family",
@@ -539,7 +540,8 @@
               "region": "United States",
               "evidenceRefs": [
                 "dropbox-price"
-              ]
+              ],
+              "priceNotes": "Fetched page shows $16.99/month for up to six users; currency/market not explicit, so numeric price remains unknown."
             },
             {
               "name": "Standard",
@@ -550,6 +552,61 @@
               "billingUnit": "Retrieved regional price $15/user/month; team storage starts at 3 TB; verify US checkout",
               "minimumQuantity": 1,
               "region": "United States",
+              "evidenceRefs": [
+                "dropbox-price"
+              ],
+              "priceNotes": "Fetched page shows $15/user/month and team storage from 3 TB; currency/market not explicit, so numeric price remains unknown."
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "dropbox-price"
+          ],
+          "freeTrialEvidenceRefs": [
+            "dropbox-price"
+          ],
+          "trialDetails": {
+            "durationDays": 30,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "Official plans page title and eligible Standard/Advanced plan CTAs indicate a 30-day free trial; payment requirement was not exposed in the fetched page.",
+            "evidenceRefs": [
+              "dropbox-price"
+            ]
+          },
+          "pricingNotes": "The fetched plans page shows $9.99/month Plus, $16.99/month Family and $15/user/month Standard, but the page did not explicitly label the currency/market in the extracted text. Keep these amounts unconfirmed until localized checkout confirms currency.",
+          "limits": [
+            {
+              "metric": "Storage",
+              "planName": "Basic",
+              "value": 2,
+              "unit": "GB",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "dropbox-price"
+              ]
+            },
+            {
+              "metric": "Shared storage",
+              "planName": "Family",
+              "value": 2,
+              "unit": "TB",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "dropbox-price"
+              ]
+            },
+            {
+              "metric": "Team storage",
+              "planName": "Standard",
+              "value": 3,
+              "unit": "TB",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
               "evidenceRefs": [
                 "dropbox-price"
               ]
@@ -585,14 +642,15 @@
         "evidence": [
           {
             "id": "dropbox-price",
-            "url": "https://www.dropbox.com/id/buy",
+            "url": "https://www.dropbox.com/plans",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-05",
+            "checkedAt": "2026-12-12",
             "supports": [
               "Basic free plan offers 2 GB storage",
-              "Plus $9.99/month for one person and 2 TB storage in retrieved regional page",
-              "Family $16.99/month for up to six users and 2 TB shared storage",
-              "Standard $15/user/month with team storage starting at 3 TB",
+              "Plus displayed at $9.99/month for one person; currency/market requires checkout confirmation",
+              "Family displayed at $16.99/month for up to six users and 2 TB shared storage",
+              "Standard displayed at $15/user/month with team storage starting at 3 TB",
+              "Eligible Standard/Advanced plans show a 30-day free trial; card requirement not exposed",
               "Plan-specific transfer limits and file recovery windows"
             ],
             "evidenceLevel": "primary",
