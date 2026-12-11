@@ -36,7 +36,7 @@ function normalizeHttpsUrl(value) {
     const url = new URL(value);
     if (url.protocol !== "https:" || !url.hostname) return "";
     url.hash = "";
-    if (url.pathname.length > 1) url.pathname = url.pathname.replace(/\\/+$/, "");
+    if (url.pathname.length > 1) url.pathname = url.pathname.replace(/\/+$/, "");
     return url.href;
   } catch (_) {
     return "";
