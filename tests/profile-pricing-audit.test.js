@@ -177,7 +177,7 @@ test("schema accepts D1.6 pricing structures and rejects invalid country codes",
   assert.ok(validateAgainstSchema(valid, pricingSchema, schema, "pricing").some(error => error.includes("countryCode")));
 });
 
-test("audits all 59 existing profiles without mutating any batch", () => {
+test("audits all 66 existing profiles without mutating any batch", () => {
   const root = pathLib.join(__dirname, "..");
   const dir = pathLib.join(root, "reports/enrichment-batches");
   const batches = fs.readdirSync(dir).filter(file => file.endsWith(".json")).sort().map(file => ({
@@ -185,14 +185,14 @@ test("audits all 59 existing profiles without mutating any batch", () => {
   }));
   const before = JSON.stringify(batches);
   const report = auditProfilePricing({ batches, today: "2026-12-12" });
-  assert.equal(report.metrics.profileCount, 59);
-  assert.equal(report.metrics.planCount, 225);
-  assert.equal(report.metrics.availablePlans, 192);
+  assert.equal(report.metrics.profileCount, 66);
+  assert.equal(report.metrics.planCount, 247);
+  assert.equal(report.metrics.availablePlans, 214);
   assert.equal(report.metrics.customQuotePlans, 33);
   assert.equal(report.metrics.availablePlansWithoutPrice, 7);
   assert.equal(report.metrics.formulaPricedPlans, 12);
   assert.equal(report.metrics.priceOptionCount, 21);
-  assert.equal(report.metrics.limitRecords, 30);
+  assert.equal(report.metrics.limitRecords, 40);
   assert.equal(report.metrics.regionalPricingRecords, 1);
   assert.equal(report.errors.length, 0, JSON.stringify(report.errors.slice(0, 20), null, 2));
   assert.equal(JSON.stringify(batches), before);
