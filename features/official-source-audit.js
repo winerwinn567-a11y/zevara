@@ -103,9 +103,11 @@ function extractPricingSignals(text, max = 30) {
   ];
   const signals = [];
   const seen = new Set();
+  const perTypeLimit = Math.max(1, Math.ceil(max / rules.length));
   for (const [type, regex] of rules) {
     let match;
-    while ((match = regex.exec(text)) !== null && signals.length < max * 4) {
+    let typeCount = 0;
+    while ((match = regex.exec(text)) !== null && signals.length < max && typeCount < perTypeLimit) {
       const normalized = match[0].replace(/\s+/g, " ").trim();
       const key = type + ":" + normalized.toLowerCase();
       if (seen.has(key)) continue;
@@ -119,6 +121,7 @@ function extractPricingSignals(text, max = 30) {
         verified: false,
         reviewState: "candidate_needs_review"
       });
+      typeCount += 1;
       if (signals.length >= max) break;
     }
     if (signals.length >= max) break;
