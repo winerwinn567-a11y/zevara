@@ -1,7 +1,7 @@
 # D1.6 — Pricing & Plan
 
 Date: 2026-12-12
-Status: Pricing model and audit foundation merged to Main in PR #173 on 2026-12-12; factual pricing review remains in progress.
+Status: Pricing model/audit foundation (PR #173) and source-backed enrichment (PR #174) merged to Main on 2026-12-12. Factual review remains in progress.
 Dependency: D1.5 completed and merged to Main (PR #172).
 
 ## Objective
@@ -64,7 +64,8 @@ A read-only audit of the nine enrichment batches found:
 - [x] Full 59-profile audit and CLI are covered by tests.
 - [x] Fresh CI passes on the final PR head: 524/524 catalog tests, 524/524 BENITEZH regression tests, and 587/587 Zevara source regression tests.
 - [ ] Human review queue is reconciled; unsupported values remain unknown.
-- [x] PR #173 merged to Main; post-merge checks pass (524/524 and 587/587). Production deployment is READY.
+- [x] PR #173 (pricing model/audit) and PR #174 (source-backed draft enrichment) merged to Main.
+- [x] Final PR #174 CI: 528/528 catalog tests, 528/528 BENITEZH regression tests, 591/591 Zevara source regression tests; post-merge tests pass (528/528 and 591/591). Production deployment is READY; the homepage and updated schema endpoint were smoke-checked.
 
 ## Remaining review work
 
