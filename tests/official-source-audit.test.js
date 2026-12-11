@@ -80,6 +80,8 @@ test("audits homepage and follows only same-host pricing links", async () => {
   assert.equal(report.items[0].pages[0].title, "Vendor");
   assert.equal(report.summary.homepageReachableCount, 1);
   assert.equal(report.summary.pricingPageReachableCount, 1);
+  assert.equal(report.items[0].pages[1].pricingSignals.some(signal => signal.type === "price"), true);
+  assert.equal(report.summary.pricingSignalVendorCount, 1);
   assert.equal(report.summary.sourceClaimsVerified, false);
 });
 
