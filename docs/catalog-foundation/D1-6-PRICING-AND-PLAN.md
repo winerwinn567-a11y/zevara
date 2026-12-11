@@ -51,9 +51,9 @@ The pre-enrichment PR #173 baseline reported 26 available plans without numeric 
 
 ## Full-catalog live source scan baseline
 
-The latest full-catalog live scan fetched official homepage and pricing-source candidates for all 1,250 catalog IDs. It reached 935 homepages and 750 pricing pages, discovered 1,419 pricing-like links, and extracted 5,637 text signals from 659 tools. Signal counts: 2,040 amount/price candidates, 1,543 billing-interval candidates, 984 usage-limit candidates, 507 custom-quote candidates, 398 free-trial candidates, and 165 free-plan candidates.
+The latest full-catalog live scan fetched official homepage and pricing-source candidates for all 1,250 catalog IDs. It reached 935 homepages and 748 pricing pages, discovered 1,415 pricing-like links, and extracted 5,412 text signals from 657 tools. Signal counts: 1,958 amount/price candidates, 1,479 billing-interval candidates, 946 usage-limit candidates, 485 custom-quote candidates, 385 free-trial candidates, and 159 free-plan candidates.
 
-The detailed 15.5 MB JSON report is retained on the `d1-6-audit-reports` branch at `reports/d1-6-official-source-audit.json`; the per-tool evidence review queue is retained alongside it. All 5,637 signals are explicitly unverified review candidates. A reachable page or extracted amount is not sufficient evidence that the price is current, applies to the listed product/region, or represents the correct billing basis.
+The detailed 15.5 MB JSON report is retained on the `d1-6-audit-reports` branch at `reports/d1-6-official-source-audit.json`; the per-tool evidence review queue is retained alongside it. All 5,412 signals are explicitly unverified review candidates. A reachable page or extracted amount is not sufficient evidence that the price is current, applies to the listed product/region, or represents the correct billing basis.
 
 ## Remaining work — mandatory before D1.6 can be closed
 
