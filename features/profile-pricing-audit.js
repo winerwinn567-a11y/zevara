@@ -19,6 +19,8 @@ function auditProfilePricing({ batches, today, regionalFreshnessDays = 30 } = {}
     customQuotePlans: 0,
     availablePlansWithoutPrice: 0,
     pricedPlans: 0,
+    priceOptionCount: 0,
+    formulaPricedPlans: 0,
     plansWithOfficialPricingEvidence: 0,
     plansWithoutPricingPageEvidence: 0,
     freePlanClaims: 0,
@@ -71,6 +73,12 @@ function auditProfilePricing({ batches, today, regionalFreshnessDays = 30 } = {}
             "Every plan record must cite at least one profile evidence ID.");
         }
         const hasPrice = typeof plan.price === "number" && Number.isFinite(plan.price);
+        const hasFormula = typeof plan.priceFormula === "string" && Boolean(plan.priceFormula.trim());
+        const priceOptions = Array.isArray(plan.priceOptions) ? plan.priceOptions : [];
+        const hasCurrentOptionPrice = priceOptions.some(option =>
+          option && option.status === "current" && typeof option.price === "number" && Number.isFinite(option.price)
+        );
+        if (hasFormula) metrics.formulaPricedPlans++;
         if (hasPrice) {
           metrics.pricedPlans++;
           if (!/^[A-Z]{3}$/.test(String(plan.currency || ""))) {
@@ -84,11 +92,46 @@ function auditProfilePricing({ batches, today, regionalFreshnessDays = 30 } = {}
         } else if (plan.price !== null && plan.price !== undefined && typeof plan.price !== "number") {
           add("error", "plan-price-not-numeric", location + ":plan=" + plan.name,
             "A plan price must be a number or null; do not parse or guess a text value.");
-        } else if (plan.status === "available") {
+        } else if (plan.status === "available" && !hasFormula && !hasCurrentOptionPrice) {
           metrics.availablePlansWithoutPrice++;
           add("warning", "available-plan-price-missing", location + ":plan=" + plan.name,
-            "The plan is listed as available but has no numeric price; keep its price unknown until confirmed.",
+            "The plan is listed as available but has no numeric current price or explicit pricing formula; keep the amount unknown until confirmed.",
             { planName: plan.name, billingInterval: plan.billingInterval || null });
+        }
+
+        for (const option of priceOptions) {
+          metrics.priceOptionCount++;
+          const optionLocation = location + ":plan=" + plan.name + ":priceOption";
+          if (!Array.isArray(option.evidenceRefs) || option.evidenceRefs.length === 0) {
+            add("error", "price-option-without-evidence", optionLocation,
+              "Every billing or promotional price option must cite at least one evidence ID.");
+          }
+          if (typeof option.price === "number" && Number.isFinite(option.price)) {
+            if (!/^[A-Z]{3}$/.test(String(option.currency || ""))) {
+              add("error", "price-option-missing-currency", optionLocation,
+                "A numeric price option requires an explicit ISO 4217 currency code.");
+            }
+            if (option.price > 0 && (!option.billingInterval || option.billingInterval === "unknown")) {
+              add("error", "price-option-missing-billing-interval", optionLocation,
+                "A positive price option requires a billing interval or explicit usage/custom basis.");
+            }
+          }
+          if (option.status === "promotional" &&
+              (!Number.isInteger(option.promotionDurationMonths) || option.promotionDurationMonths < 1 ||
+               !String(option.promotionEligibility || "").trim())) {
+            add("error", "promotional-price-incomplete", optionLocation,
+              "Promotional price options require a duration and eligibility/terms note.");
+          }
+          if (!isValidDate(option.checkedAt)) {
+            add("error", "invalid-price-option-date", optionLocation,
+              "Price option checkedAt must be a real YYYY-MM-DD date.");
+          }
+          for (const ref of option.evidenceRefs || []) {
+            if (!evidenceIds.has(ref)) {
+              add("error", "unresolved-pricing-evidence-reference", optionLocation,
+                "Price option evidence reference is missing from the profile evidence list.", { evidenceRef: ref });
+            }
+          }
         }
         if (plan.status === "custom_quote" && hasPrice) {
           add("warning", "custom-quote-has-numeric-price", location + ":plan=" + plan.name,
