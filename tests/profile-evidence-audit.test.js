@@ -150,7 +150,7 @@ test("CLI runs the complete evidence audit and emits machine-readable JSON", () 
   ], { encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr || result.stdout);
   const report = JSON.parse(result.stdout);
-  assert.equal(report.metrics.profileCount, 81);
+  assert.equal(report.metrics.profileCount, 85);
   assert.equal(report.metrics.evidenceCoverage, 100);
   assert.equal(report.metrics.currentPricingEvidenceCoverage, 100);
   assert.equal(report.errors.length, 0);
