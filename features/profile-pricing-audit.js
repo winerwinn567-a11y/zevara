@@ -182,6 +182,10 @@ function auditProfilePricing({ batches, today, regionalFreshnessDays = 30 } = {}
             "Structured trial details must cite at least one profile evidence ID.");
         }
         if (Number.isInteger(trialDetails.durationDays) && trialDetails.durationDays > 0) metrics.trialDurationsKnown++;
+        else if (pricing.freeTrial === "yes") {
+          add("warning", "trial-duration-unknown", location,
+            "A free trial is claimed but its duration is not confirmed in the structured trial details.");
+        }
         for (const ref of trialDetails.evidenceRefs || []) {
           if (!evidenceIds.has(ref)) {
             add("error", "unresolved-pricing-evidence-reference", location + ":trialDetails",
