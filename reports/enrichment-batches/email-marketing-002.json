@@ -306,7 +306,7 @@
         "pricing": {
           "pricingModel": "freemium",
           "freePlan": "yes",
-          "freeTrial": "no",
+          "freeTrial": "unknown",
           "currency": "USD",
           "region": "United States",
           "startingPrice": 16,
@@ -314,7 +314,7 @@
           "billingUnit": "Standard starts at $16/month; Free allows 500 emails/month to 250 contacts; prices depend on audience and country.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://www.omnisend.com/pricing",
-          "checkedAt": "2026-12-05",
+          "checkedAt": "2026-12-12",
           "status": "current",
           "plans": [
             {
@@ -336,24 +336,88 @@
               "price": 16,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Starts at $16/month; email sends 12× list size",
+              "billingUnit": "$16/month at 500 contacts; billing is in USD and tier changes with contact count.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
                 "om-help-price"
+              ],
+              "priceOptions": [
+                {
+                  "price": 16,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per month at 500 contacts",
+                  "region": "USD pricing",
+                  "countryCode": null,
+                  "status": "current",
+                  "checkedAt": "2026-12-12",
+                  "promotionDurationMonths": null,
+                  "promotionEligibility": null,
+                  "evidenceRefs": [
+                    "om-price"
+                  ]
+                },
+                {
+                  "price": 11.2,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per month at 500 contacts",
+                  "region": "USD pricing",
+                  "countryCode": null,
+                  "status": "promotional",
+                  "checkedAt": "2026-12-12",
+                  "promotionDurationMonths": 3,
+                  "promotionEligibility": "30% discount displayed for the first 3 months; verify checkout eligibility.",
+                  "evidenceRefs": [
+                    "om-price"
+                  ]
+                }
               ]
             },
             {
               "name": "Pro",
               "status": "available",
-              "price": null,
+              "price": 59,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Price depends on billable list size; unlimited email sends subject to fair use",
+              "billingUnit": "$59/month at 2,500 contacts; pricing changes with billable contact count.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
                 "om-price"
+              ],
+              "priceOptions": [
+                {
+                  "price": 59,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per month at 2,500 contacts",
+                  "region": "USD pricing",
+                  "countryCode": null,
+                  "status": "current",
+                  "checkedAt": "2026-12-12",
+                  "promotionDurationMonths": null,
+                  "promotionEligibility": null,
+                  "evidenceRefs": [
+                    "om-price"
+                  ]
+                },
+                {
+                  "price": 41.3,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per month at 2,500 contacts",
+                  "region": "USD pricing",
+                  "countryCode": null,
+                  "status": "promotional",
+                  "checkedAt": "2026-12-12",
+                  "promotionDurationMonths": 3,
+                  "promotionEligibility": "30% discount displayed for the first 3 months; verify checkout eligibility.",
+                  "evidenceRefs": [
+                    "om-price"
+                  ]
+                }
               ]
             },
             {
@@ -365,6 +429,48 @@
               "billingUnit": "Custom contacts and email volume",
               "minimumQuantity": 1,
               "region": "United States",
+              "evidenceRefs": [
+                "om-price"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "om-price"
+          ],
+          "pricingNotes": "Page states prices in local currencies are estimates and billing is in USD. Current fetched tier examples: Standard $16/month at 500 contacts; Pro $59/month at 2,500 contacts. Displayed 30% offer applies for the first 3 months; confirm eligibility at checkout.",
+          "limits": [
+            {
+              "metric": "Contacts",
+              "planName": "Free",
+              "value": 250,
+              "unit": "contacts",
+              "period": null,
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "om-price"
+              ]
+            },
+            {
+              "metric": "Monthly emails",
+              "planName": "Free",
+              "value": 500,
+              "unit": "emails",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "om-price"
+              ]
+            },
+            {
+              "metric": "Monthly web push notifications",
+              "planName": "Free",
+              "value": 500,
+              "unit": "notifications",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
               "evidenceRefs": [
                 "om-price"
               ]
@@ -402,12 +508,13 @@
             "id": "om-price",
             "url": "https://www.omnisend.com/pricing/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-05",
+            "checkedAt": "2026-12-12",
             "supports": [
-              "Free plan 250 contacts, 500 emails/month and 500 web push notifications",
-              "Standard and Pro tiers and plan-dependent send limits",
-              "24/7 support statement",
-              "Ecommerce automation and SMS pricing context"
+              "Free plan includes up to 250 contacts, 500 emails per month and 500 web push notifications per month; no credit card required",
+              "Standard is $16/month at 500 contacts; Pro is $59/month at 2,500 contacts in the current USD billing view",
+              "A 30% discount for the first 3 months is displayed for paid tiers; eligibility should be confirmed at checkout",
+              "Prices in local currencies are estimates; billing is in USD",
+              "Pro includes unlimited monthly emails subject to contact tier/fair-use rules"
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
@@ -906,7 +1013,7 @@
         },
         "pricing": {
           "pricingModel": "subscription",
-          "freePlan": "no",
+          "freePlan": "unknown",
           "freeTrial": "unknown",
           "currency": "USD",
           "region": "United States",
@@ -915,7 +1022,7 @@
           "billingUnit": "Vendor pricing depends on subscriber tier and current selected plan; retrieved pricing content did not expose a stable base amount.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://www.campaignmonitor.com/pricing",
-          "checkedAt": "2026-12-05",
+          "checkedAt": "2026-12-12",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -929,7 +1036,9 @@
               "region": "United States",
               "evidenceRefs": [
                 "cm-price"
-              ]
+              ],
+              "priceFormula": "Contact-tier pricing; exact amount requires selecting a contact count in the vendor calculator and was not exposed in this fetch.",
+              "priceNotes": "Keep the amount unknown until a fixed contact count is selected and the checkout price is recorded."
             },
             {
               "name": "Essentials",
@@ -942,9 +1051,12 @@
               "region": "United States",
               "evidenceRefs": [
                 "cm-price"
-              ]
+              ],
+              "priceFormula": "Contact-tier pricing; exact amount requires selecting a contact count in the vendor calculator and was not exposed in this fetch.",
+              "priceNotes": "Keep the amount unknown until a fixed contact count is selected and the checkout price is recorded."
             }
-          ]
+          ],
+          "pricingNotes": "Current page uses a contact-count selector/calculator. The page references a Free tier, but its eligibility and limits were not sufficiently clear in this fetch; Lite and Essentials numeric amounts were not exposed."
         },
         "trust": {
           "securityClaims": [],
@@ -977,12 +1089,11 @@
             "id": "cm-price",
             "url": "https://www.campaignmonitor.com/pricing/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-05",
+            "checkedAt": "2026-12-12",
             "supports": [
-              "Lite and Essentials plan feature descriptions",
-              "Email and phone support during regional business hours",
-              "API access and integration categories",
-              "Plan-dependent automation, segmentation and reporting features"
+              "Lite and Essentials feature tiers and plan-dependent automation, segmentation and reporting",
+              "Pricing depends on selected contact count and monthly/annual billing; current page extraction did not expose a stable numeric amount",
+              "Page references a Free tier, but its eligibility and limits require further review"
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
