@@ -1,0 +1,573 @@
+{
+  "batchId": "pricing-2026-12-official-source-004",
+  "createdAt": "2026-12-11",
+  "scope": "Initial official pricing-page evidence capture for four additional catalog records (IDs 101, 383, 773 and 1082). Internal review artifacts only; not public catalog replacements.",
+  "targetMarket": "Global where source permits; USD is explicit only for MarginEdge. Dollar-denominated prices on other pages remain raw strings when ISO currency is not explicit.",
+  "rules": [
+    "Only claims visible on official vendor pricing pages are recorded.",
+    "Numeric prices are populated only when the source explicitly supports an ISO currency and billing basis.",
+    "Ambiguous currency, region or billing toggle mapping remains raw text with null numeric price.",
+    "All profiles remain in_progress; no profile is verified or publicly promoted."
+  ],
+  "records": [
+    {
+      "catalogId": 101,
+      "name": "Metabase",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Metabase",
+          "productName": "Metabase",
+          "productUrl": "https://www.metabase.com/",
+          "officialHomepageUrl": "https://www.metabase.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "yes",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "unknown",
+          "billingUnit": "Open Source Free tier; Starter $90/month billed yearly ($100 monthly or $1,080/year); Pro $517.50/month billed yearly ($575 monthly or $6,210/year). Currency code is not explicit.",
+          "pricingPageUrl": "https://www.metabase.com/pricing?use_case=bi",
+          "checkedAt": "2026-12-11",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Open Source Free",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "Free open-source/self-hosted offering; unlimited users, questions and dashboards",
+              "evidenceRefs": [
+                "metabase-price"
+              ]
+            },
+            {
+              "name": "Starter",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "$90/month billed yearly ($1,080/year) or $100/month; first 5 users included; extra users $6/user/month or $65/user/year",
+              "evidenceRefs": [
+                "metabase-price"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "$517.50/month billed yearly ($6,210/year) or $575/month; first 10 users included; extra users $12/user/month or $130/user/year",
+              "evidenceRefs": [
+                "metabase-price"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "metabase-price"
+          ],
+          "freeTrialEvidenceRefs": [
+            "metabase-price"
+          ],
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "unknown",
+            "trialType": "full_featured",
+            "notes": "Official page says 14 days free trial and upgrade anytime.",
+            "evidenceRefs": [
+              "metabase-price"
+            ]
+          },
+          "limits": [
+            {
+              "metric": "Included users",
+              "planName": "Starter",
+              "value": 5,
+              "unit": "users",
+              "period": "included in plan",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "metabase-price"
+              ]
+            },
+            {
+              "metric": "Included users",
+              "planName": "Pro",
+              "value": 10,
+              "unit": "users",
+              "period": "included in plan",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "metabase-price"
+              ]
+            }
+          ],
+          "pricingNotes": "Page has monthly/yearly selectors and states 10% savings on yearly billing. Currency ISO code is not explicit in captured text, so numeric prices remain null. Embedded Analytics is a separate pricing page."
+        },
+        "evidence": [
+          {
+            "id": "metabase-price",
+            "url": "https://www.metabase.com/pricing?use_case=bi",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-11",
+            "supports": [
+              "Open Source Free tier is listed",
+              "Starter lists $90/month billed yearly, $100/month and $1,080/year",
+              "Pro lists $517.50/month billed yearly, $575/month and $6,210/year",
+              "Starter includes first 5 users; extra users $6/month or $65/year",
+              "Pro includes first 10 users; extra users $12/month or $130/year",
+              "Official page advertises a 14-day free trial"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Currency code is not explicit; numeric prices intentionally remain null."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-11",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Initial live official pricing-page capture. Claims remain in progress pending independent review."
+        }
+      }
+    },
+    {
+      "catalogId": 383,
+      "name": "Speechmatics",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Speechmatics",
+          "productName": "Speechmatics",
+          "productUrl": "https://www.speechmatics.com/",
+          "officialHomepageUrl": "https://www.speechmatics.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "usage_based",
+          "freePlan": "unknown",
+          "freeTrial": "unknown",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "usage_based",
+          "billingUnit": "Usage-based speech-to-text pricing per audio hour; rates vary by model and pre-recorded vs real-time processing. Official page shows $0.16–$0.54/hour, but no ISO currency code in captured text.",
+          "pricingPageUrl": "https://www.speechmatics.com/pricing",
+          "checkedAt": "2026-12-11",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Pre-recorded — Melia 1 Multilingual",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "$0.16 per audio hour; model-training opt-in discount shown",
+              "evidenceRefs": [
+                "speechmatics-price"
+              ]
+            },
+            {
+              "name": "Pre-recorded — Enhanced",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "$0.50 per audio hour",
+              "evidenceRefs": [
+                "speechmatics-price"
+              ]
+            },
+            {
+              "name": "Pre-recorded — Oak 1 Medical",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "$0.20 per audio hour",
+              "evidenceRefs": [
+                "speechmatics-price"
+              ]
+            },
+            {
+              "name": "Pre-recorded — Standard",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "$0.30 per audio hour",
+              "evidenceRefs": [
+                "speechmatics-price"
+              ]
+            },
+            {
+              "name": "Real-time — Melia 1 Multilingual",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "$0.27 per audio hour",
+              "evidenceRefs": [
+                "speechmatics-price"
+              ]
+            },
+            {
+              "name": "Real-time — Enhanced",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "$0.54 per audio hour",
+              "evidenceRefs": [
+                "speechmatics-price"
+              ]
+            },
+            {
+              "name": "Real-time — Oak 1 Medical",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "$0.31 per audio hour",
+              "evidenceRefs": [
+                "speechmatics-price"
+              ]
+            },
+            {
+              "name": "Real-time — Linden 1 Voice Agent",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "$0.20 per audio hour",
+              "evidenceRefs": [
+                "speechmatics-price"
+              ]
+            },
+            {
+              "name": "Real-time — Standard",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "$0.30 per audio hour",
+              "evidenceRefs": [
+                "speechmatics-price"
+              ]
+            }
+          ],
+          "pricingNotes": "The page says Start free with $100 in credits, but eligibility/expiration are not explained. It also lists annual/monthly credit subscriptions and one-off credit packs. Currency ISO code is not explicit; rates remain raw text."
+        },
+        "evidence": [
+          {
+            "id": "speechmatics-price",
+            "url": "https://www.speechmatics.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-11",
+            "supports": [
+              "Pre-recorded rates: Melia 1 $0.16/hour, Enhanced $0.50/hour, Oak 1 Medical $0.20/hour, Standard $0.30/hour",
+              "Real-time rates: Melia 1 $0.27/hour, Enhanced $0.54/hour, Oak 1 Medical $0.31/hour, Linden 1 $0.20/hour, Standard $0.30/hour",
+              "Usage is priced in credits and billed to the second",
+              "The page offers annual/monthly credit subscriptions and one-off credit packs",
+              "The start-free CTA shows $100 in credits"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Rates are captured as text; no ISO currency code or credit-grant eligibility is explicit."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-11",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Initial live official pricing-page capture. Claims remain in progress pending independent review."
+        }
+      }
+    },
+    {
+      "catalogId": 773,
+      "name": "MarginEdge",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "MarginEdge",
+          "productName": "MarginEdge",
+          "productUrl": "https://www.marginedge.com/",
+          "officialHomepageUrl": "https://www.marginedge.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "subscription",
+          "freePlan": "unknown",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": null,
+          "startingPrice": 315,
+          "billingInterval": "annually",
+          "billingUnit": "$315 per location/month billed annually at $3,780/year; monthly option $350 per location/month.",
+          "minimumSeats": null,
+          "pricingPageUrl": "https://www.marginedge.com/pricing/",
+          "checkedAt": "2026-12-11",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Core Platform",
+              "status": "available",
+              "price": 315,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "$315 per location/month billed annually at $3,780/year; monthly option $350 per location/month",
+              "minimumQuantity": 1,
+              "priceOptions": [
+                {
+                  "price": 315,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "$315 per location/month; $3,780 billed annually",
+                  "status": "current",
+                  "checkedAt": "2026-12-11",
+                  "evidenceRefs": [
+                    "marginedge-price"
+                  ]
+                },
+                {
+                  "price": 350,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "$350 per location/month",
+                  "status": "current",
+                  "checkedAt": "2026-12-11",
+                  "evidenceRefs": [
+                    "marginedge-price"
+                  ]
+                }
+              ],
+              "evidenceRefs": [
+                "marginedge-price"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "Invoices processed",
+              "value": "unlimited",
+              "unit": "invoices",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "marginedge-price"
+              ]
+            },
+            {
+              "metric": "Bill Pay",
+              "value": "unlimited",
+              "unit": "payments",
+              "period": "included for US clients",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "marginedge-price"
+              ]
+            }
+          ],
+          "pricingNotes": "All prices are in USD; prices exclude sales tax and onboarding fees. Liquor Smart Scale add-on: $150 monthly or $135 per location/month billed annually ($1,620/year). SmartPrep add-on: $95 monthly or $85.50 per location/month billed annually ($1,026/year). Toast API pass-through fee is 10% of subscription cost per location/month; Toast Restaurant Management Suite is $50 per month/location billed directly by Toast, not MarginEdge. Bill Pay is US-only."
+        },
+        "evidence": [
+          {
+            "id": "marginedge-price",
+            "url": "https://www.marginedge.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-11",
+            "supports": [
+              "All prices are in USD and exclude sales tax and onboarding fees",
+              "Core product is $350 per location/month monthly or $315 per location/month billed annually at $3,780/year",
+              "Liquor Smart Scale add-on is $150 monthly or $135 per location/month annually at $1,620/year",
+              "SmartPrep add-on is $95 monthly or $85.50 per location/month annually at $1,026/year",
+              "Unlimited invoices processed",
+              "Unlimited Bill Pay is available for US clients",
+              "Toast API pass-through fee is 10% of subscription cost; Toast Management Suite fee is charged directly by Toast"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official page explicitly states USD; Toast fees are not MarginEdge plan prices."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-11",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Initial live official pricing-page capture. Claims remain in progress pending independent review."
+        }
+      }
+    },
+    {
+      "catalogId": 1082,
+      "name": "Proton Pass",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Proton AG",
+          "productName": "Proton Pass",
+          "productUrl": "https://proton.me/pass",
+          "officialHomepageUrl": "https://proton.me/pass",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": null,
+          "startingPrice": 35.88,
+          "billingInterval": "annually",
+          "billingUnit": "Pass Plus annual total $35.88 for 12 months, equivalent to $2.99/month; page includes CHF/EUR/USD currency selector and captured prices use '$'.",
+          "pricingPageUrl": "https://proton.me/pass/pricing",
+          "checkedAt": "2026-12-11",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Proton Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$0/month; no credit card required",
+              "evidenceRefs": [
+                "protonpass-price"
+              ]
+            },
+            {
+              "name": "Pass Plus",
+              "status": "available",
+              "price": 35.88,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "$35.88 for first 12 months and renews at $35.88 every 12 months; equivalent $2.99/month",
+              "evidenceRefs": [
+                "protonpass-price"
+              ]
+            },
+            {
+              "name": "Pass Family",
+              "status": "available",
+              "price": 59.88,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "$59.88 for first 12 months and renews at $59.88 every 12 months; equivalent $4.99/month; up to 6 users",
+              "evidenceRefs": [
+                "protonpass-price"
+              ]
+            },
+            {
+              "name": "Proton Unlimited",
+              "status": "available",
+              "price": 119.88,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "$119.88 for first 12 months and renews at $119.88 every 12 months; equivalent $9.99/month",
+              "evidenceRefs": [
+                "protonpass-price"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "protonpass-price"
+          ],
+          "limits": [
+            {
+              "metric": "Storage",
+              "planName": "Proton Free",
+              "value": 1,
+              "unit": "GB",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "protonpass-price"
+              ]
+            },
+            {
+              "metric": "Storage",
+              "planName": "Pass Plus",
+              "value": 10,
+              "unit": "GB",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "protonpass-price"
+              ]
+            },
+            {
+              "metric": "Storage",
+              "planName": "Pass Family",
+              "value": 50,
+              "unit": "GB",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "protonpass-price"
+              ]
+            },
+            {
+              "metric": "Storage",
+              "planName": "Proton Unlimited",
+              "value": 500,
+              "unit": "GB",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "protonpass-price"
+              ]
+            }
+          ],
+          "pricingNotes": "Page includes a 30-day money-back guarantee, which is not a free trial. The currency selector shows CHF, EUR and USD; selected state is not independently confirmed. Annual totals are taken from the displayed renewal amounts."
+        },
+        "evidence": [
+          {
+            "id": "protonpass-price",
+            "url": "https://proton.me/pass/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-11",
+            "supports": [
+              "Proton Free is $0/month and requires no credit card",
+              "Pass Plus billed at $35.88 for first 12 months and renews at $35.88 every 12 months ($2.99/month equivalent)",
+              "Pass Family billed at $59.88 for first 12 months and renews at $59.88 every 12 months ($4.99/month equivalent) and includes up to 6 users",
+              "Proton Unlimited billed at $119.88 for first 12 months and renews at $119.88 every 12 months ($9.99/month equivalent)",
+              "Storage limits are 1GB Free, 10GB Pass Plus, 50GB Family and 500GB Unlimited",
+              "Page shows a 30-day money-back guarantee and CHF/EUR/USD currency selector"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Currency selector is present but selected state is not captured; profile remains requires_confirmation."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-11",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Initial live official pricing-page capture. Claims remain in progress pending independent review."
+        }
+      }
+    }
+  ]
+}
