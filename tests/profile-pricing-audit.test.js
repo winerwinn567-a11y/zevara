@@ -24,7 +24,7 @@ function fixture(overrides = {}) {
       freeTrial: "yes",
       freeTrialEvidenceRefs: ["trial-source"],
       trialDetails: { durationDays: 14, creditCardRequired: "no", trialType: "full_featured", evidenceRefs: ["trial-source"] },
-      plans: [{ name: "Starter", status: "available", price: 10, currency: "USD", billingInterval: "monthly", evidenceRefs: ["price-source"] }],
+      plans: [{ name: "Starter", status: "available", price: 10, currency: "USD", billingInterval: "monthly", priceFormula: null, priceNotes: "standard price", priceOptions: [{ price: 10, currency: "USD", billingInterval: "monthly", status: "current", checkedAt: "2026-12-05", evidenceRefs: ["price-source"] }], evidenceRefs: ["price-source"] }],
       limits: [{ metric: "seats", planName: "Free", value: 2, unit: "users", period: null, appliesTo: "free_plan", status: "available", evidenceRefs: ["price-source"] }],
       regionalPricing: [{
         region: "United States", countryCode: "US", currency: "USD", status: "current",
@@ -68,6 +68,32 @@ test("requires plan currency and billing interval when a numeric price is suppli
 });
 
 
+
+test("supports formula-based usage pricing without inventing a flat amount", () => {
+  const batches = fixture({ pricing: { plans: [{ name: "Standard Payments", status: "available", price: null, currency: "USD", billingInterval: "usage_based", priceFormula: "2.9% + $0.30 per successful domestic card transaction", evidenceRefs: ["price-source"] }] } });
+  const report = auditProfilePricing({ batches, today: "2026-12-12" });
+  assert.equal(report.metrics.formulaPricedPlans, 1);
+  assert.ok(!report.warnings.some(issue => issue.code === "available-plan-price-missing"));
+});
+
+test("accepts multiple current billing options and a dated promotional option", () => {
+  const options = [
+    { price: 18, currency: "USD", billingInterval: "monthly", status: "current", checkedAt: "2026-12-12", evidenceRefs: ["price-source"] },
+    { price: 15, currency: "USD", billingInterval: "annually", status: "current", checkedAt: "2026-12-12", evidenceRefs: ["price-source"] },
+    { price: 9, currency: "USD", billingInterval: "monthly", status: "promotional", checkedAt: "2026-12-12", promotionDurationMonths: 3, promotionEligibility: "New customers; first three months", evidenceRefs: ["price-source"] }
+  ];
+  const batches = fixture({ pricing: { plans: [{ name: "Business+", status: "available", price: 15, currency: "USD", billingInterval: "annually", priceOptions: options, evidenceRefs: ["price-source"] }] } });
+  const report = auditProfilePricing({ batches, today: "2026-12-12" });
+  assert.equal(report.metrics.priceOptionCount, 3);
+  assert.equal(report.errors.length, 0, JSON.stringify(report.errors, null, 2));
+});
+
+test("rejects promotional options without duration and eligibility", () => {
+  const batches = fixture({ pricing: { plans: [{ name: "Promo", status: "available", price: 10, currency: "USD", billingInterval: "monthly", priceOptions: [{ price: 5, currency: "USD", billingInterval: "monthly", status: "promotional", checkedAt: "2026-12-12", evidenceRefs: ["price-source"] }], evidenceRefs: ["price-source"] }] } });
+  const report = auditProfilePricing({ batches, today: "2026-12-12" });
+  assert.ok(report.errors.some(issue => issue.code === "promotional-price-incomplete"));
+});
+
 test("allows a zero-cost plan without a recurring billing interval", () => {
   const batches = fixture({ pricing: { plans: [{ name: "Free", status: "available", price: 0, currency: "USD", billingInterval: "unknown", evidenceRefs: ["price-source"] }] } });
   const report = auditProfilePricing({ batches, today: "2026-12-12" });
@@ -89,6 +115,13 @@ test("does not demand evidence for an unknown trial state", () => {
 
 test("requires a trial duration to be supported by trial evidence", () => {
   const batches = fixture({ pricing: { freeTrial: "yes", freeTrialEvidenceRefs: ["trial-source"], trialDetails: null } });
+  const report = auditProfilePricing({ batches, today: "2026-12-12" });
+  assert.ok(report.warnings.some(issue => issue.code === "trial-duration-unknown"));
+});
+
+
+test("flags an unknown duration even when a trial detail record exists", () => {
+  const batches = fixture({ pricing: { freeTrial: "yes", trialDetails: { durationDays: null, creditCardRequired: "unknown", trialType: "unknown", evidenceRefs: ["trial-source"] } } });
   const report = auditProfilePricing({ batches, today: "2026-12-12" });
   assert.ok(report.warnings.some(issue => issue.code === "trial-duration-unknown"));
 });
@@ -135,7 +168,7 @@ test("schema accepts D1.6 pricing structures and rejects invalid country codes",
     freeTrial: "yes",
     freeTrialEvidenceRefs: ["trial-source"],
     trialDetails: { durationDays: 14, creditCardRequired: "no", trialType: "full_featured", evidenceRefs: ["trial-source"] },
-    plans: [{ name: "Starter", status: "available", price: 10, currency: "USD", billingInterval: "monthly", evidenceRefs: ["price-source"] }],
+    plans: [{ name: "Starter", status: "available", price: 10, currency: "USD", billingInterval: "monthly", priceFormula: null, priceNotes: null, priceOptions: [{ price: 10, currency: "USD", billingInterval: "monthly", status: "current", checkedAt: "2026-12-05", evidenceRefs: ["price-source"] }], evidenceRefs: ["price-source"] }],
     limits: [{ metric: "seats", appliesTo: "free_plan", status: "available", evidenceRefs: ["price-source"] }],
     regionalPricing: [{ region: "United States", countryCode: "US", currency: "USD", status: "current", pricingPageUrl: "https://vendor.example/us", checkedAt: "2026-12-05", evidenceRefs: ["us-price-source"] }]
   };
@@ -156,7 +189,11 @@ test("audits all 59 existing profiles without mutating any batch", () => {
   assert.equal(report.metrics.planCount, 225);
   assert.equal(report.metrics.availablePlans, 192);
   assert.equal(report.metrics.customQuotePlans, 33);
-  assert.equal(report.metrics.availablePlansWithoutPrice, 26);
+  assert.equal(report.metrics.availablePlansWithoutPrice, 7);
+  assert.equal(report.metrics.formulaPricedPlans, 12);
+  assert.equal(report.metrics.priceOptionCount, 21);
+  assert.equal(report.metrics.limitRecords, 30);
+  assert.equal(report.metrics.regionalPricingRecords, 1);
   assert.equal(report.errors.length, 0, JSON.stringify(report.errors.slice(0, 20), null, 2));
   assert.equal(JSON.stringify(batches), before);
 });
@@ -172,6 +209,6 @@ test("CLI audits the real pricing batches and emits machine-readable JSON", () =
   const report = JSON.parse(result.stdout);
   assert.equal(report.metrics.profileCount, 59);
   assert.equal(report.metrics.planCount, 225);
-  assert.equal(report.metrics.availablePlansWithoutPrice, 26);
+  assert.equal(report.metrics.availablePlansWithoutPrice, 7);
   assert.equal(report.errors.length, 0);
 });

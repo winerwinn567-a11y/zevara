@@ -552,7 +552,7 @@
         "pricing": {
           "pricingModel": "usage_based",
           "freePlan": "no",
-          "freeTrial": "no",
+          "freeTrial": "unknown",
           "currency": "USD",
           "region": "United States",
           "startingPrice": null,
@@ -560,7 +560,7 @@
           "billingUnit": "No standard monthly subscription required for basic payments; US domestic online cards 2.9% + $0.30 per successful transaction. Additional fees depend on card type, geography and products.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://stripe.com/pricing",
-          "checkedAt": "2026-12-05",
+          "checkedAt": "2026-12-12",
           "status": "current",
           "plans": [
             {
@@ -569,13 +569,19 @@
               "price": null,
               "currency": "USD",
               "billingInterval": "usage_based",
-              "billingUnit": "2.9% + $0.30 per successful US domestic online card transaction; additional fees may apply",
+              "billingUnit": "per successful transaction",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
                 "stripe-price"
-              ]
+              ],
+              "priceFormula": "2.9% + $0.30 per successful US domestic online card transaction; international cards add 1.5%, currency conversion adds 1%, and manually entered cards add 0.5%.",
+              "priceNotes": "US pricing page; fees vary by payment method, geography and product."
             }
+          ],
+          "pricingNotes": "US domestic online card processing is usage-based, not a flat subscription. Other card types, in-person payments, international cards, currency conversion and Stripe products have separate rates.",
+          "freePlanEvidenceRefs": [
+            "stripe-price"
           ]
         },
         "trust": {
@@ -609,14 +615,13 @@
             "id": "stripe-price",
             "url": "https://stripe.com/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-05",
+            "checkedAt": "2026-12-12",
             "supports": [
-              "US domestic online card pricing 2.9% + $0.30 per successful transaction",
-              "Manually entered cards add 0.5%",
-              "International cards add 1.5%; currency conversion adds 1%",
+              "US domestic online card processing 2.9% + $0.30 per successful transaction",
+              "Manually entered cards add 0.5%; international cards add 1.5%; currency conversion adds 1%",
               "In-person domestic card pricing 2.7% + $0.05",
-              "Klarna 5.99% + $0.30; other payment methods have separate rates",
-              "Stripe Billing, Tax, Connect, Terminal and other products may have separate pricing"
+              "Other payment methods and Stripe products have separate rates",
+              "Basic payments are pay-as-you-go with transaction fees; no permanent free plan is listed."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
@@ -1529,7 +1534,7 @@
           "billingUnit": "Personal Gmail is free; Workspace Business Starter $7/user/month standard (current $4.90 promo for first 3 months), billed monthly in retrieved page. Annual commitment pricing may differ.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://workspace.google.com/pricing",
-          "checkedAt": "2026-12-05",
+          "checkedAt": "2026-12-12",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -1574,14 +1579,46 @@
             {
               "name": "Workspace Business Plus",
               "status": "available",
-              "price": null,
+              "price": 22,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "5 TB pooled storage per user; confirm current USD price and billing term",
+              "billingUnit": "$22 per user/month standard monthly price; displayed introductory comparison $11, but offer terms require checkout confirmation.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
                 "gmail-workspace"
+              ],
+              "priceOptions": [
+                {
+                  "price": 22,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per user/month",
+                  "region": "USD pricing",
+                  "countryCode": null,
+                  "status": "current",
+                  "checkedAt": "2026-12-12",
+                  "promotionDurationMonths": null,
+                  "promotionEligibility": null,
+                  "evidenceRefs": [
+                    "gmail-workspace"
+                  ]
+                },
+                {
+                  "price": 11,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per user/month",
+                  "region": "USD pricing",
+                  "countryCode": null,
+                  "status": "requires_confirmation",
+                  "checkedAt": "2026-12-12",
+                  "promotionDurationMonths": null,
+                  "promotionEligibility": "Page displays $11 compared with $22; duration and eligibility are not resolved in extracted text.",
+                  "evidenceRefs": [
+                    "gmail-workspace"
+                  ]
+                }
               ]
             },
             {
@@ -1593,6 +1630,96 @@
               "billingUnit": "Contact sales",
               "minimumQuantity": 1,
               "region": "United States",
+              "evidenceRefs": [
+                "gmail-workspace"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "gmail-workspace"
+          ],
+          "freeTrialEvidenceRefs": [
+            "gmail-workspace"
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "full_featured",
+            "notes": "The official page has a 'Try Google Workspace for free' offer, but the fetched page did not expose the trial duration or payment requirement.",
+            "evidenceRefs": [
+              "gmail-workspace"
+            ]
+          },
+          "pricingNotes": "All listed prices are USD. The page displays standard monthly prices and introductory price comparisons; exact promotion duration/eligibility was not consistent in the extracted text. Annual commitment offers a stated 16% saving, but exact annual prices were not shown.",
+          "limits": [
+            {
+              "metric": "Pooled storage",
+              "planName": "Workspace Business Starter",
+              "value": 30,
+              "unit": "GB per user",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "gmail-workspace"
+              ]
+            },
+            {
+              "metric": "Pooled storage",
+              "planName": "Workspace Business Standard",
+              "value": 2,
+              "unit": "TB per user",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "gmail-workspace"
+              ]
+            },
+            {
+              "metric": "Pooled storage",
+              "planName": "Workspace Business Plus",
+              "value": 5,
+              "unit": "TB per user",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "gmail-workspace"
+              ]
+            },
+            {
+              "metric": "Maximum users",
+              "planName": "Workspace Business Starter",
+              "value": 300,
+              "unit": "users",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "gmail-workspace"
+              ]
+            },
+            {
+              "metric": "Maximum users",
+              "planName": "Workspace Business Standard",
+              "value": 300,
+              "unit": "users",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "gmail-workspace"
+              ]
+            },
+            {
+              "metric": "Maximum users",
+              "planName": "Workspace Business Plus",
+              "value": 300,
+              "unit": "users",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
               "evidenceRefs": [
                 "gmail-workspace"
               ]
@@ -1630,13 +1757,14 @@
             "id": "gmail-workspace",
             "url": "https://workspace.google.com/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-05",
+            "checkedAt": "2026-12-12",
             "supports": [
               "Personal Gmail is free for individual use",
-              "Google Workspace Business Starter $7/user/month standard price; current promotional price $4.90 for three months through Dec 24, 2026",
-              "Business Standard $14/user/month standard; current promotional $7 for three months",
-              "Business Plus includes 5 TB pooled storage per user and additional administration/security capabilities",
-              "Starter, Standard and Plus available up to 300 users; Enterprise custom"
+              "Google Workspace Business Starter $7, Business Standard $14 and Business Plus $22 USD per user/month at standard monthly pricing",
+              "Page also displays discounted comparisons of $3.50, $7 and $11; promotion duration/eligibility should be confirmed at checkout",
+              "Annual commitment states 16% savings; exact annual prices not exposed in this fetch",
+              "Starter, Standard and Plus support up to 300 users; pooled storage is 30 GB, 2 TB and 5 TB per user respectively",
+              "A free Google Workspace trial CTA is shown, but duration and payment requirement were not exposed"
             ],
             "evidenceLevel": "primary",
             "reviewer": null,

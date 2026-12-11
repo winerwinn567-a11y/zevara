@@ -109,7 +109,7 @@
           "billingUnit": "Official pricing page did not expose stable numeric prices in retrieved content; verify checkout for target country and billing term.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://chatgpt.com/pricing/",
-          "checkedAt": "2026-12-05",
+          "checkedAt": "2026-12-12",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -190,6 +190,84 @@
                 "gpt-price"
               ]
             }
+          ],
+          "freePlanEvidenceRefs": [
+            "gpt-price"
+          ],
+          "pricingNotes": "The official pricing page confirms the Free tier and its feature limits, but stable numeric prices for Go, Plus, Pro and Business were not rendered in this fetch. Keep those amounts unknown pending country-specific checkout confirmation.",
+          "limits": [
+            {
+              "metric": "Uploads",
+              "planName": "Free",
+              "value": "limited",
+              "unit": null,
+              "period": null,
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "gpt-price"
+              ]
+            },
+            {
+              "metric": "Image creation",
+              "planName": "Free",
+              "value": "limited",
+              "unit": null,
+              "period": null,
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "gpt-price"
+              ]
+            },
+            {
+              "metric": "Voice chats",
+              "planName": "Free",
+              "value": "limited",
+              "unit": null,
+              "period": null,
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "gpt-price"
+              ]
+            },
+            {
+              "metric": "Deep research",
+              "planName": "Free",
+              "value": "limited",
+              "unit": null,
+              "period": null,
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "gpt-price"
+              ]
+            },
+            {
+              "metric": "Memory and context",
+              "planName": "Free",
+              "value": "limited",
+              "unit": null,
+              "period": null,
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "gpt-price"
+              ]
+            },
+            {
+              "metric": "Codex access",
+              "planName": "Free",
+              "value": "limited",
+              "unit": null,
+              "period": null,
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "gpt-price"
+              ]
+            }
           ]
         },
         "trust": {
@@ -223,12 +301,11 @@
             "id": "gpt-price",
             "url": "https://chatgpt.com/pricing/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-05",
+            "checkedAt": "2026-12-12",
             "supports": [
               "Free, Go, Plus, Pro, Business and Enterprise plan families",
-              "Free has limited access to uploads, image creation, voice, deep research, memory and Codex",
-              "Paid plans expand access and business/enterprise add team and admin capabilities",
-              "Pricing amounts not reliably rendered in retrieved page; region and billing options require live checkout confirmation"
+              "Free plan has limited uploads, image creation, voice chats, deep research, memory/context and Codex access",
+              "Paid plans expand access; prices for paid tiers were not reliably rendered in the current official page fetch"
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
@@ -529,7 +606,7 @@
           "billingUnit": "Google Analytics standard is free; Analytics 360 has a fixed base fee and variable event-volume charges; contractual rates vary by market.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://marketingplatform.google.com/about/analytics/",
-          "checkedAt": "2026-12-05",
+          "checkedAt": "2026-12-12",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -557,6 +634,50 @@
               "evidenceRefs": [
                 "ga-billing",
                 "ga-360"
+              ],
+              "priceFormula": "Fixed base fee includes the first 25 million monthly events; additional usage is billed per event, with contractual rates varying by market.",
+              "priceNotes": "No stable public numeric rate; pricing preview is non-contractual."
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "ga-product"
+          ],
+          "pricingNotes": "Google Analytics Standard is free of charge. Analytics 360 uses a fixed base fee plus variable event-volume fees; contractual pricing varies by market.",
+          "limits": [
+            {
+              "metric": "Data retention",
+              "planName": "Google Analytics (Standard)",
+              "value": 14,
+              "unit": "months",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "ga-360"
+              ]
+            },
+            {
+              "metric": "Data retention",
+              "planName": "Analytics 360",
+              "value": 50,
+              "unit": "months",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "ga-360"
+              ]
+            },
+            {
+              "metric": "Events included in base fee",
+              "planName": "Analytics 360",
+              "value": 25000000,
+              "unit": "events",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "ga-billing"
               ]
             }
           ]
@@ -592,10 +713,10 @@
             "id": "ga-product",
             "url": "https://marketingplatform.google.com/about/analytics/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-05",
+            "checkedAt": "2026-12-12",
             "supports": [
-              "Google Analytics standard product is available without a subscription fee",
-              "Analytics 360 is paid and offers higher collection, reporting, retention and export limits"
+              "Google Analytics Standard is available free of charge",
+              "Analytics 360 is a paid tier with higher collection, reporting, retention and export limits"
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
