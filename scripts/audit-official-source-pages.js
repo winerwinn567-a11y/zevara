@@ -3,7 +3,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const {
-  buildSourceTargets, extractPricingLinks, safeHttpsUrl, isSameOfficialHost, summarizeSourceAudit
+  buildSourceTargets, extractPricingLinks, extractPricingSignals, safeHttpsUrl, isSameOfficialHost, summarizeSourceAudit
 } = require("../features/official-source-audit.js");
 
 const MAX_BODY_BYTES = 700_000;
@@ -84,10 +84,12 @@ async function fetchOfficialPage(url, kind, trust, fetchImpl = fetch) {
     if (!/text\/html|application\/xhtml\+xml/i.test(contentType)) return { url: safeUrl, finalUrl, kind, trust, status: "non_html", httpStatus: response.status, contentType };
     const html = await readLimitedBody(response);
     if (html === null) return { url: safeUrl, finalUrl, kind, trust, status: "body_too_large", httpStatus: response.status, contentType };
+    const metadata = parsePageMetadata(html, finalUrl);
     return {
       url: safeUrl, finalUrl, kind, trust, status: "http_ok_html",
       httpStatus: response.status, contentType,
-      ...parsePageMetadata(html, finalUrl),
+      ...metadata,
+      pricingSignals: kind.startsWith("pricing") ? extractPricingSignals(metadata.textSample) : [],
       discoveredPricingLinks: kind === "homepage" ? extractPricingLinks(html, finalUrl, 3) : []
     };
   } catch (error) {
