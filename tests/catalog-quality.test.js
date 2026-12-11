@@ -48,6 +48,10 @@ test("catalog quality workspace loads the catalog, exposes findings filters, and
  assert.match(page,/m\.pricesUnverified/);
  assert.match(page,/m\.verifiedWithoutEvidence/);
  assert.match(page,/m\.recordsWithoutSources/);
+ assert.ok(page.includes("Duplicate product names"));
+ assert.ok(page.includes("Shared official domains"));
+ assert.match(page,/m\.duplicateNameGroups/);
+ assert.match(page,/m\.sharedOfficialDomainGroups/);
  assert.ok(page.includes("report.categories.slice(0,20)"));
 });
 test("capability directory links to the catalog quality audit",()=>{

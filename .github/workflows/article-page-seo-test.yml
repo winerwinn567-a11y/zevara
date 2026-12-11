@@ -1,5 +1,4 @@
 name: Server-rendered article SEO tests
-# Keep article-specific checks focused; the broader BENITEZH and retained-site suite runs separately.
 
 on:
   pull_request:
@@ -16,9 +15,9 @@ on:
       - "benitezh-public-integration"
     paths:
       - "index.html"
-      - "test/published-article-list.test.cjs"
       - "api/article-page.js"
       - "vercel.json"
+      - "test/published-article-list.test.cjs"
       - "test/article-page-seo.test.cjs"
       - ".github/workflows/article-page-seo-test.yml"
 
@@ -26,14 +25,24 @@ permissions:
   contents: read
 
 jobs:
-  article-page-seo:
+  focused-tests:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-      - name: Run article-specific tests
-        run: node --test test/article-page-seo.test.cjs test/article-sources.test.cjs test/published-article-list.test.cjs
+      - name: Fetch repository ref without external actions
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          auth="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
+          git -c http.extraheader="AUTHORIZATION: basic $auth" clone --no-checkout --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" source
+          git -C source config http.https://github.com/.extraheader "AUTHORIZATION: basic $auth"
+          git -C source fetch --depth=1 origin "$GITHUB_REF"
+          git -C source config --unset-all http.https://github.com/.extraheader
+          git -C source checkout --detach FETCH_HEAD
+      - name: Run focused regression tests
+        working-directory: source
+        run: |
+          set -euo pipefail
+          node --version
+          node --test test/article-page-seo.test.cjs test/article-sources.test.cjs test/published-article-list.test.cjs

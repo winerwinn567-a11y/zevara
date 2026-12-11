@@ -124,6 +124,9 @@ async function monitorSources(options) {
   const state = opts.state && opts.state.schemaVersion === 1 && opts.state.sources
     ? { schemaVersion: 1, lastRunAt: opts.state.lastRunAt || null, sources: { ...opts.state.sources }, events: Array.isArray(opts.state.events) ? opts.state.events.slice(-500) : [] }
     : { schemaVersion: 1, lastRunAt: null, sources: {}, events: [] };
+  const legacyBaselines = legacyEventHistory
+    ? Object.values(state.sources).filter(item => item && item.checkedAt && item.url).map(item => ({ ...item }))
+    : [];
   const sources = [], changes = [], failures = [], newSources = [], recoveries = [];
   for (const source of selectMonitorSources(opts.catalog, opts.limit)) {
     try {
@@ -176,7 +179,7 @@ async function monitorSources(options) {
     state.events.push(event);
   };
   if (legacyEventHistory) {
-    Object.values(state.sources).filter(item => item && item.checkedAt && item.url).forEach(item => {
+    legacyBaselines.forEach(item => {
       addEvent(
         "baseline-imported",
         item,

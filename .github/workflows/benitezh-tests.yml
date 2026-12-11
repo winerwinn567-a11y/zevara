@@ -1,17 +1,35 @@
 name: BENITEZH regression tests
+
 on:
   pull_request:
   push:
     branches:
       - main
       - benitezh-public-integration
+      - 'work/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
+      - name: Fetch repository ref without external actions
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          auth="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
+          git -c http.extraheader="AUTHORIZATION: basic $auth" clone --no-checkout --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" source
+          git -C source config http.https://github.com/.extraheader "AUTHORIZATION: basic $auth"
+          git -C source fetch --depth=1 origin "$GITHUB_REF"
+          git -C source config --unset-all http.https://github.com/.extraheader
+          git -C source checkout --detach FETCH_HEAD
       - name: Run repository tests
-        run: node --test tests/*.test.js
+        working-directory: source
+        run: |
+          set -euo pipefail
+          node --version
+          node --test tests/*.test.js

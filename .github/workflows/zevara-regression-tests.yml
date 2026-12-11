@@ -2,7 +2,7 @@ name: Zevara source regression tests
 
 on:
   push:
-    branches: [main, benitezh-public-integration]
+    branches: [main, benitezh-public-integration, 'work/**']
     paths:
       - "index.html"
       - "assets/**"
@@ -35,6 +35,8 @@ on:
       - ".truth-observatory/**"
       - ".github/workflows/truth-observatory-monitor.yml"
       - ".github/workflows/zevara-regression-tests.yml"
+  # Supports an on-demand rerun when repository CI needs recovery.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -43,22 +45,32 @@ jobs:
   regression-tests:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
+      - name: Fetch repository ref without external actions
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          auth="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
+          git -c http.extraheader="AUTHORIZATION: basic $auth" clone --no-checkout --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" source
+          git -C source config http.https://github.com/.extraheader "AUTHORIZATION: basic $auth"
+          git -C source fetch --depth=1 origin "$GITHUB_REF"
+          git -C source config --unset-all http.https://github.com/.extraheader
+          git -C source checkout --detach FETCH_HEAD
       - name: Run current BENITEZH and retained-site regression tests
-        run: >-
-          node --test
-          test/article-page-seo.test.cjs
-          test/article-sources.test.cjs
-          test/assistant-drag-and-mascot-panel.test.cjs
-          test/chat-drag-interaction.test.cjs
-          test/legal-compliance-current.test.cjs
-          test/markdown-renderer.test.cjs
-          test/no-duplicate-legacy-sections.test.cjs
-          test/published-article-list.test.cjs
-          test/sitemap.test.cjs
-          test/tool-matcher-five-answers.test.cjs
-          test/total-cost-calculator.test.cjs
-          tests/*.test.js tests/*.test.cjs
+        working-directory: source
+        run: |
+          set -euo pipefail
+          node --version
+          node --test \
+            test/article-page-seo.test.cjs \
+            test/article-sources.test.cjs \
+            test/assistant-drag-and-mascot-panel.test.cjs \
+            test/chat-drag-interaction.test.cjs \
+            test/legal-compliance-current.test.cjs \
+            test/markdown-renderer.test.cjs \
+            test/no-duplicate-legacy-sections.test.cjs \
+            test/published-article-list.test.cjs \
+            test/sitemap.test.cjs \
+            test/tool-matcher-five-answers.test.cjs \
+            test/total-cost-calculator.test.cjs \
+            tests/*.test.js tests/*.test.cjs
