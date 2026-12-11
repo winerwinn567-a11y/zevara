@@ -62,7 +62,7 @@ test("schema validator rejects missing required fields, unknown profile fields a
       checkedAt: "2026-12-05", supports: ["A claim"]
     }]
   }, profileSchema, schema, "$.profile");
-  assert.ok(invalid.some(item => item.includes("uri")));
+  assert.ok(invalid.some(item => /URI/i.test(item)), JSON.stringify(invalid, null, 2));
 });
 
 test("validation is read-only and does not promote in-progress profiles", () => {
