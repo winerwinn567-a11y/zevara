@@ -1,0 +1,208 @@
+"use strict";
+
+const { collectEvidenceReferenceErrors } = require("../scripts/validate-catalog-profiles.js");
+const { isValidDate, normalizeHttpsUrl } = require("./profile-evidence-audit.js");
+
+function auditProfilePricing({ batches, today, regionalFreshnessDays = 30 } = {}) {
+  if (!Array.isArray(batches)) throw new TypeError("batches must be an array");
+  if (!isValidDate(today)) throw new TypeError("today must be a real YYYY-MM-DD date");
+  if (!Number.isInteger(regionalFreshnessDays) || regionalFreshnessDays < 1 || regionalFreshnessDays > 3650) {
+    throw new RangeError("regionalFreshnessDays must be between 1 and 3,650");
+  }
+
+  const errors = [];
+  const warnings = [];
+  const metrics = {
+    profileCount: 0,
+    planCount: 0,
+    availablePlans: 0,
+    customQuotePlans: 0,
+    availablePlansWithoutPrice: 0,
+    pricedPlans: 0,
+    freePlanClaims: 0,
+    freePlanEvidenceLinked: 0,
+    freeTrialClaims: 0,
+    freeTrialEvidenceLinked: 0,
+    trialDetailsProfiles: 0,
+    trialDurationsKnown: 0,
+    limitRecords: 0,
+    freePlanLimitRecords: 0,
+    regionalPricingRecords: 0,
+    profilesWithRegionalPricing: 0
+  };
+  const reviewStates = {};
+  const add = (severity, code, location, message, extra = {}) => {
+    const issue = { severity, code, location, message, ...extra };
+    (severity === "error" ? errors : warnings).push(issue);
+  };
+  const todayMs = Date.parse(today + "T00:00:00Z");
+
+  for (const batch of batches) {
+    const records = batch && batch.data && Array.isArray(batch.data.records) ? batch.data.records : [];
+    for (const record of records) {
+      metrics.profileCount++;
+      const location = (batch.file || "batch") + ":catalogId=" + String(record && record.catalogId);
+      const profile = record && record.profile;
+      if (!profile || typeof profile !== "object" || Array.isArray(profile)) {
+        add("error", "missing-profile", location, "Profile object is missing.");
+        continue;
+      }
+      const state = String(profile.reviewState || "missing");
+      reviewStates[state] = (reviewStates[state] || 0) + 1;
+      const pricing = profile.pricing || {};
+      const evidence = Array.isArray(profile.evidence) ? profile.evidence : [];
+      const evidenceIds = new Set(evidence.map(source => source && source.id).filter(Boolean));
+
+      const unresolved = collectEvidenceReferenceErrors(profile, location);
+      for (const issue of unresolved) {
+        add("error", "unresolved-pricing-evidence-reference", issue.location || location,
+          "Pricing, plan, trial, limit, or regional-price evidence reference does not resolve.", issue);
+      }
+
+      const plans = Array.isArray(pricing.plans) ? pricing.plans : [];
+      for (const plan of plans) {
+        metrics.planCount++;
+        if (plan.status === "available") metrics.availablePlans++;
+        if (plan.status === "custom_quote") metrics.customQuotePlans++;
+        const hasPrice = typeof plan.price === "number" && Number.isFinite(plan.price);
+        if (hasPrice) {
+          metrics.pricedPlans++;
+          if (!/^[A-Z]{3}$/.test(String(plan.currency || ""))) {
+            add("error", "priced-plan-missing-currency", location + ":plan=" + plan.name,
+              "A numeric plan price requires an explicit ISO 4217 currency code.");
+          }
+          if (!plan.billingInterval || plan.billingInterval === "unknown") {
+            add("error", "priced-plan-missing-billing-interval", location + ":plan=" + plan.name,
+              "A numeric plan price requires a billing interval or an explicit usage/custom basis.");
+          }
+        } else if (plan.status === "available") {
+          metrics.availablePlansWithoutPrice++;
+          add("warning", "available-plan-price-missing", location + ":plan=" + plan.name,
+            "The plan is listed as available but has no numeric price; keep its price unknown until confirmed.",
+            { planName: plan.name, billingInterval: plan.billingInterval || null });
+        }
+        if (plan.status === "custom_quote" && hasPrice) {
+          add("warning", "custom-quote-has-numeric-price", location + ":plan=" + plan.name,
+            "A custom-quote plan also has a numeric price; confirm whether this is a published starting price or an internal estimate.");
+        }
+        for (const ref of plan.evidenceRefs || []) {
+          if (!evidenceIds.has(ref)) {
+            add("error", "unresolved-pricing-evidence-reference", location + ":plan=" + plan.name,
+              "Plan evidence reference is missing from the profile evidence list.", { evidenceRef: ref });
+          }
+        }
+      }
+
+      if (pricing.freePlan && pricing.freePlan !== "unknown") {
+        metrics.freePlanClaims++;
+        if (Array.isArray(pricing.freePlanEvidenceRefs) && pricing.freePlanEvidenceRefs.length) {
+          metrics.freePlanEvidenceLinked++;
+        } else {
+          add("warning", "free-plan-evidence-missing", location,
+            "Free-plan status needs a field-level evidence reference; do not treat the value as verified.");
+        }
+      }
+
+      if (pricing.freeTrial && pricing.freeTrial !== "unknown") {
+        metrics.freeTrialClaims++;
+        if (Array.isArray(pricing.freeTrialEvidenceRefs) && pricing.freeTrialEvidenceRefs.length) {
+          metrics.freeTrialEvidenceLinked++;
+        } else {
+          add("warning", "free-trial-evidence-missing", location,
+            "Trial/demo status needs a field-level evidence reference; do not treat the value as verified.");
+        }
+      }
+
+      const trialDetails = pricing.trialDetails;
+      if (trialDetails && typeof trialDetails === "object") {
+        metrics.trialDetailsProfiles++;
+        if (Number.isInteger(trialDetails.durationDays) && trialDetails.durationDays > 0) metrics.trialDurationsKnown++;
+        for (const ref of trialDetails.evidenceRefs || []) {
+          if (!evidenceIds.has(ref)) {
+            add("error", "unresolved-pricing-evidence-reference", location + ":trialDetails",
+              "Trial detail evidence reference is missing from the profile evidence list.", { evidenceRef: ref });
+          }
+        }
+      } else if (pricing.freeTrial === "yes") {
+        add("warning", "trial-duration-unknown", location,
+          "A free trial is claimed but duration, credit-card requirement, and trial type are not structured.");
+      }
+
+      const limits = Array.isArray(pricing.limits) ? pricing.limits : [];
+      metrics.limitRecords += limits.length;
+      for (const limit of limits) {
+        if (limit.appliesTo === "free_plan") metrics.freePlanLimitRecords++;
+        for (const ref of limit.evidenceRefs || []) {
+          if (!evidenceIds.has(ref)) {
+            add("error", "unresolved-pricing-evidence-reference", location + ":limit=" + limit.metric,
+              "Limit evidence reference is missing from the profile evidence list.", { evidenceRef: ref });
+          }
+        }
+      }
+      if (pricing.freePlan === "limited" && !limits.some(limit => limit.appliesTo === "free_plan")) {
+        add("warning", "limited-free-plan-without-limits", location,
+          "The free plan is marked limited but no structured free-plan limits are recorded.");
+      }
+
+      const regionalPricing = Array.isArray(pricing.regionalPricing) ? pricing.regionalPricing : [];
+      if (regionalPricing.length) metrics.profilesWithRegionalPricing++;
+      metrics.regionalPricingRecords += regionalPricing.length;
+      const seenCountries = new Set();
+      for (const regional of regionalPricing) {
+        const regionalLocation = location + ":region=" + String(regional.countryCode || regional.region);
+        const countryCode = String(regional.countryCode || "");
+        if (countryCode && seenCountries.has(countryCode)) {
+          add("error", "duplicate-regional-price", regionalLocation,
+            "Only one regional pricing record per country is allowed within a profile.");
+        }
+        if (countryCode) seenCountries.add(countryCode);
+
+        for (const ref of regional.evidenceRefs || []) {
+          if (!evidenceIds.has(ref)) {
+            add("error", "unresolved-pricing-evidence-reference", regionalLocation,
+              "Regional pricing evidence reference is missing from the profile evidence list.", { evidenceRef: ref });
+          }
+        }
+
+        if (regional.status === "current") {
+          const regionalUrl = normalizeHttpsUrl(regional.pricingPageUrl);
+          const match = evidence.find(source =>
+            source && source.sourceType === "official_pricing_page" &&
+            normalizeHttpsUrl(source.url) === regionalUrl &&
+            source.checkedAt === regional.checkedAt
+          );
+          if (!regionalUrl || !match) {
+            add("error", "regional-price-without-matching-evidence", regionalLocation,
+              "Current regional pricing requires a matching official pricing URL and checked date.");
+          }
+        }
+
+        if (isValidDate(regional.checkedAt)) {
+          const ageDays = Math.floor((todayMs - Date.parse(regional.checkedAt + "T00:00:00Z")) / 86400000);
+          if (ageDays < 0) {
+            add("error", "future-regional-pricing-date", regionalLocation,
+              "Regional pricing checkedAt cannot be in the future.");
+          } else if (ageDays > regionalFreshnessDays) {
+            add("warning", "stale-regional-pricing", regionalLocation,
+              "Regional pricing evidence is older than the configured review window.",
+              { ageDays, regionalFreshnessDays });
+          }
+        }
+      }
+    }
+  }
+
+  const warningCounts = {};
+  for (const issue of warnings) warningCounts[issue.code] = (warningCounts[issue.code] || 0) + 1;
+
+  return {
+    metrics,
+    reviewStates,
+    errors,
+    warnings,
+    warningCounts,
+    methodology: "Read-only pricing and plan audit. It checks plan price/currency/billing completeness, field-level evidence links for free-plan and trial claims, trial detail evidence, structured plan limits, regional pricing uniqueness/freshness, and current regional price source/date matches. It does not fetch vendor pages, authenticate vendor ownership, independently confirm prices, or promote any profile to verified."
+  };
+}
+
+module.exports = { auditProfilePricing };
