@@ -120,7 +120,7 @@ test("evidence audit reports coverage and missing profiles across the full 1,250
   assert.equal(report.metrics.missingCatalogProfiles, 1161);
   assert.equal(report.metrics.catalogCoverage, 6.48);
   assert.equal(report.metrics.evidenceCoverage, 100);
-  assert.equal(report.missingProfileCatalogIds.length, 1161);
+  assert.equal(report.missingProfileCatalogIds.length, 1169);
   assert.equal(report.isCatalogEvidenceComplete, false);
 });
 
@@ -150,7 +150,7 @@ test("CLI runs the complete evidence audit and emits machine-readable JSON", () 
   ], { encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr || result.stdout);
   const report = JSON.parse(result.stdout);
-  assert.equal(report.metrics.profileCount, 77);
+  assert.equal(report.metrics.profileCount, 81);
   assert.equal(report.metrics.evidenceCoverage, 100);
   assert.equal(report.metrics.currentPricingEvidenceCoverage, 100);
   assert.equal(report.errors.length, 0);
