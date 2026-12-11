@@ -3,6 +3,7 @@
 const { chromium } = require("playwright");
 
 const target = process.env.BENITEZH_PREVIEW_URL || "https://benitezh-git-work-d1-3-identity-taxonomy-20261211-winerwinn.vercel.app";
+// Keep this QA source tracked with the D1.3 branch so Vercel creates a fresh, publicly reachable preview after project protection changes.
 const viewports = [
   { name: "mobile-320", width: 320, height: 740, isMobile: true },
   { name: "mobile-360", width: 360, height: 800, isMobile: true },
@@ -49,13 +50,17 @@ const viewports = [
           documentHeight: Math.max(root.scrollHeight, body ? body.scrollHeight : 0),
           horizontalOverflow: Math.max(root.scrollWidth, body ? body.scrollWidth : 0) > innerWidth + 1,
           visibleNav,
-          bodyTextLength: body ? body.innerText.trim().length : 0
+          bodyTextLength: body ? body.innerText.trim().length : 0,
+          linkCount: document.querySelectorAll("a[href]").length,
+          viewportMeta: Boolean(document.querySelector('meta[name="viewport"]'))
         };
       });
       if (!metrics.title.includes("BENITEZH")) failures.push(viewport.name + ": page title does not identify BENITEZH");
       if (!metrics.h1) failures.push(viewport.name + ": missing H1");
       if (metrics.horizontalOverflow) failures.push(viewport.name + ": horizontal overflow (" + metrics.documentWidth + "px > " + metrics.viewportWidth + "px)");
       if (!metrics.visibleNav) failures.push(viewport.name + ": no visible navigation");
+      if (!metrics.viewportMeta) failures.push(viewport.name + ": missing responsive viewport metadata");
+      if (metrics.linkCount < 3) failures.push(viewport.name + ": too few navigable links (" + metrics.linkCount + ")");
       if (metrics.bodyTextLength < 100) failures.push(viewport.name + ": page content appears unexpectedly empty");
       if (pageErrors.length) failures.push(viewport.name + ": uncaught browser errors: " + pageErrors.join(" | "));
       results.push({ viewport: viewport.name, status: response ? response.status() : null, ...metrics, pageErrors });
