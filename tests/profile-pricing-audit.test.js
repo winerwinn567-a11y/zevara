@@ -67,6 +67,13 @@ test("requires plan currency and billing interval when a numeric price is suppli
   assert.ok(report.errors.some(issue => issue.code === "priced-plan-missing-billing-interval"));
 });
 
+
+test("allows a zero-cost plan without a recurring billing interval", () => {
+  const batches = fixture({ pricing: { plans: [{ name: "Free", status: "available", price: 0, currency: "USD", billingInterval: "unknown", evidenceRefs: ["price-source"] }] } });
+  const report = auditProfilePricing({ batches, today: "2026-12-12" });
+  assert.ok(!report.errors.some(issue => issue.code === "priced-plan-missing-billing-interval"));
+});
+
 test("flags free-plan and free-trial claims without field-level evidence", () => {
   const batches = fixture({ pricing: { freePlanEvidenceRefs: [], freeTrialEvidenceRefs: [] } });
   const report = auditProfilePricing({ batches, today: "2026-12-12" });
@@ -149,7 +156,7 @@ test("audits all 59 existing profiles without mutating any batch", () => {
   assert.equal(report.metrics.planCount, 225);
   assert.equal(report.metrics.availablePlans, 192);
   assert.equal(report.metrics.customQuotePlans, 33);
-  assert.equal(report.metrics.availablePlansWithoutPrice, 25);
+  assert.equal(report.metrics.availablePlansWithoutPrice, 26);
   assert.equal(report.errors.length, 0, JSON.stringify(report.errors.slice(0, 20), null, 2));
   assert.equal(JSON.stringify(batches), before);
 });
