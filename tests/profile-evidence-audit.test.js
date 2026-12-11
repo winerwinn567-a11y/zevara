@@ -103,6 +103,34 @@ test("audits all 59 source-backed profiles without mutating catalog or batches",
   assert.equal(JSON.stringify(batches), beforeBatches);
 });
 
+
+test("evidence audit reports coverage and missing profiles across the full 1,250-tool catalog", () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const root = path.join(__dirname, "..");
+  const catalog = JSON.parse(fs.readFileSync(path.join(root, "features/catalog.json"), "utf8"));
+  const batchDir = path.join(root, "reports/enrichment-batches");
+  const batches = fs.readdirSync(batchDir).filter(name => name.endsWith(".json")).sort().map(file => ({
+    file, data: JSON.parse(fs.readFileSync(path.join(batchDir, file), "utf8"))
+  }));
+  const report = auditProfileEvidence({ catalog, batches, today: "2026-12-12" });
+  assert.equal(report.metrics.catalogCount, 1250);
+  assert.equal(report.metrics.uniqueCatalogCount, 1250);
+  assert.equal(report.metrics.coveredCatalogProfiles, 59);
+  assert.equal(report.metrics.missingCatalogProfiles, 1191);
+  assert.equal(report.metrics.catalogCoverage, 4.72);
+  assert.equal(report.metrics.evidenceCoverage, 100);
+  assert.equal(report.missingProfileCatalogIds.length, 1191);
+  assert.equal(report.isCatalogEvidenceComplete, false);
+});
+
+test("evidence audit strict mode can require every catalog item to have a profile", () => {
+  const input = fixture();
+  const report = auditProfileEvidence({ ...input, today: "2026-12-12", requireCatalogCoverage: true });
+  assert.equal(report.isCatalogEvidenceComplete, true);
+  assert.deepEqual(report.missingProfileCatalogIds, []);
+});
+
 test("CLI runs the complete evidence audit and emits machine-readable JSON", () => {
   const { spawnSync } = require("node:child_process");
   const root = require("node:path").join(__dirname, "..");
