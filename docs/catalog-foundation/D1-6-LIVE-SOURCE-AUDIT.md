@@ -57,7 +57,7 @@ The latest scan ran against all 1,250 catalog IDs and the 93-profile enrichment 
 |---|---:|
 | Catalog IDs scanned / unique queue items | 1,250 |
 | Draft profiles with evidence | 93 |
-| Catalog IDs without a draft profile | 1,157 |
+| Catalog IDs without a draft profile | 1,153 |
 | Official homepages reachable | 935 |
 | Pricing pages reachable | 748 |
 | Homepage reachable but no pricing page reached | 194 |
