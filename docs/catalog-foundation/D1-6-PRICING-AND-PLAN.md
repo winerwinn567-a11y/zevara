@@ -1,7 +1,7 @@
 # D1.6 — Pricing & Plan
 
 Date: 2026-12-12
-Status: In progress; implementation branch `work/d1-6-pricing-plan-20261212`.
+Status: Pricing model and audit foundation merged to Main in PR #173 on 2026-12-12; factual pricing review remains in progress.
 Dependency: D1.5 completed and merged to Main (PR #172).
 
 ## Objective
@@ -62,9 +62,9 @@ A read-only audit of the nine enrichment batches found:
 - [x] Numeric plan prices require currency and billing basis.
 - [x] Regional current pricing requires a matching dated official source.
 - [x] Full 59-profile audit and CLI are covered by tests.
-- [ ] Fresh CI passes on the final PR head.
+- [x] Fresh CI passes on the final PR head: 524/524 catalog tests, 524/524 BENITEZH regression tests, and 587/587 Zevara source regression tests.
 - [ ] Human review queue is reconciled; unsupported values remain unknown.
-- [ ] PR merged to Main and post-merge checks pass.
+- [x] PR #173 merged to Main; post-merge checks pass (524/524 and 587/587). Production deployment is READY.
 
 ## Remaining review work
 
