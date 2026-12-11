@@ -120,6 +120,7 @@ async function auditCatalog({ catalog, batches = [], fetchImpl = fetch, concurre
     const records = batch && batch.data && Array.isArray(batch.data.records) ? batch.data.records : [];
     for (const record of records) if (record && Number.isInteger(record.catalogId) && record.profile) profiles.set(record.catalogId, record.profile);
   }
+  let completed = 0;
   const items = await mapLimit(catalog, concurrency, async item => {
     const profile = profiles.get(item.id);
     const targets = buildSourceTargets({
@@ -140,7 +141,7 @@ async function auditCatalog({ catalog, batches = [], fetchImpl = fetch, concurre
         pages.push(await fetchOfficialPage(url, "pricing_discovered", "same_official_host_link_from_homepage", fetchImpl));
       }
     }
-    return {
+    const result = {
       catalogId: item.id,
       name: item.name || null,
       category: item.cat || item.category || null,
@@ -150,6 +151,12 @@ async function auditCatalog({ catalog, batches = [], fetchImpl = fetch, concurre
       discoveredPricingLinks,
       pages
     };
+    completed += 1;
+    if (completed % 25 === 0 || completed === catalog.length) {
+      const reachable = result.pages.filter(page => page.status === "http_ok_html").length;
+      console.log(`[D1.6 source audit] ${completed}/${catalog.length} tools processed; ${reachable} reachable pages for latest tool.`);
+    }
+    return result;
   });
   return {
     ...summarizeSourceAudit(items),
