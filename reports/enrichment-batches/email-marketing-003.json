@@ -479,7 +479,7 @@
           "billingUnit": "Pro pricing starts around $9/month in retrieved pricing view; price depends on selected contact count; promotional discounts excluded.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://moosend.com/pricing/",
-          "checkedAt": "2026-12-05",
+          "checkedAt": "2026-12-12",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -499,7 +499,7 @@
             {
               "name": "Pro",
               "status": "available",
-              "price": 9,
+              "price": null,
               "currency": "USD",
               "billingInterval": "monthly",
               "billingUnit": "Contact-count and billing-period dependent; monthly, biannual and annual options",
@@ -507,7 +507,9 @@
               "region": "United States",
               "evidenceRefs": [
                 "mo-price"
-              ]
+              ],
+              "priceFormula": "Contact-count and billing-period dependent; vendor calculator/checkout required for an exact amount.",
+              "priceNotes": "Previous draft amount $9/month was not confirmed in the current page fetch; do not publish as current."
             },
             {
               "name": "Moosend+",
@@ -520,7 +522,8 @@
               "region": "United States",
               "evidenceRefs": [
                 "mo-price"
-              ]
+              ],
+              "priceFormula": "Customizable plan with selected Enterprise add-ons; exact quote depends on configuration."
             },
             {
               "name": "Enterprise",
@@ -535,7 +538,22 @@
                 "mo-price"
               ]
             }
-          ]
+          ],
+          "freeTrialEvidenceRefs": [
+            "mo-price",
+            "mo-faq"
+          ],
+          "trialDetails": {
+            "durationDays": 30,
+            "creditCardRequired": "no",
+            "trialType": "limited",
+            "notes": "Official pricing page says 30-day free trial with no credit card; trial includes up to 1,000 contacts and unlimited email sends.",
+            "evidenceRefs": [
+              "mo-price",
+              "mo-faq"
+            ]
+          },
+          "pricingNotes": "Pro pricing depends on selected contact count and billing period; current page fetch did not expose a stable numeric amount."
         },
         "trust": {
           "securityClaims": [],
@@ -570,13 +588,12 @@
             "id": "mo-price",
             "url": "https://moosend.com/pricing/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-05",
+            "checkedAt": "2026-12-12",
             "supports": [
-              "30-day free trial without credit card",
-              "Pro plan pricing depends on selected contact count and billing period",
-              "Unlimited email campaigns and sends",
-              "Marketing automation, forms, landing pages and reporting",
-              "80+ integrations and API access"
+              "30-day free trial; no credit card required",
+              "Trial includes up to 1,000 contacts and unlimited email sends",
+              "Pro pricing depends on selected contact count and monthly, biannual or annual billing",
+              "Moosend+ allows selected Enterprise add-ons; Enterprise is custom quoted"
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
@@ -586,10 +603,10 @@
             "id": "mo-faq",
             "url": "https://moosend.com/pricing/?price=free",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-05",
+            "checkedAt": "2026-12-12",
             "supports": [
+              "30-day trial duration and no-credit-card requirement",
               "Trial includes up to 1,000 contacts and unlimited email sends",
-              "Trial duration and no-credit-card requirement",
               "Trial account and post-trial upgrade options"
             ],
             "evidenceLevel": "primary",
