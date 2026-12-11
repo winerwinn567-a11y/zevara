@@ -50,6 +50,7 @@ jobs:
         run: |
           set -euo pipefail
           cp reports/d1-6-official-source-audit.json "$RUNNER_TEMP/d1-6-official-source-audit.json"
+          rm -f reports/d1-6-official-source-audit.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
