@@ -97,6 +97,7 @@ test("audits all 59 source-backed profiles without mutating catalog or batches",
   assert.equal(report.metrics.evidenceCoverage, 100);
   assert.equal(report.reviewStates.in_progress, 59);
   assert.equal(report.metrics.verifiedProfiles, 0);
+  assert.equal(report.metrics.currentPricingEvidenceMatched, report.metrics.currentPricingProfiles);
   assert.equal(report.errors.length, 0, JSON.stringify(report.errors.slice(0, 20), null, 2));
   assert.equal(JSON.stringify(catalog), beforeCatalog);
   assert.equal(JSON.stringify(batches), beforeBatches);
