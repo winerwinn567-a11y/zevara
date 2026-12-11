@@ -15,8 +15,8 @@ Represent software pricing as plan-level, time-bound, region-aware evidence. Dis
 - The pricing model and read-only pricing auditor are implemented in PR #173.
 - PR #174 added a first source-backed enrichment pass to selected profiles and structured price options, pricing formulas and usage limits.
 - The existing automated pricing test asserts 66 profiles and 247 plan records: 214 available and 33 custom-quote plans.
-- The same test asserts 7 available plans without a numeric current price or explicit formula, 12 formula-priced plans, 21 price options, 40 structured limit records, and 1 regional pricing record.
-- The audit test asserts zero structural errors for those 59 draft profiles. This does not mean all pricing claims were independently verified or that all warnings/review work are resolved.
+- The same test asserts 7 available plans without a numeric current price or explicit formula, 12 formula-priced plans, 21 price options, 41 structured limit records, and 1 regional pricing record.
+- The audit test asserts zero structural errors for those 66 draft profiles. This does not mean all pricing claims were independently verified or that all warnings/review work are resolved.
 
 ## Important correction to earlier baseline notes
 
@@ -75,7 +75,7 @@ The pre-enrichment PR #173 baseline reported 26 available plans without numeric 
 - [x] Regional current pricing requires a matching dated official source.
 - [x] Pricing model/audit and first source-backed enrichment merged (PR #173 and #174).
 - [x] Added 7 official-pricing-page profiles for catalog IDs 52, 53, 60, 61, 63, 73 and 74 in `pricing-2026-12-official-source-001.json`.
-- [x] Updated pricing auditor tests to expect 66 profiles, 247 plans, 214 available plans, 40 structured limit records and 5.28% catalog profile coverage.
+- [x] Updated pricing auditor tests to expect 66 profiles, 247 plans, 214 available plans, 41 structured limit records and 5.28% catalog profile coverage.
 - [x] CI and Vercel Preview passed on the PR #174 merge checks.
 - [ ] Current field-level pricing/evidence gap report regenerated after the latest enrichment batch.
 - [ ] Pricing audit covers all 1,250 catalog IDs.
@@ -83,4 +83,4 @@ The pre-enrichment PR #173 baseline reported 26 available plans without numeric 
 - [ ] Human review queue reconciled; unsupported values remain explicitly unknown.
 - [ ] Final CI, release and production smoke checks pass after full-catalog review.
 
-D1.6 remains IN PROGRESS until every catalog ID has an evidence-backed pricing disposition and the full-catalog audit passes. Passing a structural test for 59 draft profiles is not completion of the 1,250-tool scope.
+D1.6 remains IN PROGRESS until every catalog ID has an evidence-backed pricing disposition and the full-catalog audit passes. Passing a structural test for 66 draft profiles is not completion of the 1,250-tool scope.
