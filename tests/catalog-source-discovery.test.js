@@ -103,8 +103,8 @@ test("builds explicit pricing-field dispositions for every catalog ID", () => {
   assert.equal(report.summary.notStartedCount, 1);
   assert.equal(report.items.length, 2);
   assert.equal(report.items[0].pricingReviewState, "in_progress_needs_independent_review");
-  assert.equal(report.items[0].fields.pricingModel.status, "present");
-  assert.equal(report.items[0].fields.freeTrial.status, "unknown");
+  assert.equal(report.items[0].fields.pricingModel.status, "present_in_draft");
+  assert.equal(report.items[0].fields.freeTrial.status, "unknown_or_missing");
   assert.equal(report.items[0].fields.plans.count, 1);
   assert.equal(report.items[0].fields.freePlanEvidence.status, "linked");
   assert.equal(report.items[1].pricingReviewState, "needs_source_discovery");
