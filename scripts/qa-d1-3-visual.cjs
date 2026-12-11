@@ -1,0 +1,73 @@
+"use strict";
+
+const { chromium } = require("playwright");
+
+const target = process.env.BENITEZH_PREVIEW_URL || "https://benitezh-git-work-d1-3-identity-taxonomy-20261211-winerwinn.vercel.app";
+const viewports = [
+  { name: "mobile-320", width: 320, height: 740, isMobile: true },
+  { name: "mobile-360", width: 360, height: 800, isMobile: true },
+  { name: "mobile-390", width: 390, height: 844, isMobile: true },
+  { name: "mobile-430", width: 430, height: 932, isMobile: true },
+  { name: "desktop-1280", width: 1280, height: 800, isMobile: false }
+];
+
+(async () => {
+  const browser = await chromium.launch({ headless: true });
+  const failures = [];
+  const results = [];
+  try {
+    for (const viewport of viewports) {
+      const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height }, isMobile: viewport.isMobile, deviceScaleFactor: 1 });
+      const pageErrors = [];
+      page.on("pageerror", error => pageErrors.push(error.message));
+      let response;
+      for (let attempt = 1; attempt <= 8; attempt++) {
+        try {
+          response = await page.goto(target, { waitUntil: "domcontentloaded", timeout: 30000 });
+          if (response && response.status() < 500) break;
+        } catch (error) {
+          if (attempt === 8) failures.push(viewport.name + ": navigation failed: " + error.message);
+        }
+        await page.waitForTimeout(5000);
+      }
+      if (!response || response.status() !== 200) failures.push(viewport.name + ": expected HTTP 200, got " + (response ? response.status() : "no response"));
+      await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
+      await page.waitForTimeout(1200);
+      const metrics = await page.evaluate(() => {
+        const root = document.documentElement;
+        const body = document.body;
+        const h1 = document.querySelector("h1");
+        const visibleNav = [...document.querySelectorAll("nav")].some(el => {
+          const r = el.getBoundingClientRect();
+          return r.width > 0 && r.height > 0 && getComputedStyle(el).display !== "none";
+        });
+        return {
+          title: document.title,
+          h1: h1 ? h1.innerText.trim().slice(0, 120) : null,
+          viewportWidth: innerWidth,
+          documentWidth: Math.max(root.scrollWidth, body ? body.scrollWidth : 0),
+          documentHeight: Math.max(root.scrollHeight, body ? body.scrollHeight : 0),
+          horizontalOverflow: Math.max(root.scrollWidth, body ? body.scrollWidth : 0) > innerWidth + 1,
+          visibleNav,
+          bodyTextLength: body ? body.innerText.trim().length : 0
+        };
+      });
+      if (!metrics.title.includes("BENITEZH")) failures.push(viewport.name + ": page title does not identify BENITEZH");
+      if (!metrics.h1) failures.push(viewport.name + ": missing H1");
+      if (metrics.horizontalOverflow) failures.push(viewport.name + ": horizontal overflow (" + metrics.documentWidth + "px > " + metrics.viewportWidth + "px)");
+      if (!metrics.visibleNav) failures.push(viewport.name + ": no visible navigation");
+      if (metrics.bodyTextLength < 100) failures.push(viewport.name + ": page content appears unexpectedly empty");
+      if (pageErrors.length) failures.push(viewport.name + ": uncaught browser errors: " + pageErrors.join(" | "));
+      results.push({ viewport: viewport.name, status: response ? response.status() : null, ...metrics, pageErrors });
+      await page.close();
+    }
+  } finally {
+    await browser.close();
+  }
+  console.log("BENITEZH D1.3 responsive browser QA");
+  console.log(JSON.stringify({ target, results, failures }, null, 2));
+  if (failures.length) process.exitCode = 1;
+})().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
