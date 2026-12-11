@@ -16,6 +16,7 @@ Represent software pricing as plan-level, time-bound, region-aware evidence. Dis
 - PR #174 added a first source-backed enrichment pass to selected profiles and structured price options, pricing formulas and usage limits.
 - The current automated pricing test asserts 73 profiles and 272 plan records: 237 available and 35 custom-quote plans.
 - The same test asserts 7 available plans without a numeric current price or explicit formula, 16 formula-priced plans, 21 price options, 41 structured limit records, and 1 regional pricing record.
+- The global source-discovery CI run now covers all 1,250 catalog IDs: 1,250 have HTTPS official homepages, 46 have same-domain pricing URL candidates, 1,204 need pricing-source discovery, and 73 draft profiles have primary evidence references. Candidate URLs and draft evidence references are not independently re-verified.
 - The audit test asserts zero structural errors for those 73 draft profiles. This does not mean all pricing claims were independently verified or that all warnings/review work are resolved.
 
 ## Important correction to earlier baseline notes
@@ -77,7 +78,8 @@ The pre-enrichment PR #173 baseline reported 26 available plans without numeric 
 - [x] Added 7 official-pricing-page profiles for catalog IDs 52, 53, 60, 61, 63, 73 and 74 in `pricing-2026-12-official-source-001.json`.
 - [x] Updated pricing auditor tests to expect 73 profiles, 272 plans, 237 available plans, 41 structured limit records and 5.84% catalog profile coverage.
 - [x] CI and Vercel Preview passed on the PR #174 merge checks.
-- [ ] Current field-level pricing/evidence gap report regenerated after the latest enrichment batch.
+- [x] Added a deterministic per-catalog-ID pricing gap report generator and CI execution; it records explicit pricing review states and missing/unknown fields for all 1,250 IDs. Generated report is an ephemeral CI output, not a public data change.
+- [ ] Independently verify official pricing-page access, identity and claim-level evidence for every candidate; discover vendor-owned pricing/help sources for the remaining tools.
 - [ ] Pricing audit covers all 1,250 catalog IDs.
 - [ ] Official pricing, free-plan, trial, usage-limit and regional evidence reviewed for all 1,250 tools.
 - [ ] Human review queue reconciled; unsupported values remain explicitly unknown.
