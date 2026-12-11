@@ -1,0 +1,109 @@
+"use strict";
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const {
+  extractPricingLinks,
+  buildSourceTargets,
+  summarizeSourceAudit
+} = require("../features/official-source-audit.js");
+
+test("extracts unique same-domain pricing links and ignores external destinations", () => {
+  const html = `
+    <a href="/pricing">Pricing</a>
+    <a href="https://vendor.example/plans">Plans</a>
+    <a href="https://evil.example/pricing">External</a>
+    <a href="/features">Features</a>
+    <a href="/billing?ref=nav">Billing</a>
+    <a href="/pricing">Duplicate</a>`;
+  assert.deepEqual(
+    extractPricingLinks(html, "https://www.vendor.example/", 3),
+    ["https://www.vendor.example/pricing", "https://vendor.example/plans", "https://www.vendor.example/billing?ref=nav"]
+  );
+});
+
+test("rejects unsafe, non-HTTPS and off-domain catalog candidates", () => {
+  const targets = buildSourceTargets({
+    officialWebsiteUrl: "https://vendor.example/",
+    pricingUrl: "http://vendor.example/pricing",
+    pricingLink: "https://other.example/pricing",
+    featuresUrl: "javascript:alert(1)"
+  });
+  assert.equal(targets.homepage.url, "https://vendor.example/");
+  assert.equal(targets.pricing.length, 1);
+  assert.equal(targets.pricing[0].trust, "catalog_candidate_domain_review_required");
+  assert.equal(targets.rejectedCandidates.length, 2);
+});
+
+test("keeps an explicitly catalog-declared cross-domain pricing URL as untrusted lead", () => {
+  const targets = buildSourceTargets({
+    officialWebsiteUrl: "https://app.vendor.example/",
+    pricingUrl: "https://vendor.example/pricing"
+  });
+  assert.equal(targets.pricing.length, 1);
+  assert.equal(targets.pricing[0].trust, "catalog_candidate_domain_review_required");
+});
+
+test("summarizes fetch states without treating a homepage as pricing evidence", () => {
+  const report = summarizeSourceAudit([
+    { catalogId: 1, name: "A", pages: [{ kind: "homepage", status: "http_ok_html" }] },
+    { catalogId: 2, name: "B", pages: [{ kind: "pricing", status: "http_ok_html" }] },
+    { catalogId: 3, name: "C", pages: [{ kind: "homepage", status: "fetch_error" }] }
+  ]);
+  assert.equal(report.summary.catalogCount, 3);
+  assert.equal(report.summary.homepageReachableCount, 1);
+  assert.equal(report.summary.pricingPageReachableCount, 1);
+  assert.equal(report.summary.homepageOnlyCount, 1);
+  assert.equal(report.summary.fetchErrorPageCount, 1);
+});
+
+test("audits homepage and follows only same-host pricing links", async () => {
+  const { auditCatalog } = require("../scripts/audit-official-source-pages.js");
+  const calls = [];
+  const fetchImpl = async url => {
+    calls.push(url);
+    if (url === "https://vendor.example/") {
+      return new Response('<html><head><title>Vendor</title><meta name="description" content="Official"></head><body><a href="/pricing">Pricing</a><a href="https://other.example/pricing">External</a></body></html>', {
+        status: 200, headers: { "content-type": "text/html; charset=utf-8" }
+      });
+    }
+    return new Response('<html><head><title>Pricing</title></head><body>$10 per month</body></html>', {
+      status: 200, headers: { "content-type": "text/html" }
+    });
+  };
+  const report = await auditCatalog({
+    catalog: [{ id: 1, name: "Vendor", officialWebsiteUrl: "https://vendor.example/" }],
+    fetchImpl,
+    concurrency: 1
+  });
+  assert.deepEqual(calls, ["https://vendor.example/", "https://vendor.example/pricing"]);
+  assert.equal(report.items[0].pages[0].title, "Vendor");
+  assert.equal(report.summary.homepageReachableCount, 1);
+  assert.equal(report.summary.pricingPageReachableCount, 1);
+  assert.equal(report.items[0].pages[1].pricingSignals.some(signal => signal.type === "price"), true);
+  assert.equal(report.summary.pricingSignalVendorCount, 1);
+  assert.equal(report.summary.sourceClaimsVerified, false);
+});
+
+test("does not follow redirects to a different vendor host", async () => {
+  const { fetchOfficialPage } = require("../scripts/audit-official-source-pages.js");
+  let calls = 0;
+  const result = await fetchOfficialPage("https://vendor.example/pricing", "pricing", "test", async () => {
+    calls += 1;
+    return new Response(null, { status: 302, headers: { location: "https://attacker.example/collect" } });
+  });
+  assert.equal(result.status, "redirect_external");
+  assert.equal(calls, 1);
+});
+
+test("extracts pricing-page signals as review candidates, never verified facts", () => {
+  const { extractPricingSignals } = require("../features/official-source-audit.js");
+  const signals = extractPricingSignals("Starter $19/month billed annually. Free plan includes 500 contacts. Try a 14-day free trial. Enterprise: contact sales.");
+  assert.equal(signals.some(item => item.type === "price" && item.match.includes("$19")), true);
+  assert.equal(signals.some(item => item.type === "billing_interval" && /annually/.test(item.match)), true);
+  assert.equal(signals.some(item => item.type === "free_plan"), true);
+  assert.equal(signals.some(item => item.type === "free_trial"), true);
+  assert.equal(signals.some(item => item.type === "usage_limit" && /500 contacts/.test(item.match)), true);
+  assert.equal(signals.some(item => item.type === "custom_quote"), true);
+  assert.equal(signals.every(item => item.verified === false && item.reviewState === "candidate_needs_review"), true);
+});

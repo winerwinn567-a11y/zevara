@@ -49,6 +49,12 @@ The pre-enrichment PR #173 baseline reported 26 available plans without numeric 
 - Unknown or unavailable regional prices remain unknown; do not copy US pricing into UK, Canada, Australia, Indonesia or other markets.
 - Structural evidence matching does not prove that a vendor's live checkout currently offers the same price. Recheck official pages and checkout context before publication.
 
+## Full-catalog live source scan baseline
+
+The first live scan has now fetched the official homepage and pricing-source candidates for all 1,250 catalog IDs. It reached 936 homepages and 749 pricing pages, discovered 1,419 pricing-like links, and extracted 5,623 text signals from 658 tools. Signal counts: 2,029 amount/price candidates, 1,542 billing-interval candidates, 983 usage-limit candidates, 506 custom-quote candidates, 398 free-trial candidates, and 165 free-plan candidates.
+
+The detailed 15.5 MB JSON report is retained on the `d1-6-audit-reports` branch at `reports/d1-6-official-source-audit.json`. All 5,623 signals are explicitly unverified review candidates. A reachable page or extracted amount is not sufficient evidence that the price is current, applies to the listed product/region, or represents the correct billing basis.
+
 ## Remaining work — mandatory before D1.6 can be closed
 
 1. Extend the pricing audit from the 66 pilot profiles to all 1,250 catalog IDs. Every catalog ID must receive an explicit pricing review state, even when no reliable pricing information is published.
