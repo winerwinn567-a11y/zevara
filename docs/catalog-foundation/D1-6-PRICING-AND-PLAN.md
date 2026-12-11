@@ -1,81 +1,84 @@
 # D1.6 — Pricing & Plan
 
 Date: 2026-12-12
-Status: Pricing model/audit foundation (PR #173) and source-backed enrichment (PR #174) merged to Main on 2026-12-12. Factual review remains in progress.
-Dependency: D1.5 completed and merged to Main (PR #172).
+Status: Pricing model/audit foundation (PR #173) and first source-backed enrichment (PR #174) are merged to Main. This follow-up corrects the stale baseline and records the remaining full-catalog work. D1.6 is NOT complete.
+Dependency: D1.5 evidence foundation merged to Main (PR #172).
 
 ## Objective
 
-Represent software pricing as plan-level, time-bound, region-aware evidence. Distinguish advertised plans from numeric prices, free plans from free trials, usage limits from plan names, and unknown prices from custom quotes.
+Represent software pricing as plan-level, time-bound, region-aware evidence. Distinguish advertised plans from numeric prices, free plans from free trials, usage limits from plan names, and unknown prices from custom quotes. The scope is every existing catalog tool (1,250 at this baseline), not only the 59 initial profile drafts.
 
-## Existing baseline — 59 profile drafts
+## Current verified scope
 
-A read-only audit of the nine enrichment batches found:
+- Main catalog contains 1,250 tool records.
+- Nine enrichment batches contain 59 draft profiles. These are a pilot/sample, not full catalog coverage.
+- The pricing model and read-only pricing auditor are implemented in PR #173.
+- PR #174 added a first source-backed enrichment pass to selected profiles and structured price options, pricing formulas and usage limits.
+- The existing automated pricing test asserts 59 profiles and 225 plan records: 192 available and 33 custom-quote plans.
+- The same test asserts 7 available plans without a numeric current price or explicit formula, 12 formula-priced plans, 21 price options, 30 structured limit records, and 1 regional pricing record.
+- The audit test asserts zero structural errors for those 59 draft profiles. This does not mean all pricing claims were independently verified or that all warnings/review work are resolved.
 
-- 59 profiles and 225 plan records.
-- 192 plans marked `available`; 33 marked `custom_quote`.
-- 167 plans have numeric prices; 58 have no numeric price. Of those, 26 are marked available and need price confirmation; 32 are explicitly custom quote. One custom-quote plan also carries a numeric price and is flagged for human confirmation.
-- 38 profile-level pricing statuses are `current`; 21 are `requires_confirmation`.
-- Free plan: 36 `yes`, 17 `no`, 6 `limited`.
-- Free trial: 24 `yes`, 6 `no`, 29 `unknown`.
-- All 225 plan records already have evidence references. D1.5 checks that references resolve; five plan records do not cite an official pricing-page source and are flagged for source review.
-- No structured regional pricing records or structured limit records currently exist in the 59 profiles.
-- The current data includes pricing evidence notes describing trial terms, free tiers, seat limits, quotas and regional caveats, but the profile model does not yet capture those as dedicated fields.
+## Important correction to earlier baseline notes
 
-## Implemented in this branch
+The pre-enrichment PR #173 baseline reported 26 available plans without numeric prices, no structured plan-limit records, and no regional pricing records. Those figures are historical and must not be presented as the current post-PR-174 state. The post-PR-174 test baseline is recorded above. Field-level evidence and human-review counts must be regenerated from the current batches before publication; do not carry forward old counts as current.
+
+## Implemented
 
 - Extended `schemas/catalog-profile.schema.json` with:
   - `freePlanEvidenceRefs` and `freeTrialEvidenceRefs`.
   - `trialDetails`: duration, credit-card requirement, trial type, notes, and evidence references.
   - `limits`: structured plan/free-plan/trial limits with metric, value, unit, period, applicability, status and evidence references.
   - `regionalPricing`: region, ISO country code, currency, status, pricing URL, checked date, starting price, billing interval, plan breakdown and evidence references.
-- Added `features/profile-pricing-audit.js` for a read-only pricing quality audit.
-- Added `scripts/audit-profile-pricing.js` as a reproducible CLI.
-- Added tests for plan prices, currency, billing intervals, free-plan/trial evidence, trial details, limits, regional source/date matches, duplicate country records, schema constraints, read-only behavior, all 59 profiles, and the CLI.
+  - `priceOptions` and `priceFormula` for dated billing/promotional options and usage-based or formula pricing.
+- Added `features/profile-pricing-audit.js` and `scripts/audit-profile-pricing.js`.
+- Added tests for numeric prices, currency, billing intervals, price options, promotions, formula pricing, free-plan/trial evidence, trial details, limits, regional source/date matches, duplicate country records, schema constraints, read-only behavior, the 59-profile fixture, and the CLI.
+- PR #173 and PR #174 are merged to Main.
 
-## Audit behavior
+## Audit rules
 
-- A numeric plan price requires a three-letter currency code and an explicit billing interval/basis.
-- An available plan without a numeric price remains unknown and is sent to review; the auditor does not fill a value.
-- A custom-quote plan remains distinct from a numeric published price.
-- Free-plan and free-trial claims require field-level evidence references before they can be treated as evidence-linked.
-- A claimed free trial without structured duration/credit-card/trial-type details remains a review item.
-- A limited free plan should have structured limits.
-- Regional prices require a unique country record, evidence references, and—when marked current—a matching official pricing source URL and checked date.
-- Warnings do not automatically change plan status, price, trial state, or verification status.
+- A numeric price requires an explicit ISO currency and billing basis/interval where applicable.
+- An available plan without a numeric price or supported formula remains unknown and is sent to review; never infer a price from a plan name or marketing copy.
+- A custom quote is distinct from a published numeric price.
+- Promotional prices must retain duration and eligibility/terms; never represent them as standard list prices.
+- Free-plan and free-trial claims require field-level evidence references.
+- A claimed free trial without structured duration, card requirement and trial type remains a review item.
+- Limited free plans should have structured, evidence-backed limits.
+- Current regional prices require a unique country record and a matching dated official pricing source.
+- Unknown or unavailable regional prices remain unknown; do not copy US pricing into UK, Canada, Australia, Indonesia or other markets.
+- Structural evidence matching does not prove that a vendor's live checkout currently offers the same price. Recheck official pages and checkout context before publication.
+
+## Remaining work — mandatory before D1.6 can be closed
+
+1. Extend the pricing audit from the 59 pilot profiles to all 1,250 catalog IDs. Every catalog ID must receive an explicit pricing review state, even when no reliable pricing information is published.
+2. Create a gap report per catalog ID for plans, numeric/formula/custom-quote prices, currency, billing basis, free-plan status, trial terms, usage limits, regional pricing, source URL and checked date.
+3. Investigate each product from official vendor pricing/help pages. Record source URLs and dates at the claim/field level. Distinguish official pricing pages from product pages, reseller pages, search snippets and independent commentary.
+4. Mark unsupported facts `unknown`, `requires_confirmation` or `not_applicable`; never fill missing prices or trial terms by inference.
+5. Reconcile stale prices, promotions, annual-vs-monthly terms, per-seat/usage billing, minimum seats, taxes, currency and country-specific checkout differences.
+6. Add structured regional records only when the vendor explicitly publishes the region/currency/price. Otherwise record the region as unknown or not published.
+7. Run the audit across all 1,250 IDs, review warnings, run CI, and publish only profiles whose claims meet the evidence and freshness gates.
 
 ## Safety boundaries
 
-- No live catalog data, `features/catalog.json`, Supabase rows, migrations, homepage, chatbot, newsletter, or Production data are changed by this stage.
-- The 59 profile batches remain drafts; no values are promoted to verified.
-- No vendor pricing is inferred from plan names or from missing prices.
-- A source URL and date are necessary structural evidence, not proof that the page currently displays the same price.
-- Regional pricing is not assumed to be the same across US, UK, Canada, Australia or other markets.
-- The existing Price Observatory remains separate; it is for dated price observations and comparison, not an automatic source of verified plan prices.
+- Rp0 implementation: no paid API, subscription, database upgrade or external service is authorized by this stage.
+- Do not write to Supabase, alter live catalog records, or promote profiles to verified without explicit approval and evidence.
+- Do not mutate homepage, chatbot, newsletter or production UX as part of D1.6.
+- The 59 enrichment profiles remain review artifacts; they do not replace public catalog records.
+- Keep unknown facts visible in internal reports; do not disguise missing evidence as a successful audit.
 
 ## Acceptance
 
 - [x] Pricing schema supports field-level free-plan and trial evidence.
 - [x] Pricing schema supports trial duration/type/credit-card details.
 - [x] Pricing schema supports structured plan limits and regional prices.
-- [x] Audit flags available plans without numeric prices without inventing values.
+- [x] Audit flags available plans without numeric prices or formulas without inventing values.
 - [x] Numeric plan prices require currency and billing basis.
 - [x] Regional current pricing requires a matching dated official source.
-- [x] Full 59-profile audit and CLI are covered by tests.
-- [x] Fresh CI passes on the final PR head: 524/524 catalog tests, 524/524 BENITEZH regression tests, and 587/587 Zevara source regression tests.
-- [ ] Human review queue is reconciled; unsupported values remain unknown.
-- [x] PR #173 (pricing model/audit) and PR #174 (source-backed draft enrichment) merged to Main.
-- [x] Final PR #174 CI: 528/528 catalog tests, 528/528 BENITEZH regression tests, 591/591 Zevara source regression tests; post-merge tests pass (528/528 and 591/591). Production deployment is READY; the homepage and updated schema endpoint were smoke-checked.
+- [x] Pricing model/audit and first source-backed enrichment merged (PR #173 and #174).
+- [x] CI and Vercel Preview passed on the PR #174 merge checks.
+- [ ] Current field-level pricing/evidence gap report regenerated after PR #174.
+- [ ] Pricing audit covers all 1,250 catalog IDs.
+- [ ] Official pricing, free-plan, trial, usage-limit and regional evidence reviewed for all 1,250 tools.
+- [ ] Human review queue reconciled; unsupported values remain explicitly unknown.
+- [ ] Final CI, release and production smoke checks pass after full-catalog review.
 
-## Remaining review work
-
-The audit is intended to expose missing facts, not hide them. The following remain unconfirmed until a reviewer checks the cited official pages:
-
-- 26 available plans without numeric prices.
-- 59 free-plan statuses without field-level evidence links.
-- 30 non-unknown free-trial statuses without field-level evidence links.
-- 24 claimed trials without structured trial detail records.
-- 6 limited free plans without structured limit records.
-- Regional pricing and plan limits are not yet populated as structured records.
-
-D1.6 must not be marked complete while these material review items remain unresolved. Keep all source drafts and live catalog records intact.
+D1.6 remains IN PROGRESS until every catalog ID has an evidence-backed pricing disposition and the full-catalog audit passes. Passing a structural test for 59 draft profiles is not completion of the 1,250-tool scope.
