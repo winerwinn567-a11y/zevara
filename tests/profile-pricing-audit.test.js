@@ -12,7 +12,8 @@ function fixture(overrides = {}) {
     evidence: [
       { id: "price-source", url: "https://vendor.example/pricing", sourceType: "official_pricing_page", checkedAt: "2026-12-05", evidenceLevel: "primary", supports: ["Starter plan price"] },
       { id: "trial-source", url: "https://vendor.example/trial", sourceType: "official_pricing_page", checkedAt: "2026-12-05", evidenceLevel: "primary", supports: ["14-day trial"] },
-      { id: "us-price-source", url: "https://vendor.example/us/pricing", sourceType: "official_pricing_page", checkedAt: "2026-12-05", evidenceLevel: "primary", supports: ["US regional price"] }
+      { id: "us-price-source", url: "https://vendor.example/us/pricing", sourceType: "official_pricing_page", checkedAt: "2026-12-05", evidenceLevel: "primary", supports: ["US regional price"] },
+      { id: "product-source", url: "https://vendor.example/product", sourceType: "official_product_page", checkedAt: "2026-12-05", evidenceLevel: "primary", supports: ["Product capabilities"] }
     ],
     pricing: {
       status: "current",
@@ -42,6 +43,13 @@ test("accepts a fully evidenced plan, trial, limit, and regional price", () => {
   assert.equal(report.metrics.trialDetailsProfiles, 1);
   assert.equal(report.metrics.limitRecords, 1);
   assert.equal(report.metrics.regionalPricingRecords, 1);
+});
+
+
+test("flags plans whose references do not include an official pricing page", () => {
+  const batches = fixture({ pricing: { plans: [{ name: "Starter", status: "available", price: 10, currency: "USD", billingInterval: "monthly", evidenceRefs: ["product-source"] }] } });
+  const report = auditProfilePricing({ batches, today: "2026-12-12" });
+  assert.ok(report.warnings.some(issue => issue.code === "plan-without-pricing-page-evidence"));
 });
 
 test("flags available plans with missing numeric prices without inventing a value", () => {
