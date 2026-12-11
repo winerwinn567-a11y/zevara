@@ -20,7 +20,7 @@ const viewports = [
     for (const viewport of viewports) {
       const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height }, isMobile: viewport.isMobile, deviceScaleFactor: 1 });
       const pageErrors = [];
-      page.on("pageerror", error => pageErrors.push(error.message));
+      page.on("pageerror", error => pageErrors.push(error.stack || error.message));
       let response;
       for (let attempt = 1; attempt <= 8; attempt++) {
         try {
@@ -38,10 +38,9 @@ const viewports = [
         const root = document.documentElement;
         const body = document.body;
         const h1 = document.querySelector("h1");
-        const visibleNav = [...document.querySelectorAll("nav")].some(el => {
-          const r = el.getBoundingClientRect();
-          return r.width > 0 && r.height > 0 && getComputedStyle(el).display !== "none";
-        });
+        const nav = document.querySelector("#zevara-pill-nav-elegant, nav[aria-label], [role=" + JSON.stringify("navigation") + "]");
+        const navRect = nav ? nav.getBoundingClientRect() : null;
+        const visibleNav = Boolean(navRect && navRect.width > 0 && navRect.height > 0 && getComputedStyle(nav).display !== "none");
         return {
           title: document.title,
           h1: h1 ? h1.innerText.trim().slice(0, 120) : null,
