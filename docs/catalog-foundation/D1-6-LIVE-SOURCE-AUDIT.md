@@ -48,3 +48,30 @@ The report was structurally checked: 1,250 unique catalog IDs, all page destinat
 ## Per-tool evidence review queue
 
 Every live scan now also generates `reports/d1-6-pricing-evidence-review-queue.json` on the dedicated `d1-6-audit-reports` branch. It contains exactly one item per catalog ID, groups pricing-page evidence and extracted text signals by tool, preserves the current draft profile state, and marks each field as either `draft_value_needs_independent_review` or `unknown`. Each item includes a next action, so the review backlog can be processed in batches without inventing missing prices or silently promoting candidates.
+
+## Latest full-catalog execution — after batch 007
+
+The latest scan ran against all 1,250 catalog IDs and the 93-profile enrichment inventory. Its report and the per-tool review queue are both retained on `d1-6-audit-reports`.
+
+| Result | Count |
+|---|---:|
+| Catalog IDs scanned / unique queue items | 1,250 |
+| Draft profiles with evidence | 93 |
+| Catalog IDs without a draft profile | 1,157 |
+| Official homepages reachable | 935 |
+| Pricing pages reachable | 748 |
+| Homepage reachable but no pricing page reached | 194 |
+| No reachable page for the tool | 308 |
+| Pricing-like links discovered | 1,415 |
+| Tools with at least one pricing text signal | 657 |
+| Total extracted pricing text signals | 5,412 |
+| Price/amount candidates | 1,958 |
+| Billing interval candidates | 1,479 |
+| Usage-limit candidates | 946 |
+| Custom quote candidates | 485 |
+| Free-trial candidates | 385 |
+| Free-plan candidates | 159 |
+
+The run recorded 13 fetch-error pages, 2 non-HTML pages and 38 external redirects that were not followed. The review queue assigns every ID a status: 629 tools have candidate signals needing review, 88 have a reachable pricing page but no extracted signal, 188 have a reachable homepage but no pricing page, 304 have no reachable source page, and 41 existing profiles require confirmation. Four additional tools have reachable non-pricing pages, which is why the queue's no-source count is lower than the page-audit no-reachable count.
+
+All 5,412 signals remain `candidate_needs_review` with `verified: false`. These results do not mean 748 profiles are complete: source reachability is not claim verification.
