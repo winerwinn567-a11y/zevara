@@ -17,8 +17,8 @@ Represent software pricing as plan-level, time-bound, region-aware evidence. Dis
 - The current automated pricing test asserts 85 profiles and 322 plan records: 282 available and 40 custom-quote plans.
 - The same test asserts 43 available plans without a numeric current price or explicit formula, 16 formula-priced plans, 23 price options, 86 structured limit records, and 1 regional pricing record.
 - The global source-discovery CI run covers all 1,250 catalog IDs: 1,250 catalog records have HTTPS homepage URL candidates, 46 have same-domain pricing URL candidates, 1,204 have no catalog pricing URL candidate, and 85 draft profiles have primary evidence references (not necessarily pricing-page evidence).
-- The full pricing-gap CI report assigns every ID a disposition: 1,165 `needs_source_discovery`, 49 `in_progress_needs_independent_review`, and 36 `requires_confirmation`. The four new draft profiles add pricing-model values, three free-plan claims, three free-trial claims, one explicit starting price, four plan sets, four official pricing-page evidence references, three trial-detail records, and 13 structured limit records. These are draft-presence counts, not independent verification or publishability. These are draft-presence counts, not independent verification or publishability.
-- The audit test asserts zero structural errors for the 77 draft profiles. This does not mean all pricing claims were independently verified or that all warnings/review work are resolved.
+- The full pricing-gap CI report assigns every ID a disposition: 1,165 `needs_source_discovery`, 49 `in_progress_needs_independent_review`, and 36 `requires_confirmation`. The twelve new draft profiles across batches 003–005 add pricing-model values, eight free-plan claims, six free-trial claims, three explicit starting prices, twelve plan sets, twelve official pricing-page evidence references, six trial-detail records, and 45 structured limit records. These are draft-presence counts, not independent verification or publishability. These are draft-presence counts, not independent verification or publishability.
+- The audit test asserts zero structural errors for the 85 draft profiles. This does not mean all pricing claims were independently verified or that all warnings/review work are resolved.
 
 ## Important correction to earlier baseline notes
 
@@ -33,7 +33,7 @@ The pre-enrichment PR #173 baseline reported 26 available plans without numeric 
   - `regionalPricing`: region, ISO country code, currency, status, pricing URL, checked date, starting price, billing interval, plan breakdown and evidence references.
   - `priceOptions` and `priceFormula` for dated billing/promotional options and usage-based or formula pricing.
 - Added `features/profile-pricing-audit.js` and `scripts/audit-profile-pricing.js`.
-- Added tests for numeric prices, currency, billing intervals, price options, promotions, formula pricing, free-plan/trial evidence, trial details, limits, regional source/date matches, duplicate country records, schema constraints, read-only behavior, the 77-profile fixture, and the CLI.
+- Added tests for numeric prices, currency, billing intervals, price options, promotions, formula pricing, free-plan/trial evidence, trial details, limits, regional source/date matches, duplicate country records, schema constraints, read-only behavior, the 85-profile fixture, and the CLI.
 - PR #173 and PR #174 are merged to Main.
 
 ## Audit rules
@@ -53,7 +53,7 @@ The pre-enrichment PR #173 baseline reported 26 available plans without numeric 
 
 The latest full-catalog live scan fetched official homepage and pricing-source candidates for all 1,250 catalog IDs. It reached 935 homepages and 750 pricing pages, discovered 1,419 pricing-like links, and extracted 5,637 text signals from 659 tools. Signal counts: 2,040 amount/price candidates, 1,543 billing-interval candidates, 984 usage-limit candidates, 507 custom-quote candidates, 398 free-trial candidates, and 165 free-plan candidates.
 
-The detailed 15.5 MB JSON report is retained on the `d1-6-audit-reports` branch at `reports/d1-6-official-source-audit.json`; the per-tool evidence review queue is retained alongside it. All 5,623 signals are explicitly unverified review candidates. A reachable page or extracted amount is not sufficient evidence that the price is current, applies to the listed product/region, or represents the correct billing basis.
+The detailed 15.5 MB JSON report is retained on the `d1-6-audit-reports` branch at `reports/d1-6-official-source-audit.json`; the per-tool evidence review queue is retained alongside it. All 5,637 signals are explicitly unverified review candidates. A reachable page or extracted amount is not sufficient evidence that the price is current, applies to the listed product/region, or represents the correct billing basis.
 
 ## Remaining work — mandatory before D1.6 can be closed
 
@@ -92,4 +92,4 @@ The detailed 15.5 MB JSON report is retained on the `d1-6-audit-reports` branch 
 - [ ] Human review queue reconciled; unsupported values remain explicitly unknown.
 - [ ] Final CI, release and production smoke checks pass after full-catalog review.
 
-D1.6 remains IN PROGRESS until every catalog ID has an evidence-backed pricing disposition and the full-catalog audit passes. Passing a structural test for 66 draft profiles is not completion of the 1,250-tool scope.
+D1.6 remains IN PROGRESS until every catalog ID has an evidence-backed pricing disposition and the full-catalog audit passes. Passing a structural test for 85 draft profiles is not completion of the 1,250-tool scope.
