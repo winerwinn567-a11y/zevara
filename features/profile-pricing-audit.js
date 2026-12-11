@@ -73,10 +73,13 @@ function auditProfilePricing({ batches, today, regionalFreshnessDays = 30 } = {}
             add("error", "priced-plan-missing-currency", location + ":plan=" + plan.name,
               "A numeric plan price requires an explicit ISO 4217 currency code.");
           }
-          if (!plan.billingInterval || plan.billingInterval === "unknown") {
+          if (plan.price > 0 && (!plan.billingInterval || plan.billingInterval === "unknown")) {
             add("error", "priced-plan-missing-billing-interval", location + ":plan=" + plan.name,
               "A numeric plan price requires a billing interval or an explicit usage/custom basis.");
           }
+        } else if (plan.price !== null && plan.price !== undefined && typeof plan.price !== "number") {
+          add("error", "plan-price-not-numeric", location + ":plan=" + plan.name,
+            "A plan price must be a number or null; do not parse or guess a text value.");
         } else if (plan.status === "available") {
           metrics.availablePlansWithoutPrice++;
           add("warning", "available-plan-price-missing", location + ":plan=" + plan.name,
