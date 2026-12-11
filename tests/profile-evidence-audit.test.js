@@ -81,7 +81,7 @@ test("does not convert in-progress profiles into verified records", () => {
   assert.equal(JSON.stringify(input), before);
 });
 
-test("audits all 66 source-backed profiles without mutating catalog or batches", () => {
+test("audits all 77 source-backed profiles without mutating catalog or batches", () => {
   const fs = require("node:fs");
   const path = require("node:path");
   const root = path.join(__dirname, "..");
@@ -93,9 +93,9 @@ test("audits all 66 source-backed profiles without mutating catalog or batches",
   const beforeCatalog = JSON.stringify(catalog);
   const beforeBatches = JSON.stringify(batches);
   const report = auditProfileEvidence({ catalog, batches, today: "2026-12-12" });
-  assert.equal(report.metrics.profileCount, 73);
+  assert.equal(report.metrics.profileCount, 77);
   assert.equal(report.metrics.evidenceCoverage, 100);
-  assert.equal(report.reviewStates.in_progress, 73);
+  assert.equal(report.reviewStates.in_progress, 77);
   assert.equal(report.metrics.verifiedProfiles, 0);
   assert.equal(report.metrics.currentPricingEvidenceMatched, report.metrics.currentPricingProfiles);
   assert.equal(report.errors.length, 0, JSON.stringify(report.errors.slice(0, 20), null, 2));
@@ -116,11 +116,11 @@ test("evidence audit reports coverage and missing profiles across the full 1,250
   const report = auditProfileEvidence({ catalog, batches, today: "2026-12-12" });
   assert.equal(report.metrics.catalogCount, 1250);
   assert.equal(report.metrics.uniqueCatalogCount, 1250);
-  assert.equal(report.metrics.coveredCatalogProfiles, 73);
-  assert.equal(report.metrics.missingCatalogProfiles, 1177);
-  assert.equal(report.metrics.catalogCoverage, 5.84);
+  assert.equal(report.metrics.coveredCatalogProfiles, 77);
+  assert.equal(report.metrics.missingCatalogProfiles, 1173);
+  assert.equal(report.metrics.catalogCoverage, 6.16);
   assert.equal(report.metrics.evidenceCoverage, 100);
-  assert.equal(report.missingProfileCatalogIds.length, 1177);
+  assert.equal(report.missingProfileCatalogIds.length, 1173);
   assert.equal(report.isCatalogEvidenceComplete, false);
 });
 
@@ -150,7 +150,7 @@ test("CLI runs the complete evidence audit and emits machine-readable JSON", () 
   ], { encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr || result.stdout);
   const report = JSON.parse(result.stdout);
-  assert.equal(report.metrics.profileCount, 73);
+  assert.equal(report.metrics.profileCount, 77);
   assert.equal(report.metrics.evidenceCoverage, 100);
   assert.equal(report.metrics.currentPricingEvidenceCoverage, 100);
   assert.equal(report.errors.length, 0);

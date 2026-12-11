@@ -1,0 +1,631 @@
+{
+  "batchId": "pricing-2026-12-official-source-003",
+  "createdAt": "2026-12-11",
+  "scope": "Initial official pricing-page evidence capture for four additional catalog records (IDs 77, 131, 340 and 789). Internal review artifacts only; not public catalog replacements.",
+  "targetMarket": "United States where the vendor page or URL supports the locale. Currency is left null where the page displays '$' without an unambiguous ISO currency label.",
+  "rules": [
+    "Only facts visible in the captured official vendor pricing pages are recorded.",
+    "Prices with ambiguous currency, locale, or billing selector mapping remain requires_confirmation or null.",
+    "Unknown free-plan/trial details remain explicitly unknown.",
+    "Each claim is linked to the official pricing page and remains in_progress pending independent review."
+  ],
+  "records": [
+    {
+      "catalogId": 340,
+      "name": "Draftbit",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Draftbit",
+          "productName": "Draftbit",
+          "productUrl": "https://draftbit.com/",
+          "officialHomepageUrl": "https://draftbit.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "unknown",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "annually",
+          "billingUnit": "Standard $12/month billed yearly; Pro $24/month billed yearly. Page uses '$' but does not explicitly identify ISO currency or region.",
+          "minimumSeats": 1,
+          "pricingPageUrl": "https://draftbit.com/pricing/",
+          "checkedAt": "2026-12-11",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "$0/month, free forever; one open project at a time; 20 agent runs/week; 5,000 one-time credits",
+              "minimumQuantity": 1,
+              "evidenceRefs": [
+                "draftbit-price"
+              ]
+            },
+            {
+              "name": "Standard",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$12/month billed yearly; additional editor seats $8/seat/month",
+              "minimumQuantity": 1,
+              "evidenceRefs": [
+                "draftbit-price"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$24/month billed yearly; additional editor seats $16/seat/month",
+              "minimumQuantity": 1,
+              "evidenceRefs": [
+                "draftbit-price"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom annual pricing; talk to Draftbit",
+              "minimumQuantity": 1,
+              "evidenceRefs": [
+                "draftbit-price"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "draftbit-price"
+          ],
+          "limits": [
+            {
+              "metric": "Open projects at one time",
+              "planName": "Free",
+              "value": 1,
+              "unit": "project",
+              "period": "at a time",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "draftbit-price"
+              ]
+            },
+            {
+              "metric": "Agent runs on own AI subscription",
+              "planName": "Free",
+              "value": 20,
+              "unit": "runs",
+              "period": "per week",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "draftbit-price"
+              ]
+            },
+            {
+              "metric": "One-time starting credits",
+              "planName": "Free",
+              "value": 5000,
+              "unit": "credits",
+              "period": "one time",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "draftbit-price"
+              ]
+            }
+          ],
+          "pricingNotes": "Page states staging and production Supabase environments are charged in credits after go-live; from December 9, 2026 the conversion is 1,000 credits to $1. Confirm the displayed dollar currency and regional checkout before publication."
+        },
+        "evidence": [
+          {
+            "id": "draftbit-price",
+            "url": "https://draftbit.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-11",
+            "supports": [
+              "Free plan is $0/month and described as Free Forever",
+              "Free plan includes one open project at a time, 20 agent runs per week on the user's own AI, and 5,000 one-time credits",
+              "Standard is $12/month billed yearly; editor-seat add-on is $8/seat/month",
+              "Pro is $24/month billed yearly; editor-seat add-on is $16/seat/month",
+              "Enterprise uses custom annual pricing",
+              "Staging and production Supabase environments are charged in credits; page states 1,000 credits to $1 from December 9, 2026"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "The page uses '$' but does not state an ISO currency code or regional price view; currency and region require confirmation."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-11",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "First-pass capture from the live official pricing page. Pricing values and limits are source-backed candidates; currency/region confirmation and independent review remain outstanding."
+        }
+      }
+    },
+    {
+      "catalogId": 77,
+      "name": "Freshsales",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Freshworks",
+          "productName": "Freshsales",
+          "productUrl": "https://www.freshworks.com/crm/sales/",
+          "officialHomepageUrl": "https://www.freshworks.com/crm/sales/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "subscription",
+          "freePlan": "unknown",
+          "freeTrial": "yes",
+          "currency": "USD",
+          "region": "United States",
+          "startingPrice": 9,
+          "billingInterval": "annually",
+          "billingUnit": "Growth $9/user/month billed annually; Pro $39/user/month billed annually; Enterprise $59/user/month billed annually.",
+          "minimumSeats": 1,
+          "pricingPageUrl": "https://www.freshworks.com/crm/pricing/",
+          "checkedAt": "2026-12-11",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Growth",
+              "status": "available",
+              "price": 9,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "$9/user/month billed annually",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "freshsales-price"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": 39,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "$39/user/month billed annually",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "freshsales-price"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "available",
+              "price": 59,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "$59/user/month billed annually",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "freshsales-price"
+              ]
+            }
+          ],
+          "freeTrialEvidenceRefs": [
+            "freshsales-price"
+          ],
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "unknown",
+            "trialType": "full_featured",
+            "notes": "Official FAQ says the fully-loaded CRM is available for 14 days; payment is required to continue after the trial.",
+            "evidenceRefs": [
+              "freshsales-price"
+            ]
+          },
+          "limits": [
+            {
+              "metric": "Freddy AI Agent sessions included",
+              "value": 500,
+              "unit": "sessions",
+              "period": "once per account",
+              "appliesTo": "all",
+              "status": "available",
+              "evidenceRefs": [
+                "freshsales-price"
+              ]
+            }
+          ],
+          "pricingNotes": "Official page also lists Branded documents at $19/user/month and Freddy AI Agent at $49/100 sessions as add-ons. It states 500 AI agent sessions are included with paid plans once per account. The page has annual/monthly selectors; only the annual plan prices above were captured clearly. Confirm currency/locale and monthly prices before publication."
+        },
+        "evidence": [
+          {
+            "id": "freshsales-price",
+            "url": "https://www.freshworks.com/crm/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-11",
+            "supports": [
+              "Growth $9/user/month billed annually",
+              "Pro $39/user/month billed annually",
+              "Enterprise $59/user/month billed annually",
+              "14-day trial provides access to the fully-loaded CRM",
+              "500 AI agent sessions are offered with paid plans once per account",
+              "Branded documents add-on is listed at $19/user/month",
+              "Freddy AI Agent add-on is listed at $49 per 100 sessions"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "The official page refers to USD payment methods for US and Canada customers. Monthly plan prices were not reliably separable from the extracted page text; status remains requires_confirmation."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-11",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Initial pricing-page capture. Annual price points and 14-day trial are visible; monthly selector values and regional checkout details require further confirmation."
+        }
+      }
+    },
+    {
+      "catalogId": 131,
+      "name": "Sanity",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Sanity",
+          "productName": "Sanity",
+          "productUrl": "https://www.sanity.io/",
+          "officialHomepageUrl": "https://www.sanity.io/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "yes",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "monthly",
+          "billingUnit": "Growth $15 per seat/month; Free is $0 forever. Enterprise custom pricing. Page does not explicitly identify ISO currency or region.",
+          "minimumSeats": 1,
+          "pricingPageUrl": "https://www.sanity.io/pricing",
+          "checkedAt": "2026-12-11",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "$0 forever; up to 20 user seats and 2 public datasets",
+              "minimumQuantity": 1,
+              "evidenceRefs": [
+                "sanity-price"
+              ]
+            },
+            {
+              "name": "Growth",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "$15 per seat/month; up to 50 user seats and 2 private or public datasets",
+              "minimumQuantity": 1,
+              "evidenceRefs": [
+                "sanity-price"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing; contact sales",
+              "minimumQuantity": 1,
+              "evidenceRefs": [
+                "sanity-price"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "sanity-price"
+          ],
+          "freeTrialEvidenceRefs": [
+            "sanity-price"
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "unknown",
+            "notes": "Growth plan CTA says 'Try for free'; the page does not state the trial duration or card requirement.",
+            "evidenceRefs": [
+              "sanity-price"
+            ]
+          },
+          "limits": [
+            {
+              "metric": "User seats",
+              "planName": "Free",
+              "value": 20,
+              "unit": "seats",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "sanity-price"
+              ]
+            },
+            {
+              "metric": "Datasets",
+              "planName": "Free",
+              "value": 2,
+              "unit": "datasets",
+              "period": "public only",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "sanity-price"
+              ]
+            },
+            {
+              "metric": "Documents",
+              "planName": "Free",
+              "value": 10000,
+              "unit": "documents",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "sanity-price"
+              ]
+            },
+            {
+              "metric": "API CDN requests",
+              "planName": "Free",
+              "value": 1000000,
+              "unit": "requests",
+              "period": "per month",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "sanity-price"
+              ]
+            },
+            {
+              "metric": "API requests",
+              "planName": "Free",
+              "value": 250000,
+              "unit": "requests",
+              "period": "per month",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "sanity-price"
+              ]
+            },
+            {
+              "metric": "Assets",
+              "planName": "Free",
+              "value": 100,
+              "unit": "GB",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "sanity-price"
+              ]
+            },
+            {
+              "metric": "Bandwidth",
+              "planName": "Free",
+              "value": 100,
+              "unit": "GB",
+              "period": "per month",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "sanity-price"
+              ]
+            }
+          ],
+          "pricingNotes": "The page lists add-ons separately: Dedicated Support $799/month, Increased Quota $299/month, Extra Datasets $999 per dataset/month, and Sanity Context Knowledge Bases $299/month. These are not base plan prices. Confirm currency and region before publication."
+        },
+        "evidence": [
+          {
+            "id": "sanity-price",
+            "url": "https://www.sanity.io/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-11",
+            "supports": [
+              "Free plan is $0 forever and includes up to 20 user seats and 2 public datasets",
+              "Growth is $15 per seat/month and includes up to 50 user seats and 2 datasets",
+              "Enterprise has custom pricing and requires contacting sales",
+              "Free plan lists 10,000 documents, 1 million API CDN requests/month, 250,000 API requests/month, 100GB assets and 100GB bandwidth/month",
+              "Growth plan CTA says Try for free; no trial duration is shown",
+              "Pricing page lists separate add-ons for support, quota, datasets and knowledge bases"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "The page uses '$' without an ISO currency code or regional price selector in the captured text; currency and region remain unconfirmed."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-11",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Initial official pricing-page capture. Base prices and listed quotas are visible; trial duration, currency and regional applicability require confirmation."
+        }
+      }
+    },
+    {
+      "catalogId": 789,
+      "name": "Zoho Expense",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Zoho",
+          "productName": "Zoho Expense",
+          "productUrl": "https://www.zoho.com/expense/",
+          "officialHomepageUrl": "https://www.zoho.com/expense/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "yes",
+          "currency": "USD",
+          "region": "United States",
+          "startingPrice": null,
+          "billingInterval": "unknown",
+          "billingUnit": "US pricing page shows a Free plan and Standard/Premium per-user monthly pricing with monthly/yearly selectors; paid price values could not be reliably mapped from the extracted page text.",
+          "minimumSeats": 1,
+          "pricingPageUrl": "https://www.zoho.com/us/expense/pricing/",
+          "checkedAt": "2026-12-11",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$0; maximum 3 users; 5GB receipt storage",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "zoho-expense-price"
+              ]
+            },
+            {
+              "name": "Standard",
+              "status": "available",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "unknown",
+              "billingUnit": "Per-user monthly pricing; page displays separate monthly and yearly options but the extracted text does not reliably map the amounts to each billing option.",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "zoho-expense-price"
+              ]
+            },
+            {
+              "name": "Premium",
+              "status": "available",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "unknown",
+              "billingUnit": "Per-user monthly pricing; page displays separate monthly and yearly options but the extracted text does not reliably map the amounts to each billing option.",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "zoho-expense-price"
+              ]
+            },
+            {
+              "name": "Custom",
+              "status": "custom_quote",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "Customisable plan for large-scale enterprises; get a quote",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "zoho-expense-price"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "zoho-expense-price"
+          ],
+          "freeTrialEvidenceRefs": [
+            "zoho-expense-price"
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "Standard and Premium plan CTAs say Start my free trial; duration and card requirement are not shown in the captured page text.",
+            "evidenceRefs": [
+              "zoho-expense-price"
+            ]
+          },
+          "limits": [
+            {
+              "metric": "Maximum users",
+              "planName": "Free",
+              "value": 3,
+              "unit": "users",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "zoho-expense-price"
+              ]
+            },
+            {
+              "metric": "Receipt storage",
+              "planName": "Free",
+              "value": 5,
+              "unit": "GB",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "zoho-expense-price"
+              ]
+            }
+          ],
+          "pricingNotes": "The page lists Travel add-on self-booking at $9.99/trip, Premium Support starting at $490/year, and Jumpstart starting at $500/year. Standard and Premium plan amounts require direct visual confirmation before any numeric paid price is entered."
+        },
+        "evidence": [
+          {
+            "id": "zoho-expense-price",
+            "url": "https://www.zoho.com/us/expense/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-11",
+            "supports": [
+              "US pricing page lists Free at $0 with maximum 3 users and 5GB receipt storage",
+              "Standard plan includes features beyond the Free plan and has a Start my free trial CTA",
+              "Premium plan includes features beyond Standard and has a Start my free trial CTA",
+              "Customisable plan is available for large-scale enterprises by quote",
+              "Travel self-booking add-on is listed at $9.99/trip",
+              "Premium Support starts at $490/year and Jumpstart starts at $500/year",
+              "Page states prices are exclusive of local taxes"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Standard/Premium amounts are ambiguous in extracted page text because monthly and yearly toggles are adjacent; paid price numbers are intentionally left null."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-11",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Initial official US pricing-page capture. Free plan and add-ons are explicit; paid plan amounts and billing-period mapping need direct visual confirmation."
+        }
+      }
+    }
+  ]
+}
