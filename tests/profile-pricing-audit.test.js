@@ -119,6 +119,13 @@ test("requires a trial duration to be supported by trial evidence", () => {
   assert.ok(report.warnings.some(issue => issue.code === "trial-duration-unknown"));
 });
 
+
+test("flags an unknown duration even when a trial detail record exists", () => {
+  const batches = fixture({ pricing: { freeTrial: "yes", trialDetails: { durationDays: null, creditCardRequired: "unknown", trialType: "unknown", evidenceRefs: ["trial-source"] } } });
+  const report = auditProfilePricing({ batches, today: "2026-12-12" });
+  assert.ok(report.warnings.some(issue => issue.code === "trial-duration-unknown"));
+});
+
 test("flags limited free plans without structured free-plan limits", () => {
   const batches = fixture({ pricing: { freePlan: "limited", limits: [] } });
   const report = auditProfilePricing({ batches, today: "2026-12-12" });
