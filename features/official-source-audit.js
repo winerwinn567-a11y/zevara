@@ -90,6 +90,42 @@ function extractPricingLinks(html, baseUrl, max = 3) {
   return found;
 }
 
+
+function extractPricingSignals(text, max = 30) {
+  if (typeof text !== "string" || !Number.isInteger(max) || max < 1) return [];
+  const rules = [
+    ["price", /(?:\b(?:USD|EUR|GBP|CAD|AUD|NZD|INR|SGD|JPY|CHF)\s*\$?\s*\d[\d,.]*(?:\s*(?:\/|per\s+)(?:month|mo|year|yr|user|seat))?|[$€£¥]\s*\d[\d,.]*(?:\s*(?:\/|per\s+)(?:month|mo|year|yr|user|seat))?)/gi],
+    ["free_plan", /\b(?:free\s+(?:plan|tier|forever|version|edition)|free\s+of\s+charge)\b/gi],
+    ["free_trial", /\b(?:free\s+trial|\d+[- ]day\s+trial|trial\s+for\s+\d+\s+days|try\s+(?:it\s+)?free)\b/gi],
+    ["usage_limit", /\b\d[\d,.]*\s*(?:users?|seats?|contacts?|subscribers?|emails?|credits?|tokens?|requests?|runs?|executions?|minutes?|GB|TB|projects?|workspaces?|records?)\b/gi],
+    ["billing_interval", /\b(?:monthly|per\s+month|\/month|annually|annual(?:ly)?|yearly|per\s+year|billed\s+(?:monthly|annually|yearly)|quarterly)\b/gi],
+    ["custom_quote", /\b(?:contact\s+sales|custom\s+(?:pricing|quote|plan)|request\s+(?:a\s+)?quote|talk\s+to\s+sales)\b/gi]
+  ];
+  const signals = [];
+  const seen = new Set();
+  for (const [type, regex] of rules) {
+    let match;
+    while ((match = regex.exec(text)) !== null && signals.length < max * 4) {
+      const normalized = match[0].replace(/\s+/g, " ").trim();
+      const key = type + ":" + normalized.toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const start = Math.max(0, match.index - 100);
+      const end = Math.min(text.length, match.index + normalized.length + 120);
+      signals.push({
+        type,
+        match: normalized,
+        context: text.slice(start, end).replace(/\s+/g, " ").trim(),
+        verified: false,
+        reviewState: "candidate_needs_review"
+      });
+      if (signals.length >= max) break;
+    }
+    if (signals.length >= max) break;
+  }
+  return signals;
+}
+
 function summarizeSourceAudit(items) {
   if (!Array.isArray(items)) throw new TypeError("items must be an array");
   const pages = items.flatMap(item => Array.isArray(item.pages) ? item.pages : []);
@@ -113,4 +149,4 @@ function summarizeSourceAudit(items) {
   };
 }
 
-module.exports = { safeHttpsUrl, isSameOfficialHost, buildSourceTargets, extractPricingLinks, summarizeSourceAudit };
+module.exports = { safeHttpsUrl, isSameOfficialHost, buildSourceTargets, extractPricingLinks, extractPricingSignals, summarizeSourceAudit };
