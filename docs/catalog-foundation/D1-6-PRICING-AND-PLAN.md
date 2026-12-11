@@ -14,11 +14,11 @@ A read-only audit of the nine enrichment batches found:
 
 - 59 profiles and 225 plan records.
 - 192 plans marked `available`; 33 marked `custom_quote`.
-- 167 plans have numeric prices; 58 have no numeric price. Of those, 25 are marked available and need price confirmation; 33 are explicitly custom quote.
+- 167 plans have numeric prices; 58 have no numeric price. Of those, 26 are marked available and need price confirmation; 32 are explicitly custom quote. One custom-quote plan also carries a numeric price and is flagged for human confirmation.
 - 38 profile-level pricing statuses are `current`; 21 are `requires_confirmation`.
 - Free plan: 36 `yes`, 17 `no`, 6 `limited`.
 - Free trial: 24 `yes`, 6 `no`, 29 `unknown`.
-- All 225 plan records already have evidence references. D1.5 checks that references resolve.
+- All 225 plan records already have evidence references. D1.5 checks that references resolve; five plan records do not cite an official pricing-page source and are flagged for source review.
 - No structured regional pricing records or structured limit records currently exist in the 59 profiles.
 - The current data includes pricing evidence notes describing trial terms, free tiers, seat limits, quotas and regional caveats, but the profile model does not yet capture those as dedicated fields.
 
@@ -70,7 +70,7 @@ A read-only audit of the nine enrichment batches found:
 
 The audit is intended to expose missing facts, not hide them. The following remain unconfirmed until a reviewer checks the cited official pages:
 
-- 25 available plans without numeric prices.
+- 26 available plans without numeric prices.
 - 59 free-plan statuses without field-level evidence links.
 - 30 non-unknown free-trial statuses without field-level evidence links.
 - 24 claimed trials without structured trial detail records.
