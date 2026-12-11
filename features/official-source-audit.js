@@ -27,8 +27,10 @@ function isSameOfficialHost(candidate, homepage) {
 function buildSourceTargets(item) {
   const homepage = safeHttpsUrl(item && (item.officialWebsiteUrl || item.website));
   const rawCandidates = [
-    ["pricing", item && (item.pricingUrl || item.pricingLink)],
-    ["features", item && (item.featuresUrl || item.featuresLink)]
+    ["pricing", item && item.pricingUrl],
+    ["pricing", item && item.pricingLink],
+    ["features", item && item.featuresUrl],
+    ["features", item && item.featuresLink]
   ];
   const pricing = [];
   const features = [];
