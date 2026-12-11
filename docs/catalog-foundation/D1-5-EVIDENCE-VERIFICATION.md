@@ -11,7 +11,8 @@ Connect each enriched profile fact to dated evidence and keep factual verificati
 ## Implemented
 
 - `features/profile-evidence-audit.js`: read-only audit for profile evidence metadata and field-level `evidenceRefs`.
-- `scripts/audit-profile-evidence.js`: reproducible CLI. Use `node scripts/audit-profile-evidence.js --today=YYYY-MM-DD` for a deterministic audit date; without the flag it uses the current UTC date.
+- `scripts/audit-profile-evidence.js`: reproducible CLI. Use `node scripts/audit-profile-evidence.js --today=YYYY-MM-DD` for a deterministic audit date; add `--require-catalog-coverage` to fail unless every catalog ID has a corresponding profile; without the date flag it uses the current UTC date.
+- The audit now reports total/unique catalog IDs, profiles covered, missing profile IDs, and catalog coverage percentage, so the 59-profile sample cannot be mistaken for completion of the 1,250-tool catalog.
 - `tests/profile-evidence-audit.test.js`: fixtures for invalid/future dates, duplicate evidence IDs, stale pricing evidence, source-level mismatch, pricing/source mismatch, affiliate approval requirements, human review metadata, read-only behavior, all 59 profile batches, and the CLI.
 - Existing Evidence Graph, Source Verification, Source Snapshot Lab, and Human Review Queue remain the underlying human-review workflows; this audit does not replace or falsely claim automated source authentication.
 
@@ -28,6 +29,7 @@ Connect each enriched profile fact to dated evidence and keep factual verificati
 
 ## Current source-batch snapshot
 
+- The catalog contains 1,250 unique tool IDs; the nine enrichment batches currently cover 59 IDs (4.72%), leaving 1,191 profiles missing.
 - 59 profile drafts across nine enrichment batches.
 - All 59 remain `in_progress`; zero profiles are promoted to verified.
 - 79 evidence records: 70 official pricing pages, 3 official product pages, and 6 official documentation sources.
@@ -51,5 +53,6 @@ Connect each enriched profile fact to dated evidence and keep factual verificati
 - [x] Affiliate approval and human-review metadata gates are enforced.
 - [x] Read-only behavior is covered by tests.
 - [x] The full 59-profile batch audit and CLI are covered by tests.
+- [x] Catalog-wide profile coverage and an explicit strict completeness gate are covered by tests.
 - [x] Fresh GitHub Actions CI passes on the final PR head (510/510 catalog tests, 510/510 BENITEZH regression tests, 573/573 Zevara source regression tests).
 - [x] PR #172 is merged to Main; post-merge tests pass (510/510 and 573/573). Production deployment is READY.

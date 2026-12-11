@@ -58,7 +58,7 @@ function countEvidenceReferences(value) {
   return count;
 }
 
-function auditProfileEvidence({ catalog, batches, today, pricingFreshnessDays = 30, defaultFreshnessDays = 180 } = {}) {
+function auditProfileEvidence({ catalog, batches, today, pricingFreshnessDays = 30, defaultFreshnessDays = 180, requireCatalogCoverage = false } = {}) {
   if (!Array.isArray(catalog) || !Array.isArray(batches)) {
     throw new TypeError("catalog and batches must be arrays");
   }
@@ -70,12 +70,23 @@ function auditProfileEvidence({ catalog, batches, today, pricingFreshnessDays = 
     throw new RangeError("defaultFreshnessDays must be between 1 and 3,650");
   }
 
-  const catalogById = new Map(catalog.map(record => [String(record && record.id), record]));
+  const catalogById = new Map();
+  const duplicateCatalogIds = [];
+  for (const record of catalog) {
+    const id = String(record && record.id);
+    if (catalogById.has(id)) duplicateCatalogIds.push(id);
+    else catalogById.set(id, record);
+  }
   const errors = [];
   const warnings = [];
   const reviewStates = {};
   const seenCatalogIds = new Set();
   const metrics = {
+    catalogCount: catalog.length,
+    uniqueCatalogCount: catalogById.size,
+    coveredCatalogProfiles: 0,
+    missingCatalogProfiles: 0,
+    catalogCoverage: 0,
     profileCount: 0,
     profilesWithEvidence: 0,
     evidenceCount: 0,
@@ -87,6 +98,11 @@ function auditProfileEvidence({ catalog, batches, today, pricingFreshnessDays = 
     verifiedProfiles: 0,
     approvedAffiliateProfiles: 0
   };
+
+  for (const id of duplicateCatalogIds) {
+    errors.push({ severity: "error", code: "duplicate-catalog-id", location: "catalog:id=" + id,
+      message: "Catalog IDs must be unique before profile evidence can be mapped." });
+  }
 
   const add = (severity, code, location, message, extra = {}) => {
     const issue = { severity, code, location, message, ...extra };
@@ -233,6 +249,21 @@ function auditProfileEvidence({ catalog, batches, today, pricingFreshnessDays = 
     }
   }
 
+  const missingProfileCatalogIds = [...catalogById.keys()]
+    .filter(id => !seenCatalogIds.has(id))
+    .sort((a, b) => Number(a) - Number(b));
+  metrics.coveredCatalogProfiles = [...seenCatalogIds].filter(id => catalogById.has(id)).length;
+  metrics.missingCatalogProfiles = missingProfileCatalogIds.length;
+  metrics.catalogCoverage = metrics.catalogCount
+    ? Math.round(metrics.coveredCatalogProfiles / metrics.catalogCount * 10000) / 100
+    : 100;
+  const isCatalogEvidenceComplete = missingProfileCatalogIds.length === 0 && duplicateCatalogIds.length === 0;
+  if (requireCatalogCoverage && !isCatalogEvidenceComplete) {
+    add("error", "incomplete-catalog-profile-coverage", "catalog",
+      "Strict catalog coverage requires exactly one profile for every catalog ID.",
+      { missingProfileCount: missingProfileCatalogIds.length, duplicateCatalogIds });
+  }
+
   return {
     metrics: {
       ...metrics,
@@ -242,6 +273,8 @@ function auditProfileEvidence({ catalog, batches, today, pricingFreshnessDays = 
         : 100
     },
     reviewStates,
+    missingProfileCatalogIds,
+    isCatalogEvidenceComplete,
     errors,
     warnings,
     methodology: "This is a read-only structural and freshness audit of evidence metadata. It checks source classification, dates, field-level evidence references, current-pricing source/date matches, affiliate approval metadata, and human-review metadata. It does not fetch or authenticate vendor pages, prove that cited passages support a claim, independently verify prices, or mark any profile verified. Stale and incomplete items remain in the human review queue."
