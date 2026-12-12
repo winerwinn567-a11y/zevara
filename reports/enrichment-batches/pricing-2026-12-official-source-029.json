@@ -1,0 +1,693 @@
+{
+  "batchId": "pricing-2026-12-official-source-029",
+  "createdAt": "2026-12-12",
+  "scope": "Official pricing evidence drafts for Otter (ID 176), Fireflies.ai (ID 177), Fathom (ID 178), Genesys Cloud CX (ID 179), and Five9 (ID 180). Internal review only.",
+  "targetMarket": "Global catalog entries. Numeric amounts are only structured where ISO currency is explicitly stated.",
+  "rules": [
+    "Only vendor-owned pricing pages and official vendor billing documentation are used.",
+    "Free plans, free trials, and custom quotes are distinguished.",
+    "Unclear currency and regional applicability remain unstructured and require confirmation.",
+    "All profiles remain in_progress and are not verified or publicly promoted."
+  ],
+  "records": [
+    {
+      "catalogId": 176,
+      "name": "Otter",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Otter.ai",
+          "productName": "Otter",
+          "productUrl": "https://otter.ai/",
+          "officialHomepageUrl": "https://otter.ai/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": null,
+          "startingPrice": 16.99,
+          "billingInterval": "monthly",
+          "billingUnit": "Basic Free forever; 300 monthly transcription minutes and 3 lifetime audio/video imports. Pro $16.99/user/month monthly or $8.49 annual equivalent. Business $30/user/month monthly or $24 annual equivalent. Enterprise custom. Page explicitly states prices in USD.",
+          "pricingPageUrl": "https://otter.ai/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Basic",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Free forever; 300 monthly transcription minutes and 3 lifetime imports.",
+              "evidenceRefs": [
+                "otter-pricing"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": 16.99,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$16.99/user/month monthly or $8.49/user/month annual equivalent.",
+              "priceOptions": [
+                {
+                  "price": 16.99,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "status": "current",
+                  "checkedAt": "2026-12-12",
+                  "evidenceRefs": [
+                    "otter-pricing"
+                  ]
+                },
+                {
+                  "price": 8.49,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "status": "current",
+                  "checkedAt": "2026-12-12",
+                  "evidenceRefs": [
+                    "otter-pricing"
+                  ]
+                }
+              ],
+              "evidenceRefs": [
+                "otter-pricing"
+              ]
+            },
+            {
+              "name": "Business",
+              "status": "available",
+              "price": 30,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$30/user/month monthly or $24/user/month annual equivalent.",
+              "priceOptions": [
+                {
+                  "price": 30,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "status": "current",
+                  "checkedAt": "2026-12-12",
+                  "evidenceRefs": [
+                    "otter-pricing"
+                  ]
+                },
+                {
+                  "price": 24,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "status": "current",
+                  "checkedAt": "2026-12-12",
+                  "evidenceRefs": [
+                    "otter-pricing"
+                  ]
+                }
+              ],
+              "evidenceRefs": [
+                "otter-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "Schedule a demo for custom enterprise pricing.",
+              "evidenceRefs": [
+                "otter-pricing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "otter-pricing"
+          ],
+          "limits": [
+            {
+              "metric": "Transcription",
+              "planName": "Basic",
+              "value": 300,
+              "unit": "minutes",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "otter-pricing"
+              ]
+            },
+            {
+              "metric": "Audio/video imports",
+              "planName": "Basic",
+              "value": 3,
+              "unit": "imports",
+              "period": "lifetime",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "otter-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Official page explicitly labels USD. An India-issued-card introductory offer is not treated as the standard price."
+        },
+        "evidence": [
+          {
+            "id": "otter-pricing",
+            "url": "https://otter.ai/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Prices are displayed in USD",
+              "Basic is free forever with 300 monthly transcription minutes and 3 lifetime imports",
+              "Pro is $16.99/user/month monthly or $8.49/user/month annually",
+              "Business is $30/user/month monthly or $24/user/month annually",
+              "Enterprise uses custom pricing"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Vendor-owned pricing page; limited promotional offer excluded."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Official price capture; regional eligibility and promotional terms need review."
+        }
+      }
+    },
+    {
+      "catalogId": 177,
+      "name": "Fireflies.ai",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Fireflies.ai",
+          "productName": "Fireflies.ai",
+          "productUrl": "https://fireflies.ai/",
+          "officialHomepageUrl": "https://fireflies.ai/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "unknown",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "annually",
+          "billingUnit": "Free $0 forever; Pro $10/seat/month billed annually or $18 monthly; Business $19/seat/month annually or $29 monthly; Enterprise $39/seat/month annual only. ISO currency code not explicit.",
+          "pricingPageUrl": "https://fireflies.ai/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "Free forever; unlimited transcription, limited AI summaries, 400 minutes storage/team and 20 AI credits.",
+              "evidenceRefs": [
+                "fireflies-pricing",
+                "fireflies-billing"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$10/seat/month annually or $18 monthly; 8,000 minutes storage/seat.",
+              "evidenceRefs": [
+                "fireflies-pricing",
+                "fireflies-billing"
+              ]
+            },
+            {
+              "name": "Business",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$19/seat/month annually or $29 monthly; unlimited storage and 30 AI credits.",
+              "evidenceRefs": [
+                "fireflies-pricing",
+                "fireflies-billing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$39/seat/month annual only; 50 AI credits, SSO/SCIM and audit logs.",
+              "evidenceRefs": [
+                "fireflies-pricing",
+                "fireflies-billing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "fireflies-pricing"
+          ],
+          "limits": [
+            {
+              "metric": "Storage",
+              "planName": "Free",
+              "value": 400,
+              "unit": "minutes per team",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "fireflies-pricing"
+              ]
+            },
+            {
+              "metric": "AI credits",
+              "planName": "Free",
+              "value": 20,
+              "unit": "credits",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "fireflies-pricing"
+              ]
+            },
+            {
+              "metric": "Storage",
+              "planName": "Pro",
+              "value": 8000,
+              "unit": "minutes per seat",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "fireflies-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Pricing page and official billing guide agree on per-seat prices. Dollar sign shown without explicit ISO currency."
+        },
+        "evidence": [
+          {
+            "id": "fireflies-pricing",
+            "url": "https://fireflies.ai/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Free is $0 forever with 400 minutes team storage and 20 AI credits",
+              "Pro is $10/seat/month annually",
+              "Business is $19/seat/month annually",
+              "Enterprise is $39/seat/month annually"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official pricing page; currency code not explicit."
+          },
+          {
+            "id": "fireflies-billing",
+            "url": "https://guide.fireflies.ai/articles/9606045468",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Pro is $10/user/month annually or $18 monthly",
+              "Business is $19/user/month annually or $29 monthly",
+              "Enterprise is $39/user/month annually"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official billing guide last updated Dec 10, 2026."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Official billing terms corroborated; currency requires confirmation."
+        }
+      }
+    },
+    {
+      "catalogId": 178,
+      "name": "Fathom",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Fathom",
+          "productName": "Fathom",
+          "productUrl": "https://www.fathom.ai/",
+          "officialHomepageUrl": "https://www.fathom.ai/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "yes",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "unknown",
+          "billingUnit": "Free forever with unlimited recordings/transcriptions. Premium $20/month monthly or $16 annual equivalent; Team $19 monthly or $15 annual equivalent/user (2-user minimum); Business $34 monthly or $25 annual equivalent/user (2-user minimum); Enterprise $35/user/month annual only. ISO currency code not explicit.",
+          "pricingPageUrl": "https://www.fathom.ai/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "Free forever; unlimited recordings and transcriptions.",
+              "evidenceRefs": [
+                "fathom-pricing"
+              ]
+            },
+            {
+              "name": "Premium",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "$20/month monthly or $16/month annual equivalent per user.",
+              "evidenceRefs": [
+                "fathom-pricing"
+              ]
+            },
+            {
+              "name": "Team",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "$19/month monthly or $15/month annual equivalent per user; 2-user minimum.",
+              "evidenceRefs": [
+                "fathom-pricing"
+              ]
+            },
+            {
+              "name": "Business",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "$34/month monthly or $25/month annual equivalent per user; 2-user minimum.",
+              "evidenceRefs": [
+                "fathom-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$35/month per user, annual only.",
+              "evidenceRefs": [
+                "fathom-pricing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "fathom-pricing"
+          ],
+          "freeTrialEvidenceRefs": [
+            "fathom-pricing"
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "unknown",
+            "notes": "Paid tiers have Start free trial CTAs; duration and card requirement not stated. A 90-day guarantee is not trial duration.",
+            "evidenceRefs": [
+              "fathom-pricing"
+            ]
+          },
+          "pricingNotes": "Monthly/annual selectors are present; currency code and selected toggle state not explicit. 90-day guarantee is distinct from trial."
+        },
+        "evidence": [
+          {
+            "id": "fathom-pricing",
+            "url": "https://www.fathom.ai/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Free is free forever with unlimited recordings and transcriptions",
+              "Premium $20 monthly or $16 annual equivalent",
+              "Team $19 monthly or $15 annual equivalent per user, 2-user minimum",
+              "Business $34 monthly or $25 annual equivalent per user, 2-user minimum",
+              "Enterprise $35 per user/month annual only",
+              "Paid plans display Start free trial"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Vendor-owned pricing page; currency and trial duration not explicit."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Trial duration and billing selector need confirmation."
+        }
+      }
+    },
+    {
+      "catalogId": 179,
+      "name": "Genesys Cloud CX",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Genesys",
+          "productName": "Genesys Cloud CX",
+          "productUrl": "https://www.genesys.com/genesys-cloud",
+          "officialHomepageUrl": "https://www.genesys.com/genesys-cloud",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "subscription",
+          "freePlan": "unknown",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": null,
+          "startingPrice": 75,
+          "billingInterval": "annually",
+          "billingUnit": "CX 1 $75 USD/user/month annually; CX 2 $115; CX 3 $155; CX 4 $240. Usage-based charges may apply; final monthly costs are sales-assisted.",
+          "pricingPageUrl": "https://www.genesys.com/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Genesys Cloud CX 1",
+              "status": "available",
+              "price": 75,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "$75 USD/user/month billed annually.",
+              "evidenceRefs": [
+                "genesys-pricing"
+              ]
+            },
+            {
+              "name": "Genesys Cloud CX 2",
+              "status": "available",
+              "price": 115,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "$115 USD/user/month billed annually.",
+              "evidenceRefs": [
+                "genesys-pricing"
+              ]
+            },
+            {
+              "name": "Genesys Cloud CX 3",
+              "status": "available",
+              "price": 155,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "$155 USD/user/month billed annually.",
+              "evidenceRefs": [
+                "genesys-pricing"
+              ]
+            },
+            {
+              "name": "Genesys Cloud CX 4",
+              "status": "available",
+              "price": 240,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "$240 USD/user/month billed annually; 30 Experience Units per named agent.",
+              "evidenceRefs": [
+                "genesys-pricing"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "Experience Units",
+              "planName": "CX 4",
+              "value": 30,
+              "unit": "units per named agent",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "genesys-pricing"
+              ]
+            },
+            {
+              "metric": "Experience Units",
+              "planName": "All plans",
+              "value": "250 named / 350 concurrent",
+              "unit": "units per organization",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "genesys-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Official page explicitly states USD and annual commitment. It warns usage-based charges may apply and final monthly cost depends on customer requirements."
+        },
+        "evidence": [
+          {
+            "id": "genesys-pricing",
+            "url": "https://www.genesys.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "CX 1 $75 USD/user/month annually",
+              "CX 2 $115 USD/user/month annually",
+              "CX 3 $155 USD/user/month annually",
+              "CX 4 $240 USD/user/month annually",
+              "All plans include 250 named or 350 concurrent Experience Units per organization/month",
+              "Usage-based pricing may apply"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Vendor-owned pricing page; final pricing is sales-assisted."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Published annual rates captured; confirm license mix and usage additions."
+        }
+      }
+    },
+    {
+      "catalogId": 180,
+      "name": "Five9",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Five9",
+          "productName": "Five9 Intelligent CX Platform",
+          "productUrl": "https://www.five9.com/",
+          "officialHomepageUrl": "https://www.five9.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "custom_quote",
+          "freePlan": "unknown",
+          "freeTrial": "unknown",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "custom",
+          "billingUnit": "Official pricing page directs buyers to Request a Quote and does not publish a numeric platform list price. Bundles and add-ons are configurable.",
+          "pricingPageUrl": "https://www.five9.com/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "custom_quote",
+          "plans": [
+            {
+              "name": "Five9 Intelligent CX Platform",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom quote based on contact-center bundle, voice/digital channels, IVA/AI add-ons, CRM/UC adapters, workforce engagement and support services.",
+              "evidenceRefs": [
+                "five9-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Official pricing page emphasizes Request a Quote and configurable add-ons. Third-party estimates excluded."
+        },
+        "evidence": [
+          {
+            "id": "five9-pricing",
+            "url": "https://www.five9.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Official page directs buyers to Request a Quote rather than publishing numeric platform price",
+              "Platform can be expanded with AI add-ons, CRM/UC adapters, workforce engagement, analytics and support services"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Vendor-owned pricing page; no public numeric price captured."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Quote-led profile; do not substitute third-party estimates."
+        }
+      }
+    }
+  ]
+}
