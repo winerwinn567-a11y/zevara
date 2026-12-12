@@ -11,7 +11,11 @@ function runCli() {
   const batches = fs.readdirSync(batchDir).filter(name => name.endsWith(".json")).sort().map(file => ({
     file, data: JSON.parse(fs.readFileSync(path.join(batchDir, file), "utf8"))
   }));
-  const report = buildCatalogPricingGapReport({ catalog, batches });
+  const sourceAuditPath = path.join(root, "reports/d1-6-official-source-audit.json");
+  const sourceAudit = fs.existsSync(sourceAuditPath)
+    ? JSON.parse(fs.readFileSync(sourceAuditPath, "utf8"))
+    : null;
+  const report = buildCatalogPricingGapReport({ catalog, batches, sourceAudit });
   const output = path.join(root, "reports/catalog-pricing-gap-report.json");
   fs.writeFileSync(output, JSON.stringify(report, null, 2) + "\n");
   console.log(JSON.stringify({ output: path.relative(root, output), ...report.summary }, null, 2));
