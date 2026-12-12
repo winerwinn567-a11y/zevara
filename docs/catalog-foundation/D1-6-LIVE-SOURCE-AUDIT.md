@@ -115,3 +115,8 @@ All 5,369 signals remain `candidate_needs_review` with `verified: false`. These 
 ## Batch 016 live source audit trigger
 
 - Trigger a fresh full-catalog scan after adding HiBob, Greenhouse, FreshBooks and Ramp, and refreshing the existing Metabase profile. The scan and review queue remain unverified internal artifacts.
+
+
+## Batch 017 live source audit trigger
+
+- Trigger a fresh full-catalog scan after adding Qlik, Snowflake, Databricks, Looker and Amplitude draft profiles. Audit/report/queue artifacts remain unverified internal review data.
