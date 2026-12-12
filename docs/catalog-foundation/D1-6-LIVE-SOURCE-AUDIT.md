@@ -120,3 +120,8 @@ All 5,369 signals remain `candidate_needs_review` with `verified: false`. These 
 ## Batch 017 live source audit trigger
 
 - Trigger a fresh full-catalog scan after adding Qlik, Snowflake, Databricks, Looker and Amplitude draft profiles. Audit/report/queue artifacts remain unverified internal review data.
+
+
+## Batch 018 live source audit trigger
+
+- Trigger a fresh full-catalog scan after adding Mixpanel, PostHog, Fullstory, Pendo and UserTesting draft profiles. Audit/report/queue artifacts remain unverified internal review data.
