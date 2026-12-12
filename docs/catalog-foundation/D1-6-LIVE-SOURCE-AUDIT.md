@@ -90,3 +90,8 @@ All 5,369 signals remain `candidate_needs_review` with `verified: false`. These 
 ## Batch 011 live source audit trigger
 
 - Trigger a fresh full-catalog scan after adding the Power BI, Tableau, Linear and Cursor draft profiles. The report and review queue remain unverified internal review artifacts.
+
+
+## Batch 012 live source audit trigger
+
+- Trigger a fresh full-catalog scan after adding Squarespace, Discord, Salesforce CRM, Close and Copper draft profiles. The generated report and review queue remain unverified internal review artifacts.
