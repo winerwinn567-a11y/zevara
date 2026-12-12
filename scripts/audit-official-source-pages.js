@@ -3,7 +3,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const {
-  buildSourceTargets, extractPricingLinks, extractPricingSignals, extractStructuredPricingSignals, safeHttpsUrl, isSameOfficialHost, summarizeSourceAudit
+  buildSourceTargets, extractPricingLinks, extractPricingSignals, extractStructuredPricingSignals, extractMetaPricingSignals, safeHttpsUrl, isSameOfficialHost, summarizeSourceAudit
 } = require("../features/official-source-audit.js");
 
 const MAX_BODY_BYTES = 700_000;
@@ -89,7 +89,7 @@ async function fetchOfficialPage(url, kind, trust, fetchImpl = fetch) {
       url: safeUrl, finalUrl, kind, trust, status: "http_ok_html",
       httpStatus: response.status, contentType,
       ...metadata,
-      pricingSignals: kind.startsWith("pricing") ? [...extractPricingSignals(metadata.textSample), ...extractStructuredPricingSignals(html)] : [],
+      pricingSignals: kind.startsWith("pricing") ? [...extractPricingSignals(metadata.textSample), ...extractStructuredPricingSignals(html), ...extractMetaPricingSignals(html)] : [],
       discoveredPricingLinks: kind === "homepage" ? extractPricingLinks(html, finalUrl, 3) : []
     };
   } catch (error) {
