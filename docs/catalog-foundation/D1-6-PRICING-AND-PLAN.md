@@ -11,11 +11,11 @@ Represent software pricing as plan-level, time-bound, region-aware evidence. Dis
 ## Current verified scope
 
 - Main catalog contains 1,250 tool records.
-- Sixty-one enrichment batches now contain 117 draft profiles. Batch 010 adds Trello (ID 75) and BambooHR (ID 76); both remain in_progress and are not publishable. Batch 009 adds Xano, SignWell, Invoice Ninja and Uploadcare; all four additions remain in_progress and are not publishable. Batch 003 added Freshsales, Sanity, Draftbit and Zoho Expense; batch 004 added Metabase, Speechmatics, MarginEdge and Proton Pass; batch 005 added Pumble, Overleaf, Zulip and Pictory; batch 006 added Dropbox Sign, Klipfolio, Harvest and Balsamiq; batch 007 added Typst, Plane, Nusii and Filestack; batch 008 added Proton Drive, TidyCal, Acuity Scheduling and Thinkific. All twenty-eight additions across batches 003–009 remain in_progress and are not publishable.
+- Sixty-two enrichment batches now contain 122 draft profiles. Batch 010 adds Trello (ID 75) and BambooHR (ID 76); both remain in_progress and are not publishable. Batch 009 adds Xano, SignWell, Invoice Ninja and Uploadcare; all four additions remain in_progress and are not publishable. Batch 003 added Freshsales, Sanity, Draftbit and Zoho Expense; batch 004 added Metabase, Speechmatics, MarginEdge and Proton Pass; batch 005 added Pumble, Overleaf, Zulip and Pictory; batch 006 added Dropbox Sign, Klipfolio, Harvest and Balsamiq; batch 007 added Typst, Plane, Nusii and Filestack; batch 008 added Proton Drive, TidyCal, Acuity Scheduling and Thinkific. All twenty-eight additions across batches 003–009 remain in_progress and are not publishable.
 - The pricing model and read-only pricing auditor are implemented in PR #173.
 - PR #174 added a first source-backed enrichment pass to selected profiles and structured price options, pricing formulas and usage limits.
-- The current automated pricing test asserts 117 profiles and 454 plan records: 391 available, 61 custom-quote and 2 unknown-status plans.
-- The same test asserts 113 available plans without a numeric current price or explicit formula, 16 formula-priced plans, 45 price options, 196 structured limit records, and 1 regional pricing record.
+- The current automated pricing test asserts 122 profiles and 474 plan records: 405 available, 67 custom-quote and 2 unknown-status plans.
+- The same test asserts 120 available plans without a numeric current price or explicit formula, 16 formula-priced plans, 45 price options, 223 structured limit records, and 1 regional pricing record.
 - The global source-discovery CI run covers all 1,250 catalog IDs: 1,250 catalog records have HTTPS homepage URL candidates, 46 have same-domain pricing URL candidates, 1,204 have no catalog pricing URL candidate, and 101 draft profiles have primary evidence references (not necessarily pricing-page evidence).
 - The full pricing-gap CI report assigns every ID a disposition; latest live audit queue shows 1,147 without a draft profile, 103 with a draft profile, and the remaining status distribution in the generated queue. The twelve new draft profiles across batches 003–005 add pricing-model values, eight free-plan claims, six free-trial claims, three explicit starting prices, twelve plan sets, twelve official pricing-page evidence references, six trial-detail records, and 45 structured limit records. These are draft-presence counts, not independent verification or publishability. These are draft-presence counts, not independent verification or publishability.
 - The audit test asserts zero structural errors for the 101 draft profiles. This does not mean all pricing claims were independently verified or that all warnings/review work are resolved.
@@ -70,13 +70,13 @@ The detailed 15.5 MB JSON report is retained on the `d1-6-audit-reports` branch 
 - Rp0 implementation: no paid API, subscription, database upgrade or external service is authorized by this stage.
 - Do not write to Supabase, alter live catalog records, or promote profiles to verified without explicit approval and evidence.
 - Do not mutate homepage, chatbot, newsletter or production UX as part of D1.6.
-- The 117 enrichment profiles remain review artifacts; they do not replace public catalog records.
+- The 122 enrichment profiles remain review artifacts; they do not replace public catalog records.
 - Keep unknown facts visible in internal reports; do not disguise missing evidence as a successful audit.
 
 ## Latest batch 009 validation checkpoint — 2026-12-12
 
 - Batch 009 adds Xano, SignWell, Invoice Ninja and Uploadcare; all four remain `in_progress`.
-- Catalog coverage is 117/1,250 (9.36%); 1,133 IDs still lack a product-specific draft profile.
+- Catalog coverage is 122/1,250 (9.76%); 1,128 IDs still lack a product-specific draft profile.
 - CI initially exposed stale hard-coded 97-profile assertions in the schema validator, pricing queue and audit tests. Those expectations have been updated to 101; the operational queue remains 50 slices of 25 catalog IDs.
 - Re-run CI on the latest branch head before calling the batch validated. Vercel Preview is not a release gate for this data-only change; no deployment is requested.
 
@@ -107,7 +107,7 @@ D1.6 remains IN PROGRESS until every catalog ID has an evidence-backed pricing d
 - Added Trello (catalog ID 75) and BambooHR (catalog ID 76) from official vendor pricing/help pages. Both remain `in_progress`; neither is marked verified.
 - Trello records the Free, Standard, Premium and Enterprise tiers, US-dollar annual/monthly pricing, a 14-day Premium Workspace trial, and selected official free-plan limits.
 - BambooHR records Core, Pro and Elite. Core numeric price is intentionally null because the official pricing card displays $10 USD* while its FAQ states $10.25 USD per employee/month; this conflict requires confirmation. Pro and Elite are recorded from the FAQ at $17.50 and $25 USD per employee/month.
-- Profile inventory is now 117/1,250 (9.36%); 1,133 catalog IDs remain without a draft profile. Automated test expectations were updated for 117 profiles, 454 plans, 391 available plans, 113 available plans without a numeric price, and 196 structured limits.
+- Profile inventory is now 122/1,250 (9.76%); 1,128 catalog IDs remain without a draft profile. Automated test expectations were updated for 122 profiles, 474 plans, 405 available plans, 120 available plans without a numeric price, and 223 structured limits.
 - The latest full-catalog live audit and report persistence both passed in GitHub Actions run `49000731093`; this confirms the scan pipeline, not claim-level verification for all vendors.
 
 
@@ -132,4 +132,12 @@ D1.6 remains IN PROGRESS until every catalog ID has an evidence-backed pricing d
 - Added official-source draft profiles for Attio (ID 80), folk (ID 81), Gorgias (ID 83), Tidio (ID 85), and LiveChat (ID 86). All five remain `in_progress` and are not publishable.
 - Attio and folk expose currency selection or an unlabelled dollar sign, so numeric prices remain unknown; their official plan limits and folk's 14-day no-card trial are captured. Gorgias uses billable-ticket pricing and the official explainer provides the plan/ticket tiers plus a 7-day trial. Tidio's official Help Center provides explicit USD pricing, separate human-only/Lyro AI conversation tiers, a 7-day no-card trial, and free-plan quotas. LiveChat's legacy plans are kept separate from the new Text product; its legacy currency remains unconfirmed.
 - Catalog coverage is 117/1,250 (9.36%); 1,133 catalog IDs remain without a draft profile. Current structural metrics: 454 plan records, 391 available, 61 custom quote, 2 unknown-status plans, 113 available plans without numeric price, and 196 limit records.
+- No profile is marked verified and no public catalog, Supabase or production data is changed.
+
+
+## Batch 014 validation checkpoint — 2026-12-12
+
+- Added official-source draft profiles for Basecamp (ID 87), Wrike (ID 88), Smartsheet (ID 89), Teamwork (ID 90), and Todoist (ID 91). All five remain `in_progress` and are not publishable.
+- Basecamp has a free one-project package and 30-day no-card trial; its displayed dollar amounts are not assigned an ISO currency. Wrike explicitly labels USD and lists Free, Team, Business, Pinnacle and Apex, with a 14-day trial. Smartsheet's multi-currency selector prevents assigning an ISO currency to the displayed dollar prices. Teamwork has a free plan and 14-day no-card trials for Basics/Accelerate; currency remains unconfirmed. Todoist explicitly labels US dollars and its official FAQ states different trial lengths for Pro and Business.
+- Catalog coverage is 122/1,250 (9.76%); 1,128 catalog IDs remain without a draft profile. Current structural metrics: 474 plan records, 405 available, 67 custom quote, 2 unknown-status plans, 120 available plans without numeric price, and 223 limit records.
 - No profile is marked verified and no public catalog, Supabase or production data is changed.
