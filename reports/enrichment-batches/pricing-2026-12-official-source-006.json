@@ -1,164 +1,15 @@
 {
   "batchId": "pricing-2026-12-official-source-006",
   "createdAt": "2026-12-11",
-  "scope": "Initial official pricing-page evidence capture for four additional catalog records (IDs 142, 518, 442 and 164). Internal review artifacts only; not public catalog replacements.",
-  "targetMarket": "USD pricing where explicitly stated on official pages; regional checkout context still requires confirmation where not stated.",
+  "scope": "Official-source pricing capture for Pabbly Connect (catalog ID 147), plus the three previously captured catalog records in this batch. Internal review drafts only.",
+  "targetMarket": "Pabbly Connect pricing page displays rupee-denominated amounts and India-specific free/paid plan details; ISO currency code and checkout region are not explicitly stated in the captured page, so numeric price/currency fields remain null.",
   "rules": [
-    "Only claims visible on official vendor pricing pages are recorded.",
-    "Numeric prices require explicit USD and a clear billing basis.",
-    "Monthly and annual options are kept separate in priceOptions where the vendor displays both.",
-    "All profiles remain in_progress; no profile is verified or publicly promoted."
+    "Only claims visible on the vendor-owned Pabbly Connect pricing page are recorded.",
+    "Free allowance, task limits, monthly subscription tiers, annual discounts and one-time lifetime option are separate plan/billing concepts.",
+    "Rupee-denominated amounts remain source text because the page does not explicitly state an ISO currency code in the captured content; numeric price and currency fields remain null.",
+    "All profiles remain in_progress and are not verified or publicly promoted."
   ],
   "records": [
-    {
-      "catalogId": 142,
-      "name": "Dropbox Sign",
-      "profile": {
-        "schemaVersion": "1.0",
-        "reviewState": "in_progress",
-        "identity": {
-          "vendorName": "Dropbox",
-          "productName": "Dropbox Sign",
-          "productUrl": "https://sign.dropbox.com/",
-          "officialHomepageUrl": "https://sign.dropbox.com/",
-          "lifecycleStatus": "active",
-          "formerlyKnownAs": []
-        },
-        "pricing": {
-          "pricingModel": "subscription",
-          "freePlan": "unknown",
-          "freeTrial": "yes",
-          "currency": "USD",
-          "region": null,
-          "startingPrice": 10.05,
-          "billingInterval": "annually",
-          "billingUnit": "Essentials Individual $10.05 USD/month equivalent, $120.60 USD billed yearly; monthly option $15 USD/month.",
-          "pricingPageUrl": "https://sign.dropbox.com/products/dropbox-sign/pricing",
-          "checkedAt": "2026-12-11",
-          "status": "requires_confirmation",
-          "plans": [
-            {
-              "name": "Essentials Individual",
-              "status": "available",
-              "price": 10.05,
-              "currency": "USD",
-              "billingInterval": "annually",
-              "billingUnit": "$10.05 USD/month equivalent; $120.60 USD billed yearly; monthly option $15 USD/month",
-              "priceOptions": [
-                {
-                  "price": 15,
-                  "currency": "USD",
-                  "billingInterval": "monthly",
-                  "billingUnit": "$15 USD/month",
-                  "status": "current",
-                  "checkedAt": "2026-12-11",
-                  "evidenceRefs": [
-                    "dropbox-sign-price"
-                  ]
-                },
-                {
-                  "price": 10.05,
-                  "currency": "USD",
-                  "billingInterval": "annually",
-                  "billingUnit": "$10.05 USD/month equivalent; $120.60 USD billed yearly",
-                  "status": "current",
-                  "checkedAt": "2026-12-11",
-                  "evidenceRefs": [
-                    "dropbox-sign-price"
-                  ]
-                }
-              ],
-              "evidenceRefs": [
-                "dropbox-sign-price"
-              ]
-            },
-            {
-              "name": "Standard Small Team",
-              "status": "available",
-              "price": 17.5,
-              "currency": "USD",
-              "billingInterval": "annually",
-              "billingUnit": "$17.50 USD/user/month equivalent; starting at $420 USD billed yearly; monthly option $25 USD/user/month",
-              "priceOptions": [
-                {
-                  "price": 25,
-                  "currency": "USD",
-                  "billingInterval": "monthly",
-                  "billingUnit": "$25 USD/user/month",
-                  "status": "current",
-                  "checkedAt": "2026-12-11",
-                  "evidenceRefs": [
-                    "dropbox-sign-price"
-                  ]
-                },
-                {
-                  "price": 17.5,
-                  "currency": "USD",
-                  "billingInterval": "annually",
-                  "billingUnit": "$17.50 USD/user/month equivalent; starting at $420 USD billed yearly",
-                  "status": "current",
-                  "checkedAt": "2026-12-11",
-                  "evidenceRefs": [
-                    "dropbox-sign-price"
-                  ]
-                }
-              ],
-              "evidenceRefs": [
-                "dropbox-sign-price"
-              ]
-            },
-            {
-              "name": "Premium Large Team",
-              "status": "custom_quote",
-              "price": null,
-              "currency": "USD",
-              "billingInterval": "custom",
-              "billingUnit": "Get a custom quote; contact sales",
-              "evidenceRefs": [
-                "dropbox-sign-price"
-              ]
-            }
-          ],
-          "freeTrialEvidenceRefs": [
-            "dropbox-sign-price"
-          ],
-          "trialDetails": {
-            "durationDays": null,
-            "creditCardRequired": "unknown",
-            "trialType": "unknown",
-            "notes": "The official page has Start free trial CTAs for Essentials and Standard; no trial duration or card requirement is stated in the captured page text.",
-            "evidenceRefs": [
-              "dropbox-sign-price"
-            ]
-          },
-          "pricingNotes": "The page states unlimited signature requests. It says customers with more than 5 users should contact sales. A temporary coupon code is displayed on the page but is not treated as standard plan pricing."
-        },
-        "evidence": [
-          {
-            "id": "dropbox-sign-price",
-            "url": "https://sign.dropbox.com/products/dropbox-sign/pricing",
-            "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-11",
-            "supports": [
-              "Essentials Individual is $15 USD/month or $180 USD billed yearly; annual display also shows $10.05 USD/month and $120.60 USD billed yearly",
-              "Standard Small Team is $25 USD/user/month or $600 USD starting annual total; annual display also shows $17.50 USD/user/month and $420 USD starting annual total",
-              "Premium Large Team uses custom quote",
-              "Essentials and Standard have Start free trial CTAs",
-              "The page says unlimited signature requests and more than 5 users should contact sales"
-            ],
-            "evidenceLevel": "primary",
-            "reviewer": null,
-            "notes": "USD is explicit. Trial duration is not shown; coupon code on page is not included as standard pricing."
-          }
-        ],
-        "review": {
-          "reviewedAt": "2026-12-11",
-          "reviewer": null,
-          "method": "official_source_review",
-          "notes": "Initial official pricing-page capture. Numeric prices are only used where the page explicitly labels USD and the billing basis is clear."
-        }
-      }
-    },
     {
       "catalogId": 518,
       "name": "Klipfolio",
@@ -846,6 +697,166 @@
           "reviewer": null,
           "method": "official_source_review",
           "notes": "Initial official pricing-page capture. Numeric prices are only used where the page explicitly labels USD and the billing basis is clear."
+        }
+      }
+    },
+    {
+      "catalogId": 147,
+      "name": "Pabbly Connect",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Pabbly",
+          "productName": "Pabbly Connect",
+          "productUrl": "https://www.pabbly.com/connect/",
+          "officialHomepageUrl": "https://www.pabbly.com/connect/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "yes",
+          "freeTrial": "no",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "unknown",
+          "billingUnit": "Free: ₹0/month and 100 tasks/month, no credit card needed. Standard: 10,000 tasks/month, page displays ₹1,138/month. Unlimited: unlimited tasks/month, page displays ₹4,999/month. The vendor also describes yearly discounts up to 25% and a separate one-time lifetime payment option; exact selected term/checkout amount is not resolved in captured page text. Currency symbol is rupee, but ISO currency code is not stated.",
+          "pricingPageUrl": "https://www.pabbly.com/connect/",
+          "checkedAt": "2026-12-13",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "₹0/month; 100 tasks/month; no credit card needed; unlimited workflows and unlimited operations are listed.",
+              "evidenceRefs": [
+                "pabbly-connect-pricing"
+              ]
+            },
+            {
+              "name": "Standard",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "10,000 tasks/month; page displays ₹1,138/month. The page also describes annual discounts up to 25%, but captured text does not resolve the selected checkout term.",
+              "evidenceRefs": [
+                "pabbly-connect-pricing"
+              ]
+            },
+            {
+              "name": "Unlimited",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "Unlimited tasks/month; page displays ₹4,999/month. Annual discount options are described separately; selected checkout term requires confirmation.",
+              "evidenceRefs": [
+                "pabbly-connect-pricing"
+              ]
+            },
+            {
+              "name": "Custom",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom plan available for requirements above 7 million tasks/month; contact Pabbly.",
+              "evidenceRefs": [
+                "pabbly-connect-pricing"
+              ]
+            },
+            {
+              "name": "Lifetime",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "one_time",
+              "billingUnit": "The official page separately advertises a one-time payment option for lifetime access; task allocation/checkout amount is dynamic and not captured in the accessible text.",
+              "evidenceRefs": [
+                "pabbly-connect-pricing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "pabbly-connect-pricing"
+          ],
+          "limits": [
+            {
+              "metric": "Tasks",
+              "planName": "Free",
+              "value": 100,
+              "unit": "tasks",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "pabbly-connect-pricing"
+              ]
+            },
+            {
+              "metric": "Tasks",
+              "planName": "Standard",
+              "value": 10000,
+              "unit": "tasks",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "pabbly-connect-pricing"
+              ]
+            },
+            {
+              "metric": "Tasks",
+              "planName": "Unlimited",
+              "value": "unlimited",
+              "unit": "tasks",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "pabbly-connect-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "The official pricing page distinguishes monthly and yearly discounts (up to 25%), a free tier, and a separate one-time lifetime option. It displays rupee symbols for the free and paid plans but does not explicitly print an ISO currency code in the captured text. The monthly plan section notes team-member access is unavailable on monthly plans. Do not infer a selected annual price from the selector."
+        },
+        "evidence": [
+          {
+            "id": "pabbly-connect-pricing",
+            "url": "https://www.pabbly.com/connect/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-13",
+            "supports": [
+              "Free plan is ₹0/month with 100 tasks/month and no credit card needed",
+              "Standard plan includes 10,000 tasks/month and the pricing page displays ₹1,138/month",
+              "Unlimited plan includes unlimited tasks/month and the pricing page displays ₹4,999/month",
+              "Yearly plan can save up to 25%",
+              "A one-time payment lifetime access option is separately advertised",
+              "Custom plans are available for requirements above 7 million tasks/month",
+              "Tasks are action steps; triggers and internal apps are not counted as tasks"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Pabbly Connect product/pricing page. Rupee symbol is visible, but ISO currency code and selected billing term require confirmation."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-13",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Added as the missing catalog ID 147 after the duplicate Dropbox Sign record was found across batches 006 and 025. Amounts remain unstructured until currency/billing terms are explicitly confirmed."
         }
       }
     }
