@@ -1,6 +1,6 @@
 # D1.6 — Pricing & Plan
 
-Date: 2026-12-12
+Date: 2026-12-13
 Status: Pricing model/audit foundation (PR #173) and first source-backed enrichment (PR #174) are merged to Main. This follow-up corrects the stale baseline and records the remaining full-catalog work. D1.6 is NOT complete.
 Dependency: D1.5 evidence foundation merged to Main (PR #172).
 
@@ -11,14 +11,14 @@ Represent software pricing as plan-level, time-bound, region-aware evidence. Dis
 ## Current verified scope
 
 - Main catalog contains 1,250 tool records.
-- The enrichment batch inventory now contains 190 unique draft profiles (15.2% of the 1,250-tool catalog). All remain internal review artifacts unless explicitly marked otherwise. Batch 010 adds Trello (ID 75) and BambooHR (ID 76); both remain in_progress and are not publishable. Batch 009 adds Xano, SignWell, Invoice Ninja and Uploadcare; all four additions remain in_progress and are not publishable. Batch 003 added Freshsales, Sanity, Draftbit and Zoho Expense; batch 004 added Metabase, Speechmatics, MarginEdge and Proton Pass; batch 005 added Pumble, Overleaf, Zulip and Pictory; batch 006 added Dropbox Sign, Klipfolio, Harvest and Balsamiq; batch 007 added Typst, Plane, Nusii and Filestack; batch 008 added Proton Drive, TidyCal, Acuity Scheduling and Thinkific. All twenty-eight additions across batches 003–009 remain in_progress and are not publishable.
+- The enrichment batch inventory now contains 195 unique draft profiles (15.6% of the 1,250-tool catalog). All remain internal review artifacts unless explicitly marked otherwise. Batch 010 adds Trello (ID 75) and BambooHR (ID 76); both remain in_progress and are not publishable. Batch 009 adds Xano, SignWell, Invoice Ninja and Uploadcare; all four additions remain in_progress and are not publishable. Batch 003 added Freshsales, Sanity, Draftbit and Zoho Expense; batch 004 added Metabase, Speechmatics, MarginEdge and Proton Pass; batch 005 added Pumble, Overleaf, Zulip and Pictory; batch 006 added Dropbox Sign, Klipfolio, Harvest and Balsamiq; batch 007 added Typst, Plane, Nusii and Filestack; batch 008 added Proton Drive, TidyCal, Acuity Scheduling and Thinkific. All twenty-eight additions across batches 003–009 remain in_progress and are not publishable.
 - The pricing model and read-only pricing auditor are implemented in PR #173.
 - PR #174 added a first source-backed enrichment pass to selected profiles and structured price options, pricing formulas and usage limits.
-- The current automated pricing test asserts 190 profiles and 733 plan records: 589 available, 140 custom-quote and 4 unknown-status plans.
-- The same test asserts 277 available plans without a numeric current price or explicit formula, 16 formula-priced plans, 45 price options, 435 structured limit records, and 1 regional pricing record.
-- The global source-discovery CI run covers all 1,250 catalog IDs: 1,250 catalog records have HTTPS homepage URL candidates, 46 have same-domain pricing URL candidates, 1,204 have no catalog pricing URL candidate, and 101 draft profiles have primary evidence references (not necessarily pricing-page evidence).
+- The updated automated pricing test baseline targets 195 profiles and 748 plan records: 601 available, 143 custom-quote and 4 unknown-status plans.
+- The same test baseline targets 289 available plans without a numeric current price or explicit formula, 16 formula-priced plans, 45 price options, 435 structured limit records, and 1 regional pricing record.
+- The global source-discovery CI run covers all 1,250 catalog IDs: 1,250 catalog records have HTTPS homepage URL candidates, 46 have same-domain pricing URL candidates, 1,204 have no catalog pricing URL candidate, and 195 draft profiles have primary evidence references (not necessarily pricing-page evidence).
 - The full pricing-gap CI report assigns every ID a disposition; latest live audit queue before batch 026 showed 1,080 without a draft profile, 170 with a draft profile, and the remaining status distribution in the generated queue. The twelve new draft profiles across batches 003–005 add pricing-model values, eight free-plan claims, six free-trial claims, three explicit starting prices, twelve plan sets, twelve official pricing-page evidence references, six trial-detail records, and 45 structured limit records. These are draft-presence counts, not independent verification or publishability. These are draft-presence counts, not independent verification or publishability.
-- The audit test asserts zero structural errors for all 180 draft profiles. This does not mean all pricing claims were independently verified or that all warnings/review work are resolved.
+- The audit test is configured to check all 195 draft profiles; the latest batch's CI result is still pending. This does not mean all pricing claims were independently verified or that all warnings/review work are resolved.
 
 ## Important correction to earlier baseline notes
 
@@ -70,7 +70,7 @@ The detailed 15.5 MB JSON report is retained on the `d1-6-audit-reports` branch 
 - Rp0 implementation: no paid API, subscription, database upgrade or external service is authorized by this stage.
 - Do not write to Supabase, alter live catalog records, or promote profiles to verified without explicit approval and evidence.
 - Do not mutate homepage, chatbot, newsletter or production UX as part of D1.6.
-- The 180 enrichment profiles remain review artifacts; they do not replace public catalog records.
+- The 195 enrichment profiles remain review artifacts; they do not replace public catalog records.
 - Keep unknown facts visible in internal reports; do not disguise missing evidence as a successful audit.
 
 ## Latest batch 009 validation checkpoint — 2026-12-12
@@ -271,3 +271,11 @@ D1.6 remains IN PROGRESS until every catalog ID has an evidence-backed pricing d
 - The current structural baseline is 190 unique profiles and 733 plans: 589 available, 140 custom quote, and 4 unknown-status. There are 277 available plans without numeric prices, 16 formula-priced plans, 45 price options, 435 structured limits, and 1 regional pricing record.
 - Catalog coverage is 190/1,250 (15.2%); 1,060 catalog IDs still lack a product-specific draft profile. No profile is marked verified.
 - Catalog foundation, BENITEZH regression, and retained-site regression workflows passed on commit `01b83e2`. A fresh full-catalog audit and queue persistence are triggered by this checkpoint commit.
+
+## Batch 030 checkpoint — 2026-12-13
+
+- Added five official-source pricing draft profiles: ManageEngine ServiceDesk Plus (ID 191), NinjaOne (ID 192), Atera (ID 193), Microsoft Teams (ID 194), and Webex (ID 195). All remain in_progress; none is verified or publishable.
+- ManageEngine's Cloud/On-Premises deployment selector and technician/asset-based pricing are kept distinct; NinjaOne remains quote-led with a 14-day trial; Atera's per-technician monthly/annual amounts remain source text because the page does not explicitly identify an ISO currency code; Microsoft Teams and Webex pricing is explicitly US-region context and dollar-symbol values remain unnormalized.
+- Updated the pricing audit and review-queue regression baselines from 190 to 195 profiles. Expected structural counts are 748 plans (601 available, 143 custom quote, 4 unknown status), 289 available plans without numeric price, 16 formula-priced plans, 45 price options, 435 structured limits, and 1 regional pricing record. These are expected CI assertions, not a passed CI result.
+- Catalog profile coverage is 195/1,250 (15.6%); 1,055 catalog IDs remain without a product-specific draft profile. All draft claims remain unverified.
+- The new batch and test-baseline commits are on the existing D1.6 work branch. GitHub Actions must pass on the final head before the checkpoint can be called validated. Main, Supabase, public catalog data, and production UI remain unchanged.
