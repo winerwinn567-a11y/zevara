@@ -73,6 +73,13 @@ The detailed 15.5 MB JSON report is retained on the `d1-6-audit-reports` branch 
 - The 66 enrichment profiles remain review artifacts; they do not replace public catalog records.
 - Keep unknown facts visible in internal reports; do not disguise missing evidence as a successful audit.
 
+## Latest batch 009 validation checkpoint — 2026-12-12
+
+- Batch 009 adds Xano, SignWell, Invoice Ninja and Uploadcare; all four remain `in_progress`.
+- Catalog coverage is 101/1,250 (8.08%); 1,149 IDs still lack a product-specific draft profile.
+- CI initially exposed stale hard-coded 97-profile assertions in the schema validator, pricing queue and audit tests. Those expectations have been updated to 101; the operational queue remains 50 slices of 25 catalog IDs.
+- Re-run CI on the latest branch head before calling the batch validated. Vercel Preview is not a release gate for this data-only change; no deployment is requested.
+
 ## Acceptance
 
 - [x] Pricing schema supports field-level free-plan and trial evidence.
