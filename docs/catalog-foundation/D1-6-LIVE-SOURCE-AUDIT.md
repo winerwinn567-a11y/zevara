@@ -85,3 +85,8 @@ All 5,369 signals remain `candidate_needs_review` with `verified: false`. These 
 ## Batch 010 live source audit trigger
 
 - Trigger a fresh full-catalog audit after the addition of Trello and BambooHR draft profiles. The audit and review queue remain internal evidence-review artifacts; the scan does not verify or publish claims.
+
+
+## Batch 011 live source audit trigger
+
+- Trigger a fresh full-catalog scan after adding the Power BI, Tableau, Linear and Cursor draft profiles. The report and review queue remain unverified internal review artifacts.
