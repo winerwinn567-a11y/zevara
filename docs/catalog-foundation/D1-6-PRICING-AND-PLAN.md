@@ -51,9 +51,9 @@ The pre-enrichment PR #173 baseline reported 26 available plans without numeric 
 
 ## Full-catalog live source scan baseline
 
-The latest full-catalog live scan (commit `315b52c` plus successful persistence fix) fetched official homepage and pricing-source candidates for all 1,250 catalog IDs. It reached 937 homepages and 758 pricing pages, discovered 1,423 pricing-like links, and extracted 5,429 text signals from 668 tools. Signal counts: 1,973 amount/price candidates, 1,486 billing-interval candidates, 952 usage-limit candidates, 483 custom-quote candidates, 383 free-trial candidates, and 152 free-plan candidates.
+The latest full-catalog live scan (commit `315b52c` plus successful persistence fix) fetched official homepage and pricing-source candidates for all 1,250 catalog IDs. It reached 933 homepages and 758 pricing pages, discovered 1,415 pricing-like links, and extracted 5,431 text signals from 668 tools. Signal counts: 1,978 amount/price candidates, 1,481 billing-interval candidates, 954 usage-limit candidates, 484 custom-quote candidates, 379 free-trial candidates, and 155 free-plan candidates.
 
-The detailed 15.5 MB JSON report is retained on the `d1-6-audit-reports` branch at `reports/d1-6-official-source-audit.json`; the per-tool evidence review queue is retained alongside it. All 5,429 signals are explicitly unverified review candidates. A reachable page or extracted amount is not sufficient evidence that the price is current, applies to the listed product/region, or represents the correct billing basis.
+The detailed 15.5 MB JSON report is retained on the `d1-6-audit-reports` branch at `reports/d1-6-official-source-audit.json`; the per-tool evidence review queue is retained alongside it. All 5,431 signals are explicitly unverified review candidates. A reachable page or extracted amount is not sufficient evidence that the price is current, applies to the listed product/region, or represents the correct billing basis.
 
 ## Remaining work — mandatory before D1.6 can be closed
 
@@ -244,3 +244,11 @@ D1.6 remains IN PROGRESS until every catalog ID has an evidence-backed pricing d
 - Resolved a duplicate catalog mapping for Dropbox Sign (ID 142): retained the newer, more complete profile in batch 025 and replaced the older duplicate in batch 006 with Pabbly Connect (ID 147), based on its official pricing page. Pabbly's rupee-denominated values remain raw text because the captured page does not explicitly state an ISO currency code or selected billing term.
 - Current structural baseline: 180 unique profiles, 697 plans, 559 available, 134 custom quote, 4 unknown-status; 254 available plans lack numeric prices, 16 formula-priced plans, 41 price options, 409 structured limits, and 1 regional pricing record. No profile is marked verified.
 - GitHub Actions passed for catalog foundation tests, BENITEZH regression tests, and retained-site regression tests on commit `8b041d1`. A fresh full-catalog live source audit and report persistence are triggered by this checkpoint commit; its results must be checked before accepting the refreshed source-discovery baseline.
+
+
+## Latest full-catalog audit refresh — 2026-12-13
+
+- Full scan and report persistence passed in GitHub Actions run `49018589006`. All 1,250 catalog records were scanned; 933 homepages and 758 pricing pages were reachable. The scan found 1,415 pricing-like links and 5,431 unverified signals across 668 vendors.
+- Updated review queue: 180 profiles, 1,070 unprofiled catalog items, 590 vendor records with candidate signals needing review, 84 reachable pricing pages with no extracted signals, 179 homepage-only records needing a pricing source, 280 records with no reachable source, and 117 records requiring source/claim confirmation.
+- The source scan is a discovery/accessibility pass only. It does not verify any of the 5,431 pricing claims or promote a profile.
+- Catalog foundation tests, BENITEZH regression tests, and retained-site regression tests all passed on commit `8b041d1`; the audit and dedicated report-branch persistence also passed on commit `eec8975`.
