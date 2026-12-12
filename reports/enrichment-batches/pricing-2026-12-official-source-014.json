@@ -1,0 +1,1005 @@
+{
+  "batchId": "pricing-2026-12-official-source-014",
+  "createdAt": "2026-12-12",
+  "scope": "Official-source pricing capture for Basecamp (ID 87), Wrike (ID 88), Smartsheet (ID 89), Teamwork (ID 90), and Todoist (ID 91). All profiles remain draft-only.",
+  "targetMarket": "Only explicit USD prices are structured. Currency-ambiguous dollar amounts remain text. Region-dependent price selectors and product tier changes require checkout review.",
+  "rules": [
+    "Only official vendor pricing and support pages are used.",
+    "Do not assign USD to dollar symbols unless the official source explicitly identifies USD.",
+    "Wrike and Todoist explicitly label USD; Basecamp, Smartsheet and Teamwork displayed prices remain unstructured where ISO currency is not explicit.",
+    "Trial length and card requirements are recorded only when official vendor documentation states them.",
+    "All profiles remain in_progress and are not verified or publicly promoted."
+  ],
+  "records": [
+    {
+      "catalogId": 87,
+      "name": "Basecamp",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "37signals",
+          "productName": "Basecamp",
+          "productUrl": "https://basecamp.com/",
+          "officialHomepageUrl": "https://basecamp.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "yes",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "monthly",
+          "billingUnit": "Free account supports one active project. Pro Plus is shown at $99/month. Pro Unlimited is shown at $199/month billed annually. Currency code is not explicit in the captured page text.",
+          "pricingPageUrl": "https://basecamp.com/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "One active project at a time; free account.",
+              "evidenceRefs": [
+                "basecamp-pricing"
+              ]
+            },
+            {
+              "name": "Pro Plus",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "$99/month; up to 12 active projects, 100 GB storage and up to 15 users.",
+              "evidenceRefs": [
+                "basecamp-pricing"
+              ]
+            },
+            {
+              "name": "Pro Unlimited",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$199/month billed annually; unlimited projects and users, 1,000 GB storage.",
+              "evidenceRefs": [
+                "basecamp-pricing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "basecamp-pricing"
+          ],
+          "freeTrialEvidenceRefs": [
+            "basecamp-pricing"
+          ],
+          "trialDetails": {
+            "durationDays": 30,
+            "creditCardRequired": "no",
+            "trialType": "full_featured",
+            "notes": "Official pricing page offers a 30-day free trial and says no credit card is required for free accounts or free trials.",
+            "evidenceRefs": [
+              "basecamp-pricing"
+            ]
+          },
+          "limits": [
+            {
+              "metric": "Active projects",
+              "planName": "Free",
+              "value": 1,
+              "unit": "project",
+              "period": "active_at_a_time",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "basecamp-pricing"
+              ]
+            },
+            {
+              "metric": "Active projects",
+              "planName": "Pro Plus",
+              "value": 12,
+              "unit": "projects",
+              "period": "active",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "basecamp-pricing"
+              ]
+            },
+            {
+              "metric": "Users",
+              "planName": "Pro Plus",
+              "value": 15,
+              "unit": "users",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "basecamp-pricing"
+              ]
+            },
+            {
+              "metric": "Storage",
+              "planName": "Pro Plus",
+              "value": 100,
+              "unit": "GB",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "basecamp-pricing"
+              ]
+            },
+            {
+              "metric": "Active projects",
+              "planName": "Pro Unlimited",
+              "value": "unlimited",
+              "unit": "projects",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "basecamp-pricing"
+              ]
+            },
+            {
+              "metric": "Users",
+              "planName": "Pro Unlimited",
+              "value": "unlimited",
+              "unit": "users",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "basecamp-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "The official page describes a free one-project package, Pro Plus and Pro Unlimited. Trial lasts 30 days and no credit card is required. The dollar currency code is not explicit in captured text, so price fields remain null."
+        },
+        "evidence": [
+          {
+            "id": "basecamp-pricing",
+            "url": "https://basecamp.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Basecamp offers a free one-active-project package",
+              "Pro Plus is displayed at $99/month and includes up to 12 active projects, 100 GB storage and up to 15 users",
+              "Pro Unlimited is displayed at $199/month billed annually and includes unlimited projects and users",
+              "Basecamp offers a 30-day free trial",
+              "No credit card is required for free accounts or free trials"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Basecamp pricing page. Currency code not explicit in captured text."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Free and trial terms captured; currency remains unconfirmed."
+        }
+      }
+    },
+    {
+      "catalogId": 88,
+      "name": "Wrike",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Wrike",
+          "productName": "Wrike",
+          "productUrl": "https://www.wrike.com/",
+          "officialHomepageUrl": "https://www.wrike.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "yes",
+          "currency": "USD",
+          "region": "United States",
+          "startingPrice": 0,
+          "billingInterval": "annually",
+          "billingUnit": "Free $0/user/month; Team $10/user/month; Business $25/user/month. Team and Business prices are shown per month billed on an annual per-user basis. Pinnacle and Apex require contacting sales.",
+          "pricingPageUrl": "https://www.wrike.com/comparison-table/",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$0 per user/month; unlimited users; 2 GB storage per account.",
+              "evidenceRefs": [
+                "wrike-comparison",
+                "wrike-pricing"
+              ]
+            },
+            {
+              "name": "Team",
+              "status": "available",
+              "price": 10,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "$10 per user/month billed annually; 2–15 users; 2 GB storage per user.",
+              "evidenceRefs": [
+                "wrike-comparison",
+                "wrike-pricing"
+              ]
+            },
+            {
+              "name": "Business",
+              "status": "available",
+              "price": 25,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "$25 per user/month billed annually; 5–200 users; 5 GB storage per user.",
+              "evidenceRefs": [
+                "wrike-comparison",
+                "wrike-pricing"
+              ]
+            },
+            {
+              "name": "Pinnacle",
+              "status": "custom_quote",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "Contact sales for pricing; unlimited users and 15 GB storage per user.",
+              "evidenceRefs": [
+                "wrike-comparison",
+                "wrike-pricing"
+              ]
+            },
+            {
+              "name": "Apex",
+              "status": "custom_quote",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "Contact sales for pricing; unlimited users and 50 GB storage per user.",
+              "evidenceRefs": [
+                "wrike-comparison",
+                "wrike-pricing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "wrike-comparison"
+          ],
+          "freeTrialEvidenceRefs": [
+            "wrike-pricing"
+          ],
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "no",
+            "trialType": "limited",
+            "notes": "Official Wrike page says first-time users can start a 14-day free trial; official Indonesian pricing page explicitly says no credit card is required.",
+            "evidenceRefs": [
+              "wrike-pricing"
+            ]
+          },
+          "limits": [
+            {
+              "metric": "Users",
+              "planName": "Free",
+              "value": "unlimited",
+              "unit": "users",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "wrike-comparison"
+              ]
+            },
+            {
+              "metric": "Storage",
+              "planName": "Free",
+              "value": 2,
+              "unit": "GB per account",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "wrike-comparison"
+              ]
+            },
+            {
+              "metric": "Users",
+              "planName": "Team",
+              "value": "2–15",
+              "unit": "users",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "wrike-comparison"
+              ]
+            },
+            {
+              "metric": "Users",
+              "planName": "Business",
+              "value": "5–200",
+              "unit": "users",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "wrike-comparison"
+              ]
+            },
+            {
+              "metric": "Automations",
+              "planName": "Team",
+              "value": 50,
+              "unit": "actions per seat",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "wrike-comparison"
+              ]
+            },
+            {
+              "metric": "Automations",
+              "planName": "Business",
+              "value": 200,
+              "unit": "actions per seat",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "wrike-comparison"
+              ]
+            }
+          ],
+          "pricingNotes": "Wrike explicitly states prices are in US dollars and billed annually for Team and Business. New price packaging applies to purchases from January 21, 2026 onward; existing customers may have different contracts. Free and paid trials are distinct from plan availability."
+        },
+        "evidence": [
+          {
+            "id": "wrike-comparison",
+            "url": "https://www.wrike.com/comparison-table/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Free is $0/user/month",
+              "Team is $10/user/month and Business is $25/user/month",
+              "Pinnacle and Apex require contacting sales",
+              "Free supports unlimited users and 2 GB storage per account",
+              "Team supports 2–15 users and Business 5–200 users",
+              "Team includes 50 automations per seat/month and Business 200 per seat/month"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Wrike plan comparison table."
+          },
+          {
+            "id": "wrike-pricing",
+            "url": "https://www.wrike.com/price/",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Wrike says all prices are listed in US dollars",
+              "Team and Business pricing is per month billed annually per user",
+              "First-time users can receive a 14-day free trial",
+              "Team and Business are purchasable for up to 15 users without add-ons; larger plans require sales",
+              "Wrike's Indonesian official page states trial requires no credit card"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Wrike pricing FAQ and pricing page; regional/localized pages used only to confirm trial card requirement."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "USD pricing and plan limits captured; confirm contract seat packs and existing-customer packaging."
+        }
+      }
+    },
+    {
+      "catalogId": 89,
+      "name": "Smartsheet",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Smartsheet",
+          "productName": "Smartsheet",
+          "productUrl": "https://www.smartsheet.com/",
+          "officialHomepageUrl": "https://www.smartsheet.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "subscription",
+          "freePlan": "unknown",
+          "freeTrial": "unknown",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "unknown",
+          "billingUnit": "Pro and Business have monthly and yearly pricing with multiple regional currencies. The captured page displays a dollar-price column plus AUD, CAD, NZD and other currency options; numeric values remain unstructured pending currency selection. Enterprise and Advanced Work Management use custom pricing.",
+          "pricingPageUrl": "https://www.smartsheet.com/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "Pricing varies by currency and billing selection; 1–10 members; unlimited contributors; 250 automations/month.",
+              "evidenceRefs": [
+                "smartsheet-pricing"
+              ]
+            },
+            {
+              "name": "Business",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "Pricing varies by currency and billing selection; 3+ members; unlimited guests and contributors; unlimited automations.",
+              "evidenceRefs": [
+                "smartsheet-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing; 10+ members; contact sales.",
+              "evidenceRefs": [
+                "smartsheet-pricing"
+              ]
+            },
+            {
+              "name": "Advanced Work Management",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing; contact sales.",
+              "evidenceRefs": [
+                "smartsheet-pricing"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "Members",
+              "planName": "Pro",
+              "value": "1–10",
+              "unit": "members",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "smartsheet-pricing"
+              ]
+            },
+            {
+              "metric": "Automations",
+              "planName": "Pro",
+              "value": 250,
+              "unit": "automations",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "smartsheet-pricing"
+              ]
+            },
+            {
+              "metric": "Members",
+              "planName": "Business",
+              "value": "3+",
+              "unit": "members",
+              "period": "minimum",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "smartsheet-pricing"
+              ]
+            },
+            {
+              "metric": "Automations",
+              "planName": "Business",
+              "value": "unlimited",
+              "unit": "automations",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "smartsheet-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "The official pricing page offers several currency choices and monthly/yearly pricing. Without an explicit locale selection, the captured dollar value cannot safely be assigned USD. The page identifies Pro and Business member requirements and Enterprise/Advanced Work Management as custom pricing."
+        },
+        "evidence": [
+          {
+            "id": "smartsheet-pricing",
+            "url": "https://www.smartsheet.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Smartsheet offers Pro, Business, Enterprise and Advanced Work Management plans",
+              "Pro supports 1–10 members and unlimited contributors",
+              "Pro includes 250 automations per month",
+              "Business requires at least 3 members and includes unlimited guests/contributors and unlimited automations",
+              "Enterprise and Advanced Work Management have custom pricing",
+              "Pricing page provides multiple regional currencies and monthly/yearly options"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Smartsheet pricing page; do not structure a dollar amount until the currency selector is resolved."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Plan and quota details captured; exact currency and trial/free plan status remain unknown."
+        }
+      }
+    },
+    {
+      "catalogId": 90,
+      "name": "Teamwork",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Teamwork.com",
+          "productName": "Teamwork",
+          "productUrl": "https://www.teamwork.com/",
+          "officialHomepageUrl": "https://www.teamwork.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "yes",
+          "currency": null,
+          "region": null,
+          "startingPrice": 0,
+          "billingInterval": "annually",
+          "billingUnit": "Free $0; Basics 9.99 per user/month billed yearly; Accelerate 24.99 per user/month billed yearly; Optimize and Enterprise contact sales. Currency code is not explicit in captured pricing text.",
+          "pricingPageUrl": "https://www.teamwork.com/pricing/",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "$0; up to 5 projects and 5 users; 100 MB storage.",
+              "evidenceRefs": [
+                "teamwork-pricing",
+                "teamwork-plan-comparison"
+              ]
+            },
+            {
+              "name": "Basics",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "9.99 per user/month billed yearly; up to 300 projects; 100 GB storage; 5,000 automations/month.",
+              "evidenceRefs": [
+                "teamwork-pricing",
+                "teamwork-plan-comparison"
+              ]
+            },
+            {
+              "name": "Accelerate",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "24.99 per user/month billed yearly; up to 600 projects; 250 GB storage; 20,000 automations/month.",
+              "evidenceRefs": [
+                "teamwork-pricing",
+                "teamwork-plan-comparison"
+              ]
+            },
+            {
+              "name": "Optimize",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Contact sales; custom pricing and limits.",
+              "evidenceRefs": [
+                "teamwork-pricing",
+                "teamwork-plan-comparison"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Contact sales; custom pricing and limits.",
+              "evidenceRefs": [
+                "teamwork-pricing",
+                "teamwork-plan-comparison"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "teamwork-pricing",
+            "teamwork-plan-comparison"
+          ],
+          "freeTrialEvidenceRefs": [
+            "teamwork-pricing"
+          ],
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "no",
+            "trialType": "limited",
+            "notes": "Official pricing page offers 14-day free trials for Basics and Accelerate with no credit card required.",
+            "evidenceRefs": [
+              "teamwork-pricing"
+            ]
+          },
+          "limits": [
+            {
+              "metric": "Projects",
+              "planName": "Free",
+              "value": 5,
+              "unit": "projects",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "teamwork-pricing"
+              ]
+            },
+            {
+              "metric": "Users",
+              "planName": "Free",
+              "value": 5,
+              "unit": "users",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "teamwork-pricing"
+              ]
+            },
+            {
+              "metric": "Projects",
+              "planName": "Basics",
+              "value": 300,
+              "unit": "projects",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "teamwork-plan-comparison"
+              ]
+            },
+            {
+              "metric": "Automations",
+              "planName": "Basics",
+              "value": 5000,
+              "unit": "actions",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "teamwork-plan-comparison"
+              ]
+            },
+            {
+              "metric": "Projects",
+              "planName": "Accelerate",
+              "value": 600,
+              "unit": "projects",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "teamwork-plan-comparison"
+              ]
+            },
+            {
+              "metric": "Automations",
+              "planName": "Accelerate",
+              "value": 20000,
+              "unit": "actions",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "teamwork-plan-comparison"
+              ]
+            }
+          ],
+          "pricingNotes": "Current Teamwork plans are Free, Basics, Accelerate, Optimize and Enterprise. Official pricing shows 14-day no-card trials for Basics/Accelerate. Numeric paid plan prices remain null because ISO currency is not explicitly identified in captured text. Legacy plan names Free Forever/Deliver/Grow/Scale are not used for current pricing."
+        },
+        "evidence": [
+          {
+            "id": "teamwork-pricing",
+            "url": "https://www.teamwork.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Free plan supports up to 5 projects and 5 users with no credit card",
+              "Basics is shown at 9.99 per user/month billed yearly",
+              "Accelerate is shown at 24.99 per user/month billed yearly",
+              "Basics and Accelerate offer 14-day free trials with no credit card",
+              "Optimize and Enterprise require contacting sales"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Teamwork.com pricing page; currency code not explicit in captured pricing text."
+          },
+          {
+            "id": "teamwork-plan-comparison",
+            "url": "https://support.teamwork.com/projects/subscription/price-plan-feature-comparison",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Current plans are Free Forever, Basics, Accelerate, Optimize and Enterprise",
+              "Free includes 5 projects, 5 users and 100 MB storage",
+              "Basics includes up to 300 projects, 100 GB storage and 5,000 monthly automations",
+              "Accelerate includes up to 600 projects, 250 GB storage and 20,000 monthly automations"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Teamwork support plan comparison; explicitly distinguishes current and legacy plan names."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Current plan tiers, trial terms and limits captured; paid plan currency remains unconfirmed."
+        }
+      }
+    },
+    {
+      "catalogId": 91,
+      "name": "Todoist",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Doist",
+          "productName": "Todoist",
+          "productUrl": "https://todoist.com/",
+          "officialHomepageUrl": "https://todoist.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "yes",
+          "currency": "USD",
+          "region": "United States",
+          "startingPrice": 0,
+          "billingInterval": "annually",
+          "billingUnit": "Beginner is free. Pro is US $5/month billed yearly ($60/year) or US $7/month billed monthly. Business is US $8/user/month billed yearly ($96/user/year) or US $10/user/month billed monthly.",
+          "pricingPageUrl": "https://www.todoist.com/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Beginner",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "unknown",
+              "billingUnit": "US $0; 5 personal projects, 3 filter views and 1 week reporting history.",
+              "evidenceRefs": [
+                "todoist-pricing",
+                "todoist-plan-faq"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": 5,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "US $5/month billed yearly ($60/year); $7/month billed monthly.",
+              "evidenceRefs": [
+                "todoist-pricing",
+                "todoist-plan-faq"
+              ]
+            },
+            {
+              "name": "Business",
+              "status": "available",
+              "price": 8,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "US $8/user/month billed yearly ($96/user/year); $10/user/month billed monthly.",
+              "evidenceRefs": [
+                "todoist-pricing",
+                "todoist-plan-faq"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "todoist-pricing",
+            "todoist-plan-faq"
+          ],
+          "freeTrialEvidenceRefs": [
+            "todoist-plan-faq"
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "Official FAQ states Pro has a 7-day free trial and Business has a 14-day free trial; the profile supports one duration field, so duration remains null and both durations are documented here.",
+            "evidenceRefs": [
+              "todoist-plan-faq"
+            ]
+          },
+          "limits": [
+            {
+              "metric": "Personal projects",
+              "planName": "Beginner",
+              "value": 5,
+              "unit": "projects",
+              "period": "active",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "todoist-pricing",
+                "todoist-plan-faq"
+              ]
+            },
+            {
+              "metric": "Filter views",
+              "planName": "Beginner",
+              "value": 3,
+              "unit": "views",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "todoist-pricing"
+              ]
+            },
+            {
+              "metric": "Personal projects",
+              "planName": "Pro",
+              "value": 300,
+              "unit": "projects",
+              "period": "active",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "todoist-plan-faq"
+              ]
+            },
+            {
+              "metric": "Team projects",
+              "planName": "Business",
+              "value": 500,
+              "unit": "projects",
+              "period": "active",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "todoist-pricing",
+                "todoist-plan-faq"
+              ]
+            },
+            {
+              "metric": "Team members and guests",
+              "planName": "Business",
+              "value": 1000,
+              "unit": "people",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "todoist-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Todoist pricing page explicitly labels USD for Beginner, Pro and Business. Pro and Business have different trial lengths (7 and 14 days) per official FAQ. Regional currency choices and local taxes may alter checkout prices."
+        },
+        "evidence": [
+          {
+            "id": "todoist-pricing",
+            "url": "https://www.todoist.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Beginner is US $0",
+              "Pro is US $5/month billed yearly ($60/year) or US $7/month billed monthly",
+              "Business is US $8/user/month billed yearly ($96/user/year) or US $10/user/month billed monthly",
+              "Beginner includes 5 personal projects, 3 filter views and 1 week reporting history",
+              "Business includes up to 500 team projects and 1,000 team members and guests"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Todoist pricing page with US-dollar selector."
+          },
+          {
+            "id": "todoist-plan-faq",
+            "url": "https://www.todoist.com/help/account-and-billing/plans/todoist-plans-pricing-and-billing-faq-Vq2z0HWL6",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Todoist has Beginner, Pro and Business plans",
+              "Pro costs $7/month or $60/year ($5/month billed yearly)",
+              "Business costs $10/user/month or $8/user/month billed yearly ($96/user/year)",
+              "Pro has a 7-day free trial and Business has a 14-day free trial",
+              "Beginner supports up to 5 active personal projects and Business up to 500 active team projects"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Todoist help article updated November 12, 2026."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "US pricing and plan limits captured; confirm region and trial card requirements before publication."
+        }
+      }
+    }
+  ]
+}
