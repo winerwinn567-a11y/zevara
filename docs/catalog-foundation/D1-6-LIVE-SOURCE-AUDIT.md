@@ -150,3 +150,8 @@ All 5,369 signals remain `candidate_needs_review` with `verified: false`. These 
 ## Batch 023 live source audit trigger
 
 - Trigger a fresh full-catalog scan after adding Strapi, Storyblok, Builder.io, BigCommerce and Adyen draft profiles. The scan and review queue remain unverified internal review artifacts.
+
+
+## Batch 024 live source audit trigger
+
+- Trigger a fresh full-catalog scan after adding Paddle, Chargebee, Recurly, Zuora and Lemon Squeezy draft profiles. Audit/report/queue artifacts remain unverified internal review data.
