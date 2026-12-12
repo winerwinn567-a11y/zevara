@@ -1,0 +1,751 @@
+{
+  "batchId": "pricing-2026-12-official-source-017",
+  "createdAt": "2026-12-12",
+  "scope": "Official-source pricing capture for Qlik (ID 102), Snowflake (ID 103), Databricks (ID 104), Looker (ID 105), and Amplitude (ID 106). All profiles remain internal review drafts.",
+  "targetMarket": "Qlik explicitly selects USD. Snowflake pricing is consumption-based with calculator prices in USD; Databricks unit prices and Amplitude amounts remain raw text until currency and billing details are confirmed. Looker platform pricing is quote-based.",
+  "rules": [
+    "Only official vendor pricing and documentation sources are used.",
+    "Separate platform editions, service lines and usage-based units; do not treat them as fixed monthly subscriptions.",
+    "Qlik's public USD starting prices are annual-billing monthly amounts and depend on included data capacity.",
+    "Snowflake pricing depends on compute credits, storage and data transfer; its trial includes $400 of free usage for 30 days.",
+    "Databricks lists per-DBU/CU starting prices and pay-as-you-go billing; currency code is not explicit in captured page text.",
+    "Looker platform pricing requires a custom quote; user/API allowances are recorded separately.",
+    "Amplitude Free is not a time-limited trial; Plus starts at $0 and scales with event volume, while Growth/Enterprise are custom-priced.",
+    "All profiles remain in_progress and are not verified or publicly promoted."
+  ],
+  "records": [
+    {
+      "catalogId": 102,
+      "name": "Qlik",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Qlik",
+          "productName": "Qlik Cloud Analytics",
+          "productUrl": "https://www.qlik.com/us",
+          "officialHomepageUrl": "https://www.qlik.com/us",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "subscription",
+          "freePlan": "unknown",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "United States",
+          "startingPrice": 300,
+          "billingInterval": "annually",
+          "billingUnit": "Starter $300/month for 10 users and 10 GB data for analysis; Standard $825/month for 25 GB; Premium $2,750/month for 50 GB. All are billed annually. Enterprise custom quote.",
+          "pricingPageUrl": "https://www.qlik.com/us/da/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Starter",
+              "status": "available",
+              "price": 300,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "Starting at $300 USD/month for 10 users, billed annually; includes 10 GB data for analysis.",
+              "evidenceRefs": [
+                "qlik-pricing"
+              ]
+            },
+            {
+              "name": "Standard",
+              "status": "available",
+              "price": 825,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "Starting at $825 USD/month for 25 GB data for analysis, billed annually; additional capacity sold in 25 GB increments.",
+              "evidenceRefs": [
+                "qlik-pricing"
+              ]
+            },
+            {
+              "name": "Premium",
+              "status": "available",
+              "price": 2750,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "Starting at $2,750 USD/month for 50 GB data for analysis, billed annually; additional capacity available.",
+              "evidenceRefs": [
+                "qlik-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "Custom quote; starts at 250 GB data for analysis and supports multi-region tenants.",
+              "evidenceRefs": [
+                "qlik-pricing"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "Users",
+              "planName": "Starter",
+              "value": 10,
+              "unit": "users",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "qlik-pricing"
+              ]
+            },
+            {
+              "metric": "Data for analysis",
+              "planName": "Starter",
+              "value": 10,
+              "unit": "GB",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "qlik-pricing"
+              ]
+            },
+            {
+              "metric": "Data for analysis",
+              "planName": "Standard",
+              "value": 25,
+              "unit": "GB",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "qlik-pricing"
+              ]
+            },
+            {
+              "metric": "Data for analysis",
+              "planName": "Premium",
+              "value": 50,
+              "unit": "GB",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "qlik-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "The official US page explicitly selects $USD. Prices are monthly equivalents billed annually, not monthly-cancellable rates. Enterprise begins at 250 GB and is quote-based."
+        },
+        "evidence": [
+          {
+            "id": "qlik-pricing",
+            "url": "https://www.qlik.com/us/da/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Currency selector explicitly shows USD",
+              "Starter starts at $300/month for 10 users and 10 GB, billed annually",
+              "Standard starts at $825/month for 25 GB, billed annually",
+              "Premium starts at $2,750/month for 50 GB, billed annually",
+              "Enterprise starts at 250 GB and requires a quote"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Qlik US pricing page. Additional capacity and user costs can vary."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "USD pricing and included capacity captured; verify add-on costs and regional terms."
+        }
+      }
+    },
+    {
+      "catalogId": 103,
+      "name": "Snowflake",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Snowflake",
+          "productName": "Snowflake AI Data Cloud",
+          "productUrl": "https://www.snowflake.com/",
+          "officialHomepageUrl": "https://www.snowflake.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "usage_based",
+          "freePlan": "unknown",
+          "freeTrial": "yes",
+          "currency": "USD",
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "usage_based",
+          "billingUnit": "Consumption-based pricing: compute credits, compressed storage per TB/month and data transfer. Credit price is specified by the customer's Snowflake agreement and varies by cloud provider/region. Pricing calculator uses USD.",
+          "pricingPageUrl": "https://www.snowflake.com/en/pricing-options/",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Standard",
+              "status": "available",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "Consumption-based; charges for compute credits, storage and data transfer.",
+              "evidenceRefs": [
+                "snowflake-pricing",
+                "snowflake-pricing-faq"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "available",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "Consumption-based; adds multi-cluster compute and extended governance controls.",
+              "evidenceRefs": [
+                "snowflake-pricing",
+                "snowflake-pricing-faq"
+              ]
+            },
+            {
+              "name": "Business Critical",
+              "status": "available",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "Consumption-based; includes regulated-industry security and advanced resilience features.",
+              "evidenceRefs": [
+                "snowflake-pricing",
+                "snowflake-pricing-faq"
+              ]
+            },
+            {
+              "name": "Virtual Private Snowflake",
+              "status": "custom_quote",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing for an isolated Snowflake environment.",
+              "evidenceRefs": [
+                "snowflake-pricing",
+                "snowflake-pricing-faq"
+              ]
+            }
+          ],
+          "freeTrialEvidenceRefs": [
+            "snowflake-trial",
+            "snowflake-pricing-faq"
+          ],
+          "trialDetails": {
+            "durationDays": 30,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "Official signup provides a 30-day free trial with $400 in free usage credits; payment-card requirements are not stated in the captured source.",
+            "evidenceRefs": [
+              "snowflake-trial",
+              "snowflake-pricing-faq"
+            ]
+          },
+          "pricingNotes": "Snowflake charges for compute, compressed storage and data transfer. Calculator prices are USD, but actual credit rates vary by cloud provider, region and agreement. The 30-day trial includes $400 usage credits and is not a permanent free plan."
+        },
+        "evidence": [
+          {
+            "id": "snowflake-pricing",
+            "url": "https://www.snowflake.com/en/pricing-options/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Snowflake offers Standard, Enterprise, Business Critical and Virtual Private Snowflake editions",
+              "Snowflake uses consumption-based pricing for compute, storage and data transfer",
+              "VPS uses custom pricing"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Snowflake pricing page; price varies by cloud provider and region."
+          },
+          {
+            "id": "snowflake-pricing-faq",
+            "url": "https://www.snowflake.com/en/pricing-options/calculator/feedback-faqs/",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Snowflake pricing is consumption-based and primarily charges for compute, storage and data transfer",
+              "Credit consumption depends on workload and feature type",
+              "The pricing calculator uses USD",
+              "Snowflake offers a 30-day free trial with $400 free usage credits"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Snowflake pricing FAQ."
+          },
+          {
+            "id": "snowflake-trial",
+            "url": "https://signup.snowflake.com/developers",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Snowflake offers a 30-day free trial with $400 in free usage credits"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Snowflake signup page."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Usage-based pricing and trial captured; actual unit rates require region/provider/contract details."
+        }
+      }
+    },
+    {
+      "catalogId": 104,
+      "name": "Databricks",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Databricks",
+          "productName": "Databricks Data Intelligence Platform",
+          "productUrl": "https://www.databricks.com/",
+          "officialHomepageUrl": "https://www.databricks.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "usage_based",
+          "freePlan": "unknown",
+          "freeTrial": "unknown",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "usage_based",
+          "billingUnit": "Pay-as-you-go pricing with per-second usage. Official pricing page lists Data Engineering from $0.15/DBU, Data Warehousing from $0.22/DBU, Interactive Workloads from $0.40/DBU, Operational Database from $0.069/CU and AI from $0.07/DBU. Currency code not explicit in captured text.",
+          "pricingPageUrl": "https://www.databricks.com/product/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Data Engineering",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "Starting at $0.15 per DBU; pay as you go, billed per second.",
+              "evidenceRefs": [
+                "databricks-pricing"
+              ]
+            },
+            {
+              "name": "Data Warehousing",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "Starting at $0.22 per DBU; pay as you go, billed per second.",
+              "evidenceRefs": [
+                "databricks-pricing"
+              ]
+            },
+            {
+              "name": "Interactive Workloads",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "Starting at $0.40 per DBU; pay as you go, billed per second.",
+              "evidenceRefs": [
+                "databricks-pricing"
+              ]
+            },
+            {
+              "name": "Operational Database",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "Starting at $0.069 per CU; pay as you go.",
+              "evidenceRefs": [
+                "databricks-pricing"
+              ]
+            },
+            {
+              "name": "Artificial Intelligence",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "Starting at $0.07 per DBU; usage and SKU vary by service.",
+              "evidenceRefs": [
+                "databricks-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Databricks offers pay-as-you-go per-second pricing and committed-use contracts. Official page lists per-DBU/CU starting prices but does not explicitly identify ISO currency in captured text; numeric fields remain null. Azure Databricks pricing is set by Microsoft."
+        },
+        "evidence": [
+          {
+            "id": "databricks-pricing",
+            "url": "https://www.databricks.com/product/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Databricks pay-as-you-go has no upfront costs and is billed per second",
+              "Data Engineering starts at $0.15/DBU",
+              "Data Warehousing starts at $0.22/DBU",
+              "Interactive Workloads start at $0.40/DBU",
+              "Operational Database starts at $0.069/CU",
+              "Artificial Intelligence starts at $0.07/DBU",
+              "Committed-use contracts can provide discounts",
+              "Azure Databricks pricing is set by Microsoft"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Databricks pricing page; per-DBU and per-CU prices vary by cloud, region, SKU and workload."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Usage units and starting rates captured; currency, cloud/region and exact SKU rates remain unconfirmed."
+        }
+      }
+    },
+    {
+      "catalogId": 105,
+      "name": "Looker",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Google Cloud",
+          "productName": "Looker (Google Cloud core)",
+          "productUrl": "https://cloud.google.com/looker",
+          "officialHomepageUrl": "https://cloud.google.com/looker",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "custom_quote",
+          "freePlan": "unknown",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "annually",
+          "billingUnit": "Platform editions Standard, Enterprise and Embed require annual custom quotes. Each production instance includes 10 Standard users and 2 Developer users; user licenses and usage-based token overages may be billed separately.",
+          "pricingPageUrl": "https://cloud.google.com/looker/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "custom_quote",
+          "plans": [
+            {
+              "name": "Standard",
+              "status": "custom_quote",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "Annual platform commitment; contact sales. Includes one production instance, 10 Standard users, 2 Developer users and up to 1,000 query-based API calls/month.",
+              "evidenceRefs": [
+                "looker-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "Annual platform commitment; contact sales. Includes one production instance, 10 Standard users, 2 Developer users and up to 100,000 query-based API calls/month.",
+              "evidenceRefs": [
+                "looker-pricing"
+              ]
+            },
+            {
+              "name": "Embed",
+              "status": "custom_quote",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "Annual platform commitment; contact sales. Includes one production instance, 10 Standard users, 2 Developer users and up to 500,000 query-based API calls/month.",
+              "evidenceRefs": [
+                "looker-pricing"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "Standard users included",
+              "planName": "Standard",
+              "value": 10,
+              "unit": "users",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "looker-pricing"
+              ]
+            },
+            {
+              "metric": "Developer users included",
+              "planName": "Standard",
+              "value": 2,
+              "unit": "users",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "looker-pricing"
+              ]
+            },
+            {
+              "metric": "Query-based API calls",
+              "planName": "Standard",
+              "value": 1000,
+              "unit": "calls",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "looker-pricing"
+              ]
+            },
+            {
+              "metric": "Query-based API calls",
+              "planName": "Enterprise",
+              "value": 100000,
+              "unit": "calls",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "looker-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Google Cloud states prices listed are in USD, but platform editions are annual custom quotes. Additional named-user licensing and data-token usage may add cost; tokens reset monthly. Current promotional access to Conversational Analytics ends January 31, 2027, after which overage billing applies."
+        },
+        "evidence": [
+          {
+            "id": "looker-pricing",
+            "url": "https://cloud.google.com/looker/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Looker offers Standard, Enterprise and Embed platform editions",
+              "All three editions require annual commitment and call sales for pricing",
+              "Each platform includes 10 Standard users and 2 Developer users",
+              "Standard includes up to 1,000 query-based API calls/month",
+              "Enterprise includes up to 100,000 query-based API calls/month",
+              "Embed includes up to 500,000 query-based API calls/month",
+              "Google Cloud pricing documentation identifies USD as the reference currency",
+              "Additional data tokens are billed by usage beyond monthly allocations"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Google Cloud Looker pricing documentation. Platform pricing is custom; user licenses and usage are separate components."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Annual quote structure and included user/API allowances captured; actual quote and user-license rates remain unknown."
+        }
+      }
+    },
+    {
+      "catalogId": 106,
+      "name": "Amplitude",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Amplitude",
+          "productName": "Amplitude",
+          "productUrl": "https://amplitude.com/",
+          "officialHomepageUrl": "https://amplitude.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "no",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "usage_based",
+          "billingUnit": "Free includes 2 million events and 10,000 session replays per month, unlimited seats and feature flags. Plus starts at $0 with the first 2 million events free and scales with event volume; Growth and Enterprise are custom-priced. Currency code not explicit in captured page text.",
+          "pricingPageUrl": "https://www.amplitude.com/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "$0 with no time limit or credit card; includes 2 million events/month, 10,000 session replays/month, unlimited seats and feature flags.",
+              "evidenceRefs": [
+                "amplitude-pricing"
+              ]
+            },
+            {
+              "name": "Plus",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "Starts at $0 with the first 2 million events/month free; credit card required; pricing scales with event volume.",
+              "evidenceRefs": [
+                "amplitude-pricing"
+              ]
+            },
+            {
+              "name": "Growth",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing based on event volume and feature requirements.",
+              "evidenceRefs": [
+                "amplitude-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing based on usage and feature requirements.",
+              "evidenceRefs": [
+                "amplitude-pricing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "amplitude-pricing"
+          ],
+          "limits": [
+            {
+              "metric": "Events",
+              "planName": "Free",
+              "value": 2000000,
+              "unit": "events",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "amplitude-pricing"
+              ]
+            },
+            {
+              "metric": "Session replays",
+              "planName": "Free",
+              "value": 10000,
+              "unit": "replays",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "amplitude-pricing"
+              ]
+            },
+            {
+              "metric": "Seats",
+              "planName": "Free",
+              "value": "unlimited",
+              "unit": "seats",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "amplitude-pricing"
+              ]
+            },
+            {
+              "metric": "Saved charts",
+              "planName": "Free",
+              "value": 10,
+              "unit": "charts per organization",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "amplitude-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Amplitude Free is a permanent free plan, not a time-limited trial. Plus starts at $0, requires a credit card and scales with event volume. Growth and Enterprise are custom-priced. Eligible startups may receive one year of Growth free subject to employee/funding eligibility; this is not a general free plan."
+        },
+        "evidence": [
+          {
+            "id": "amplitude-pricing",
+            "url": "https://www.amplitude.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Free plan includes 2 million events/month and 10,000 session replays/month",
+              "Free includes unlimited seats and feature flags and requires no credit card",
+              "Plus starts at $0 with first 2 million events free and requires a credit card",
+              "Growth and Enterprise have custom pricing based on volume and features",
+              "Amplitude says it offers a permanent Free plan rather than a time-limited trial",
+              "Eligible startups may receive one year of Growth free subject to eligibility"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Amplitude pricing page. Dollar amount not assigned an ISO currency; Plus pricing varies by event volume."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Free plan limits and pricing model captured; numeric paid prices and currency remain unconfirmed."
+        }
+      }
+    }
+  ]
+}
