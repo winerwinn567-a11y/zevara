@@ -128,3 +128,28 @@ test("pricing gap report assigns a disposition to every live catalog ID", () => 
   assert.equal(report.summary.profiledCount + report.summary.notStartedCount, catalog.length);
   assert.equal(report.items.every(item => item.pricingReviewState && item.fields && item.nextAction), true);
 });
+
+test("joins live source scan to every catalog pricing review and keeps claims unverified", () => {
+  const { buildCatalogPricingGapReport } = require("../features/catalog-pricing-gap-report.js");
+  const report = buildCatalogPricingGapReport({
+    catalog: [
+      { id: 1, name: "Vendor One", officialWebsiteUrl: "https://one.example" },
+      { id: 2, name: "Vendor Two", officialWebsiteUrl: "https://two.example" },
+      { id: 3, name: "Vendor Three", officialWebsiteUrl: "https://three.example" }
+    ],
+    batches: [],
+    sourceAudit: { items: [
+      { catalogId: 1, pages: [{ kind: "homepage", status: "http_ok_html" }, { kind: "pricing", status: "http_ok_html", finalUrl: "https://one.example/pricing", pricingSignals: [{ type: "price", match: "$19/month", context: "Starter $19/month", verified: false, reviewState: "candidate_needs_review" }] }] },
+      { catalogId: 2, pages: [{ kind: "homepage", status: "http_ok_html" }] },
+      { catalogId: 3, pages: [{ kind: "homepage", status: "timeout" }] }
+    ] }
+  });
+  assert.equal(report.items.length, 3);
+  assert.equal(report.items[0].liveSourceReview.state, "pricing_claims_need_manual_verification");
+  assert.equal(report.items[0].liveSourceReview.claimCandidates[0].sourceUrl, "https://one.example/pricing");
+  assert.equal(report.items[0].liveSourceReview.claimCandidates[0].verified, false);
+  assert.equal(report.items[1].liveSourceReview.state, "pricing_source_not_reached");
+  assert.equal(report.items[2].liveSourceReview.state, "official_source_unreachable");
+  assert.equal(report.summary.liveSourceAuditCoverage, 3);
+  assert.equal(report.summary.claimCandidatesAwaitingReview, 1);
+});
