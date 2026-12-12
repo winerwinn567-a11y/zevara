@@ -160,3 +160,44 @@ test("extracts itemprop price without inventing a currency", () => {
   assert.equal(signals[0].match, "9.50");
   assert.equal(signals[0].context.includes("currency"), false);
 });
+
+test("probes common pricing paths only on the official homepage host", () => {
+  const { buildCommonPricingPathCandidates } = require("../features/official-source-audit.js");
+  assert.deepEqual(
+    buildCommonPricingPathCandidates("https://www.vendor.example/app", 3),
+    [
+      "https://www.vendor.example/pricing",
+      "https://www.vendor.example/plans",
+      "https://www.vendor.example/billing"
+    ]
+  );
+  assert.deepEqual(buildCommonPricingPathCandidates("http://vendor.example", 3), []);
+});
+
+test("discovers a pricing page at a common path when the homepage has no pricing link", async () => {
+  const { auditCatalog } = require("../scripts/audit-official-source-pages.js");
+  const calls = [];
+  const fetchImpl = async url => {
+    calls.push(url);
+    if (url === "https://vendor.example/") {
+      return new Response("<html><head><title>Vendor</title></head><body>Welcome</body></html>", {
+        status: 200, headers: { "content-type": "text/html" }
+      });
+    }
+    if (url === "https://vendor.example/pricing") {
+      return new Response("<html><head><title>Pricing</title></head><body>Pro $25/month</body></html>", {
+        status: 200, headers: { "content-type": "text/html" }
+      });
+    }
+    return new Response("Not found", { status: 404, headers: { "content-type": "text/plain" } });
+  };
+  const report = await auditCatalog({
+    catalog: [{ id: 1, name: "Vendor", officialWebsiteUrl: "https://vendor.example/" }],
+    fetchImpl,
+    concurrency: 1
+  });
+  assert.equal(calls.includes("https://vendor.example/pricing"), true);
+  assert.equal(report.summary.pricingPageReachableCount, 1);
+  assert.equal(report.items[0].pages.some(page => page.kind === "pricing_probed" && page.status === "http_ok_html"), true);
+  assert.equal(report.summary.sourceClaimsVerified, false);
+});
