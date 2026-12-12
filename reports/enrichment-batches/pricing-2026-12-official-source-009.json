@@ -1,0 +1,866 @@
+{
+  "batchId": "pricing-2026-12-official-source-009",
+  "createdAt": "2026-12-12",
+  "scope": "Initial official pricing-page evidence capture for four additional catalog records (IDs 335, 498, 1069 and 1130). Internal review artifacts only; not public catalog replacements.",
+  "targetMarket": "Currency codes and ambiguous billing-toggle selections are not inferred; dollar-denominated amounts remain raw text where the ISO currency code is not explicit.",
+  "rules": [
+    "Only claims visible on official vendor pricing pages are recorded.",
+    "Numeric prices are populated only where ISO currency and billing basis are explicit; otherwise numeric price and currency remain null.",
+    "Ambiguous monthly/yearly toggle mappings remain unknown.",
+    "All profiles remain in_progress; no profile is verified or publicly promoted."
+  ],
+  "records": [
+    {
+      "catalogId": 335,
+      "name": "Xano",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Xano",
+          "productName": "Xano",
+          "productUrl": "https://www.xano.com/",
+          "officialHomepageUrl": "https://www.xano.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "unknown",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "unknown",
+          "billingUnit": "Free plan $0; Essential $85/month billed annually (page also lists $99/month billed monthly in extracted pricing text); Pro $224/month billed annually (page also lists $249/month billed monthly); Custom flexible pricing. Currency code is not explicit in the captured page text.",
+          "pricingPageUrl": "https://www.xano.com/pricing/",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "$0; AI-ready Postgres database up to 100K records, 1 GB image storage (watermarked), 1 workspace; rate limit 10 API requests per 20 seconds.",
+              "evidenceRefs": [
+                "xano-pricing"
+              ]
+            },
+            {
+              "name": "Essential",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$85/month billed annually; source extraction also surfaced $99/month billed monthly. Dedicated infrastructure, 3 workspaces, 5 team seats, no API rate limit, 100 GB image/file storage.",
+              "evidenceRefs": [
+                "xano-pricing"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$224/month billed annually; source extraction also surfaced $249/month billed monthly. 5 workspaces, 10 team seats, managed load balancer, role/permissions manager and 14-day rolling backup.",
+              "evidenceRefs": [
+                "xano-pricing"
+              ]
+            },
+            {
+              "name": "Custom",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Flexible pricing; contact sales.",
+              "evidenceRefs": [
+                "xano-pricing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "xano-pricing"
+          ],
+          "limits": [
+            {
+              "metric": "Database records",
+              "planName": "Free",
+              "value": 100000,
+              "unit": "records",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "xano-pricing"
+              ]
+            },
+            {
+              "metric": "Image storage",
+              "planName": "Free",
+              "value": 1,
+              "unit": "GB",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "xano-pricing"
+              ]
+            },
+            {
+              "metric": "Workspaces",
+              "planName": "Free",
+              "value": 1,
+              "unit": "workspace",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "xano-pricing"
+              ]
+            },
+            {
+              "metric": "API rate limit",
+              "planName": "Free",
+              "value": 10,
+              "unit": "requests per 20 seconds",
+              "period": "rolling",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "xano-pricing"
+              ]
+            },
+            {
+              "metric": "Team seats",
+              "planName": "Essential",
+              "value": 5,
+              "unit": "seats",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "xano-pricing"
+              ]
+            },
+            {
+              "metric": "Image and file storage",
+              "planName": "Essential",
+              "value": 100,
+              "unit": "GB",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "xano-pricing"
+              ]
+            },
+            {
+              "metric": "Workspaces",
+              "planName": "Pro",
+              "value": 5,
+              "unit": "workspaces",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "xano-pricing"
+              ]
+            },
+            {
+              "metric": "Team seats",
+              "planName": "Pro",
+              "value": 10,
+              "unit": "seats",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "xano-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "The official page exposes monthly/yearly selectors. The captured page text does not state an ISO currency code, so displayed dollar amounts remain raw text and numeric price fields are null. Confirm the selected billing toggle and checkout locale before structured pricing publication."
+        },
+        "evidence": [
+          {
+            "id": "xano-pricing",
+            "url": "https://www.xano.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Free plan is $0 and includes up to 100K database records, 1 GB image storage, and one workspace",
+              "Free plan API rate limit is 10 requests per 20 seconds",
+              "Essential is shown at $85/month billed annually and includes 3 workspaces, 5 team seats, and 100 GB image/file storage",
+              "Pro is shown at $224/month billed annually and includes 5 workspaces and 10 team seats",
+              "Custom plan uses flexible pricing and contact sales"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official pricing page. Dollar currency code is not explicit in captured text; monthly/yearly toggle requires checkout-context confirmation."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Initial capture from official pricing page only; pricing currency and selected billing context remain unresolved."
+        }
+      }
+    },
+    {
+      "catalogId": 498,
+      "name": "SignWell",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "SignWell",
+          "productName": "SignWell",
+          "productUrl": "https://www.signwell.com/",
+          "officialHomepageUrl": "https://www.signwell.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "unknown",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "unknown",
+          "billingUnit": "Free: 0/month; Light: 10/month billed yearly or 12/month billed monthly; Business: 30/month billed yearly or 36/month billed monthly; Enterprise/High Volume: custom sender pricing. Currency code is not explicit in captured page text.",
+          "pricingPageUrl": "https://www.signwell.com/pricing/",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "0 per month on both yearly and monthly billing; 1 sender, 1 template, 3 documents per month.",
+              "evidenceRefs": [
+                "signwell-pricing"
+              ]
+            },
+            {
+              "name": "Light",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "10 per month billed yearly; 12 per month billed monthly; 1 sender, 5 templates per sender, unlimited documents.",
+              "evidenceRefs": [
+                "signwell-pricing"
+              ]
+            },
+            {
+              "name": "Business",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "30 per month billed yearly; 36 per month billed monthly; 3 senders, unlimited templates and documents.",
+              "evidenceRefs": [
+                "signwell-pricing"
+              ]
+            },
+            {
+              "name": "High Volume API & Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom sender pricing; contact sales.",
+              "evidenceRefs": [
+                "signwell-pricing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "signwell-pricing"
+          ],
+          "limits": [
+            {
+              "metric": "Senders",
+              "planName": "Free",
+              "value": 1,
+              "unit": "sender",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "signwell-pricing"
+              ]
+            },
+            {
+              "metric": "Templates",
+              "planName": "Free",
+              "value": 1,
+              "unit": "template",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "signwell-pricing"
+              ]
+            },
+            {
+              "metric": "Documents",
+              "planName": "Free",
+              "value": 3,
+              "unit": "documents",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "signwell-pricing"
+              ]
+            },
+            {
+              "metric": "Templates",
+              "planName": "Light",
+              "value": 5,
+              "unit": "templates per sender",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "signwell-pricing"
+              ]
+            },
+            {
+              "metric": "Documents",
+              "planName": "Light",
+              "value": "unlimited",
+              "unit": "documents",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "signwell-pricing"
+              ]
+            },
+            {
+              "metric": "Senders",
+              "planName": "Business",
+              "value": 3,
+              "unit": "senders",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "signwell-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Official page presents Yearly and Monthly billing selectors and the per-month amounts shown above. No ISO currency code is explicit in the captured pricing text; no numeric price is stored."
+        },
+        "evidence": [
+          {
+            "id": "signwell-pricing",
+            "url": "https://www.signwell.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Free plan includes 1 sender, 1 template, and 3 documents per month",
+              "Light costs 10 per month billed yearly or 12 per month billed monthly and includes 5 templates per sender and unlimited documents",
+              "Business costs 30 per month billed yearly or 36 per month billed monthly and includes 3 senders",
+              "High Volume API and Enterprise have custom sender pricing"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official pricing page. Amounts appear without an explicit ISO currency code; numeric price fields remain null."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Initial official pricing capture. Currency remains unconfirmed."
+        }
+      }
+    },
+    {
+      "catalogId": 1069,
+      "name": "Invoice Ninja",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Invoice Ninja",
+          "productName": "Invoice Ninja",
+          "productUrl": "https://invoiceninja.com/",
+          "officialHomepageUrl": "https://invoiceninja.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "unknown",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "monthly",
+          "billingUnit": "Free $0 forever; Ninja Pro $14/month billed monthly; Enterprise $18/month billed monthly; Premium Business custom, from $280/year. Page notes annual plans are billed as a single yearly payment. Currency code is not explicit in captured page text.",
+          "pricingPageUrl": "https://invoiceninja.com/pricing-plans/",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "$0 forever; up to 5 clients and unlimited invoicing; no credit card required is not explicitly stated on pricing page.",
+              "evidenceRefs": [
+                "invoice-ninja-pricing"
+              ]
+            },
+            {
+              "name": "Ninja Pro",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "$14 per month, billed monthly; unlimited clients and invoices.",
+              "evidenceRefs": [
+                "invoice-ninja-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "$18 per month, billed monthly; account users scale by selected quantity, with up to 100 users stated.",
+              "evidenceRefs": [
+                "invoice-ninja-pricing"
+              ]
+            },
+            {
+              "name": "Premium Business",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "Custom; from $280/year, contact sales. Annual plans are billed as a single yearly payment.",
+              "evidenceRefs": [
+                "invoice-ninja-pricing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "invoice-ninja-pricing"
+          ],
+          "limits": [
+            {
+              "metric": "Clients",
+              "planName": "Free",
+              "value": 5,
+              "unit": "clients",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "invoice-ninja-pricing"
+              ]
+            },
+            {
+              "metric": "Invoices",
+              "planName": "Free",
+              "value": "unlimited",
+              "unit": "invoices",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "invoice-ninja-pricing"
+              ]
+            },
+            {
+              "metric": "Invoice templates",
+              "planName": "Free",
+              "value": 4,
+              "unit": "templates",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "invoice-ninja-pricing"
+              ]
+            },
+            {
+              "metric": "Account users",
+              "planName": "Enterprise",
+              "value": 100,
+              "unit": "users maximum",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "invoice-ninja-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Official pricing page was checked. The page displays dollar-denominated values but does not explicitly identify an ISO currency code in captured text; numeric price fields remain null. Enterprise user pricing depends on selected quantity."
+        },
+        "evidence": [
+          {
+            "id": "invoice-ninja-pricing",
+            "url": "https://invoiceninja.com/pricing-plans/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Free plan is $0 forever and includes 5 clients and unlimited invoicing",
+              "Ninja Pro is $14 per month billed monthly",
+              "Enterprise is $18 per month billed monthly and supports account users up to 100",
+              "Premium Business has custom pricing from $280 per year",
+              "Annual plans are billed as a single yearly payment"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official pricing page. Currency code is not explicit in captured text; do not convert displayed amounts to numeric USD."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Initial official pricing capture. Currency code and Enterprise quantity-based price details require confirmation."
+        }
+      }
+    },
+    {
+      "catalogId": 1130,
+      "name": "Uploadcare",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Uploadcare",
+          "productName": "Uploadcare",
+          "productUrl": "https://uploadcare.com/",
+          "officialHomepageUrl": "https://uploadcare.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "yes",
+          "freeTrial": "unknown",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "unknown",
+          "billingUnit": "Free $0; Pro shows $66/mo and $79/mo under Yearly/Monthly selector; Business shows $166/mo and $199/mo; Enterprise custom. The text extraction does not safely map each displayed amount to the selected billing option. Currency code is not explicit.",
+          "pricingPageUrl": "https://uploadcare.com/pricing/",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "$0; 1,000 operations/month, 500 MB maximum file size, 5 GB/month traffic, 1 GB storage; personal use only.",
+              "evidenceRefs": [
+                "uploadcare-pricing"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "Displays $66/mo and $79/mo with Yearly/Monthly selector; 5,000 operations/month, 5,000 AI operations/month, 1 GB maximum file size, 25 GB/month traffic, 10 GB storage, 3 team members.",
+              "evidenceRefs": [
+                "uploadcare-pricing"
+              ]
+            },
+            {
+              "name": "Business",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "Displays $166/mo and $199/mo with Yearly/Monthly selector; 50,000 operations/month, 25,000 AI operations/month, 10 GB maximum file size, 125 GB/month traffic, 50 GB storage, 4 team members.",
+              "evidenceRefs": [
+                "uploadcare-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom plan limits and custom pricing; contact sales.",
+              "evidenceRefs": [
+                "uploadcare-pricing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "uploadcare-pricing"
+          ],
+          "limits": [
+            {
+              "metric": "Operations",
+              "planName": "Free",
+              "value": 1000,
+              "unit": "operations",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "uploadcare-pricing"
+              ]
+            },
+            {
+              "metric": "Maximum file size",
+              "planName": "Free",
+              "value": 500,
+              "unit": "MB",
+              "period": "per file",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "uploadcare-pricing"
+              ]
+            },
+            {
+              "metric": "Traffic",
+              "planName": "Free",
+              "value": 5,
+              "unit": "GB",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "uploadcare-pricing"
+              ]
+            },
+            {
+              "metric": "Storage",
+              "planName": "Free",
+              "value": 1,
+              "unit": "GB",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "uploadcare-pricing"
+              ]
+            },
+            {
+              "metric": "Operations",
+              "planName": "Pro",
+              "value": 5000,
+              "unit": "operations",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "uploadcare-pricing"
+              ]
+            },
+            {
+              "metric": "AI operations",
+              "planName": "Pro",
+              "value": 5000,
+              "unit": "operations",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "uploadcare-pricing"
+              ]
+            },
+            {
+              "metric": "Maximum file size",
+              "planName": "Pro",
+              "value": 1,
+              "unit": "GB",
+              "period": "per file",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "uploadcare-pricing"
+              ]
+            },
+            {
+              "metric": "Traffic",
+              "planName": "Pro",
+              "value": 25,
+              "unit": "GB",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "uploadcare-pricing"
+              ]
+            },
+            {
+              "metric": "Storage",
+              "planName": "Pro",
+              "value": 10,
+              "unit": "GB",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "uploadcare-pricing"
+              ]
+            },
+            {
+              "metric": "Team members",
+              "planName": "Pro",
+              "value": 3,
+              "unit": "members",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "uploadcare-pricing"
+              ]
+            },
+            {
+              "metric": "Operations",
+              "planName": "Business",
+              "value": 50000,
+              "unit": "operations",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "uploadcare-pricing"
+              ]
+            },
+            {
+              "metric": "AI operations",
+              "planName": "Business",
+              "value": 25000,
+              "unit": "operations",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "uploadcare-pricing"
+              ]
+            },
+            {
+              "metric": "Maximum file size",
+              "planName": "Business",
+              "value": 10,
+              "unit": "GB",
+              "period": "per file",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "uploadcare-pricing"
+              ]
+            },
+            {
+              "metric": "Traffic",
+              "planName": "Business",
+              "value": 125,
+              "unit": "GB",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "uploadcare-pricing"
+              ]
+            },
+            {
+              "metric": "Storage",
+              "planName": "Business",
+              "value": 50,
+              "unit": "GB",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "uploadcare-pricing"
+              ]
+            },
+            {
+              "metric": "Team members",
+              "planName": "Business",
+              "value": 4,
+              "unit": "members",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "uploadcare-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Official pricing page shows a Yearly selector with 16% savings and a Monthly selector. The extracted text does not map $66/$79 and $166/$199 to the selected option reliably, so the billing interval remains unknown. Currency code is not explicit; all dollar amounts remain raw text."
+        },
+        "evidence": [
+          {
+            "id": "uploadcare-pricing",
+            "url": "https://uploadcare.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Free tier includes 1,000 operations per month, 500 MB max file size, 5 GB monthly traffic, and 1 GB storage",
+              "Pro includes 5,000 operations and 5,000 AI operations per month, 1 GB max file size, 25 GB monthly traffic, and 10 GB storage",
+              "Business includes 50,000 operations and 25,000 AI operations per month, 10 GB max file size, 125 GB monthly traffic, and 50 GB storage",
+              "Pro displays $66/mo and $79/mo under yearly/monthly selector",
+              "Business displays $166/mo and $199/mo under yearly/monthly selector",
+              "Enterprise pricing and limits are custom"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official pricing page. Billing toggle mapping and ISO currency code are unresolved; raw strings only."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Initial official pricing capture. Do not promote numeric price or billing interval until toggle state and currency are confirmed."
+        }
+      }
+    }
+  ]
+}
