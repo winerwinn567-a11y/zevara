@@ -105,3 +105,8 @@ All 5,369 signals remain `candidate_needs_review` with `verified: false`. These 
 ## Batch 014 live source audit trigger
 
 - Trigger a fresh full-catalog scan after adding Basecamp, Wrike, Smartsheet, Teamwork and Todoist draft profiles. Audit/report/queue artifacts remain unverified internal review data.
+
+
+## Batch 015 live source audit trigger
+
+- Trigger a fresh full-catalog scan after adding GitLab, Postman, Docker, Rippling and Deel draft profiles. The generated audit/report/queue artifacts remain unverified internal review data.
