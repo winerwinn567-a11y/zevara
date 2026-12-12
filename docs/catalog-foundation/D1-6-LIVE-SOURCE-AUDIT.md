@@ -100,3 +100,8 @@ All 5,369 signals remain `candidate_needs_review` with `verified: false`. These 
 ## Batch 013 live source audit trigger
 
 - Trigger a fresh full-catalog scan after adding Attio, folk, Gorgias, Tidio and LiveChat draft profiles. Generated audit/report/queue artifacts remain unverified review data.
+
+
+## Batch 014 live source audit trigger
+
+- Trigger a fresh full-catalog scan after adding Basecamp, Wrike, Smartsheet, Teamwork and Todoist draft profiles. Audit/report/queue artifacts remain unverified internal review data.
