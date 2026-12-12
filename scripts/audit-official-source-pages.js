@@ -3,7 +3,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const {
-  buildSourceTargets, extractPricingLinks, extractPricingSignals, extractStructuredPricingSignals, extractMetaPricingSignals, safeHttpsUrl, isSameOfficialHost, summarizeSourceAudit
+  buildSourceTargets, extractPricingLinks, extractPricingSignals, extractStructuredPricingSignals, extractMetaPricingSignals, buildCommonPricingPathCandidates, safeHttpsUrl, isSameOfficialHost, summarizeSourceAudit
 } = require("../features/official-source-audit.js");
 
 const MAX_BODY_BYTES = 700_000;
@@ -135,10 +135,18 @@ async function auditCatalog({ catalog, batches = [], fetchImpl = fetch, concurre
     }
     const homepagePage = pages.find(page => page.kind === "homepage" && page.status === "http_ok_html");
     const discoveredPricingLinks = homepagePage ? homepagePage.discoveredPricingLinks || [] : [];
-    if (!pages.some(page => page.kind === "pricing" && page.status === "http_ok_html")) {
+    if (!pages.some(page => page.kind.startsWith("pricing") && page.status === "http_ok_html")) {
       for (const url of discoveredPricingLinks.slice(0, 2)) {
         if (pages.some(page => page.url === url)) continue;
         pages.push(await fetchOfficialPage(url, "pricing_discovered", "same_official_host_link_from_homepage", fetchImpl));
+      }
+    }
+    if (!pages.some(page => page.kind.startsWith("pricing") && page.status === "http_ok_html") && targets.homepage) {
+      for (const url of buildCommonPricingPathCandidates(targets.homepage.url, 4)) {
+        if (pages.some(page => page.url === url)) continue;
+        const page = await fetchOfficialPage(url, "pricing_probed", "same_official_host_common_path_probe", fetchImpl);
+        pages.push(page);
+        if (page.status === "http_ok_html") break;
       }
     }
     const result = {
