@@ -198,6 +198,54 @@ function extractStructuredPricingSignals(html, max = 30) {
   return signals;
 }
 
+
+function extractMetaPricingSignals(html, max = 20) {
+  if (typeof html !== "string" || !Number.isInteger(max) || max < 1) return [];
+  const metas = [];
+  const pattern = /<meta\b([^>]*)>/gi;
+  let match;
+  while ((match = pattern.exec(html)) !== null && metas.length < 500) {
+    const attrs = {};
+    const attrPattern = /([a-zA-Z_:][-a-zA-Z0-9_:.]*)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g;
+    let attr;
+    while ((attr = attrPattern.exec(match[1])) !== null) {
+      attrs[attr[1].toLowerCase()] = decodeHtml(attr[2] || attr[3] || attr[4] || "").trim();
+    }
+    const key = String(attrs.property || attrs.name || attrs.itemprop || "").toLowerCase();
+    const value = attrs.content || attrs.value || "";
+    if (!key || !value) continue;
+    if (/(?:product:price:amount|og:price:amount|price:amount|itemprop:price|^price$)/.test(key)) {
+      metas.push({ kind: "price", key, value });
+    } else if (/(?:product:price:currency|og:price:currency|price:currency|itemprop:pricecurrency|^currency$)/.test(key)) {
+      metas.push({ kind: "currency", key, value });
+    }
+  }
+  const currencies = metas.filter(item => item.kind === "currency" && /^[A-Z]{3}$/.test(item.value));
+  const prices = metas.filter(item => item.kind === "price" && /^\d+(?:[.,]\d+)?$/.test(item.value));
+  const signals = [];
+  const seen = new Set();
+  for (const price of prices) {
+    if (signals.length >= max) break;
+    const currency = currencies[0] || null;
+    const matchText = currency ? price.value + " " + currency.value : price.value;
+    const key = matchText.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const context = JSON.stringify(currency
+      ? { price: price.value, currency: currency.value, priceSourceKey: price.key, currencySourceKey: currency.key }
+      : { price: price.value, priceSourceKey: price.key });
+    signals.push({
+      type: "meta_price",
+      match: matchText,
+      context,
+      verified: false,
+      reviewState: "candidate_needs_review",
+      evidenceFormat: "html_meta"
+    });
+  }
+  return signals;
+}
+
 function summarizeSourceAudit(items) {
   if (!Array.isArray(items)) throw new TypeError("items must be an array");
   const pages = items.flatMap(item => Array.isArray(item.pages) ? item.pages : []);
@@ -227,4 +275,4 @@ function summarizeSourceAudit(items) {
   };
 }
 
-module.exports = { safeHttpsUrl, isSameOfficialHost, buildSourceTargets, extractPricingLinks, extractPricingSignals, extractStructuredPricingSignals, summarizeSourceAudit };
+module.exports = { safeHttpsUrl, isSameOfficialHost, buildSourceTargets, extractPricingLinks, extractPricingSignals, extractStructuredPricingSignals, extractMetaPricingSignals, summarizeSourceAudit };
