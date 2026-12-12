@@ -137,3 +137,26 @@ test("ignores malformed JSON-LD and non-offer structured data", () => {
   `;
   assert.deepEqual(extractStructuredPricingSignals(html), []);
 });
+
+test("extracts product price and currency from pricing metadata as unverified candidates", () => {
+  const { extractMetaPricingSignals } = require("../features/official-source-audit.js");
+  const html = `
+    <meta property="product:price:amount" content="29.00">
+    <meta property="product:price:currency" content="USD">
+    <meta name="description" content="Pricing plans">
+  `;
+  const signals = extractMetaPricingSignals(html);
+  assert.equal(signals.length, 1);
+  assert.equal(signals[0].type, "meta_price");
+  assert.equal(signals[0].match, "29.00 USD");
+  assert.equal(signals[0].verified, false);
+  assert.equal(signals[0].reviewState, "candidate_needs_review");
+});
+
+test("extracts itemprop price without inventing a currency", () => {
+  const { extractMetaPricingSignals } = require("../features/official-source-audit.js");
+  const signals = extractMetaPricingSignals('<meta itemprop="price" content="9.50">');
+  assert.equal(signals.length, 1);
+  assert.equal(signals[0].match, "9.50");
+  assert.equal(signals[0].context.includes("currency"), false);
+});
