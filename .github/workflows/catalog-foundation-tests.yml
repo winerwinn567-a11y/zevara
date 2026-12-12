@@ -56,6 +56,8 @@ jobs:
           cp reports/d1-6-official-source-audit.json "$RUNNER_TEMP/d1-6-official-source-audit.json"
           cp reports/d1-6-pricing-evidence-review-queue.json "$RUNNER_TEMP/d1-6-pricing-evidence-review-queue.json"
           rm -f reports/d1-6-official-source-audit.json reports/d1-6-pricing-evidence-review-queue.json
+          # Remove generated untracked reports before switching to the report-only branch.
+          git clean -fd
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
