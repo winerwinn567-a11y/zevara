@@ -1,0 +1,549 @@
+{
+  "batchId": "pricing-2026-12-official-source-024",
+  "createdAt": "2026-12-12",
+  "scope": "Official-source pricing capture for Paddle (ID 137), Chargebee (ID 138), Recurly (ID 139), Zuora (ID 140), and Lemon Squeezy (ID 141). All profiles remain internal review drafts.",
+  "targetMarket": "Billing and merchant-of-record products charge per transaction, invoice volume, billing volume, subscription order or usage. Keep platform fees separate from payment processing and add-on products.",
+  "rules": [
+    "Only official vendor pricing and documentation sources are used.",
+    "Paddle and Lemon Squeezy use per-transaction fees with no monthly platform fee; do not treat them as fixed subscription products.",
+    "Chargebee Flow pricing is based on monthly invoicing volume and supports pay-as-you-go or commit pricing; separate Billing from CPQ, Growth and RevRec products.",
+    "Recurly Starter has a fixed monthly platform fee plus a percentage of billing volume; All-Access and Shopify plans use volume-based pricing. 90-day trial is not a free plan.",
+    "Zuora does not publish standard list prices; use custom quote and do not invent a starting price.",
+    "Dollar amounts remain unstructured where ISO currency is not explicit.",
+    "All profiles remain in_progress and are not verified or publicly promoted."
+  ],
+  "records": [
+    {
+      "catalogId": 137,
+      "name": "Paddle",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Paddle",
+          "productName": "Paddle Billing",
+          "productUrl": "https://www.paddle.com/",
+          "officialHomepageUrl": "https://www.paddle.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "usage_based",
+          "freePlan": "no",
+          "freeTrial": "no",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "per_transaction",
+          "billingUnit": "Pay-as-you-go Merchant of Record pricing: 5% + 50¢ per checkout transaction. No monthly fees, migration fees or hidden extras. High-volume and low-value transactions can request custom pricing. Currency code for the 50¢ component is not explicit in captured page text.",
+          "pricingPageUrl": "https://www.paddle.com/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Pay-as-you-go",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "per_transaction",
+              "billingUnit": "5% + 50¢ per checkout transaction; no monthly fees, setup fees or migration fees; includes payments, billing, tax compliance, fraud protection and buyer support.",
+              "evidenceRefs": [
+                "paddle-pricing"
+              ]
+            },
+            {
+              "name": "Custom pricing",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom rates for high-volume businesses, low-value transactions or complex business models.",
+              "evidenceRefs": [
+                "paddle-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Paddle acts as Merchant of Record and charges an all-inclusive transaction fee. There are no monthly fees or separate payment-method fees for the standard package. Orders under $10 may qualify for bespoke pricing. Currency code for 50¢ is not explicit in captured text."
+        },
+        "evidence": [
+          {
+            "id": "paddle-pricing",
+            "url": "https://www.paddle.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Pay-as-you-go pricing is 5% + 50¢ per checkout transaction",
+              "No monthly fees, migration fees or hidden extras",
+              "The all-inclusive fee covers payments, checkout, billing, tax compliance, fraud protection, chargebacks and buyer support",
+              "High-volume businesses and transactions under $10 can request custom pricing"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Paddle pricing page; no ISO currency label for the 50¢ fee in captured text."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Transaction-based fee structure captured; custom volume pricing remains unverified."
+        }
+      }
+    },
+    {
+      "catalogId": 138,
+      "name": "Chargebee",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Chargebee",
+          "productName": "Chargebee Billing",
+          "productUrl": "https://www.chargebee.com/",
+          "officialHomepageUrl": "https://www.chargebee.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "usage_based",
+          "freePlan": "unknown",
+          "freeTrial": "unknown",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "monthly",
+          "billingUnit": "Flow pay-as-you-go is $0 + 0.80% of monthly invoicing volume; commit option is $99 + 0.65% and includes 100M usage events/month. Enterprise custom. CPQ Lite is free for the first 50 quotes for existing Chargebee Billing customers; other products are separately priced.",
+          "pricingPageUrl": "https://www.chargebee.com/pricing/",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Flow Pay-as-you-go",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "$0 platform fee + 0.80% of monthly invoicing volume; includes 100M usage events/month.",
+              "evidenceRefs": [
+                "chargebee-pricing",
+                "chargebee-pricing-faq"
+              ]
+            },
+            {
+              "name": "Flow Commit",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "$99 platform fee + 0.65% of monthly invoicing volume; includes 100M usage events/month.",
+              "evidenceRefs": [
+                "chargebee-pricing",
+                "chargebee-pricing-faq"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing for enterprise billing and multi-entity requirements.",
+              "evidenceRefs": [
+                "chargebee-pricing",
+                "chargebee-pricing-faq"
+              ]
+            },
+            {
+              "name": "CPQ Lite",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "one_time",
+              "billingUnit": "Free for the first 50 quotes; available exclusively to Chargebee Billing customers.",
+              "evidenceRefs": [
+                "chargebee-pricing"
+              ]
+            },
+            {
+              "name": "Growth Starter",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "Free pricing-table, hosted checkout and self-serve portal tools; available exclusively to Chargebee Billing customers.",
+              "evidenceRefs": [
+                "chargebee-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Chargebee's current page has multiple product lines. Flow is priced on monthly invoicing volume with pay-as-you-go and commit options; Enterprise is custom. CPQ Lite and Growth Starter are free add-ons for existing Chargebee Billing customers, not a general free plan. Revenue Recognition Performance requires a demo/request pricing."
+        },
+        "evidence": [
+          {
+            "id": "chargebee-pricing",
+            "url": "https://www.chargebee.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Flow pay-as-you-go is $0 + 0.80% of monthly invoicing volume",
+              "Flow commit is $99 + 0.65% and includes 100M usage events/month",
+              "Enterprise has custom pricing",
+              "CPQ Lite is free for the first 50 quotes and only for Chargebee Billing customers",
+              "Growth Starter is free for Chargebee Billing customers",
+              "Revenue Recognition Performance requires requesting pricing"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Chargebee pricing page. Pricing combines monthly invoice volume, committed platform fee and separate product add-ons."
+          },
+          {
+            "id": "chargebee-pricing-faq",
+            "url": "https://www.chargebee.com/docs/billing/2.0/kb/getting-started/what-is-chargebees-pricing",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Chargebee pricing depends on monthly revenue/invoicing volume",
+              "Flow supports pay-as-you-go and commit pricing",
+              "Enterprise and custom requirements are quoted by sales"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Chargebee pricing FAQ."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Flow volume pricing and included events captured; add-on products and currency require detailed confirmation."
+        }
+      }
+    },
+    {
+      "catalogId": 139,
+      "name": "Recurly",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Recurly",
+          "productName": "Recurly",
+          "productUrl": "https://recurly.com/",
+          "officialHomepageUrl": "https://recurly.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "usage_based",
+          "freePlan": "no",
+          "freeTrial": "yes",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "monthly",
+          "billingUnit": "Starter is $249/month plus 0.9% of billing volume, with first $40K billings included each month; 90-day free trial. All-Access is less than 1% of billing volume, billed annually, with $1M billing-volume minimum. All-Access for Shopify starts at 0.65% + $0.19 per subscription order. Currency code not explicit in captured page text.",
+          "pricingPageUrl": "https://recurly.com/pricing/",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Starter",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "$249/month plus 0.9% of billing volume; first $40K of monthly billings included at no charge; 90-day free trial.",
+              "evidenceRefs": [
+                "recurly-pricing"
+              ]
+            },
+            {
+              "name": "All-Access",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "Less than 1% of billing volume, billed annually; $1M billing-volume minimum.",
+              "evidenceRefs": [
+                "recurly-pricing"
+              ]
+            },
+            {
+              "name": "All-Access for Shopify",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "Starting at 0.65% of billing volume plus $0.19 per subscription order.",
+              "evidenceRefs": [
+                "recurly-pricing"
+              ]
+            },
+            {
+              "name": "Engage add-on",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "As low as $1,600/month billed annually, based on prompt volume and capability needs.",
+              "evidenceRefs": [
+                "recurly-pricing"
+              ]
+            },
+            {
+              "name": "RevRec add-on",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "As low as $850/month billed annually, based on billing volume.",
+              "evidenceRefs": [
+                "recurly-pricing"
+              ]
+            }
+          ],
+          "freeTrialEvidenceRefs": [
+            "recurly-pricing"
+          ],
+          "trialDetails": {
+            "durationDays": 90,
+            "creditCardRequired": "unknown",
+            "trialType": "full_featured",
+            "notes": "Official Recurly pricing page offers a 90-day free trial for Starter; card requirement is not stated in captured text.",
+            "evidenceRefs": [
+              "recurly-pricing"
+            ]
+          },
+          "pricingNotes": "Recurly is not a permanent free plan. Starter combines a fixed monthly platform fee and percentage of billing volume; All-Access is percentage-of-billing-volume with annual contract and $1M minimum; Shopify has separate per-order pricing. Engage and RevRec are add-ons, not core subscription tiers. Currency code is not explicit in captured text."
+        },
+        "evidence": [
+          {
+            "id": "recurly-pricing",
+            "url": "https://recurly.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Starter is $249/month plus 0.9% of billing volume, first $40K included each month",
+              "Starter offers a 90-day free trial",
+              "All-Access is less than 1% of billing volume billed annually with $1M minimum",
+              "All-Access for Shopify starts at 0.65% of billing volume plus $0.19 per subscription order",
+              "Engage starts at $1,600/month billed annually",
+              "RevRec starts at $850/month billed annually"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Recurly pricing page. Dollar amounts not assigned an ISO currency; add-ons are separate products."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Billing-volume models, trial and add-on prices captured; currency and total cost depend on billing volume."
+        }
+      }
+    },
+    {
+      "catalogId": 140,
+      "name": "Zuora",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Zuora",
+          "productName": "Zuora Billing",
+          "productUrl": "https://www.zuora.com/",
+          "officialHomepageUrl": "https://www.zuora.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "custom_quote",
+          "freePlan": "unknown",
+          "freeTrial": "unknown",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "custom",
+          "billingUnit": "Zuora Billing is sold through a custom enterprise quote. Pricing depends on billing volume, product catalog, charge models, usage metering, subscription order management and integrations; no public numeric plan price is shown.",
+          "pricingPageUrl": "https://www.zuora.com/solutions/subscription-management/",
+          "checkedAt": "2026-12-12",
+          "status": "custom_quote",
+          "plans": [
+            {
+              "name": "Zuora Billing",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom quote; supports recurring, one-time, consumption and hybrid billing models, subscription order management and usage-based metering.",
+              "evidenceRefs": [
+                "zuora-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Zuora positions Billing as an enterprise monetization platform and directs prospects to request a call/demo. No public price, free plan or free trial is stated in the captured official source."
+        },
+        "evidence": [
+          {
+            "id": "zuora-pricing",
+            "url": "https://www.zuora.com/solutions/subscription-management/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Zuora Billing supports recurring, one-time, usage-based and hybrid billing",
+              "It includes subscription order management, usage-based metering, integrated quoting and global payment orchestration",
+              "The official page directs buyers to watch a demo or speak to an expert",
+              "No public numeric price is displayed in the captured official source"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Zuora product/pricing page; pricing is custom enterprise quote."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Quote-based enterprise pricing captured; exact quote and trial status remain unknown."
+        }
+      }
+    },
+    {
+      "catalogId": 141,
+      "name": "Lemon Squeezy",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Lemon Squeezy",
+          "productName": "Lemon Squeezy",
+          "productUrl": "https://www.lemonsqueezy.com/",
+          "officialHomepageUrl": "https://www.lemonsqueezy.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "usage_based",
+          "freePlan": "yes",
+          "freeTrial": "no",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "per_transaction",
+          "billingUnit": "Ecommerce payment processing is free to start with no monthly fee and charges 5% + 50¢ per transaction; some payments may incur additional fees. Email marketing is $0/month up to 500 subscribers, then subscriber-based monthly or annual pricing. Currency code for 50¢ is not explicit in captured text.",
+          "pricingPageUrl": "https://www.lemonsqueezy.com/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Ecommerce Pay-as-you-go",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "per_transaction",
+              "billingUnit": "5% + 50¢ per transaction; no monthly fee; merchant-of-record tax compliance and payment processing included.",
+              "evidenceRefs": [
+                "lemonsqueezy-pricing"
+              ]
+            },
+            {
+              "name": "Email Marketing Free",
+              "status": "available",
+              "price": 0,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "$0/month for up to 500 subscribers; monthly or annual subscriber-based plans above 500.",
+              "evidenceRefs": [
+                "lemonsqueezy-pricing"
+              ]
+            },
+            {
+              "name": "High-volume custom",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Contact sales for volume-based pricing or unique business models.",
+              "evidenceRefs": [
+                "lemonsqueezy-pricing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "lemonsqueezy-pricing"
+          ],
+          "limits": [
+            {
+              "metric": "Email subscribers",
+              "planName": "Email Marketing Free",
+              "value": 500,
+              "unit": "subscribers",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "lemonsqueezy-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Lemon Squeezy has no monthly fee for ecommerce payment processing; the base fee is 5% + 50¢ per transaction, with possible additional fees for some payment methods or non-US transactions. Email marketing is separately priced by subscriber count and free up to 500 subscribers. Sign-up is free, no trial or card required."
+        },
+        "evidence": [
+          {
+            "id": "lemonsqueezy-pricing",
+            "url": "https://www.lemonsqueezy.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Ecommerce processing is 5% + 50¢ per transaction",
+              "There are no monthly charges for ecommerce features",
+              "Email marketing is $0/month for up to 500 subscribers and becomes subscriber-based above that",
+              "Lemon Squeezy is free to start with no trial, no contract and no card required",
+              "Some payments may incur additional fees and volume-based custom pricing is available"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Lemon Squeezy pricing page. Currency code for the 50¢ fee is not explicit; transaction fee may vary for non-US payments and payment methods."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Transaction pricing and email marketing free allowance captured; exact fee currency and regional extras require review."
+        }
+      }
+    }
+  ]
+}
