@@ -1,0 +1,587 @@
+{
+  "batchId": "pricing-2026-12-official-source-011",
+  "createdAt": "2026-12-12",
+  "scope": "Official vendor pricing-source capture for Microsoft Power BI (ID 64), Tableau (ID 65), Linear (ID 66), and Cursor (ID 67). Internal review only; profiles remain in_progress.",
+  "targetMarket": "No ISO currency is inferred from a bare dollar sign or Microsoft’s currency-selector glyph. Tableau’s USD label is explicit. Ambiguous prices remain raw text and numeric price fields remain null.",
+  "rules": [
+    "Only official vendor-owned pricing or documentation pages are used.",
+    "Numeric prices are populated only when the official source explicitly states the ISO currency and billing interval.",
+    "Microsoft Power BI pricing page shows a currency-selector glyph and warns actual prices vary by country; displayed prices remain unstructured pending locale confirmation.",
+    "Linear and Cursor amounts use a dollar sign without an explicit ISO currency code in the captured official page text; numeric amounts remain null.",
+    "Cursor official pricing and documentation currently show different plan naming and legacy plan sets; record the discrepancy and require confirmation.",
+    "All profiles remain in_progress and no profile is verified or publicly promoted."
+  ],
+  "records": [
+    {
+      "catalogId": 64,
+      "name": "Microsoft Power BI",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Microsoft",
+          "productName": "Power BI",
+          "productUrl": "https://www.microsoft.com/en-us/power-platform/products/power-bi",
+          "officialHomepageUrl": "https://www.microsoft.com/en-us/power-platform/products/power-bi",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "unknown",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "unknown",
+          "billingUnit": "Official page displays a currency-selector symbol (¤) for Pro and Premium Per User, and explicitly warns prices vary by country and regional variant. Free account is available; Embedded and Fabric capacity pricing is variable/contact sales.",
+          "pricingPageUrl": "https://www.microsoft.com/en-us/microsoft-fabric/features/power-bi/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free account",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "Free account included in Microsoft Fabric free account; no credit card required. Power BI Desktop is also available as a free download.",
+              "evidenceRefs": [
+                "powerbi-pricing"
+              ]
+            },
+            {
+              "name": "Power BI Pro",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "Page shows ¤14.00 per user/month paid yearly; currency-selector glyph and regional disclaimer prevent ISO currency assignment.",
+              "evidenceRefs": [
+                "powerbi-pricing"
+              ]
+            },
+            {
+              "name": "Power BI Premium Per User",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "Page shows ¤24.00 per user/month paid yearly; currency-selector glyph and regional disclaimer prevent ISO currency assignment.",
+              "evidenceRefs": [
+                "powerbi-pricing"
+              ]
+            },
+            {
+              "name": "Power BI Embedded",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "Variable pricing; contact sales.",
+              "evidenceRefs": [
+                "powerbi-pricing"
+              ]
+            },
+            {
+              "name": "Fabric Capacity Reservation",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "Variable capacity pricing; annual purchase; refer to Microsoft Fabric pricing.",
+              "evidenceRefs": [
+                "powerbi-pricing"
+              ]
+            },
+            {
+              "name": "Fabric Capacity Pay-As-You-Go",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "Variable capacity pricing; dynamically scale or pause; contact sales.",
+              "evidenceRefs": [
+                "powerbi-pricing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "powerbi-pricing"
+          ],
+          "pricingNotes": "Microsoft explicitly states prices shown may not reflect actual list price due to currency, country and regional variants; actual price appears at checkout. The current captured page uses ¤14 and ¤24, not an ISO currency. A footnote separately references a $14 USD step-up add-on for existing Pro license holders; that is not the same as the headline Premium Per User price."
+        },
+        "evidence": [
+          {
+            "id": "powerbi-pricing",
+            "url": "https://www.microsoft.com/en/microsoft-fabric/features/power-bi/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Free account is included in Microsoft Fabric free account and requires no credit card",
+              "Power BI Pro headline price is shown as ¤14.00 per user/month paid yearly",
+              "Power BI Premium Per User headline price is shown as ¤24.00 per user/month paid yearly",
+              "Power BI Embedded pricing is variable and directs buyers to contact sales",
+              "Fabric capacity reservation and pay-as-you-go pricing are variable",
+              "Microsoft warns displayed prices may differ by country and regional variant and actual price is shown at checkout"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Microsoft pricing page. Currency glyph is not an ISO currency; no numeric price is structured."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Official source captured; price currency and regional checkout remain unresolved."
+        }
+      }
+    },
+    {
+      "catalogId": 65,
+      "name": "Tableau",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Salesforce",
+          "productName": "Tableau",
+          "productUrl": "https://www.tableau.com/",
+          "officialHomepageUrl": "https://www.tableau.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "subscription",
+          "freePlan": "unknown",
+          "freeTrial": "yes",
+          "currency": "USD",
+          "region": null,
+          "startingPrice": 15,
+          "billingInterval": "annually",
+          "billingUnit": "Tableau Cloud Standard starts at $15 USD/user/month billed annually; Enterprise starts at $35 USD/user/month billed annually. Cloud+ and Tableau+ Bundle are contact-sales plans. Tableau Server also publishes Standard from $15 and Enterprise from $35 USD/user/month billed annually.",
+          "pricingPageUrl": "https://www.tableau.com/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Tableau Cloud Standard",
+              "status": "available",
+              "price": 15,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "Starting at $15 USD per user/month, billed annually; deployment requires at least one Creator license.",
+              "evidenceRefs": [
+                "tableau-pricing"
+              ]
+            },
+            {
+              "name": "Tableau Cloud Enterprise",
+              "status": "available",
+              "price": 35,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "Starting at $35 USD per user/month, billed annually.",
+              "evidenceRefs": [
+                "tableau-pricing"
+              ]
+            },
+            {
+              "name": "Tableau Cloud+",
+              "status": "custom_quote",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "Contact Sales for capacity-based pricing.",
+              "evidenceRefs": [
+                "tableau-pricing"
+              ]
+            },
+            {
+              "name": "Tableau+ Bundle",
+              "status": "custom_quote",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "Contact Sales; bundle includes Tableau Cloud+ and Tableau Next.",
+              "evidenceRefs": [
+                "tableau-pricing"
+              ]
+            }
+          ],
+          "freeTrialEvidenceRefs": [
+            "tableau-pricing"
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "unknown",
+            "notes": "Official pricing page presents a Start a free trial action but does not state duration or payment-card requirements in the captured text.",
+            "evidenceRefs": [
+              "tableau-pricing"
+            ]
+          },
+          "pricingNotes": "Official page explicitly labels USD and annual billing. Currency converter and regional deployment context are available, so region is left unspecified. Pricing differs by license type (Creator, Explorer, Viewer); edition starting prices are not the per-role license prices."
+        },
+        "evidence": [
+          {
+            "id": "tableau-pricing",
+            "url": "https://www.tableau.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Tableau Cloud Standard starts at $15 USD/user/month billed annually",
+              "Tableau Cloud Enterprise starts at $35 USD/user/month billed annually",
+              "Tableau Cloud+ and Tableau+ Bundle require contacting sales",
+              "Tableau pricing page offers a free trial but does not state duration in the captured text",
+              "Every deployment requires at least one Creator license"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Tableau pricing page. Prices are edition starting prices; license-role-specific pricing and regional selection require additional review."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Official source captured; edition and license-role pricing need detailed reconciliation."
+        }
+      }
+    },
+    {
+      "catalogId": 66,
+      "name": "Linear",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Linear",
+          "productName": "Linear",
+          "productUrl": "https://linear.app/",
+          "officialHomepageUrl": "https://linear.app/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "unknown",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "annually",
+          "billingUnit": "Official pricing page shows Basic at $10 per user/month and Business at $16 per user/month, both billed yearly; the captured page does not explicitly identify the ISO currency. Enterprise is custom and annual billing only.",
+          "pricingPageUrl": "https://linear.app/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "$0; unlimited members, 2 teams and 250 issues.",
+              "evidenceRefs": [
+                "linear-pricing"
+              ]
+            },
+            {
+              "name": "Basic",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$10 per user/month, billed yearly; currency code not explicit in captured page.",
+              "evidenceRefs": [
+                "linear-pricing"
+              ]
+            },
+            {
+              "name": "Business",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$16 per user/month, billed yearly; currency code not explicit in captured page.",
+              "evidenceRefs": [
+                "linear-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing; annual billing only; contact sales.",
+              "evidenceRefs": [
+                "linear-pricing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "linear-pricing"
+          ],
+          "limits": [
+            {
+              "metric": "Teams",
+              "planName": "Free",
+              "value": 2,
+              "unit": "teams",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "linear-pricing"
+              ]
+            },
+            {
+              "metric": "Issues",
+              "planName": "Free",
+              "value": 250,
+              "unit": "issues",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "linear-pricing"
+              ]
+            },
+            {
+              "metric": "Teams",
+              "planName": "Basic",
+              "value": 5,
+              "unit": "teams",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "linear-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Official pricing page shows dollar amounts but does not explicitly identify the ISO currency. Paid numeric price fields are null until currency is confirmed. Free tier limits are explicitly shown. Enterprise uses custom annual billing."
+        },
+        "evidence": [
+          {
+            "id": "linear-pricing",
+            "url": "https://linear.app/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Free plan is $0 and includes unlimited members, 2 teams and 250 issues",
+              "Basic plan is $10 per user/month billed yearly",
+              "Business plan is $16 per user/month billed yearly",
+              "Enterprise plan is custom with annual billing only",
+              "Free plan has 10 MB file uploads and Basic/Business have unlimited file uploads"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Linear pricing page. Currency code not explicit in the captured page text; amounts remain unstructured."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Official pricing page captured; currency remains unconfirmed."
+        }
+      }
+    },
+    {
+      "catalogId": 67,
+      "name": "Cursor",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Anysphere / Cursor",
+          "productName": "Cursor",
+          "productUrl": "https://cursor.com/",
+          "officialHomepageUrl": "https://cursor.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "unknown",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "monthly",
+          "billingUnit": "Current official pricing page shows Free $0/month, Plus $8/month, Premium $30/month, Super $100/month, Ultra $200/month, Teams $30+/user/month, and Enterprise custom. Currency code is not explicit in captured pricing page.",
+          "pricingPageUrl": "https://cursor.com/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "$0/month; limited AI usage, limited agent requests and limited chat requests.",
+              "evidenceRefs": [
+                "cursor-pricing",
+                "cursor-docs"
+              ]
+            },
+            {
+              "name": "Plus",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "$8/month; base shared AI usage pool.",
+              "evidenceRefs": [
+                "cursor-pricing",
+                "cursor-docs"
+              ]
+            },
+            {
+              "name": "Premium",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "$30/month; 4x Plus usage; cloud agents, automations, code hosting and AI code reviews.",
+              "evidenceRefs": [
+                "cursor-pricing",
+                "cursor-docs"
+              ]
+            },
+            {
+              "name": "Super",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "$100/month; 15x Plus usage and priority model access at peak times.",
+              "evidenceRefs": [
+                "cursor-pricing",
+                "cursor-docs"
+              ]
+            },
+            {
+              "name": "Ultra",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "$200/month; 50x Plus usage and earliest access to new products/models.",
+              "evidenceRefs": [
+                "cursor-pricing",
+                "cursor-docs"
+              ]
+            },
+            {
+              "name": "Teams",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "$30+, $100 or $200 per seat/month depending on seat tier; pooled/shared usage details require review.",
+              "evidenceRefs": [
+                "cursor-pricing",
+                "cursor-docs"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing; contact sales.",
+              "evidenceRefs": [
+                "cursor-pricing",
+                "cursor-docs"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "cursor-pricing",
+            "cursor-docs"
+          ],
+          "pricingNotes": "Official cursor.com pricing and docs show a material plan-name discrepancy: current pricing page/docs show Free, Plus, Premium, Super, Ultra, Teams and Enterprise, while an older official help page lists Hobby, Pro, Pro+, Ultra and legacy Teams plans. The current pages also describe bundled Grok/X benefits. Confirm vendor/product identity, billing locale and migration from legacy plans before any numeric pricing is published. No currency is assigned from the bare $ sign."
+        },
+        "evidence": [
+          {
+            "id": "cursor-pricing",
+            "url": "https://cursor.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Current pricing page lists Free, Plus, Premium, Super, Ultra, Teams and Enterprise",
+              "Displayed monthly prices are $0, $8, $30, $100 and $200 for individual tiers; Teams starts at $30+/user/month and Enterprise is custom",
+              "Paid plans have usage pools; third-party model usage is billed separately"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official pricing page. Currency code is not explicit; page currently includes bundled Grok/X product features."
+          },
+          {
+            "id": "cursor-docs",
+            "url": "https://cursor.com/docs/models-and-pricing",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Current documentation describes Free, Plus, Premium, Super, Ultra, Teams and Enterprise tiers",
+              "Documentation states older Pro, Pro+, Ultra, Start and Teams Standard/Premium seats are legacy plans",
+              "Third-party model usage is not included in plan usage pools and may be billed at API list price"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official documentation confirms legacy-plan transition and current shared usage model."
+          },
+          {
+            "id": "cursor-legacy-pricing",
+            "url": "https://prod.cursor.com/help/account-and-billing/pricing",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Legacy plan documentation lists Hobby Free, Pro $20/month, Pro+ $60/month, Ultra $200/month, Teams Standard $40/user/month and Teams Premium $120/user/month"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official help documentation, but its listed plans are identified as legacy by current models-and-pricing documentation; not used to populate current plan prices."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Material plan transition and vendor identity context require independent confirmation. All numeric prices intentionally remain null."
+        }
+      }
+    }
+  ]
+}
