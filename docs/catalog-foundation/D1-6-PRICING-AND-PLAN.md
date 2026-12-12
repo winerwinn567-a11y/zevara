@@ -53,6 +53,8 @@ The pre-enrichment PR #173 baseline reported 26 available plans without numeric 
 
 The latest full-catalog live scan (2026-12-12) processed all 1,250 catalog IDs. It reached 936 homepages and 752 pricing pages, discovered 1,423 pricing-like links, and extracted 6,242 pricing signals from 668 tools. Signal counts: 1,956 text-based amount/price candidates, 1,481 billing-interval candidates, 942 usage-limit candidates, 488 custom-quote candidates, 386 free-trial candidates, 158 free-plan candidates, 712 Schema.org structured price candidates, 116 structured price-range candidates, and 3 HTML metadata price candidates. The scan recorded 307 tools with no reachable page, 191 homepage-only tools, 14 fetch-error pages, 2 non-HTML pages, and 38 external redirects that were not followed.
 
+The source scanner now probes up to four common pricing paths (`/pricing`, `/plans`, `/billing`, `/pricing-plans`) on the exact official HTTPS host when no declared or homepage-linked pricing page is reachable. These are discovery leads only; a successful response is not proof of pricing claims.
+
 The scanner also reads common product/OG and Schema.org `meta` price/currency tags. A currency is paired only when the vendor page explicitly supplies an ISO currency; price-only metadata remains currency-unknown. These matches are review candidates, not verified prices.
 
 The live scanner now also reads Schema.org JSON-LD `Offer`, `AggregateOffer` and `PriceSpecification` blocks from reachable pricing pages. These structured matches are retained as unverified candidates and never promoted automatically.
