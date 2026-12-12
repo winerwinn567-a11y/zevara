@@ -1,0 +1,761 @@
+{
+  "batchId": "pricing-2026-12-official-source-019",
+  "createdAt": "2026-12-12",
+  "scope": "Official-source pricing capture for Crazy Egg (ID 112), VWO (ID 113), Optimizely (ID 114), LaunchDarkly (ID 115), and Statsig (ID 116). All profiles remain internal review drafts.",
+  "targetMarket": "No ISO currency is inferred from bare dollar signs. Usage-based pricing, annual billing, trials, free tiers and custom quotes are captured separately.",
+  "rules": [
+    "Only official vendor pricing and documentation sources are used.",
+    "Crazy Egg publishes fixed monthly-equivalent prices billed annually, but the captured page does not explicitly identify ISO currency; keep numeric fields null.",
+    "VWO public plan tiers are demo/quote led; do not infer public prices or treat Explore for Free as a permanent free plan.",
+    "Optimizely Rollouts is free with one concurrent experiment; paid feature/web experimentation uses custom pricing and MAU/impression models.",
+    "LaunchDarkly Developer is a permanent free plan; Foundation is pay-as-you-go after free allowances; usage rates are retained as text until currency is confirmed.",
+    "Statsig Developer is a free tier; Pro is $150/month with usage-based overages; currency code is not explicit in captured page text.",
+    "All profiles remain in_progress and are not verified or publicly promoted."
+  ],
+  "records": [
+    {
+      "catalogId": 112,
+      "name": "Crazy Egg",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Crazy Egg",
+          "productName": "Crazy Egg",
+          "productUrl": "https://www.crazyegg.com/",
+          "officialHomepageUrl": "https://www.crazyegg.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "yes",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "annually",
+          "billingUnit": "All paid plans are billed annually. Starter $29/month, Plus $99/month, Pro $249/month and Enterprise $599/month; currency code not explicit in captured page text. Free plan is available.",
+          "pricingPageUrl": "https://www.crazyegg.com/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "Free plan; no credit card required; includes Web Analytics, Instant Heatmaps, Conversion Analytics and website Surveys.",
+              "evidenceRefs": [
+                "crazyegg-pricing"
+              ]
+            },
+            {
+              "name": "Starter",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$29/month billed annually; 5,000 tracked pageviews/month, 5 Heatmap Reports and 50 recordings/month.",
+              "evidenceRefs": [
+                "crazyegg-pricing"
+              ]
+            },
+            {
+              "name": "Plus",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$99/month billed annually; 150,000 tracked pageviews/month, 75 Heatmap Reports and 1,000 recordings/month.",
+              "evidenceRefs": [
+                "crazyegg-pricing"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$249/month billed annually; 500,000 tracked pageviews/month, 100 Heatmap Reports and 5,000 recordings/month.",
+              "evidenceRefs": [
+                "crazyegg-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$599/month billed annually; 1,000,000 tracked pageviews/month, 200 Heatmap Reports and 10,000 recordings/month.",
+              "evidenceRefs": [
+                "crazyegg-pricing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "crazyegg-pricing"
+          ],
+          "freeTrialEvidenceRefs": [
+            "crazyegg-pricing"
+          ],
+          "trialDetails": {
+            "durationDays": 30,
+            "creditCardRequired": "no",
+            "trialType": "full_featured",
+            "notes": "Official page offers a 30-day free trial. FAQ says Free plan requires no credit card; the trial itself may request payment details later, so trial card requirement remains unconfirmed.",
+            "evidenceRefs": [
+              "crazyegg-pricing"
+            ]
+          },
+          "limits": [
+            {
+              "metric": "Tracked pageviews",
+              "planName": "Starter",
+              "value": 5000,
+              "unit": "pageviews",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "crazyegg-pricing"
+              ]
+            },
+            {
+              "metric": "Tracked pageviews",
+              "planName": "Plus",
+              "value": 150000,
+              "unit": "pageviews",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "crazyegg-pricing"
+              ]
+            },
+            {
+              "metric": "Tracked pageviews",
+              "planName": "Pro",
+              "value": 500000,
+              "unit": "pageviews",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "crazyegg-pricing"
+              ]
+            },
+            {
+              "metric": "Tracked pageviews",
+              "planName": "Enterprise",
+              "value": 1000000,
+              "unit": "pageviews",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "crazyegg-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "All paid plans are billed annually; no overages are charged and data collection pauses at monthly limits. The Free plan is distinct from the 30-day paid-plan trial. Currency code is not explicit in captured text."
+        },
+        "evidence": [
+          {
+            "id": "crazyegg-pricing",
+            "url": "https://www.crazyegg.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Crazy Egg offers Free, Starter, Plus, Pro and Enterprise plans",
+              "Starter is displayed at $29/month, Plus $99/month, Pro $249/month and Enterprise $599/month; all billed annually",
+              "The plans include 5,000, 150,000, 500,000 and 1,000,000 tracked pageviews/month respectively",
+              "Crazy Egg offers a 30-day free trial",
+              "Free plan requires no credit card and includes Web Analytics, Instant Heatmaps, Conversion Analytics and Surveys",
+              "Paid plans do not charge overages; tracking pauses at limits"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Crazy Egg pricing page. Currency code not explicit in captured text; trial card requirement distinct from free plan signup."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Plan limits and trial captured; currency remains unconfirmed."
+        }
+      }
+    },
+    {
+      "catalogId": 113,
+      "name": "VWO",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Wingify",
+          "productName": "VWO",
+          "productUrl": "https://vwo.com/",
+          "officialHomepageUrl": "https://vwo.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "custom_quote",
+          "freePlan": "unknown",
+          "freeTrial": "unknown",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "custom",
+          "billingUnit": "Growth, Pro and Enterprise are presented with demo/quote actions; the captured official pricing page does not publish numeric plan prices. An Explore for Free action is present but does not establish a permanent free plan or trial length.",
+          "pricingPageUrl": "https://vwo.com/pricing/",
+          "checkedAt": "2026-12-12",
+          "status": "custom_quote",
+          "plans": [
+            {
+              "name": "Growth",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Schedule a demo for pricing; designed for smaller teams and includes heatmaps, session recordings, form analytics and enhanced reporting.",
+              "evidenceRefs": [
+                "vwo-pricing"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Schedule a demo for pricing; includes advanced targeting, reporting, personalisation and multivariate testing.",
+              "evidenceRefs": [
+                "vwo-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Schedule a demo for pricing; enterprise-level experimentation and support.",
+              "evidenceRefs": [
+                "vwo-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "VWO's official pricing page shows Growth, Pro and Enterprise and directs buyers to Schedule a Demo. Explore for Free is a call to action but no permanent free plan or trial duration is established in the captured source."
+        },
+        "evidence": [
+          {
+            "id": "vwo-pricing",
+            "url": "https://vwo.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "VWO pricing page compares Growth, Pro and Enterprise plans",
+              "Growth, Pro and Enterprise are offered through Schedule a Demo actions",
+              "The page includes an Explore for Free action but does not specify a free plan, free trial duration or public numeric price"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official VWO pricing page; treat as quote-led pending sales confirmation."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Plan tiers captured; free/trial status and numeric prices remain unknown."
+        }
+      }
+    },
+    {
+      "catalogId": 114,
+      "name": "Optimizely",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Optimizely",
+          "productName": "Optimizely",
+          "productUrl": "https://www.optimizely.com/",
+          "officialHomepageUrl": "https://www.optimizely.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "unknown",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "custom",
+          "billingUnit": "Optimizely Rollouts is free for all users and companies, with one concurrent experiment. Paid Feature Experimentation and Web Experimentation use custom quotes and may price by monthly active users or impressions.",
+          "pricingPageUrl": "https://www.optimizely.com/plans",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Rollouts Free",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "Free feature flagging and experimentation with one concurrent experiment.",
+              "evidenceRefs": [
+                "optimizely-plans",
+                "optimizely-feature-doc"
+              ]
+            },
+            {
+              "name": "Feature Experimentation",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom quote; paid plans remove the one concurrent experiment limit and use MAU-based or impression-based pricing.",
+              "evidenceRefs": [
+                "optimizely-plans",
+                "optimizely-feature-doc"
+              ]
+            },
+            {
+              "name": "Web Experimentation",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom quote; contact sales for client-side experimentation and personalization requirements.",
+              "evidenceRefs": [
+                "optimizely-plans"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "optimizely-feature-doc"
+          ],
+          "pricingNotes": "Optimizely's current plans page asks buyers to build a custom quote for the platform. Official feature management documentation says Rollouts is free for all users and companies with one concurrent experiment; paid feature experimentation is based on MAUs or impressions. No free-trial duration is established."
+        },
+        "evidence": [
+          {
+            "id": "optimizely-plans",
+            "url": "https://www.optimizely.com/plans",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Optimizely asks buyers to build a custom quote based on goals and requirements",
+              "Optimizely products include experimentation, CMS, agent platform, personalization, commerce and feature management",
+              "No public numeric price is shown in the captured pricing page"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Optimizely plans page; prices are custom."
+          },
+          {
+            "id": "optimizely-feature-doc",
+            "url": "https://world.optimizely.com/contentassets/a2ae2b24beb04d36b804e0f2fb08a35c/feature-management-functions-overview.pdf",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Optimizely Rollouts is free to all users and companies",
+              "Free Rollouts supports one concurrent experiment",
+              "Paid Feature Experimentation plans use a monthly active user-based model or impression-based model",
+              "Rollouts Plus provides paid access to additional collaborators, MAUs and governance features"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Optimizely documentation; legacy product description may require confirmation against current sales packaging."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Free Rollouts and paid usage models captured; current packaging and quote details need review."
+        }
+      }
+    },
+    {
+      "catalogId": 115,
+      "name": "LaunchDarkly",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "LaunchDarkly",
+          "productName": "LaunchDarkly",
+          "productUrl": "https://launchdarkly.com/",
+          "officialHomepageUrl": "https://launchdarkly.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "usage_based",
+          "freePlan": "yes",
+          "freeTrial": "yes",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "usage_based",
+          "billingUnit": "Developer is $0 forever with monthly free allowances. Foundation is pay-as-you-go after free limits and includes a 14-day trial. Enterprise is custom pricing. Usage rates are shown with dollar signs but ISO currency is not explicit in captured text.",
+          "pricingPageUrl": "https://launchdarkly.com/pricing/",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Developer",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "$0 forever; unlimited seats; monthly free allowances include 5 service connections, 1K client-side MAU, 5K AI runs, 5K session replays, 5K errors, 10M trace spans and 10M log lines.",
+              "evidenceRefs": [
+                "launchdarkly-pricing"
+              ]
+            },
+            {
+              "name": "Foundation",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "Pay-as-you-go after free monthly allowances; 14-day trial; usage rates vary by service connection, MAU, AI runs, replays, errors, trace spans and log lines.",
+              "evidenceRefs": [
+                "launchdarkly-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing; includes full platform controls and security for engineering teams.",
+              "evidenceRefs": [
+                "launchdarkly-pricing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "launchdarkly-pricing"
+          ],
+          "freeTrialEvidenceRefs": [
+            "launchdarkly-pricing"
+          ],
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "unknown",
+            "trialType": "full_featured",
+            "notes": "Official pricing page says Developer and Foundation include a 14-day trial of everything, then users choose a plan; Developer remains $0 forever.",
+            "evidenceRefs": [
+              "launchdarkly-pricing"
+            ]
+          },
+          "limits": [
+            {
+              "metric": "Service connections",
+              "planName": "Developer",
+              "value": 5,
+              "unit": "connections",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "launchdarkly-pricing"
+              ]
+            },
+            {
+              "metric": "Client-side MAU",
+              "planName": "Developer",
+              "value": 1000,
+              "unit": "MAUs",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "launchdarkly-pricing"
+              ]
+            },
+            {
+              "metric": "AI runs",
+              "planName": "Developer",
+              "value": 5000,
+              "unit": "runs",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "launchdarkly-pricing"
+              ]
+            },
+            {
+              "metric": "Session replays",
+              "planName": "Developer",
+              "value": 5000,
+              "unit": "recordings",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "launchdarkly-pricing"
+              ]
+            },
+            {
+              "metric": "Errors captured",
+              "planName": "Developer",
+              "value": 5000,
+              "unit": "errors",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "launchdarkly-pricing"
+              ]
+            },
+            {
+              "metric": "Trace spans",
+              "planName": "Developer",
+              "value": 10000000,
+              "unit": "spans",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "launchdarkly-pricing"
+              ]
+            },
+            {
+              "metric": "Log lines",
+              "planName": "Developer",
+              "value": 10000000,
+              "unit": "lines",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "launchdarkly-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Developer is a permanent $0 plan with free monthly usage allowances. Foundation is pay-as-you-go; annual billing discounts usage rates by 17%. Foundation usage rates include service connections, client-side MAU, AI runs, session replays, errors, traces and logs. Dollar signs are not assigned an ISO currency without explicit source label."
+        },
+        "evidence": [
+          {
+            "id": "launchdarkly-pricing",
+            "url": "https://launchdarkly.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Developer plan is $0 forever and requires no credit card",
+              "Developer includes 5 service connections, 1K client-side MAU, 5K AI runs, 5K session replays, 5K errors, 10M trace spans and 10M log lines per month",
+              "Foundation is pay-as-you-go after free allowances and has a 14-day trial",
+              "Foundation annual billing saves 17% on usage rates",
+              "Enterprise uses custom pricing"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official LaunchDarkly pricing page; unit prices are usage-based and current free allowances are explicit."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Developer free tier, Foundation trial and usage allowances captured; unit rates remain unstructured pending currency confirmation."
+        }
+      }
+    },
+    {
+      "catalogId": 116,
+      "name": "Statsig",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Statsig",
+          "productName": "Statsig",
+          "productUrl": "https://www.statsig.com/",
+          "officialHomepageUrl": "https://www.statsig.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "usage_based",
+          "freePlan": "yes",
+          "freeTrial": "no",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "monthly",
+          "billingUnit": "Developer Free includes 2M events/month, unlimited flag/config checks and 50,000 session replays/month. Pro is shown at $150/month with 5M events included then $0.05 per 1K additional events. Enterprise custom. Currency code not explicit in captured text.",
+          "pricingPageUrl": "https://www.statsig.com/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Developer Free",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "No credit card; 2M events/month, unlimited flag and config checks, 50,000 session replays/month and unlimited seats.",
+              "evidenceRefs": [
+                "statsig-pricing"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "$150/month; 5M events included, then $0.05 per 1K additional events; unlimited flag/config checks and 100,000 session replays/month.",
+              "evidenceRefs": [
+                "statsig-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom event- or experiment-based contracts; volume discounts and warehouse-native deployment.",
+              "evidenceRefs": [
+                "statsig-pricing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "statsig-pricing"
+          ],
+          "limits": [
+            {
+              "metric": "Events",
+              "planName": "Developer Free",
+              "value": 2000000,
+              "unit": "events",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "statsig-pricing"
+              ]
+            },
+            {
+              "metric": "Flag and config checks",
+              "planName": "Developer Free",
+              "value": "unlimited",
+              "unit": "checks",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "statsig-pricing"
+              ]
+            },
+            {
+              "metric": "Session replays",
+              "planName": "Developer Free",
+              "value": 50000,
+              "unit": "replays",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "statsig-pricing"
+              ]
+            },
+            {
+              "metric": "Events",
+              "planName": "Pro",
+              "value": 5000000,
+              "unit": "events",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "statsig-pricing"
+              ]
+            },
+            {
+              "metric": "Session replays",
+              "planName": "Pro",
+              "value": 100000,
+              "unit": "replays",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "statsig-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Statsig uses usage-based pricing for metered events and exposures. Pro includes 5M events/month and charges $0.05 per additional 1K events; Enterprise is custom. Currency code is not explicit in captured page text, so numeric prices remain null."
+        },
+        "evidence": [
+          {
+            "id": "statsig-pricing",
+            "url": "https://www.statsig.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Developer Free requires no credit card and includes 2M events/month, unlimited flag/config checks and 50,000 session replays/month",
+              "Pro is shown at $150/month with 5M events included and $0.05 per additional 1K events",
+              "Enterprise uses custom event- or experiment-based contracts and volume discounts",
+              "Statsig uses usage-based pricing for metered events and exposures"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Statsig pricing page; currency code not explicit in captured text."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Free allowances and usage model captured; numeric paid prices remain unstructured until currency is confirmed."
+        }
+      }
+    }
+  ]
+}
