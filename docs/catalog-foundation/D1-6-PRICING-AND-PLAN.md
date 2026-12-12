@@ -51,19 +51,19 @@ The pre-enrichment PR #173 baseline reported 26 available plans without numeric 
 
 ## Full-catalog live source scan baseline
 
-The first live scan has now fetched the official homepage and pricing-source candidates for all 1,250 catalog IDs. It reached 936 homepages and 749 pricing pages, discovered 1,419 pricing-like links, and extracted 5,623 text signals from 658 tools. Signal counts: 2,029 amount/price candidates, 1,542 billing-interval candidates, 983 usage-limit candidates, 506 custom-quote candidates, 398 free-trial candidates, and 165 free-plan candidates.
+The latest live scan processed all 1,250 catalog IDs and is retained on `d1-6-audit-reports` at `reports/d1-6-official-source-audit.json`. It reached 935 homepages and 749 pricing pages, discovered 1,416 pricing-like links, and extracted 5,369 pricing text signals from 658 tools: 1,942 amount candidates, 1,469 billing-interval candidates, 935 usage-limit candidates, 484 custom-quote candidates, 381 free-trial candidates, and 158 free-plan candidates. It recorded 308 tools with no reachable page, 193 homepage-only tools, 14 fetch-error pages, 2 non-HTML pages, and 38 external redirects that were not followed.
 
-The detailed 15.5 MB JSON report is retained on the `d1-6-audit-reports` branch at `reports/d1-6-official-source-audit.json`. All 5,623 signals are explicitly unverified review candidates. A reachable page or extracted amount is not sufficient evidence that the price is current, applies to the listed product/region, or represents the correct billing basis.
+The report contains 1,250 unique IDs; all page URLs are HTTPS; all 5,369 signals remain `candidate_needs_review` with `verified: false`. No extracted value is promoted to a confirmed price or term. This is a source-discovery result, not a finished pricing profile.
 
 ## Remaining work — mandatory before D1.6 can be closed
 
-1. Extend the pricing audit from the 66 pilot profiles to all 1,250 catalog IDs. Every catalog ID must receive an explicit pricing review state, even when no reliable pricing information is published.
-2. Create a gap report per catalog ID for plans, numeric/formula/custom-quote prices, currency, billing basis, free-plan status, trial terms, usage limits, regional pricing, source URL and checked date.
-3. Investigate each product from official vendor pricing/help pages. Record source URLs and dates at the claim/field level. Distinguish official pricing pages from product pages, reseller pages, search snippets and independent commentary.
+1. Generate one pricing-review packet for every catalog ID from the live scan, including tools with no reachable pricing source. Each extracted signal must retain its source URL, page context and explicit unverified state.
+2. Reconcile the per-ID packet against the pricing schema and profile drafts: plans, numeric/formula/custom-quote prices, currency, billing basis, free-plan status, trial terms, usage limits, regional pricing, source URL and checked date.
+3. Independently inspect each official vendor pricing/help page and confirm product identity, plan names, amounts, billing intervals, limits and availability. Text extraction alone is not verification.
 4. Mark unsupported facts `unknown`, `requires_confirmation` or `not_applicable`; never fill missing prices or trial terms by inference.
 5. Reconcile stale prices, promotions, annual-vs-monthly terms, per-seat/usage billing, minimum seats, taxes, currency and country-specific checkout differences.
 6. Add structured regional records only when the vendor explicitly publishes the region/currency/price. Otherwise record the region as unknown or not published.
-7. Run the audit across all 1,250 IDs, review warnings, run CI, and publish only profiles whose claims meet the evidence and freshness gates.
+7. Run the full 1,250-ID pricing auditor, resolve structural errors and warnings, and publish only profiles whose claims meet the evidence and freshness gates.
 
 ## Safety boundaries
 
@@ -87,7 +87,9 @@ The detailed 15.5 MB JSON report is retained on the `d1-6-audit-reports` branch 
 - [x] CI and Vercel Preview passed on the PR #174 merge checks.
 - [x] Added a deterministic per-catalog-ID pricing gap report generator and CI execution; it records explicit pricing review states and missing/unknown fields for all 1,250 IDs. Generated report is an ephemeral CI output, not a public data change.
 - [ ] Independently verify official pricing-page access, identity and claim-level evidence for every candidate; discover vendor-owned pricing/help sources for the remaining tools.
-- [ ] Pricing audit covers all 1,250 catalog IDs.
+- [x] Live official-source scan covers all 1,250 catalog IDs; all 5,369 extracted signals are retained as unverified candidates.
+- [ ] Per-ID pricing review packet generated and structurally validated for all 1,250 catalog IDs.
+- [ ] Pricing claims independently reviewed and verified where supported; unknowns and conflicts remain explicit.
 - [ ] Official pricing, free-plan, trial, usage-limit and regional evidence reviewed for all 1,250 tools.
 - [ ] Human review queue reconciled; unsupported values remain explicitly unknown.
 - [ ] Final CI, release and production smoke checks pass after full-catalog review.
