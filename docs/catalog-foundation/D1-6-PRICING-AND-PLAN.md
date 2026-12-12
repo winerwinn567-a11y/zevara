@@ -11,13 +11,13 @@ Represent software pricing as plan-level, time-bound, region-aware evidence. Dis
 ## Current verified scope
 
 - Main catalog contains 1,250 tool records.
-- Fifty-seven enrichment batches now contain 101 draft profiles. Batch 009 adds Xano, SignWell, Invoice Ninja and Uploadcare; all four additions remain in_progress and are not publishable. Batch 003 added Freshsales, Sanity, Draftbit and Zoho Expense; batch 004 added Metabase, Speechmatics, MarginEdge and Proton Pass; batch 005 added Pumble, Overleaf, Zulip and Pictory; batch 006 added Dropbox Sign, Klipfolio, Harvest and Balsamiq; batch 007 added Typst, Plane, Nusii and Filestack; batch 008 added Proton Drive, TidyCal, Acuity Scheduling and Thinkific. All twenty-eight additions across batches 003–009 remain in_progress and are not publishable.
+- Fifty-eight enrichment batches now contain 103 draft profiles. Batch 010 adds Trello (ID 75) and BambooHR (ID 76); both remain in_progress and are not publishable. Batch 009 adds Xano, SignWell, Invoice Ninja and Uploadcare; all four additions remain in_progress and are not publishable. Batch 003 added Freshsales, Sanity, Draftbit and Zoho Expense; batch 004 added Metabase, Speechmatics, MarginEdge and Proton Pass; batch 005 added Pumble, Overleaf, Zulip and Pictory; batch 006 added Dropbox Sign, Klipfolio, Harvest and Balsamiq; batch 007 added Typst, Plane, Nusii and Filestack; batch 008 added Proton Drive, TidyCal, Acuity Scheduling and Thinkific. All twenty-eight additions across batches 003–009 remain in_progress and are not publishable.
 - The pricing model and read-only pricing auditor are implemented in PR #173.
 - PR #174 added a first source-backed enrichment pass to selected profiles and structured price options, pricing formulas and usage limits.
-- The current automated pricing test asserts 101 profiles and 386 plan records: 336 available and 50 custom-quote plans.
-- The same test asserts 82 available plans without a numeric current price or explicit formula, 16 formula-priced plans, 45 price options, 169 structured limit records, and 1 regional pricing record.
+- The current automated pricing test asserts 103 profiles and 393 plan records: 343 available and 50 custom-quote plans.
+- The same test asserts 83 available plans without a numeric current price or explicit formula, 16 formula-priced plans, 45 price options, 174 structured limit records, and 1 regional pricing record.
 - The global source-discovery CI run covers all 1,250 catalog IDs: 1,250 catalog records have HTTPS homepage URL candidates, 46 have same-domain pricing URL candidates, 1,204 have no catalog pricing URL candidate, and 101 draft profiles have primary evidence references (not necessarily pricing-page evidence).
-- The full pricing-gap CI report assigns every ID a disposition: 1,149 `needs_source_discovery`, 57 `in_progress_needs_independent_review`, and 44 `requires_confirmation`. The twelve new draft profiles across batches 003–005 add pricing-model values, eight free-plan claims, six free-trial claims, three explicit starting prices, twelve plan sets, twelve official pricing-page evidence references, six trial-detail records, and 45 structured limit records. These are draft-presence counts, not independent verification or publishability. These are draft-presence counts, not independent verification or publishability.
+- The full pricing-gap CI report assigns every ID a disposition; latest live audit queue shows 1,147 without a draft profile, 103 with a draft profile, and the remaining status distribution in the generated queue. The twelve new draft profiles across batches 003–005 add pricing-model values, eight free-plan claims, six free-trial claims, three explicit starting prices, twelve plan sets, twelve official pricing-page evidence references, six trial-detail records, and 45 structured limit records. These are draft-presence counts, not independent verification or publishability. These are draft-presence counts, not independent verification or publishability.
 - The audit test asserts zero structural errors for the 101 draft profiles. This does not mean all pricing claims were independently verified or that all warnings/review work are resolved.
 
 ## Important correction to earlier baseline notes
@@ -51,9 +51,9 @@ The pre-enrichment PR #173 baseline reported 26 available plans without numeric 
 
 ## Full-catalog live source scan baseline
 
-The latest full-catalog live scan fetched official homepage and pricing-source candidates for all 1,250 catalog IDs. It reached 935 homepages and 749 pricing pages, discovered 1,416 pricing-like links, and extracted 5,369 text signals from 658 tools. Signal counts: 1,942 amount/price candidates, 1,469 billing-interval candidates, 935 usage-limit candidates, 484 custom-quote candidates, 381 free-trial candidates, and 158 free-plan candidates.
+The latest full-catalog live scan (commit `315b52c` plus successful persistence fix) fetched official homepage and pricing-source candidates for all 1,250 catalog IDs. It reached 934 homepages and 752 pricing pages, discovered 1,424 pricing-like links, and extracted 5,382 text signals from 660 tools. Signal counts: 1,944 amount/price candidates, 1,474 billing-interval candidates, 941 usage-limit candidates, 484 custom-quote candidates, 384 free-trial candidates, and 155 free-plan candidates.
 
-The detailed 15.5 MB JSON report is retained on the `d1-6-audit-reports` branch at `reports/d1-6-official-source-audit.json`; the per-tool evidence review queue is retained alongside it. All 5,369 signals are explicitly unverified review candidates. A reachable page or extracted amount is not sufficient evidence that the price is current, applies to the listed product/region, or represents the correct billing basis.
+The detailed 15.5 MB JSON report is retained on the `d1-6-audit-reports` branch at `reports/d1-6-official-source-audit.json`; the per-tool evidence review queue is retained alongside it. All 5,382 signals are explicitly unverified review candidates. A reachable page or extracted amount is not sufficient evidence that the price is current, applies to the listed product/region, or represents the correct billing basis.
 
 ## Remaining work — mandatory before D1.6 can be closed
 
@@ -70,13 +70,13 @@ The detailed 15.5 MB JSON report is retained on the `d1-6-audit-reports` branch 
 - Rp0 implementation: no paid API, subscription, database upgrade or external service is authorized by this stage.
 - Do not write to Supabase, alter live catalog records, or promote profiles to verified without explicit approval and evidence.
 - Do not mutate homepage, chatbot, newsletter or production UX as part of D1.6.
-- The 66 enrichment profiles remain review artifacts; they do not replace public catalog records.
+- The 103 enrichment profiles remain review artifacts; they do not replace public catalog records.
 - Keep unknown facts visible in internal reports; do not disguise missing evidence as a successful audit.
 
 ## Latest batch 009 validation checkpoint — 2026-12-12
 
 - Batch 009 adds Xano, SignWell, Invoice Ninja and Uploadcare; all four remain `in_progress`.
-- Catalog coverage is 101/1,250 (8.08%); 1,149 IDs still lack a product-specific draft profile.
+- Catalog coverage is 103/1,250 (8.24%); 1,147 IDs still lack a product-specific draft profile.
 - CI initially exposed stale hard-coded 97-profile assertions in the schema validator, pricing queue and audit tests. Those expectations have been updated to 101; the operational queue remains 50 slices of 25 catalog IDs.
 - Re-run CI on the latest branch head before calling the batch validated. Vercel Preview is not a release gate for this data-only change; no deployment is requested.
 
@@ -100,3 +100,12 @@ The detailed 15.5 MB JSON report is retained on the `d1-6-audit-reports` branch 
 - [ ] Final CI, release and production smoke checks pass after full-catalog review.
 
 D1.6 remains IN PROGRESS until every catalog ID has an evidence-backed pricing disposition and the full-catalog audit passes. Passing a structural test for 85 draft profiles is not completion of the 1,250-tool scope.
+
+
+## Batch 010 validation checkpoint — 2026-12-13
+
+- Added Trello (catalog ID 75) and BambooHR (catalog ID 76) from official vendor pricing/help pages. Both remain `in_progress`; neither is marked verified.
+- Trello records the Free, Standard, Premium and Enterprise tiers, US-dollar annual/monthly pricing, a 14-day Premium Workspace trial, and selected official free-plan limits.
+- BambooHR records Core, Pro and Elite. Core numeric price is intentionally null because the official pricing card displays $10 USD* while its FAQ states $10.25 USD per employee/month; this conflict requires confirmation. Pro and Elite are recorded from the FAQ at $17.50 and $25 USD per employee/month.
+- Profile inventory is now 103/1,250 (8.24%); 1,147 catalog IDs remain without a draft profile. Automated test expectations were updated for 103 profiles, 393 plans, 343 available plans, 83 available plans without a numeric price, and 174 structured limits.
+- The latest full-catalog live audit and report persistence both passed in GitHub Actions run `49000731093`; this confirms the scan pipeline, not claim-level verification for all vendors.
