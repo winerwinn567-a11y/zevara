@@ -11,11 +11,11 @@ Represent software pricing as plan-level, time-bound, region-aware evidence. Dis
 ## Current verified scope
 
 - Main catalog contains 1,250 tool records.
-- The enrichment batch inventory now contains 185 unique draft profiles (14.8% of the 1,250-tool catalog). All remain internal review artifacts unless explicitly marked otherwise. Batch 010 adds Trello (ID 75) and BambooHR (ID 76); both remain in_progress and are not publishable. Batch 009 adds Xano, SignWell, Invoice Ninja and Uploadcare; all four additions remain in_progress and are not publishable. Batch 003 added Freshsales, Sanity, Draftbit and Zoho Expense; batch 004 added Metabase, Speechmatics, MarginEdge and Proton Pass; batch 005 added Pumble, Overleaf, Zulip and Pictory; batch 006 added Dropbox Sign, Klipfolio, Harvest and Balsamiq; batch 007 added Typst, Plane, Nusii and Filestack; batch 008 added Proton Drive, TidyCal, Acuity Scheduling and Thinkific. All twenty-eight additions across batches 003–009 remain in_progress and are not publishable.
+- The enrichment batch inventory now contains 190 unique draft profiles (15.2% of the 1,250-tool catalog). All remain internal review artifacts unless explicitly marked otherwise. Batch 010 adds Trello (ID 75) and BambooHR (ID 76); both remain in_progress and are not publishable. Batch 009 adds Xano, SignWell, Invoice Ninja and Uploadcare; all four additions remain in_progress and are not publishable. Batch 003 added Freshsales, Sanity, Draftbit and Zoho Expense; batch 004 added Metabase, Speechmatics, MarginEdge and Proton Pass; batch 005 added Pumble, Overleaf, Zulip and Pictory; batch 006 added Dropbox Sign, Klipfolio, Harvest and Balsamiq; batch 007 added Typst, Plane, Nusii and Filestack; batch 008 added Proton Drive, TidyCal, Acuity Scheduling and Thinkific. All twenty-eight additions across batches 003–009 remain in_progress and are not publishable.
 - The pricing model and read-only pricing auditor are implemented in PR #173.
 - PR #174 added a first source-backed enrichment pass to selected profiles and structured price options, pricing formulas and usage limits.
-- The current automated pricing test asserts 185 profiles and 715 plan records: 573 available, 138 custom-quote and 4 unknown-status plans.
-- The same test asserts 268 available plans without a numeric current price or explicit formula, 16 formula-priced plans, 41 price options, 428 structured limit records, and 1 regional pricing record.
+- The current automated pricing test asserts 190 profiles and 733 plan records: 589 available, 140 custom-quote and 4 unknown-status plans.
+- The same test asserts 277 available plans without a numeric current price or explicit formula, 16 formula-priced plans, 45 price options, 435 structured limit records, and 1 regional pricing record.
 - The global source-discovery CI run covers all 1,250 catalog IDs: 1,250 catalog records have HTTPS homepage URL candidates, 46 have same-domain pricing URL candidates, 1,204 have no catalog pricing URL candidate, and 101 draft profiles have primary evidence references (not necessarily pricing-page evidence).
 - The full pricing-gap CI report assigns every ID a disposition; latest live audit queue before batch 026 showed 1,080 without a draft profile, 170 with a draft profile, and the remaining status distribution in the generated queue. The twelve new draft profiles across batches 003–005 add pricing-model values, eight free-plan claims, six free-trial claims, three explicit starting prices, twelve plan sets, twelve official pricing-page evidence references, six trial-detail records, and 45 structured limit records. These are draft-presence counts, not independent verification or publishability. These are draft-presence counts, not independent verification or publishability.
 - The audit test asserts zero structural errors for all 180 draft profiles. This does not mean all pricing claims were independently verified or that all warnings/review work are resolved.
@@ -51,9 +51,9 @@ The pre-enrichment PR #173 baseline reported 26 available plans without numeric 
 
 ## Full-catalog live source scan baseline
 
-The latest full-catalog live scan (commit `315b52c` plus successful persistence fix) fetched official homepage and pricing-source candidates for all 1,250 catalog IDs. It reached 933 homepages and 758 pricing pages, discovered 1,415 pricing-like links, and extracted 5,431 text signals from 668 tools. Signal counts: 1,978 amount/price candidates, 1,481 billing-interval candidates, 954 usage-limit candidates, 484 custom-quote candidates, 379 free-trial candidates, and 155 free-plan candidates.
+The latest full-catalog live scan (commit `315b52c` plus successful persistence fix) fetched official homepage and pricing-source candidates for all 1,250 catalog IDs. It reached 936 homepages and 761 pricing pages, discovered 1,420 pricing-like links, and extracted 5,474 text signals from 672 tools. Signal counts: 1,997 amount/price candidates, 1,496 billing-interval candidates, 960 usage-limit candidates, 485 custom-quote candidates, 381 free-trial candidates, and 155 free-plan candidates.
 
-The detailed 15.5 MB JSON report is retained on the `d1-6-audit-reports` branch at `reports/d1-6-official-source-audit.json`; the per-tool evidence review queue is retained alongside it. All 5,431 signals are explicitly unverified review candidates. A reachable page or extracted amount is not sufficient evidence that the price is current, applies to the listed product/region, or represents the correct billing basis.
+The detailed 15.5 MB JSON report is retained on the `d1-6-audit-reports` branch at `reports/d1-6-official-source-audit.json`; the per-tool evidence review queue is retained alongside it. All 5,474 signals are explicitly unverified review candidates. A reachable page or extracted amount is not sufficient evidence that the price is current, applies to the listed product/region, or represents the correct billing basis.
 
 ## Remaining work — mandatory before D1.6 can be closed
 
@@ -249,7 +249,7 @@ D1.6 remains IN PROGRESS until every catalog ID has an evidence-backed pricing d
 ## Latest full-catalog audit refresh — 2026-12-13
 
 - Full scan and report persistence passed in GitHub Actions run `49018589006`. All 1,250 catalog records were scanned; 933 homepages and 758 pricing pages were reachable. The scan found 1,415 pricing-like links and 5,431 unverified signals across 668 vendors.
-- Updated review queue: 180 profiles, 1,070 unprofiled catalog items, 590 vendor records with candidate signals needing review, 84 reachable pricing pages with no extracted signals, 179 homepage-only records needing a pricing source, 280 records with no reachable source, and 117 records requiring source/claim confirmation.
+- Updated review queue: 185 profiles, 1,065 unprofiled catalog items, 591 vendor records with candidate signals needing review, 83 reachable pricing pages with no extracted signals, 181 homepage-only records needing a pricing source, 273 records with no reachable source, and 122 records requiring source/claim confirmation.
 - The source scan is a discovery/accessibility pass only. It does not verify any of the 5,431 pricing claims or promote a profile.
 - Catalog foundation tests, BENITEZH regression tests, and retained-site regression tests all passed on commit `8b041d1`; the audit and dedicated report-branch persistence also passed on commit `eec8975`.
 
@@ -260,5 +260,14 @@ D1.6 remains IN PROGRESS until every catalog ID has an evidence-backed pricing d
 - Sentry is recorded as usage-based with a 14-day Business trial and automatic transition to free; Help Scout's free plan and trial CTA are distinguished; Framer's yearly billing selector and limits are captured; IFTTT uses the classic ifttt.com plans page rather than the separate ifttt.ai pricing product; SE Ranking's 14-day no-card trial is documented.
 - Currency codes remain null for dollar-symbol pricing where the official source does not explicitly state ISO currency. Prices remain source text and are not published as numeric amounts.
 - Current structural baseline is 185 unique draft profiles and 715 plan records: 573 available, 138 custom quote, and 4 unknown-status. There are 268 available plans without numeric prices, 16 formula-priced plans, 41 price options, 428 structured limits, and 1 regional pricing record.
-- Catalog coverage is 185/1,250 (14.8%); 1,065 catalog IDs remain without a product-specific draft profile. No profile is marked verified.
-- Catalog foundation, BENITEZH regression, and retained-site regression workflows passed on commit `cbd8ed7`. A new full-catalog source audit and review-queue persistence are triggered by this checkpoint commit; the previous saved queue predates batch 028 and must not be presented as current.
+- Catalog coverage at the batch 028 checkpoint was 185/1,250 (14.8%); 1,065 catalog IDs remained without a product-specific draft profile at that point. No profile is marked verified.
+- Catalog foundation, BENITEZH regression, and retained-site regression workflows passed on commit `cbd8ed7`. A refreshed full-catalog source audit and review-queue persistence are triggered by the batch 029 checkpoint commit; the current saved queue predates batch 029 and must not be presented as current.
+
+
+## Batch 029 validation checkpoint — 2026-12-13
+
+- Added official-source draft profiles for Otter (ID 176), Fireflies.ai (ID 177), Fathom (ID 178), Genesys Cloud CX (ID 179), and Five9 (ID 180). All five remain `in_progress`.
+- Otter and Genesys have explicitly labeled USD pricing and structured numeric plan amounts; Fireflies and Fathom keep dollar-denominated prices as source text because the ISO currency code is not explicit; Five9 remains quote-only because its official pricing page does not publish a numeric list price.
+- The current structural baseline is 190 unique profiles and 733 plans: 589 available, 140 custom quote, and 4 unknown-status. There are 277 available plans without numeric prices, 16 formula-priced plans, 45 price options, 435 structured limits, and 1 regional pricing record.
+- Catalog coverage is 190/1,250 (15.2%); 1,060 catalog IDs still lack a product-specific draft profile. No profile is marked verified.
+- Catalog foundation, BENITEZH regression, and retained-site regression workflows passed on commit `01b83e2`. A fresh full-catalog audit and queue persistence are triggered by this checkpoint commit.
