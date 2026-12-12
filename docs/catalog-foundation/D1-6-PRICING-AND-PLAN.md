@@ -51,27 +51,26 @@ The pre-enrichment PR #173 baseline reported 26 available plans without numeric 
 
 ## Full-catalog live source scan baseline
 
-The latest full-catalog live scan (2026-12-12) processed all 1,250 catalog IDs. It reached 938 homepages and 751 pricing pages, discovered 1,423 pricing-like links, and extracted 5,626 text signals from 659 tools. Signal counts: 2,031 amount/price candidates, 1,540 billing-interval candidates, 986 usage-limit candidates, 506 custom-quote candidates, 399 free-trial candidates, and 164 free-plan candidates. The scan recorded 305 tools with no reachable page, 194 homepage-only tools, 12 fetch-error pages, 2 non-HTML pages, and 38 external redirects that were not followed.
+The latest full-catalog live scan (2026-12-12) processed all 1,250 catalog IDs. It reached 937 homepages and 750 pricing pages, discovered 1,423 pricing-like links, and extracted 5,404 text signals from 657 tools. Signal counts: 1,951 amount/price candidates, 1,480 billing-interval candidates, 942 usage-limit candidates, 487 custom-quote candidates, 387 free-trial candidates, and 157 free-plan candidates. The scan recorded 306 tools with no reachable page, 194 homepage-only tools, 14 fetch-error pages, 2 non-HTML pages, and 38 external redirects that were not followed.
 
-The detailed live report and per-tool evidence review queue are retained on the `d1-6-audit-reports` branch at `reports/d1-6-official-source-audit.json` and `reports/d1-6-pricing-evidence-review-queue.json`. The queue covers 1,250 unique IDs: 97 have draft profiles and 1,153 do not; 627 are in candidate-signal review, 88 have a reachable pricing page but no extracted signal, 187 have only a reachable homepage, 304 have no reachable source, and 44 have an existing pricing conflict requiring confirmation. It retains 1,033 candidate evidence pages and 5,369 extracted claim candidates. All candidates remain unverified. A reachable page or extracted amount is not sufficient evidence that the price is current, applies to the listed product/region, or represents the correct billing basis.
+The detailed live report, per-tool evidence review queue and per-tool pricing gap report are retained on the `d1-6-audit-reports` branch at `reports/d1-6-official-source-audit.json`, `reports/d1-6-pricing-evidence-review-queue.json`, and `reports/catalog-pricing-gap-report.json`. The queue covers 1,250 unique IDs: 93 have draft profiles and 1,157 do not; 629 are in candidate-signal review, 90 have a reachable pricing page but no extracted signal, 188 have only a reachable homepage, 302 have no reachable source, and 41 have an existing pricing conflict requiring confirmation. It retains 1,040 candidate evidence pages and 5,404 extracted claim candidates. The pricing gap report gives every ID a disposition: 1,157 `needs_source_discovery`, 52 `in_progress_needs_independent_review`, and 41 `requires_confirmation`. All extracted candidates remain unverified. A reachable page or extracted amount is not sufficient evidence that the price is current, applies to the listed product/region, or represents the correct billing basis.
 
 ## Remaining work — mandatory before D1.6 can be closed
 
-1. Complete the plan-level gap report for every catalog ID: plans, numeric/formula/custom-quote pricing, currency, billing basis, free-plan status, trial terms, usage limits, regional pricing, source URL and checked date.
-2. Independently inspect the 1,033 candidate evidence pages and all 5,369 extracted signals; confirm product identity, current plan names, amounts, billing intervals, free/trial terms, limits and availability from vendor-owned pages.
-3. Resolve the 627 candidate-signal review packets and 44 `requires_confirmation` records. Do not treat a text match as a verified claim.
-4. Discover and verify vendor-owned pricing/help sources for the 187 homepage-only tools and 304 tools with no reachable source; distinguish genuine 404/retired products from temporary blocks and network failures.
-5. Mark unsupported facts `unknown`, `requires_confirmation` or `not_applicable`; never fill missing prices or trial terms by inference.
-6. Reconcile stale prices, promotions, annual-vs-monthly terms, per-seat/usage billing, minimum seats, taxes, currency and country-specific checkout differences.
-7. Add structured regional records only when the vendor explicitly publishes the region/currency/price. Otherwise record the region as unknown or not published.
-8. Run the full pricing auditor, resolve structural errors and warnings, and publish only profiles whose claims meet the evidence and freshness gates.
+1. Independently inspect the 1,040 candidate evidence pages and all 5,404 extracted signals; confirm product identity, current plan names, amounts, billing intervals, free/trial terms, limits and availability from vendor-owned pages.
+2. Resolve the 629 candidate-signal review packets and 41 `requires_confirmation` records. Do not treat a text match as a verified claim.
+3. Discover and verify vendor-owned pricing/help sources for the 188 homepage-only tools and 302 tools with no reachable source; distinguish genuine 404/retired products from temporary blocks and network failures.
+4. Mark unsupported facts `unknown`, `requires_confirmation` or `not_applicable`; never fill missing prices or trial terms by inference.
+5. Reconcile stale prices, promotions, annual-vs-monthly terms, per-seat/usage billing, minimum seats, taxes, currency and country-specific checkout differences.
+6. Add structured regional records only when the vendor explicitly publishes the region/currency/price. Otherwise record the region as unknown or not published.
+7. Run the full pricing auditor, resolve structural errors and warnings, and publish only profiles whose claims meet the evidence and freshness gates.
 
 ## Safety boundaries
 
 - Rp0 implementation: no paid API, subscription, database upgrade or external service is authorized by this stage.
 - Do not write to Supabase, alter live catalog records, or promote profiles to verified without explicit approval and evidence.
 - Do not mutate homepage, chatbot, newsletter or production UX as part of D1.6.
-- The 66 enrichment profiles remain review artifacts; they do not replace public catalog records.
+- The 93 enrichment profiles remain review artifacts; they do not replace public catalog records.
 - Keep unknown facts visible in internal reports; do not disguise missing evidence as a successful audit.
 
 ## Acceptance
@@ -91,9 +90,10 @@ The detailed live report and per-tool evidence review queue are retained on the 
 - [x] Live official-source audit covers all 1,250 catalog IDs and retains per-tool page outcomes.
 - [x] Per-tool pricing evidence review queue covers all 1,250 unique catalog IDs, including explicit no-source and homepage-only states.
 - [x] Extracted candidate claims retain page URL/context and remain explicitly unverified; no numeric price is promoted automatically.
-- [ ] Plan-level pricing gap fields (plans, limits, regional prices, billing details and checked dates) are reconciled for all 1,250 IDs.
+- [x] Full-catalog pricing gap report covers all 1,250 IDs and records explicit draft/unknown states for pricing model, free plan/trial, starting price, currency, billing interval, plans, evidence, limits, regional pricing and checked date; retained as `reports/catalog-pricing-gap-report.json` on `d1-6-audit-reports`.
+- [ ] Plan-level pricing values and evidence are independently reconciled for all 1,250 IDs.
 - [ ] Official pricing, free-plan, trial, usage-limit and regional evidence reviewed for all 1,250 tools.
 - [ ] Human review queue reconciled; unsupported values remain explicitly unknown.
 - [ ] Final CI, release and production smoke checks pass after full-catalog review.
 
-D1.6 remains IN PROGRESS until all 1,250 catalog IDs have a completed pricing disposition, every supported claim is independently evidenced and checked, conflicts and stale data are resolved, unknowns are explicit, and the full-catalog pricing auditor passes. The 97 draft profiles and 5,369 candidate signals are review inputs, not verified or publishable pricing profiles.
+D1.6 remains IN PROGRESS until all 1,250 catalog IDs have a completed pricing disposition, every supported claim is independently evidenced and checked, conflicts and stale data are resolved, unknowns are explicit, and the full-catalog pricing auditor passes. The 93 draft profiles and 5,404 candidate signals are review inputs, not verified or publishable pricing profiles.
