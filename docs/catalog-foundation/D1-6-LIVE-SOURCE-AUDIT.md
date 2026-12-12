@@ -135,3 +135,8 @@ All 5,369 signals remain `candidate_needs_review` with `verified: false`. These 
 ## Batch 020 live source audit trigger
 
 - Trigger a fresh full-catalog scan after adding GrowthBook, Flagsmith, Clerk, Auth0 and Okta draft profiles. The generated audit/report/queue remain unverified internal review data.
+
+
+## Batch 021 live source audit trigger
+
+- Trigger a fresh full-catalog scan after adding WorkOS, Supabase, Neon, MongoDB Atlas and Redis Cloud draft profiles. Audit/report/queue artifacts remain unverified internal review data.
