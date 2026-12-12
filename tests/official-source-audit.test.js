@@ -107,3 +107,33 @@ test("extracts pricing-page signals as review candidates, never verified facts",
   assert.equal(signals.some(item => item.type === "custom_quote"), true);
   assert.equal(signals.every(item => item.verified === false && item.reviewState === "candidate_needs_review"), true);
 });
+
+test("extracts JSON-LD offer prices as unverified structured evidence candidates", () => {
+  const { extractStructuredPricingSignals } = require("../features/official-source-audit.js");
+  const html = `<script type="application/ld+json">{
+    "@context":"https://schema.org",
+    "@type":"Product",
+    "name":"Acme Cloud",
+    "offers":[
+      {"@type":"Offer","name":"Pro","price":"19.00","priceCurrency":"USD","priceValidUntil":"2027-01-01","availability":"https://schema.org/InStock"},
+      {"@type":"Offer","name":"Team","price":49,"priceCurrency":"EUR"}
+    ]
+  }</script>`;
+  const signals = extractStructuredPricingSignals(html);
+  assert.equal(signals.length, 2);
+  assert.equal(signals[0].type, "structured_price");
+  assert.match(signals[0].match, /19\.00 USD/);
+  assert.match(signals[0].context, /Pro/);
+  assert.equal(signals[0].verified, false);
+  assert.equal(signals[0].reviewState, "candidate_needs_review");
+  assert.equal(signals[1].match, "49 EUR");
+});
+
+test("ignores malformed JSON-LD and non-offer structured data", () => {
+  const { extractStructuredPricingSignals } = require("../features/official-source-audit.js");
+  const html = `
+    <script type="application/ld+json">{bad json</script>
+    <script type="application/ld+json">{"@type":"Organization","name":"Acme","price":"999"}</script>
+  `;
+  assert.deepEqual(extractStructuredPricingSignals(html), []);
+});
