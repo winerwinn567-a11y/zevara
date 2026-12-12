@@ -1,0 +1,650 @@
+{
+  "batchId": "pricing-2026-12-official-source-016",
+  "createdAt": "2026-12-12",
+  "scope": "Official-source pricing capture for HiBob (ID 97), Greenhouse (ID 98), FreshBooks (ID 99), Ramp (ID 100), and Metabase (ID 101). All profiles remain draft-only.",
+  "targetMarket": "Only explicit USD prices are structured. Quote-based and currency-ambiguous plans remain unpriced; promotional FreshBooks pricing is distinguished from its stated regular USD price.",
+  "rules": [
+    "Only official vendor pricing and help pages are used.",
+    "Do not assign a currency to a bare dollar symbol unless the source explicitly identifies USD.",
+    "HiBob and Greenhouse are quote-based; do not infer numeric prices.",
+    "FreshBooks' promotional prices are temporary; capture regular USD list prices separately and document the limited-time promotion.",
+    "Ramp's Free, Plus and Enterprise tiers do not expose a complete numeric price in the captured official page; Plus remains unknown, not assumed free.",
+    "Metabase has a free Open Source edition and paid hosted plans; user fees and trial terms are separate from base hosting fees.",
+    "All profiles remain in_progress and are not verified or publicly promoted."
+  ],
+  "records": [
+    {
+      "catalogId": 97,
+      "name": "HiBob",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "HiBob",
+          "productName": "Bob",
+          "productUrl": "https://www.hibob.com/",
+          "officialHomepageUrl": "https://www.hibob.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "custom_quote",
+          "freePlan": "unknown",
+          "freeTrial": "unknown",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "custom",
+          "billingUnit": "Custom per-employee pricing based on company size, selected modules and implementation/support services; contact sales for a tailored quote.",
+          "pricingPageUrl": "https://www.hibob.com/pricing-plans/",
+          "checkedAt": "2026-12-12",
+          "status": "custom_quote",
+          "plans": [
+            {
+              "name": "Bob Core HR platform",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom per-employee pricing; every subscription includes Core HR, with additional products/modules priced according to requirements.",
+              "evidenceRefs": [
+                "hibob-pricing",
+                "hibob-faq"
+              ]
+            }
+          ],
+          "pricingNotes": "HiBob confirms pricing is customized by company size, employee count and selected modules. No public numeric price or standard free trial is stated in the captured official pricing pages."
+        },
+        "evidence": [
+          {
+            "id": "hibob-pricing",
+            "url": "https://www.hibob.com/pricing-plans/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "HiBob offers Core HR with optional additional products and modules",
+              "Pricing is customized to the organization's needs",
+              "Pricing requests lead to a tailored quote"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official HiBob pricing page."
+          },
+          {
+            "id": "hibob-faq",
+            "url": "https://www.hibob.com/faq/",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "HiBob pricing is customized based on organization size, modules and services",
+              "Pricing is generally calculated per employee",
+              "Every subscription includes Core HR and optional modules can be added"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official HiBob FAQ; no public list price stated."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Pricing is custom quote only; exact pricing and trial status remain unknown."
+        }
+      }
+    },
+    {
+      "catalogId": 98,
+      "name": "Greenhouse",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Greenhouse",
+          "productName": "Greenhouse",
+          "productUrl": "https://www.greenhouse.com/",
+          "officialHomepageUrl": "https://www.greenhouse.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "custom_quote",
+          "freePlan": "unknown",
+          "freeTrial": "demo_only",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "custom",
+          "billingUnit": "Core, Plus and Pro plans are presented with demo/contact-sales actions; no public numeric pricing is shown in the captured official pricing page.",
+          "pricingPageUrl": "https://www.greenhouse.com/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "custom_quote",
+          "plans": [
+            {
+              "name": "Core",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Contact sales for a demo and quote.",
+              "evidenceRefs": [
+                "greenhouse-pricing"
+              ]
+            },
+            {
+              "name": "Plus",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Contact sales for a demo and quote.",
+              "evidenceRefs": [
+                "greenhouse-pricing"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Contact sales for a demo and quote.",
+              "evidenceRefs": [
+                "greenhouse-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Greenhouse's official pricing page lists Core, Plus and Pro with demo actions but does not publish numeric pricing. A demo is not a free trial."
+        },
+        "evidence": [
+          {
+            "id": "greenhouse-pricing",
+            "url": "https://www.greenhouse.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Greenhouse lists Core, Plus and Pro plans",
+              "The official pricing page directs buyers to Get a demo for each plan",
+              "No public numeric plan price is shown in the captured pricing page"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Greenhouse pricing page; treat as quote-based, not a public free trial."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Pricing is custom quote/demo only; no public price or trial duration stated."
+        }
+      }
+    },
+    {
+      "catalogId": 99,
+      "name": "FreshBooks",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "FreshBooks",
+          "productName": "FreshBooks",
+          "productUrl": "https://www.freshbooks.com/",
+          "officialHomepageUrl": "https://www.freshbooks.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "subscription",
+          "freePlan": "unknown",
+          "freeTrial": "yes",
+          "currency": "USD",
+          "region": "United States",
+          "startingPrice": 23,
+          "billingInterval": "monthly",
+          "billingUnit": "Regular USD list prices: Lite $23/month, Plus $43/month, Premium $70/month. Select is quote-based. The current pricing page also advertises 80% off for 3 months, so promotional amounts are separate from list prices.",
+          "pricingPageUrl": "https://www.freshbooks.com/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Lite",
+              "status": "available",
+              "price": 23,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Regular list price $23 USD/month; current page promotion displays $4.60 USD/month for the first 3 months.",
+              "evidenceRefs": [
+                "freshbooks-pricing",
+                "freshbooks-price-change"
+              ]
+            },
+            {
+              "name": "Plus",
+              "status": "available",
+              "price": 43,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Regular list price $43 USD/month; current page promotion displays $8.60 USD/month for the first 3 months.",
+              "evidenceRefs": [
+                "freshbooks-pricing",
+                "freshbooks-price-change"
+              ]
+            },
+            {
+              "name": "Premium",
+              "status": "available",
+              "price": 70,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Regular list price $70 USD/month; current page promotion displays $14.00 USD/month for the first 3 months.",
+              "evidenceRefs": [
+                "freshbooks-pricing",
+                "freshbooks-price-change"
+              ]
+            },
+            {
+              "name": "Select",
+              "status": "custom_quote",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "Contact a consultant for a custom quote; includes dedicated support and additional service options.",
+              "evidenceRefs": [
+                "freshbooks-pricing"
+              ]
+            }
+          ],
+          "freeTrialEvidenceRefs": [
+            "freshbooks-pricing"
+          ],
+          "trialDetails": {
+            "durationDays": 30,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "Official pricing page offers Try It Free and states a 30-day money-back guarantee; trial length/card requirement are not independently established by the captured text, so duration is recorded as null in the review notes.",
+            "evidenceRefs": [
+              "freshbooks-pricing"
+            ]
+          },
+          "limits": [
+            {
+              "metric": "Billable clients",
+              "planName": "Lite",
+              "value": 5,
+              "unit": "clients",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "freshbooks-pricing"
+              ]
+            },
+            {
+              "metric": "Billable clients",
+              "planName": "Plus",
+              "value": 50,
+              "unit": "clients",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "freshbooks-pricing"
+              ]
+            },
+            {
+              "metric": "Billable clients",
+              "planName": "Premium",
+              "value": "unlimited",
+              "unit": "clients",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "freshbooks-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Regular USD list prices are explicitly stated in the official 2026 price-change FAQ. Current pricing page promotion is 80% off for 3 months; promotional values must not replace regular list price. FreshBooks also displays yearly billing with 10% discount on the regular list prices."
+        },
+        "evidence": [
+          {
+            "id": "freshbooks-pricing",
+            "url": "https://www.freshbooks.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Lite, Plus, Premium and Select are current pricing tiers",
+              "Current pricing page advertises 80% off for 3 months",
+              "Lite includes up to 5 billable clients, Plus 50 and Premium unlimited",
+              "FreshBooks offers Try It Free actions and a 30-day money-back guarantee"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official FreshBooks pricing page. Current promotional prices differ from regular list prices."
+          },
+          {
+            "id": "freshbooks-price-change",
+            "url": "https://www.freshbooks.com/2026-faq-price-change",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "On USD plans, Lite regular price is $23/month, Plus $43/month and Premium $70/month",
+              "All yearly plans include a 10% discount",
+              "USD, CAD, GBP, AUD and EUR plans have different prices"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official FreshBooks 2026 pricing FAQ; explicitly separates USD pricing from other currencies."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Regular USD list prices and temporary promotion captured; trial length remains unclear despite 30-day money-back guarantee."
+        }
+      }
+    },
+    {
+      "catalogId": 100,
+      "name": "Ramp",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Ramp",
+          "productName": "Ramp",
+          "productUrl": "https://ramp.com/",
+          "officialHomepageUrl": "https://ramp.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "yes",
+          "currency": null,
+          "region": "United States",
+          "startingPrice": null,
+          "billingInterval": "custom",
+          "billingUnit": "Ramp Free is available at no plan charge. Ramp Plus has a free 30-day trial, but the captured official pricing page does not publish a numeric subscription price; Enterprise pricing is not publicly stated.",
+          "pricingPageUrl": "https://ramp.com/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "Free plan for smaller teams; no published subscription price.",
+              "evidenceRefs": [
+                "ramp-pricing",
+                "ramp-pricing-faq"
+              ]
+            },
+            {
+              "name": "Plus",
+              "status": "unknown",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "A free 30-day trial is available; ongoing plan price not stated in captured official pricing page.",
+              "evidenceRefs": [
+                "ramp-pricing",
+                "ramp-pricing-faq"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Contact sales; no public numeric price shown.",
+              "evidenceRefs": [
+                "ramp-pricing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "ramp-pricing-faq"
+          ],
+          "freeTrialEvidenceRefs": [
+            "ramp-pricing-faq"
+          ],
+          "trialDetails": {
+            "durationDays": 30,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "Official FAQ states Ramp Plus can be tried free for 30 days; card requirement is not stated.",
+            "evidenceRefs": [
+              "ramp-pricing-faq"
+            ]
+          },
+          "pricingNotes": "Ramp offers Free, Plus and Enterprise. The pricing page does not publish a numeric Plus or Enterprise price in the captured text. Do not confuse the Free plan with the 30-day Plus trial."
+        },
+        "evidence": [
+          {
+            "id": "ramp-pricing",
+            "url": "https://ramp.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Ramp compares Free, Plus and Enterprise plans",
+              "The pricing page lists feature differences but no public numeric subscription price for Plus or Enterprise in the captured content"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Ramp pricing page."
+          },
+          {
+            "id": "ramp-pricing-faq",
+            "url": "https://ramp.com/pricing/",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Ramp Free is available for smaller teams",
+              "Ramp Plus has a free 30-day trial",
+              "Ramp can be upgraded or downgraded from the dashboard"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Ramp pricing FAQ; no ongoing numeric Plus price stated."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Free and trial terms captured; paid price and currency remain unknown."
+        }
+      }
+    },
+    {
+      "catalogId": 101,
+      "name": "Metabase",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Metabase",
+          "productName": "Metabase",
+          "productUrl": "https://www.metabase.com/",
+          "officialHomepageUrl": "https://www.metabase.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "yes",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "monthly",
+          "billingUnit": "Open Source is free with unlimited users. Starter is shown at $100/month or $90/month billed yearly plus $6/user/month; Pro is $575/month or $517.50/month billed yearly plus $12/user/month; Enterprise custom. Currency code not explicit in captured page text.",
+          "pricingPageUrl": "https://www.metabase.com/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Open Source",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "Free; unlimited users, unlimited questions and dashboards; self-hosted.",
+              "evidenceRefs": [
+                "metabase-pricing"
+              ]
+            },
+            {
+              "name": "Starter",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "$100/month or $90/month billed yearly, plus $6/user/month; first 5 users included; 14-day trial.",
+              "evidenceRefs": [
+                "metabase-pricing"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "$575/month or $517.50/month billed yearly, plus $12/user/month; first 10 users included; 14-day trial.",
+              "evidenceRefs": [
+                "metabase-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing; page also states prices start at $20,000/year.",
+              "evidenceRefs": [
+                "metabase-pricing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "metabase-pricing"
+          ],
+          "freeTrialEvidenceRefs": [
+            "metabase-pricing"
+          ],
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "Official pricing page states 14-day free trials for Starter and Pro; card requirement is not stated in captured text.",
+            "evidenceRefs": [
+              "metabase-pricing"
+            ]
+          },
+          "limits": [
+            {
+              "metric": "Users",
+              "planName": "Open Source",
+              "value": "unlimited",
+              "unit": "users",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "metabase-pricing"
+              ]
+            },
+            {
+              "metric": "Included users",
+              "planName": "Starter",
+              "value": 5,
+              "unit": "users",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "metabase-pricing"
+              ]
+            },
+            {
+              "metric": "Included users",
+              "planName": "Pro",
+              "value": 10,
+              "unit": "users",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "metabase-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Metabase offers self-hosted Open Source and paid hosted plans. Prices include a base platform fee plus per-user fees after included users. Dollar amounts remain unstructured until ISO currency is confirmed. Enterprise pricing is custom and has a stated starting annual price."
+        },
+        "evidence": [
+          {
+            "id": "metabase-pricing",
+            "url": "https://www.metabase.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Open Source is free and supports unlimited users",
+              "Starter is shown at $100/month or $90/month billed yearly plus $6/user/month, with first 5 users included",
+              "Pro is shown at $575/month or $517.50/month billed yearly plus $12/user/month, with first 10 users included",
+              "Starter and Pro offer 14-day free trials",
+              "Enterprise has custom pricing and price starts at $20,000/year"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Metabase pricing page. Currency code is not explicit in captured page text; separate base and user fees must be kept distinct."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Plan structure, user allowances and trial terms captured; currency and card requirement remain unknown."
+        }
+      }
+    }
+  ]
+}
