@@ -1,0 +1,877 @@
+{
+  "batchId": "pricing-2026-12-official-source-021",
+  "createdAt": "2026-12-12",
+  "scope": "Official-source pricing capture for WorkOS (ID 122), Supabase (ID 123), Neon (ID 124), MongoDB Atlas (ID 125), and Redis Cloud (ID 126). All profiles remain internal review drafts.",
+  "targetMarket": "Backend and identity platforms combine subscriptions, usage metering, connection fees, compute hours and storage. Capture each billing unit separately; do not flatten consumption pricing into a single monthly price.",
+  "rules": [
+    "Only official vendor pricing, documentation and help sources are used.",
+    "Supabase plan pricing and compute add-ons are distinguished; Free/Pro/Team/Enterprise are separate plan tiers.",
+    "Neon uses CU-hour and GB-month consumption with no minimum monthly fee on Launch/Scale; free limits are sourced from the latest official FAQ/blog.",
+    "MongoDB Atlas Free, Flex, Dedicated and Atlas Infinite have different deployment/compute models; regional rates and upcoming 2027 price changes must be disclosed.",
+    "Redis Cloud Free, Essentials and Pro are on-demand; hourly rates and minimum monthly fees are kept distinct.",
+    "WorkOS connection-based pricing is independent of end-user count; AuthKit user-management pricing is separately metered.",
+    "All profiles remain in_progress and are not verified or publicly promoted."
+  ],
+  "records": [
+    {
+      "catalogId": 122,
+      "name": "WorkOS",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "WorkOS",
+          "productName": "WorkOS",
+          "productUrl": "https://workos.com/",
+          "officialHomepageUrl": "https://workos.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "usage_based",
+          "freePlan": "yes",
+          "freeTrial": "no",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "monthly",
+          "billingUnit": "AuthKit user management is free up to 1M monthly active users; each additional 1M users costs $2,500/month. SSO and Directory Sync connections cost $125 each for 1–15 connections, with volume discounts; Audit Logs start free; log streaming $125/month per SIEM connection; event retention $99/month per million events; custom domain $99/month. Currency code not explicit in captured page.",
+          "pricingPageUrl": "https://workos.com/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "AuthKit",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "Free up to 1M monthly active users; each additional 1M users is $2,500/month.",
+              "evidenceRefs": [
+                "workos-pricing"
+              ]
+            },
+            {
+              "name": "Single Sign-On",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "1–15 connections $125 each; 16–30 connections $100 each; 31–50 $80 each; 51–100 $65 each per month.",
+              "evidenceRefs": [
+                "workos-pricing"
+              ]
+            },
+            {
+              "name": "Directory Sync",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "1–15 connections $125 each; 16–30 connections $100 each; 31–50 $80 each; 51–100 $65 each per month.",
+              "evidenceRefs": [
+                "workos-pricing"
+              ]
+            },
+            {
+              "name": "Audit Logs",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "Get started free; log streaming is $125/month per SIEM connection and event retention is $99/month per million events stored.",
+              "evidenceRefs": [
+                "workos-pricing"
+              ]
+            },
+            {
+              "name": "Radar",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "First 1,000 checks free; each additional 50,000 checks costs $100/month.",
+              "evidenceRefs": [
+                "workos-pricing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "workos-pricing"
+          ],
+          "limits": [
+            {
+              "metric": "Monthly active users",
+              "planName": "AuthKit",
+              "value": 1000000,
+              "unit": "users",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "workos-pricing"
+              ]
+            },
+            {
+              "metric": "SSO connections",
+              "planName": "Single Sign-On",
+              "value": "1–15",
+              "unit": "connections",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "workos-pricing"
+              ]
+            },
+            {
+              "metric": "Directory Sync connections",
+              "planName": "Directory Sync",
+              "value": "1–15",
+              "unit": "connections",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "workos-pricing"
+              ]
+            },
+            {
+              "metric": "Radar checks",
+              "planName": "Radar",
+              "value": 1000,
+              "unit": "checks",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "workos-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "WorkOS charges per connection for enterprise SSO and Directory Sync, regardless of end-user count. AuthKit is free for up to 1M MAUs. Pricing page does not explicitly identify the ISO currency in captured text. Staging is free to test; production usage is billed by the selected service."
+        },
+        "evidence": [
+          {
+            "id": "workos-pricing",
+            "url": "https://workos.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "AuthKit is free for up to 1M users/month and $2,500/month per additional 1M users",
+              "SSO connections cost $125 each for 1–15 connections, with volume discounts at higher tiers",
+              "Directory Sync connections use the same per-connection pricing",
+              "Audit Logs are free to get started; log streaming is $125/month per SIEM connection and event retention is $99/month per million events",
+              "Radar includes 1,000 free checks and charges $100 per additional 50K checks",
+              "WorkOS says end-user count does not affect connection pricing and no credit card is needed until production"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official WorkOS pricing page. Dollar amounts not assigned an ISO currency code."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Connection-based and MAU pricing captured; numeric prices remain unstructured pending currency confirmation."
+        }
+      }
+    },
+    {
+      "catalogId": 123,
+      "name": "Supabase",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Supabase",
+          "productName": "Supabase",
+          "productUrl": "https://supabase.com/",
+          "officialHomepageUrl": "https://supabase.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "no",
+          "currency": "USD",
+          "region": null,
+          "startingPrice": 0,
+          "billingInterval": "monthly",
+          "billingUnit": "Free $0/month; Pro starts at $25/month; Team starts at $599/month; Enterprise custom. Paid plans include $10/month compute credits; additional projects start at $10/month. Compute instances, storage, egress and product usage are billed separately.",
+          "pricingPageUrl": "https://supabase.com/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$0/month; 50,000 MAUs, 500 MB database, 5 GB egress, 5 GB cached egress, 1 GB file storage, 500K Edge Function invocations/month; maximum 2 active projects.",
+              "evidenceRefs": [
+                "supabase-pricing"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": 25,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "From $25/month; 100,000 MAUs, 8 GB disk/project, 250 GB egress, 100 GB file storage; $10/month compute credits.",
+              "evidenceRefs": [
+                "supabase-pricing"
+              ]
+            },
+            {
+              "name": "Team",
+              "status": "available",
+              "price": 599,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "From $599/month; Pro features plus SOC2/ISO 27001, SSO for Supabase Dashboard, AWS PrivateLink, 14-day backups and 28-day log retention.",
+              "evidenceRefs": [
+                "supabase-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing; technical account management, uptime SLAs, 24×7×365 premium support and custom security questionnaires.",
+              "evidenceRefs": [
+                "supabase-pricing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "supabase-pricing"
+          ],
+          "limits": [
+            {
+              "metric": "Monthly active users",
+              "planName": "Free",
+              "value": 50000,
+              "unit": "MAUs",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "supabase-pricing"
+              ]
+            },
+            {
+              "metric": "Database size",
+              "planName": "Free",
+              "value": 500,
+              "unit": "MB",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "supabase-pricing"
+              ]
+            },
+            {
+              "metric": "Egress",
+              "planName": "Free",
+              "value": 5,
+              "unit": "GB",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "supabase-pricing"
+              ]
+            },
+            {
+              "metric": "File storage",
+              "planName": "Free",
+              "value": 1,
+              "unit": "GB",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "supabase-pricing"
+              ]
+            },
+            {
+              "metric": "Edge Function invocations",
+              "planName": "Free",
+              "value": 500000,
+              "unit": "invocations",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "supabase-pricing"
+              ]
+            },
+            {
+              "metric": "Database size",
+              "planName": "Pro",
+              "value": 8,
+              "unit": "GB per project",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "supabase-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Supabase plan subscriptions and compute/storage/egress overages are separate. Pro and Team include $10/month in compute credits. First compute instance on paid plans is free; Micro compute starts at $10/month and additional projects from $10/month. Prices are shown in USD in the compute table; regional tax may apply."
+        },
+        "evidence": [
+          {
+            "id": "supabase-pricing",
+            "url": "https://supabase.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Free plan is $0/month with 50K MAUs, 500 MB database, 5 GB egress and 1 GB file storage",
+              "Pro starts at $25/month with 100K MAUs, 8 GB disk/project and 250 GB egress",
+              "Team starts at $599/month and includes SSO, PrivateLink and longer retention",
+              "Enterprise uses custom pricing",
+              "Paid plans include $10/month compute credits and additional projects start at $10/month",
+              "Compute table explicitly labels unit prices as USD"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Supabase pricing page. Plan subscription, compute and usage add-ons are separate; do not treat $25 as the complete cost for multiple projects."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Plan pricing and included quotas captured; compute/egress overages and additional projects need scenario-specific calculation."
+        }
+      }
+    },
+    {
+      "catalogId": 124,
+      "name": "Neon",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Neon",
+          "productName": "Neon Serverless Postgres",
+          "productUrl": "https://neon.com/",
+          "officialHomepageUrl": "https://neon.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "usage_based",
+          "freePlan": "yes",
+          "freeTrial": "no",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "usage_based",
+          "billingUnit": "Free includes 100 projects, each with 100 CU-hours/month and 1 GB storage (up to 20 GB across projects). Launch compute $0.106/CU-hour; Scale compute $0.222/CU-hour; storage $0.35/GB-month; 500 GB egress included on paid plans. No minimum monthly spend on Launch/Scale. Currency code not explicit in captured current pricing text.",
+          "pricingPageUrl": "https://neon.com/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "100 projects; each project includes 100 CU-hours/month, 1 GB storage and 5 GB egress; compute scales to zero.",
+              "evidenceRefs": [
+                "neon-free-faq",
+                "neon-pricing-blog"
+              ]
+            },
+            {
+              "name": "Launch",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "$0.106 per CU-hour; $0.35 per GB-month storage; 500 GB egress included; no minimum monthly spend.",
+              "evidenceRefs": [
+                "neon-pricing-blog",
+                "neon-current-faq"
+              ]
+            },
+            {
+              "name": "Scale",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "$0.222 per CU-hour; $0.35 per GB-month storage; 500 GB egress included; enterprise features included with usage-based billing.",
+              "evidenceRefs": [
+                "neon-pricing-blog",
+                "neon-current-faq"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing and contract; contact sales.",
+              "evidenceRefs": [
+                "neon-current-faq"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "neon-free-faq"
+          ],
+          "limits": [
+            {
+              "metric": "Projects",
+              "planName": "Free",
+              "value": 100,
+              "unit": "projects",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "neon-free-faq"
+              ]
+            },
+            {
+              "metric": "Compute",
+              "planName": "Free",
+              "value": 100,
+              "unit": "CU-hours per project",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "neon-free-faq"
+              ]
+            },
+            {
+              "metric": "Storage",
+              "planName": "Free",
+              "value": 1,
+              "unit": "GB per project",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "neon-free-faq"
+              ]
+            },
+            {
+              "metric": "Egress",
+              "planName": "Free",
+              "value": 5,
+              "unit": "GB per project",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "neon-free-faq"
+              ]
+            }
+          ],
+          "pricingNotes": "Neon is consumption-based: CU-hours plus GB-month storage and egress. Free plan limits were updated in November 2026; older 2025 blog content has outdated free limits and must not be used. Launch/Scale have no monthly minimum and compute scales to zero after inactivity."
+        },
+        "evidence": [
+          {
+            "id": "neon-free-faq",
+            "url": "https://neon.com/faqs",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Current Free plan includes 100 projects, each with 100 CU-hours/month, 1 GB storage and 5 GB egress",
+              "Free plan does not pause projects for inactivity; compute scales to zero after five minutes",
+              "Launch and Scale have no minimum monthly fee and bill per CU-hour and GB-month"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Neon FAQ current as of December 2026; use the current limits rather than old blog examples."
+          },
+          {
+            "id": "neon-pricing-blog",
+            "url": "https://neon.com/blog/major-compute-price-reduction-on-neon",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Launch compute is $0.106 per CU-hour",
+              "Scale compute is $0.222 per CU-hour",
+              "Storage is $0.35 per GB-month",
+              "Paid plans include 500 GB egress before additional charges"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Neon pricing announcement from November 2025; unit rates must be rechecked against current pricing page."
+          },
+          {
+            "id": "neon-current-faq",
+            "url": "https://neon.com/faqs",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Storage is billed at $0.35/GB-month",
+              "Paid plans include 500 GB egress and overage is $0.09/GB",
+              "Launch and Scale compute is billed per CU-hour with no monthly minimum"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Neon FAQ; unit prices are usage-based and not fixed monthly subscriptions."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Current free quotas and usage rates captured; confirm currency and unit prices at checkout."
+        }
+      }
+    },
+    {
+      "catalogId": 125,
+      "name": "MongoDB Atlas",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "MongoDB",
+          "productName": "MongoDB Atlas",
+          "productUrl": "https://www.mongodb.com/products/platform/atlas-database",
+          "officialHomepageUrl": "https://www.mongodb.com/products/platform/atlas-database",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "usage_based",
+          "freePlan": "yes",
+          "freeTrial": "no",
+          "currency": null,
+          "region": "US East (N. Virginia)",
+          "startingPrice": null,
+          "billingInterval": "usage_based",
+          "billingUnit": "Atlas Free $0/hour forever; Flex $0.011/hour up to $30/month; Dedicated starts at $0.08/hour and $56.94/month; Atlas Infinite starts at $0.09/hour and $65/month. Rates depend on region, cloud provider and configuration. Currency code not explicit in captured page text.",
+          "pricingPageUrl": "https://www.mongodb.com/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "$0/hour forever; 512 MB storage, shared RAM and shared vCPU.",
+              "evidenceRefs": [
+                "mongodb-pricing"
+              ]
+            },
+            {
+              "name": "Flex",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "$0.011/hour, up to $30/month; 5 GB storage, shared RAM and shared vCPU.",
+              "evidenceRefs": [
+                "mongodb-pricing"
+              ]
+            },
+            {
+              "name": "Dedicated",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "Starts at $0.08/hour and $56.94/month; 10 GB–4 TB storage, 2–96 vCPUs and 2–768 GB RAM.",
+              "evidenceRefs": [
+                "mongodb-pricing"
+              ]
+            },
+            {
+              "name": "Atlas Infinite",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "Starts at $0.09/hour and $65/month; public preview for M10+ dedicated clusters, independent compute/storage scaling.",
+              "evidenceRefs": [
+                "mongodb-pricing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "mongodb-pricing"
+          ],
+          "limits": [
+            {
+              "metric": "Storage",
+              "planName": "Free",
+              "value": 512,
+              "unit": "MB",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "mongodb-pricing"
+              ]
+            },
+            {
+              "metric": "Operations",
+              "planName": "Free",
+              "value": 100,
+              "unit": "operations per second",
+              "period": "maximum",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "mongodb-pricing"
+              ]
+            },
+            {
+              "metric": "Storage",
+              "planName": "Flex",
+              "value": 5,
+              "unit": "GB",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "mongodb-pricing"
+              ]
+            },
+            {
+              "metric": "Storage",
+              "planName": "Dedicated",
+              "value": "10 GB–4 TB",
+              "unit": "per cluster",
+              "period": "range",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "mongodb-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Atlas Free, Flex, Dedicated and Atlas Infinite use hourly/usage billing. Prices vary by region and configuration. The pricing page announces some Atlas price increases between January 1 and February 1, 2027; recheck current checkout prices before publication. Region for listed cluster examples is us-east-1."
+        },
+        "evidence": [
+          {
+            "id": "mongodb-pricing",
+            "url": "https://www.mongodb.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Atlas Free is $0/hour forever and includes 512 MB storage",
+              "Flex is $0.011/hour up to $30/month with 5 GB storage",
+              "Dedicated starts at $0.08/hour and $56.94/month with 10 GB to 4 TB storage",
+              "Atlas Infinite starts at $0.09/hour and $65/month for M10+ clusters",
+              "Free tier includes up to 100 operations per second",
+              "Prices vary by deployment region and configuration",
+              "Some Atlas prices increase between January 1 and February 1, 2027"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official MongoDB pricing page. Dollar amounts are not assigned an ISO currency; price examples are regional and subject to upcoming changes."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Atlas tiers and hourly usage model captured; region, cloud provider and 2027 changes require checkout review."
+        }
+      }
+    },
+    {
+      "catalogId": 126,
+      "name": "Redis Cloud",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Redis",
+          "productName": "Redis Cloud",
+          "productUrl": "https://redis.io/cloud/",
+          "officialHomepageUrl": "https://redis.io/cloud/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "usage_based",
+          "freePlan": "yes",
+          "freeTrial": "no",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "usage_based",
+          "billingUnit": "Free $0 with up to 30 MB; Essentials from $0.007/hour with $5/month total minimum; Pro from $0.014/hour with $200/month minimum. On-demand billing; enterprise annual plans and Redis Flex options are separate. Currency code not explicit in captured page text.",
+          "pricingPageUrl": "https://redis.io/pricing/",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "$0; shared cloud deployment, 30 MB single database, best-effort SLA and community support.",
+              "evidenceRefs": [
+                "redis-pricing",
+                "redis-cloud-docs"
+              ]
+            },
+            {
+              "name": "Essentials",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "From $0.007/hour; total minimum $5/month; shared deployment with 250 MB–100 GB RAM/SSD and single database.",
+              "evidenceRefs": [
+                "redis-pricing",
+                "redis-cloud-docs"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "From $0.014/hour; minimum $200/month; dedicated deployment, unlimited RAM, multiple databases and up to 99.999% uptime.",
+              "evidenceRefs": [
+                "redis-pricing",
+                "redis-cloud-docs"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "redis-pricing",
+            "redis-cloud-docs"
+          ],
+          "limits": [
+            {
+              "metric": "Memory",
+              "planName": "Free",
+              "value": 30,
+              "unit": "MB",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "redis-pricing",
+                "redis-cloud-docs"
+              ]
+            },
+            {
+              "metric": "Memory",
+              "planName": "Essentials",
+              "value": "250 MB–100 GB",
+              "unit": "RAM/SSD",
+              "period": "range",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "redis-pricing"
+              ]
+            },
+            {
+              "metric": "Databases",
+              "planName": "Free",
+              "value": 1,
+              "unit": "database",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "redis-cloud-docs"
+              ]
+            }
+          ],
+          "pricingNotes": "Redis Cloud is on-demand. Essentials has a $5/month minimum; Pro has a $200/month minimum. Redis Flex can reduce RAM cost by tiering data to SSD; Pro supports multi-region active-active. Free tier is 30 MB and shared deployment."
+        },
+        "evidence": [
+          {
+            "id": "redis-pricing",
+            "url": "https://redis.io/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Free is $0 with up to 30 MB",
+              "Essentials starts at $0.007/hour with $5/month total minimum",
+              "Pro starts at $0.014/hour with $200/month minimum",
+              "Essentials is shared deployment and Pro is dedicated deployment",
+              "Pro supports unlimited RAM, multiple databases and up to 99.999% uptime"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Redis pricing page. Currency code not explicit in captured text."
+          },
+          {
+            "id": "redis-cloud-docs",
+            "url": "https://redis.io/docs/latest/operate/rc/subscriptions/",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Redis Cloud supports Free Essentials, paid Essentials, Essentials with Redis Flex and Redis Cloud Pro",
+              "Free Essentials has 30 MB memory and 30 concurrent connections",
+              "Paid Essentials and Pro limits vary by infrastructure and workload"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Redis Cloud documentation; memory and connection limits vary by plan and configuration."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Usage rates and minimums captured; currency and cloud-region rates remain unconfirmed."
+        }
+      }
+    }
+  ]
+}
