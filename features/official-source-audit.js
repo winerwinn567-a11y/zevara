@@ -57,6 +57,16 @@ function buildSourceTargets(item) {
   };
 }
 
+
+function buildCommonPricingPathCandidates(homepageUrl, max = 4) {
+  const homepage = safeHttpsUrl(homepageUrl);
+  if (!homepage || !Number.isInteger(max) || max < 1) return [];
+  const paths = ["/pricing", "/plans", "/billing", "/pricing-plans", "/plans-pricing"];
+  return paths.slice(0, max).map(path => {
+    try { return safeHttpsUrl(new URL(path, homepage).toString()); } catch { return null; }
+  }).filter(Boolean);
+}
+
 function decodeHtml(value) {
   return String(value || "")
     .replace(/&amp;/gi, "&").replace(/&quot;/gi, '"')
@@ -275,4 +285,4 @@ function summarizeSourceAudit(items) {
   };
 }
 
-module.exports = { safeHttpsUrl, isSameOfficialHost, buildSourceTargets, extractPricingLinks, extractPricingSignals, extractStructuredPricingSignals, extractMetaPricingSignals, summarizeSourceAudit };
+module.exports = { safeHttpsUrl, isSameOfficialHost, buildSourceTargets, extractPricingLinks, extractPricingSignals, extractStructuredPricingSignals, extractMetaPricingSignals, buildCommonPricingPathCandidates, summarizeSourceAudit };
