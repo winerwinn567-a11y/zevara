@@ -110,3 +110,8 @@ All 5,369 signals remain `candidate_needs_review` with `verified: false`. These 
 ## Batch 015 live source audit trigger
 
 - Trigger a fresh full-catalog scan after adding GitLab, Postman, Docker, Rippling and Deel draft profiles. The generated audit/report/queue artifacts remain unverified internal review data.
+
+
+## Batch 016 live source audit trigger
+
+- Trigger a fresh full-catalog scan after adding HiBob, Greenhouse, FreshBooks and Ramp, and refreshing the existing Metabase profile. The scan and review queue remain unverified internal artifacts.
