@@ -182,7 +182,33 @@
               ]
             }
           ],
-          "pricingNotes": "Chargebee's current page has multiple product lines. Flow is priced on monthly invoicing volume with pay-as-you-go and commit options; Enterprise is custom. CPQ Lite and Growth Starter are free add-ons for existing Chargebee Billing customers, not a general free plan. Revenue Recognition Performance requires a demo/request pricing."
+          "pricingNotes": "Chargebee's current page has multiple product lines. Flow is priced on monthly invoicing volume with pay-as-you-go and commit options; Enterprise is custom. CPQ Lite and Growth Starter are free add-ons for existing Chargebee Billing customers, not a general free plan. Revenue Recognition Performance requires a demo/request pricing.",
+          "limits": [
+            {
+              "metric": "Usage events",
+              "planName": "Flow Commit",
+              "value": 100000000,
+              "unit": "events",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "chargebee-pricing"
+              ]
+            },
+            {
+              "metric": "Quotes",
+              "planName": "CPQ Lite",
+              "value": 50,
+              "unit": "quotes",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "chargebee-pricing"
+              ]
+            }
+          ]
         },
         "evidence": [
           {
@@ -326,7 +352,33 @@
               "recurly-pricing"
             ]
           },
-          "pricingNotes": "Recurly is not a permanent free plan. Starter combines a fixed monthly platform fee and percentage of billing volume; All-Access is percentage-of-billing-volume with annual contract and $1M minimum; Shopify has separate per-order pricing. Engage and RevRec are add-ons, not core subscription tiers. Currency code is not explicit in captured text."
+          "pricingNotes": "Recurly is not a permanent free plan. Starter combines a fixed monthly platform fee and percentage of billing volume; All-Access is percentage-of-billing-volume with annual contract and $1M minimum; Shopify has separate per-order pricing. Engage and RevRec are add-ons, not core subscription tiers. Currency code is not explicit in captured text.",
+          "limits": [
+            {
+              "metric": "Billing volume included",
+              "planName": "Starter",
+              "value": 40000,
+              "unit": "billing volume",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "recurly-pricing"
+              ]
+            },
+            {
+              "metric": "Billing volume minimum",
+              "planName": "All-Access",
+              "value": 1000000,
+              "unit": "billing volume",
+              "period": "annual",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "recurly-pricing"
+              ]
+            }
+          ]
         },
         "evidence": [
           {
