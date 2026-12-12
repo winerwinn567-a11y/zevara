@@ -1,0 +1,837 @@
+{
+  "batchId": "pricing-2026-12-official-source-013",
+  "createdAt": "2026-12-12",
+  "scope": "Official-source draft pricing capture for Attio (ID 80), folk (ID 81), Gorgias (ID 83), Tidio (ID 85), and LiveChat (ID 86). All profiles remain internal review artifacts.",
+  "targetMarket": "Only explicit USD prices are structured. Ambiguous dollar amounts and currency-toggle states remain raw text; Tidio prices are explicitly USD but regional adjustments apply in Latin America.",
+  "rules": [
+    "Only official vendor pricing, help-center, or support sources are used.",
+    "Currency is never inferred from a bare dollar sign.",
+    "Attio and folk prices remain raw text because their pages expose currency selection or do not explicitly identify the ISO code in captured text.",
+    "Gorgias published plan prices and ticket allowances are captured from its official pricing explainer and require current checkout confirmation.",
+    "Tidio pricing is explicitly USD and varies by conversation mode, quota and add-ons; model these as separate plan variants.",
+    "LiveChat's official pricing page now routes new trials to Text; legacy LiveChat plan details are retained as a product-transition review item.",
+    "All profiles remain in_progress; no profile is verified or publicly promoted."
+  ],
+  "records": [
+    {
+      "catalogId": 80,
+      "name": "Attio",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Attio",
+          "productName": "Attio",
+          "productUrl": "https://attio.com/",
+          "officialHomepageUrl": "https://attio.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "unknown",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "unknown",
+          "billingUnit": "Free: $0 for up to 3 users. Plus: $40/mo annual-billing equivalent or $50 monthly per workspace (includes 1 user; extra users shown at $35/$44). Pro: $100/mo annual equivalent or $125 monthly per workspace. Ultra: $1,000/mo annual billing for 5 users. Currency code not explicit in captured text.",
+          "pricingPageUrl": "https://attio.com/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "$0; up to 3 users, 50,000 records and 3 objects.",
+              "evidenceRefs": [
+                "attio-pricing"
+              ]
+            },
+            {
+              "name": "Plus",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "$40/mo annual-billing equivalent or $50 monthly per workspace; includes 1 user; additional users shown at $35 annual / $44 monthly.",
+              "evidenceRefs": [
+                "attio-pricing"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "$100/mo annual-billing equivalent or $125 monthly per workspace; includes 1 user; additional users shown at $79 annual / $99 monthly.",
+              "evidenceRefs": [
+                "attio-pricing"
+              ]
+            },
+            {
+              "name": "Ultra",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$1,000/mo for 5 users; annual billing only; additional users shown at $189/mo.",
+              "evidenceRefs": [
+                "attio-pricing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "attio-pricing"
+          ],
+          "limits": [
+            {
+              "metric": "Users",
+              "planName": "Free",
+              "value": 3,
+              "unit": "users",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "attio-pricing"
+              ]
+            },
+            {
+              "metric": "Records",
+              "planName": "Free",
+              "value": 50000,
+              "unit": "records",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "attio-pricing"
+              ]
+            },
+            {
+              "metric": "Objects",
+              "planName": "Free",
+              "value": 3,
+              "unit": "objects",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "attio-pricing"
+              ]
+            },
+            {
+              "metric": "Records",
+              "planName": "Plus",
+              "value": 250000,
+              "unit": "records",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "attio-pricing"
+              ]
+            },
+            {
+              "metric": "Objects",
+              "planName": "Plus",
+              "value": 5,
+              "unit": "objects",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "attio-pricing"
+              ]
+            },
+            {
+              "metric": "Records",
+              "planName": "Pro",
+              "value": 1000000,
+              "unit": "records",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "attio-pricing"
+              ]
+            },
+            {
+              "metric": "Objects",
+              "planName": "Pro",
+              "value": 12,
+              "unit": "objects",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "attio-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Official page offers monthly and annual billing with 20% annual savings. Currency code is not explicit in captured page text, so all numeric prices remain null. Seat counts and record/object limits are captured from the official page."
+        },
+        "evidence": [
+          {
+            "id": "attio-pricing",
+            "url": "https://attio.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Free plan is $0 and includes up to 3 users, 50,000 records and 3 objects",
+              "Plus includes 1 user, 250,000 records and 5 objects",
+              "Pro includes 1 user, 1 million records and 12 objects",
+              "Ultra is listed at $1,000 per month for 5 users with annual billing",
+              "Annual billing saves 20%"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Attio pricing page. Captured text does not explicitly identify the ISO currency; prices remain raw text."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Free plan and limits captured; numeric prices remain unstructured until currency is confirmed."
+        }
+      }
+    },
+    {
+      "catalogId": 81,
+      "name": "folk",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "folk",
+          "productName": "folk CRM",
+          "productUrl": "https://www.folk.app/",
+          "officialHomepageUrl": "https://www.folk.app/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "subscription",
+          "freePlan": "unknown",
+          "freeTrial": "yes",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "annually",
+          "billingUnit": "Standard $24 per user/month billed yearly; Premium $48 per user/month billed yearly; Enterprise starts at $80 per user/month, annual billing only. Page includes USD/EUR currency selection; ISO currency is not explicitly identified in the captured default view.",
+          "pricingPageUrl": "https://www.folk.app/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Standard",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$24 per user/month billed yearly; page has USD/EUR selector.",
+              "evidenceRefs": [
+                "folk-pricing"
+              ]
+            },
+            {
+              "name": "Premium",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$48 per user/month billed yearly; page has USD/EUR selector.",
+              "evidenceRefs": [
+                "folk-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "Starting at $80 per user/month; annual billing only; page has USD/EUR selector.",
+              "evidenceRefs": [
+                "folk-pricing"
+              ]
+            }
+          ],
+          "freeTrialEvidenceRefs": [
+            "folk-pricing"
+          ],
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "no",
+            "trialType": "full_featured",
+            "notes": "Official page says every plan starts with a 14-day free trial and no credit card is needed.",
+            "evidenceRefs": [
+              "folk-pricing"
+            ]
+          },
+          "pricingNotes": "The official page provides a currency selector for USD and EUR. The extracted default view does not establish which currency the displayed dollar prices correspond to; numeric price and currency fields remain null pending locale confirmation."
+        },
+        "evidence": [
+          {
+            "id": "folk-pricing",
+            "url": "https://www.folk.app/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Standard is displayed at $24 per user/month billed yearly",
+              "Premium is displayed at $48 per user/month billed yearly",
+              "Enterprise starts at $80 per user/month with annual billing only",
+              "Every plan starts with a 14-day free trial and no credit card is needed"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official folk pricing page; USD/EUR selector means currency must be confirmed before numeric prices are published."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Trial terms are explicit; price currency remains unconfirmed."
+        }
+      }
+    },
+    {
+      "catalogId": 83,
+      "name": "Gorgias",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Gorgias",
+          "productName": "Gorgias",
+          "productUrl": "https://www.gorgias.com/",
+          "officialHomepageUrl": "https://www.gorgias.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "subscription",
+          "freePlan": "unknown",
+          "freeTrial": "yes",
+          "currency": "USD",
+          "region": null,
+          "startingPrice": 10,
+          "billingInterval": "monthly",
+          "billingUnit": "Starter $10 USD/month, Basic $60/month, Pro $360/month, Advanced $900/month; ticket-volume pricing. Enterprise custom quote. Current checkout pricing requires confirmation.",
+          "pricingPageUrl": "https://www.gorgias.com/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Starter",
+              "status": "available",
+              "price": 10,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$10 USD/month; 50 billable tickets/month.",
+              "evidenceRefs": [
+                "gorgias-pricing"
+              ]
+            },
+            {
+              "name": "Basic",
+              "status": "available",
+              "price": 60,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$60/month; 300 billable tickets/month.",
+              "evidenceRefs": [
+                "gorgias-pricing"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": 360,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$360/month; 2,000 billable tickets/month.",
+              "evidenceRefs": [
+                "gorgias-pricing"
+              ]
+            },
+            {
+              "name": "Advanced",
+              "status": "available",
+              "price": 900,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$900/month; 5,000 billable tickets/month.",
+              "evidenceRefs": [
+                "gorgias-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing for higher ticket volumes.",
+              "evidenceRefs": [
+                "gorgias-pricing"
+              ]
+            }
+          ],
+          "freeTrialEvidenceRefs": [
+            "gorgias-pricing"
+          ],
+          "trialDetails": {
+            "durationDays": 7,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "Official Gorgias pricing explainer states a 7-day free trial; card requirement is not specified in the captured article.",
+            "evidenceRefs": [
+              "gorgias-pricing"
+            ]
+          },
+          "limits": [
+            {
+              "metric": "Billable tickets",
+              "planName": "Starter",
+              "value": 50,
+              "unit": "tickets",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "gorgias-pricing"
+              ]
+            },
+            {
+              "metric": "Billable tickets",
+              "planName": "Basic",
+              "value": 300,
+              "unit": "tickets",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "gorgias-pricing"
+              ]
+            },
+            {
+              "metric": "Billable tickets",
+              "planName": "Pro",
+              "value": 2000,
+              "unit": "tickets",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "gorgias-pricing"
+              ]
+            },
+            {
+              "metric": "Billable tickets",
+              "planName": "Advanced",
+              "value": 5000,
+              "unit": "tickets",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "gorgias-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Gorgias uses billable-ticket-volume pricing rather than per-agent pricing. The official pricing page is dynamic; the official pricing explainer provides the numeric plan table. Confirm current checkout price and AI-agent usage charges before publication."
+        },
+        "evidence": [
+          {
+            "id": "gorgias-pricing",
+            "url": "https://www.gorgias.com/blog/gorgias-plan",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Gorgias plan pricing is Starter $10 USD/month, Basic $60/month, Pro $360/month, Advanced $900/month and Enterprise custom",
+              "Plans scale by monthly billable-ticket allotment: 50, 300, 2,000 and 5,000 respectively",
+              "Gorgias charges by billable ticket volume rather than per agent",
+              "The official explainer states a 7-day free trial"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Gorgias blog article updated May 14, 2026; pricing page should be rechecked at checkout because pricing is dynamic."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Plan structure, USD starting price and ticket allotments captured from official source; current price freshness requires confirmation."
+        }
+      }
+    },
+    {
+      "catalogId": 85,
+      "name": "Tidio",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Tidio",
+          "productName": "Tidio",
+          "productUrl": "https://www.tidio.com/",
+          "officialHomepageUrl": "https://www.tidio.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "yes",
+          "currency": "USD",
+          "region": "United States",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
+          "billingUnit": "Pricing varies by monthly conversation quota and mode (Human only or With Lyro AI). Annual billing charges 10 monthly payments for Starter/Growth; prices are explicitly USD. Lower regional prices apply in Latin America.",
+          "pricingPageUrl": "https://www.tidio.com/pricing/",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$0; 50 human-handled conversations/month, 100 Flows visitors/month and 50 lifetime Lyro AI conversations.",
+              "evidenceRefs": [
+                "tidio-pricing-help"
+              ]
+            },
+            {
+              "name": "Starter (Human only)",
+              "status": "available",
+              "price": 29,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "100 conversations/month; $29 monthly or $290 annually.",
+              "evidenceRefs": [
+                "tidio-pricing-help"
+              ]
+            },
+            {
+              "name": "Growth (Human only)",
+              "status": "available",
+              "price": 49,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "200 conversations/month; $49 monthly or $490 annually.",
+              "evidenceRefs": [
+                "tidio-pricing-help"
+              ]
+            },
+            {
+              "name": "Starter (with Lyro AI)",
+              "status": "available",
+              "price": 39,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "50 conversations/month; $39 monthly or $390 annually.",
+              "evidenceRefs": [
+                "tidio-pricing-help"
+              ]
+            },
+            {
+              "name": "Growth (with Lyro AI)",
+              "status": "available",
+              "price": 75,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "100 conversations/month; $75 monthly or $750 annually.",
+              "evidenceRefs": [
+                "tidio-pricing-help"
+              ]
+            },
+            {
+              "name": "Plus",
+              "status": "custom_quote",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "Starts at $300/month plus usage; custom limits and seats; sales-assisted.",
+              "evidenceRefs": [
+                "tidio-pricing-help"
+              ]
+            },
+            {
+              "name": "Premium",
+              "status": "custom_quote",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing; contact sales.",
+              "evidenceRefs": [
+                "tidio-pricing-help"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "tidio-pricing-help"
+          ],
+          "freeTrialEvidenceRefs": [
+            "tidio-pricing-help"
+          ],
+          "trialDetails": {
+            "durationDays": 7,
+            "creditCardRequired": "no",
+            "trialType": "limited",
+            "notes": "Every new account starts with a 7-day Growth trial with Lyro AI and no credit card; it then moves to Free unless upgraded.",
+            "evidenceRefs": [
+              "tidio-pricing-help"
+            ]
+          },
+          "limits": [
+            {
+              "metric": "Human-handled conversations",
+              "planName": "Free",
+              "value": 50,
+              "unit": "conversations",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "tidio-pricing-help"
+              ]
+            },
+            {
+              "metric": "Flows visitors",
+              "planName": "Free",
+              "value": 100,
+              "unit": "visitors",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "tidio-pricing-help"
+              ]
+            },
+            {
+              "metric": "Lyro AI conversations",
+              "planName": "Free",
+              "value": 50,
+              "unit": "conversations",
+              "period": "lifetime",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "tidio-pricing-help"
+              ]
+            },
+            {
+              "metric": "Agent seats",
+              "planName": "Starter",
+              "value": 10,
+              "unit": "seats",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "tidio-pricing-help"
+              ]
+            },
+            {
+              "metric": "Agent seats",
+              "planName": "Growth",
+              "value": 10,
+              "unit": "seats",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "tidio-pricing-help"
+              ]
+            }
+          ],
+          "pricingNotes": "Prices are explicitly USD per month. Annual billing for Starter/Growth is 10 monthly payments per year. Regional discounts apply in Latin America. Human-only and Lyro AI plans have different conversation quotas and prices. Add-ons are separate and should not be included in base plan price."
+        },
+        "evidence": [
+          {
+            "id": "tidio-pricing-help",
+            "url": "https://help.tidio.com/articles/pricing/",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Prices are in US dollars per month; lower regional prices apply in Latin America",
+              "Free plan includes 50 conversations handled by the team, 100 Flows visitors monthly and 50 one-time Lyro AI conversations",
+              "Every new account receives a 7-day Growth trial with Lyro AI and no credit card",
+              "Starter and Growth have different prices and quotas depending on Human only or With Lyro AI",
+              "Starter and Growth include up to 10 agent seats",
+              "Plus starts at $300/month plus usage and Premium has custom pricing"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Tidio Help Center article updated November 24, 2026; most current structured pricing source found."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Official help-center pricing and limits captured; verify region and selected conversation mode at checkout."
+        }
+      }
+    },
+    {
+      "catalogId": 86,
+      "name": "LiveChat",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Text / LiveChat",
+          "productName": "LiveChat",
+          "productUrl": "https://www.livechat.com/",
+          "officialHomepageUrl": "https://www.livechat.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "subscription",
+          "freePlan": "unknown",
+          "freeTrial": "unknown",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "annually",
+          "billingUnit": "Legacy LiveChat plan guide lists Starter $19, Team $49 and Business $79 per agent/month billed annually; Enterprise custom. Currency code is not explicit in the guide.",
+          "pricingPageUrl": "https://www.livechat.com/help/choosing-the-right-plan/",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Starter",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$19 per agent/month billed annually.",
+              "evidenceRefs": [
+                "livechat-plan-guide",
+                "livechat-product-transition"
+              ]
+            },
+            {
+              "name": "Team",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$49 per agent/month billed annually.",
+              "evidenceRefs": [
+                "livechat-plan-guide",
+                "livechat-product-transition"
+              ]
+            },
+            {
+              "name": "Business",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$79 per agent/month billed annually.",
+              "evidenceRefs": [
+                "livechat-plan-guide",
+                "livechat-product-transition"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing; contact sales.",
+              "evidenceRefs": [
+                "livechat-plan-guide",
+                "livechat-product-transition"
+              ]
+            }
+          ],
+          "pricingNotes": "Official LiveChat help article lists legacy LiveChat plan names and prices. Current LiveChat pricing page says new trials are now offered under Text, a product from the same team; existing LiveChat accounts retain their current plans and prices. Currency is not explicitly identified in the legacy guide. Do not conflate Text pricing with legacy LiveChat."
+        },
+        "evidence": [
+          {
+            "id": "livechat-plan-guide",
+            "url": "https://www.livechat.com/help/choosing-the-right-plan/",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Legacy LiveChat has Starter, Team, Business and Enterprise plans",
+              "Starter is $19 per agent/month billed annually",
+              "Team is $49 per agent/month billed annually",
+              "Business is $79 per agent/month billed annually",
+              "Enterprise uses custom pricing"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official LiveChat Help Center article updated March 13, 2026; currency code not explicit."
+          },
+          {
+            "id": "livechat-product-transition",
+            "url": "https://www.livechat.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "New trials now use Text plans from the team behind LiveChat",
+              "Existing LiveChat accounts retain their current account, plan and price",
+              "Text plans are separate from legacy LiveChat plans"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official current pricing page explains the product transition; Text pricing must not be assigned to LiveChat."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Legacy LiveChat pricing is captured but product transition and currency need confirmation."
+        }
+      }
+    }
+  ]
+}
