@@ -39,11 +39,11 @@ jobs:
           node scripts/build-catalog-pricing-gap-report.js
           node --test tests/*.test.js
       - name: Run D1.6 live official-source audit
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, 'source audit'))
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (contains(github.event.head_commit.message, 'source audit') || contains(github.event.head_commit.message, 'pricing review')))
         working-directory: source
         run: node scripts/audit-official-source-pages.js
       - name: Persist D1.6 audit report to its dedicated data branch
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, 'source audit'))
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (contains(github.event.head_commit.message, 'source audit') || contains(github.event.head_commit.message, 'pricing review')))
         working-directory: source
         env:
           GITHUB_TOKEN: ${{ github.token }}
