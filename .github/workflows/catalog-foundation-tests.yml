@@ -42,6 +42,10 @@ jobs:
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, 'source audit'))
         working-directory: source
         run: node scripts/audit-official-source-pages.js
+      - name: Build per-tool pricing review queue from live source audit
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, 'source audit'))
+        working-directory: source
+        run: node scripts/build-catalog-pricing-gap-report.js
       - name: Persist D1.6 audit report to its dedicated data branch
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, 'source audit'))
         working-directory: source
@@ -50,7 +54,8 @@ jobs:
         run: |
           set -euo pipefail
           cp reports/d1-6-official-source-audit.json "$RUNNER_TEMP/d1-6-official-source-audit.json"
-          rm -f reports/d1-6-official-source-audit.json
+          cp reports/catalog-pricing-gap-report.json "$RUNNER_TEMP/catalog-pricing-gap-report.json"
+          rm -f reports/d1-6-official-source-audit.json reports/catalog-pricing-gap-report.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
@@ -62,7 +67,8 @@ jobs:
           fi
           mkdir -p reports
           cp "$RUNNER_TEMP/d1-6-official-source-audit.json" reports/d1-6-official-source-audit.json
-          git add reports/d1-6-official-source-audit.json
+          cp "$RUNNER_TEMP/catalog-pricing-gap-report.json" reports/catalog-pricing-gap-report.json
+          git add reports/d1-6-official-source-audit.json reports/catalog-pricing-gap-report.json
           if ! git diff --cached --quiet; then
             git commit -m "reports(d1): refresh full-catalog official source audit"
             git push origin HEAD:d1-6-audit-reports
