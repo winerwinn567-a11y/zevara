@@ -1,0 +1,891 @@
+{
+  "batchId": "pricing-2026-12-official-source-020",
+  "createdAt": "2026-12-12",
+  "scope": "Official-source pricing capture for GrowthBook (ID 117), Flagsmith (ID 118), Clerk (ID 119), Auth0 (ID 120), and Okta (ID 121). All profiles remain internal review drafts.",
+  "targetMarket": "Identity and feature-management products use seat, MAU, request, organization and authentication-volume pricing. Only explicit ISO currency values may be structured; unlabelled dollar prices remain text.",
+  "rules": [
+    "Only official vendor pricing and support sources are used.",
+    "Do not infer USD from an unlabelled dollar sign.",
+    "GrowthBook uses seat-based pricing, not MAU or API-event billing; Starter Free is distinct from paid Pro/Enterprise.",
+    "Flagsmith offers a permanent Free plan and 14-day trials for Start-Up and Scale-Up; price display is currency-selector dependent.",
+    "Clerk's Pro/Business features can be tested in development instances, not a traditional time-limited trial.",
+    "Auth0 has a 22-day trial that automatically activates Free; B2C and B2B pricing differ and must remain separate.",
+    "Okta Workforce Identity and Customer Identity are distinct product families; the Integrator Free Plan is for non-production use only.",
+    "All profiles remain in_progress and are not verified or publicly promoted."
+  ],
+  "records": [
+    {
+      "catalogId": 117,
+      "name": "GrowthBook",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "GrowthBook",
+          "productName": "GrowthBook",
+          "productUrl": "https://www.growthbook.io/",
+          "officialHomepageUrl": "https://www.growthbook.io/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "unknown",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "unknown",
+          "billingUnit": "Starter Free supports up to 3 cloud users with unlimited feature flags, experiments and traffic; self-hosted free edition supports unlimited users. Pro supports up to 30 users; Enterprise is custom. Pricing is seat-based.",
+          "pricingPageUrl": "https://www.growthbook.io/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Starter Free",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "Free cloud plan for up to 3 users; unlimited feature flags, experiments and traffic; self-hosted free edition supports unlimited users.",
+              "evidenceRefs": [
+                "growthbook-pricing"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "unknown",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "Seat-based paid plan for up to 30 users with advanced experimentation, sequential tests, CUPED, sticky bucketing and product analytics; price not stated in captured page.",
+              "evidenceRefs": [
+                "growthbook-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing based on scale and licensing requirements; includes SSO/SCIM, advanced access control, data pipelines and dedicated support.",
+              "evidenceRefs": [
+                "growthbook-pricing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "growthbook-pricing"
+          ],
+          "limits": [
+            {
+              "metric": "Users",
+              "planName": "Starter Free",
+              "value": 3,
+              "unit": "users",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "growthbook-pricing"
+              ]
+            },
+            {
+              "metric": "Feature flags",
+              "planName": "Starter Free",
+              "value": "unlimited",
+              "unit": "flags",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "growthbook-pricing"
+              ]
+            },
+            {
+              "metric": "Experiments",
+              "planName": "Starter Free",
+              "value": "unlimited",
+              "unit": "experiments",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "growthbook-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "GrowthBook's model is seat-based, not based on MAUs or API events. Starter Free is up to three cloud users, while self-hosted free has unlimited users. Pro supports up to 30 users; price is not stated in captured official source. Enterprise is custom."
+        },
+        "evidence": [
+          {
+            "id": "growthbook-pricing",
+            "url": "https://www.growthbook.io/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "GrowthBook Starter Free supports up to 3 cloud users, unlimited flags, experiments and traffic",
+              "Self-hosted free edition supports unlimited users",
+              "Pro supports up to 30 users and advanced experimentation",
+              "Enterprise pricing is custom",
+              "GrowthBook uses seat-based pricing rather than MAU or API-event billing"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official GrowthBook pricing page and FAQ; no public Pro numeric price in captured text."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Free tier and seat-based model captured; Pro price remains unknown."
+        }
+      }
+    },
+    {
+      "catalogId": 118,
+      "name": "Flagsmith",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Flagsmith",
+          "productName": "Flagsmith",
+          "productUrl": "https://www.flagsmith.com/",
+          "officialHomepageUrl": "https://www.flagsmith.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "yes",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "monthly",
+          "billingUnit": "Free $0; Start-Up $40/month annual-billing equivalent or $45 monthly; Scale-Up $250/month annual equivalent or $300 monthly; Enterprise contact sales. Dollar currency code is not explicit in captured page text.",
+          "pricingPageUrl": "https://www.flagsmith.com/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "$0; 50,000 requests/month, 100,000 users in experiments, one team member, unlimited feature flags/environments/identities.",
+              "evidenceRefs": [
+                "flagsmith-pricing"
+              ]
+            },
+            {
+              "name": "Start-Up",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "$40/month annual-billing equivalent or $45 monthly; 1M requests/month, 500K users in experiments, 3 team members; 14-day trial.",
+              "evidenceRefs": [
+                "flagsmith-pricing"
+              ]
+            },
+            {
+              "name": "Scale-Up",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "$250/month annual-billing equivalent or $300 monthly; 5M+ requests/month, 2M+ experiment users, 5–20 team members; 14-day trial.",
+              "evidenceRefs": [
+                "flagsmith-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Contact sales; 5M+ requests/month, 5M+ experiment users, 20+ team members and private-cloud/self-hosted options.",
+              "evidenceRefs": [
+                "flagsmith-pricing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "flagsmith-pricing"
+          ],
+          "freeTrialEvidenceRefs": [
+            "flagsmith-pricing"
+          ],
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "Official page displays 14-day free trial for Start-Up and Scale-Up; card requirement is not stated in captured page.",
+            "evidenceRefs": [
+              "flagsmith-pricing"
+            ]
+          },
+          "limits": [
+            {
+              "metric": "Requests",
+              "planName": "Free",
+              "value": 50000,
+              "unit": "requests",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "flagsmith-pricing"
+              ]
+            },
+            {
+              "metric": "Experiment users",
+              "planName": "Free",
+              "value": 100000,
+              "unit": "users",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "flagsmith-pricing"
+              ]
+            },
+            {
+              "metric": "Team members",
+              "planName": "Free",
+              "value": 1,
+              "unit": "member",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "flagsmith-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "The pricing page has Pay Yearly and Pay Monthly toggles; dollar amounts are not assigned an ISO currency. Start-Up and Scale-Up include 14-day trials. Overages apply when request limits are exceeded; free plan users have seven days to upgrade before action is taken."
+        },
+        "evidence": [
+          {
+            "id": "flagsmith-pricing",
+            "url": "https://www.flagsmith.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Free plan is $0 and includes 50,000 requests/month, 100,000 experiment users and one team member",
+              "Start-Up is shown at $40/month annual equivalent or $45 monthly and includes 1M requests/month",
+              "Scale-Up is shown at $250/month annual equivalent or $300 monthly and includes 5M+ requests/month",
+              "Start-Up and Scale-Up offer 14-day free trials",
+              "Enterprise is contact sales with 20+ team members and private deployment options"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Flagsmith pricing page; no ISO currency code in captured text."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Free quotas, trial and pricing tiers captured; currency remains unconfirmed."
+        }
+      }
+    },
+    {
+      "catalogId": 119,
+      "name": "Clerk",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Clerk",
+          "productName": "Clerk",
+          "productUrl": "https://clerk.com/",
+          "officialHomepageUrl": "https://clerk.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "no",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "annually",
+          "billingUnit": "Hobby Free; Pro $20/month billed annually; Business $250/month billed annually; Enterprise custom. Dollar symbol not explicitly identified as an ISO currency in captured text.",
+          "pricingPageUrl": "https://clerk.com/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Hobby",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "Free; no credit card; up to 3 dashboard seats, unlimited applications, 50,000 monthly retained users per app and 5 user impersonations.",
+              "evidenceRefs": [
+                "clerk-pricing"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$20/month billed annually; includes 50,000 monthly retained users per app; additional MRUs priced separately.",
+              "evidenceRefs": [
+                "clerk-pricing"
+              ]
+            },
+            {
+              "name": "Business",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$250/month billed annually; 10 dashboard seats included, additional seats $20/month each.",
+              "evidenceRefs": [
+                "clerk-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "Custom annual pricing; contact sales.",
+              "evidenceRefs": [
+                "clerk-pricing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "clerk-pricing"
+          ],
+          "limits": [
+            {
+              "metric": "Dashboard seats",
+              "planName": "Hobby",
+              "value": 3,
+              "unit": "seats",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "clerk-pricing"
+              ]
+            },
+            {
+              "metric": "Applications",
+              "planName": "Hobby",
+              "value": "unlimited",
+              "unit": "applications",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "clerk-pricing"
+              ]
+            },
+            {
+              "metric": "Monthly retained users",
+              "planName": "Hobby",
+              "value": 50000,
+              "unit": "MRUs per app",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "clerk-pricing"
+              ]
+            },
+            {
+              "metric": "User impersonations",
+              "planName": "Hobby",
+              "value": 5,
+              "unit": "impersonations",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "clerk-pricing"
+              ]
+            },
+            {
+              "metric": "SSO connections",
+              "planName": "Pro",
+              "value": 1,
+              "unit": "connection",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "clerk-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Clerk says all plans support unlimited applications. Pro and Business prices are shown with monthly/annual toggles; ISO currency is not explicit in captured text. Pro/Business functionality can be tested in a development instance, but Clerk states there is no traditional time-limited trial."
+        },
+        "evidence": [
+          {
+            "id": "clerk-pricing",
+            "url": "https://clerk.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Hobby is free and requires no credit card",
+              "Pro is shown at $20/month billed annually",
+              "Business is shown at $250/month billed annually",
+              "Enterprise is custom and billed annually",
+              "Hobby includes up to 3 dashboard seats, unlimited apps, 50,000 MRUs per app and 5 impersonations",
+              "Pro includes one SSO connection and 50,000 MRUs per app",
+              "Clerk says there is no traditional time-limited trial; paid features can be tested in a development instance"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Clerk pricing page; dollar currency code not explicit in captured page text."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Free plan and feature quotas captured; prices remain raw text pending currency confirmation."
+        }
+      }
+    },
+    {
+      "catalogId": 120,
+      "name": "Auth0",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Okta",
+          "productName": "Auth0",
+          "productUrl": "https://auth0.com/",
+          "officialHomepageUrl": "https://auth0.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "yes",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "monthly",
+          "billingUnit": "Free supports up to 25,000 MAUs at $0. Essentials starts at $35/month for B2C or $150/month for B2B; Professional starts at $240/month for B2C or $800/month for B2B; Enterprise custom. Dollar currency code not explicit in captured FAQ.",
+          "pricingPageUrl": "https://auth0.com/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "$0/month; up to 25,000 external active users; no credit card required.",
+              "evidenceRefs": [
+                "auth0-pricing",
+                "auth0-faq"
+              ]
+            },
+            {
+              "name": "Essentials (B2C)",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "Starting at $35/month for B2C use; higher MAU volumes require sales.",
+              "evidenceRefs": [
+                "auth0-faq"
+              ]
+            },
+            {
+              "name": "Essentials (B2B)",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "Starting at $150/month for B2B use; higher MAU volumes require sales.",
+              "evidenceRefs": [
+                "auth0-faq"
+              ]
+            },
+            {
+              "name": "Professional (B2C)",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "Starting at $240/month for B2C use; higher MAU volumes require sales.",
+              "evidenceRefs": [
+                "auth0-faq"
+              ]
+            },
+            {
+              "name": "Professional (B2B)",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "Starting at $800/month for B2B use; higher MAU volumes require sales.",
+              "evidenceRefs": [
+                "auth0-faq"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom MAU tiers and enterprise pricing; contact sales.",
+              "evidenceRefs": [
+                "auth0-pricing",
+                "auth0-faq"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "auth0-pricing",
+            "auth0-faq"
+          ],
+          "freeTrialEvidenceRefs": [
+            "auth0-pricing"
+          ],
+          "trialDetails": {
+            "durationDays": 22,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "Official Auth0 pricing page says trial lasts 22 days, after which the Free plan activates automatically.",
+            "evidenceRefs": [
+              "auth0-pricing"
+            ]
+          },
+          "limits": [
+            {
+              "metric": "External active users",
+              "planName": "Free",
+              "value": 25000,
+              "unit": "MAUs",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "auth0-pricing",
+                "auth0-faq"
+              ]
+            },
+            {
+              "metric": "Machine-to-machine authentication",
+              "planName": "Free",
+              "value": 1000,
+              "unit": "authentications",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "auth0-pricing"
+              ]
+            },
+            {
+              "metric": "Organizations",
+              "planName": "Free",
+              "value": 5,
+              "unit": "organizations",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "auth0-pricing"
+              ]
+            },
+            {
+              "metric": "Log retention",
+              "planName": "Free",
+              "value": 1,
+              "unit": "day",
+              "period": "retention",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "auth0-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Auth0 pricing is based on MAUs and use case. B2C and B2B have different Essentials/Professional starting prices. Trial lasts 22 days and then automatically activates Free. Dollar amounts are not assigned an ISO currency code because the official FAQ does not explicitly identify it in captured text."
+        },
+        "evidence": [
+          {
+            "id": "auth0-pricing",
+            "url": "https://auth0.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Auth0 offers Free, Essentials, Professional and Enterprise plans",
+              "Free supports up to 25,000 external active users and requires no credit card",
+              "Trial lasts 22 days, then Free activates automatically",
+              "Essentials and Professional have B2C and B2B pricing variants",
+              "Enterprise is custom priced"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Auth0 pricing page; current plan feature table and trial details."
+          },
+          {
+            "id": "auth0-faq",
+            "url": "https://auth0.com/faq",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Auth0 Free includes up to 25,000 MAUs at $0/month",
+              "As of October 2026, Essentials starts at $35/month B2C or $150/month B2B",
+              "As of October 2026, Professional starts at $240/month B2C or $800/month B2B",
+              "Enterprise pricing is custom and depends on MAUs"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Auth0 FAQ; prices are date-stamped as of October 2026 and should be reconfirmed at checkout."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "B2C/B2B price distinctions, MAU limit and trial captured; numeric prices remain raw text pending currency confirmation."
+        }
+      }
+    },
+    {
+      "catalogId": 121,
+      "name": "Okta",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Okta",
+          "productName": "Okta",
+          "productUrl": "https://www.okta.com/",
+          "officialHomepageUrl": "https://www.okta.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "unknown",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "annually",
+          "billingUnit": "Workforce Identity Starter starts at $6/user/month and Essentials at $17/user/month; Professional and Enterprise custom. Customer Identity Enterprise base platform starts at $3,000/month with annual contract. Developer Integrator Free supports up to 10 active users; prices shown with $ but currency code not explicit.",
+          "pricingPageUrl": "https://www.okta.com/pricing/",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Integrator Free",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "Free non-production developer plan for up to 10 active users and 100 authentications/minute; no expiration, but org deactivates after 180 days of inactivity.",
+              "evidenceRefs": [
+                "okta-pricing"
+              ]
+            },
+            {
+              "name": "Workforce Identity Starter",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "Starts at $6 per user/month, billed annually; $1,500 annual contract minimum applies to Workforce Identity.",
+              "evidenceRefs": [
+                "okta-pricing"
+              ]
+            },
+            {
+              "name": "Workforce Identity Essentials",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "Starts at $17 per user/month, billed annually; $1,500 annual contract minimum applies.",
+              "evidenceRefs": [
+                "okta-pricing"
+              ]
+            },
+            {
+              "name": "Workforce Identity Professional",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "Contact sales for custom quote; billed annually.",
+              "evidenceRefs": [
+                "okta-pricing"
+              ]
+            },
+            {
+              "name": "Workforce Identity Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "Contact sales for custom quote; billed annually.",
+              "evidenceRefs": [
+                "okta-pricing"
+              ]
+            },
+            {
+              "name": "Customer Identity Enterprise Base Platform",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "Starts at $3,000/month; annual contract required; add-ons priced by usage.",
+              "evidenceRefs": [
+                "okta-pricing"
+              ]
+            },
+            {
+              "name": "Customer Identity B2C Suite",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "Inquire for pricing; annual contract; usage-based add-ons.",
+              "evidenceRefs": [
+                "okta-pricing"
+              ]
+            },
+            {
+              "name": "Customer Identity B2B Suite",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "Inquire for pricing; annual contract; usage-based add-ons.",
+              "evidenceRefs": [
+                "okta-pricing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "okta-pricing"
+          ],
+          "limits": [
+            {
+              "metric": "Active users",
+              "planName": "Integrator Free",
+              "value": 10,
+              "unit": "active users",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "okta-pricing"
+              ]
+            },
+            {
+              "metric": "Authentication rate limit",
+              "planName": "Integrator Free",
+              "value": 100,
+              "unit": "authentications per minute",
+              "period": "rate_limit",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "okta-pricing"
+              ]
+            },
+            {
+              "metric": "Authentication rate limit",
+              "planName": "Customer Identity Enterprise Base Platform",
+              "value": 600,
+              "unit": "authentications per second",
+              "period": "default_rate_limit",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "okta-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Okta Workforce Identity and Customer Identity are separate product families. Workforce Identity suites are per-user/month billed annually and have a $1,500 annual contract minimum. Customer Identity starts with an Enterprise base platform at $3,000/month billed annually; B2C/B2B suites and add-ons are usage/custom priced. Integrator Free is non-production and can deactivate after 180 days inactive. Dollar currency code not explicit in captured text."
+        },
+        "evidence": [
+          {
+            "id": "okta-pricing",
+            "url": "https://www.okta.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Workforce Identity Starter begins at $6/user/month and Essentials at $17/user/month; Professional and Enterprise are custom quotes",
+              "All Workforce Identity suites are billed annually and have a $1,500 annual contract minimum",
+              "Customer Identity Enterprise base platform begins at $3,000/month and requires an annual contract",
+              "Customer Identity B2C and B2B suites require inquiry for pricing",
+              "Okta Integrator Free Plan supports up to 10 active users and 100 authentications/minute",
+              "Integrator Free does not expire but organizations deactivate after 180 days of inactivity",
+              "Customer Identity Enterprise base platform has a default 600 authentications/minute rate limit"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Okta pricing page; separates Workforce Identity and Customer Identity pricing. Currency code not explicit in captured page text."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Workforce and Customer Identity packages and developer free plan captured; numeric prices remain raw text pending currency confirmation."
+        }
+      }
+    }
+  ]
+}
