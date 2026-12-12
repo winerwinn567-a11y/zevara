@@ -1,0 +1,651 @@
+{
+  "batchId": "pricing-2026-12-official-source-025",
+  "createdAt": "2026-12-12",
+  "scope": "Official-source pricing capture for Dropbox Sign (ID 142), signNow (ID 143), Adobe Acrobat Sign (ID 144), Workato (ID 145), and Tray.ai (ID 146). All profiles remain internal review drafts.",
+  "targetMarket": "E-signature platforms use per-seat and per-invite pricing; iPaaS/automation platforms use custom or consumption-based pricing. Separate product-level e-signature capability from enterprise Acrobat Sign Solutions.",
+  "rules": [
+    "Only official vendor pricing and documentation sources are used.",
+    "Dropbox Sign Free is limited to three signature requests per month; the paid-feature trial lasts 30 days and is separate from the free package.",
+    "SignNow has a 7-day trial, annual/monthly seat-based plans, and a separate site-license price per signature invite; currency code is not explicit in captured page text.",
+    "Adobe Acrobat Sign Solutions is enterprise e-signature software with custom quotes; Acrobat Standard/Pro for teams are separate PDF subscriptions and must not be used as Acrobat Sign prices.",
+    "Workato pricing is consumption-based and sales-assisted; no public numeric platform price is stated.",
+    "Tray Free includes a one-time $100 starter credit; Pro and Team list monthly prices but currency code is not explicit in captured page text.",
+    "All profiles remain in_progress and are not verified or publicly promoted."
+  ],
+  "records": [
+    {
+      "catalogId": 142,
+      "name": "Dropbox Sign",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Dropbox",
+          "productName": "Dropbox Sign",
+          "productUrl": "https://sign.dropbox.com/",
+          "officialHomepageUrl": "https://sign.dropbox.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "yes",
+          "currency": "USD",
+          "region": "United States",
+          "startingPrice": 15,
+          "billingInterval": "monthly",
+          "billingUnit": "Free package includes up to 3 signature requests/month. Essentials $15 USD/month; Standard $25 USD/user/month; Premium custom quote. Paid-feature trial lasts 30 days. Current promotions offer 15% off eligible monthly plans for 3 months or 30% off annual plans for the first year.",
+          "pricingPageUrl": "https://sign.dropbox.com/products/dropbox-sign/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Up to 3 signature requests/month; no paid subscription required.",
+              "evidenceRefs": [
+                "dropbox-sign-pricing",
+                "dropbox-sign-faq"
+              ]
+            },
+            {
+              "name": "Essentials",
+              "status": "available",
+              "price": 15,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$15 USD/month; $180 USD billed yearly; individual plan with unlimited signature requests and standard e-sign features.",
+              "evidenceRefs": [
+                "dropbox-sign-pricing"
+              ]
+            },
+            {
+              "name": "Standard",
+              "status": "available",
+              "price": 25,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$25 USD per user/month; starts at $600 USD billed yearly for two users; supports 2–5 users and team controls.",
+              "evidenceRefs": [
+                "dropbox-sign-pricing"
+              ]
+            },
+            {
+              "name": "Premium",
+              "status": "custom_quote",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "Custom quote for larger teams (5+ users), SSO, advanced signer authentication, bulk send and enhanced reporting.",
+              "evidenceRefs": [
+                "dropbox-sign-pricing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "dropbox-sign-faq"
+          ],
+          "freeTrialEvidenceRefs": [
+            "dropbox-sign-faq"
+          ],
+          "trialDetails": {
+            "durationDays": 30,
+            "creditCardRequired": "unknown",
+            "trialType": "full_featured",
+            "notes": "Official FAQ says a 30-day free trial includes key paid features; after trial, users can continue on a free package with up to three signature requests/month.",
+            "evidenceRefs": [
+              "dropbox-sign-faq"
+            ]
+          },
+          "limits": [
+            {
+              "metric": "Signature requests",
+              "planName": "Free",
+              "value": 3,
+              "unit": "requests",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "dropbox-sign-faq"
+              ]
+            },
+            {
+              "metric": "Users",
+              "planName": "Standard",
+              "value": "2–5",
+              "unit": "users",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "dropbox-sign-pricing"
+              ]
+            },
+            {
+              "metric": "Users",
+              "planName": "Premium",
+              "value": "5+",
+              "unit": "users",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "dropbox-sign-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "The page explicitly labels prices USD. Current promotional pricing (15% off monthly plans for three months or 30% off annual plans for one year) is separate from regular list price. Premium is custom quote. API pricing is a separate product and not included."
+        },
+        "evidence": [
+          {
+            "id": "dropbox-sign-pricing",
+            "url": "https://sign.dropbox.com/products/dropbox-sign/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Essentials is $15 USD/month and $180 USD billed yearly",
+              "Standard is $25 USD/user/month and starts at $600 USD billed yearly for two users",
+              "Premium is custom quote for larger teams",
+              "Essentials supports one user, Standard 2–5 users and Premium 5+ users",
+              "Eligible monthly plans receive 15% off first three months and eligible annual plans 30% off first year"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Dropbox Sign pricing page; regular list prices and promotional prices are distinguished."
+          },
+          {
+            "id": "dropbox-sign-faq",
+            "url": "https://sign.dropbox.com/backup/sign-pricing-backup",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Dropbox Sign offers a 30-day free trial with key paid features",
+              "After trial, a free package is available with up to three signature requests per month",
+              "Trial has no obligation to purchase"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Dropbox Sign pricing FAQ; card requirement not stated."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "USD list pricing, free package and trial captured; verify promotional eligibility and renewal price."
+        }
+      }
+    },
+    {
+      "catalogId": 143,
+      "name": "signNow",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "airSlate",
+          "productName": "signNow",
+          "productUrl": "https://www.signnow.com/",
+          "officialHomepageUrl": "https://www.signnow.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "subscription",
+          "freePlan": "no",
+          "freeTrial": "yes",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "annually",
+          "billingUnit": "Business $8/month billed annually ($20 monthly); Business Premium $15/month billed annually ($30 monthly); Enterprise $30/month billed annually ($50 monthly); Site License $1.50 per signature invite. Currency code not explicit in captured page text.",
+          "pricingPageUrl": "https://www.signnow.com/features/signnow-plans-and-pricing",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Business",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$8 per month billed annually or $20 monthly; unlimited users and 100 signature invites per user/year.",
+              "evidenceRefs": [
+                "signnow-pricing"
+              ]
+            },
+            {
+              "name": "Business Premium",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$15 per month billed annually or $30 monthly; unlimited users, 100 signature invites per user/year and advanced bulk signing.",
+              "evidenceRefs": [
+                "signnow-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$30 per month billed annually or $50 monthly; unlimited users, 100 signature invites per user/year and advanced security.",
+              "evidenceRefs": [
+                "signnow-pricing"
+              ]
+            },
+            {
+              "name": "Site License",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "$1.50 per signature invite; contact sales for volume discounts.",
+              "evidenceRefs": [
+                "signnow-pricing"
+              ]
+            }
+          ],
+          "freeTrialEvidenceRefs": [
+            "signnow-pricing"
+          ],
+          "trialDetails": {
+            "durationDays": 7,
+            "creditCardRequired": "unknown",
+            "trialType": "full_featured",
+            "notes": "Official signNow page states a free 7-day trial; payment-card requirement is not stated in captured text.",
+            "evidenceRefs": [
+              "signnow-pricing"
+            ]
+          },
+          "limits": [
+            {
+              "metric": "Signature invites",
+              "planName": "Business",
+              "value": 100,
+              "unit": "invites per user",
+              "period": "annually",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "signnow-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Paid plans include unlimited users but limit each user to 100 signature invites per year; additional invites are available. Site License uses per-invite pricing. Prices are shown with dollar signs but the official page does not explicitly identify ISO currency in captured text."
+        },
+        "evidence": [
+          {
+            "id": "signnow-pricing",
+            "url": "https://www.signnow.com/features/signnow-plans-and-pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Business is $8/month billed annually or $20 monthly",
+              "Business Premium is $15/month billed annually or $30 monthly",
+              "Enterprise is $30/month billed annually or $50 monthly",
+              "Site License is $1.50 per signature invite",
+              "All paid plans include unlimited users and 100 signature invites per user/year",
+              "signNow offers a free 7-day trial"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official signNow pricing page. Currency code not explicit in captured text."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Plan rates, invite limit and 7-day trial captured; currency remains unconfirmed."
+        }
+      }
+    },
+    {
+      "catalogId": 144,
+      "name": "Adobe Acrobat Sign",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Adobe",
+          "productName": "Acrobat Sign Solutions",
+          "productUrl": "https://www.adobe.com/acrobat/business/sign.html",
+          "officialHomepageUrl": "https://www.adobe.com/acrobat/business/sign.html",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "custom_quote",
+          "freePlan": "no",
+          "freeTrial": "unknown",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "custom",
+          "billingUnit": "Acrobat Sign Solutions is an enterprise e-signature product sold through Contact Sales; no public numeric price is displayed. Acrobat Standard/Pro for teams include basic e-signature features but are separate PDF products and are not the same as Acrobat Sign Solutions.",
+          "pricingPageUrl": "https://www.adobe.com/acrobat/business/pricing-plans.html",
+          "checkedAt": "2026-12-12",
+          "status": "custom_quote",
+          "plans": [
+            {
+              "name": "Acrobat Sign Solutions",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom enterprise quote for advanced e-signature integrations, signer authentication, compliance certifications, workflow automation and enterprise controls.",
+              "evidenceRefs": [
+                "adobe-sign-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Adobe explicitly distinguishes Acrobat Sign Solutions from Acrobat Standard/Pro. Standard/Pro include a subset of signature capabilities, but do not provide the same compliance and enterprise functionality. Do not copy Acrobat Standard/Pro prices into the Acrobat Sign profile."
+        },
+        "evidence": [
+          {
+            "id": "adobe-sign-pricing",
+            "url": "https://www.adobe.com/acrobat/business/pricing-plans.html",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Acrobat Sign Solutions requires contacting Adobe sales for pricing",
+              "Acrobat Standard and Pro e-signature capabilities do not offer the same level of compliance as Acrobat Sign Solutions",
+              "Acrobat Sign Solutions supports advanced e-signature integrations, signer authentication, industry-specific compliance certification, workflow automation and enterprise features",
+              "Acrobat Standard/Pro for teams are separate subscriptions with subset e-signature features"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Adobe pricing page; only Acrobat Sign Solutions quote is captured, not Acrobat Standard/Pro PDF plan prices."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Enterprise quote-only pricing captured; no public list price or free trial confirmed."
+        }
+      }
+    },
+    {
+      "catalogId": 145,
+      "name": "Workato",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Workato",
+          "productName": "Workato",
+          "productUrl": "https://www.workato.com/",
+          "officialHomepageUrl": "https://www.workato.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "usage_based",
+          "freePlan": "unknown",
+          "freeTrial": "demo_only",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "custom",
+          "billingUnit": "Workato platform editions and standalone AI Control Plane editions are quote-led; usage is measured by capabilities such as workflows, API management and event streams. Unlimited workspaces/users and 1,200+ connectors are included; no public numeric platform price is stated.",
+          "pricingPageUrl": "https://www.workato.com/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "custom_quote",
+          "plans": [
+            {
+              "name": "Workato Platform",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom quote based on platform edition, task/consumption volume, connectors and governance requirements.",
+              "evidenceRefs": [
+                "workato-pricing"
+              ]
+            },
+            {
+              "name": "AI Spend",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Standalone AI Control Plane edition for model registry, model gateway, routing, budgets and cost analytics; request a quote.",
+              "evidenceRefs": [
+                "workato-pricing"
+              ]
+            },
+            {
+              "name": "AI Governance",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Standalone AI Control Plane edition for model/agent/MCP governance, policy guardrails, identity, runtime controls and audit; request a quote.",
+              "evidenceRefs": [
+                "workato-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Workato pricing includes usage components and consumption tracking; the platform includes 1,200+ prebuilt connectors, unlimited workspaces and users. AI Spend and AI Governance are standalone quote-led editions. No public numeric price, free plan or free trial duration is established in the captured source; a demo is not a free trial."
+        },
+        "evidence": [
+          {
+            "id": "workato-pricing",
+            "url": "https://www.workato.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Workato platform pricing is usage/consumption based and plan details are available through sales",
+              "Workato includes 1,200+ prebuilt connectors, unlimited workspaces and users",
+              "Consumption is tracked by capability such as workflows, API management and event streams",
+              "AI Spend and AI Governance are standalone AI Control Plane editions that require a quote",
+              "No public numeric platform price is displayed in captured page"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Workato pricing page; quote-led platform and AI control plane."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Consumption model and standalone quote products captured; actual platform quote remains unknown."
+        }
+      }
+    },
+    {
+      "catalogId": 146,
+      "name": "Tray.ai",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Tray.ai",
+          "productName": "Tray AI Orchestration Platform",
+          "productUrl": "https://tray.ai/",
+          "officialHomepageUrl": "https://tray.ai/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "no",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "monthly",
+          "billingUnit": "Tray Free $0 with a one-time $100 starter credit; Pro $500/month with $100 usage included monthly; Team from $2,000/month with $250 usage included monthly; Enterprise custom with usage included. Currency code not explicit in captured page text.",
+          "pricingPageUrl": "https://tray.ai/pricing/",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "$0; one workspace, 24-hour history, unlimited builders/end users, $100 one-time starter credit and paid top-ups.",
+              "evidenceRefs": [
+                "tray-pricing"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "$500/month; $100 usage included monthly; 3 workspaces, 7-day history and standard support.",
+              "evidenceRefs": [
+                "tray-pricing"
+              ]
+            },
+            {
+              "name": "Team",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "From $2,000/month; $250 usage included monthly; 10 workspaces, 90-day history, SSO, log streaming and masking.",
+              "evidenceRefs": [
+                "tray-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing; usage included, unlimited workspaces, 180-day history, SCIM/IdP groups, data residency and HIPAA.",
+              "evidenceRefs": [
+                "tray-pricing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "tray-pricing"
+          ],
+          "limits": [
+            {
+              "metric": "Workspaces",
+              "planName": "Free",
+              "value": 1,
+              "unit": "workspace",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "tray-pricing"
+              ]
+            },
+            {
+              "metric": "History retention",
+              "planName": "Free",
+              "value": 24,
+              "unit": "hours",
+              "period": "retention",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "tray-pricing"
+              ]
+            },
+            {
+              "metric": "Workspaces",
+              "planName": "Pro",
+              "value": 3,
+              "unit": "workspaces",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "tray-pricing"
+              ]
+            },
+            {
+              "metric": "Workspaces",
+              "planName": "Team",
+              "value": 10,
+              "unit": "workspaces",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "tray-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Tray usage is one balance for Tasks, HCUs and document-AI pages; every plan has unlimited builders and end users (no per-seat charge). The $100 Free credit is one-time; Pro and Team have recurring monthly usage credits. HCU list price is $1. Currency code is not explicit in captured text."
+        },
+        "evidence": [
+          {
+            "id": "tray-pricing",
+            "url": "https://tray.ai/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Tray Free is $0 with a one-time $100 starter credit, one workspace and 24-hour history",
+              "Tray Pro is $500/month with $100 monthly usage included, three workspaces and seven-day history",
+              "Tray Team starts at $2,000/month with $250 monthly usage included, 10 workspaces and 90-day history",
+              "Tray Enterprise is custom with unlimited workspaces and 180-day history",
+              "All plans include unlimited builders and end users; no per-seat charge",
+              "One HCU costs $1 at list"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Tray.ai pricing page. Currency code not explicit in captured text; usage credit is separate from subscription price."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Free and paid tiers, usage credits and workspace limits captured; currency remains unconfirmed."
+        }
+      }
+    }
+  ]
+}
