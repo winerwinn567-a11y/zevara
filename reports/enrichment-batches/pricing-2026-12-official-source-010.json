@@ -1,0 +1,312 @@
+{
+  "batchId": "pricing-2026-12-official-source-010",
+  "createdAt": "2026-12-13",
+  "scope": "Official-source pricing evidence capture for Trello (catalog ID 75) and BambooHR (catalog ID 76). Internal review artifacts only; neither profile is verified or publicly promoted.",
+  "targetMarket": "USD amounts are recorded only where official vendor sources explicitly identify USD. Trello pricing reflects the US pricing page. BambooHR price presentation includes a Core discrepancy between the displayed headline and FAQ amount; Core remains unpriced pending confirmation.",
+  "rules": [
+    "Only claims visible on official vendor-owned pricing or support pages are recorded.",
+    "Numeric prices require explicit USD currency and billing basis.",
+    "Trello monthly and annual prices are kept as separate plan price options in descriptive billingUnit text; the canonical plan price is the annual per-user monthly equivalent.",
+    "BambooHR Core is left without a numeric price because the pricing card and FAQ show different amounts; no value is inferred.",
+    "Free trial duration is recorded only where official support documentation states it.",
+    "All profiles remain in_progress and are not verified or publicly promoted."
+  ],
+  "records": [
+    {
+      "catalogId": 75,
+      "name": "Trello",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Atlassian",
+          "productName": "Trello",
+          "productUrl": "https://trello.com/",
+          "officialHomepageUrl": "https://trello.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "yes",
+          "currency": "USD",
+          "region": "United States",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
+          "billingUnit": "Per user per month. Standard: $5 billed annually or $6 billed monthly; Premium: $10 billed annually or $12.50 billed monthly; Enterprise: $17.50 billed annually ($210 annual per user).",
+          "pricingPageUrl": "https://trello.com/en/pricing",
+          "checkedAt": "2026-12-13",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "unknown",
+              "billingUnit": "$0 USD; free for up to 10 collaborators per Workspace; up to 10 boards; 250 Workspace command runs/month; 10 MB per-file attachment limit.",
+              "evidenceRefs": [
+                "trello-pricing",
+                "trello-plan-guide"
+              ]
+            },
+            {
+              "name": "Standard",
+              "status": "available",
+              "price": 5,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "$5 per user/month billed annually; $6 per user/month billed monthly.",
+              "evidenceRefs": [
+                "trello-pricing"
+              ]
+            },
+            {
+              "name": "Premium",
+              "status": "available",
+              "price": 10,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "$10 per user/month billed annually; $12.50 per user/month billed monthly.",
+              "evidenceRefs": [
+                "trello-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "available",
+              "price": 17.5,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "$17.50 per user/month billed annually; $210 annual price per user.",
+              "evidenceRefs": [
+                "trello-pricing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "trello-pricing",
+            "trello-plan-guide"
+          ],
+          "freeTrialEvidenceRefs": [
+            "trello-plan-guide"
+          ],
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "Official support page describes a 14-day Premium Workspace trial. Card requirement is not stated in the cited support article.",
+            "evidenceRefs": [
+              "trello-plan-guide"
+            ]
+          },
+          "limits": [
+            {
+              "metric": "Open boards",
+              "planName": "Free",
+              "value": 10,
+              "unit": "boards per Workspace",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "trello-plan-guide"
+              ]
+            },
+            {
+              "metric": "Collaborators",
+              "planName": "Free",
+              "value": 10,
+              "unit": "collaborators per Workspace",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "trello-pricing",
+                "trello-plan-guide"
+              ]
+            },
+            {
+              "metric": "Workspace command runs",
+              "planName": "Free",
+              "value": 250,
+              "unit": "runs",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "trello-pricing"
+              ]
+            },
+            {
+              "metric": "Attachment size",
+              "planName": "Free",
+              "value": 10,
+              "unit": "MB per file",
+              "period": "per_file",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "trello-pricing",
+                "trello-plan-guide"
+              ]
+            },
+            {
+              "metric": "Workspace command runs",
+              "planName": "Standard",
+              "value": 1000,
+              "unit": "runs",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "trello-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "US pricing page explicitly displays USD. Prices are per user/month; annual and monthly billing differ. The free trial is a 14-day Premium Workspace trial, not a separate free plan. Enterprise price is annual only. Check current checkout locale and team size before publication."
+        },
+        "evidence": [
+          {
+            "id": "trello-pricing",
+            "url": "https://trello.com/en/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-13",
+            "supports": [
+              "Free plan costs $0 USD and supports up to 10 collaborators per Workspace",
+              "Standard is $5 USD per user/month billed annually or $6 billed monthly",
+              "Premium is $10 USD per user/month billed annually or $12.50 billed monthly",
+              "Enterprise is $17.50 USD per user/month billed annually ($210 annual per user)",
+              "Free includes 10 boards, 250 Workspace command runs/month and 10 MB per-file attachments"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official US pricing page; plan prices and included limits captured from vendor page."
+          },
+          {
+            "id": "trello-plan-guide",
+            "url": "https://support.atlassian.com/trello/docs/which-trello-plan-is-best-for-me/",
+            "sourceType": "official_help_page",
+            "checkedAt": "2026-12-13",
+            "supports": [
+              "Trello has Free, Standard, Premium and Enterprise plans",
+              "Free plan includes up to 10 open boards, up to 10 collaborators, 10 MB per attachment and 250 automation runs/month",
+              "Premium Workspace can be tried for 14 days"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Atlassian support documentation; confirms free-plan limits and 14-day Premium trial."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-13",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Captured from official Trello pricing and Atlassian support pages. Remains draft pending independent review and checkout-context confirmation."
+        }
+      }
+    },
+    {
+      "catalogId": 76,
+      "name": "BambooHR",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "BambooHR",
+          "productName": "BambooHR",
+          "productUrl": "https://www.bamboohr.com/",
+          "officialHomepageUrl": "https://www.bamboohr.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "subscription",
+          "freePlan": "unknown",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "United States",
+          "startingPrice": null,
+          "billingInterval": "monthly",
+          "billingUnit": "Per employee per month for organizations with more than 25 employees; flat monthly package pricing is stated for organizations with 25 employees or fewer.",
+          "pricingPageUrl": "https://www.bamboohr.com/pricing/",
+          "checkedAt": "2026-12-13",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Core",
+              "status": "available",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Pricing card displays $10 USD* per employee/month, while the FAQ states $10.25 USD per employee/month for organizations with more than 25 employees; numeric price withheld pending reconciliation. For 25 employees or fewer, FAQ lists $250 USD/month flat.",
+              "evidenceRefs": [
+                "bamboohr-pricing"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": 17.5,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$17.50 USD per employee/month for organizations with more than 25 employees; $425 USD/month flat for 25 employees or fewer.",
+              "evidenceRefs": [
+                "bamboohr-pricing"
+              ]
+            },
+            {
+              "name": "Elite",
+              "status": "available",
+              "price": 25,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$25 USD per employee/month for organizations with more than 25 employees; $650 USD/month flat for 25 employees or fewer.",
+              "evidenceRefs": [
+                "bamboohr-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Official pricing page states per-employee monthly billing for organizations above 25 employees and flat monthly fees for 25 or fewer. Core has a source discrepancy: pricing card shows $10 USD* while FAQ says $10.25 USD. Core numeric price remains null pending clarification. Free-plan and free-trial availability are not established by the captured pricing source."
+        },
+        "evidence": [
+          {
+            "id": "bamboohr-pricing",
+            "url": "https://www.bamboohr.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-13",
+            "supports": [
+              "Pricing card displays Core at $10 USD* per employee/month",
+              "Pricing card displays Pro at $17 USD* per employee/month and Elite at $25 USD* per employee/month",
+              "FAQ states pricing starts at $10.25 USD per employee/month for Core, $17.50 USD for Pro and $25 USD for Elite for companies with more than 25 employees",
+              "FAQ states flat monthly pricing for companies with 25 employees or fewer: Core $250, Pro $425 and Elite $650 USD/month",
+              "Monthly and extended-term options are available; no annual-only contract is required"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official pricing page. Core card and FAQ differ ($10 vs $10.25); Core numeric field intentionally null. Pricing depends on employee count and volume discounts."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-13",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Official pricing page captured. Core price conflict is intentionally unresolved; free-plan/trial claims remain unknown."
+        }
+      }
+    }
+  ]
+}
