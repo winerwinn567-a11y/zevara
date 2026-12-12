@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T10:36:31.279Z",
+  "generatedAt": "2026-12-12T10:38:15.852Z",
   "purpose": "Per-tool pricing evidence review queue. This is an internal research worklist, not publishable pricing data.",
   "rules": [
     "Every catalog ID must have exactly one queue item.",
@@ -13,20 +13,20 @@
     "catalogCount": 1250,
     "profiledCount": 93,
     "unprofiledCount": 1157,
-    "candidateSignalsNeedsReviewCount": 630,
+    "candidateSignalsNeedsReviewCount": 631,
     "pricingPageReachableNoSignalsCount": 90,
     "homepageOnlyNeedsPricingSourceCount": 186,
-    "noReachableSourceCount": 303,
+    "noReachableSourceCount": 302,
     "requiresConfirmationCount": 41,
-    "totalCandidateEvidencePages": 1040,
-    "totalCandidateSignals": 5411,
+    "totalCandidateEvidencePages": 1042,
+    "totalCandidateSignals": 5412,
     "signalCounts": {
-      "free_trial": 386,
-      "usage_limit": 945,
-      "billing_interval": 1482,
+      "free_trial": 387,
+      "usage_limit": 942,
+      "billing_interval": 1483,
       "price": 1955,
       "free_plan": 156,
-      "custom_quote": 487
+      "custom_quote": 489
     }
   },
   "items": [
@@ -4319,10 +4319,29 @@
       "officialHomepageUrl": "https://claude.com/",
       "profileBatch": "pricing-2026-12-official-source-001.json",
       "profileReviewState": "in_progress",
-      "pricingStatus": "homepage_only_needs_pricing_source",
-      "candidateEvidence": [],
-      "signals": [],
-      "signalCounts": {},
+      "pricingStatus": "candidate_signals_needs_review",
+      "candidateEvidence": [
+        {
+          "url": "https://claude.com/resources/articles/claude-duet",
+          "title": "Introducing Claude Duet | Claude by Anthropic",
+          "canonicalUrl": "https://claude.com/resources/articles/claude-duet",
+          "sourceTrust": "same_official_host_link_from_homepage",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "signals": [
+        {
+          "type": "custom_quote",
+          "match": "Contact sales",
+          "context": "education K-12 teachers Life sciences Manufacturing Nonprofits Browse marketplace Customer stories Contact sales Resources Insights Resources Articles Webinars Changelog Customer stories Anthropic news Go further Learn Events Commun",
+          "sourceUrl": "https://claude.com/resources/articles/claude-duet",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        }
+      ],
+      "signalCounts": {
+        "custom_quote": 1
+      },
       "fields": {
         "pricingModel": {
           "status": "draft_value_needs_independent_review",
@@ -4353,7 +4372,7 @@
           "value": "2026-12-12"
         }
       },
-      "nextAction": "discover_and_verify_vendor_pricing_page"
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
     },
     {
       "catalogId": 53,
@@ -12325,6 +12344,13 @@
       "profileReviewState": "not_started",
       "pricingStatus": "pricing_page_reachable_no_signals",
       "candidateEvidence": [
+        {
+          "url": "https://snseats.signnow.com/purchase/api/pricing",
+          "title": "Payment | signNow",
+          "canonicalUrl": null,
+          "sourceTrust": "same_official_host_link_from_homepage",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        },
         {
           "url": "https://snseats.signnow.com/purchase/business_plans/pricing",
           "title": "Payment | signNow",
@@ -32653,7 +32679,7 @@
         {
           "type": "free_trial",
           "match": "FREE trial",
-          "context": "Start your 14-day FREE trial today Solutions Features Pricing Log in Teams Get started Log in Get started Get Prezi&#x27;s most powerful features Af",
+          "context": "Start your 14-day FREE trial today Education Training Features Pricing Log in Teams Get started Log in Get started Get Prezi&#x27;s most powerful fe",
           "sourceUrl": "https://prezi.com/pricing/?click_source=logged_element&page_location=header&element_text=pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -35423,8 +35449,8 @@
       "pricingStatus": "pricing_page_reachable_no_signals",
       "candidateEvidence": [
         {
-          "url": "https://github.com/vloothuis/archplan/pull/37",
-          "title": "Sequence playback, verdicts per entry point, concern stickers by vloothuis · Pull Request #37 · vloothuis/archplan · GitHub",
+          "url": "https://github.com/Goose959/Karing-Subscription-Servers-List/commit/ee0e22bb29e696664656e4ab2d1741808dca2ba6",
+          "title": "Update proxylist.txt · Goose959/Karing-Subscription-Servers-List@ee0e22b · GitHub",
           "canonicalUrl": null,
           "sourceTrust": "same_official_host_link_from_homepage",
           "status": "reachable_official_source_candidate_not_claim_verification"
@@ -42210,14 +42236,6 @@
           "reviewState": "candidate_needs_review"
         },
         {
-          "type": "usage_limit",
-          "match": "0 minutes",
-          "context": "Pricing | Accounting & Payroll Price Chart Skip to content Chat (877) 968-7147 Login 0 days 0 hours 0 minutes 0 seconds until Jan 1st. It’s the easiest time to switch payroll. Get 30 days free and 50% off for 3 months. Products C",
-          "sourceUrl": "https://www.patriotsoftware.com/pricing/",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
           "type": "billing_interval",
           "match": "/month",
           "context": "$287/mo All pricing before the current 30 days free plus 50% off for 3 months. Basic Payroll is $17/month + $4 per worker paid; Full Service Payroll is $37/month + $5 per worker paid. Time & Attendance and HR Software are eac",
@@ -42260,8 +42278,8 @@
       ],
       "signalCounts": {
         "price": 5,
-        "usage_limit": 2,
-        "billing_interval": 4
+        "billing_interval": 4,
+        "usage_limit": 1
       },
       "fields": {
         "pricingModel": {
@@ -68876,7 +68894,7 @@
       "officialHomepageUrl": "https://www.restaurant365.com/",
       "profileBatch": null,
       "profileReviewState": "not_started",
-      "pricingStatus": "no_reachable_source",
+      "pricingStatus": "homepage_only_needs_pricing_source",
       "candidateEvidence": [],
       "signals": [],
       "signalCounts": {},
@@ -68910,7 +68928,7 @@
           "value": null
         }
       },
-      "nextAction": "retry_official_source_or_find_vendor_owned_documentation"
+      "nextAction": "discover_and_verify_vendor_pricing_page"
     },
     {
       "catalogId": 773,
@@ -69498,7 +69516,7 @@
         {
           "type": "free_trial",
           "match": "14-day trial",
-          "context": "oducts Customers Pricing Company Resources Sign in Get started Find a plan to fuel your goals. Free 14-day trial of All-in-One Change plan or cancel anytime Add payroll to any plan No credit card required 6 Months Free: Payroll & Pl",
+          "context": "and when a call-out or a rush hits, it helps you cover the shift and keep your team on track. Free 14-day trial of All-in-One Change plan or cancel anytime Add payroll to any plan No credit card required 6 Months Free: Payroll & Pl",
           "sourceUrl": "https://www.joinhomebase.com/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -71573,17 +71591,9 @@
       ],
       "signals": [
         {
-          "type": "usage_limit",
-          "match": "15 minutes",
-          "context": "Puzzle streamlined payroll with Tipalti—processing 180 payments monthly for 80 LATAM contractors in 15 minutes, reducing risk and stress. Product Mass Payments Region United States Industry Business services Size Sub 100 Read Cust",
-          "sourceUrl": "https://tipalti.com/mass-payments/self-billing-invoice/",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
           "type": "billing_interval",
           "match": "monthly",
-          "context": "stomer Stories Explore our customer success stories Vydia With Tipalti, Vydia now executes reliable monthly royalty payouts and large-scale advances through a centralized payments process. Product Accounts Payable Mass Payments",
+          "context": "y The Art of Problem Solving Art of Problem Solving cut 5 days of manual payment work and shortened monthly close time by 20 days. Product Mass Payments Region United States Industry Non-profit Size 100 &#8211; 1000 Read Custom",
           "sourceUrl": "https://tipalti.com/mass-payments/self-billing-invoice/",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -71646,7 +71656,6 @@
         }
       ],
       "signalCounts": {
-        "usage_limit": 1,
         "billing_interval": 2,
         "price": 4,
         "custom_quote": 2
@@ -74175,8 +74184,8 @@
       "signals": [
         {
           "type": "price",
-          "match": "£99 per month",
-          "context": "ss Center Contact Us Request a Demo Sign In The Simplest & Most Transparent Pricing In The Industry £99 per month + 3% online booking fee* Enjoy higher conversion rates and happier customers &#8211; with no fees on offline bookings.",
+          "match": "$99 per month",
+          "context": "ss Center Contact Us Request a Demo Sign In The Simplest & Most Transparent Pricing In The Industry $99 per month + 3% online booking fee* Enjoy higher conversion rates and happier customers &#8211; with no fees on offline bookings.",
           "sourceUrl": "https://www.checkfront.com/pricing/",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -74184,7 +74193,7 @@
         {
           "type": "billing_interval",
           "match": "per month",
-          "context": "enter Contact Us Request a Demo Sign In The Simplest & Most Transparent Pricing In The Industry £99 per month + 3% online booking fee* Enjoy higher conversion rates and happier customers &#8211; with no fees on offline bookings.",
+          "context": "enter Contact Us Request a Demo Sign In The Simplest & Most Transparent Pricing In The Industry $99 per month + 3% online booking fee* Enjoy higher conversion rates and happier customers &#8211; with no fees on offline bookings.",
           "sourceUrl": "https://www.checkfront.com/pricing/",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -85611,7 +85620,7 @@
         {
           "type": "price",
           "match": "$16.75 /month",
-          "context": "additional time for longer or more complex projects. Start free Start free {most popular} Standard $16.75 /month $199/year $25 /month More space to write, revise, and collaborate. Includes: 10 collaborators per project — The number",
+          "context": "additional time for longer or more complex projects. Start free Start free {most popular} Standard $16.75 /month $199/year $25 /month More room to collaborate, refine your work and bring your ideas together. Includes: 10 collaborato",
           "sourceUrl": "https://www.overleaf.com/user/subscription/plans",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -85619,7 +85628,7 @@
         {
           "type": "price",
           "match": "$199/year",
-          "context": "me for longer or more complex projects. Start free Start free {most popular} Standard $16.75 /month $199/year $25 /month More space to write, revise, and collaborate. Includes: 10 collaborators per project — The number of people",
+          "context": "me for longer or more complex projects. Start free Start free {most popular} Standard $16.75 /month $199/year $25 /month More room to collaborate, refine your work and bring your ideas together. Includes: 10 collaborators per pro",
           "sourceUrl": "https://www.overleaf.com/user/subscription/plans",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -85627,7 +85636,7 @@
         {
           "type": "price",
           "match": "$25 /month",
-          "context": "ger or more complex projects. Start free Start free {most popular} Standard $16.75 /month $199/year $25 /month More space to write, revise, and collaborate. Includes: 10 collaborators per project — The number of people you can inv",
+          "context": "ger or more complex projects. Start free Start free {most popular} Standard $16.75 /month $199/year $25 /month More room to collaborate, refine your work and bring your ideas together. Includes: 10 collaborators per project — The",
           "sourceUrl": "https://www.overleaf.com/user/subscription/plans",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -85635,7 +85644,7 @@
         {
           "type": "price",
           "match": "$33.25 /month",
-          "context": "to groups at degree-granting institutions. * Get Standard Try for free instead arrow_right_alt Pro $33.25 /month $399/year $45 /month Best for individuals and teams collaborating on complex projects. Includes: Unlimited collaborator",
+          "context": "to groups at degree-granting institutions. * Get Standard Try for free instead arrow_right_alt Pro $33.25 /month $399/year $45 /month Advanced tools and unlimited collaboration for your most ambitious projects. Includes: Unlimited c",
           "sourceUrl": "https://www.overleaf.com/user/subscription/plans",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -85643,7 +85652,7 @@
         {
           "type": "usage_limit",
           "match": "1 user",
-          "context": "or longer or more complex projects. Save an extra 10% on group licenses How many users do you need? 1 user keyboard_arrow_down 1 user 2 users 3 users 4 users 5 users 10 users 20 users 20+ users? Contact sales to get the best d",
+          "context": "to Claude or ChatGPT to let them work with your projects. (coming soon) How many users do you need? 1 user keyboard_arrow_down 1 user 2 users 3 users 4 users 5 users 10 users 20 users 20+ users? Contact sales to get the best d",
           "sourceUrl": "https://www.overleaf.com/user/subscription/plans",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -85651,7 +85660,7 @@
         {
           "type": "usage_limit",
           "match": "2 users",
-          "context": ". Save an extra 10% on group licenses How many users do you need? 1 user keyboard_arrow_down 1 user 2 users 3 users 4 users 5 users 10 users 20 users 20+ users? Contact sales to get the best discounts. Get Standard Apply 40% ac",
+          "context": "ork with your projects. (coming soon) How many users do you need? 1 user keyboard_arrow_down 1 user 2 users 3 users 4 users 5 users 10 users 20 users 20+ users? Contact sales to get the best discounts. Save an extra 10% on grou",
           "sourceUrl": "https://www.overleaf.com/user/subscription/plans",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -85659,7 +85668,7 @@
         {
           "type": "usage_limit",
           "match": "3 users",
-          "context": "n extra 10% on group licenses How many users do you need? 1 user keyboard_arrow_down 1 user 2 users 3 users 4 users 5 users 10 users 20 users 20+ users? Contact sales to get the best discounts. Get Standard Apply 40% academic d",
+          "context": "your projects. (coming soon) How many users do you need? 1 user keyboard_arrow_down 1 user 2 users 3 users 4 users 5 users 10 users 20 users 20+ users? Contact sales to get the best discounts. Save an extra 10% on group licens",
           "sourceUrl": "https://www.overleaf.com/user/subscription/plans",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -85667,7 +85676,7 @@
         {
           "type": "usage_limit",
           "match": "4 users",
-          "context": "10% on group licenses How many users do you need? 1 user keyboard_arrow_down 1 user 2 users 3 users 4 users 5 users 10 users 20 users 20+ users? Contact sales to get the best discounts. Get Standard Apply 40% academic discount",
+          "context": "ojects. (coming soon) How many users do you need? 1 user keyboard_arrow_down 1 user 2 users 3 users 4 users 5 users 10 users 20 users 20+ users? Contact sales to get the best discounts. Save an extra 10% on group licenses Get S",
           "sourceUrl": "https://www.overleaf.com/user/subscription/plans",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -85675,7 +85684,7 @@
         {
           "type": "usage_limit",
           "match": "5 users",
-          "context": "roup licenses How many users do you need? 1 user keyboard_arrow_down 1 user 2 users 3 users 4 users 5 users 10 users 20 users 20+ users? Contact sales to get the best discounts. Get Standard Apply 40% academic discount — Availa",
+          "context": "(coming soon) How many users do you need? 1 user keyboard_arrow_down 1 user 2 users 3 users 4 users 5 users 10 users 20 users 20+ users? Contact sales to get the best discounts. Save an extra 10% on group licenses Get Standard",
           "sourceUrl": "https://www.overleaf.com/user/subscription/plans",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -85683,7 +85692,7 @@
         {
           "type": "billing_interval",
           "match": "Yearly",
-          "context": "yone, from individual students and researchers to large businesses and universities. Billing period Yearly 3+ months free 3+ months free info Available to students currently enrolled at a degree-granting institution. Student F",
+          "context": "to your most ambitious collaborative project, find the plan that helps you do more. Billing period Yearly 3+ months free 3+ months free info Available to students currently enrolled at a degree-granting institution. Student F",
           "sourceUrl": "https://www.overleaf.com/user/subscription/plans",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -85691,7 +85700,7 @@
         {
           "type": "custom_quote",
           "match": "Contact sales",
-          "context": "eed? 1 user keyboard_arrow_down 1 user 2 users 3 users 4 users 5 users 10 users 20 users 20+ users? Contact sales to get the best discounts. Get Standard Apply 40% academic discount — Available to groups at degree-granting institutio",
+          "context": "eed? 1 user keyboard_arrow_down 1 user 2 users 3 users 4 users 5 users 10 users 20 users 20+ users? Contact sales to get the best discounts. Save an extra 10% on group licenses Get Standard Apply 40% academic discount — Available to",
           "sourceUrl": "https://www.overleaf.com/user/subscription/plans",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -94284,115 +94293,133 @@
       "pricingStatus": "requires_confirmation",
       "candidateEvidence": [
         {
-          "url": "https://proton.me/pass/pricing",
-          "title": "Proton Pass: Pricing &amp; Plans | Proton",
-          "canonicalUrl": "https://proton.me/pass/pricing",
-          "sourceTrust": "catalog_candidate_same_official_host",
+          "url": "https://proton.me/business/pass/pricing",
+          "title": "Business password manager plans and pricing | Proton for Business",
+          "canonicalUrl": "https://proton.me/business/pass/pricing",
+          "sourceTrust": "same_official_host_link_from_homepage",
           "status": "reachable_official_source_candidate_not_claim_verification"
         }
       ],
       "signals": [
         {
           "type": "price",
-          "match": "$0.00 /month",
-          "context": "Sign in Open menu Proton Pass pricing and plans Individuals | Businesses Monthly Yearly Proton Free $0.00 /month Proton Free No credit card required Unlimited logins, notes and credit cards Unlimited devices Browser, mobile, and des",
-          "sourceUrl": "https://proton.me/pass/pricing",
+          "match": "$0.00",
+          "context": "ontact sales Open menu Protect your business data with a Proton Pass plan Monthly Yearly Pass Basic $0.00 3 to 10 users Get started free Includes these features: Unlimited logins, notes, and credit cards One device One secure",
+          "sourceUrl": "https://proton.me/business/pass/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
         },
         {
           "type": "price",
-          "match": "$4.99",
-          "context": "used passwords Passkeys supported on all devices Easy password import Recommended 40% off Pass Plus $4.99 $2.99 /month Get Pass Plus Get everything in Free, plus: Unlimited hide-my-email aliases Built-in 2FA authenticator Sec",
-          "sourceUrl": "https://proton.me/pass/pricing",
+          "match": "$1.99 /user",
+          "context": "sharing Built-in 2FA authenticator Passkey support 10 hide-my-email aliases 60% off Pass Essentials $1.99 /user per month 3 to 30 users Buy now Try free for 14 days Everything in Pass Basic, plus: Browser, mobile, and desktop apps",
+          "sourceUrl": "https://proton.me/business/pass/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
         },
         {
           "type": "price",
-          "match": "$2.99 /month",
-          "context": "asswords Passkeys supported on all devices Easy password import Recommended 40% off Pass Plus $4.99 $2.99 /month Get Pass Plus Get everything in Free, plus: Unlimited hide-my-email aliases Built-in 2FA authenticator Secure vault sha",
-          "sourceUrl": "https://proton.me/pass/pricing",
+          "match": "$23.88.",
+          "context": "apps Dark Web Monitoring Password health check Unlimited hide-my-email aliases 50 vaults Billed at $23.88. Taxes may apply. Recommended 29% off Pass Professional $4.99 /user per month Minimum 3 users Buy now Try free for 14 da",
+          "sourceUrl": "https://proton.me/business/pass/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
         },
         {
           "type": "price",
-          "match": "$35.88",
-          "context": "onal mailboxes for aliases Initiate an email from your alias Command line interface (CLI) Billed at $35.88 for the first 12 months, then renews at $35.88 every 12 months. 29% off Pass Family $6.99 $4.99 /month Get Pass Family",
-          "sourceUrl": "https://proton.me/pass/pricing",
+          "match": "$4.99 /user",
+          "context": "my-email aliases 50 vaults Billed at $23.88. Taxes may apply. Recommended 29% off Pass Professional $4.99 /user per month Minimum 3 users Buy now Try free for 14 days Everything in Pass Essentials, plus: SSO and SCIM Detailed activ",
+          "sourceUrl": "https://proton.me/business/pass/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
         },
         {
           "type": "price",
-          "match": "$6.99",
-          "context": "illed at $35.88 for the first 12 months, then renews at $35.88 every 12 months. 29% off Pass Family $6.99 $4.99 /month Get Pass Family Get everything in Pass Plus for up to 6 users 6 Pass Plus accounts Admin panel for your fa",
-          "sourceUrl": "https://proton.me/pass/pricing",
+          "match": "$59.88.",
+          "context": "ders and subfolders SIEM integration Command line interface (CLI) Group sharing SSH agent Billed at $59.88. Taxes may apply. 13% off Workspace Standard $12.99 /user per month Buy now Try free for 14 days All Proton products for",
+          "sourceUrl": "https://proton.me/business/pass/pricing",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "free_trial",
+          "match": "Try free",
+          "context": "upport 10 hide-my-email aliases 60% off Pass Essentials $1.99 /user per month 3 to 30 users Buy now Try free for 14 days Everything in Pass Basic, plus: Browser, mobile, and desktop apps Dark Web Monitoring Password health check",
+          "sourceUrl": "https://proton.me/business/pass/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
         },
         {
           "type": "usage_limit",
-          "match": "6 users",
-          "context": "onths. 29% off Pass Family $6.99 $4.99 /month Get Pass Family Get everything in Pass Plus for up to 6 users 6 Pass Plus accounts Admin panel for your family Billed at $59.88 for the first 12 months, then renews at $59.88 every",
-          "sourceUrl": "https://proton.me/pass/pricing",
+          "match": "10 users",
+          "context": "s Open menu Protect your business data with a Proton Pass plan Monthly Yearly Pass Basic $0.00 3 to 10 users Get started free Includes these features: Unlimited logins, notes, and credit cards One device One secure vault Secure",
+          "sourceUrl": "https://proton.me/business/pass/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
         },
         {
           "type": "usage_limit",
-          "match": "1 GB",
-          "context": "Plus Show only differences Ease of use Collapse Ease of use features Proton Free Pass Plus Storage 1 GB 10 GB Number of users 1 1 Desktop and mobile apps Included Included Web app and browser extensions Included Included Au",
-          "sourceUrl": "https://proton.me/pass/pricing",
+          "match": "30 users",
+          "context": "ticator Passkey support 10 hide-my-email aliases 60% off Pass Essentials $1.99 /user per month 3 to 30 users Buy now Try free for 14 days Everything in Pass Basic, plus: Browser, mobile, and desktop apps Dark Web Monitoring Pass",
+          "sourceUrl": "https://proton.me/business/pass/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
         },
         {
           "type": "usage_limit",
-          "match": "10 GB",
-          "context": "Show only differences Ease of use Collapse Ease of use features Proton Free Pass Plus Storage 1 GB 10 GB Number of users 1 1 Desktop and mobile apps Included Included Web app and browser extensions Included Included Automati",
-          "sourceUrl": "https://proton.me/pass/pricing",
+          "match": "3 users",
+          "context": "led at $23.88. Taxes may apply. Recommended 29% off Pass Professional $4.99 /user per month Minimum 3 users Buy now Try free for 14 days Everything in Pass Essentials, plus: SSO and SCIM Detailed activity logs Enterprise polici",
+          "sourceUrl": "https://proton.me/business/pass/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
         },
         {
           "type": "usage_limit",
-          "match": "50 GB",
-          "context": "ited $9.99 /month Get Proton Unlimited Ease of use Collapse Ease of use features Storage 1 GB 10 GB 50 GB 500 GB Number of users 1 1 6 1 Desktop and mobile apps Included Included Included Included Web app and browser extensio",
-          "sourceUrl": "https://proton.me/pass/pricing",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "usage_limit",
-          "match": "500 GB",
-          "context": "9.99 /month Get Proton Unlimited Ease of use Collapse Ease of use features Storage 1 GB 10 GB 50 GB 500 GB Number of users 1 1 6 1 Desktop and mobile apps Included Included Included Included Web app and browser extensions Incl",
-          "sourceUrl": "https://proton.me/pass/pricing",
+          "match": "1 TB",
+          "context": "ree for 14 days All Proton products for business, including: Password manager to secure credentials 1 TB storage per user 15 custom email domains Secure personal and shared calendar Cloud storage and sharing for large files",
+          "sourceUrl": "https://proton.me/business/pass/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
         },
         {
           "type": "billing_interval",
           "match": "Monthly",
-          "context": "on blog Discover Proton EN Sign in Open menu Proton Pass pricing and plans Individuals | Businesses Monthly Yearly Proton Free $0.00 /month Proton Free No credit card required Unlimited logins, notes and credit cards Unlimited",
-          "sourceUrl": "https://proton.me/pass/pricing",
+          "context": "er Proton EN Get started Contact sales Open menu Protect your business data with a Proton Pass plan Monthly Yearly Pass Basic $0.00 3 to 10 users Get started free Includes these features: Unlimited logins, notes, and credit car",
+          "sourceUrl": "https://proton.me/business/pass/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
         },
         {
           "type": "billing_interval",
           "match": "Yearly",
-          "context": "Discover Proton EN Sign in Open menu Proton Pass pricing and plans Individuals | Businesses Monthly Yearly Proton Free $0.00 /month Proton Free No credit card required Unlimited logins, notes and credit cards Unlimited devices",
-          "sourceUrl": "https://proton.me/pass/pricing",
+          "context": "n EN Get started Contact sales Open menu Protect your business data with a Proton Pass plan Monthly Yearly Pass Basic $0.00 3 to 10 users Get started free Includes these features: Unlimited logins, notes, and credit cards One",
+          "sourceUrl": "https://proton.me/business/pass/pricing",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "billing_interval",
+          "match": "per month",
+          "context": "t-in 2FA authenticator Passkey support 10 hide-my-email aliases 60% off Pass Essentials $1.99 /user per month 3 to 30 users Buy now Try free for 14 days Everything in Pass Basic, plus: Browser, mobile, and desktop apps Dark Web M",
+          "sourceUrl": "https://proton.me/business/pass/pricing",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "custom_quote",
+          "match": "Contact sales",
+          "context": "Open source Team Careers We’re hiring Proton Foundation Proton blog Discover Proton EN Get started Contact sales Open menu Protect your business data with a Proton Pass plan Monthly Yearly Pass Basic $0.00 3 to 10 users Get started",
+          "sourceUrl": "https://proton.me/business/pass/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
         }
       ],
       "signalCounts": {
         "price": 5,
-        "usage_limit": 5,
-        "billing_interval": 2
+        "free_trial": 1,
+        "usage_limit": 4,
+        "billing_interval": 3,
+        "custom_quote": 1
       },
       "fields": {
         "pricingModel": {
@@ -96915,40 +96942,40 @@
       "signals": [
         {
           "type": "price",
-          "match": "£0 per month",
-          "context": "s for your business No credit card needed 24/5 human support Save with annual billing Save 17% Free £0 per month, billed annually £0 per month, billed monthly Included bookings 10 Custom Features 1 Providers 1 Get Started Available",
+          "match": "$0 per month",
+          "context": "s for your business No credit card needed 24/5 human support Save with annual billing Save 17% Free $0 per month, billed annually $0 per month, billed monthly Included bookings 10 Custom Features 1 Providers 1 Get Started Available",
           "sourceUrl": "https://simplybook.me/en/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
         },
         {
           "type": "price",
-          "match": "£10.9 per month",
-          "context": "ers 1 Get Started Available options Booking website Booking widget Admin App Wordpress widget Basic £10.9 per month, billed annually £12.9 per month, billed monthly Included bookings 100 Custom Features 3 Providers 5 Get Started Availa",
+          "match": "$11.9 per month",
+          "context": "ers 1 Get Started Available options Booking website Booking widget Admin App Wordpress widget Basic $11.9 per month, billed annually $13.9 per month, billed monthly Included bookings 100 Custom Features 3 Providers 5 Get Started Availa",
           "sourceUrl": "https://simplybook.me/en/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
         },
         {
           "type": "price",
-          "match": "£12.9 per month",
-          "context": "ns Booking website Booking widget Admin App Wordpress widget Basic £10.9 per month, billed annually £12.9 per month, billed monthly Included bookings 100 Custom Features 3 Providers 5 Get Started Available options on Free+ Client App P",
+          "match": "$13.9 per month",
+          "context": "ns Booking website Booking widget Admin App Wordpress widget Basic $11.9 per month, billed annually $13.9 per month, billed monthly Included bookings 100 Custom Features 3 Providers 5 Get Started Available options on Free+ Client App P",
           "sourceUrl": "https://simplybook.me/en/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
         },
         {
           "type": "price",
-          "match": "£20.8 per month",
-          "context": "s 5 Get Started Available options on Free+ Client App Payments, Deposits, Tips Sales (POS) Standard £20.8 per month, billed annually £25 per month, billed monthly Included bookings 500 Custom Features 8 Providers 15 Get Started Availab",
+          "match": "$24.9 per month",
+          "context": "s 5 Get Started Available options on Free+ Client App Payments, Deposits, Tips Sales (POS) Standard $24.9 per month, billed annually $29.9 per month, billed monthly Included bookings 500 Custom Features 8 Providers 15 Get Started Avail",
           "sourceUrl": "https://simplybook.me/en/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
         },
         {
           "type": "price",
-          "match": "£25 per month",
-          "context": "on Free+ Client App Payments, Deposits, Tips Sales (POS) Standard £20.8 per month, billed annually £25 per month, billed monthly Included bookings 500 Custom Features 8 Providers 15 Get Started Available options on Basic+ Branded Cl",
+          "match": "$29.9 per month",
+          "context": "on Free+ Client App Payments, Deposits, Tips Sales (POS) Standard $24.9 per month, billed annually $29.9 per month, billed monthly Included bookings 500 Custom Features 8 Providers 15 Get Started Available options on Basic+ Branded Cl",
           "sourceUrl": "https://simplybook.me/en/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -96972,7 +96999,7 @@
         {
           "type": "billing_interval",
           "match": "annual",
-          "context": "hidden fees. Advanced features for your business No credit card needed 24/5 human support Save with annual billing Save 17% Free £0 per month, billed annually £0 per month, billed monthly Included bookings 10 Custom Features 1",
+          "context": "hidden fees. Advanced features for your business No credit card needed 24/5 human support Save with annual billing Save 17% Free $0 per month, billed annually $0 per month, billed monthly Included bookings 10 Custom Features 1",
           "sourceUrl": "https://simplybook.me/en/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -96980,7 +97007,7 @@
         {
           "type": "billing_interval",
           "match": "per month",
-          "context": "or your business No credit card needed 24/5 human support Save with annual billing Save 17% Free £0 per month, billed annually £0 per month, billed monthly Included bookings 10 Custom Features 1 Providers 1 Get Started Available",
+          "context": "or your business No credit card needed 24/5 human support Save with annual billing Save 17% Free $0 per month, billed annually $0 per month, billed monthly Included bookings 10 Custom Features 1 Providers 1 Get Started Available",
           "sourceUrl": "https://simplybook.me/en/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -96988,7 +97015,7 @@
         {
           "type": "billing_interval",
           "match": "billed annually",
-          "context": "iness No credit card needed 24/5 human support Save with annual billing Save 17% Free £0 per month, billed annually £0 per month, billed monthly Included bookings 10 Custom Features 1 Providers 1 Get Started Available options Booking w",
+          "context": "iness No credit card needed 24/5 human support Save with annual billing Save 17% Free $0 per month, billed annually $0 per month, billed monthly Included bookings 10 Custom Features 1 Providers 1 Get Started Available options Booking w",
           "sourceUrl": "https://simplybook.me/en/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -96996,7 +97023,7 @@
         {
           "type": "billing_interval",
           "match": "billed monthly",
-          "context": "/5 human support Save with annual billing Save 17% Free £0 per month, billed annually £0 per month, billed monthly Included bookings 10 Custom Features 1 Providers 1 Get Started Available options Booking website Booking widget Admin A",
+          "context": "/5 human support Save with annual billing Save 17% Free $0 per month, billed annually $0 per month, billed monthly Included bookings 10 Custom Features 1 Providers 1 Get Started Available options Booking website Booking widget Admin A",
           "sourceUrl": "https://simplybook.me/en/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -107159,8 +107186,8 @@
       "signals": [
         {
           "type": "price",
-          "match": "€11.50/month",
-          "context": "User Plans - Awwwards The Creative Pass Watch all courses for just €11.50/month search#close\"> search#toggleMobile\"> search#toggleDropdown\"> Explore search#doToogleTab\"> Awards Honor Mentions Nominee",
+          "match": "$12/month",
+          "context": "User Plans - Awwwards The Creative Pass Watch all courses for just $12/month search#close\"> search#toggleMobile\"> search#toggleDropdown\"> Explore search#doToogleTab\"> Awards Honor Mentions Nominee",
           "sourceUrl": "https://www.awwwards.com/plans/user-plans",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -107192,7 +107219,7 @@
         {
           "type": "billing_interval",
           "match": "/month",
-          "context": "User Plans - Awwwards The Creative Pass Watch all courses for just €11.50/month search#close\"> search#toggleMobile\"> search#toggleDropdown\"> Explore search#doToogleTab\"> Awards Honor Mentions Nominee",
+          "context": "User Plans - Awwwards The Creative Pass Watch all courses for just $12/month search#close\"> search#toggleMobile\"> search#toggleDropdown\"> Explore search#doToogleTab\"> Awards Honor Mentions Nominee",
           "sourceUrl": "https://www.awwwards.com/plans/user-plans",
           "verified": false,
           "reviewState": "candidate_needs_review"
