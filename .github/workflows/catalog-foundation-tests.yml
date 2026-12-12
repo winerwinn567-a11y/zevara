@@ -49,8 +49,10 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          node scripts/build-pricing-review-packets.js
           cp reports/d1-6-official-source-audit.json "$RUNNER_TEMP/d1-6-official-source-audit.json"
-          rm -f reports/d1-6-official-source-audit.json
+          cp reports/d1-6-pricing-review-packets.json "$RUNNER_TEMP/d1-6-pricing-review-packets.json"
+          rm -f reports/d1-6-official-source-audit.json reports/d1-6-pricing-review-packets.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
@@ -62,7 +64,8 @@ jobs:
           fi
           mkdir -p reports
           cp "$RUNNER_TEMP/d1-6-official-source-audit.json" reports/d1-6-official-source-audit.json
-          git add reports/d1-6-official-source-audit.json
+          cp "$RUNNER_TEMP/d1-6-pricing-review-packets.json" reports/d1-6-pricing-review-packets.json
+          git add reports/d1-6-official-source-audit.json reports/d1-6-pricing-review-packets.json
           if ! git diff --cached --quiet; then
             git commit -m "reports(d1): refresh full-catalog official source audit"
             git push origin HEAD:d1-6-audit-reports
