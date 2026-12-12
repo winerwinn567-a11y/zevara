@@ -31,21 +31,21 @@
           "currency": null,
           "region": null,
           "startingPrice": null,
-          "billingInterval": "unknown",
-          "billingUnit": "Open Source Free tier; Starter $90/month billed yearly ($100 monthly or $1,080/year); Pro $517.50/month billed yearly ($575 monthly or $6,210/year). Currency code is not explicit.",
-          "pricingPageUrl": "https://www.metabase.com/pricing?use_case=bi",
-          "checkedAt": "2026-12-11",
+          "billingInterval": "monthly",
+          "billingUnit": "Open Source is free with unlimited users. Starter is shown at $100/month or $90/month billed yearly plus $6/user/month; Pro is $575/month or $517.50/month billed yearly plus $12/user/month; Enterprise custom. Currency code not explicit in captured page text.",
+          "pricingPageUrl": "https://www.metabase.com/pricing",
+          "checkedAt": "2026-12-12",
           "status": "requires_confirmation",
           "plans": [
             {
-              "name": "Open Source Free",
+              "name": "Open Source",
               "status": "available",
               "price": null,
               "currency": null,
               "billingInterval": "unknown",
-              "billingUnit": "Free open-source/self-hosted offering; unlimited users, questions and dashboards",
+              "billingUnit": "Free; unlimited users, unlimited questions and dashboards; self-hosted.",
               "evidenceRefs": [
-                "metabase-price"
+                "metabase-pricing"
               ]
             },
             {
@@ -53,10 +53,10 @@
               "status": "available",
               "price": null,
               "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "$90/month billed yearly ($1,080/year) or $100/month; first 5 users included; extra users $6/user/month or $65/user/year",
+              "billingInterval": "monthly",
+              "billingUnit": "$100/month or $90/month billed yearly, plus $6/user/month; first 5 users included; 14-day trial.",
               "evidenceRefs": [
-                "metabase-price"
+                "metabase-pricing"
               ]
             },
             {
@@ -64,39 +64,62 @@
               "status": "available",
               "price": null,
               "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "$517.50/month billed yearly ($6,210/year) or $575/month; first 10 users included; extra users $12/user/month or $130/user/year",
+              "billingInterval": "monthly",
+              "billingUnit": "$575/month or $517.50/month billed yearly, plus $12/user/month; first 10 users included; 14-day trial.",
               "evidenceRefs": [
-                "metabase-price"
+                "metabase-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing; page also states prices start at $20,000/year.",
+              "evidenceRefs": [
+                "metabase-pricing"
               ]
             }
           ],
           "freePlanEvidenceRefs": [
-            "metabase-price"
+            "metabase-pricing"
           ],
           "freeTrialEvidenceRefs": [
-            "metabase-price"
+            "metabase-pricing"
           ],
           "trialDetails": {
             "durationDays": 14,
             "creditCardRequired": "unknown",
-            "trialType": "full_featured",
-            "notes": "Official page says 14 days free trial and upgrade anytime.",
+            "trialType": "limited",
+            "notes": "Official pricing page states 14-day free trials for Starter and Pro; card requirement is not stated in captured text.",
             "evidenceRefs": [
-              "metabase-price"
+              "metabase-pricing"
             ]
           },
           "limits": [
+            {
+              "metric": "Users",
+              "planName": "Open Source",
+              "value": "unlimited",
+              "unit": "users",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "metabase-pricing"
+              ]
+            },
             {
               "metric": "Included users",
               "planName": "Starter",
               "value": 5,
               "unit": "users",
-              "period": "included in plan",
+              "period": "included",
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "metabase-price"
+                "metabase-pricing"
               ]
             },
             {
@@ -104,40 +127,45 @@
               "planName": "Pro",
               "value": 10,
               "unit": "users",
-              "period": "included in plan",
+              "period": "included",
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "metabase-price"
+                "metabase-pricing"
               ]
             }
           ],
-          "pricingNotes": "Page has monthly/yearly selectors and states 10% savings on yearly billing. Currency ISO code is not explicit in captured text, so numeric prices remain null. Embedded Analytics is a separate pricing page."
+          "pricingNotes": "Metabase offers self-hosted Open Source and paid hosted plans. Prices include a base platform fee plus per-user fees after included users. Dollar amounts remain unstructured until ISO currency is confirmed. Enterprise pricing is custom and has a stated starting annual price."
         },
         "evidence": [
           {
-            "id": "metabase-price",
-            "url": "https://www.metabase.com/pricing?use_case=bi",
+            "id": "metabase-pricing",
+            "url": "https://www.metabase.com/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-11",
+            "checkedAt": "2026-12-12",
             "supports": [
-              "Open Source Free tier is listed",
-              "Starter lists $90/month billed yearly, $100/month and $1,080/year",
-              "Pro lists $517.50/month billed yearly, $575/month and $6,210/year",
-              "Starter includes first 5 users; extra users $6/month or $65/year",
-              "Pro includes first 10 users; extra users $12/month or $130/year",
-              "Official page advertises a 14-day free trial"
+              "Open Source is free and supports unlimited users",
+              "Starter is shown at $100/month or $90/month billed yearly plus $6/user/month, with first 5 users included",
+              "Pro is shown at $575/month or $517.50/month billed yearly plus $12/user/month, with first 10 users included",
+              "Starter and Pro offer 14-day free trials",
+              "Enterprise has custom pricing and price starts at $20,000/year"
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Currency code is not explicit; numeric prices intentionally remain null."
+            "notes": "Official Metabase pricing page. Currency code is not explicit in captured page text; separate base and user fees must be kept distinct."
           }
         ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
         "review": {
-          "reviewedAt": "2026-12-11",
+          "reviewedAt": "2026-12-12",
           "reviewer": null,
           "method": "official_source_review",
-          "notes": "Initial live official pricing-page capture. Claims remain in progress pending independent review."
+          "notes": "Plan structure, user allowances and trial terms captured; currency and card requirement remain unknown."
         }
       }
     },
