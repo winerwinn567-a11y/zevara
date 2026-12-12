@@ -6,7 +6,7 @@ function field(value, known = value !== undefined && value !== null && value !==
   return { status: known ? "present_in_draft" : "unknown_or_missing", value: known ? value : null };
 }
 
-function buildCatalogPricingGapReport({ catalog, batches } = {}) {
+function buildCatalogPricingGapReport({ catalog, batches, sourceAudit = null } = {}) {
   if (!Array.isArray(catalog)) throw new TypeError("catalog must be an array");
   if (!Array.isArray(batches)) throw new TypeError("batches must be an array");
 
@@ -24,6 +24,16 @@ function buildCatalogPricingGapReport({ catalog, batches } = {}) {
     }
   }
   const catalogIds = new Set(ids);
+  const liveSourceItems = new Map();
+  if (sourceAudit !== null) {
+    if (!sourceAudit || !Array.isArray(sourceAudit.items)) throw new TypeError("sourceAudit.items must be an array");
+    for (const sourceItem of sourceAudit.items) {
+      if (!sourceItem || !Number.isInteger(sourceItem.catalogId)) throw new TypeError("every live source audit item must have an integer catalogId");
+      if (!catalogIds.has(sourceItem.catalogId)) throw new Error("live source audit ID outside catalog: " + sourceItem.catalogId);
+      if (liveSourceItems.has(sourceItem.catalogId)) throw new Error("duplicate live source audit ID " + sourceItem.catalogId);
+      liveSourceItems.set(sourceItem.catalogId, sourceItem);
+    }
+  }
   for (const id of profiles.keys()) {
     if (!catalogIds.has(id)) throw new Error("profile ID outside catalog: " + id);
   }
@@ -33,6 +43,24 @@ function buildCatalogPricingGapReport({ catalog, batches } = {}) {
     const profile = match && match.profile;
     const pricing = profile && profile.pricing || {};
     const evidence = profile && Array.isArray(profile.evidence) ? profile.evidence : [];
+    const liveSource = liveSourceItems.get(item.id) || null;
+    const livePages = liveSource && Array.isArray(liveSource.pages) ? liveSource.pages : [];
+    const reachablePricingPages = livePages.filter(page => page && typeof page.kind === "string" && page.kind.startsWith("pricing") && page.status === "http_ok_html");
+    const liveClaimCandidates = reachablePricingPages.flatMap(page =>
+      (Array.isArray(page.pricingSignals) ? page.pricingSignals : []).map(signal => ({
+        type: signal.type || "unknown",
+        match: signal.match || null,
+        context: signal.context || null,
+        sourceUrl: page.finalUrl || page.url || null,
+        verified: false,
+        reviewState: "candidate_needs_review"
+      }))
+    );
+    const liveSourceState = !liveSource ? "live_source_audit_not_available"
+      : liveClaimCandidates.length ? "pricing_claims_need_manual_verification"
+      : reachablePricingPages.length ? "pricing_page_reached_no_extractable_signals"
+      : livePages.some(page => page && page.kind === "homepage" && page.status === "http_ok_html") ? "pricing_source_not_reached"
+      : "official_source_unreachable";
     const pricingEvidence = evidence.filter(source =>
       source && source.sourceType === "official_pricing_page" && safeHttpsUrl(source.url)
     );
@@ -75,6 +103,19 @@ function buildCatalogPricingGapReport({ catalog, batches } = {}) {
         regionalPricing: { status: regional.length ? "recorded_in_draft" : "not_recorded", count: regional.length },
         officialPricingEvidence: { status: pricingEvidence.length ? "primary_source_references_present_not_reverified" : "not_found", count: pricingEvidence.length }
       },
+      liveSourceReview: {
+        state: liveSourceState,
+        homepageReachable: livePages.some(page => page && page.kind === "homepage" && page.status === "http_ok_html"),
+        reachablePricingPageCount: reachablePricingPages.length,
+        claimCandidateCount: liveClaimCandidates.length,
+        claimCandidates: liveClaimCandidates,
+        verifiedClaimCount: 0,
+        nextAction: liveSourceState === "pricing_claims_need_manual_verification" ? "verify_each_candidate_against_vendor_plan_terms_and_record_field_level_evidence"
+          : liveSourceState === "pricing_page_reached_no_extractable_signals" ? "manually_review_reachable_pricing_page_for_non_text_or_unparsed_pricing"
+          : liveSourceState === "pricing_source_not_reached" ? "discover_pricing_page_from_vendor_help_docs_or_contact_vendor"
+          : liveSourceState === "official_source_unreachable" ? "retry_vendor_official_sources_or_find_alternate_official_documentation"
+          : "run_full_catalog_live_source_audit"
+      },
       nextAction: !hasProfile ? "discover_official_pricing_or_help_sources_and_create_review_profile"
         : state === "requires_confirmation" ? "resolve_vendor_source_conflict"
         : "independently_recheck_claims_and_complete_unknown_fields"
@@ -82,6 +123,9 @@ function buildCatalogPricingGapReport({ catalog, batches } = {}) {
   });
 
   const count = status => items.filter(item => item.pricingReviewState === status).length;
+  const liveStateCount = state => items.filter(item => item.liveSourceReview.state === state).length;
+  const liveSourceAuditCoverage = items.filter(item => item.liveSourceReview.state !== "live_source_audit_not_available").length;
+  const claimCandidatesAwaitingReview = items.reduce((sum, item) => sum + item.liveSourceReview.claimCandidateCount, 0);
   const fieldCounts = {};
   for (const key of ["pricingModel","freePlan","freeTrial","startingPrice","currency","billingInterval","pricingPage","checkedAt","plans","freePlanEvidence","freeTrialEvidence","trialDetails","limits","regionalPricing","officialPricingEvidence"]) {
     fieldCounts[key] = {
@@ -109,6 +153,13 @@ function buildCatalogPricingGapReport({ catalog, batches } = {}) {
       requiresConfirmationCount: count("requires_confirmation"),
       outdatedCount: count("outdated"),
       discontinuedCount: count("discontinued"),
+      liveSourceAuditCoverage,
+      pricingClaimsNeedManualVerification: liveStateCount("pricing_claims_need_manual_verification"),
+      pricingPagesWithoutExtractableSignals: liveStateCount("pricing_page_reached_no_extractable_signals"),
+      pricingSourcesNotReached: liveStateCount("pricing_source_not_reached"),
+      officialSourcesUnreachable: liveStateCount("official_source_unreachable"),
+      claimCandidatesAwaitingReview,
+      verifiedLiveClaims: 0,
       fieldCounts
     },
     items
