@@ -130,3 +130,8 @@ All 5,369 signals remain `candidate_needs_review` with `verified: false`. These 
 ## Batch 019 live source audit trigger
 
 - Trigger a fresh full-catalog scan after adding Crazy Egg, VWO, Optimizely, LaunchDarkly and Statsig draft profiles. Audit/report/queue artifacts remain unverified internal review data.
+
+
+## Batch 020 live source audit trigger
+
+- Trigger a fresh full-catalog scan after adding GrowthBook, Flagsmith, Clerk, Auth0 and Okta draft profiles. The generated audit/report/queue remain unverified internal review data.
