@@ -1,0 +1,707 @@
+{
+  "batchId": "pricing-2026-12-official-source-018",
+  "createdAt": "2026-12-12",
+  "scope": "Official-source pricing capture for Mixpanel (ID 107), PostHog (ID 108), Fullstory (ID 109), Pendo (ID 110), and UserTesting (ID 111). All profiles remain internal review drafts.",
+  "targetMarket": "Only fixed prices with explicit ISO currency are structured. Product analytics and research tools frequently use event/MAU/test consumption, and custom quotes; record allowances and billing models rather than guessing a monthly price.",
+  "rules": [
+    "Only official vendor pricing and support pages are used.",
+    "Separate permanent free tiers from time-limited trials and from one-off free tests.",
+    "Mixpanel Growth uses event-volume pricing; the public estimator is scenario-based, so no example estimate is stored as a universal price.",
+    "PostHog free allowances are per product and organization-wide; pay-as-you-go charges begin only above free allowances or when adding paid features/projects.",
+    "Fullstory plans are quote/demo-based; no public numeric pricing is stated.",
+    "Pendo Free is limited to 500 monthly active users; the 30-day trial is separate from the permanent free plan; Novus free beta is a separate product.",
+    "UserTesting pricing varies by test usage or enterprise scope; free website test and trial are not a permanent plan.",
+    "All profiles remain in_progress and are not verified or publicly promoted."
+  ],
+  "records": [
+    {
+      "catalogId": 107,
+      "name": "Mixpanel",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Mixpanel",
+          "productName": "Mixpanel",
+          "productUrl": "https://mixpanel.com/",
+          "officialHomepageUrl": "https://mixpanel.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "no",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "usage_based",
+          "billingUnit": "Free is permanent and includes up to 1M events/month, 10K session replays/month, 1K monthly experiment users and 10 active feature flags. Growth starts at $0 and scales by event volume; the online estimator displays scenario-based annual/monthly examples. Enterprise is quote-based.",
+          "pricingPageUrl": "https://mixpanel.com/pricing/",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "Free forever; no credit card; up to 1M events/month, 10K session replays/month, 1K MEU/month and 10 active feature flags.",
+              "evidenceRefs": [
+                "mixpanel-pricing"
+              ]
+            },
+            {
+              "name": "Growth",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "Starts at $0; first 1M events/month free, up to 20M events/month; event-volume pricing and volume discounts. Public estimator examples vary by selected volume and billing term.",
+              "evidenceRefs": [
+                "mixpanel-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing for up to 1T events/month, custom session replay and experiment/feature flag volumes.",
+              "evidenceRefs": [
+                "mixpanel-pricing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "mixpanel-pricing"
+          ],
+          "limits": [
+            {
+              "metric": "Events",
+              "planName": "Free",
+              "value": 1000000,
+              "unit": "events",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "mixpanel-pricing"
+              ]
+            },
+            {
+              "metric": "Session replays",
+              "planName": "Free",
+              "value": 10000,
+              "unit": "replays",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "mixpanel-pricing"
+              ]
+            },
+            {
+              "metric": "Experiment users",
+              "planName": "Free",
+              "value": 1000,
+              "unit": "monthly experiment users",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "mixpanel-pricing"
+              ]
+            },
+            {
+              "metric": "Active feature flags",
+              "planName": "Free",
+              "value": 10,
+              "unit": "flags",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "mixpanel-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Mixpanel Free is permanent and not a trial. Growth is usage/event-volume based and starts at $0; public calculator examples depend on selected event volume and billing term. Currency code is not explicit in captured page text. Enterprise is custom."
+        },
+        "evidence": [
+          {
+            "id": "mixpanel-pricing",
+            "url": "https://mixpanel.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Free forever requires no credit card and includes up to 1M events/month",
+              "Free includes 10K session replays/month, 1K monthly experiment users and 10 active feature flags",
+              "Growth starts at $0, includes first 1M events free and scales up to 20M events/month",
+              "Growth pricing varies by selected event volume and billing term",
+              "Enterprise has custom pricing and custom usage volumes"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Mixpanel pricing page; the price estimator is volume-specific and should not be copied as a universal list price."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Free limits and usage-based model captured; numeric Growth price remains unstructured."
+        }
+      }
+    },
+    {
+      "catalogId": 108,
+      "name": "PostHog",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "PostHog",
+          "productName": "PostHog",
+          "productUrl": "https://posthog.com/",
+          "officialHomepageUrl": "https://posthog.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "usage_based",
+          "freePlan": "yes",
+          "freeTrial": "no",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "monthly",
+          "billingUnit": "Permanent free tier renews monthly. Product allowances include 1M analytics events, 5K session recordings, 1M feature-flag requests, 100K exceptions, 1,500 survey responses, 1M source rows and 10 GB log ingestion. Pay-as-you-go charges only above included allowances or for paid products/features.",
+          "pricingPageUrl": "https://posthog.com/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "No credit card required; free monthly allowance across products; unlimited seats and support tickets; one project and one-year data retention.",
+              "evidenceRefs": [
+                "posthog-pricing",
+                "posthog-analytics-pricing"
+              ]
+            },
+            {
+              "name": "Pay-as-you-go",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "Same monthly free allowance; usage above the allowance is charged per product. Up to 6 projects and two-year data retention; billing limits can cap spend.",
+              "evidenceRefs": [
+                "posthog-pricing",
+                "posthog-analytics-pricing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "posthog-pricing"
+          ],
+          "limits": [
+            {
+              "metric": "Analytics events",
+              "planName": "Free",
+              "value": 1000000,
+              "unit": "events",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "posthog-pricing",
+                "posthog-analytics-pricing"
+              ]
+            },
+            {
+              "metric": "Session replay",
+              "planName": "Free",
+              "value": 5000,
+              "unit": "recordings",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "posthog-pricing"
+              ]
+            },
+            {
+              "metric": "Feature flag requests",
+              "planName": "Free",
+              "value": 1000000,
+              "unit": "requests",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "posthog-pricing"
+              ]
+            },
+            {
+              "metric": "Error tracking",
+              "planName": "Free",
+              "value": 100000,
+              "unit": "exceptions",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "posthog-pricing"
+              ]
+            },
+            {
+              "metric": "Surveys",
+              "planName": "Free",
+              "value": 1500,
+              "unit": "responses",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "posthog-pricing"
+              ]
+            },
+            {
+              "metric": "Sources",
+              "planName": "Free",
+              "value": 1000000,
+              "unit": "rows",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "posthog-pricing"
+              ]
+            },
+            {
+              "metric": "Logs",
+              "planName": "Free",
+              "value": 10,
+              "unit": "GB ingested",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "posthog-pricing"
+              ]
+            },
+            {
+              "metric": "Projects",
+              "planName": "Free",
+              "value": 1,
+              "unit": "project",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "posthog-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "PostHog has one signup/product with a permanent free allowance per product and pay-as-you-go above the limits. Billing is monthly and usage is measured per product. Some features are free for now or usage-based; exact per-unit rates vary by product and should be checked in the relevant pricing subpage. No time-limited trial."
+        },
+        "evidence": [
+          {
+            "id": "posthog-pricing",
+            "url": "https://posthog.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "PostHog Free is permanent, not a trial, and requires no credit card",
+              "Free allowances include 1M analytics events, 5K session recordings, 1M feature-flag requests, 100K exceptions, 1,500 survey responses, 1M source rows and 10 GB logs per month",
+              "Free plan includes unlimited team members, one project and one-year retention",
+              "Pay-as-you-go retains the free allowance and charges for usage above limits",
+              "Pay-as-you-go includes up to six projects and two-year retention"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official PostHog pricing page; free allowances renew monthly and usage is organization-wide."
+          },
+          {
+            "id": "posthog-analytics-pricing",
+            "url": "https://posthog.com/product-analytics/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Product Analytics includes 1M events free every month",
+              "Pay-as-you-go starts at $0.0000500/event or less and decreases with volume",
+              "Free plan and pay-as-you-go plan are distinct billing options"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official PostHog Product Analytics pricing page; per-event rates apply only to usage beyond the free allowance."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Free allowances and usage-based billing captured; individual product unit rates need separate detailed review."
+        }
+      }
+    },
+    {
+      "catalogId": 109,
+      "name": "Fullstory",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Fullstory",
+          "productName": "Fullstory",
+          "productUrl": "https://www.fullstory.com/",
+          "officialHomepageUrl": "https://www.fullstory.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "custom_quote",
+          "freePlan": "unknown",
+          "freeTrial": "demo_only",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "custom",
+          "billingUnit": "Business, Advanced and Enterprise analytics plans are request-pricing/demo based. Workforce and Anywhere solutions also require a pricing request; no public numeric plan prices are shown in the captured official page.",
+          "pricingPageUrl": "https://www.fullstory.com/plans/",
+          "checkedAt": "2026-12-12",
+          "status": "custom_quote",
+          "plans": [
+            {
+              "name": "Business",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Request pricing and demo; analytics plan for teams needing product analytics and qualitative insights.",
+              "evidenceRefs": [
+                "fullstory-plans"
+              ]
+            },
+            {
+              "name": "Advanced",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Request pricing and demo; analytics plan for organizations analyzing trends, roadmaps and funnels at scale.",
+              "evidenceRefs": [
+                "fullstory-plans"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Request pricing and demo; advanced analytics and predictive modeling capabilities.",
+              "evidenceRefs": [
+                "fullstory-plans"
+              ]
+            }
+          ],
+          "pricingNotes": "Fullstory's official plan page presents Business, Advanced and Enterprise and directs buyers to request pricing/demo. Add-ons include StoryAI, Guides and Surveys, Multi-Org Management and Mobile; Workforce and Anywhere are separate solutions. A demo is not a free trial."
+        },
+        "evidence": [
+          {
+            "id": "fullstory-plans",
+            "url": "https://www.fullstory.com/plans/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Fullstory Analytics offers Business, Advanced and Enterprise plans",
+              "Each plan requires requesting pricing and a demo",
+              "Add-ons include StoryAI, Guides and Surveys, Multi-Org Management and Mobile",
+              "Workforce and Anywhere solutions also require a pricing request/demo",
+              "No public numeric plan price is displayed in the captured page"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Fullstory plans page; no published prices or trial duration."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Quote/demo-only pricing captured; trial and exact contract terms remain unknown."
+        }
+      }
+    },
+    {
+      "catalogId": 110,
+      "name": "Pendo",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Pendo",
+          "productName": "Pendo",
+          "productUrl": "https://www.pendo.io/",
+          "officialHomepageUrl": "https://www.pendo.io/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "yes",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "custom",
+          "billingUnit": "Pendo Free supports up to 500 monthly active users. Base, Core and Ultimate are custom-priced based on MAU volume and product modules. Full-platform 30-day trial is separate from the permanent Free plan.",
+          "pricingPageUrl": "https://www.pendo.io/pricing/",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "Permanent free plan for up to 500 monthly active users; includes product analytics and in-app guides.",
+              "evidenceRefs": [
+                "pendo-pricing"
+              ]
+            },
+            {
+              "name": "Base",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom MAU volume; includes Product Analytics and In-app Guides.",
+              "evidenceRefs": [
+                "pendo-pricing"
+              ]
+            },
+            {
+              "name": "Core",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom MAU volume; includes Product Analytics, In-app Guides and Session Replay.",
+              "evidenceRefs": [
+                "pendo-pricing"
+              ]
+            },
+            {
+              "name": "Ultimate",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom MAU volume; includes analytics, guides, replay, sentiment, orchestration, listening and data sync.",
+              "evidenceRefs": [
+                "pendo-pricing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "pendo-pricing"
+          ],
+          "freeTrialEvidenceRefs": [
+            "pendo-pricing"
+          ],
+          "trialDetails": {
+            "durationDays": 30,
+            "creditCardRequired": "unknown",
+            "trialType": "full_featured",
+            "notes": "Official FAQ states the 30-day free trial provides access to the entire Pendo platform. This is distinct from Pendo Free, which is permanent and limited to 500 MAUs.",
+            "evidenceRefs": [
+              "pendo-pricing"
+            ]
+          },
+          "limits": [
+            {
+              "metric": "Monthly active users",
+              "planName": "Free",
+              "value": 500,
+              "unit": "MAUs",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "pendo-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Pendo Free is a permanent product tier limited to 500 MAUs. Base, Core and Ultimate are priced by custom MAU volume. The 30-day full-platform trial is a separate offer. Novus is a separate AI-native free beta product and is not merged into Pendo core pricing."
+        },
+        "evidence": [
+          {
+            "id": "pendo-pricing",
+            "url": "https://www.pendo.io/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Pendo Free supports 500 monthly active users",
+              "Base, Core and Ultimate use custom MAU volumes and request-pricing actions",
+              "Pendo Free includes product analytics and in-app guides",
+              "Pendo offers a 30-day full-platform free trial",
+              "Pendo Free is permanent and distinct from the 30-day trial",
+              "Novus is a separate free beta product"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Pendo pricing page and FAQ; no public numeric paid prices."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Free plan, MAU cap and 30-day trial captured; paid prices remain custom."
+        }
+      }
+    },
+    {
+      "catalogId": 111,
+      "name": "UserTesting",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "UserTesting",
+          "productName": "UserTesting Human Insight Platform",
+          "productUrl": "https://www.usertesting.com/",
+          "officialHomepageUrl": "https://www.usertesting.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "unknown",
+          "freeTrial": "yes",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "custom",
+          "billingUnit": "Advanced, Ultimate and Ultimate+ are custom-priced. Buyers can choose test-based consumption or team-based unlimited plans. Official FAQ offers a trial on request and a one-off free website test; no public list price is shown.",
+          "pricingPageUrl": "https://www.usertesting.com/plans",
+          "checkedAt": "2026-12-12",
+          "status": "custom_quote",
+          "plans": [
+            {
+              "name": "Advanced",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing; available with test-based consumption or team-based unlimited model.",
+              "evidenceRefs": [
+                "usertesting-plans"
+              ]
+            },
+            {
+              "name": "Ultimate",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing; includes advanced research and AI-powered insights; usage model depends on contract.",
+              "evidenceRefs": [
+                "usertesting-plans"
+              ]
+            },
+            {
+              "name": "Ultimate+",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing; includes Team-based Unlimited and custom insight services.",
+              "evidenceRefs": [
+                "usertesting-plans"
+              ]
+            }
+          ],
+          "freeTrialEvidenceRefs": [
+            "usertesting-plans"
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "Official FAQ says buyers can request a trial before an annual subscription or run one free test and receive a video of a real person reviewing their website. Trial duration and card requirements are not stated.",
+            "evidenceRefs": [
+              "usertesting-plans"
+            ]
+          },
+          "pricingNotes": "UserTesting supports test-based consumption (pay by test usage) or team-based unlimited plans. Prices vary by usage, users, test types and features; contact sales for a quote. A free one-off website test is not a permanent free plan."
+        },
+        "evidence": [
+          {
+            "id": "usertesting-plans",
+            "url": "https://www.usertesting.com/plans",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "UserTesting lists Advanced, Ultimate and Ultimate+ plans",
+              "Test-based Consumption charges based on test usage across the team",
+              "Team-based Unlimited provides unlimited tests within a defined enterprise scope",
+              "All plans use custom pricing based on users, test types and features",
+              "Buyers can request a trial before an annual subscription",
+              "A free one-off website test can provide a video of a real participant reviewing a website"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official UserTesting plans page and FAQ; no public numeric plan prices."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Consumption models and custom pricing captured; trial details remain unspecified."
+        }
+      }
+    }
+  ]
+}
