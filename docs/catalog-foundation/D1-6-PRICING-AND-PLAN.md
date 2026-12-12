@@ -11,11 +11,11 @@ Represent software pricing as plan-level, time-bound, region-aware evidence. Dis
 ## Current verified scope
 
 - Main catalog contains 1,250 tool records.
-- Sixty-eight enrichment batches now contain 151 draft profiles. Batch 010 adds Trello (ID 75) and BambooHR (ID 76); both remain in_progress and are not publishable. Batch 009 adds Xano, SignWell, Invoice Ninja and Uploadcare; all four additions remain in_progress and are not publishable. Batch 003 added Freshsales, Sanity, Draftbit and Zoho Expense; batch 004 added Metabase, Speechmatics, MarginEdge and Proton Pass; batch 005 added Pumble, Overleaf, Zulip and Pictory; batch 006 added Dropbox Sign, Klipfolio, Harvest and Balsamiq; batch 007 added Typst, Plane, Nusii and Filestack; batch 008 added Proton Drive, TidyCal, Acuity Scheduling and Thinkific. All twenty-eight additions across batches 003–009 remain in_progress and are not publishable.
+- Sixty-nine enrichment batches now contain 156 draft profiles. Batch 010 adds Trello (ID 75) and BambooHR (ID 76); both remain in_progress and are not publishable. Batch 009 adds Xano, SignWell, Invoice Ninja and Uploadcare; all four additions remain in_progress and are not publishable. Batch 003 added Freshsales, Sanity, Draftbit and Zoho Expense; batch 004 added Metabase, Speechmatics, MarginEdge and Proton Pass; batch 005 added Pumble, Overleaf, Zulip and Pictory; batch 006 added Dropbox Sign, Klipfolio, Harvest and Balsamiq; batch 007 added Typst, Plane, Nusii and Filestack; batch 008 added Proton Drive, TidyCal, Acuity Scheduling and Thinkific. All twenty-eight additions across batches 003–009 remain in_progress and are not publishable.
 - The pricing model and read-only pricing auditor are implemented in PR #173.
 - PR #174 added a first source-backed enrichment pass to selected profiles and structured price options, pricing formulas and usage limits.
-- The current automated pricing test asserts 151 profiles and 581 plan records: 468 available, 109 custom-quote and 5 unknown-status plans.
-- The same test asserts 178 available plans without a numeric current price or explicit formula, 16 formula-priced plans, 45 price options, 286 structured limit records, and 1 regional pricing record.
+- The current automated pricing test asserts 156 profiles and 601 plan records: 486 available, 111 custom-quote and 5 unknown-status plans.
+- The same test asserts 193 available plans without a numeric current price or explicit formula, 16 formula-priced plans, 45 price options, 286 structured limit records, and 1 regional pricing record.
 - The global source-discovery CI run covers all 1,250 catalog IDs: 1,250 catalog records have HTTPS homepage URL candidates, 46 have same-domain pricing URL candidates, 1,204 have no catalog pricing URL candidate, and 101 draft profiles have primary evidence references (not necessarily pricing-page evidence).
 - The full pricing-gap CI report assigns every ID a disposition; latest live audit queue shows 1,147 without a draft profile, 103 with a draft profile, and the remaining status distribution in the generated queue. The twelve new draft profiles across batches 003–005 add pricing-model values, eight free-plan claims, six free-trial claims, three explicit starting prices, twelve plan sets, twelve official pricing-page evidence references, six trial-detail records, and 45 structured limit records. These are draft-presence counts, not independent verification or publishability. These are draft-presence counts, not independent verification or publishability.
 - The audit test asserts zero structural errors for the 101 draft profiles. This does not mean all pricing claims were independently verified or that all warnings/review work are resolved.
@@ -70,13 +70,13 @@ The detailed 15.5 MB JSON report is retained on the `d1-6-audit-reports` branch 
 - Rp0 implementation: no paid API, subscription, database upgrade or external service is authorized by this stage.
 - Do not write to Supabase, alter live catalog records, or promote profiles to verified without explicit approval and evidence.
 - Do not mutate homepage, chatbot, newsletter or production UX as part of D1.6.
-- The 151 enrichment profiles remain review artifacts; they do not replace public catalog records.
+- The 156 enrichment profiles remain review artifacts; they do not replace public catalog records.
 - Keep unknown facts visible in internal reports; do not disguise missing evidence as a successful audit.
 
 ## Latest batch 009 validation checkpoint — 2026-12-12
 
 - Batch 009 adds Xano, SignWell, Invoice Ninja and Uploadcare; all four remain `in_progress`.
-- Catalog coverage is 151/1,250 (12.08%); 1,099 IDs still lack a product-specific draft profile.
+- Catalog coverage is 156/1,250 (12.48%); 1,094 IDs still lack a product-specific draft profile.
 - CI initially exposed stale hard-coded 97-profile assertions in the schema validator, pricing queue and audit tests. Those expectations have been updated to 101; the operational queue remains 50 slices of 25 catalog IDs.
 - Re-run CI on the latest branch head before calling the batch validated. Vercel Preview is not a release gate for this data-only change; no deployment is requested.
 
@@ -194,4 +194,12 @@ D1.6 remains IN PROGRESS until every catalog ID has an evidence-backed pricing d
 - Added official-source draft profiles for GrowthBook (ID 117), Flagsmith (ID 118), Clerk (ID 119), Auth0 (ID 120), and Okta (ID 121). All five remain `in_progress` and are not publishable.
 - GrowthBook is seat-based with a free Starter tier, unknown Pro price and custom Enterprise. Flagsmith has Free, Start-Up and Scale-Up with 14-day trials for paid tiers; currency remains unconfirmed. Clerk records Hobby, Pro, Business and Enterprise; it has no traditional time-limited trial. Auth0 records Free, Essentials/Professional B2C and B2B variants, Enterprise custom, and a 22-day trial before Free activation. Okta separates Workforce Identity, Customer Identity and the non-production Integrator Free plan; currency remains unconfirmed.
 - Catalog coverage is 151/1,250 (12.08%); 1,099 catalog IDs remain without a draft profile. Current structural metrics: 581 plan records, 468 available, 109 custom quote, 5 unknown-status plans, 178 available plans without numeric price, and 304 structured limit records.
+- No profile is marked verified and no public catalog, Supabase or production data is changed.
+
+
+## Batch 021 validation checkpoint — 2026-12-12
+
+- Added official-source draft profiles for WorkOS (ID 122), Supabase (ID 123), Neon (ID 124), MongoDB Atlas (ID 125), and Redis Cloud (ID 126). All five remain `in_progress` and are not publishable.
+- WorkOS has free AuthKit up to 1M MAUs plus connection-based SSO/Directory Sync pricing and separate add-ons. Supabase Free/Pro/Team/Enterprise is captured with compute credits and usage add-ons separated. Neon is CU-hour/GB-month usage-based with current 100-project Free limits and no paid-plan monthly minimum. MongoDB Atlas Free/Flex/Dedicated/Infinite uses hourly pricing and region-specific rates, with 2027 changes flagged. Redis Cloud Free/Essentials/Pro uses hourly rates and minimum monthly spends.
+- Catalog coverage is 156/1,250 (12.48%); 1,094 catalog IDs remain without a draft profile. Current structural metrics: 601 plan records, 486 available, 111 custom quote, 5 unknown-status plans, 193 available plans without numeric price, and 325 structured limit records.
 - No profile is marked verified and no public catalog, Supabase or production data is changed.
