@@ -75,3 +75,8 @@ The latest scan ran against all 1,250 catalog IDs and the 97-profile enrichment 
 The run recorded 14 fetch-error pages, 2 non-HTML pages and 38 external redirects that were not followed. The review queue assigns every ID a status: 627 tools have candidate signals needing review, 88 have a reachable pricing page but no extracted signal, 187 have a reachable homepage but no pricing page, 304 have no reachable source page, and 44 existing profiles require confirmation. Four additional tools have reachable non-pricing pages, which is why the queue's no-source count is lower than the page-audit no-reachable count.
 
 All 5,369 signals remain `candidate_needs_review` with `verified: false`. These results do not mean 749 profiles are complete: source reachability is not claim verification.
+
+
+## Batch 009 live source audit trigger
+
+- Trigger a fresh full-catalog official-source audit after batch 009 and the 101-profile fixture update. The generated report and review queue remain internal review artifacts; no candidate is verified or published by this run.
