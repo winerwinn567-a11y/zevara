@@ -133,11 +133,11 @@ function extractPricingSignals(text, max = 30) {
 function extractStructuredPricingSignals(html, max = 30) {
   if (typeof html !== "string" || !Number.isInteger(max) || max < 1) return [];
   const signals = [];
-  const scripts = /<script\\b([^>]*)>([\\s\\S]*?)<\\/script\\s*>/gi;
+  const scripts = /<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi;
   let scriptMatch;
   let blocks = 0;
   while ((scriptMatch = scripts.exec(html)) !== null && signals.length < max && blocks < 20) {
-    if (!/\\btype\\s*=\\s*["']application\\/ld\\+json["']/i.test(scriptMatch[1])) continue;
+    if (!/\btype\s*=\s*["']application\/ld\+json["']/i.test(scriptMatch[1])) continue;
     blocks += 1;
     let root;
     try { root = JSON.parse(scriptMatch[2].trim()); } catch { continue; }
@@ -155,7 +155,7 @@ function extractStructuredPricingSignals(html, max = 30) {
         continue;
       }
       const rawType = Array.isArray(value["@type"]) ? value["@type"] : [value["@type"]];
-      const types = rawType.filter(type => typeof type === "string").map(type => type.split(/[\\/#]/).pop().toLowerCase());
+      const types = rawType.filter(type => typeof type === "string").map(type => type.split(/[\/#]/).pop().toLowerCase());
       const isOffer = types.some(type => ["offer", "aggregateoffer", "pricespecification"].includes(type));
       if (isOffer) {
         const name = typeof value.name === "string" ? value.name.slice(0, 120) : null;
@@ -164,7 +164,7 @@ function extractStructuredPricingSignals(html, max = 30) {
           ["lowPrice", value.lowPrice],
           ["highPrice", value.highPrice]
         ].filter(([, amount]) => (typeof amount === "number" && Number.isFinite(amount)) ||
-          (typeof amount === "string" && /^\\d+(?:[.,]\\d+)?$/.test(amount.trim())));
+          (typeof amount === "string" && /^\d+(?:[.,]\d+)?$/.test(amount.trim())));
         const currency = typeof value.priceCurrency === "string" && /^[A-Z]{3}$/.test(value.priceCurrency)
           ? value.priceCurrency : null;
         for (const [field, amount] of priceFields) {
