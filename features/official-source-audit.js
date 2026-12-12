@@ -129,6 +129,75 @@ function extractPricingSignals(text, max = 30) {
   return signals;
 }
 
+
+function extractStructuredPricingSignals(html, max = 30) {
+  if (typeof html !== "string" || !Number.isInteger(max) || max < 1) return [];
+  const signals = [];
+  const scripts = /<script\\b([^>]*)>([\\s\\S]*?)<\\/script\\s*>/gi;
+  let scriptMatch;
+  let blocks = 0;
+  while ((scriptMatch = scripts.exec(html)) !== null && signals.length < max && blocks < 20) {
+    if (!/\\btype\\s*=\\s*["']application\\/ld\\+json["']/i.test(scriptMatch[1])) continue;
+    blocks += 1;
+    let root;
+    try { root = JSON.parse(scriptMatch[2].trim()); } catch { continue; }
+    const stack = [{ value: root, depth: 0 }];
+    const seen = new Set();
+    let visited = 0;
+    while (stack.length && signals.length < max && visited < 1000) {
+      const current = stack.pop();
+      const value = current.value;
+      if (!value || typeof value !== "object" || seen.has(value) || current.depth > 12) continue;
+      seen.add(value);
+      visited += 1;
+      if (Array.isArray(value)) {
+        for (let i = value.length - 1; i >= 0 && stack.length < 1000; i -= 1) stack.push({ value: value[i], depth: current.depth + 1 });
+        continue;
+      }
+      const rawType = Array.isArray(value["@type"]) ? value["@type"] : [value["@type"]];
+      const types = rawType.filter(type => typeof type === "string").map(type => type.split(/[\\/#]/).pop().toLowerCase());
+      const isOffer = types.some(type => ["offer", "aggregateoffer", "pricespecification"].includes(type));
+      if (isOffer) {
+        const name = typeof value.name === "string" ? value.name.slice(0, 120) : null;
+        const priceFields = [
+          ["price", value.price],
+          ["lowPrice", value.lowPrice],
+          ["highPrice", value.highPrice]
+        ].filter(([, amount]) => (typeof amount === "number" && Number.isFinite(amount)) ||
+          (typeof amount === "string" && /^\\d+(?:[.,]\\d+)?$/.test(amount.trim())));
+        const currency = typeof value.priceCurrency === "string" && /^[A-Z]{3}$/.test(value.priceCurrency)
+          ? value.priceCurrency : null;
+        for (const [field, amount] of priceFields) {
+          if (signals.length >= max) break;
+          const normalizedAmount = String(amount).trim();
+          const match = currency ? normalizedAmount + " " + currency : normalizedAmount;
+          const context = JSON.stringify({
+            type: rawType,
+            name,
+            priceField: field,
+            price: amount,
+            priceCurrency: currency,
+            priceValidUntil: value.priceValidUntil || null,
+            availability: value.availability || null
+          }).slice(0, 600);
+          signals.push({
+            type: field === "price" ? "structured_price" : "structured_price_range",
+            match,
+            context,
+            verified: false,
+            reviewState: "candidate_needs_review",
+            evidenceFormat: "schema_org_json_ld"
+          });
+        }
+      }
+      for (const [key, child] of Object.entries(value)) {
+        if (child && typeof child === "object" && stack.length < 1000) stack.push({ value: child, depth: current.depth + 1 });
+      }
+    }
+  }
+  return signals;
+}
+
 function summarizeSourceAudit(items) {
   if (!Array.isArray(items)) throw new TypeError("items must be an array");
   const pages = items.flatMap(item => Array.isArray(item.pages) ? item.pages : []);
@@ -158,4 +227,4 @@ function summarizeSourceAudit(items) {
   };
 }
 
-module.exports = { safeHttpsUrl, isSameOfficialHost, buildSourceTargets, extractPricingLinks, extractPricingSignals, summarizeSourceAudit };
+module.exports = { safeHttpsUrl, isSameOfficialHost, buildSourceTargets, extractPricingLinks, extractPricingSignals, extractStructuredPricingSignals, summarizeSourceAudit };
