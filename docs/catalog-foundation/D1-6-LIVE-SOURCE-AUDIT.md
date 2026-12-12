@@ -145,3 +145,8 @@ All 5,369 signals remain `candidate_needs_review` with `verified: false`. These 
 ## Batch 022 live source audit trigger
 
 - Trigger a fresh full-catalog scan after adding Wix, WordPress.com, Ghost and Contentful. Sanity remains in its earlier profile record and is not duplicated. Audit/report/queue artifacts remain unverified internal review data.
+
+
+## Batch 023 live source audit trigger
+
+- Trigger a fresh full-catalog scan after adding Strapi, Storyblok, Builder.io, BigCommerce and Adyen draft profiles. The scan and review queue remain unverified internal review artifacts.
