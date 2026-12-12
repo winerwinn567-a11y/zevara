@@ -1,0 +1,773 @@
+{
+  "batchId": "pricing-2026-12-official-source-015",
+  "createdAt": "2026-12-12",
+  "scope": "Official-source pricing capture for GitLab (ID 92), Postman (ID 93), Docker (ID 94), Rippling (ID 95), and Deel (ID 96). All profiles remain internal review drafts.",
+  "targetMarket": "Do not infer ISO currency from an unlabelled dollar sign. GitLab and Postman have evolving plan names; Rippling is modular quote-based; Deel lists separate services with different pricing units.",
+  "rules": [
+    "Only official vendor pricing and help sources are used.",
+    "Do not assign USD to bare dollar signs where the source does not state the currency code.",
+    "Postman's Basic and Professional plans are legacy and no longer available to new customers; only current Free, Solo, Team and Enterprise plans are captured.",
+    "GitLab's Premium and Ultimate prices and included credits are specific to GitLab.com plans; confirm self-managed and regional differences.",
+    "Rippling's $8 starting price is a per-employee base indication plus a monthly base fee, not a complete fixed plan price.",
+    "Deel pricing represents distinct service lines and must not be treated as one bundled plan.",
+    "All profiles remain in_progress and are not verified or publicly promoted."
+  ],
+  "records": [
+    {
+      "catalogId": 92,
+      "name": "GitLab",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "GitLab",
+          "productName": "GitLab",
+          "productUrl": "https://about.gitlab.com/",
+          "officialHomepageUrl": "https://about.gitlab.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "yes",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "annually",
+          "billingUnit": "Free $0/user/month; Premium $29/user/month billed annually; Ultimate custom pricing. Dollar symbol is not accompanied by an explicit ISO currency code in the captured page text.",
+          "pricingPageUrl": "https://about.gitlab.com/pricing/",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "$0 per user/month; 400 compute minutes/month and 10 GiB storage.",
+              "evidenceRefs": [
+                "gitlab-pricing"
+              ]
+            },
+            {
+              "name": "Premium",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$29 per user/month billed annually; 10,000 compute minutes/month and 500 GiB storage.",
+              "evidenceRefs": [
+                "gitlab-pricing"
+              ]
+            },
+            {
+              "name": "Ultimate",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing; contact sales; 50,000 compute minutes/month and 500 GiB storage.",
+              "evidenceRefs": [
+                "gitlab-pricing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "gitlab-pricing"
+          ],
+          "freeTrialEvidenceRefs": [
+            "gitlab-pricing"
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "unknown",
+            "notes": "Official page offers Try for free actions for Premium and Ultimate but does not state duration or card requirements in captured text.",
+            "evidenceRefs": [
+              "gitlab-pricing"
+            ]
+          },
+          "limits": [
+            {
+              "metric": "Compute minutes",
+              "planName": "Free",
+              "value": 400,
+              "unit": "minutes",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "gitlab-pricing"
+              ]
+            },
+            {
+              "metric": "Storage",
+              "planName": "Free",
+              "value": 10,
+              "unit": "GiB per project",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "gitlab-pricing"
+              ]
+            },
+            {
+              "metric": "Compute minutes",
+              "planName": "Premium",
+              "value": 10000,
+              "unit": "minutes",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "gitlab-pricing"
+              ]
+            },
+            {
+              "metric": "Storage",
+              "planName": "Premium",
+              "value": 500,
+              "unit": "GiB per project",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "gitlab-pricing"
+              ]
+            },
+            {
+              "metric": "Compute minutes",
+              "planName": "Ultimate",
+              "value": 50000,
+              "unit": "minutes",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "gitlab-pricing"
+              ]
+            },
+            {
+              "metric": "Storage",
+              "planName": "Ultimate",
+              "value": 500,
+              "unit": "GiB per project",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "gitlab-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "GitLab.com pricing page displays Free, Premium and Ultimate. Dollar values are not assigned an ISO currency because the captured source does not explicitly label USD. Included GitLab Credits are promotional and subject to change; do not treat them as permanent plan limits."
+        },
+        "evidence": [
+          {
+            "id": "gitlab-pricing",
+            "url": "https://about.gitlab.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Free is $0 per user/month and requires no credit card",
+              "Premium is $29 per user/month billed annually",
+              "Ultimate uses custom pricing",
+              "GitLab.com Free includes 400 compute minutes/month and 10 GiB storage",
+              "Premium includes 10,000 compute minutes/month and 500 GiB storage",
+              "Ultimate includes 50,000 compute minutes/month and 500 GiB storage",
+              "Premium and Ultimate have Try for free actions"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official GitLab pricing page; GitLab.com plan details and included credits can differ from self-managed plans."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Plan limits captured; numeric prices remain unstructured pending currency confirmation."
+        }
+      }
+    },
+    {
+      "catalogId": 93,
+      "name": "Postman",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Postman",
+          "productName": "Postman API Platform",
+          "productUrl": "https://www.postman.com/",
+          "officialHomepageUrl": "https://www.postman.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "unknown",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "annually",
+          "billingUnit": "Free $0/month; Solo $9/month billed annually; Team $19/user/month billed annually; Enterprise contact sales. Captured page shows dollar amounts but does not explicitly identify ISO currency.",
+          "pricingPageUrl": "https://www.postman.com/pricing/",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "$0 per month; includes 100 AI credits and core API client tools.",
+              "evidenceRefs": [
+                "postman-pricing"
+              ]
+            },
+            {
+              "name": "Solo",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$9 per month billed annually; includes 400 AI credits/month.",
+              "evidenceRefs": [
+                "postman-pricing"
+              ]
+            },
+            {
+              "name": "Team",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$19 per user/month billed annually; includes 400 AI credits per user/month.",
+              "evidenceRefs": [
+                "postman-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Contact sales for pricing; includes 800 AI credits per user/month pooled.",
+              "evidenceRefs": [
+                "postman-pricing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "postman-pricing"
+          ],
+          "limits": [
+            {
+              "metric": "AI credits",
+              "planName": "Free",
+              "value": 100,
+              "unit": "credits",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "postman-pricing"
+              ]
+            },
+            {
+              "metric": "AI credits",
+              "planName": "Solo",
+              "value": 400,
+              "unit": "credits",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "postman-pricing"
+              ]
+            },
+            {
+              "metric": "AI credits",
+              "planName": "Team",
+              "value": 400,
+              "unit": "credits per user",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "postman-pricing"
+              ]
+            },
+            {
+              "metric": "AI credits",
+              "planName": "Enterprise",
+              "value": 800,
+              "unit": "credits per user pooled",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "postman-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Current plans are Free, Solo, Team and Enterprise. Basic and Professional are legacy plans and no longer available to new customers. Dollar amounts are not assigned an ISO currency code. Advanced Security Administration is a separate organization-level add-on at $6 per user/month and is not included as a base plan."
+        },
+        "evidence": [
+          {
+            "id": "postman-pricing",
+            "url": "https://www.postman.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Free plan is $0/month and includes 100 AI credits",
+              "Solo is $9/month billed annually and includes 400 AI credits/month",
+              "Team is $19/user/month billed annually and includes 400 AI credits per user/month",
+              "Enterprise requires contacting sales and includes 800 pooled AI credits per user/month",
+              "Basic and Professional plans are no longer available for new customers",
+              "Advanced Security Administration is a $6 per user/month organization-level add-on"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Postman pricing page. Currency code not explicit in captured page text; plan naming has changed."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Current plan set and AI credits captured; currency and regional pricing remain unconfirmed."
+        }
+      }
+    },
+    {
+      "catalogId": 94,
+      "name": "Docker",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Docker",
+          "productName": "Docker",
+          "productUrl": "https://www.docker.com/",
+          "officialHomepageUrl": "https://www.docker.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "unknown",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "annually",
+          "billingUnit": "Personal $0/month; Pro $9 per user/month annually or $11 monthly; Team $15 per user/month annually or $16 monthly; Business $24 per user/month. Currency code not explicit in captured page text.",
+          "pricingPageUrl": "https://www.docker.com/pricing/",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Personal",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "$0/month; maximum 1 user; 100 Docker Hub pulls/hour; 1 private repository.",
+              "evidenceRefs": [
+                "docker-pricing"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$9 per user/month annually or $11 monthly; maximum 1 user; unlimited private repositories and pull rate (fair use).",
+              "evidenceRefs": [
+                "docker-pricing"
+              ]
+            },
+            {
+              "name": "Team",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$15 per user/month annually or $16 monthly; up to 100 users; billed per user.",
+              "evidenceRefs": [
+                "docker-pricing"
+              ]
+            },
+            {
+              "name": "Business",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$24 per user/month; unlimited users; contact sales.",
+              "evidenceRefs": [
+                "docker-pricing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "docker-pricing"
+          ],
+          "limits": [
+            {
+              "metric": "Users",
+              "planName": "Personal",
+              "value": 1,
+              "unit": "user",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "docker-pricing"
+              ]
+            },
+            {
+              "metric": "Pulls",
+              "planName": "Personal",
+              "value": 100,
+              "unit": "pulls per user",
+              "period": "hourly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "docker-pricing"
+              ]
+            },
+            {
+              "metric": "Private repositories",
+              "planName": "Personal",
+              "value": 1,
+              "unit": "repository",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "docker-pricing"
+              ]
+            },
+            {
+              "metric": "Users",
+              "planName": "Team",
+              "value": 100,
+              "unit": "users",
+              "period": "maximum",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "docker-pricing"
+              ]
+            },
+            {
+              "metric": "Users",
+              "planName": "Business",
+              "value": "unlimited",
+              "unit": "users",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "docker-pricing"
+              ]
+            },
+            {
+              "metric": "Organization access tokens",
+              "planName": "Team",
+              "value": 10,
+              "unit": "tokens",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "docker-pricing"
+              ]
+            },
+            {
+              "metric": "Cloud runtime minutes",
+              "planName": "Team",
+              "value": 500,
+              "unit": "minutes",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "docker-pricing"
+              ]
+            },
+            {
+              "metric": "Cloud runtime minutes",
+              "planName": "Business",
+              "value": 1500,
+              "unit": "minutes",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "docker-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Docker's current page shows Personal, Pro, Team and Business with monthly and annual billing. Currency code is not explicit in the captured page text, so numeric prices remain null. Business uses sales contact and includes enterprise controls. Additional Docker products (Hardened Images, AI Governance and Testcontainers Cloud) are separate subscriptions."
+        },
+        "evidence": [
+          {
+            "id": "docker-pricing",
+            "url": "https://www.docker.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Personal is $0/month; Pro is $9/user/month annual or $11 monthly; Team is $15 annual or $16 monthly; Business is $24/user/month",
+              "Personal supports one user, 100 Docker Hub pulls/hour and one private repository",
+              "Team supports up to 100 users and is billed per user",
+              "Business supports unlimited users",
+              "Team includes 10 organization access tokens and 500 monthly cloud runtime minutes",
+              "Business includes 100 organization access tokens and 1,500 monthly cloud runtime minutes"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Docker pricing page. Currency code is not explicit in captured text; separate Docker product subscriptions are not included."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Current plan names, limits and raw prices captured; currency remains unconfirmed."
+        }
+      }
+    },
+    {
+      "catalogId": 95,
+      "name": "Rippling",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Rippling",
+          "productName": "Rippling",
+          "productUrl": "https://www.rippling.com/",
+          "officialHomepageUrl": "https://www.rippling.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "unknown",
+          "freeTrial": "unknown",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "monthly",
+          "billingUnit": "Official FAQ says plans start at $8 per employee/month plus a monthly base fee; exact total depends on products and employee count and requires a custom quote. Currency code not explicit in captured text.",
+          "pricingPageUrl": "https://www.rippling.com/pricing",
+          "checkedAt": "2026-12-12",
+          "status": "custom_quote",
+          "plans": [
+            {
+              "name": "Rippling modular platform",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "Starting from $8 per employee/month plus a monthly base fee; product selection and employee count determine the custom quote.",
+              "evidenceRefs": [
+                "rippling-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Rippling uses modular per-employee pricing plus a monthly base fee; the $8 starting point is not a complete all-in price. Eligible US VC-backed startups may receive six months free through a separate startup program, not a generally available free plan."
+        },
+        "evidence": [
+          {
+            "id": "rippling-pricing",
+            "url": "https://www.rippling.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "Rippling plans start at $8 per employee/month plus a monthly base fee",
+              "Total price depends on products and services selected and employee count",
+              "Rippling requests a custom quote",
+              "Eligible US VC-backed startups may receive six months free through a startup program"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Rippling pricing page. Dollar currency code not explicit in captured text; startup promotion is eligibility-based, not a free plan."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Pricing model and quote requirement captured; exact currency and free/trial status remain unknown."
+        }
+      }
+    },
+    {
+      "catalogId": 96,
+      "name": "Deel",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Deel",
+          "productName": "Deel",
+          "productUrl": "https://www.deel.com/",
+          "officialHomepageUrl": "https://www.deel.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "unknown",
+          "freeTrial": "demo_only",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "monthly",
+          "billingUnit": "Service-line pricing shown: ATS from $14/worker/month; Contractor from $49/contractor/month; EOR from $599/employee/month; PEO from $125/employee/month; Talent from $99/hire; Contractor of Record from $325/hire. Currency code not explicit in captured page text.",
+          "pricingPageUrl": "https://www.deel.com/pricing/",
+          "checkedAt": "2026-12-12",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "ATS",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "Starting at $14 per worker/month.",
+              "evidenceRefs": [
+                "deel-pricing"
+              ]
+            },
+            {
+              "name": "Talent",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "one_time",
+              "billingUnit": "Starting at $99 per hire.",
+              "evidenceRefs": [
+                "deel-pricing"
+              ]
+            },
+            {
+              "name": "Contractor",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "Starting at $49 per contractor/month.",
+              "evidenceRefs": [
+                "deel-pricing"
+              ]
+            },
+            {
+              "name": "Contractor of Record",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "one_time",
+              "billingUnit": "Starting at $325 per hire.",
+              "evidenceRefs": [
+                "deel-pricing"
+              ]
+            },
+            {
+              "name": "Employer of Record (EOR)",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "Starting at $599 per EOR employee/month.",
+              "evidenceRefs": [
+                "deel-pricing"
+              ]
+            },
+            {
+              "name": "PEO",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "Starting at $125 per employee/month.",
+              "evidenceRefs": [
+                "deel-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Deel's page presents separate service lines with different pricing units and starting prices. Dollar currency code is not explicit in captured text, so no numeric prices are structured. The official page offers a free demo, not a free trial; no free plan is established."
+        },
+        "evidence": [
+          {
+            "id": "deel-pricing",
+            "url": "https://www.deel.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-12",
+            "supports": [
+              "ATS starts at $14 per worker/month",
+              "Talent starts at $99 per hire",
+              "Contractor starts at $49 per contractor/month",
+              "Contractor of Record starts at $325 per hire",
+              "EOR starts at $599 per employee/month",
+              "PEO starts at $125 per employee/month",
+              "Deel offers a free demo before purchase"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Deel pricing page. Distinct service lines use per-worker, per-contractor, per-employee and per-hire billing; currency code not explicit in captured text."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-12",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Service-line pricing units captured; currency and regional details require confirmation."
+        }
+      }
+    }
+  ]
+}
