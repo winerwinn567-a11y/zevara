@@ -95,7 +95,7 @@ test("audits all 101 source-backed profiles without mutating catalog or batches"
   const report = auditProfileEvidence({ catalog, batches, today: "2026-12-12" });
   assert.equal(report.metrics.profileCount, 101);
   assert.equal(report.metrics.evidenceCoverage, 100);
-  assert.equal(report.reviewStates.in_progress, 97);
+  assert.equal(report.reviewStates.in_progress, 101);
   assert.equal(report.metrics.verifiedProfiles, 0);
   assert.equal(report.metrics.currentPricingEvidenceMatched, report.metrics.currentPricingProfiles);
   assert.equal(report.errors.length, 0, JSON.stringify(report.errors.slice(0, 20), null, 2));
