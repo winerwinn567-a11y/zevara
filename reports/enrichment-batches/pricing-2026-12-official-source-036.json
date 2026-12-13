@@ -1,0 +1,614 @@
+{
+  "batchId": "pricing-2026-12-official-source-036",
+  "createdAt": "2026-12-13",
+  "scope": "Official-source pricing profile drafts for Twilio Segment (227), RudderStack (228), Hightouch (229), and Workday (230). Moosend (226) already exists in email-marketing-003.json and has been refreshed there.",
+  "targetMarket": "Global catalog; USD is recorded only where the official pricing page exposes dollar amounts; unknown currency and quote-only values remain null.",
+  "rules": [
+    "Only vendor-owned pricing pages and official vendor product pages are used.",
+    "Distinct product families and usage meters are not collapsed into a single tier ladder.",
+    "No per-seat or per-employee amount is inferred from custom enterprise pricing.",
+    "All four new records remain in_progress; Moosend was updated in its existing record."
+  ],
+  "records": [
+    {
+      "catalogId": 227,
+      "name": "Twilio Segment",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Twilio",
+          "productName": "Twilio Segment",
+          "productUrl": "https://segment.com/",
+          "officialHomepageUrl": "https://segment.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Customer data platform for collecting, governing and activating customer data across analytics and marketing systems.",
+          "primaryJobToBeDone": "Unify customer event data and route it to downstream tools and warehouses.",
+          "useCases": [
+            "Customer data collection",
+            "Event routing",
+            "Identity resolution",
+            "Data governance",
+            "Audience activation"
+          ],
+          "customerSegments": [
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Technology",
+            "E-commerce",
+            "Financial services",
+            "Media"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "custom_quote",
+          "freePlan": "unknown",
+          "freeTrial": "unknown",
+          "currency": null,
+          "region": "Twilio US pricing page; Segment CDP pricing is customized by customer needs.",
+          "startingPrice": null,
+          "billingInterval": "custom",
+          "billingUnit": "Twilio Segment CDP pricing is customized based on customer requirements; no public numeric price disclosed.",
+          "pricingPageUrl": "https://www.twilio.com/en-us/pricing",
+          "checkedAt": "2026-12-13",
+          "status": "custom_quote",
+          "plans": [
+            {
+              "name": "Twilio Segment CDP",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Customized based on customer needs, product scope, event volume and contract terms; contact sales.",
+              "evidenceRefs": [
+                "twilio-segment-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Twilio's official pricing page identifies Segment CDP as custom pricing and directs buyers to contact sales. Do not infer event-volume bands, free tier or free-trial entitlement from general Twilio pay-as-you-go offerings; those are separate Twilio products."
+        },
+        "evidence": [
+          {
+            "id": "twilio-segment-pricing",
+            "url": "https://www.twilio.com/en-us/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-13",
+            "supports": [
+              "Twilio Segment CDP pricing is customized based on customer needs",
+              "Official page directs Segment CDP buyers to contact sales",
+              "No public numeric Segment CDP price disclosed"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Do not transfer generic Twilio trial or usage rates to Segment CDP."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-13",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Quote needed for monthly tracked users/events, source/destination scope, retention, identity resolution and contract term."
+        }
+      }
+    },
+    {
+      "catalogId": 228,
+      "name": "RudderStack",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "RudderStack",
+          "productName": "RudderStack",
+          "productUrl": "https://www.rudderstack.com/",
+          "officialHomepageUrl": "https://www.rudderstack.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Customer data infrastructure platform for event collection, governance, warehouse sync and audience activation.",
+          "primaryJobToBeDone": "Collect, transform and route customer data, then activate audiences from the data warehouse.",
+          "useCases": [
+            "Event streaming",
+            "Customer data pipelines",
+            "Reverse ETL",
+            "Audience activation",
+            "Data governance"
+          ],
+          "customerSegments": [
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Technology",
+            "E-commerce",
+            "Marketing",
+            "Data engineering"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "yes",
+          "freeTrial": "yes",
+          "currency": "USD",
+          "region": "Official pricing page; USD price display.",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
+          "billingUnit": "Separate Core data infrastructure and Lookout audience activation products; usage is measured independently by events and activated records.",
+          "pricingPageUrl": "https://www.rudderstack.com/pricing/",
+          "checkedAt": "2026-12-13",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Core Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Free forever; 250,000 events/month; 16 SDK sources and 200+ cloud destinations.",
+              "evidenceRefs": [
+                "rudderstack-pricing"
+              ]
+            },
+            {
+              "name": "Core Growth",
+              "status": "available",
+              "price": 265,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$265/month for 1 million events/month; annual billing $225/month (15% savings).",
+              "evidenceRefs": [
+                "rudderstack-pricing"
+              ],
+              "priceOptions": [
+                {
+                  "price": 265,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per account/month",
+                  "status": "current",
+                  "checkedAt": "2026-12-13",
+                  "evidenceRefs": [
+                    "rudderstack-pricing"
+                  ]
+                },
+                {
+                  "price": 225,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "per account/month billed annually; 15% saving",
+                  "status": "current",
+                  "checkedAt": "2026-12-13",
+                  "evidenceRefs": [
+                    "rudderstack-pricing"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Core Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom enterprise volume, advanced security, governance and support.",
+              "evidenceRefs": [
+                "rudderstack-pricing"
+              ]
+            },
+            {
+              "name": "Lookout Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Free forever; 3 activations/year included with up to 5,000 records per sync.",
+              "evidenceRefs": [
+                "rudderstack-pricing"
+              ]
+            },
+            {
+              "name": "Lookout Growth",
+              "status": "available",
+              "price": 1000,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "Starts at $1,000/month billed annually; 40,000 activated records/year included; usage overages are billed separately.",
+              "evidenceRefs": [
+                "rudderstack-pricing"
+              ]
+            },
+            {
+              "name": "Lookout Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "Custom annual volume commitment; enterprise activation and usage pricing.",
+              "evidenceRefs": [
+                "rudderstack-pricing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "rudderstack-pricing"
+          ],
+          "freeTrialEvidenceRefs": [
+            "rudderstack-pricing"
+          ],
+          "trialDetails": {
+            "durationDays": 30,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "Core Growth displays a 30-day free trial. Trial scope and card requirement were not confirmed for all product modules.",
+            "evidenceRefs": [
+              "rudderstack-pricing"
+            ]
+          },
+          "limits": [
+            {
+              "metric": "Events",
+              "planName": "Core Free",
+              "value": 250000,
+              "unit": "events",
+              "period": "month",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "rudderstack-pricing"
+              ]
+            },
+            {
+              "metric": "Events",
+              "planName": "Core Growth",
+              "value": 1000000,
+              "unit": "events",
+              "period": "month",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "rudderstack-pricing"
+              ]
+            },
+            {
+              "metric": "Audience activations",
+              "planName": "Lookout Free",
+              "value": 3,
+              "unit": "activations",
+              "period": "year",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "rudderstack-pricing"
+              ]
+            },
+            {
+              "metric": "Records per sync",
+              "planName": "Lookout Free",
+              "value": 5000,
+              "unit": "records",
+              "period": "sync",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "rudderstack-pricing"
+              ]
+            },
+            {
+              "metric": "Activated records",
+              "planName": "Lookout Growth",
+              "value": 40000,
+              "unit": "records",
+              "period": "year",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "rudderstack-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "RudderStack pricing page separates Core and Lookout. Core Growth is event-volume based; Lookout Growth is activated-record based and charges usage beyond included records. Do not merge the two product meters into one price ladder."
+        },
+        "evidence": [
+          {
+            "id": "rudderstack-pricing",
+            "url": "https://www.rudderstack.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-13",
+            "supports": [
+              "Core Free is $0 forever with 250,000 events/month",
+              "Core Growth is $265/month or $225/month billed annually with 1 million events/month",
+              "Core Enterprise is custom",
+              "Core Growth displays a 30-day free trial",
+              "Lookout Free is $0 forever with 3 activations/year and 5,000 records/sync",
+              "Lookout Growth starts at $1,000/month billed annually with 40,000 activated records/year",
+              "Lookout Enterprise is custom annual",
+              "Lookout usage beyond included records is billed separately"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official pricing page; Core and Lookout are distinct product lines with separate usage meters."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-13",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Verify current currency/tax treatment and trial terms; preserve event volume and activated-record units separately."
+        }
+      }
+    },
+    {
+      "catalogId": 229,
+      "name": "Hightouch",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Hightouch",
+          "productName": "Hightouch",
+          "productUrl": "https://hightouch.com/",
+          "officialHomepageUrl": "https://hightouch.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Warehouse-native customer data platform and activation tool with Reverse ETL, composable CDP and AI marketing products.",
+          "primaryJobToBeDone": "Activate warehouse data across business tools and orchestrate customer journeys and AI decisions.",
+          "useCases": [
+            "Reverse ETL",
+            "Customer data activation",
+            "Audience building",
+            "Real-time personalization",
+            "AI marketing workflows"
+          ],
+          "customerSegments": [
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Technology",
+            "Marketing",
+            "E-commerce",
+            "Data engineering"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "limited",
+          "freeTrial": "unknown",
+          "currency": null,
+          "region": null,
+          "startingPrice": 0,
+          "billingInterval": "usage_based",
+          "billingUnit": "Basic Reverse ETL free tier includes up to 2 active syncs and unlimited destinations/seats. Paid Composable CDP and Agentic Marketing Platform pricing is usage-based and quote/demo-led.",
+          "pricingPageUrl": "https://hightouch.com/pricing",
+          "checkedAt": "2026-12-13",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Basic Reverse ETL",
+              "status": "available",
+              "price": 0,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "Free tier; up to 2 active syncs, unlimited destination count and unlimited user seats.",
+              "evidenceRefs": [
+                "hightouch-pricing"
+              ]
+            },
+            {
+              "name": "Composable CDP",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "Composable, usage-based pricing; select Reverse ETL, Events, Customer Studio, Real-time Personalization, Identity Resolution and other modules as needed.",
+              "evidenceRefs": [
+                "hightouch-pricing"
+              ]
+            },
+            {
+              "name": "Agentic Marketing Platform",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "Flexible usage-based pricing with a preset monthly amount of personalized actions; demo required.",
+              "evidenceRefs": [
+                "hightouch-pricing"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "hightouch-pricing"
+          ],
+          "limits": [
+            {
+              "metric": "Active syncs",
+              "planName": "Basic Reverse ETL",
+              "value": 2,
+              "unit": "active syncs",
+              "period": "plan",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "hightouch-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Official page describes Basic Reverse ETL as free and usage-based pricing for paid products. It explicitly states no MTU limits and no caps on sources, destinations or user seats for Composable CDP plans; charges depend on actual usage. Do not infer a numeric starting price or seat price."
+        },
+        "evidence": [
+          {
+            "id": "hightouch-pricing",
+            "url": "https://hightouch.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-13",
+            "supports": [
+              "Basic Reverse ETL free tier includes up to 2 active syncs",
+              "Free tier has unlimited destination count and unlimited user seats",
+              "Composable CDP is usage-based and modular",
+              "Agentic Marketing Platform uses flexible usage-based pricing and preset monthly personalized actions",
+              "Paid plans require a demo/quote",
+              "Pricing does not use MTU limits and has no caps on sources, destinations or seats"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Hightouch pricing page; paid plan amounts and usage unit prices are not publicly disclosed."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-13",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Quote needed for monthly active syncs, events, AI actions, product module fees, overages and committed usage tiers."
+        }
+      }
+    },
+    {
+      "catalogId": 230,
+      "name": "Workday",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Workday",
+          "productName": "Workday",
+          "productUrl": "https://www.workday.com/",
+          "officialHomepageUrl": "https://www.workday.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Enterprise cloud platform for human capital management, finance, planning and business operations.",
+          "primaryJobToBeDone": "Manage enterprise people, finance and operational processes through an integrated cloud platform.",
+          "useCases": [
+            "Human capital management",
+            "Financial management",
+            "Enterprise planning",
+            "Payroll and workforce management",
+            "Analytics and AI"
+          ],
+          "customerSegments": [
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Human resources",
+            "Finance",
+            "Healthcare",
+            "Education",
+            "Government"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "custom_quote",
+          "freePlan": "unknown",
+          "freeTrial": "unknown",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "custom",
+          "billingUnit": "Enterprise solution packages are scoped and priced through Workday sales; no public numeric list price disclosed.",
+          "pricingPageUrl": "https://www.workday.com/en-us/company/contact-us.html",
+          "checkedAt": "2026-12-13",
+          "status": "custom_quote",
+          "plans": [
+            {
+              "name": "Workday Enterprise Solutions",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Contact sales for a solution proposal; pricing depends on selected HCM, finance, planning modules, employee scale, deployment and services.",
+              "evidenceRefs": [
+                "workday-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "Official Workday pages direct prospective customers to Contact Sales or Request a Demo. Workday describes solution packages for midsize businesses with fewer than 3,500 employees, but no public pricing table or numeric price is shown. Do not infer per-employee or per-seat rates."
+        },
+        "evidence": [
+          {
+            "id": "workday-pricing",
+            "url": "https://www.workday.com/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-13",
+            "supports": [
+              "Workday official homepage directs prospective customers to Contact Sales and Request a Demo",
+              "Workday offers solution packages for midsize businesses with fewer than 3,500 employees",
+              "No public numeric Workday price disclosed"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Workday homepage; pricing is sales-scoped and not published."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-13",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Need an official product-specific quote to identify module bundle, employee tier, implementation, contract length and renewal terms."
+        }
+      }
+    }
+  ]
+}
