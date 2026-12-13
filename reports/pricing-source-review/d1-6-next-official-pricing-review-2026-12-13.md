@@ -33,3 +33,28 @@
 ## Integrity note
 
 This packet does not change the 195-profile inventory baseline and is not a claim that IDs 196–200 have completed profiles.
+
+
+---
+
+# D1.6 — Batch 033 official pricing source review (IDs 206–210)
+
+- Review date: 2026-12-14
+- Batch artifact: `reports/enrichment-batches/pricing-2026-12-official-source-031.json`
+- State: `research_ready`; five draft profiles added; none marked verified.
+- Scope remains internal research only. No public catalog, Main, Supabase, or Production changes.
+
+| Catalog ID | Product | Official source | Findings captured | Required caution |
+|---:|---|---|---|---|
+| 206 | ZoomInfo | https://www.zoominfo.com/pricing | Teams package starts at $3K/year; Enterprise is quote-led; credit-package and unmetered options; free-trial CTA. | Dollar symbol has no explicit ISO currency in captured text; exact region, configuration and trial terms unresolved. Keep normalized price/currency null. |
+| 207 | Outreach | https://www.outreach.ai/pricing | Seat-based platform access plus consumption-based AI credits. Amplify Essentials/Core/Plus/Pro show 10K/25K/50K/100K AI credits. | Credit allocations are usage entitlements, not prices or proof of a free plan. All monetary prices are quote-based. |
+| 208 | Salesloft | https://www.salesloft.com/pricing | Sales execution, Revenue predictability and Connected revenue packages; per-user pricing; quote starts with a 15-minute call; vendor says no platform fee. | No numeric list price or general free-plan/trial terms in captured page. |
+| 209 | Gong | https://www.gong.io/pricing | Per-user licenses plus a platform fee based on supported user count; customized proposal. | Free tech-stack integrations are not a free plan. Fee formula, minimum seats and numeric prices not published. |
+| 210 | Clari | https://www.clari.com/pricing/ (redirect observed) and https://www.salesloft.com/pricing | Clari pricing URL redirects to Salesloft Talk to Sales; Salesloft Revenue predictability package explicitly includes Clari Forecast, Inspect and Analytics. | Standalone Clari price remains unconfirmed. Do not merge Clari identity into Salesloft or infer standalone commercial terms. |
+
+## Integrity and next step
+
+- All five records are `in_progress`; none is `verified`.
+- Monetary numeric fields and ISO currency remain null where vendor evidence does not establish a safe comparable value.
+- Do not copy third-party estimates into official pricing fields.
+- Next batch: catalog IDs 211–215, after confirming current branch head and avoiding duplicate IDs.
