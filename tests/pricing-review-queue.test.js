@@ -14,8 +14,8 @@ test("builds a complete, non-inventive pricing review queue for every catalog it
   }));
   const queue = buildPricingReviewQueue({ catalog, batches, batchSize: 25 });
   assert.equal(queue.summary.catalogCount, 1250);
-  assert.equal(queue.summary.existingProfileCount, 242);
-  assert.equal(queue.summary.notStartedCount, 1008);
+  assert.equal(queue.summary.existingProfileCount, 247);
+  assert.equal(queue.summary.notStartedCount, 1003);
   assert.equal(queue.summary.queueCount, 1250);
   assert.equal(queue.summary.batchCount, 50);
   assert.equal(queue.items.length, 1250);
