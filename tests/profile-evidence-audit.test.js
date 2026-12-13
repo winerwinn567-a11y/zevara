@@ -81,7 +81,7 @@ test("does not convert in-progress profiles into verified records", () => {
   assert.equal(JSON.stringify(input), before);
 });
 
-test("audits all 237 source-backed profiles without mutating catalog or batches", () => {
+test("audits all 242 source-backed profiles without mutating catalog or batches", () => {
   const fs = require("node:fs");
   const path = require("node:path");
   const root = path.join(__dirname, "..");
