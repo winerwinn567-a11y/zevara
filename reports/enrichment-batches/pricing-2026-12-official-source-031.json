@@ -1,0 +1,501 @@
+{
+  "batchId": "pricing-2026-12-official-source-031",
+  "createdAt": "2026-12-14",
+  "scope": "Official-vendor pricing evidence drafts for ZoomInfo (ID 206), Outreach (ID 207), Salesloft (ID 208), Gong (ID 209), and Clari (ID 210). Internal review only; no public catalog or production changes.",
+  "targetMarket": "Vendor pricing pages as currently accessible on 2026-12-14. Currency and region remain null unless explicitly stated by the vendor.",
+  "rules": [
+    "Only vendor-owned pricing pages are used for pricing claims.",
+    "Do not convert dollar symbols to ISO currency without explicit source metadata.",
+    "Distinguish free plan, free trial, quote request, and free integrations.",
+    "Keep Clari separate from Salesloft catalog identity; note the observed pricing-page redirect and avoid assuming a standalone price.",
+    "All records remain in_progress; no verified status or public price normalization is authorized."
+  ],
+  "records": [
+    {
+      "catalogId": 206,
+      "name": "ZoomInfo",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "ZoomInfo",
+          "productName": "ZoomInfo",
+          "productUrl": "https://www.zoominfo.com/",
+          "officialHomepageUrl": "https://www.zoominfo.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "custom_quote",
+          "freePlan": "unknown",
+          "freeTrial": "yes",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "annually",
+          "billingUnit": "Official pricing page states Teams packages start at $3K per year; page does not explicitly expose an ISO currency code, exact seat/record configuration, or a globally applicable region. Enterprise is quote-led. Vendor also offers a free-trial CTA; duration and eligibility are not stated in the captured pricing page.",
+          "pricingPageUrl": "https://www.zoominfo.com/pricing",
+          "checkedAt": "2026-12-14",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Teams",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "Starting at $3K per year on the vendor pricing page; exact currency code and configuration are not stated in the captured text.",
+              "evidenceRefs": [
+                "zoominfo-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Contact sales; advanced admin and compliance controls.",
+              "evidenceRefs": [
+                "zoominfo-pricing"
+              ]
+            }
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "unknown",
+            "notes": "Official pricing page has a Start a free trial CTA; duration, eligibility and payment requirements are not exposed in the captured page.",
+            "evidenceRefs": [
+              "zoominfo-pricing"
+            ]
+          },
+          "pricingNotes": "Page says Teams starts at $3K/year and offers credit-package or unmetered payment approaches. Do not convert the dollar symbol to USD or normalize $3K as a comparable seat price without confirming currency, region, and package configuration."
+        },
+        "evidence": [
+          {
+            "id": "zoominfo-pricing",
+            "url": "https://www.zoominfo.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Teams packages start at $3K per year as stated on the official page",
+              "Enterprise is quote-led",
+              "Credit package and unmetered payment approaches are offered",
+              "Official page exposes a free-trial CTA",
+              "Records are paid for once and updates/re-pulls for the next 12 months are included"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Vendor-owned pricing page. Dollar symbol is not treated as ISO currency; exact team configuration and trial details require follow-up."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Official page reviewed. Currency, region, configuration and free-trial terms remain unresolved."
+        }
+      }
+    },
+    {
+      "catalogId": 207,
+      "name": "Outreach",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Outreach",
+          "productName": "Outreach",
+          "productUrl": "https://www.outreach.ai/",
+          "officialHomepageUrl": "https://www.outreach.ai/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "custom_quote",
+          "freePlan": "unknown",
+          "freeTrial": "unknown",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "custom",
+          "billingUnit": "Official pricing page states a combination of seat-based platform access and consumption-based AI credits. Pricing is tailored to team size, usage volume, activated workflows and required capabilities; request a custom quote.",
+          "pricingPageUrl": "https://www.outreach.ai/pricing",
+          "checkedAt": "2026-12-14",
+          "status": "custom_quote",
+          "plans": [
+            {
+              "name": "Amplify Essentials",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "10,000 AI credits; price by request.",
+              "evidenceRefs": [
+                "outreach-pricing"
+              ]
+            },
+            {
+              "name": "Amplify Core",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "25,000 AI credits; price by request.",
+              "evidenceRefs": [
+                "outreach-pricing"
+              ]
+            },
+            {
+              "name": "Amplify Plus",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "50,000 AI credits; price by request.",
+              "evidenceRefs": [
+                "outreach-pricing"
+              ]
+            },
+            {
+              "name": "Amplify Pro",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "100,000 AI credits; price by request.",
+              "evidenceRefs": [
+                "outreach-pricing"
+              ]
+            }
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "unknown",
+            "notes": "No general free-plan or free-trial claim established by the captured official pricing page.",
+            "evidenceRefs": [
+              "outreach-pricing"
+            ]
+          },
+          "pricingNotes": "The displayed AI credit allocations are usage entitlements, not prices. Seat-based access and consumption-based credits are both part of the model; extra credit packs and some add-ons may be separately purchased. Do not interpret credit counts as a free plan."
+        },
+        "evidence": [
+          {
+            "id": "outreach-pricing",
+            "url": "https://www.outreach.ai/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Custom pricing based on team needs",
+              "Seat-based access combined with consumption-based AI credits",
+              "Amplify Essentials, Core, Plus and Pro packages",
+              "Displayed allocations of 10,000, 25,000, 50,000 and 100,000 AI credits respectively",
+              "Additional AI credit packs and add-ons may be purchased"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Vendor-owned pricing and packaging page. Numeric prices are not published in the captured page."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Plan names and AI credit allowances captured; no numeric price or free-plan status inferred."
+        }
+      }
+    },
+    {
+      "catalogId": 208,
+      "name": "Salesloft",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Salesloft",
+          "productName": "Salesloft",
+          "productUrl": "https://www.salesloft.com/",
+          "officialHomepageUrl": "https://www.salesloft.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "custom_quote",
+          "freePlan": "unknown",
+          "freeTrial": "unknown",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "custom",
+          "billingUnit": "Official pricing page lists Sales execution, Revenue predictability and Connected revenue packages. It states pricing is per user, based on package and team size, with a quote initiated through a 15-minute call. No numeric list prices are published in the captured page.",
+          "pricingPageUrl": "https://www.salesloft.com/pricing",
+          "checkedAt": "2026-12-14",
+          "status": "custom_quote",
+          "plans": [
+            {
+              "name": "Sales execution",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Per-user package; request a quote.",
+              "evidenceRefs": [
+                "salesloft-pricing"
+              ]
+            },
+            {
+              "name": "Revenue predictability",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Per-user package; includes Clari Forecast, Inspect and Analytics capabilities; request a quote.",
+              "evidenceRefs": [
+                "salesloft-pricing"
+              ]
+            },
+            {
+              "name": "Connected revenue",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Connected revenue package spanning execution and revenue predictability; request a quote.",
+              "evidenceRefs": [
+                "salesloft-pricing"
+              ]
+            }
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "unknown",
+            "notes": "No general free-trial or free-plan claim established by the captured official pricing page.",
+            "evidenceRefs": [
+              "salesloft-pricing"
+            ]
+          },
+          "pricingNotes": "Vendor states per-user pricing, no platform fee or hidden add-on costs, and additional capabilities can be added per seat. Consulting services and add-ons may have separate quoted costs. Do not infer numeric prices."
+        },
+        "evidence": [
+          {
+            "id": "salesloft-pricing",
+            "url": "https://www.salesloft.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Three packages: Sales execution, Revenue predictability and Connected revenue",
+              "Pricing is per user and depends on package and team size",
+              "No platform fee or hidden add-on costs stated",
+              "Quote begins with a 15-minute call",
+              "Additional capabilities can be added per seat"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Vendor-owned pricing page. No public numeric price in captured content."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Per-user quote model captured; no public numeric price or free-plan status inferred."
+        }
+      }
+    },
+    {
+      "catalogId": 209,
+      "name": "Gong",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Gong",
+          "productName": "Gong",
+          "productUrl": "https://www.gong.io/",
+          "officialHomepageUrl": "https://www.gong.io/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "custom_quote",
+          "freePlan": "unknown",
+          "freeTrial": "unknown",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "custom",
+          "billingUnit": "Official pricing page states licenses are priced per user and a platform fee is based on the number of users supported. A customized proposal is prepared through a sales form. Integrating an existing tech stack is stated to be free; this is not a free plan.",
+          "pricingPageUrl": "https://www.gong.io/pricing",
+          "checkedAt": "2026-12-14",
+          "status": "custom_quote",
+          "plans": [
+            {
+              "name": "Gong platform",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Per-user licenses plus a platform fee based on supported user count; request a customized proposal.",
+              "evidenceRefs": [
+                "gong-pricing"
+              ]
+            }
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "unknown",
+            "notes": "No general free-plan or free-trial claim established by the captured official pricing page.",
+            "evidenceRefs": [
+              "gong-pricing"
+            ]
+          },
+          "pricingNotes": "Free integration with an existing tech stack is explicitly described, but does not mean the Gong platform is free. Numeric price, currency, platform-fee formula and minimum seat requirements are not published in the captured page."
+        },
+        "evidence": [
+          {
+            "id": "gong-pricing",
+            "url": "https://www.gong.io/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Licenses are priced per user",
+              "A platform fee depends on the number of users supported",
+              "Existing tech-stack integrations are free",
+              "Customized proposal is provided through a form"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Vendor-owned pricing page. No numeric list prices or general free-plan terms are stated in the captured page."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Quote model captured; free integrations are not misclassified as a free plan."
+        }
+      }
+    },
+    {
+      "catalogId": 210,
+      "name": "Clari",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Clari",
+          "productName": "Clari",
+          "productUrl": "https://www.clari.com/",
+          "officialHomepageUrl": "https://www.clari.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "custom_quote",
+          "freePlan": "unknown",
+          "freeTrial": "unknown",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "custom",
+          "billingUnit": "Clari's former /pricing URL currently redirects to a Salesloft sales-contact page. Salesloft's current pricing page presents Revenue predictability as a package that includes Clari Forecast, Inspect and Analytics capabilities, but does not publish a standalone Clari numeric price. Treat standalone Clari commercial terms as unconfirmed.",
+          "pricingPageUrl": "https://www.clari.com/pricing/",
+          "checkedAt": "2026-12-14",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Clari Forecast (within Salesloft Revenue predictability)",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Included in the Salesloft Revenue predictability package; standalone Clari price not published on the reviewed official page.",
+              "evidenceRefs": [
+                "clari-pricing-redirect",
+                "salesloft-pricing"
+              ]
+            }
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "unknown",
+            "notes": "No Clari-specific free-plan or free-trial claim established by the reviewed official pages.",
+            "evidenceRefs": [
+              "clari-pricing-redirect",
+              "salesloft-pricing"
+            ]
+          },
+          "pricingNotes": "The pricing URL redirect is evidence of current quote routing, not proof that every Clari product has identical packaging or that the Clari brand/product has been discontinued. Preserve separate catalog identity pending vendor clarification."
+        },
+        "evidence": [
+          {
+            "id": "clari-pricing-redirect",
+            "url": "https://www.clari.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Clari pricing URL redirects to a Salesloft Talk to Sales page"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Observed redirect on official Clari domain; redirected destination was https://www.salesloft.com/see-it-live."
+          },
+          {
+            "id": "salesloft-pricing",
+            "url": "https://www.salesloft.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Revenue predictability package includes Clari Forecast, Inspect and Analytics",
+              "Salesloft packages use per-user quote-based pricing"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Salesloft pricing page. Used only to describe the package that explicitly names Clari Forecast; not treated as a standalone Clari price list."
+          }
+        ],
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Standalone pricing unresolved because official Clari pricing URL redirects; no third-party price estimates used."
+        }
+      }
+    }
+  ]
+}
