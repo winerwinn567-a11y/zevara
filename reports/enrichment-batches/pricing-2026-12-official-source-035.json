@@ -1,7 +1,7 @@
 {
   "batchId": "pricing-2026-12-official-source-035",
   "createdAt": "2026-12-13",
-  "scope": "Official-source pricing profile drafts for Showpad (216), Braze (217), Iterable (218), Customer.io (219), and Drip (220). Internal review only; not independently verified or publicly promoted.",
+  "scope": "Official-source pricing profile drafts for Showpad (216), Braze (217), Iterable (218), and Customer.io (219). Drip (220) already exists in email-marketing-002.json and is intentionally excluded to avoid duplicate catalog IDs.",
   "targetMarket": "Global catalog; region and currency remain explicitly scoped where sources are market-specific or currency is not safely normalized.",
   "rules": [
     "Use official vendor pricing or sales pages as primary evidence.",
@@ -566,131 +566,6 @@
           "reviewer": null,
           "method": "official_source_review",
           "notes": "Confirm overage billing thresholds, trial card requirement, tax treatment and carrier-specific SMS rates."
-        }
-      }
-    },
-    {
-      "catalogId": 220,
-      "name": "Drip",
-      "profile": {
-        "schemaVersion": "1.0",
-        "reviewState": "in_progress",
-        "identity": {
-          "vendorName": "Drip",
-          "productName": "Drip",
-          "productUrl": "https://www.drip.com/",
-          "officialHomepageUrl": "https://www.drip.com/",
-          "lifecycleStatus": "active",
-          "formerlyKnownAs": []
-        },
-        "overview": {
-          "shortDescription": "E-commerce marketing automation platform for email and SMS campaigns.",
-          "primaryJobToBeDone": "Automate e-commerce email and SMS marketing based on customer activity.",
-          "useCases": [
-            "E-commerce email marketing",
-            "SMS marketing",
-            "Customer segmentation",
-            "Lifecycle automation"
-          ],
-          "customerSegments": [
-            "small_business",
-            "mid_market"
-          ],
-          "industries": [
-            "E-commerce",
-            "Retail",
-            "Direct-to-consumer"
-          ]
-        },
-        "capabilities": {
-          "features": [],
-          "integrations": [],
-          "platforms": [
-            "web",
-            "api"
-          ],
-          "deploymentModels": [
-            "cloud_saas"
-          ],
-          "apiAvailability": "unknown"
-        },
-        "pricing": {
-          "pricingModel": "mixed",
-          "freePlan": "no",
-          "freeTrial": "yes",
-          "currency": null,
-          "region": "Official pricing page; dollar symbol shown, but ISO currency and global market scope need confirmation.",
-          "startingPrice": null,
-          "billingInterval": "monthly",
-          "billingUnit": "Email plan starts at $39/month for 1–2,500 active people with unlimited email sends. SMS is a separate product starting at $39/month for US brands; final bill depends on active people, sends, SMS subscribers and segments.",
-          "pricingPageUrl": "https://www.drip.com/pricing",
-          "checkedAt": "2026-12-13",
-          "status": "requires_confirmation",
-          "plans": [
-            {
-              "name": "Email",
-              "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "monthly",
-              "billingUnit": "Starts at $39/month for 1–2,500 active people; unlimited email sends. Currency ISO not normalized.",
-              "priceNotes": null,
-              "evidenceRefs": [
-                "drip-pricing"
-              ]
-            },
-            {
-              "name": "SMS",
-              "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "monthly",
-              "billingUnit": "Separate SMS product starts at $39/month for US brands; carrier/segment usage affects bill. Currency ISO not normalized.",
-              "priceNotes": null,
-              "evidenceRefs": [
-                "drip-pricing"
-              ]
-            }
-          ],
-          "freeTrialEvidenceRefs": [
-            "drip-pricing"
-          ],
-          "trialDetails": {
-            "durationDays": 14,
-            "creditCardRequired": "no",
-            "trialType": "full_featured",
-            "notes": "Official pricing page advertises a 14-day free trial without a credit card.",
-            "evidenceRefs": [
-              "drip-pricing"
-            ]
-          },
-          "pricingNotes": "Billing depends on active people, email sends, SMS subscribers and SMS segments. High-watermark billing uses the highest usage during the billing period. SMS offer is US-only. Do not assume one flat email/SMS bundle or apply the US SMS offer globally."
-        },
-        "evidence": [
-          {
-            "id": "drip-pricing",
-            "url": "https://www.drip.com/pricing",
-            "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-13",
-            "supports": [
-              "Email plan starts at $39/month for 1–2,500 people",
-              "Email sends are unlimited in the listed plan",
-              "SMS starts separately at $39/month for US brands",
-              "14-day free trial without credit card",
-              "Billing depends on active people, email sends, SMS subscribers and SMS segments",
-              "High-watermark billing uses highest usage during billing period",
-              "SMS offer is US-only"
-            ],
-            "evidenceLevel": "primary",
-            "reviewer": null,
-            "notes": "Official pricing and billing pages; dollar symbol shown, ISO currency needs confirmation; SMS market is US only."
-          }
-        ],
-        "review": {
-          "reviewedAt": "2026-12-13",
-          "reviewer": null,
-          "method": "official_source_review",
-          "notes": "Verify currency locale and current price bands; model high-watermark billing and US-only SMS separately."
         }
       }
     }
