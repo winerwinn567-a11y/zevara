@@ -1,0 +1,701 @@
+{
+  "batchId": "pricing-2026-12-official-source-042",
+  "createdAt": "2026-12-14",
+  "scope": "Official-vendor pricing evidence drafts for Expensify (ID 256), Dext (ID 257), BILL (ID 258), Brex (ID 259), and Airwallex (ID 260). Internal review only.",
+  "targetMarket": "US pricing pages where explicitly available; USD is recorded only where the official page explicitly identifies USD or uses US pricing.",
+  "rules": [
+    "Use official vendor pricing pages only; do not infer trial duration or free-plan status from a generic signup CTA.",
+    "Keep separate product modules and transaction fees distinct from recurring software subscription prices.",
+    "Represent annual billing equivalents as monthly display amounts only when the official page says they are billed annually.",
+    "All profiles remain in_progress; no profile is verified or publicly promoted."
+  ],
+  "records": [
+    {
+      "catalogId": 256,
+      "name": "Expensify",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Expensify",
+          "productName": "Expensify",
+          "productUrl": "https://www.expensify.com/",
+          "officialHomepageUrl": "https://www.expensify.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Expense management platform for receipt capture, mileage, reimbursements, corporate card visibility, approvals and travel workflows.",
+          "primaryJobToBeDone": "Capture and control employee and individual expenses from submission through reimbursement and accounting.",
+          "useCases": [
+            "Receipt scanning",
+            "Mileage tracking",
+            "Expense reporting",
+            "Employee reimbursements",
+            "Corporate card management",
+            "Expense approvals",
+            "Travel booking"
+          ],
+          "customerSegments": [
+            "individual",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Expense management",
+            "Financial operations",
+            "Business travel"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "ios",
+            "android"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freePlanEvidenceRefs": [
+            "expensify-pricing"
+          ],
+          "freeTrial": "yes",
+          "freeTrialEvidenceRefs": [
+            "expensify-pricing"
+          ],
+          "currency": "USD",
+          "region": "United States pricing page; USD prices shown on official pricing page.",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
+          "billingUnit": "Submit is free; Collect is $5 per member/month; Control is custom pricing from $9 per active member/month.",
+          "pricingPageUrl": "https://www.expensify.com/pricing",
+          "checkedAt": "2026-12-14",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Submit",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Free for all members; individual expense submission and tracking.",
+              "evidenceRefs": [
+                "expensify-pricing"
+              ]
+            },
+            {
+              "name": "Collect",
+              "status": "available",
+              "price": 5,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Per member per month.",
+              "evidenceRefs": [
+                "expensify-pricing"
+              ]
+            },
+            {
+              "name": "Control",
+              "status": "custom_quote",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing; official page says pricing starts at $9 per active member/month. Pay-per-use and annual subscription options are described in the FAQ.",
+              "evidenceRefs": [
+                "expensify-pricing"
+              ]
+            }
+          ],
+          "trialDetails": {
+            "durationDays": 30,
+            "creditCardRequired": "no",
+            "trialType": "unknown",
+            "notes": "Official pricing FAQ says Collect and Control plans have a 30-day free trial; the Submit plan is free. The page states Submit does not require a credit card, but does not establish the card requirement for paid-plan trials.",
+            "evidenceRefs": [
+              "expensify-pricing"
+            ]
+          },
+          "pricingNotes": "Control's starting amount is not treated as a fixed plan price because the vendor labels it custom pricing. Free Submit and paid Collect/Control are distinct tiers."
+        },
+        "evidence": [
+          {
+            "id": "expensify-pricing",
+            "url": "https://www.expensify.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Submit is free for all members",
+              "Collect costs $5 per member per month",
+              "Control is custom pricing starting at $9 per active member per month",
+              "Collect and Control offer a 30-day free trial",
+              "Submit is free without a credit card"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Expensify pricing page and FAQ. Trial duration applies to Collect and Control; card requirement is only explicitly stated for Submit."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Public tier prices and 30-day paid-plan trial confirmed on official pricing page. Control remains custom quote."
+        }
+      }
+    },
+    {
+      "catalogId": 257,
+      "name": "Dext",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Dext",
+          "productName": "Dext",
+          "productUrl": "https://dext.com/us/business/pricing",
+          "officialHomepageUrl": "https://dext.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Bookkeeping automation platform for capturing and processing business receipts, invoices, supplier statements and bank statements.",
+          "primaryJobToBeDone": "Automate source-document collection and extraction for bookkeeping and accounting workflows.",
+          "useCases": [
+            "Receipt capture",
+            "Invoice processing",
+            "Bank statement extraction",
+            "Supplier statement extraction",
+            "Bookkeeping automation",
+            "Accounting firm workflows"
+          ],
+          "customerSegments": [
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Accounting",
+            "Bookkeeping",
+            "Financial operations"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "ios",
+            "android"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "subscription",
+          "freePlan": "unknown",
+          "freeTrial": "yes",
+          "freeTrialEvidenceRefs": [
+            "dext-pricing"
+          ],
+          "currency": "USD",
+          "region": "United States pricing page (/us/business/pricing); USD explicitly identified.",
+          "startingPrice": 25.21,
+          "billingInterval": "annually",
+          "billingUnit": "$25.21 per month equivalent, billed annually at $302.50; displayed allowance 250 documents/month and 5 users. Monthly-billing alternative not normalized from captured page.",
+          "pricingPageUrl": "https://dext.com/us/business/pricing",
+          "checkedAt": "2026-12-14",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Dext Business",
+              "status": "available",
+              "price": 25.21,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "Monthly equivalent; $302.50 billed annually. Includes 250 documents per month and 5 users in the captured pricing configuration.",
+              "evidenceRefs": [
+                "dext-pricing"
+              ]
+            }
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "unknown",
+            "notes": "Official pricing page displays a Start a free trial CTA and a small set of free extraction credits. Trial duration and card requirement are not stated in the captured official pricing content.",
+            "evidenceRefs": [
+              "dext-pricing"
+            ]
+          },
+          "pricingNotes": "The $25.21 figure is explicitly shown as per month and the $302.50 annual billing amount is shown separately. Included free extraction credits are not treated as a free plan. Add-ons are excluded from the base plan."
+        },
+        "evidence": [
+          {
+            "id": "dext-pricing",
+            "url": "https://dext.com/us/business/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "US pricing page explicitly identifies USD and excludes tax",
+              "Captured configuration displays $25.21 per month and $302.50 billed annually",
+              "Captured configuration includes 250 documents per month and 5 users",
+              "Official page offers a free-trial CTA and separately lists free extraction credits"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Dext US business pricing page. The page uses adjustable allowance controls; the captured 250-document, 5-user configuration is recorded as a configuration, not a universal allowance."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "USD and annual amount confirmed on US pricing page. Verify the exact allowance selector and monthly-billing alternative independently before comparison publication."
+        }
+      }
+    },
+    {
+      "catalogId": 258,
+      "name": "BILL",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "BILL",
+          "productName": "BILL",
+          "productUrl": "https://www.bill.com/",
+          "officialHomepageUrl": "https://www.bill.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Financial operations software spanning accounts payable, accounts receivable, spend and expense management.",
+          "primaryJobToBeDone": "Manage business bills, invoices, payments, employee spend and related finance workflows.",
+          "useCases": [
+            "Accounts payable",
+            "Accounts receivable",
+            "Spend management",
+            "Expense tracking",
+            "Bill payments",
+            "Invoice management",
+            "Procurement workflows"
+          ],
+          "customerSegments": [
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Financial operations",
+            "Accounting",
+            "Business payments"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "ios",
+            "android"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "yes",
+          "freePlanEvidenceRefs": [
+            "bill-pricing"
+          ],
+          "freeTrial": "yes",
+          "freeTrialEvidenceRefs": [
+            "bill-pricing"
+          ],
+          "currency": "USD",
+          "region": "United States pricing page; USD amounts displayed.",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
+          "billingUnit": "BILL Spend & Expense is $0 per user/month. BILL AP & AR subscription tiers are Essentials $49, Team $65 and Corporate $89 per user/month; Enterprise is custom pricing.",
+          "pricingPageUrl": "https://www.bill.com/product/pricing",
+          "checkedAt": "2026-12-14",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Spend & Expense",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Free per user/month for the software plan; card, payment and transaction terms may still apply.",
+              "evidenceRefs": [
+                "bill-pricing"
+              ]
+            },
+            {
+              "name": "AP & AR Essentials",
+              "status": "available",
+              "price": 49,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Per user per month.",
+              "evidenceRefs": [
+                "bill-pricing"
+              ]
+            },
+            {
+              "name": "AP & AR Team",
+              "status": "available",
+              "price": 65,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Per user per month.",
+              "evidenceRefs": [
+                "bill-pricing"
+              ]
+            },
+            {
+              "name": "AP & AR Corporate",
+              "status": "available",
+              "price": 89,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Per user per month.",
+              "evidenceRefs": [
+                "bill-pricing"
+              ]
+            },
+            {
+              "name": "AP & AR Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing; contact sales.",
+              "evidenceRefs": [
+                "bill-pricing"
+              ]
+            }
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "unknown",
+            "notes": "Official FAQ says a free trial is available in most cases for paid AP & AR subscriptions. The pricing page does not specify a universal duration or card requirement.",
+            "evidenceRefs": [
+              "bill-pricing"
+            ]
+          },
+          "pricingNotes": "BILL is a multi-product catalog identity. The free Spend & Expense software tier is distinct from paid AP & AR subscriptions. Transaction and payment fees are separate from subscription pricing and are not included in plan prices."
+        },
+        "evidence": [
+          {
+            "id": "bill-pricing",
+            "url": "https://www.bill.com/product/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Spend & Expense is $0 per user/month",
+              "AP & AR Essentials is $49 per user/month",
+              "AP & AR Team is $65 per user/month",
+              "AP & AR Corporate is $89 per user/month",
+              "Enterprise AP & AR pricing is custom",
+              "Paid AP & AR subscriptions have a free trial in most cases"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official BILL pricing and FAQ. Separate product families and transaction fees are not collapsed into a single price."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Current US subscription tiers captured. Product-scope distinction between free Spend & Expense and paid AP & AR retained."
+        }
+      }
+    },
+    {
+      "catalogId": 259,
+      "name": "Brex",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Brex",
+          "productName": "Brex",
+          "productUrl": "https://www.brex.com/",
+          "officialHomepageUrl": "https://www.brex.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Business finance platform for corporate cards, spend management, expenses, bill pay, travel and accounting workflows.",
+          "primaryJobToBeDone": "Control company spend and finance operations through corporate cards and integrated expense workflows.",
+          "useCases": [
+            "Corporate cards",
+            "Expense management",
+            "Spend controls",
+            "Bill pay",
+            "Employee reimbursements",
+            "Business travel",
+            "Accounting integrations"
+          ],
+          "customerSegments": [
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Financial technology",
+            "Corporate finance",
+            "Spend management"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "ios",
+            "android"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "public_api"
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freePlanEvidenceRefs": [
+            "brex-pricing"
+          ],
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "US-facing official pricing page; USD amounts displayed.",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
+          "billingUnit": "Essentials $0/user/month; Premium $12/user/month; Enterprise and Smart Card custom pricing.",
+          "pricingPageUrl": "https://www.brex.com/pricing",
+          "checkedAt": "2026-12-14",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Essentials",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Per user per month.",
+              "evidenceRefs": [
+                "brex-pricing"
+              ]
+            },
+            {
+              "name": "Premium",
+              "status": "available",
+              "price": 12,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Per user per month.",
+              "evidenceRefs": [
+                "brex-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing; contact sales.",
+              "evidenceRefs": [
+                "brex-pricing"
+              ]
+            },
+            {
+              "name": "Smart Card",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing for card-focused procurement offering.",
+              "evidenceRefs": [
+                "brex-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "The pricing page labels Essentials as free and Premium at $12 per user/month. Enterprise and Smart Card are custom. No trial duration or trial offer inferred from the page."
+        },
+        "evidence": [
+          {
+            "id": "brex-pricing",
+            "url": "https://www.brex.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Essentials is $0 per user/month",
+              "Premium is $12 per user/month",
+              "Enterprise is custom pricing",
+              "Smart Card is custom pricing",
+              "Brex API access is listed among Essentials features"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Brex pricing page. Search index crawl is several months old; recheck the live page before any public price claim."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Pricing page captured in official search result; source crawl date is not current, so independent live-page verification is required before publication."
+        }
+      }
+    },
+    {
+      "catalogId": 260,
+      "name": "Airwallex",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Airwallex",
+          "productName": "Airwallex",
+          "productUrl": "https://www.airwallex.com/",
+          "officialHomepageUrl": "https://www.airwallex.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Global business finance platform for multi-currency accounts, transfers, corporate cards, expenses, payments and billing.",
+          "primaryJobToBeDone": "Manage global business money movement, spend, payments and financial operations in one platform.",
+          "useCases": [
+            "Multi-currency business accounts",
+            "International transfers",
+            "Corporate cards",
+            "Expense management",
+            "Payment acceptance",
+            "Subscription billing",
+            "Usage-based billing"
+          ],
+          "customerSegments": [
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Financial technology",
+            "Global payments",
+            "Business banking"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "ios",
+            "android",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "public_api"
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "yes",
+          "freePlanEvidenceRefs": [
+            "airwallex-pricing"
+          ],
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "United States pricing page (/en-us/pricing); monthly prices explicitly stated in USD.",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
+          "billingUnit": "Explore is $0 per user/month; Grow is $12 per user/month plus a platform fee based on team size; Accelerate is custom pricing. Separate payment-processing, FX and transfer fees may apply.",
+          "pricingPageUrl": "https://www.airwallex.com/en-us/pricing",
+          "checkedAt": "2026-12-14",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Explore",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Per user/month; platform plan has no monthly subscription fee. Transaction fees may apply.",
+              "evidenceRefs": [
+                "airwallex-pricing"
+              ]
+            },
+            {
+              "name": "Grow",
+              "status": "available",
+              "price": 12,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Per user/month plus a separate platform fee based on team size; transaction fees may also apply.",
+              "evidenceRefs": [
+                "airwallex-pricing"
+              ]
+            },
+            {
+              "name": "Accelerate",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing for large businesses; contact sales.",
+              "evidenceRefs": [
+                "airwallex-pricing"
+              ]
+            }
+          ],
+          "pricingNotes": "The US page explicitly states prices are in USD. Platform fee is additional on Grow and is not included in the $12/user/month figure. Transaction fees for FX, transfers, card acceptance and billing are separate."
+        },
+        "evidence": [
+          {
+            "id": "airwallex-pricing",
+            "url": "https://www.airwallex.com/en-us/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "US pricing page states monthly prices are in USD",
+              "Explore is $0 per user/month",
+              "Grow is $12 per user/month plus platform fee based on team size",
+              "Accelerate has custom pricing",
+              "Additional FX, transfer and payment-processing fees may apply"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Airwallex US pricing page. Subscription plan prices are separated from transaction fees and platform fees."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "US plan prices and separate fee conditions captured from official pricing page."
+        }
+      }
+    }
+  ]
+}
