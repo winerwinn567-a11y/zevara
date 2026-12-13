@@ -49,7 +49,7 @@ test("rejects future-dated evidence and duplicate evidence IDs", () => {
     { id: "same", url: "https://vendor.example/pricing", sourceType: "official_pricing_page", checkedAt: "2026-12-13", evidenceLevel: "primary", supports: ["Claim"] },
     { id: "same", url: "https://vendor.example/plans", sourceType: "official_pricing_page", checkedAt: "2026-12-05", evidenceLevel: "primary", supports: ["Claim"] }
   ], pricing: { status: "requires_confirmation", pricingPageUrl: "https://vendor.example/pricing", checkedAt: "2026-12-13", startingPrice: null } });
-  const report = auditProfileEvidence({ ...input, today: "2026-12-13" });
+  const report = auditProfileEvidence({ ...input, today: "2026-12-12" });
   assert.ok(report.errors.some(issue => issue.code === "future-evidence-date"));
   assert.ok(report.errors.some(issue => issue.code === "duplicate-evidence-id"));
 });
