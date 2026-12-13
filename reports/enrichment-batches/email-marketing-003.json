@@ -698,12 +698,12 @@
           "freeTrial": "yes",
           "currency": "USD",
           "region": "United States",
-          "startingPrice": 9,
+          "startingPrice": null,
           "billingInterval": "monthly",
           "billingUnit": "Pro pricing starts around $9/month in retrieved pricing view; price depends on selected contact count; promotional discounts excluded.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://moosend.com/pricing/",
-          "checkedAt": "2026-12-12",
+          "checkedAt": "2026-12-13",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -712,12 +712,13 @@
               "price": 0,
               "currency": "USD",
               "billingInterval": "one_time",
-              "billingUnit": "30-day trial; up to 1,000 contacts; unlimited email sends; not a permanent free plan",
+              "billingUnit": "30-day limited trial; up to 1,000 contacts; unlimited email sends; no credit card; not a permanent free plan.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
                 "mo-price",
-                "mo-faq"
+                "mo-faq",
+                "mo-price-review-20261213"
               ]
             },
             {
@@ -726,11 +727,12 @@
               "price": null,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Contact-count and billing-period dependent; monthly, biannual and annual options",
+              "billingUnit": "Contact-count pricing; monthly, biannual (15% discount) and annual (20% discount) billing options; exact price requires calculator selection.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "mo-price"
+                "mo-price",
+                "mo-price-review-20261213"
               ],
               "priceFormula": "Contact-count and billing-period dependent; vendor calculator/checkout required for an exact amount.",
               "priceNotes": "Previous draft amount $9/month was not confirmed in the current page fetch; do not publish as current."
@@ -741,11 +743,12 @@
               "price": null,
               "currency": "USD",
               "billingInterval": "custom",
-              "billingUnit": "Build a plan with optional enterprise add-ons",
+              "billingUnit": "Custom plan assembled from Pro plus selected Enterprise add-ons; contact sales.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "mo-price"
+                "mo-price",
+                "mo-price-review-20261213"
               ],
               "priceFormula": "Customizable plan with selected Enterprise add-ons; exact quote depends on configuration."
             },
@@ -759,25 +762,24 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "mo-price"
+                "mo-price",
+                "mo-price-review-20261213"
               ]
             }
           ],
           "freeTrialEvidenceRefs": [
-            "mo-price",
-            "mo-faq"
+            "mo-price-review-20261213"
           ],
           "trialDetails": {
             "durationDays": 30,
             "creditCardRequired": "no",
             "trialType": "limited",
-            "notes": "Official pricing page says 30-day free trial with no credit card; trial includes up to 1,000 contacts and unlimited email sends.",
+            "notes": "Official pricing page currently confirms 30-day trial with no card; trial includes up to 1,000 contacts and unlimited email sends. It is not a permanent free plan.",
             "evidenceRefs": [
-              "mo-price",
-              "mo-faq"
+              "mo-price-review-20261213"
             ]
           },
-          "pricingNotes": "Pro pricing depends on selected contact count and billing period; current page fetch did not expose a stable numeric amount.",
+          "pricingNotes": "Pro pricing is dynamically based on contact count and billing cadence: monthly, biannual (15% saving) or annual (20% saving). Current page's calculator is contact-count driven and a stable numeric amount was not captured, so keep normalized startingPrice null. Moosend+ is a customizable plan with optional Enterprise add-ons; Enterprise is custom. Email-credit packs are separate prepaid usage options.",
           "freePlanEvidenceRefs": [
             "mo-price"
           ]
@@ -840,14 +842,32 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "mo-price-review-20261213",
+            "url": "https://moosend.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-13",
+            "supports": [
+              "30-day free trial; no credit card required",
+              "Trial includes up to 1,000 contacts and unlimited email sends",
+              "Pro price depends on contact count",
+              "Monthly, biannual (15% discount) and annual (20% discount) billing options",
+              "Moosend+ is configurable with selected Enterprise add-ons",
+              "Enterprise is custom",
+              "Prepaid email-credit packs are separate from subscriptions"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official pricing page checked 2026-12-13; exact calculator price remains unnormalized until contact count and billing cadence are selected."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-05",
+          "reviewedAt": "2026-12-13",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official pricing page indicates 30-day trial and dynamic pricing by contact quantity. Retrieved page also contains promotional codes; not used as baseline. Do not mislabel trial as free plan."
+          "notes": "Refreshed current official trial and contact-based billing evidence; numerical price remains null because dynamic calculator was not fixed to a contact count."
         }
       }
     }
