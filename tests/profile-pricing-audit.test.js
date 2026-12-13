@@ -37,7 +37,7 @@ function fixture(overrides = {}) {
 }
 
 test("accepts a fully evidenced plan, trial, limit, and regional price", () => {
-  const report = auditProfilePricing({ batches: fixture(), today: "2026-12-12" });
+  const report = auditProfilePricing({ batches: fixture(), today: "2026-12-13" });
   assert.equal(report.errors.length, 0, JSON.stringify(report.errors, null, 2));
   assert.equal(report.metrics.planCount, 1);
   assert.equal(report.metrics.trialDetailsProfiles, 1);
@@ -48,21 +48,21 @@ test("accepts a fully evidenced plan, trial, limit, and regional price", () => {
 
 test("flags plans whose references do not include an official pricing page", () => {
   const batches = fixture({ pricing: { plans: [{ name: "Starter", status: "available", price: 10, currency: "USD", billingInterval: "monthly", evidenceRefs: ["product-source"] }] } });
-  const report = auditProfilePricing({ batches, today: "2026-12-12" });
+  const report = auditProfilePricing({ batches, today: "2026-12-13" });
   assert.ok(report.warnings.some(issue => issue.code === "plan-without-pricing-page-evidence"));
 });
 
 test("flags available plans with missing numeric prices without inventing a value", () => {
   const batches = fixture({ pricing: { plans: [{ name: "Enterprise", status: "available", price: null, currency: "USD", billingInterval: "custom", evidenceRefs: ["price-source"] }] } });
   const before = JSON.stringify(batches);
-  const report = auditProfilePricing({ batches, today: "2026-12-12" });
+  const report = auditProfilePricing({ batches, today: "2026-12-13" });
   assert.ok(report.warnings.some(issue => issue.code === "available-plan-price-missing"));
   assert.equal(JSON.stringify(batches), before);
 });
 
 test("requires plan currency and billing interval when a numeric price is supplied", () => {
   const batches = fixture({ pricing: { plans: [{ name: "Starter", status: "available", price: 10, evidenceRefs: ["price-source"] }] } });
-  const report = auditProfilePricing({ batches, today: "2026-12-12" });
+  const report = auditProfilePricing({ batches, today: "2026-12-13" });
   assert.ok(report.errors.some(issue => issue.code === "priced-plan-missing-currency"));
   assert.ok(report.errors.some(issue => issue.code === "priced-plan-missing-billing-interval"));
 });
@@ -71,64 +71,64 @@ test("requires plan currency and billing interval when a numeric price is suppli
 
 test("supports formula-based usage pricing without inventing a flat amount", () => {
   const batches = fixture({ pricing: { plans: [{ name: "Standard Payments", status: "available", price: null, currency: "USD", billingInterval: "usage_based", priceFormula: "2.9% + $0.30 per successful domestic card transaction", evidenceRefs: ["price-source"] }] } });
-  const report = auditProfilePricing({ batches, today: "2026-12-12" });
+  const report = auditProfilePricing({ batches, today: "2026-12-13" });
   assert.equal(report.metrics.formulaPricedPlans, 1);
   assert.ok(!report.warnings.some(issue => issue.code === "available-plan-price-missing"));
 });
 
 test("accepts multiple current billing options and a dated promotional option", () => {
   const options = [
-    { price: 18, currency: "USD", billingInterval: "monthly", status: "current", checkedAt: "2026-12-12", evidenceRefs: ["price-source"] },
-    { price: 15, currency: "USD", billingInterval: "annually", status: "current", checkedAt: "2026-12-12", evidenceRefs: ["price-source"] },
-    { price: 9, currency: "USD", billingInterval: "monthly", status: "promotional", checkedAt: "2026-12-12", promotionDurationMonths: 3, promotionEligibility: "New customers; first three months", evidenceRefs: ["price-source"] }
+    { price: 18, currency: "USD", billingInterval: "monthly", status: "current", checkedAt: "2026-12-13", evidenceRefs: ["price-source"] },
+    { price: 15, currency: "USD", billingInterval: "annually", status: "current", checkedAt: "2026-12-13", evidenceRefs: ["price-source"] },
+    { price: 9, currency: "USD", billingInterval: "monthly", status: "promotional", checkedAt: "2026-12-13", promotionDurationMonths: 3, promotionEligibility: "New customers; first three months", evidenceRefs: ["price-source"] }
   ];
   const batches = fixture({ pricing: { plans: [{ name: "Business+", status: "available", price: 15, currency: "USD", billingInterval: "annually", priceOptions: options, evidenceRefs: ["price-source"] }] } });
-  const report = auditProfilePricing({ batches, today: "2026-12-12" });
+  const report = auditProfilePricing({ batches, today: "2026-12-13" });
   assert.equal(report.metrics.priceOptionCount, 3);
   assert.equal(report.errors.length, 0, JSON.stringify(report.errors, null, 2));
 });
 
 test("rejects promotional options without duration and eligibility", () => {
-  const batches = fixture({ pricing: { plans: [{ name: "Promo", status: "available", price: 10, currency: "USD", billingInterval: "monthly", priceOptions: [{ price: 5, currency: "USD", billingInterval: "monthly", status: "promotional", checkedAt: "2026-12-12", evidenceRefs: ["price-source"] }], evidenceRefs: ["price-source"] }] } });
-  const report = auditProfilePricing({ batches, today: "2026-12-12" });
+  const batches = fixture({ pricing: { plans: [{ name: "Promo", status: "available", price: 10, currency: "USD", billingInterval: "monthly", priceOptions: [{ price: 5, currency: "USD", billingInterval: "monthly", status: "promotional", checkedAt: "2026-12-13", evidenceRefs: ["price-source"] }], evidenceRefs: ["price-source"] }] } });
+  const report = auditProfilePricing({ batches, today: "2026-12-13" });
   assert.ok(report.errors.some(issue => issue.code === "promotional-price-incomplete"));
 });
 
 test("allows a zero-cost plan without a recurring billing interval", () => {
   const batches = fixture({ pricing: { plans: [{ name: "Free", status: "available", price: 0, currency: "USD", billingInterval: "unknown", evidenceRefs: ["price-source"] }] } });
-  const report = auditProfilePricing({ batches, today: "2026-12-12" });
+  const report = auditProfilePricing({ batches, today: "2026-12-13" });
   assert.ok(!report.errors.some(issue => issue.code === "priced-plan-missing-billing-interval"));
 });
 
 test("flags free-plan and free-trial claims without field-level evidence", () => {
   const batches = fixture({ pricing: { freePlanEvidenceRefs: [], freeTrialEvidenceRefs: [] } });
-  const report = auditProfilePricing({ batches, today: "2026-12-12" });
+  const report = auditProfilePricing({ batches, today: "2026-12-13" });
   assert.ok(report.warnings.some(issue => issue.code === "free-plan-evidence-missing"));
   assert.ok(report.warnings.some(issue => issue.code === "free-trial-evidence-missing"));
 });
 
 test("does not demand evidence for an unknown trial state", () => {
   const batches = fixture({ pricing: { freeTrial: "unknown", freeTrialEvidenceRefs: [] } });
-  const report = auditProfilePricing({ batches, today: "2026-12-12" });
+  const report = auditProfilePricing({ batches, today: "2026-12-13" });
   assert.ok(!report.warnings.some(issue => issue.code === "free-trial-evidence-missing"));
 });
 
 test("requires a trial duration to be supported by trial evidence", () => {
   const batches = fixture({ pricing: { freeTrial: "yes", freeTrialEvidenceRefs: ["trial-source"], trialDetails: null } });
-  const report = auditProfilePricing({ batches, today: "2026-12-12" });
+  const report = auditProfilePricing({ batches, today: "2026-12-13" });
   assert.ok(report.warnings.some(issue => issue.code === "trial-duration-unknown"));
 });
 
 
 test("flags an unknown duration even when a trial detail record exists", () => {
   const batches = fixture({ pricing: { freeTrial: "yes", trialDetails: { durationDays: null, creditCardRequired: "unknown", trialType: "unknown", evidenceRefs: ["trial-source"] } } });
-  const report = auditProfilePricing({ batches, today: "2026-12-12" });
+  const report = auditProfilePricing({ batches, today: "2026-12-13" });
   assert.ok(report.warnings.some(issue => issue.code === "trial-duration-unknown"));
 });
 
 test("flags limited free plans without structured free-plan limits", () => {
   const batches = fixture({ pricing: { freePlan: "limited", limits: [] } });
-  const report = auditProfilePricing({ batches, today: "2026-12-12" });
+  const report = auditProfilePricing({ batches, today: "2026-12-13" });
   assert.ok(report.warnings.some(issue => issue.code === "limited-free-plan-without-limits"));
 });
 
@@ -138,7 +138,7 @@ test("rejects regional prices without a matching dated official pricing source",
     pricingPageUrl: "https://vendor.example/uk/pricing", checkedAt: "2026-12-05",
     startingPrice: 12, billingInterval: "monthly", evidenceRefs: ["price-source"]
   }] } });
-  const report = auditProfilePricing({ batches, today: "2026-12-12" });
+  const report = auditProfilePricing({ batches, today: "2026-12-13" });
   assert.ok(report.errors.some(issue => issue.code === "regional-price-without-matching-evidence"));
 });
 
@@ -150,7 +150,7 @@ test("requires unique country-region records and resolved limit evidence", () =>
       { region: "United States", countryCode: "US", currency: "USD", status: "unknown", pricingPageUrl: "https://vendor.example/us-2", checkedAt: "2026-12-05", evidenceRefs: ["price-source"] }
     ]
   } });
-  const report = auditProfilePricing({ batches, today: "2026-12-12" });
+  const report = auditProfilePricing({ batches, today: "2026-12-13" });
   assert.ok(report.errors.some(issue => issue.code === "unresolved-pricing-evidence-reference"));
   assert.ok(report.errors.some(issue => issue.code === "duplicate-regional-price"));
 });
@@ -184,7 +184,7 @@ test("audits all 200 existing profiles without mutating any batch", () => {
     file, data: JSON.parse(fs.readFileSync(pathLib.join(dir, file), "utf8"))
   }));
   const before = JSON.stringify(batches);
-  const report = auditProfilePricing({ batches, today: "2026-12-12" });
+  const report = auditProfilePricing({ batches, today: "2026-12-13" });
   assert.equal(report.metrics.profileCount, 200);
   assert.equal(report.metrics.planCount, 767);
   assert.equal(report.metrics.availablePlans, 617);
@@ -203,7 +203,7 @@ test("reports full catalog pricing-profile coverage and missing IDs without inve
     { file: "one.json", data: { records: [{ catalogId: 1, profile: { reviewState: "in_progress", evidence: [], pricing: {} } }] } }
   ];
   const catalog = [{ id: 1, name: "A" }, { id: 2, name: "B" }, { id: 3, name: "C" }];
-  const report = auditProfilePricing({ batches, catalog, today: "2026-12-12" });
+  const report = auditProfilePricing({ batches, catalog, today: "2026-12-13" });
   assert.equal(report.catalogCoverage.catalogCount, 3);
   assert.equal(report.catalogCoverage.profilesMatchedToCatalog, 1);
   assert.equal(report.catalogCoverage.catalogIdsWithoutProfile, 2);
@@ -218,7 +218,7 @@ test("flags duplicate catalog IDs and duplicate profile mappings", () => {
     { catalogId: 1, profile: { reviewState: "in_progress", evidence: [], pricing: {} } },
     { catalogId: 1, profile: { reviewState: "in_progress", evidence: [], pricing: {} } }
   ] } }];
-  const report = auditProfilePricing({ batches, catalog: [{ id: 1 }, { id: 1 }], today: "2026-12-12" });
+  const report = auditProfilePricing({ batches, catalog: [{ id: 1 }, { id: 1 }], today: "2026-12-13" });
   assert.ok(report.errors.some(issue => issue.code === "duplicate-catalog-id"));
   assert.ok(report.errors.some(issue => issue.code === "duplicate-profile-catalog-id"));
 });
@@ -228,12 +228,12 @@ test("CLI audits the real pricing batches and emits machine-readable JSON", () =
   const root = pathLib.join(__dirname, "..");
   const result = spawnSync(process.execPath, [
     pathLib.join(root, "scripts/audit-profile-pricing.js"),
-    "--today=2026-12-12"
+    "--today=2026-12-13"
   ], { encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr || result.stdout);
   const report = JSON.parse(result.stdout);
   assert.equal(report.metrics.profileCount, 200);
-  assert.equal(report.metrics.planCount, 748);
+  assert.equal(report.metrics.planCount, 767);
   assert.equal(report.catalogCoverage.catalogCount, 1250);
   assert.equal(report.catalogCoverage.profilesMatchedToCatalog, 200);
   assert.equal(report.catalogCoverage.catalogIdsWithoutProfile, 1050);
