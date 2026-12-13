@@ -185,11 +185,11 @@ test("audits all 237 existing profiles without mutating any batch", () => {
   }));
   const before = JSON.stringify(batches);
   const report = auditProfilePricing({ batches, today: "2026-12-13" });
-  assert.equal(report.metrics.profileCount, 237);
-  assert.equal(report.metrics.planCount, 884);
-  assert.equal(report.metrics.availablePlans, 677);
-  assert.equal(report.metrics.customQuotePlans, 203);
-  assert.equal(report.metrics.availablePlansWithoutPrice, 317);
+  assert.equal(report.metrics.profileCount, 242);
+  assert.equal(report.metrics.planCount, 901);
+  assert.equal(report.metrics.availablePlans, 687);
+  assert.equal(report.metrics.customQuotePlans, 210);
+  assert.equal(report.metrics.availablePlansWithoutPrice, 321);
   assert.equal(report.metrics.formulaPricedPlans, 17);
   assert.equal(report.metrics.priceOptionCount, 72);
   assert.equal(report.metrics.limitRecords, 456);
@@ -228,16 +228,16 @@ test("CLI audits the real pricing batches and emits machine-readable JSON", () =
   const root = pathLib.join(__dirname, "..");
   const result = spawnSync(process.execPath, [
     pathLib.join(root, "scripts/audit-profile-pricing.js"),
-    "--today=2026-12-13"
+    "--today=2026-12-14"
   ], { encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr || result.stdout);
   const report = JSON.parse(result.stdout);
-  assert.equal(report.metrics.profileCount, 237);
-  assert.equal(report.metrics.planCount, 884);
+  assert.equal(report.metrics.profileCount, 242);
+  assert.equal(report.metrics.planCount, 901);
   assert.equal(report.catalogCoverage.catalogCount, 1250);
-  assert.equal(report.catalogCoverage.profilesMatchedToCatalog, 237);
-  assert.equal(report.catalogCoverage.catalogIdsWithoutProfile, 1013);
-  assert.equal(report.catalogCoverage.coveragePercent, 18.96);
-  assert.equal(report.metrics.availablePlansWithoutPrice, 317);
+  assert.equal(report.catalogCoverage.profilesMatchedToCatalog, 242);
+  assert.equal(report.catalogCoverage.catalogIdsWithoutProfile, 1008);
+  assert.equal(report.catalogCoverage.coveragePercent, 19.36);
+  assert.equal(report.metrics.availablePlansWithoutPrice, 321);
   assert.equal(report.errors.length, 0);
 });
