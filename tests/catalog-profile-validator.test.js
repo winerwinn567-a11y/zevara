@@ -73,7 +73,7 @@ test("validator accounts for the full 1,250-product catalog, not only enriched s
   assert.equal(report.profileCount, 393);
   assert.equal(report.coveredCatalogIds, 393);
   assert.equal(report.missingProfileCatalogIds.length, 857);
-  assert.equal(report.coveragePercent, 31.04);
+  assert.equal(report.coveragePercent, 31.44);
   assert.ok(report.missingProfileCatalogIds.includes("1250"));
 });
 
