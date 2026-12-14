@@ -1,0 +1,924 @@
+{
+  "batchId": "pricing-2026-12-official-source-087",
+  "createdAt": "2026-12-15",
+  "description": "Official-source pricing and profile enrichment for catalog IDs 481–485: Redpanda, Formstack, Paperform, Fillout and Tally. Preserves usage-metered cloud billing, source-available self-managed licensing, annual versus monthly prices, trial terms and fair-use limits without treating estimated or usage-based prices as fixed subscriptions. All profiles remain in_progress pending independent review.",
+  "records": [
+    {
+      "catalogId": 481,
+      "name": "Redpanda",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Redpanda",
+          "productName": "Redpanda Cloud",
+          "productUrl": "https://www.redpanda.com/redpanda-cloud",
+          "officialHomepageUrl": "https://redpanda.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Real-time streaming platform with managed Serverless, Dedicated and BYOC deployment models, plus self-managed software.",
+          "primaryJobToBeDone": "Build and operate Kafka-compatible streaming infrastructure and event-driven data pipelines.",
+          "useCases": [
+            "Real-time event streaming",
+            "Managed Kafka-compatible clusters",
+            "Bring-your-own-cloud deployments",
+            "Data integration and streaming SQL"
+          ],
+          "customerSegments": [
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Data streaming",
+            "Data infrastructure"
+          ]
+        },
+        "capabilities": {
+          "features": [
+            {
+              "name": "Serverless zero-base-cost model",
+              "description": "Serverless clusters have zero base cost and are billed on usage including uptime, ingress, egress, partitions and storage.",
+              "evidenceRefs": [
+                "481-cloud"
+              ]
+            },
+            {
+              "name": "14-day trial credits",
+              "description": "Official docs describe a 14-day trial with $100 in credits and no credit card required.",
+              "evidenceRefs": [
+                "481-cloud"
+              ]
+            },
+            {
+              "name": "Dedicated and BYOC options",
+              "description": "Dedicated and BYOC are metered by cluster uptime, traffic and storage; BYOC compute is metered in Redpanda Processing Units.",
+              "evidenceRefs": [
+                "481-cloud"
+              ]
+            }
+          ],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas",
+            "self_hosted",
+            "hybrid"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "usage_based",
+          "freePlan": "no",
+          "freeTrial": "yes",
+          "freeTrialEvidenceRefs": [
+            "481-cloud",
+            "481-trial"
+          ],
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "no",
+            "trialType": "limited",
+            "evidenceRefs": [
+              "481-trial"
+            ]
+          },
+          "currency": "USD",
+          "region": "Official Redpanda docs state USD billing; rates vary by cloud provider, region, tier and resource meters. Public pricing page does not publish a single fixed monthly amount.",
+          "startingPrice": 0,
+          "billingInterval": "usage_based",
+          "billingUnit": "Serverless has zero base cost but usage charges apply; Dedicated and BYOC are metered by compute/uptime, ingress, egress and storage.",
+          "plans": [
+            {
+              "name": "Redpanda Community (self-managed)",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "unknown",
+              "billingUnit": "Free source-available self-managed edition; infrastructure is operated and paid for by the customer. Do not describe the license as OSI-approved open source.",
+              "evidenceRefs": [
+                "481-cloud"
+              ]
+            },
+            {
+              "name": "Serverless",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "Zero base cost; charges depend on uptime, ingress, egress, partitions and storage, with rates varying by region.",
+              "priceFormula": "Zero base charge plus metered uptime, ingress, egress, partitions and storage.",
+              "evidenceRefs": [
+                "481-billing",
+                "481-trial"
+              ]
+            },
+            {
+              "name": "Dedicated",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "Fully managed single-tenant clusters; usage depends on uptime, ingress, egress, storage, tier and region.",
+              "evidenceRefs": [
+                "481-billing",
+                "481-cloud"
+              ]
+            },
+            {
+              "name": "BYOC",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "Managed clusters deployed in the customer's cloud account; compute in RPUs plus ingress, egress and storage. Contact sales for private offer and current rates.",
+              "evidenceRefs": [
+                "481-billing",
+                "481-cloud"
+              ]
+            }
+          ],
+          "pricingPageUrl": "https://www.redpanda.com/redpanda-cloud",
+          "checkedAt": "2026-12-15",
+          "status": "current"
+        },
+        "evidence": [
+          {
+            "id": "481-cloud",
+            "url": "https://www.redpanda.com/redpanda-cloud",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-15",
+            "supports": [
+              "Redpanda Cloud offers Serverless, Dedicated and BYOC managed cluster deployment models.",
+              "Serverless clusters have zero base cost and usage-based billing; Dedicated and BYOC are separate managed deployment models."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Redpanda Cloud product/pricing overview; no fixed monetary rate published in this source."
+          },
+          {
+            "id": "481-billing",
+            "url": "https://docs.redpanda.com/cloud-data-platform/billing/billing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-15",
+            "supports": [
+              "Redpanda Cloud prices are in USD and usage is accrued hourly.",
+              "Serverless usage depends on uptime, ingress, egress, partitions and storage; Dedicated usage depends on uptime, traffic and storage; BYOC adds RPU compute metering.",
+              "Rates vary by selected cloud region and resource type."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Redpanda Cloud billing documentation; pricing is metered and region-dependent."
+          },
+          {
+            "id": "481-trial",
+            "url": "https://docs.redpanda.com/cloud-data-platform/get-started/cluster-types/serverless/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-15",
+            "supports": [
+              "Redpanda Serverless offers a 14-day trial with $100 USD in credits and no credit card required.",
+              "After trial expiry or credit exhaustion, clusters are suspended unless the user adds a payment method; usage then becomes pay-as-you-go."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Redpanda Serverless trial documentation; trial credit is promotional and not a permanent free allowance."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-15",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Draft; verify current cloud-region price estimator rates and self-managed license terms before publishing a full TCO."
+        }
+      }
+    },
+    {
+      "catalogId": 482,
+      "name": "Formstack",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Formstack",
+          "productName": "Formstack",
+          "productUrl": "https://formstack.com/pricing",
+          "officialHomepageUrl": "https://www.formstack.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Business productivity platform combining online forms, document generation and electronic signatures.",
+          "primaryJobToBeDone": "Collect information through forms, transform submissions into documents and complete signature workflows.",
+          "useCases": [
+            "Online forms and data collection",
+            "Document generation and automation",
+            "Electronic signatures",
+            "Salesforce-native forms and document workflows"
+          ],
+          "customerSegments": [
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Forms",
+            "Workflow automation",
+            "Productivity software"
+          ]
+        },
+        "capabilities": {
+          "features": [
+            {
+              "name": "Forms plan",
+              "description": "Starts at $83/month when paid annually, or $99/month on monthly billing; includes one builder user and 25 forms.",
+              "evidenceRefs": [
+                "482-pricing"
+              ]
+            },
+            {
+              "name": "Suite plan",
+              "description": "Forms, Documents and Sign starts at $250/month when paid annually, or $299/month on monthly billing.",
+              "evidenceRefs": [
+                "482-pricing"
+              ]
+            },
+            {
+              "name": "14-day free trial",
+              "description": "Official FAQ states a 14-day trial of the core Forms product with no credit card required.",
+              "evidenceRefs": [
+                "482-pricing"
+              ]
+            }
+          ],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "no",
+          "freeTrial": "yes",
+          "freeTrialEvidenceRefs": [
+            "482-pricing"
+          ],
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "no",
+            "trialType": "limited",
+            "evidenceRefs": [
+              "482-pricing"
+            ]
+          },
+          "currency": "USD",
+          "region": "Official Formstack pricing page displays USD monthly-equivalent pricing and annual billing options.",
+          "startingPrice": 83,
+          "billingInterval": "monthly",
+          "billingUnit": "Forms $83/month billed annually or $99/month billed monthly; Suite $250/month billed annually or $299/month billed monthly; Salesforce and Enterprise are custom.",
+          "plans": [
+            {
+              "name": "Forms",
+              "status": "available",
+              "price": 83,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "$83/month equivalent when paid annually; 1 builder user, 25 forms, 1,000 submissions per form and 2 GB storage.",
+              "priceNotes": "Monthly billing is $99/month; annual billing is charged for the year.",
+              "priceOptions": [
+                {
+                  "price": 83,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "status": "current",
+                  "checkedAt": "2026-12-15",
+                  "evidenceRefs": [
+                    "482-pricing"
+                  ]
+                },
+                {
+                  "price": 99,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "status": "current",
+                  "checkedAt": "2026-12-15",
+                  "evidenceRefs": [
+                    "482-pricing"
+                  ]
+                }
+              ],
+              "evidenceRefs": [
+                "482-pricing"
+              ]
+            },
+            {
+              "name": "Suite",
+              "status": "available",
+              "price": 250,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "Forms + Documents + Sign; $250/month equivalent when paid annually, or $299/month on monthly billing; 3 builder users, 100 forms, 5,000 submissions per form, 250 document deliveries/month and unlimited eSignatures.",
+              "priceNotes": "Monthly billing is $299/month; annual billing is charged for the year.",
+              "priceOptions": [
+                {
+                  "price": 250,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "status": "current",
+                  "checkedAt": "2026-12-15",
+                  "evidenceRefs": [
+                    "482-pricing"
+                  ]
+                },
+                {
+                  "price": 299,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "status": "current",
+                  "checkedAt": "2026-12-15",
+                  "evidenceRefs": [
+                    "482-pricing"
+                  ]
+                }
+              ],
+              "evidenceRefs": [
+                "482-pricing"
+              ]
+            },
+            {
+              "name": "Salesforce Solutions",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing for Salesforce-native forms and document workflows.",
+              "evidenceRefs": [
+                "482-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise Solutions",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing for advanced security, SSO, custom SLAs, API access and high-volume processing.",
+              "evidenceRefs": [
+                "482-pricing"
+              ]
+            }
+          ],
+          "pricingPageUrl": "https://formstack.com/pricing",
+          "checkedAt": "2026-12-15",
+          "status": "current"
+        },
+        "evidence": [
+          {
+            "id": "482-pricing",
+            "url": "https://formstack.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-15",
+            "supports": [
+              "Forms starts at $83/month paid annually or $99/month paid monthly.",
+              "Suite (Forms + Documents + Sign) starts at $250/month paid annually or $299/month paid monthly.",
+              "Salesforce Solutions and Enterprise Solutions use custom pricing.",
+              "Formstack's FAQ states a 14-day free trial of the core Forms product with no credit card required."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Formstack pricing page and FAQ; annual prices are monthly equivalents billed annually."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-15",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Draft; confirm taxes, builder-user overages, add-ons, and whether the free trial covers only the Forms product."
+        }
+      }
+    },
+    {
+      "catalogId": 483,
+      "name": "Paperform",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Paperform",
+          "productName": "Paperform",
+          "productUrl": "https://paperform.co/pricing/",
+          "officialHomepageUrl": "https://paperform.co/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Online form and workflow platform for branded forms, payments, document signatures and automations.",
+          "primaryJobToBeDone": "Create branded forms that collect information, accept payments and trigger automated business workflows.",
+          "useCases": [
+            "Branded online forms and surveys",
+            "Payments and bookings",
+            "Signed documents and e-signatures",
+            "Workflow automation and integrations"
+          ],
+          "customerSegments": [
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Forms",
+            "Workflow automation",
+            "Productivity software"
+          ]
+        },
+        "capabilities": {
+          "features": [
+            {
+              "name": "Free tier",
+              "description": "Free plan includes 30 submissions/month, unlimited users, three signed documents/month and 5,000 automation credits/month.",
+              "evidenceRefs": [
+                "483-pricing"
+              ]
+            },
+            {
+              "name": "Pro and Business",
+              "description": "Pro is $49/month billed annually or $59 monthly; Business is $124/month billed annually or $149 monthly.",
+              "evidenceRefs": [
+                "483-pricing"
+              ]
+            },
+            {
+              "name": "7-day free trial",
+              "description": "Pro and Business offer a 7-day free trial without a credit card.",
+              "evidenceRefs": [
+                "483-pricing"
+              ]
+            }
+          ],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "yes",
+          "freePlanEvidenceRefs": [
+            "483-pricing"
+          ],
+          "freeTrial": "yes",
+          "freeTrialEvidenceRefs": [
+            "483-pricing"
+          ],
+          "trialDetails": {
+            "durationDays": 7,
+            "creditCardRequired": "no",
+            "trialType": "limited",
+            "evidenceRefs": [
+              "483-pricing"
+            ]
+          },
+          "currency": "USD",
+          "region": "Official Paperform pricing page displays USD prices excluding sales taxes; monthly-equivalent annual prices are shown separately from monthly billing.",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
+          "billingUnit": "Free $0; Pro $49/month billed annually or $59 monthly; Business $124/month billed annually or $149 monthly; Enterprise custom.",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "30 submissions/month, unlimited users, 3 signed documents/month and 5,000 automation credits/month.",
+              "evidenceRefs": [
+                "483-pricing"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": 49,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "$49/month equivalent billed annually; monthly billing is $59/month. Unlimited submissions, 25 signed documents/month and 20,000 automation credits/month.",
+              "priceNotes": "Annual billing saves roughly 17% versus monthly billing.",
+              "priceOptions": [
+                {
+                  "price": 49,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "status": "current",
+                  "checkedAt": "2026-12-15",
+                  "evidenceRefs": [
+                    "483-pricing"
+                  ]
+                },
+                {
+                  "price": 59,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "status": "current",
+                  "checkedAt": "2026-12-15",
+                  "evidenceRefs": [
+                    "483-pricing"
+                  ]
+                }
+              ],
+              "evidenceRefs": [
+                "483-pricing"
+              ]
+            },
+            {
+              "name": "Business",
+              "status": "available",
+              "price": 124,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "$124/month equivalent billed annually; monthly billing is $149/month. Includes 100 signed documents/month, 100,000 automation credits/month and 10 workspaces.",
+              "priceNotes": "Annual billing saves roughly 17% versus monthly billing.",
+              "priceOptions": [
+                {
+                  "price": 124,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "status": "current",
+                  "checkedAt": "2026-12-15",
+                  "evidenceRefs": [
+                    "483-pricing"
+                  ]
+                },
+                {
+                  "price": 149,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "status": "current",
+                  "checkedAt": "2026-12-15",
+                  "evidenceRefs": [
+                    "483-pricing"
+                  ]
+                }
+              ],
+              "evidenceRefs": [
+                "483-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing for advanced security, SLAs, unlimited usage and enterprise support.",
+              "evidenceRefs": [
+                "483-pricing"
+              ]
+            }
+          ],
+          "pricingPageUrl": "https://paperform.co/pricing/",
+          "checkedAt": "2026-12-15",
+          "status": "current"
+        },
+        "evidence": [
+          {
+            "id": "483-pricing",
+            "url": "https://paperform.co/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-15",
+            "supports": [
+              "Free is $0/month and includes 30 submissions/month, unlimited users, 3 signed documents/month and 5,000 automation credits/month.",
+              "Pro is $49/month billed annually or $59 month-to-month; Business is $124/month billed annually or $149 month-to-month.",
+              "Pro and Business include a 7-day free trial with no credit card; Enterprise is custom.",
+              "Pricing is in USD and excludes sales taxes."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Paperform pricing page; annual prices are monthly equivalents billed annually, and usage is subject to the fair-use policy."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-15",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Draft; confirm annual charge totals, fair-use limits, and any optional domain or automation-credit add-ons."
+        }
+      }
+    },
+    {
+      "catalogId": 484,
+      "name": "Fillout",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Fillout",
+          "productName": "Fillout",
+          "productUrl": "https://www.fillout.com/pricing",
+          "officialHomepageUrl": "https://www.fillout.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Online form and workflow platform with unlimited seats and forms, payments, scheduling, PDF generation and automation.",
+          "primaryJobToBeDone": "Build forms and connected workflows to collect responses, schedule services and process submissions.",
+          "useCases": [
+            "Online forms and surveys",
+            "Payments and scheduling",
+            "PDF generation and signatures",
+            "Workflow automation and integrations"
+          ],
+          "customerSegments": [
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Forms",
+            "Workflow automation",
+            "Productivity software"
+          ]
+        },
+        "capabilities": {
+          "features": [
+            {
+              "name": "Free forever",
+              "description": "Free includes unlimited forms and seats with 1,000 responses per month.",
+              "evidenceRefs": [
+                "484-pricing"
+              ]
+            },
+            {
+              "name": "Paid plans",
+              "description": "Starter is $15/month, Pro $40/month and Business $75/month.",
+              "evidenceRefs": [
+                "484-pricing"
+              ]
+            },
+            {
+              "name": "Response allowances",
+              "description": "Starter includes 2,000 responses/month, Pro 5,000/month and Business unlimited responses.",
+              "evidenceRefs": [
+                "484-pricing"
+              ]
+            }
+          ],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "tiered",
+          "freePlan": "yes",
+          "freePlanEvidenceRefs": [
+            "484-pricing"
+          ],
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "Official Fillout pricing support page displays USD monthly prices; annual billing offers a stated 20% saving.",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
+          "billingUnit": "Free $0; Starter $15/month; Pro $40/month; Business $75/month. Annual billing is discounted.",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Unlimited forms and seats; 1,000 responses/month.",
+              "evidenceRefs": [
+                "484-pricing"
+              ]
+            },
+            {
+              "name": "Starter",
+              "status": "available",
+              "price": 15,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Unlimited seats; 2,000 responses/month; additional question types, custom endings and login forms.",
+              "evidenceRefs": [
+                "484-pricing"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": 40,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Unlimited seats; 5,000 responses/month; removes Fillout branding and adds custom share links, fonts, favicon and CSS.",
+              "evidenceRefs": [
+                "484-pricing"
+              ]
+            },
+            {
+              "name": "Business",
+              "status": "available",
+              "price": 75,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Unlimited seats and responses; form analytics, custom domain, custom code, partial submissions, increased AI usage and priority support.",
+              "evidenceRefs": [
+                "484-pricing"
+              ]
+            }
+          ],
+          "pricingPageUrl": "https://support.fillout.com/pricing",
+          "checkedAt": "2026-12-15",
+          "status": "current"
+        },
+        "evidence": [
+          {
+            "id": "484-pricing",
+            "url": "https://support.fillout.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-15",
+            "supports": [
+              "Fillout Free is $0/month with unlimited forms and seats and 1,000 responses/month.",
+              "Starter is $15/month with 2,000 responses/month; Pro is $40/month with 5,000 responses/month; Business is $75/month with unlimited responses.",
+              "The official pricing page states annual billing can save 20%."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Fillout pricing support page; the public pricing table lists monthly rates and the annual discount but does not expose a clear annual total in the captured content."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-15",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Draft; confirm whether the monthly prices shown are list prices or selected billing mode, and validate current annual checkout totals."
+        }
+      }
+    },
+    {
+      "catalogId": 485,
+      "name": "Tally",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Tally",
+          "productName": "Tally",
+          "productUrl": "https://tally.so/pricing",
+          "officialHomepageUrl": "https://tally.so/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Online form builder for creating and sharing forms and surveys, with a broad free feature set and paid branding and business controls.",
+          "primaryJobToBeDone": "Create forms and surveys, collect responses and manage branded team workflows.",
+          "useCases": [
+            "Online forms and surveys",
+            "Unlimited form and submission use under fair-use guidelines",
+            "Custom domains and branding",
+            "Team collaboration and data-retention controls"
+          ],
+          "customerSegments": [
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Forms",
+            "Workflow automation",
+            "Productivity software"
+          ]
+        },
+        "capabilities": {
+          "features": [
+            {
+              "name": "Free plan",
+              "description": "99% of Tally features are free, with unlimited forms and submissions subject to fair-use guidelines.",
+              "evidenceRefs": [
+                "485-pricing"
+              ]
+            },
+            {
+              "name": "Pro plan",
+              "description": "The current pricing page displays Pro at $24/month.",
+              "evidenceRefs": [
+                "485-pricing"
+              ]
+            },
+            {
+              "name": "Business plan",
+              "description": "The current pricing page displays Business at $74/month with advanced retention and email verification controls.",
+              "evidenceRefs": [
+                "485-pricing"
+              ]
+            }
+          ],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "tiered",
+          "freePlan": "yes",
+          "freePlanEvidenceRefs": [
+            "485-pricing"
+          ],
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "Official Tally pricing page displays monthly USD rates; annual billing offers two months off.",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
+          "billingUnit": "Free plan; Pro $24/month; Business $74/month. Annual billing is discounted by two months.",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Unlimited forms and submissions subject to Tally's fair-use guidelines; 99% of features available free.",
+              "evidenceRefs": [
+                "485-pricing"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": 24,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Removes Tally branding; custom domains, team collaboration, partial submissions, custom CSS and advanced customization.",
+              "evidenceRefs": [
+                "485-pricing"
+              ]
+            },
+            {
+              "name": "Business",
+              "status": "available",
+              "price": 74,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Includes Pro features plus data-retention controls and email verification.",
+              "evidenceRefs": [
+                "485-pricing"
+              ]
+            }
+          ],
+          "pricingPageUrl": "https://tally.so/pricing",
+          "checkedAt": "2026-12-15",
+          "status": "current"
+        },
+        "evidence": [
+          {
+            "id": "485-pricing",
+            "url": "https://tally.so/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-15",
+            "supports": [
+              "Tally says 99% of its features are available free and without limits subject to fair-use guidelines.",
+              "The current pricing page displays Pro at $24/month and Business at $74/month.",
+              "Annual billing offers two months off."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official current Tally pricing page; a separate help article contains older $29/$89 figures, so the current pricing page was used."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-15",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Draft; verify the currently selected billing toggle and annual checkout amount before publishing plan comparisons."
+        }
+      }
+    }
+  ]
+}
