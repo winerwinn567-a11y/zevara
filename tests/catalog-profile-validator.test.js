@@ -19,9 +19,9 @@ const batches = batchFiles.map(name => ({
   data: JSON.parse(fs.readFileSync(path.join(batchDir, name), "utf8"))
 }));
 
-test("all 422 enrichment profiles conform to the complete additive profile schema", () => {
+test("all 427 enrichment profiles conform to the complete additive profile schema", () => {
   const report = auditEnrichmentBatches({ catalog, batches, schema });
-  assert.equal(report.profileCount, 422);
+  assert.equal(report.profileCount, 427);
   assert.equal(report.schemaErrors.length, 0, JSON.stringify(report.schemaErrors.slice(0, 12), null, 2));
 });
 
@@ -29,7 +29,7 @@ test("every profile maps to one existing catalog ID and no ID is enriched twice"
   const report = auditEnrichmentBatches({ catalog, batches, schema });
   assert.equal(report.missingCatalogIds.length, 0);
   assert.equal(report.duplicateCatalogIds.length, 0);
-  assert.equal(report.matchedCatalogIds, 422);
+  assert.equal(report.matchedCatalogIds, 427);
 });
 
 test("every evidence reference resolves to evidence inside the same profile", () => {
@@ -71,9 +71,9 @@ test("validator accounts for the full 1,250-product catalog, not only enriched s
   assert.equal(report.catalogCount, 1250);
   assert.equal(report.uniqueCatalogCount, 1250);
   assert.equal(report.profileCount, 422);
-  assert.equal(report.coveredCatalogIds, 422);
-  assert.equal(report.missingProfileCatalogIds.length, 828);
-  assert.equal(report.coveragePercent, 33.76);
+  assert.equal(report.coveredCatalogIds, 427);
+  assert.equal(report.missingProfileCatalogIds.length, 823);
+  assert.equal(report.coveragePercent, 34.16);
   assert.ok(report.missingProfileCatalogIds.includes("1250"));
 });
 
@@ -87,5 +87,5 @@ test("validation is read-only and does not promote in-progress profiles", () => 
   const before = JSON.stringify(batches);
   const report = auditEnrichmentBatches({ catalog, batches, schema });
   assert.equal(JSON.stringify(batches), before);
-  assert.equal(report.reviewStates.in_progress, 422);
+  assert.equal(report.reviewStates.in_progress, 427);
 });
