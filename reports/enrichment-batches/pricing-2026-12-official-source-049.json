@@ -83,7 +83,7 @@
           {
             "id": "vtex-get-started",
             "url": "https://www.vtex.com/en-us/get-started/",
-            "sourceType": "official_sales_pricing_reference",
+            "sourceType": "official_documentation",
             "checkedAt": "2026-12-14",
             "supports": [
               "VTEX directs buyers to its team for pricing and implementation; the inquiry form requests country, annual GMV range and selected product scope."
@@ -147,10 +147,9 @@
             "web"
           ],
           "deploymentModels": [
-            "cloud_saas",
-            "cloud_hosted"
+            "cloud_saas"
           ],
-          "apiAvailability": "yes"
+          "apiAvailability": "public_api"
         },
         "pricing": {
           "pricingModel": "custom_quote",
@@ -276,7 +275,7 @@
           "deploymentModels": [
             "cloud_saas"
           ],
-          "apiAvailability": "yes"
+          "apiAvailability": "public_api"
         },
         "pricing": {
           "pricingModel": "subscription",
@@ -382,13 +381,30 @@
           "regionalPricing": [
             {
               "region": "United States and Canada",
+              "countryCode": "US",
               "currency": "USD",
-              "notes": "Official help article groups US and Canada and lists Starter $14.99/month, Standard $29.99/month and Premium $349.99/month; confirm local checkout pricing."
+              "status": "current",
+              "pricingPageUrl": "https://help.shipstation.com/hc/en-us/articles/38800795536027-Learn-About-ShipStation-Subscription-Plans",
+              "checkedAt": "2026-12-14",
+              "startingPrice": 14.99,
+              "billingInterval": "monthly",
+              "evidenceRefs": [
+                "shipstation-plan-help"
+              ]
             }
           ],
           "pricingNotes": "Official page advertises a 30-day free trial and no credit card required. Starting monthly rates are $14.99, $29.99 and $349.99 at the 50-shipment tier; price rises with shipment volume. Postage and insurance are separate; annual billing is advertised as 20% savings.",
           "pricingPageUrl": "https://www.shipstation.com/pricing/",
-          "checkedAt": "2026-12-14"
+          "checkedAt": "2026-12-14",
+          "trialDetails": {
+            "durationDays": 30,
+            "creditCardRequired": "no",
+            "trialType": "full_featured",
+            "notes": "Official pricing page states 30-day free trial and no credit card required.",
+            "evidenceRefs": [
+              "shipstation-pricing"
+            ]
+          }
         },
         "evidence": [
           {
@@ -406,7 +422,7 @@
           {
             "id": "shipstation-plan-help",
             "url": "https://help.shipstation.com/hc/en-us/articles/38800795536027-Learn-About-ShipStation-Subscription-Plans",
-            "sourceType": "official_pricing_documentation",
+            "sourceType": "official_pricing_page",
             "checkedAt": "2026-12-14",
             "supports": [
               "US and Canada plan comparison lists the same starting monthly rates and user counts: 3, 10 and 15 respectively."
@@ -474,7 +490,7 @@
           "deploymentModels": [
             "cloud_saas"
           ],
-          "apiAvailability": "yes"
+          "apiAvailability": "public_api"
         },
         "pricing": {
           "pricingModel": "mixed",
@@ -582,7 +598,16 @@
           "regionalPricing": [],
           "pricingNotes": "Starter is free up to 30 labels/month. Pro pricing starts at $19/month for up to 200 labels when billed monthly; annual example is $205/year (10% discount, about $17/month). A 30-day Pro trial is available. Premier is custom quote. Postage, insurance and certain API/address-validation usage fees are separate.",
           "pricingPageUrl": "https://goshippo.com/pricing",
-          "checkedAt": "2026-12-14"
+          "checkedAt": "2026-12-14",
+          "trialDetails": {
+            "durationDays": 30,
+            "creditCardRequired": "unknown",
+            "trialType": "full_featured",
+            "notes": "Official Shippo help page states that every customer can try Pro for 30 days; card requirement not confirmed.",
+            "evidenceRefs": [
+              "shippo-pro-trial"
+            ]
+          }
         },
         "evidence": [
           {
@@ -680,7 +705,7 @@
           "deploymentModels": [
             "cloud_saas"
           ],
-          "apiAvailability": "yes"
+          "apiAvailability": "public_api"
         },
         "pricing": {
           "pricingModel": "mixed",
@@ -842,7 +867,16 @@
           "regionalPricing": [],
           "pricingNotes": "US display: Free $0/month, Plus $29/month, Premier $69/month and Scale $99/month. Free includes 50 shipments/month; paid tiers include 500, 2,500 and 5,000. Paid plans advertise a 14-day trial and annual billing saves 20%. Courier postage, insurance and certain API overages are separate; Free uses pay-as-you-go for Advanced API calls. Pricing may vary by country.",
           "pricingPageUrl": "https://www.easyship.com/plans",
-          "checkedAt": "2026-12-14"
+          "checkedAt": "2026-12-14",
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "unknown",
+            "trialType": "full_featured",
+            "notes": "Official pricing page describes a 14-day free trial for paid plans; card requirement not confirmed.",
+            "evidenceRefs": [
+              "easyship-plans"
+            ]
+          }
         },
         "evidence": [
           {
