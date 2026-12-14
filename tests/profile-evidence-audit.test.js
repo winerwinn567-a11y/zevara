@@ -118,7 +118,7 @@ test("evidence audit reports coverage and missing profiles across the full 1,250
   assert.equal(report.metrics.uniqueCatalogCount, 1250);
   assert.equal(report.metrics.coveredCatalogProfiles, 393);
   assert.equal(report.metrics.missingCatalogProfiles, 857);
-  assert.equal(report.metrics.catalogCoverage, 31.04);
+  assert.equal(report.metrics.catalogCoverage, 31.44);
   assert.equal(report.metrics.evidenceCoverage, 100);
   assert.equal(report.missingProfileCatalogIds.length, 857);
   assert.equal(report.isCatalogEvidenceComplete, false);
