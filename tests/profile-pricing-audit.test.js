@@ -177,7 +177,7 @@ test("schema accepts D1.6 pricing structures and rejects invalid country codes",
   assert.ok(validateAgainstSchema(valid, pricingSchema, schema, "pricing").some(error => error.includes("countryCode")));
 });
 
-test("audits all 418 existing profiles without mutating any batch", () => {
+test("audits all 423 existing profiles without mutating any batch", () => {
   const root = pathLib.join(__dirname, "..");
   const dir = pathLib.join(root, "reports/enrichment-batches");
   const batches = fs.readdirSync(dir).filter(file => file.endsWith(".json")).sort().map(file => ({
@@ -185,14 +185,14 @@ test("audits all 418 existing profiles without mutating any batch", () => {
   }));
   const before = JSON.stringify(batches);
   const report = auditProfilePricing({ batches, today: "2026-12-15" });
-  assert.equal(report.metrics.profileCount, 418);
-  assert.equal(report.metrics.planCount, 1572);
-  assert.equal(report.metrics.availablePlans, 1204);
-  assert.equal(report.metrics.customQuotePlans, 359);
-  assert.equal(report.metrics.availablePlansWithoutPrice, 339);
+  assert.equal(report.metrics.profileCount, 423);
+  assert.equal(report.metrics.planCount, 1594);
+  assert.equal(report.metrics.availablePlans, 1221);
+  assert.equal(report.metrics.customQuotePlans, 364);
+  assert.equal(report.metrics.availablePlansWithoutPrice, 342);
   assert.equal(report.metrics.formulaPricedPlans, 67);
-  assert.equal(report.metrics.priceOptionCount, 300);
-  assert.equal(report.metrics.limitRecords, 1179);
+  assert.equal(report.metrics.priceOptionCount, 303);
+  assert.equal(report.metrics.limitRecords, 1201);
   assert.equal(report.metrics.regionalPricingRecords, 6);
   assert.equal(report.errors.length, 0, JSON.stringify(report.errors.slice(0, 20), null, 2));
   assert.equal(JSON.stringify(batches), before);
@@ -232,12 +232,12 @@ test("CLI audits the real pricing batches and emits machine-readable JSON", () =
   ], { encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr || result.stdout);
   const report = JSON.parse(result.stdout);
-  assert.equal(report.metrics.profileCount, 418);
-  assert.equal(report.metrics.planCount, 1572);
+  assert.equal(report.metrics.profileCount, 423);
+  assert.equal(report.metrics.planCount, 1594);
   assert.equal(report.catalogCoverage.catalogCount, 1250);
-  assert.equal(report.catalogCoverage.profilesMatchedToCatalog, 418);
-  assert.equal(report.catalogCoverage.catalogIdsWithoutProfile, 832);
-  assert.equal(report.catalogCoverage.coveragePercent, 33.44);
-  assert.equal(report.metrics.availablePlansWithoutPrice, 339);
+  assert.equal(report.catalogCoverage.profilesMatchedToCatalog, 423);
+  assert.equal(report.catalogCoverage.catalogIdsWithoutProfile, 827);
+  assert.equal(report.catalogCoverage.coveragePercent, 33.84);
+  assert.equal(report.metrics.availablePlansWithoutPrice, 342);
   assert.equal(report.errors.length, 0);
 });
