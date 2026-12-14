@@ -243,10 +243,10 @@
           "freePlan": "unknown",
           "freeTrial": "yes",
           "currency": null,
-          "region": "Official FormAssembly pricing page does not publish monetary plan prices; it directs buyers to request a trial, demo or sales discussion.",
+          "region": "Current official FormAssembly plans page does not publish monetary prices; it directs buyers to request a trial, demo or sales discussion.",
           "startingPrice": null,
           "billingInterval": "custom",
-          "billingUnit": "Collect, Automate, Enterprise and Gov Cloud; pricing not publicly listed. Annual response and document allowances with paid add-on packs and usage overages.",
+          "billingUnit": "Collect, Automate, Enterprise and Gov Cloud. Monetary rates are not published on the current plans page. Annual response/document allowances; add-on packs and overage billing.",
           "plans": [
             {
               "name": "Collect",
@@ -254,7 +254,7 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Single admin user; forms, document generation, single-signer e-signature, API/MCP access; 12,000 responses/year and 600 documents/year.",
+              "billingUnit": "1 admin user, 1 standard user; 12,000 responses/year and 600 documents/year; forms, document generation, single-signer e-signature, API/MCP access and Fai AI assistant.",
               "evidenceRefs": [
                 "487-price"
               ]
@@ -265,7 +265,7 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Includes Collect plus multi-step workflows, reviewers and approvers, multi-party e-signature; 1 admin + 5 standard users; 60,000 responses/year and 3,000 documents/year.",
+              "billingUnit": "1 admin user, 5 standard users; 60,000 responses/year and 3,000 documents/year; multi-step workflows, reviewers/approvers, multi-party signatures, custom roles and permissions.",
               "evidenceRefs": [
                 "487-price"
               ]
@@ -276,7 +276,7 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Enterprise governance, compliance policies, audit trail, data retention controls, SLA and dedicated customer success; unlimited responses and documents.",
+              "billingUnit": "5 admin users, 10 standard users; unlimited responses and documents; governance, audit trail, data retention, SLA and dedicated customer success.",
               "evidenceRefs": [
                 "487-price"
               ]
@@ -287,7 +287,7 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Dedicated environment for government entities and contractors; published page indicates tiered usage allowances but no monetary rate.",
+              "billingUnit": "5 admin users, 10 standard users; tiered response buckets and 1,000 documents/year; dedicated government environment and government security/compliance.",
               "evidenceRefs": [
                 "487-price"
               ]
@@ -304,20 +304,21 @@
             "sourceType": "official_pricing_page",
             "checkedAt": "2026-12-15",
             "supports": [
-              "FormAssembly lists Collect, Automate, Enterprise and Gov Cloud plans but does not publish monetary prices.",
+              "Current plans are Collect, Automate, Enterprise and Gov Cloud; the official plans page does not publish monetary prices.",
               "Collect includes 12,000 responses/year and 600 documents/year; Automate includes 60,000 responses/year and 3,000 documents/year.",
-              "Enterprise includes unlimited responses and documents; extra responses and documents are billed by usage or can be purchased in add-on packs."
+              "Enterprise includes unlimited responses and documents; Gov Cloud has tiered responses and 1,000 documents/year.",
+              "Extra responses and documents are billed by usage or can be purchased in advance as add-on packs."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official FormAssembly pricing page. Pricing is sales-led and depends on plan and usage; historical third-party price references were excluded."
+            "notes": "Current official pricing page reviewed Dec 15, 2026; prices are quote-led, not public. Older Basic/Essentials/Team/Enterprise page was excluded as a legacy/alternate product pricing page."
           }
         ],
         "review": {
           "reviewedAt": "2026-12-15",
           "reviewer": null,
           "method": "official_source_review",
-          "notes": "Draft; do not infer price from older PDFs or third-party directories. Request current quote for actual commercial amounts and add-on pack rates."
+          "notes": "Draft; current plans page does not publish monetary prices. The current plan names and included seats/annual allowances replace obsolete Collect/Automate/Enterprise/Gov Cloud details; confirm current trial duration and quote."
         }
       }
     },
@@ -656,22 +657,102 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "custom_quote",
-          "freePlan": "unknown",
-          "freeTrial": "unknown",
-          "currency": null,
-          "region": "Official Productboard pricing page does not publish monetary rates and directs organizations to request a demo or contact sales. Billing is maker-based.",
-          "startingPrice": null,
-          "billingInterval": "custom",
-          "billingUnit": "Business and Enterprise plans; monetary price is not published. Business includes 500 AI credits per maker/month; Enterprise includes 1,500 base credits plus 800 per additional maker/month.",
+          "pricingModel": "mixed",
+          "freePlan": "yes",
+          "freePlanEvidenceRefs": [
+            "489-price"
+          ],
+          "freeTrial": "yes",
+          "freeTrialEvidenceRefs": [
+            "489-price"
+          ],
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "evidenceRefs": [
+              "489-price"
+            ]
+          },
+          "currency": "USD",
+          "region": "Official Productboard Spark billing FAQ lists USD monthly and annual pricing; paid maker plans have minimum maker counts.",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
+          "billingUnit": "Free $0; Plus $25/maker/month or $19/maker/month billed annually; Business $75/maker/month or $59/maker/month billed annually; Enterprise custom.",
           "plans": [
             {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "50 Spark AI credits/month shared across workspace; ongoing free plan.",
+              "evidenceRefs": [
+                "489-price"
+              ]
+            },
+            {
+              "name": "Plus",
+              "status": "available",
+              "price": 25,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$25/maker/month month-to-month or $19/maker/month billed annually; 250 credits per maker/month.",
+              "priceOptions": [
+                {
+                  "price": 25,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "status": "current",
+                  "checkedAt": "2026-12-15",
+                  "evidenceRefs": [
+                    "489-price"
+                  ]
+                },
+                {
+                  "price": 19,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "status": "current",
+                  "checkedAt": "2026-12-15",
+                  "evidenceRefs": [
+                    "489-price"
+                  ]
+                }
+              ],
+              "evidenceRefs": [
+                "489-price"
+              ]
+            },
+            {
               "name": "Business",
-              "status": "custom_quote",
-              "price": null,
-              "currency": null,
-              "billingInterval": "custom",
-              "billingUnit": "Maker-based pricing; 25 contributors, unlimited roadmaps and prioritization, 2 product portals, Spark AI and 500 credits per maker/month.",
+              "status": "available",
+              "price": 75,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$75/maker/month month-to-month or $59/maker/month billed annually; 500 Spark AI credits per maker/month. Current public product plan lists minimum 5 makers.",
+              "priceOptions": [
+                {
+                  "price": 75,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "status": "current",
+                  "checkedAt": "2026-12-15",
+                  "evidenceRefs": [
+                    "489-price"
+                  ]
+                },
+                {
+                  "price": 59,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "status": "current",
+                  "checkedAt": "2026-12-15",
+                  "evidenceRefs": [
+                    "489-price"
+                  ]
+                }
+              ],
               "evidenceRefs": [
                 "489-price"
               ]
@@ -682,38 +763,51 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Maker-based custom pricing; unlimited contributors, SAML SSO, SCIM, custom roles and permissions, Salesforce integration and advanced governance; 1,500 base AI credits plus 800 per additional maker/month.",
+              "billingUnit": "Custom price; 1,500 base Spark AI credits/month plus 800 credits per maker/month.",
               "evidenceRefs": [
                 "489-price"
               ]
             }
           ],
-          "pricingPageUrl": "https://www.productboard.com/pricing/",
+          "pricingPageUrl": "https://support.productboard.com/hc/en-us/articles/48438638045459-Spark-pricing-and-billing-FAQ",
           "checkedAt": "2026-12-15",
           "status": "current"
         },
         "evidence": [
           {
             "id": "489-price",
-            "url": "https://www.productboard.com/pricing/",
+            "url": "https://support.productboard.com/hc/en-us/articles/48438638045459-Spark-pricing-and-billing-FAQ",
             "sourceType": "official_pricing_page",
             "checkedAt": "2026-12-15",
             "supports": [
-              "Productboard lists Business and Enterprise plans but does not display monetary prices; the page invites buyers to request a demo or contact sales.",
-              "Business includes 25 contributors, 2 product portals and 500 AI credits per maker/month.",
-              "Enterprise includes unlimited contributors, SAML SSO, SCIM and 1,500 base AI credits plus 800 per additional maker/month.",
-              "Pricing is based on makers; contributors do not count toward maker limits."
+              "Free plan includes 50 Spark AI credits/month; Plus costs $25 monthly or $19 per maker/month billed annually with 250 credits per maker.",
+              "Business costs $75 monthly or $59 per maker/month billed annually with 500 credits per maker; Enterprise is custom with 1,500 base credits plus 800 per maker.",
+              "Productboard offers a 14-day trial with 500 credits per maker; after the trial the account converts to a free account."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official Productboard pricing page; no numerical price has been inferred from older plan pages or third-party sources."
+            "notes": "Official Productboard Support FAQ updated Dec 10, 2026; pricing values are USD per maker/month. Productboard public pricing page lists minimum five makers on Business and Enterprise."
+          },
+          {
+            "id": "489-plans",
+            "url": "https://www.productboard.com/pricing/",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-15",
+            "supports": [
+              "Business includes 25 contributors, 2 product portals and Spark capabilities.",
+              "Enterprise adds unlimited contributors, SAML SSO, SCIM provisioning, custom roles and Salesforce integration.",
+              "Public pricing page lists minimum five makers for Business and Enterprise."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Productboard plan comparison; feature-level evidence, not monetary pricing."
           }
         ],
         "review": {
           "reviewedAt": "2026-12-15",
           "reviewer": null,
           "method": "official_source_review",
-          "notes": "Draft; obtain current per-maker quote, minimum maker count, contract term and AI credit overage rates before publishing price comparisons."
+          "notes": "Draft; current official Spark FAQ now publishes Free, Plus, Business and Enterprise pricing. Monthly and annual per-maker prices, free trial and credit allotments recorded. Verify maker minimum and commercial terms in account checkout."
         }
       }
     },
