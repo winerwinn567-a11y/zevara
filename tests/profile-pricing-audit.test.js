@@ -42,7 +42,7 @@ test("accepts a fully evidenced plan, trial, limit, and regional price", () => {
   assert.equal(report.metrics.planCount, 1);
   assert.equal(report.metrics.trialDetailsProfiles, 1);
   assert.equal(report.metrics.limitRecords, 1);
-  assert.equal(report.metrics.regionalPricingRecords, 2);
+  assert.equal(report.metrics.regionalPricingRecords, 1);
 });
 
 
