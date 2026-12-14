@@ -1,7 +1,7 @@
 {
   "batchId": "pricing-2026-12-official-source-067",
   "createdAt": "2026-12-14",
-  "description": "Official-source pricing enrichment for catalog IDs 380–384: Deepgram, AssemblyAI, Cartesia, Speechmatics and LangChain. Separates audio API usage rates, introductory credits, prepaid credit subscriptions, speech-model meters, voice-agent costs and LangSmith pricing from open-source framework licensing.",
+  "description": "Official-source pricing enrichment for catalog IDs 380–382, 384 and 385: Deepgram, AssemblyAI, Cartesia, LangChain framework and LangSmith. Separates speech API usage meters and credits, managed voice-agent costs, open-source framework licensing, and LangSmith commercial seat/LSU pricing.",
   "records": [
     {
       "catalogId": 380,
@@ -616,234 +616,6 @@
       }
     },
     {
-      "catalogId": 383,
-      "name": "Speechmatics",
-      "profile": {
-        "schemaVersion": "1.0",
-        "reviewState": "in_progress",
-        "identity": {
-          "vendorName": "Speechmatics",
-          "productName": "Speechmatics Speech-to-Text API",
-          "productUrl": "https://www.speechmatics.com/pricing",
-          "officialHomepageUrl": "https://www.speechmatics.com/",
-          "lifecycleStatus": "active",
-          "formerlyKnownAs": []
-        },
-        "overview": {
-          "shortDescription": "Speech-to-text APIs for prerecorded and real-time audio, including multilingual, medical and voice-agent models.",
-          "primaryJobToBeDone": "Convert prerecorded or live audio/video into accurate transcripts.",
-          "useCases": [
-            "Prerecorded transcription",
-            "Real-time transcription",
-            "Multilingual transcription",
-            "Medical transcription",
-            "Voice-agent transcription"
-          ],
-          "customerSegments": [
-            "individual",
-            "startup",
-            "small_business",
-            "mid_market",
-            "enterprise"
-          ],
-          "industries": [
-            "AI infrastructure",
-            "Voice technology",
-            "Healthcare technology"
-          ]
-        },
-        "capabilities": {
-          "platforms": [
-            "web",
-            "api"
-          ],
-          "deploymentModels": [
-            "cloud_saas"
-          ],
-          "apiAvailability": "public_api"
-        },
-        "pricing": {
-          "pricingModel": "mixed",
-          "freePlan": "limited",
-          "freePlanEvidenceRefs": [
-            "speechmatics-price"
-          ],
-          "freeTrial": "unknown",
-          "currency": "USD",
-          "region": "Public USD credit subscriptions and per-hour rates; model-training opt-in discount and custom enterprise rates may apply.",
-          "startingPrice": 0,
-          "billingInterval": "usage_based",
-          "billingUnit": "$100 in introductory credits; pay-as-you-go per audio hour or prepaid monthly/annual credit subscriptions.",
-          "status": "current",
-          "pricingPageUrl": "https://www.speechmatics.com/pricing",
-          "checkedAt": "2026-12-14",
-          "plans": [
-            {
-              "name": "Introductory credits",
-              "status": "available",
-              "price": 0,
-              "currency": "USD",
-              "billingInterval": "one_time",
-              "billingUnit": "$100 in credits to start; usage is charged against credit balance.",
-              "evidenceRefs": [
-                "speechmatics-price"
-              ]
-            },
-            {
-              "name": "Pay as you go",
-              "status": "available",
-              "price": 0.16,
-              "currency": "USD",
-              "billingInterval": "usage_based",
-              "billingUnit": "From $0.16 per audio hour for Melia 1 prerecorded transcription; model rates vary.",
-              "evidenceRefs": [
-                "speechmatics-price"
-              ]
-            },
-            {
-              "name": "Monthly credit subscription",
-              "status": "available",
-              "price": 10,
-              "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "Entry monthly package: $10/month for 10 credits; larger monthly packages offer volume discounts.",
-              "evidenceRefs": [
-                "speechmatics-price"
-              ]
-            },
-            {
-              "name": "Annual credit subscription",
-              "status": "available",
-              "price": 300,
-              "currency": "USD",
-              "billingInterval": "annually",
-              "billingUnit": "Entry annual package: $300/year for 326 credits; larger annual packages offer volume discounts.",
-              "evidenceRefs": [
-                "speechmatics-price"
-              ]
-            },
-            {
-              "name": "Enterprise",
-              "status": "custom_quote",
-              "price": null,
-              "currency": null,
-              "billingInterval": "custom",
-              "billingUnit": "Custom per-hour rates, higher concurrency and enterprise deployment options.",
-              "evidenceRefs": [
-                "speechmatics-price"
-              ]
-            }
-          ],
-          "limits": [
-            {
-              "metric": "melia1_prerecorded_rate",
-              "planName": "Pay as you go",
-              "value": 0.16,
-              "unit": "USD/audio hour",
-              "period": "usage_based",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "speechmatics-price"
-              ]
-            },
-            {
-              "metric": "enhanced_prerecorded_rate",
-              "planName": "Pay as you go",
-              "value": 0.5,
-              "unit": "USD/audio hour",
-              "period": "usage_based",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "speechmatics-price"
-              ]
-            },
-            {
-              "metric": "oak1_medical_rate",
-              "planName": "Pay as you go",
-              "value": 0.2,
-              "unit": "USD/audio hour",
-              "period": "usage_based",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "speechmatics-price"
-              ]
-            },
-            {
-              "metric": "linden1_realtime_rate",
-              "planName": "Pay as you go",
-              "value": 0.2,
-              "unit": "USD/audio hour",
-              "period": "usage_based",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "speechmatics-price"
-              ]
-            },
-            {
-              "metric": "free_realtime_concurrency",
-              "planName": "Introductory credits",
-              "value": 2,
-              "unit": "sessions",
-              "period": "concurrent",
-              "appliesTo": "free_plan",
-              "status": "available",
-              "evidenceRefs": [
-                "speechmatics-price"
-              ]
-            },
-            {
-              "metric": "paid_realtime_concurrency",
-              "planName": "Pay as you go",
-              "value": 50,
-              "unit": "sessions",
-              "period": "concurrent",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "speechmatics-price"
-              ]
-            },
-            {
-              "metric": "prerecorded_throughput",
-              "planName": "Pay as you go",
-              "value": 10,
-              "unit": "files/second",
-              "period": "rate",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "speechmatics-price"
-              ]
-            }
-          ],
-          "regionalPricing": [],
-          "pricingNotes": "The page advertises $100 in credits to start. Self-serve prerecorded rates include Melia 1 $0.16/hour, Enhanced $0.50/hour, Oak 1 medical $0.20/hour; Linden 1 real-time $0.20/hour. Credit subscriptions are distinct from usage rates: monthly starts at $10 for 10 credits; annual starts at $300 for 326 credits. Credit packs start at $10 for 10 credits and expire after 12 months. Model-training opt-in can reduce rates; enterprise pricing is custom. Free concurrency is 2 real-time sessions; paid self-serve supports 50."
-        },
-        "evidence": [
-          {
-            "id": "speechmatics-price",
-            "url": "https://www.speechmatics.com/pricing",
-            "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-14",
-            "evidenceLevel": "primary",
-            "supports": [
-              "$100 introductory credits; prerecorded Melia 1 $0.16/hour, Enhanced $0.50/hour, Oak 1 $0.20/hour; real-time Linden 1 $0.20/hour; monthly and annual credit subscriptions; concurrency limits."
-            ]
-          }
-        ],
-        "review": {
-          "reviewedAt": "2026-12-14",
-          "reviewer": null,
-          "method": "official_source_review",
-          "notes": "Credit packages are prepaid balances, not equivalent to flat unlimited subscription plans."
-        }
-      }
-    },
-    {
       "catalogId": 384,
       "name": "LangChain",
       "profile": {
@@ -851,22 +623,118 @@
         "reviewState": "in_progress",
         "identity": {
           "vendorName": "LangChain",
-          "productName": "LangChain ecosystem — LangSmith pricing scope",
-          "productUrl": "https://www.langchain.com/pricing",
+          "productName": "LangChain open-source framework",
+          "productUrl": "https://github.com/langchain-ai/langchain",
           "officialHomepageUrl": "https://www.langchain.com/",
           "lifecycleStatus": "active",
           "formerlyKnownAs": []
         },
         "overview": {
-          "shortDescription": "Open-source agent and LLM application framework with LangSmith tooling for observability, evaluation, deployment and agent operations.",
-          "primaryJobToBeDone": "Build LLM applications and monitor, evaluate and deploy production agents.",
+          "shortDescription": "Open-source framework for building applications powered by large language models and AI agents through composable model, tool and data integrations.",
+          "primaryJobToBeDone": "Develop LLM applications and agent workflows using interoperable abstractions and integrations.",
           "useCases": [
             "LLM application development",
             "Agent orchestration",
-            "Tracing and observability",
-            "Evaluation",
+            "Model and tool integrations",
+            "Retrieval-augmented generation",
+            "Python and JavaScript application development"
+          ],
+          "customerSegments": [
+            "individual",
+            "freelancer",
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise",
+            "education"
+          ],
+          "industries": [
+            "Developer tools",
+            "AI infrastructure",
+            "Software development"
+          ]
+        },
+        "capabilities": {
+          "platforms": [
+            "api"
+          ],
+          "deploymentModels": [
+            "open_source",
+            "self_hosted"
+          ],
+          "apiAvailability": "public_api"
+        },
+        "pricing": {
+          "pricingModel": "free",
+          "freePlan": "yes",
+          "freePlanEvidenceRefs": [
+            "langchain-license"
+          ],
+          "freeTrial": "unknown",
+          "currency": null,
+          "region": "Open-source framework distributed under the MIT License; this record excludes separately cataloged LangSmith commercial services.",
+          "startingPrice": 0,
+          "billingInterval": "unknown",
+          "billingUnit": "No subscription fee for the open-source LangChain framework package; users separately pay their model, infrastructure and third-party service providers.",
+          "status": "not_public",
+          "plans": [],
+          "limits": [],
+          "regionalPricing": [],
+          "pricingNotes": "The LangChain framework is open source under the MIT License. LangSmith is a separate commercial product and has its own catalog profile (ID 385). Costs for model-provider APIs, hosting and other integrations are not LangChain framework subscription fees."
+        },
+        "evidence": [
+          {
+            "id": "langchain-license",
+            "url": "https://github.com/langchain-ai/langchain/blob/master/libs/langchain/LICENSE",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-14",
+            "evidenceLevel": "primary",
+            "supports": [
+              "LangChain package is distributed under the MIT License."
+            ]
+          },
+          {
+            "id": "langchain-repo",
+            "url": "https://github.com/langchain-ai/langchain",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-14",
+            "evidenceLevel": "primary",
+            "supports": [
+              "LangChain is an open-source framework for building LLM-powered applications and agents."
+            ]
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Pricing scope is the open-source LangChain framework only. LangSmith is a separate paid product catalog entry; do not merge its seat prices into this profile."
+        }
+      }
+    },
+    {
+      "catalogId": 385,
+      "name": "LangSmith",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "LangChain",
+          "productName": "LangSmith",
+          "productUrl": "https://www.langchain.com/pricing",
+          "officialHomepageUrl": "https://www.langchain.com/langsmith-platform",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Platform for tracing, observability, evaluation, debugging and deployment of LLM applications and agents.",
+          "primaryJobToBeDone": "Monitor, evaluate, debug and deploy LLM-powered applications and agents.",
+          "useCases": [
+            "LLM tracing and observability",
+            "Evaluation and testing",
             "Agent deployment",
-            "Prompt management"
+            "Prompt management",
+            "Agent operations"
           ],
           "customerSegments": [
             "individual",
@@ -887,7 +755,9 @@
             "api"
           ],
           "deploymentModels": [
-            "cloud_saas"
+            "cloud_saas",
+            "hybrid",
+            "self_hosted"
           ],
           "apiAvailability": "public_api"
         },
@@ -895,137 +765,138 @@
           "pricingModel": "mixed",
           "freePlan": "yes",
           "freePlanEvidenceRefs": [
-            "langchain-price"
+            "langsmith-price"
           ],
           "freeTrial": "no",
           "currency": "USD",
-          "region": "LangSmith public cloud pricing in USD per seat/month plus metered LangChain Standard Units; framework libraries are open source and separate from LangSmith subscriptions.",
+          "region": "USD per seat/month plus usage-based LangChain Standard Units and service-specific metering.",
           "startingPrice": 0,
           "billingInterval": "monthly",
-          "billingUnit": "LangSmith Developer $0/seat; Plus $39/seat/month; Enterprise custom. Usage-based LSUs apply to selected services.",
+          "billingUnit": "Developer $0/seat; Plus $39/seat/month; Enterprise custom; additional usage billed by service.",
           "status": "current",
           "pricingPageUrl": "https://www.langchain.com/pricing",
           "checkedAt": "2026-12-14",
           "plans": [
             {
-              "name": "LangSmith Developer",
+              "name": "Developer",
               "status": "available",
               "price": 0,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "One free seat; 5,000 base traces/month and 7 LSU monthly organization allowance.",
+              "billingUnit": "One free seat; 5,000 base traces/month; 7 LSUs per organization/month.",
               "evidenceRefs": [
-                "langchain-price"
+                "langsmith-price"
               ]
             },
             {
-              "name": "LangSmith Plus",
+              "name": "Plus",
               "status": "available",
               "price": 39,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "$39 per seat/month; 10,000 base traces/month, 37 LSU monthly organization allowance and one small serverless Agent Server included.",
+              "billingUnit": "$39 per seat/month; 10,000 base traces/month; 37 LSUs per organization/month; one small serverless Agent Server included.",
               "evidenceRefs": [
-                "langchain-price"
+                "langsmith-price"
               ]
             },
             {
-              "name": "LangSmith Enterprise",
+              "name": "Enterprise",
               "status": "custom_quote",
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom pricing, seats, trace volume, security controls, support and cloud/hybrid/self-hosted deployment.",
+              "billingUnit": "Custom seats, trace volume, security, hosting and support.",
               "evidenceRefs": [
-                "langchain-price"
+                "langsmith-price"
               ]
             },
             {
-              "name": "LangSmith Engine",
+              "name": "Engine usage",
               "status": "available",
               "price": null,
               "currency": "USD",
               "billingInterval": "usage_based",
-              "billingUnit": "Metered in LangChain Standard Units (LSUs); published rate is $1 per LSU.",
+              "billingUnit": "Metered in LangChain Standard Units; 1 LSU costs $1.",
               "evidenceRefs": [
-                "langchain-price"
-              ]
+                "langsmith-price"
+              ],
+              "priceFormula": "$1 per LSU; consumption depends on trace volume, agent complexity and work performed."
             }
           ],
           "limits": [
             {
               "metric": "base_traces",
-              "planName": "LangSmith Developer",
+              "planName": "Developer",
               "value": 5000,
               "unit": "traces/month",
               "period": "monthly",
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "langchain-price"
+                "langsmith-price"
               ]
             },
             {
               "metric": "base_traces",
-              "planName": "LangSmith Plus",
+              "planName": "Plus",
               "value": 10000,
               "unit": "traces/month",
               "period": "monthly",
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "langchain-price"
+                "langsmith-price"
               ]
             },
             {
               "metric": "organization_lsu_allowance",
-              "planName": "LangSmith Developer",
+              "planName": "Developer",
               "value": 7,
               "unit": "LSU/month",
               "period": "monthly",
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "langchain-price"
+                "langsmith-price"
               ]
             },
             {
               "metric": "organization_lsu_allowance",
-              "planName": "LangSmith Plus",
+              "planName": "Plus",
               "value": 37,
               "unit": "LSU/month",
               "period": "monthly",
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "langchain-price"
+                "langsmith-price"
               ]
             },
             {
               "metric": "lsu_unit_price",
-              "planName": "LangSmith Engine",
+              "planName": "Engine usage",
               "value": 1,
               "unit": "USD/LSU",
               "period": "usage_based",
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "langchain-price"
+                "langsmith-price"
               ]
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "This record scopes paid pricing to LangSmith, not to the open-source LangChain framework libraries. Developer includes one seat at $0 and 5,000 base traces/month; Plus is $39/seat/month with 10,000 base traces/month and 37 LSU organization allowance; Enterprise is custom. Engine usage is metered in LSUs, with the pricing FAQ stating 1 LSU = $1. Agent Server, Fleet, Sandboxes and Gateway can add metered charges; review each service's usage calculator and allowance before estimating total cost."
+          "pricingNotes": "Developer is $0 per seat with one seat and 5,000 base traces/month; Plus is $39 per seat/month with 10,000 base traces/month and 37 LSUs per organization/month; Enterprise is custom. Engine is metered in LSUs at $1/LSU. Agent Server, Fleet, Sandboxes and Gateway can add resource or usage charges. Developer/Plus seat fees and metered trace/service usage are billed separately. Startup discounts and credits require application and are not included as generally available plan prices."
         },
         "evidence": [
           {
-            "id": "langchain-price",
+            "id": "langsmith-price",
             "url": "https://www.langchain.com/pricing",
             "sourceType": "official_pricing_page",
             "checkedAt": "2026-12-14",
             "evidenceLevel": "primary",
             "supports": [
-              "LangSmith Developer $0/seat with 5,000 base traces/month; Plus $39/seat/month with 10,000 traces/month; Enterprise custom; LSU allowances and $1/LSU Engine usage."
+              "LangSmith Developer $0/seat with 5,000 base traces/month; Plus $39/seat/month with 10,000 base traces/month; Enterprise custom; Developer and Plus include 7 and 37 monthly LSUs respectively; Engine LSU rate $1."
             ]
           }
         ],
@@ -1033,7 +904,7 @@
           "reviewedAt": "2026-12-14",
           "reviewer": null,
           "method": "official_source_review",
-          "notes": "LangChain framework libraries are open source; do not conflate their licensing with LangSmith commercial plans."
+          "notes": "This is the LangSmith commercial product, separate from the open-source LangChain framework (catalog ID 384). Seat fees do not include all usage; LSUs and service metering can add charges."
         }
       }
     }
