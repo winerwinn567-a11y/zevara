@@ -5,7 +5,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { buildPricingReviewQueue } = require("../features/pricing-review-queue.js");
 
-test("builds a complete, non-inventive pricing review queue for every catalog item", () => {
+test("builds a complete queue in 50 fixed slices of 25 catalog items without inventing pricing facts", () => {
   const root = path.join(__dirname, "..");
   const catalog = JSON.parse(fs.readFileSync(path.join(root, "features/catalog.json"), "utf8"));
   const dir = path.join(root, "reports/enrichment-batches");
