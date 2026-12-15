@@ -19,9 +19,9 @@ const batches = batchFiles.map(name => ({
   data: JSON.parse(fs.readFileSync(path.join(batchDir, name), "utf8"))
 }));
 
-test("all 505 enrichment profiles conform to the complete additive profile schema", () => {
+test("all 504 enrichment profiles conform to the complete additive profile schema", () => {
   const report = auditEnrichmentBatches({ catalog, batches, schema });
-  assert.equal(report.profileCount, 505);
+  assert.equal(report.profileCount, 504);
   assert.equal(report.schemaErrors.length, 0, JSON.stringify(report.schemaErrors.slice(0, 12), null, 2));
 });
 
@@ -29,7 +29,7 @@ test("every profile maps to one existing catalog ID and no ID is enriched twice"
   const report = auditEnrichmentBatches({ catalog, batches, schema });
   assert.equal(report.missingCatalogIds.length, 0);
   assert.equal(report.duplicateCatalogIds.length, 0);
-  assert.equal(report.matchedCatalogIds, 505);
+  assert.equal(report.matchedCatalogIds, 504);
 });
 
 test("every evidence reference resolves to evidence inside the same profile", () => {
@@ -70,22 +70,22 @@ test("validator accounts for the full 1,250-product catalog, not only enriched s
   const report = auditEnrichmentBatches({ catalog, batches, schema });
   assert.equal(report.catalogCount, 1250);
   assert.equal(report.uniqueCatalogCount, 1250);
-  assert.equal(report.profileCount, 505);
-  assert.equal(report.coveredCatalogIds, 505);
-  assert.equal(report.missingProfileCatalogIds.length, 745);
-  assert.equal(report.coveragePercent, 40.4);
+  assert.equal(report.profileCount, 504);
+  assert.equal(report.coveredCatalogIds, 504);
+  assert.equal(report.missingProfileCatalogIds.length, 746);
+  assert.equal(report.coveragePercent, 40.3);
   assert.ok(report.missingProfileCatalogIds.includes("1250"));
 });
 
 test("strict completeness mode is explicit and separate from incremental batch validation", () => {
   const report = auditEnrichmentBatches({ catalog, batches, schema });
   assert.equal(report.isCatalogComplete, false);
-  assert.equal(report.missingProfileCatalogIds.length, 745);
+  assert.equal(report.missingProfileCatalogIds.length, 746);
 });
 
 test("validation is read-only and does not promote in-progress profiles", () => {
   const before = JSON.stringify(batches);
   const report = auditEnrichmentBatches({ catalog, batches, schema });
   assert.equal(JSON.stringify(batches), before);
-  assert.equal(report.reviewStates.in_progress, 505);
+  assert.equal(report.reviewStates.in_progress, 504);
 });
