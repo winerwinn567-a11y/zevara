@@ -186,12 +186,12 @@ test("audits all 537 existing profiles without mutating any batch", () => {
   const before = JSON.stringify(batches);
   const report = auditProfilePricing({ batches, today: "2026-12-16" });
   assert.equal(report.metrics.profileCount, 537);
-  assert.equal(report.metrics.planCount, 1955);
-  assert.equal(report.metrics.availablePlans, 1471);
-  assert.equal(report.metrics.customQuotePlans, 475);
+  assert.equal(report.metrics.planCount, 1987);
+  assert.equal(report.metrics.availablePlans, 1499);
+  assert.equal(report.metrics.customQuotePlans, 479);
   assert.equal(report.metrics.availablePlansWithoutPrice, 350);
   assert.equal(report.metrics.formulaPricedPlans, 93);
-  assert.equal(report.metrics.priceOptionCount, 420);
+  assert.equal(report.metrics.priceOptionCount, 425);
   assert.equal(report.metrics.limitRecords, 1261);
   assert.equal(report.metrics.regionalPricingRecords, 6);
   assert.equal(report.errors.length, 0, JSON.stringify(report.errors.slice(0, 20), null, 2));
@@ -233,7 +233,7 @@ test("CLI audits the real pricing batches and emits machine-readable JSON", () =
   assert.equal(result.status, 0, result.stderr || result.stdout);
   const report = JSON.parse(result.stdout);
   assert.equal(report.metrics.profileCount, 537);
-  assert.equal(report.metrics.planCount, 1955);
+  assert.equal(report.metrics.planCount, 1987);
   assert.equal(report.catalogCoverage.catalogCount, 1250);
   assert.equal(report.catalogCoverage.profilesMatchedToCatalog, 537);
   assert.equal(report.catalogCoverage.catalogIdsWithoutProfile, 713);
