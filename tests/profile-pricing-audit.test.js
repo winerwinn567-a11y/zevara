@@ -177,7 +177,7 @@ test("schema accepts D1.6 pricing structures and rejects invalid country codes",
   assert.ok(validateAgainstSchema(valid, pricingSchema, schema, "pricing").some(error => error.includes("countryCode")));
 });
 
-test("audits all 532 existing profiles without mutating any batch", () => {
+test("audits all 537 existing profiles without mutating any batch", () => {
   const root = pathLib.join(__dirname, "..");
   const dir = pathLib.join(root, "reports/enrichment-batches");
   const batches = fs.readdirSync(dir).filter(file => file.endsWith(".json")).sort().map(file => ({
@@ -185,7 +185,7 @@ test("audits all 532 existing profiles without mutating any batch", () => {
   }));
   const before = JSON.stringify(batches);
   const report = auditProfilePricing({ batches, today: "2026-12-16" });
-  assert.equal(report.metrics.profileCount, 532);
+  assert.equal(report.metrics.profileCount, 537);
   assert.equal(report.metrics.planCount, 1955);
   assert.equal(report.metrics.availablePlans, 1471);
   assert.equal(report.metrics.customQuotePlans, 475);
@@ -232,12 +232,12 @@ test("CLI audits the real pricing batches and emits machine-readable JSON", () =
   ], { encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr || result.stdout);
   const report = JSON.parse(result.stdout);
-  assert.equal(report.metrics.profileCount, 532);
+  assert.equal(report.metrics.profileCount, 537);
   assert.equal(report.metrics.planCount, 1955);
   assert.equal(report.catalogCoverage.catalogCount, 1250);
-  assert.equal(report.catalogCoverage.profilesMatchedToCatalog, 532);
-  assert.equal(report.catalogCoverage.catalogIdsWithoutProfile, 718);
-  assert.equal(report.catalogCoverage.coveragePercent, 42.56);
+  assert.equal(report.catalogCoverage.profilesMatchedToCatalog, 537);
+  assert.equal(report.catalogCoverage.catalogIdsWithoutProfile, 713);
+  assert.equal(report.catalogCoverage.coveragePercent, 42.96);
   assert.equal(report.metrics.availablePlansWithoutPrice, 350);
   assert.equal(report.errors.length, 0);
 });
