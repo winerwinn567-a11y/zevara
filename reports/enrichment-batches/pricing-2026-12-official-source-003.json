@@ -500,7 +500,7 @@
           "billingUnit": "US pricing page shows a Free plan and Standard/Premium per-user monthly pricing with monthly/yearly selectors; paid price values could not be reliably mapped from the extracted page text.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://www.zoho.com/us/expense/pricing/",
-          "checkedAt": "2026-12-11",
+          "checkedAt": "2026-12-17",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -526,8 +526,10 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "zoho-expense-price"
-              ]
+                "zoho-expense-price",
+                "zoho-expense-price-20261217"
+              ],
+              "priceNotes": "Official US pricing page shows Standard $4 monthly / $3 annual per user and Premium $6 monthly / $5 annual per user; dollar symbol only, no explicit ISO currency code, so numeric price remains null."
             },
             {
               "name": "Premium",
@@ -539,8 +541,10 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "zoho-expense-price"
-              ]
+                "zoho-expense-price",
+                "zoho-expense-price-20261217"
+              ],
+              "priceNotes": "Official US pricing page shows Standard $4 monthly / $3 annual per user and Premium $6 monthly / $5 annual per user; dollar symbol only, no explicit ISO currency code, so numeric price remains null."
             },
             {
               "name": "Custom",
@@ -597,7 +601,7 @@
               ]
             }
           ],
-          "pricingNotes": "The page lists Travel add-on self-booking at $9.99/trip, Premium Support starting at $490/year, and Jumpstart starting at $500/year. Standard and Premium plan amounts require direct visual confirmation before any numeric paid price is entered."
+          "pricingNotes": "The official US pricing page now clearly displays Standard at $4/user/month billed monthly or $3/user/month billed annually, and Premium at $6/user/month billed monthly or $5/user/month billed annually. Free remains $0 for up to 3 users and 5GB receipt storage. Because the page shows dollar symbols without an explicit ISO currency code, paid numeric price fields remain null pending strict currency verification. Travel self-booking add-on $9.99/trip; Premium Support from $490/year; Jumpstart from $500/year."
         },
         "evidence": [
           {
@@ -617,13 +621,29 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Standard/Premium amounts are ambiguous in extracted page text because monthly and yearly toggles are adjacent; paid price numbers are intentionally left null."
+          },
+          {
+            "id": "zoho-expense-price-20261217",
+            "url": "https://www.zoho.com/us/expense/pricing/?show_edition_switch=us",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-17",
+            "supports": [
+              "Official US pricing page lists Free at $0 for up to 3 users and 5GB receipt storage.",
+              "Standard plan is $4/user/month billed monthly or $3/user/month billed annually.",
+              "Premium plan is $6/user/month billed monthly or $5/user/month billed annually.",
+              "Standard and Premium plans offer a free trial; the official Help Center states 14 days.",
+              "The page uses dollar symbols but does not explicitly identify an ISO currency code for the displayed amounts."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Zoho Expense US pricing page checked 2026-12-17. Paid amounts remain text-only because the ISO currency code is not explicitly stated."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-11",
+          "reviewedAt": "2026-12-17",
           "reviewer": null,
           "method": "official_source_review",
-          "notes": "Initial official US pricing-page capture. Free plan and add-ons are explicit; paid plan amounts and billing-period mapping need direct visual confirmation."
+          "notes": "Official US pricing page rechecked 2026-12-17. Standard and Premium monthly/annual amounts are now captured in notes; paid numeric fields remain null because ISO currency is not explicit."
         }
       }
     }
