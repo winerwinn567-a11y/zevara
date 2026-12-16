@@ -72,7 +72,7 @@ test("validator accounts for the full 1,250-product catalog, not only enriched s
   assert.equal(report.uniqueCatalogCount, 1250);
   assert.equal(report.profileCount, 568);
   assert.equal(report.coveredCatalogIds, 568);
-  assert.equal(report.missingProfileCatalogIds.length, 696);
+  assert.equal(report.missingProfileCatalogIds.length, 682);
   assert.equal(report.coveragePercent, 45.44);
   assert.ok(report.missingProfileCatalogIds.includes("1250"));
 });
@@ -80,7 +80,7 @@ test("validator accounts for the full 1,250-product catalog, not only enriched s
 test("strict completeness mode is explicit and separate from incremental batch validation", () => {
   const report = auditEnrichmentBatches({ catalog, batches, schema });
   assert.equal(report.isCatalogComplete, false);
-  assert.equal(report.missingProfileCatalogIds.length, 696);
+  assert.equal(report.missingProfileCatalogIds.length, 682);
 });
 
 test("validation is read-only and does not promote in-progress profiles", () => {
