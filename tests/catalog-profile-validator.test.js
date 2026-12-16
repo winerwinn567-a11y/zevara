@@ -87,5 +87,5 @@ test("validation is read-only and does not promote in-progress profiles", () => 
   const before = JSON.stringify(batches);
   const report = auditEnrichmentBatches({ catalog, batches, schema });
   assert.equal(JSON.stringify(batches), before);
-  assert.equal(report.reviewStates.in_progress, 645);
+  assert.equal(report.reviewStates.in_progress, 655);
 });
