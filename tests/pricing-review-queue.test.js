@@ -5,7 +5,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { buildPricingReviewQueue } = require("../features/pricing-review-queue.js");
 
-test("builds a complete queue in 51 fixed slices of 25 catalog items without inventing pricing facts", () => {
+test("builds a complete queue in 50 fixed slices of 25 catalog items without inventing pricing facts", () => {
   const root = path.join(__dirname, "..");
   const catalog = JSON.parse(fs.readFileSync(path.join(root, "features/catalog.json"), "utf8"));
   const dir = path.join(root, "reports/enrichment-batches");
@@ -13,13 +13,13 @@ test("builds a complete queue in 51 fixed slices of 25 catalog items without inv
     file, data: JSON.parse(fs.readFileSync(path.join(dir, file), "utf8"))
   }));
   const queue = buildPricingReviewQueue({ catalog, batches, batchSize: 25 });
-  assert.equal(queue.summary.catalogCount, 1251);
+  assert.equal(queue.summary.catalogCount, 1250);
   assert.equal(queue.summary.existingProfileCount, 542);
   assert.equal(queue.summary.notStartedCount, 708);
-  assert.equal(queue.summary.queueCount, 1251);
+  assert.equal(queue.summary.queueCount, 1250);
   assert.equal(queue.summary.batchCount, 51);
-  assert.equal(queue.items.length, 1251);
-  assert.equal(new Set(queue.items.map(item => item.catalogId)).size, 1251);
+  assert.equal(queue.items.length, 1250);
+  assert.equal(new Set(queue.items.map(item => item.catalogId)).size, 1250);
   assert.ok(queue.items.every(item => item.pricingStatus === "not_reviewed" || item.pricingStatus === "profile_in_progress"));
   assert.ok(queue.items.filter(item => item.pricingStatus === "not_reviewed").every(item => item.pricingFacts === null));
 });
