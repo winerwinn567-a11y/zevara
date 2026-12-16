@@ -1,14 +1,15 @@
 {
   "batchId": "pricing-2026-12-official-source-766-775-001",
   "createdAt": "2026-12-17",
-  "scope": "D1.6 official-source pricing drafts for catalog IDs 766-775. All profiles remain in_progress.",
+  "scope": "Nine new official-source pricing drafts for IDs 766-775. Catalog ID 773 (MarginEdge) already has a source-backed profile in the earlier pricing-2026-12-official-source-004.json batch and is intentionally excluded here to avoid a duplicate.",
   "targetMarket": "Official vendor pricing pages and official product documentation; numeric prices are stored only where ISO currency is explicit.",
   "rules": [
     "Official vendor pricing pages and official vendor documentation only.",
     "Numeric price fields require an explicit ISO currency code.",
     "Software subscriptions, processing fees, hardware, free tiers and add-ons are distinguished.",
     "No numeric amount is inferred from a dollar symbol alone.",
-    "All profiles remain in_progress pending independent review."
+    "All profiles remain in_progress pending independent review.",
+    "Catalog ID 773 MarginEdge is excluded because an existing profile is already present in batch 004; use that existing profile as the single source of truth."
   ],
   "records": [
     {
@@ -825,130 +826,6 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Restaurant365 pricing page. Per-location and per-employee billing are distinguished; amounts remain text-only without ISO currency."
-          }
-        ],
-        "review": {
-          "reviewedAt": "2026-12-17",
-          "reviewer": null,
-          "nextReviewAt": null,
-          "method": "official_source_review",
-          "notes": "Official vendor source checked 2026-12-17. Draft only; independent review required."
-        }
-      }
-    },
-    {
-      "catalogId": 773,
-      "name": "MarginEdge",
-      "profile": {
-        "schemaVersion": "1.0",
-        "reviewState": "in_progress",
-        "identity": {
-          "vendorName": "MarginEdge",
-          "productName": "MarginEdge Restaurant Back-Office and Inventory Platform",
-          "productUrl": "https://www.marginedge.com/",
-          "officialHomepageUrl": "https://www.marginedge.com/",
-          "lifecycleStatus": "active",
-          "formerlyKnownAs": []
-        },
-        "overview": {
-          "shortDescription": "MarginEdge software for restaurant point-of-sale, inventory, accounting, labor management, payments or operations.",
-          "primaryJobToBeDone": "Manage restaurant transactions, staffing, inventory, food costs, back-office accounting and guest operations.",
-          "useCases": [],
-          "customerSegments": [
-            "small_business",
-            "mid_market",
-            "enterprise"
-          ],
-          "industries": [
-            "restaurants",
-            "hospitality",
-            "retail"
-          ]
-        },
-        "capabilities": {
-          "features": [],
-          "integrations": [],
-          "platforms": [],
-          "deploymentModels": [
-            "cloud_saas"
-          ],
-          "apiAvailability": "unknown"
-        },
-        "pricing": {
-          "pricingModel": "per_unit",
-          "freePlan": "no",
-          "freePlanEvidenceRefs": [
-            "marginedge-pricing-20261217"
-          ],
-          "freeTrial": "unknown",
-          "freeTrialEvidenceRefs": [
-            "marginedge-pricing-20261217"
-          ],
-          "currency": "USD",
-          "region": "USD explicitly stated",
-          "startingPrice": 350,
-          "billingInterval": "monthly",
-          "billingUnit": "Full platform USD 350/location/month or USD 315/month billed annually; Liquor Smart Scale add-on USD 150/month or USD 135 annual; SmartPrep USD 95/month or USD 85.50 annual. All prices explicitly in USD.",
-          "minimumSeats": null,
-          "pricingPageUrl": "https://www.marginedge.com/pricing/",
-          "checkedAt": "2026-12-17",
-          "status": "current",
-          "plans": [
-            {
-              "name": "MarginEdge full platform",
-              "status": "available",
-              "price": 350,
-              "currency": "USD",
-              "billingInterval": "monthly",
-              "evidenceRefs": [
-                "marginedge-pricing-20261217"
-              ],
-              "billingUnit": "USD 350/location/month or USD 315/month billed annually; unlimited invoices and core restaurant back-office features.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
-            },
-            {
-              "name": "Liquor Smart Scale add-on",
-              "status": "available",
-              "price": 150,
-              "currency": "USD",
-              "billingInterval": "monthly",
-              "evidenceRefs": [
-                "marginedge-pricing-20261217"
-              ],
-              "billingUnit": "USD 150/location/month or USD 135/month billed annually.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
-            },
-            {
-              "name": "SmartPrep add-on",
-              "status": "available",
-              "price": 95,
-              "currency": "USD",
-              "billingInterval": "monthly",
-              "evidenceRefs": [
-                "marginedge-pricing-20261217"
-              ],
-              "billingUnit": "USD 95/location/month or USD 85.50/month billed annually.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
-            }
-          ]
-        },
-        "evidence": [
-          {
-            "id": "marginedge-pricing-20261217",
-            "url": "https://www.marginedge.com/pricing/",
-            "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-17",
-            "supports": [
-              "Official MarginEdge pricing page explicitly states all prices are in USD.",
-              "Full platform is USD 350/location/month or USD 3,780 billed annually (USD 315/month equivalent).",
-              "Liquor Smart Scale is USD 150/month or USD 135/month billed annually.",
-              "SmartPrep is USD 95/month or USD 85.50/month billed annually.",
-              "Annual plans save 10%; prices exclude sales tax and onboarding fees.",
-              "The full platform includes unlimited invoice processing and unlimited US Bill Pay."
-            ],
-            "evidenceLevel": "primary",
-            "reviewer": null,
-            "notes": "Official MarginEdge pricing page explicitly labels USD and annual savings. Add-ons are separate from the core platform."
           }
         ],
         "review": {
