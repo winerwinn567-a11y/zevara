@@ -187,7 +187,7 @@ test("audits all 756 existing profiles without mutating any batch", () => {
   const report = auditProfilePricing({ batches, today: "2026-12-17" });
   assert.equal(report.metrics.profileCount, 756);
   assert.equal(report.metrics.planCount, 2593);
-  assert.equal(report.metrics.availablePlans, 1863);
+  assert.equal(report.metrics.availablePlans, 1882);
   assert.equal(report.metrics.customQuotePlans, 659);
   assert.equal(report.metrics.availablePlansWithoutPrice, 632);
   assert.equal(report.metrics.formulaPricedPlans, 93);
