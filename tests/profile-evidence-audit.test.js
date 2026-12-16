@@ -117,10 +117,10 @@ test("evidence audit reports coverage and missing profiles across the full 1,250
   assert.equal(report.metrics.catalogCount, 1250);
   assert.equal(report.metrics.uniqueCatalogCount, 1250);
   assert.equal(report.metrics.coveredCatalogProfiles, 568);
-  assert.equal(report.metrics.missingCatalogProfiles, 696);
+  assert.equal(report.metrics.missingCatalogProfiles, 682);
   assert.equal(report.metrics.catalogCoverage, 45.44);
   assert.equal(report.metrics.evidenceCoverage, 100);
-  assert.equal(report.missingProfileCatalogIds.length, 696);
+  assert.equal(report.missingProfileCatalogIds.length, 682);
   assert.equal(report.isCatalogEvidenceComplete, false);
 });
 
