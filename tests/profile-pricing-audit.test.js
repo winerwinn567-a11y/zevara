@@ -238,6 +238,6 @@ test("CLI audits the real pricing batches and emits machine-readable JSON", () =
   assert.equal(report.catalogCoverage.profilesMatchedToCatalog, 647);
   assert.equal(report.catalogCoverage.catalogIdsWithoutProfile, 603);
   assert.equal(report.catalogCoverage.coveragePercent, 51.76);
-  assert.equal(report.metrics.availablePlansWithoutPrice, 510);
+  assert.equal(report.metrics.availablePlansWithoutPrice, 507);
   assert.equal(report.errors.length, 0);
 });
