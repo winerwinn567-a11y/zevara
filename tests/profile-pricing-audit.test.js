@@ -177,7 +177,7 @@ test("schema accepts D1.6 pricing structures and rejects invalid country codes",
   assert.ok(validateAgainstSchema(valid, pricingSchema, schema, "pricing").some(error => error.includes("countryCode")));
 });
 
-test("audits all 844 existing profiles without mutating any batch", () => {
+test("audits all 854 existing profiles without mutating any batch", () => {
   const root = pathLib.join(__dirname, "..");
   const dir = pathLib.join(root, "reports/enrichment-batches");
   const batches = fs.readdirSync(dir).filter(file => file.endsWith(".json")).sort().map(file => ({
@@ -185,10 +185,10 @@ test("audits all 844 existing profiles without mutating any batch", () => {
   }));
   const before = JSON.stringify(batches);
   const report = auditProfilePricing({ batches, today: "2026-12-17" });
-  assert.equal(report.metrics.profileCount, 844);
-  assert.equal(report.metrics.planCount, 2767);
-  assert.equal(report.metrics.availablePlans, 2021);
-  assert.equal(report.metrics.customQuotePlans, 697);
+  assert.equal(report.metrics.profileCount, 854);
+  assert.equal(report.metrics.planCount, 2773);
+  assert.equal(report.metrics.availablePlans, 2025);
+  assert.equal(report.metrics.customQuotePlans, 699);
   assert.equal(report.metrics.availablePlansWithoutPrice, 655);
   assert.equal(report.metrics.formulaPricedPlans, 93);
   assert.equal(report.metrics.priceOptionCount, 425);
@@ -232,12 +232,12 @@ test("CLI audits the real pricing batches and emits machine-readable JSON", () =
   ], { encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr || result.stdout);
   const report = JSON.parse(result.stdout);
-  assert.equal(report.metrics.profileCount, 844);
-  assert.equal(report.metrics.planCount, 2767);
+  assert.equal(report.metrics.profileCount, 854);
+  assert.equal(report.metrics.planCount, 2773);
   assert.equal(report.catalogCoverage.catalogCount, 1250);
-  assert.equal(report.catalogCoverage.profilesMatchedToCatalog, 844);
-  assert.equal(report.catalogCoverage.catalogIdsWithoutProfile, 406);
-  assert.equal(report.catalogCoverage.coveragePercent, 67.52);
+  assert.equal(report.catalogCoverage.profilesMatchedToCatalog, 854);
+  assert.equal(report.catalogCoverage.catalogIdsWithoutProfile, 396);
+  assert.equal(report.catalogCoverage.coveragePercent, 68.32);
   assert.equal(report.metrics.availablePlansWithoutPrice, 655);
   assert.equal(report.errors.length, 0);
 });
