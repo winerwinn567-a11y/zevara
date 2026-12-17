@@ -95,7 +95,7 @@ test("audits all 1051 source-backed profiles without mutating catalog or batches
   const report = auditProfileEvidence({ catalog, batches, today: "2026-12-18" });
   assert.equal(report.metrics.profileCount, 1051);
   assert.equal(report.metrics.evidenceCoverage, 100);
-  assert.equal(report.reviewStates.in_progress, 1039);
+  assert.equal(report.reviewStates.in_progress, 1048);
   assert.equal(report.metrics.verifiedProfiles, 0);
   assert.equal(report.metrics.currentPricingEvidenceMatched, report.metrics.currentPricingProfiles);
   assert.equal(report.errors.length, 0, JSON.stringify(report.errors.slice(0, 20), null, 2));
@@ -118,7 +118,7 @@ test("evidence audit reports coverage and missing profiles across the full 1,250
   assert.equal(report.metrics.uniqueCatalogCount, 1250);
   assert.equal(report.metrics.coveredCatalogProfiles, 1051);
   assert.equal(report.metrics.missingCatalogProfiles, 199);
-  assert.equal(report.metrics.catalogCoverage, 83.36);
+  assert.equal(report.metrics.catalogCoverage, 84.08);
   assert.equal(report.metrics.evidenceCoverage, 100);
   assert.equal(report.missingProfileCatalogIds.length, 199);
   assert.equal(report.isCatalogEvidenceComplete, false);
