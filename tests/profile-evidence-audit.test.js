@@ -92,7 +92,7 @@ test("audits all 1042 source-backed profiles without mutating catalog or batches
   }));
   const beforeCatalog = JSON.stringify(catalog);
   const beforeBatches = JSON.stringify(batches);
-  const report = auditProfileEvidence({ catalog, batches, today: "2026-12-17" });
+  const report = auditProfileEvidence({ catalog, batches, today: "2026-12-18" });
   assert.equal(report.metrics.profileCount, 1042);
   assert.equal(report.metrics.evidenceCoverage, 100);
   assert.equal(report.reviewStates.in_progress, 1039);
@@ -113,7 +113,7 @@ test("evidence audit reports coverage and missing profiles across the full 1,250
   const batches = fs.readdirSync(batchDir).filter(name => name.endsWith(".json")).sort().map(file => ({
     file, data: JSON.parse(fs.readFileSync(path.join(batchDir, file), "utf8"))
   }));
-  const report = auditProfileEvidence({ catalog, batches, today: "2026-12-17" });
+  const report = auditProfileEvidence({ catalog, batches, today: "2026-12-18" });
   assert.equal(report.metrics.catalogCount, 1250);
   assert.equal(report.metrics.uniqueCatalogCount, 1250);
   assert.equal(report.metrics.coveredCatalogProfiles, 1042);
