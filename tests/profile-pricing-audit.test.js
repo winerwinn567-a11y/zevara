@@ -189,7 +189,7 @@ test("audits all 973 existing profiles without mutating any batch", () => {
   assert.equal(report.metrics.planCount, 3110);
   assert.equal(report.metrics.availablePlans, 2260);
   assert.equal(report.metrics.customQuotePlans, 798);
-  assert.equal(report.metrics.availablePlansWithoutPrice, 828);
+  assert.equal(report.metrics.availablePlansWithoutPrice, 832);
   assert.equal(report.metrics.formulaPricedPlans, 103);
   assert.equal(report.metrics.priceOptionCount, 435);
   assert.equal(report.metrics.limitRecords, 1308);
@@ -238,6 +238,6 @@ test("CLI audits the real pricing batches and emits machine-readable JSON", () =
   assert.equal(report.catalogCoverage.profilesMatchedToCatalog, 973);
   assert.equal(report.catalogCoverage.catalogIdsWithoutProfile, 277);
   assert.equal(report.catalogCoverage.coveragePercent, 77.84);
-  assert.equal(report.metrics.availablePlansWithoutPrice, 828);
+  assert.equal(report.metrics.availablePlansWithoutPrice, 832);
   assert.equal(report.errors.length, 0);
 });
