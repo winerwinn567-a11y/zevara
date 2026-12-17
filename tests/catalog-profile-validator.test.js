@@ -19,7 +19,11 @@ const batches = batchFiles.map(name => ({
   data: JSON.parse(fs.readFileSync(path.join(batchDir, name), "utf8"))
 }));
 
-test("all 1002 enrichment profiles conform to the complete additive profile schema", () => {
+test("all 1011 enrichment profiles conform to the complete additive profile schema", () => {
+  assert.ok(batchFiles.includes("pricing-2026-12-official-source-1006-1015-001.json"));
+  assert.ok(batchFiles.includes("pricing-2026-12-official-source-1016-1025-001.json"));
+  const latestBatch = batches.find(batch => batch.file === "pricing-2026-12-official-source-1016-1025-001.json");
+  assert.equal(latestBatch.data.records.length, 10);
   const report = auditEnrichmentBatches({ catalog, batches, schema });
   assert.equal(report.profileCount, 1011);
   assert.equal(report.schemaErrors.length, 0, JSON.stringify(report.schemaErrors.slice(0, 12), null, 2));
