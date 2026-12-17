@@ -146,7 +146,7 @@ test("CLI runs the complete evidence audit and emits machine-readable JSON", () 
   const root = require("node:path").join(__dirname, "..");
   const result = spawnSync(process.execPath, [
     require("node:path").join(root, "scripts/audit-profile-evidence.js"),
-    "--today=2026-12-17"
+    "--today=2026-12-18"
   ], { encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr || result.stdout);
   const report = JSON.parse(result.stdout);
