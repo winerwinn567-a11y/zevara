@@ -228,7 +228,7 @@ test("CLI audits the real pricing batches and emits machine-readable JSON", () =
   const root = pathLib.join(__dirname, "..");
   const result = spawnSync(process.execPath, [
     pathLib.join(root, "scripts/audit-profile-pricing.js"),
-    "--today=2026-12-17"
+    "--today=2026-12-18"
   ], { encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr || result.stdout);
   const report = JSON.parse(result.stdout);
