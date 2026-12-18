@@ -1659,19 +1659,61 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "unknown",
-          "freePlan": "unknown",
-          "freeTrial": "unknown",
-          "currency": null,
+          "pricingModel": "subscription",
+          "freePlan": "yes",
+          "freeTrial": "yes",
+          "currency": "USD",
           "region": null,
           "startingPrice": null,
           "billingInterval": "unknown",
-          "billingUnit": "unknown",
+          "billingUnit": "agent",
           "minimumSeats": null,
-          "pricingPageUrl": "https://www.atlassian.com/software/jira/service-management/pricing",
+          "pricingPageUrl": "https://www.atlassian.com/collections/service/pricing",
           "checkedAt": "2026-12-18",
           "status": "requires_confirmation",
-          "plans": [],
+          "plans": [
+            {
+              "name": "Free",
+              "status": "current",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "agent",
+              "minimumQuantity": null,
+              "region": "United States; confirm localized pricing.",
+              "evidenceRefs": [
+                "jira-service-management-pricing"
+              ]
+            },
+            {
+              "name": "Standard - Service Collection",
+              "status": "current",
+              "price": 21.5,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "agent",
+              "minimumQuantity": null,
+              "region": "United States; confirm localized pricing.",
+              "evidenceRefs": [
+                "jira-service-management-pricing"
+              ],
+              "priceNotes": "Bundle includes Jira Service Management and other Service Collection components; not standalone JSM pricing."
+            },
+            {
+              "name": "Premium - Service Collection",
+              "status": "current",
+              "price": 55.28,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "agent",
+              "minimumQuantity": null,
+              "region": "United States; confirm localized pricing.",
+              "evidenceRefs": [
+                "jira-service-management-pricing"
+              ],
+              "priceNotes": "Bundle includes Jira Service Management and other Service Collection components; not standalone JSM pricing."
+            }
+          ],
           "freePlanEvidenceRefs": [
             "jira-service-management-pricing"
           ],
@@ -1679,17 +1721,17 @@
             "jira-service-management-pricing"
           ],
           "trialDetails": {
-            "durationDays": null,
-            "creditCardRequired": "unknown",
-            "trialType": "unknown",
-            "notes": "Trial availability and terms require direct confirmation.",
+            "durationDays": 14,
+            "creditCardRequired": "no",
+            "trialType": "full_featured",
+            "notes": "14-day trial for Standard or Premium; no payment information required. Page refers to Service Collection bundle.",
             "evidenceRefs": [
               "jira-service-management-pricing"
             ]
           },
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Exact current plan price, agent limits, billing and regional terms need direct confirmation."
+          "pricingNotes": "Current public pricing is presented as Service Collection bundle, not a standalone Jira Service Management SKU; retain bundle qualifier until product mapping is confirmed."
         },
         "evidence": [
           {
@@ -1706,15 +1748,15 @@
           },
           {
             "id": "jira-service-management-pricing",
-            "url": "https://www.atlassian.com/software/jira/service-management/pricing",
+            "url": "https://www.atlassian.com/collections/service/pricing",
             "sourceType": "official_pricing_page",
             "checkedAt": "2026-12-18",
             "evidenceLevel": "primary",
             "supports": [
-              "Official pricing destination; exact current prices and commercial terms remain unknown or require confirmation."
+              "Service Collection pricing page includes Jira Service Management: Free for up to 3 agents; Standard USD 21.50/agent/month; Premium USD 55.28/agent/month; 14-day Standard/Premium trial with no payment information required. This is a bundled Service Collection offer; standalone JSM price mapping requires confirmation."
             ],
             "reviewer": null,
-            "notes": null
+            "notes": "Official Atlassian pricing page. Bundle scope is explicitly retained; not normalized as standalone JSM price."
           }
         ],
         "trust": {
