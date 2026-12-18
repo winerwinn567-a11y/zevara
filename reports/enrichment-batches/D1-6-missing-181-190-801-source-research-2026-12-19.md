@@ -1,34 +1,33 @@
 # D1.6 missing profile source research — IDs 181–190 and 801
 
-Date: 2026-12-19
+Checked: 2026-12-19
+Working branch: work/d1-6-missing-profiles-160-170-20261219
+Status: official-source facts captured in draft records; all profiles remain in_progress.
 
-Initial official-source pass, not a completed verification audit. Numeric price fields are populated only where official pricing results clearly exposed the plan price and billing unit. Uncertain terms remain unknown or require confirmation.
-
-| ID | Product | Official pricing destination | Initial finding |
+| ID | Product | Official pricing evidence captured | Remaining qualification |
 |---:|---|---|---|
-| 181 | NiCE CXone | https://www.nice.com/pricing | Requires direct confirmation |
-| 182 | LiveAgent | https://www.liveagent.com/pricing/ | Requires direct confirmation |
-| 183 | Front | https://front.com/pricing | Requires direct confirmation |
-| 184 | Kustomer | https://www.kustomer.com/pricing/ | Requires direct confirmation |
-| 185 | tawk.to | https://www.tawk.to/pricing/ | Requires direct confirmation |
-| 186 | Zoho Desk | https://www.zoho.com/desk/pricing.html | Requires direct confirmation |
-| 187 | HubSpot Service Hub | https://www.hubspot.com/pricing/service | Requires direct confirmation |
-| 188 | Freshservice | https://www.freshworks.com/freshservice/pricing/ | Requires direct confirmation |
-| 189 | Jira Service Management | https://www.atlassian.com/software/jira/service-management/pricing | Requires direct confirmation |
-| 190 | ServiceNow ITSM | https://www.servicenow.com/products/itsm.html | Requires direct confirmation |
-| 801 | Coupa | https://www.coupa.com/ | Requires direct confirmation |
+| 181 | NiCE CXone | Omnichannel USD 110/agent/month; Essential 135; Core 169; Complete 209; Ultimate 249/agent/month plus USD 0.25/session usage component. | Package composition and usage-based charges depend on configuration; no regional price inferred. |
+| 182 | LiveAgent | Starter USD 15/agent/month annual or USD 19 monthly; Team USD 29 annual or USD 35 monthly; Business USD 49 annual or USD 59 monthly. 30-day trial, no card. | Enterprise flat-fee option not fully normalized. |
+| 183 | Front | Starter USD 25/seat/month, Professional 65, Enterprise 105; page labels pricing as annual billing. | Free-trial button present; duration and card requirement unknown. |
+| 184 | Kustomer | Official pricing destination identified. | No reliable public list price captured; price and trial remain unknown pending direct vendor confirmation. |
+| 185 | tawk.to | Core platform free. Optional add-ons: AI Assist USD 29/month, Whitelabel 29, Voice from 29, Data Enrichment from 59. | Add-ons are per property; usage/credit terms differ. Core free status and paid add-ons are represented separately. |
+| 186 | Zoho Desk | Free edition USD 0 for three users; Express USD 7/user/month annual or USD 9 monthly; Express capped at five users. | Other editions and localized regional prices require separate confirmation. |
+| 187 | HubSpot Service Hub | Free up to two users; Starter USD 7/seat/month annual commitment or USD 20 monthly; Professional USD 90 annual commitment or USD 100 monthly; Enterprise USD 150/seat/month. | Confirm Enterprise billing cadence and eligibility/conditions for 14-day premium-edition trial. |
+| 188 | Freshservice | Starter USD 19/agent/month annual; Growth 49; Pro 99. Official FAQ confirms unrestricted 14-day trial. | Card requirement and localized prices not confirmed. |
+| 189 | Jira Service Management | Current Atlassian Service Collection page: Free for 3 agents; Standard USD 21.50/agent/month; Premium USD 55.28/agent/month; 14-day Standard/Premium trial, no payment information required. | Prices are for Service Collection bundle that includes Jira Service Management, not a standalone JSM SKU. Profile status remains requires_confirmation. |
+| 190 | ServiceNow ITSM | Official page presents Foundation, Advanced and Prime packages with custom quote. | No fixed public list price captured. |
+| 801 | Coupa | Official vendor homepage identified; no public pricing page/list price captured. | Keep price unknown/custom quote only after vendor confirmation; homepage alone is not proof of exact pricing. |
 
 ## Evidence cautions
-- NiCE CXone: tiered package prices and consumption-based components; exact configuration requires confirmation.
-- LiveAgent: USD 15/agent/month annual billing, USD 19 monthly, and a 30-day no-card trial.
-- Front: USD 25/seat/month annual billing; trial duration and conditions require confirmation.
-- Zoho Desk: free edition up to three users and Express at USD 7/user/month annual billing; regional currency may differ.
-- HubSpot Service Hub: free tier up to two users and multiple billing options; starting price not normalized in this draft.
-- Freshservice: Starter at USD 19/agent/month annual billing; trial duration unconfirmed.
-- Kustomer, tawk.to, Jira Service Management: public prices and commercial terms not confirmed in this pass.
-- ServiceNow ITSM and Coupa: no fixed public list price confirmed; keep as custom quote / not public pending vendor confirmation.
+- Numeric values are captured only where official vendor pages clearly exposed amount and unit.
+- Unknown price, currency, billing, card requirement, trial duration, regional and usage values remain null/unknown.
+- No regional price is inferred from US USD amounts.
+- Source capture does not equal independent review or vendor verification.
+- No profile is promoted out of in_progress by this research note.
+- No Main or Production mutation is included.
 
 ## Next checks
-1. Open each official pricing page directly and record locale, currency, billing toggle, taxes, seat minimums, free-plan eligibility, trial duration/card requirement, and usage limits.
-2. Validate every profile against the catalog-profile schema and D1.6 contract tests.
-3. Keep reviewState in_progress until an independent reviewer verifies all material fields.
+1. Confirm missing Kustomer and Coupa commercial terms through current official vendor pages or direct vendor quote flows.
+2. Recheck Front, HubSpot, Zoho and NiCE billing/seat and regional conditions.
+3. Confirm whether Jira Service Collection price is suitable for comparison with standalone Jira Service Management.
+4. Run the live official-source audit and build the per-tool evidence review queue when CI conditions/secrets permit.
