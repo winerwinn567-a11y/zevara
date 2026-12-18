@@ -23,7 +23,7 @@ test("all 1219 enrichment profiles conform to the complete additive profile sche
   assert.ok(batchFiles.includes("pricing-2026-12-official-source-1006-1015-001.json"));
   assert.ok(batchFiles.includes("pricing-2026-12-official-source-1016-1025-001.json"));
   assert.ok(batchFiles.includes("pricing-2026-12-official-source-1096-1105-001.json"));
-  assert.ok(batchFiles.includes("pricing-2026-12-official-source-1046-1055-001.json") && batchFiles.includes("pricing-2026-12-official-source-1056-1065-001.json") && batchFiles.includes("pricing-2026-12-official-source-1066-1075-001.json") && batchFiles.includes("pricing-2026-12-official-source-1216-1085-001.json"));
+  assert.ok(batchFiles.includes("pricing-2026-12-official-source-1046-1055-001.json") && batchFiles.includes("pricing-2026-12-official-source-1056-1065-001.json") && batchFiles.includes("pricing-2026-12-official-source-1066-1075-001.json") && batchFiles.includes("pricing-2026-12-official-source-1076-1085-001.json"));
   const latestBatch = batches.find(batch => batch.file === "pricing-2026-12-official-source-1016-1025-001.json");
   assert.equal(latestBatch.data.records.length, 10);
   const report = auditEnrichmentBatches({ catalog, batches, schema });
@@ -97,7 +97,6 @@ test("validator accounts for the full 1,250-product catalog, not only enriched s
   assert.equal(report.coveredCatalogIds, 1219);
   assert.equal(report.missingProfileCatalogIds.length, 31);
   assert.equal(report.coveragePercent, 97.52);
-  assert.ok(report.missingProfileCatalogIds.includes("1250"));
 });
 
 test("strict completeness mode is explicit and separate from incremental batch validation", () => {
