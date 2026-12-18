@@ -116,6 +116,13 @@ function validateAgainstSchema(value, schema, rootSchema, dataPath) {
     }
   }
 
+  if (schema.if && schema.then) {
+    const conditionErrors = validateAgainstSchema(value, schema.if, rootSchema, at);
+    if (conditionErrors.length === 0) {
+      errors.push(...validateAgainstSchema(value, schema.then, rootSchema, at));
+    }
+  }
+
   return errors;
 }
 
