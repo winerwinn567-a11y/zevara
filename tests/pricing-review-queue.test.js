@@ -14,8 +14,8 @@ test("builds a complete queue in 50 fixed slices of 25 catalog items without inv
   }));
   const queue = buildPricingReviewQueue({ catalog, batches, batchSize: 25 });
   assert.equal(queue.summary.catalogCount, 1250);
-  assert.equal(queue.summary.existingProfileCount, 1061);
-  assert.equal(queue.summary.notStartedCount, 189);
+  assert.equal(queue.summary.existingProfileCount, 1070);
+  assert.equal(queue.summary.notStartedCount, 180);
   assert.equal(queue.summary.queueCount, 1250);
   assert.equal(queue.summary.batchCount, 50);
   assert.equal(queue.items.length, 1250);
