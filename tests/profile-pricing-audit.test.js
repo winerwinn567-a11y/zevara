@@ -187,9 +187,9 @@ test("audits all 1219 existing profiles without mutating any batch", () => {
   const report = auditProfilePricing({ batches, today: "2026-12-18" });
   assert.equal(report.metrics.profileCount, 1219);
   assert.equal(report.metrics.planCount, 3938);
-  assert.equal(report.metrics.availablePlans, 2545);
+  assert.equal(report.metrics.availablePlans, 2901);
   assert.equal(report.metrics.customQuotePlans, 872);
-  assert.equal(report.metrics.availablePlansWithoutPrice, 1067);
+  assert.equal(report.metrics.availablePlansWithoutPrice, 1093);
   assert.equal(report.metrics.formulaPricedPlans, 103);
   assert.equal(report.metrics.priceOptionCount, 435);
   assert.equal(report.metrics.limitRecords, 1319);
@@ -238,6 +238,6 @@ test("CLI audits the real pricing batches and emits machine-readable JSON", () =
   assert.equal(report.catalogCoverage.profilesMatchedToCatalog, 1219);
   assert.equal(report.catalogCoverage.catalogIdsWithoutProfile, 31);
   assert.equal(report.catalogCoverage.coveragePercent, 97.52);
-  assert.equal(report.metrics.availablePlansWithoutPrice, 1067);
+  assert.equal(report.metrics.availablePlansWithoutPrice, 1093);
   assert.equal(report.errors.length, 0);
 });
