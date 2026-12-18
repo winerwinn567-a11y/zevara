@@ -1,0 +1,995 @@
+{
+  "batchId": "pricing-2026-12-official-source-052",
+  "createdAt": "2026-12-14",
+  "description": "Official-source pricing enrichment for catalog IDs 306–310: Netlify, Upsun, PlanetScale, CockroachDB and Pinecone. Separates subscriptions, usage credits, provisioned resource rates, database usage meters, minimum monthly commitments and regional/legacy pricing distinctions.",
+  "records": [
+    {
+      "catalogId": 306,
+      "name": "Netlify",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Netlify",
+          "productName": "Netlify",
+          "productUrl": "https://www.netlify.com/",
+          "officialHomepageUrl": "https://www.netlify.com",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Cloud platform for deploying web applications with usage-credit billing across deploys, compute, bandwidth and requests.",
+          "primaryJobToBeDone": "Build, deploy and operate websites and web applications on a global edge platform.",
+          "useCases": [
+            "Web hosting",
+            "Continuous deployment",
+            "Preview deployments",
+            "Serverless functions and edge applications"
+          ],
+          "customerSegments": [
+            "individual",
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Web development",
+            "Cloud hosting",
+            "Developer tools"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "yes",
+          "freePlanEvidenceRefs": [
+            "netlify-pricing"
+          ],
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "USD pricing on Netlify's public plans page.",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
+          "billingUnit": "Free $0; Personal $9/month; Pro $20/month; usage credits cover deploys, compute, bandwidth and web requests.",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "300 usage credits/month; hard credit limit; one free member; public-repository contributors are unlimited.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "netlify-pricing"
+              ]
+            },
+            {
+              "name": "Personal",
+              "status": "available",
+              "price": 9,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "1,000 usage credits/month; $5 per additional 500 credits via auto recharge; base member price shown for one member.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "netlify-pricing"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": 20,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Starts at $20/month; 3,000 included credits/month and unlimited members; higher credit tiers available.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "netlify-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Annual customized pricing for organization-wide controls, uptime and support.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "netlify-pricing"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "monthly_usage_credits",
+              "planName": "Free",
+              "value": 300,
+              "unit": "credits",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "netlify-pricing"
+              ]
+            },
+            {
+              "metric": "monthly_usage_credits",
+              "planName": "Personal",
+              "value": 1000,
+              "unit": "credits",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "netlify-pricing"
+              ]
+            },
+            {
+              "metric": "monthly_usage_credits",
+              "planName": "Pro",
+              "value": 3000,
+              "unit": "credits",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "netlify-pricing"
+              ]
+            }
+          ],
+          "regionalPricing": [],
+          "pricingNotes": "Netlify's current credit-based plans: Free $0 with 300 monthly credits and a hard limit; Personal $9/month with 1,000 credits; Pro starts at $20/month with 3,000 credits and unlimited members; Enterprise custom. Add-on credit packs and auto-recharge differ by plan ($5/500 credits on Personal; $10/1,500 credits on Pro). Pro higher credit tiers can be selected. Costs depend on resource consumption; do not treat plan price as unlimited hosting.",
+          "pricingPageUrl": "https://www.netlify.com/pricing/",
+          "checkedAt": "2026-12-14"
+        },
+        "evidence": [
+          {
+            "id": "netlify-pricing",
+            "url": "https://www.netlify.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Free is $0 with 300 monthly credits and a hard limit; Personal is $9/month with 1,000 credits; Pro starts at $20/month with 3,000 credits and unlimited members; Enterprise custom. Credit packs: Personal $5/500 and Pro $10/1,500 credits."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Netlify pricing page; credits meter production deploys, compute, bandwidth and requests."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Credit allowances and membership rules matter. The calculator's example consumption is not a fixed monthly price."
+        }
+      }
+    },
+    {
+      "catalogId": 307,
+      "name": "Upsun",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Upsun",
+          "productName": "Upsun Cloud",
+          "productUrl": "https://upsun.com/pricing/",
+          "officialHomepageUrl": "https://upsun.com",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Managed cloud application platform billed by project, user licenses and provisioned resources rather than fixed bundled tiers.",
+          "primaryJobToBeDone": "Deploy and operate cloud applications with configurable compute, memory, storage, networking and managed services.",
+          "useCases": [
+            "Application hosting",
+            "Preview environments",
+            "Managed services",
+            "Multi-cloud application deployment"
+          ],
+          "customerSegments": [
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Cloud computing",
+            "Platform as a service",
+            "Developer tools"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "usage_based",
+          "freePlan": "no",
+          "freeTrial": "yes",
+          "freeTrialEvidenceRefs": [
+            "upsun-pricing"
+          ],
+          "currency": "EUR",
+          "region": "Public resource prices displayed in EUR; cloud provider and deployment region can affect underlying resource costs.",
+          "startingPrice": 9,
+          "billingInterval": "monthly",
+          "billingUnit": "€9/project/month plus provisioned CPU, memory, disk, backup, egress and user licenses. 15-day trial starts at €0 with monthly credit covering one project fee and one user license.",
+          "status": "current",
+          "plans": [
+            {
+              "name": "15-day free trial",
+              "status": "available",
+              "price": 0,
+              "currency": "EUR",
+              "billingInterval": "unknown",
+              "billingUnit": "15-day trial, no card required; monthly credit covers one project fee and one user license.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "upsun-pricing"
+              ]
+            },
+            {
+              "name": "Pay-as-you-go Cloud",
+              "status": "available",
+              "price": 9,
+              "currency": "EUR",
+              "billingInterval": "monthly",
+              "billingUnit": "€9/project/month plus metered provisioned resources and user licenses; no bundled resource plan.",
+              "priceFormula": "EUR 9 per project/month + allocated CPU, memory, storage, backups, egress, requests and user licenses",
+              "evidenceRefs": [
+                "upsun-pricing"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "project_fee",
+              "planName": "Pay-as-you-go Cloud",
+              "value": 9,
+              "unit": "EUR/project/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "upsun-pricing"
+              ]
+            },
+            {
+              "metric": "shared_cpu_application",
+              "planName": "Pay-as-you-go Cloud",
+              "value": 0.033,
+              "unit": "EUR/hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "upsun-pricing"
+              ]
+            },
+            {
+              "metric": "guaranteed_cpu_application",
+              "planName": "Pay-as-you-go Cloud",
+              "value": 0.1,
+              "unit": "EUR/hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "upsun-pricing"
+              ]
+            },
+            {
+              "metric": "memory",
+              "planName": "Pay-as-you-go Cloud",
+              "value": 0.013,
+              "unit": "EUR/GB/hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "upsun-pricing"
+              ]
+            },
+            {
+              "metric": "disk_storage",
+              "planName": "Pay-as-you-go Cloud",
+              "value": 0.49,
+              "unit": "EUR/GB/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "upsun-pricing"
+              ]
+            },
+            {
+              "metric": "backup_storage",
+              "planName": "Pay-as-you-go Cloud",
+              "value": 0.1,
+              "unit": "EUR/GB/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "upsun-pricing"
+              ]
+            },
+            {
+              "metric": "egress",
+              "planName": "Pay-as-you-go Cloud",
+              "value": 0.03,
+              "unit": "EUR/GB",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "upsun-pricing"
+              ]
+            },
+            {
+              "metric": "user_license",
+              "planName": "Pay-as-you-go Cloud",
+              "value": 10,
+              "unit": "EUR/user/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "upsun-pricing"
+              ]
+            }
+          ],
+          "regionalPricing": [],
+          "pricingNotes": "Upsun Cloud has no fixed bundled plans: €9/project/month project fee plus resource usage. Application shared CPU €0.033/hour, guaranteed CPU €0.100/hour, memory €0.013/GB/hour, disk €0.49/GB/month, backups €0.10/GB/month, egress €0.03/GB after 10 GB included, and user licenses €10/user/month. 15-day free trial, no card, with monthly credit covering first project fee + one user license. Resource prices billed per second; hourly prices are estimates using 732 hours.",
+          "pricingPageUrl": "https://upsun.com/pricing/",
+          "checkedAt": "2026-12-14"
+        },
+        "evidence": [
+          {
+            "id": "upsun-pricing",
+            "url": "https://upsun.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Upsun Cloud uses a €9/project/month fee plus provisioned resources; application shared CPU €0.033/hour, guaranteed CPU €0.100/hour, memory €0.013/GB/hour, disk €0.49/GB/month, backups €0.10/GB/month, egress €0.03/GB after 10 GB included, user license €10/month; 15-day trial with no card and monthly credit for one project fee and one user license."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Upsun states there are no plans or bundles; resource allocation is billed per second."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "This is a resource-based service, not a $9 all-inclusive plan. Resource hourly prices are estimates based on 732 hours."
+        }
+      }
+    },
+    {
+      "catalogId": 308,
+      "name": "PlanetScale",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "PlanetScale",
+          "productName": "PlanetScale",
+          "productUrl": "https://planetscale.com/pricing",
+          "officialHomepageUrl": "https://planetscale.com",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Managed database platform offering Vitess (MySQL-compatible sharded database), Neki (sharded Postgres) and PlanetScale Postgres.",
+          "primaryJobToBeDone": "Run managed relational databases with resource-based pricing and scalable database topology.",
+          "useCases": [
+            "Managed MySQL-compatible databases",
+            "Sharded Postgres",
+            "High-availability Postgres",
+            "Database scaling and operations"
+          ],
+          "customerSegments": [
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Database as a service",
+            "Cloud computing",
+            "Developer tools"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "unknown",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "USD starting prices shown on PlanetScale public pricing; actual resource costs depend on cluster size, topology, storage and usage.",
+          "startingPrice": 5,
+          "billingInterval": "monthly",
+          "billingUnit": "Base plan is resource-based pay-as-you-go. PlanetScale Postgres starts at $5/month; Vitess starts at $39/month.",
+          "status": "current",
+          "plans": [
+            {
+              "name": "PlanetScale Postgres Single Node",
+              "status": "available",
+              "price": 5,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Starting price for development and low-traffic workloads; resource-based price varies with configuration.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "planetscale-pricing"
+              ]
+            },
+            {
+              "name": "PlanetScale Postgres High Availability",
+              "status": "available",
+              "price": 15,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Starting price for one primary and two replicas across three availability zones.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "planetscale-pricing"
+              ]
+            },
+            {
+              "name": "PlanetScale Postgres Metal",
+              "status": "available",
+              "price": 50,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Starting price for high-performance local NVMe storage.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "planetscale-pricing"
+              ]
+            },
+            {
+              "name": "Vitess Base",
+              "status": "available",
+              "price": 39,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Starting price; price depends on cluster size, VTGate configuration and storage.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "planetscale-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom deployment options, support, bring-your-own-cloud and contractual terms.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "planetscale-pricing"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "starting_price",
+              "planName": "PlanetScale Postgres Single Node",
+              "value": 5,
+              "unit": "USD/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "planetscale-pricing"
+              ]
+            },
+            {
+              "metric": "starting_price",
+              "planName": "PlanetScale Postgres High Availability",
+              "value": 15,
+              "unit": "USD/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "planetscale-pricing"
+              ]
+            },
+            {
+              "metric": "starting_price",
+              "planName": "PlanetScale Postgres Metal",
+              "value": 50,
+              "unit": "USD/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "planetscale-pricing"
+              ]
+            },
+            {
+              "metric": "starting_price",
+              "planName": "Vitess Base",
+              "value": 39,
+              "unit": "USD/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "planetscale-pricing"
+              ]
+            }
+          ],
+          "regionalPricing": [],
+          "pricingNotes": "Base plan uses resource-based monthly billing. PlanetScale Postgres Single Node starts at $5/month, High Availability (1 primary + 2 replicas) at $15/month, Metal at $50/month; Vitess starts at $39/month. Neki pricing depends on shard size/count, routers, replicas, storage, backups and network. Additional costs can include backup storage, egress, branch hours, SSO and upgraded support. Enterprise has custom terms.",
+          "pricingPageUrl": "https://planetscale.com/pricing",
+          "checkedAt": "2026-12-14"
+        },
+        "evidence": [
+          {
+            "id": "planetscale-pricing",
+            "url": "https://planetscale.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "PlanetScale Postgres Single Node starts at $5/month, High Availability at $15/month and Metal at $50/month; Vitess starts at $39/month. Base pricing is resource-based and depends on compute, topology, storage, backup storage and network; Enterprise offers custom terms."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official PlanetScale pricing page. Neki does not display a fixed starting price in the captured page."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Starting prices are not guaranteed total costs. Neki has no normalized numeric starting price in the captured official page."
+        }
+      }
+    },
+    {
+      "catalogId": 309,
+      "name": "CockroachDB",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Cockroach Labs",
+          "productName": "CockroachDB / Cockroach Continuum",
+          "productUrl": "https://www.cockroachlabs.com/pricing/",
+          "officialHomepageUrl": "https://www.cockroachlabs.com",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Distributed SQL database platform with usage-based compute and storage pricing across shared and dedicated infrastructure.",
+          "primaryJobToBeDone": "Run resilient distributed SQL workloads across cloud regions with usage-metered compute and storage.",
+          "useCases": [
+            "Distributed SQL database",
+            "Multi-region applications",
+            "Transactional and vector workloads",
+            "Cloud database hosting"
+          ],
+          "customerSegments": [
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Database as a service",
+            "Cloud computing",
+            "Data infrastructure"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "usage_based",
+          "freePlan": "yes",
+          "freePlanEvidenceRefs": [
+            "cockroach-continuum-pricing"
+          ],
+          "freeTrial": "yes",
+          "freeTrialEvidenceRefs": [
+            "cockroach-continuum-pricing"
+          ],
+          "currency": "USD",
+          "region": "New Cockroach Continuum pricing applies to new Cloud organizations created on or after 2026-09-15; listed example rates are AWS us-east-1 and vary by cloud/region.",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
+          "billingUnit": "Standard shared infrastructure from $0.092/vCPU-hour; Mission Critical dedicated infrastructure from $0.162/vCPU-hour. New organizations receive 30-day $400 trial credit.",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Cockroach Continuum Standard",
+              "status": "available",
+              "price": 0.092,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "Shared infrastructure; $0.092 per vCPU-hour example rate in AWS us-east-1; storage, backups, data transfer and add-ons billed separately.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "cockroach-continuum-pricing"
+              ]
+            },
+            {
+              "name": "Cockroach Continuum Mission Critical",
+              "status": "available",
+              "price": 0.162,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "Dedicated infrastructure; $0.162 per vCPU-hour example rate in AWS us-east-1; storage, backups, data transfer and add-ons billed separately.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "cockroach-continuum-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise / committed use",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Annual and committed-use contracts with negotiated credits and volume discounts.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "cockroach-continuum-pricing"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "compute_rate",
+              "planName": "Cockroach Continuum Standard",
+              "value": 0.092,
+              "unit": "USD/vCPU-hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "cockroach-continuum-pricing"
+              ]
+            },
+            {
+              "metric": "compute_rate",
+              "planName": "Cockroach Continuum Mission Critical",
+              "value": 0.162,
+              "unit": "USD/vCPU-hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "cockroach-continuum-pricing"
+              ]
+            },
+            {
+              "metric": "trial_credit",
+              "planName": "Cockroach Continuum Standard",
+              "value": 400,
+              "unit": "USD",
+              "period": "trial",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "cockroach-continuum-pricing"
+              ]
+            },
+            {
+              "metric": "trial_duration",
+              "planName": "Cockroach Continuum Standard",
+              "value": 30,
+              "unit": "days",
+              "period": "trial",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "cockroach-continuum-pricing"
+              ]
+            }
+          ],
+          "regionalPricing": [],
+          "pricingNotes": "For new Cloud organizations created on/after 2026-09-15, Cockroach Continuum Standard uses shared infrastructure at $0.092/vCPU-hour (AWS us-east-1 example); Mission Critical uses dedicated infrastructure at $0.162/vCPU-hour. New organizations receive 30-day trial with $400 credit; no card required for Standard, card required for Mission Critical. Compute, storage, backups, data transfer and add-ons billed by usage and rates vary by cloud/region. Existing Cloud customers may remain on legacy pricing until renewal or opt-in.",
+          "pricingPageUrl": "https://www.cockroachlabs.com/pricing/",
+          "checkedAt": "2026-12-14"
+        },
+        "evidence": [
+          {
+            "id": "cockroach-continuum-pricing",
+            "url": "https://www.cockroachlabs.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Cockroach Continuum Standard is shown at $0.092/vCPU-hour and Mission Critical at $0.162/vCPU-hour for AWS us-east-1 examples; new Cloud organizations receive a 30-day trial with $400 credit; compute, storage, backups, transfer and add-ons are metered; rates vary by region."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "New Continuum pricing applies to new Cloud organizations from 2026-09-15. Existing Cloud organizations may have legacy pricing."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Do not mix Cockroach Continuum pricing for new organizations with legacy CockroachDB Cloud plans. The page's regional calculator examples may differ from other regions."
+        }
+      }
+    },
+    {
+      "catalogId": 310,
+      "name": "Pinecone",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Pinecone",
+          "productName": "Pinecone",
+          "productUrl": "https://www.pinecone.io/pricing/",
+          "officialHomepageUrl": "https://www.pinecone.io",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Managed vector and document database with usage-based storage, read, write and egress billing plus product support tiers.",
+          "primaryJobToBeDone": "Store and retrieve vector and document data for semantic search, recommendations and retrieval-augmented generation.",
+          "useCases": [
+            "Vector search",
+            "Semantic search",
+            "Recommendation systems",
+            "RAG retrieval",
+            "Document search"
+          ],
+          "customerSegments": [
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "AI infrastructure",
+            "Vector databases",
+            "Cloud computing"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "yes",
+          "freePlanEvidenceRefs": [
+            "pinecone-pricing"
+          ],
+          "freeTrial": "yes",
+          "freeTrialEvidenceRefs": [
+            "pinecone-pricing"
+          ],
+          "currency": "USD",
+          "region": "Plan prices in USD; database rates vary by cloud, region and processing location.",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
+          "billingUnit": "Starter free; Builder $20/month; Standard $50 monthly minimum usage; Enterprise $500 monthly minimum usage.",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Starter",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Free tier with monthly read/write/egress allowances and 2 GB storage cap; excess usage is blocked until reset or upgrade.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "pinecone-pricing"
+              ]
+            },
+            {
+              "name": "Builder",
+              "status": "available",
+              "price": 20,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Flat $20/month; increased usage limits, selectable cloud/region, multiple projects/users and monitoring.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "pinecone-pricing"
+              ]
+            },
+            {
+              "name": "Standard",
+              "status": "available",
+              "price": 50,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$50/month minimum usage; usage counts toward minimum, excess billed pay-as-you-go. Three-week trial with $300 credits.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "pinecone-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "available",
+              "price": 500,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$500/month minimum usage; usage counts toward minimum, excess billed pay-as-you-go; annual commitment.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "pinecone-pricing"
+              ]
+            },
+            {
+              "name": "Bring Your Own Cloud",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing for managed Pinecone in the customer's cloud account.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "pinecone-pricing"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "storage",
+              "planName": "Starter",
+              "value": 2,
+              "unit": "GB",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "pinecone-pricing"
+              ]
+            },
+            {
+              "metric": "write_units",
+              "planName": "Starter",
+              "value": 2000000,
+              "unit": "units/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "pinecone-pricing"
+              ]
+            },
+            {
+              "metric": "read_units",
+              "planName": "Starter",
+              "value": 1000000,
+              "unit": "units/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "pinecone-pricing"
+              ]
+            },
+            {
+              "metric": "egress",
+              "planName": "Starter",
+              "value": 1,
+              "unit": "GB/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "pinecone-pricing"
+              ]
+            },
+            {
+              "metric": "standard_minimum",
+              "planName": "Standard",
+              "value": 50,
+              "unit": "USD/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "pinecone-pricing"
+              ]
+            },
+            {
+              "metric": "enterprise_minimum",
+              "planName": "Enterprise",
+              "value": 500,
+              "unit": "USD/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "pinecone-pricing"
+              ]
+            }
+          ],
+          "regionalPricing": [],
+          "pricingNotes": "Starter free; Builder $20/month flat; Standard $50/month minimum usage; Enterprise $500/month minimum usage. On Standard and Enterprise, usage counts toward the minimum, then excess is pay-as-you-go. Standard trial is three weeks with $300 credits. Starter and Builder have monthly read/write/egress allowances and storage caps; over-limit usage is blocked rather than billed until reset or upgrade. Database meters include storage, reads, writes and egress. BYOC is custom priced.",
+          "pricingPageUrl": "https://www.pinecone.io/pricing/",
+          "checkedAt": "2026-12-14"
+        },
+        "evidence": [
+          {
+            "id": "pinecone-pricing",
+            "url": "https://www.pinecone.io/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Starter is free; Builder $20/month; Standard has a $50 monthly minimum; Enterprise has a $500 monthly minimum; Standard trial is three weeks with $300 credits. Starter limits include 2 GB storage, 2M write units/month, 1M read units/month and 1 GB egress/month. Starter/Builder block over-limit use; Standard/Enterprise bill overages pay-as-you-go."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Pinecone pricing page updated November 2026; database billing is metered by storage, reads, writes and egress."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Minimum monthly usage is not a flat platform fee. Starter/Builder overages are blocked; Standard/Enterprise usage beyond minimum is billed pay-as-you-go."
+        }
+      }
+    }
+  ]
+}

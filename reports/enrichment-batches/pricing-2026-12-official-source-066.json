@@ -1,0 +1,1204 @@
+{
+  "batchId": "pricing-2026-12-official-source-066",
+  "createdAt": "2026-12-14",
+  "description": "Official-source pricing enrichment for catalog IDs 375–379: Hugging Face, Modal, Baseten, RunPod and fal.ai. Separates account subscriptions from storage and compute, model API token/output rates, serverless GPU billing, dedicated GPU hourly rates, and reserved/private capacity.",
+  "records": [
+    {
+      "catalogId": 375,
+      "name": "Hugging Face",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Hugging Face",
+          "productName": "Hugging Face Hub & Compute",
+          "productUrl": "https://huggingface.co/pricing",
+          "officialHomepageUrl": "https://huggingface.co",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Machine-learning collaboration and deployment platform with account subscriptions, storage metering, GPU Spaces, dedicated inference endpoints and enterprise Hub controls.",
+          "primaryJobToBeDone": "Host and collaborate on models and datasets, build Spaces, deploy inference endpoints and manage AI infrastructure.",
+          "useCases": [
+            "Model and dataset hosting",
+            "Private repositories",
+            "Spaces and GPU compute",
+            "Inference endpoints",
+            "Team collaboration",
+            "Enterprise Hub governance"
+          ],
+          "customerSegments": [
+            "individual",
+            "freelancer",
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "AI infrastructure",
+            "Developer tools",
+            "Cloud computing"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas",
+            "self_hosted"
+          ],
+          "apiAvailability": "public_api"
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "yes",
+          "freePlanEvidenceRefs": [
+            "hf-pricing"
+          ],
+          "freeTrial": "no",
+          "currency": "USD",
+          "region": "USD monthly account rates and hourly compute rates; storage is billed per TB/month, with public/private repository rates.",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
+          "billingUnit": "Free Hub $0; PRO $9/month; Team $20/month; Enterprise $500/month; storage and compute billed separately.",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Free Hub",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Free public Hub account; public repositories and basic collaboration; no paid account subscription.",
+              "priceFormula": null,
+              "priceOptions": [],
+              "evidenceRefs": [
+                "hf-pricing"
+              ]
+            },
+            {
+              "name": "PRO Account",
+              "status": "available",
+              "price": 9,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$9/month; 10× private storage, 2× public storage, $2 monthly inference credits and 8× ZeroGPU quota.",
+              "priceFormula": null,
+              "priceOptions": [],
+              "evidenceRefs": [
+                "hf-pricing"
+              ]
+            },
+            {
+              "name": "Team",
+              "status": "available",
+              "price": 20,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$20/month; SSO, storage regions, audit logs, resource groups, analytics and organization-wide PRO benefits.",
+              "priceFormula": null,
+              "priceOptions": [],
+              "evidenceRefs": [
+                "hf-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "available",
+              "price": 500,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$500/month; Team benefits plus SCIM, advanced security/access controls, managed billing, compliance and dedicated support.",
+              "priceFormula": null,
+              "priceOptions": [],
+              "evidenceRefs": [
+                "hf-pricing"
+              ]
+            },
+            {
+              "name": "Hub Storage",
+              "status": "available",
+              "price": 12,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Base $12/TB/month for public repositories; private repository storage $18/TB/month. Volume discounts at 50TB, 200TB and 500TB.",
+              "priceFormula": "Public storage $12/TB/month base, $10 at 50TB+, $9 at 200TB+, $8 at 500TB+; private storage $18/$16/$14/$12 per TB/month.",
+              "priceOptions": [],
+              "evidenceRefs": [
+                "hf-pricing"
+              ]
+            },
+            {
+              "name": "Spaces On-demand Compute",
+              "status": "available",
+              "price": 0.03,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "CPU upgrade from $0.03/hour; ZeroGPU and CPU Basic are free; GPU hardware rates vary by model and size.",
+              "priceFormula": "Spaces GPU rates: T4 small $0.40/hour; T4 medium $0.60; L4 $0.80; L40S $1.80; A10G $1.00; A100 $2.50; RTX PRO 6000 $2.75.",
+              "priceOptions": [],
+              "evidenceRefs": [
+                "hf-pricing"
+              ]
+            },
+            {
+              "name": "Inference Endpoints",
+              "status": "available",
+              "price": 0.033,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "Dedicated inference starts at $0.033/hour for CPU; GPU endpoint rates vary by accelerator and size.",
+              "priceFormula": "Dedicated endpoint GPU rates: T4 $0.50/hour, L4 $0.80, L40S $1.80, A100 $2.50, H200 $5.00, RTX PRO 6000 $2.75.",
+              "priceOptions": [],
+              "evidenceRefs": [
+                "hf-pricing"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "monthly_inference_credit",
+              "planName": "PRO Account",
+              "value": 2,
+              "unit": "USD/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "hf-pricing"
+              ]
+            },
+            {
+              "metric": "private_storage_multiplier",
+              "planName": "PRO Account",
+              "value": 10,
+              "unit": "times base",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "hf-pricing"
+              ]
+            },
+            {
+              "metric": "public_storage_multiplier",
+              "planName": "PRO Account",
+              "value": 2,
+              "unit": "times base",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "hf-pricing"
+              ]
+            },
+            {
+              "metric": "storage_public_base",
+              "planName": "Hub Storage",
+              "value": 12,
+              "unit": "USD/TB/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "hf-pricing"
+              ]
+            },
+            {
+              "metric": "storage_private_base",
+              "planName": "Hub Storage",
+              "value": 18,
+              "unit": "USD/TB/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "hf-pricing"
+              ]
+            },
+            {
+              "metric": "endpoint_starting_rate",
+              "planName": "Inference Endpoints",
+              "value": 0.033,
+              "unit": "USD/hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "hf-pricing"
+              ]
+            },
+            {
+              "metric": "gpu_zero",
+              "planName": "Spaces On-demand Compute",
+              "value": 0,
+              "unit": "USD/hour",
+              "period": "hourly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "hf-pricing"
+              ]
+            },
+            {
+              "metric": "gpu_a100",
+              "planName": "Spaces On-demand Compute",
+              "value": 2.5,
+              "unit": "USD/hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "hf-pricing"
+              ]
+            }
+          ],
+          "regionalPricing": [],
+          "pricingNotes": "Hugging Face has several independent bills. Account plans: Free $0; PRO $9/month; Team $20/month; Enterprise $500/month. Hub storage is $12/TB/month public and $18/TB/month private, with volume discounts above 50/200/500 TB. Spaces compute: CPU Basic and ZeroGPU free; CPU Upgrade $0.03/hour; GPU examples T4 $0.40–$0.60/hour, L4 $0.80, L40S $1.80, A100 $2.50, RTX PRO 6000 $2.75. Dedicated Inference Endpoints start at $0.033/hour CPU; GPU examples T4 $0.50, L4 $0.80, L40S $1.80, A100 $2.50, H200 $5.00. Inference Provider token usage is separate and billed by provider/model. Egress/CDN for Hub storage included.",
+          "pricingPageUrl": "https://huggingface.co/pricing",
+          "checkedAt": "2026-12-14"
+        },
+        "evidence": [
+          {
+            "id": "hf-pricing",
+            "url": "https://huggingface.co/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "PRO $9/month, Team $20/month and Enterprise $500/month; Hub storage public $12/TB/month and private $18/TB/month with volume discounts; Spaces GPU hourly rates T4 $0.40, L4 $0.80, L40S $1.80, A100 $2.50, RTX PRO 6000 $2.75; dedicated Inference Endpoints start $0.033/hour."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official pricing page or official developer documentation checked 2026-12-14."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Account subscriptions, Hub storage, Spaces hardware and Inference Endpoints are separate billing surfaces. Do not present PRO or Team subscription as including all compute."
+        }
+      }
+    },
+    {
+      "catalogId": 376,
+      "name": "Modal",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Modal",
+          "productName": "Modal",
+          "productUrl": "https://modal.com/pricing",
+          "officialHomepageUrl": "https://modal.com",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Serverless compute and AI infrastructure platform with Starter, Team and Enterprise workspaces, pay-per-second CPU/GPU/memory and separately billed Model APIs.",
+          "primaryJobToBeDone": "Deploy serverless functions, GPU workloads, model APIs and isolated sandboxes with fine-grained active-resource billing.",
+          "useCases": [
+            "Serverless compute",
+            "GPU inference",
+            "Model APIs",
+            "Sandboxes",
+            "Model training",
+            "Scheduled functions"
+          ],
+          "customerSegments": [
+            "individual",
+            "freelancer",
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "AI infrastructure",
+            "Cloud computing",
+            "Developer tools"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas",
+            "self_hosted"
+          ],
+          "apiAvailability": "public_api"
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "yes",
+          "freePlanEvidenceRefs": [
+            "modal-pricing"
+          ],
+          "freeTrial": "no",
+          "currency": "USD",
+          "region": "USD monthly workspace fees plus compute; GPU, CPU, memory and model API rates billed by actual usage.",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
+          "billingUnit": "Starter $0 + compute with $30 monthly compute credits; Team $250/month + compute with $100 credits; Enterprise custom.",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Starter",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$0 workspace fee plus compute; $30/month free compute credits, up to 3 seats, 250 containers, 10 GPU concurrency and 1 TiB monthly egress.",
+              "priceFormula": null,
+              "priceOptions": [],
+              "evidenceRefs": [
+                "modal-pricing"
+              ]
+            },
+            {
+              "name": "Team",
+              "status": "available",
+              "price": 250,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$250/month workspace fee plus compute; $100/month compute credits, unlimited seats, 10,000 containers, 50 GPU concurrency and 10 TiB monthly egress.",
+              "priceFormula": null,
+              "priceOptions": [],
+              "evidenceRefs": [
+                "modal-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom volume discounts, unlimited seats, higher GPU concurrency, audit logs, HIPAA, private Slack support and embedded ML engineering.",
+              "priceFormula": null,
+              "priceOptions": [],
+              "evidenceRefs": [
+                "modal-pricing"
+              ]
+            },
+            {
+              "name": "Model APIs",
+              "status": "available",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "Token-metered; billed from first request and not covered by workspace compute credits.",
+              "priceFormula": "Model-specific per 1M tokens; examples DeepSeek V4.1 Flash $0.30 input/$1.20 completion; GLM 5.3 $1.40/$4.40; Qwen4 35B A3B $0.06/$0.36.",
+              "priceOptions": [],
+              "evidenceRefs": [
+                "modal-pricing"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "compute_credits",
+              "planName": "Starter",
+              "value": 30,
+              "unit": "USD/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "modal-pricing"
+              ]
+            },
+            {
+              "metric": "compute_credits",
+              "planName": "Team",
+              "value": 100,
+              "unit": "USD/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "modal-pricing"
+              ]
+            },
+            {
+              "metric": "seats",
+              "planName": "Starter",
+              "value": 3,
+              "unit": "seats",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "modal-pricing"
+              ]
+            },
+            {
+              "metric": "containers",
+              "planName": "Starter",
+              "value": 250,
+              "unit": "containers",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "modal-pricing"
+              ]
+            },
+            {
+              "metric": "gpu_concurrency",
+              "planName": "Starter",
+              "value": 10,
+              "unit": "concurrent GPUs",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "modal-pricing"
+              ]
+            },
+            {
+              "metric": "containers",
+              "planName": "Team",
+              "value": 10000,
+              "unit": "containers",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "modal-pricing"
+              ]
+            },
+            {
+              "metric": "gpu_concurrency",
+              "planName": "Team",
+              "value": 50,
+              "unit": "concurrent GPUs",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "modal-pricing"
+              ]
+            },
+            {
+              "metric": "egress",
+              "planName": "Starter",
+              "value": 1,
+              "unit": "TiB/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "modal-pricing"
+              ]
+            }
+          ],
+          "regionalPricing": [],
+          "pricingNotes": "Starter $0 workspace fee plus compute, includes $30/month compute credits, up to 3 seats, 250 containers, 10 GPU concurrency and 1 TiB egress. Team $250/month plus compute, includes $100/month compute credits, unlimited seats, 10,000 containers, 50 GPU concurrency and 10 TiB egress. Enterprise custom. CPU/GPU/memory are metered by second; Model APIs are billed per token from first request and are not covered by compute credits. GPU rates per second: B300 $0.002497, B200 $0.002081, H200 SXM $0.001386, H100 SXM5 $0.001192, A100 80GB $0.000747, L40S $0.000553, A10 $0.000275, L4 $0.000206, T4 $0.000150; CPU $0.0000131/core/sec, memory $0.00000222/GiB/sec. Regional multipliers and non-preemptible execution multipliers may apply.",
+          "pricingPageUrl": "https://modal.com/pricing",
+          "checkedAt": "2026-12-14"
+        },
+        "evidence": [
+          {
+            "id": "modal-pricing",
+            "url": "https://modal.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Starter $0 + compute with $30/month credits, 3 seats, 250 containers, 10 GPU concurrency and 1 TiB egress; Team $250/month + compute with $100 credits and unlimited seats; Enterprise custom. GPU prices per second include H100 $0.001192, A100 $0.000747, L40S $0.000553, T4 $0.000150; Model APIs billed separately per token."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official pricing page or official developer documentation checked 2026-12-14."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Workspace fee, included compute credit and actual compute spend are separate. Model APIs are not covered by compute credits; usage bills from the first request."
+        }
+      }
+    },
+    {
+      "catalogId": 377,
+      "name": "Baseten",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Baseten",
+          "productName": "Baseten",
+          "productUrl": "https://www.baseten.co/pricing/",
+          "officialHomepageUrl": "https://www.baseten.co",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "AI inference, dedicated GPU deployment, model training and sandbox platform with pay-as-you-go usage and custom production capacity agreements.",
+          "primaryJobToBeDone": "Deploy optimized model APIs and dedicated inference, train models and run isolated AI agent sandboxes.",
+          "useCases": [
+            "Model APIs",
+            "Dedicated inference",
+            "Model training",
+            "Agent sandboxes",
+            "GPU compute"
+          ],
+          "customerSegments": [
+            "individual",
+            "freelancer",
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "AI infrastructure",
+            "Cloud computing",
+            "Developer tools"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas",
+            "self_hosted"
+          ],
+          "apiAvailability": "public_api"
+        },
+        "pricing": {
+          "pricingModel": "usage_based",
+          "freePlan": "no",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "USD per 1M tokens, GPU-minute/hour and sandbox CPU/memory; production capacity is custom.",
+          "startingPrice": 0.01,
+          "billingInterval": "usage_based",
+          "billingUnit": "Pay as you go by token, GPU minute, training compute and sandbox resource; production-scale capacity custom.",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Pay as you go",
+              "status": "available",
+              "price": 0.01,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "Use Model APIs, Dedicated Inference, Training and Sandboxes with transparent usage billing; no contract or fixed subscription.",
+              "priceFormula": "Model APIs per 1M tokens; dedicated GPU compute per minute; training GPU rates per minute; sandboxes CPU $0.0655/vCPU-hour and memory $0.0211/GiB-hour.",
+              "priceOptions": [],
+              "evidenceRefs": [
+                "baseten-pricing"
+              ]
+            },
+            {
+              "name": "Production Scale / Reserved Capacity",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Volume discounts, reserved and priority compute, custom regions, capacity planning, SLAs and enterprise support.",
+              "priceFormula": null,
+              "priceOptions": [],
+              "evidenceRefs": [
+                "baseten-pricing"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "dedicated_l4",
+              "planName": "Pay as you go",
+              "value": 0.8484,
+              "unit": "USD/GPU-hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "baseten-pricing"
+              ]
+            },
+            {
+              "metric": "dedicated_a10g",
+              "planName": "Pay as you go",
+              "value": 1.2072,
+              "unit": "USD/GPU-hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "baseten-pricing"
+              ]
+            },
+            {
+              "metric": "dedicated_a100",
+              "planName": "Pay as you go",
+              "value": 4,
+              "unit": "USD/GPU-hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "baseten-pricing"
+              ]
+            },
+            {
+              "metric": "dedicated_h100",
+              "planName": "Pay as you go",
+              "value": 6.5,
+              "unit": "USD/GPU-hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "baseten-pricing"
+              ]
+            },
+            {
+              "metric": "dedicated_b200",
+              "planName": "Pay as you go",
+              "value": 9.98,
+              "unit": "USD/GPU-hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "baseten-pricing"
+              ]
+            },
+            {
+              "metric": "sandbox_cpu",
+              "planName": "Pay as you go",
+              "value": 0.0655,
+              "unit": "USD/vCPU-hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "baseten-pricing"
+              ]
+            },
+            {
+              "metric": "sandbox_memory",
+              "planName": "Pay as you go",
+              "value": 0.0211,
+              "unit": "USD/GiB-hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "baseten-pricing"
+              ]
+            },
+            {
+              "metric": "sandbox_snapshot_storage",
+              "planName": "Pay as you go",
+              "value": 0.2,
+              "unit": "USD/GiB-month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "baseten-pricing"
+              ]
+            }
+          ],
+          "regionalPricing": [],
+          "pricingNotes": "Baseten is usage-based, not a fixed subscription. Model APIs are priced per 1M tokens (examples: joey-1 input $0.01; GLM-5.3-Flash input $0.15/cache $0.03/output $0.50; DeepSeek V4.1 Flash input $0.30/cache $0.007/output $1.20). Dedicated GPU examples: L4 $0.8484/hr, A10G $1.2072, A100 $4.00, H100 $6.50, B200 $9.98. Training GPU rates are separately listed. Sandbox runtime: CPU $0.0655/vCPU-hour; memory $0.0211/GiB-hour; snapshots $0.20/GiB-month; volumes $0.16/GiB-month. Production scale, reserved capacity, custom regions and SLAs require a custom agreement.",
+          "pricingPageUrl": "https://www.baseten.co/pricing/",
+          "checkedAt": "2026-12-14"
+        },
+        "evidence": [
+          {
+            "id": "baseten-pricing",
+            "url": "https://www.baseten.co/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Pay-as-you-go Model APIs, Dedicated Inference, Training and Sandboxes; dedicated GPU examples L4 $0.8484/hr, A100 $4/hr, H100 $6.50/hr, B200 $9.98/hr; sandbox CPU $0.0655/vCPU-hour, memory $0.0211/GiB-hour; production capacity custom."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official pricing page or official developer documentation checked 2026-12-14."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Do not compare Baseten's usage rates to a monthly SaaS subscription. Model APIs, dedicated GPU, training and sandbox runtime are separate metering categories."
+        }
+      }
+    },
+    {
+      "catalogId": 378,
+      "name": "RunPod",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "RunPod",
+          "productName": "RunPod Cloud",
+          "productUrl": "https://www.runpod.io/pricing",
+          "officialHomepageUrl": "https://www.runpod.io",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "GPU cloud platform with Secure Cloud Pods, Serverless inference, multi-GPU clusters, storage and reserved cluster options.",
+          "primaryJobToBeDone": "Provision GPU compute for model training, inference, development and multi-GPU workloads.",
+          "useCases": [
+            "GPU cloud instances",
+            "Serverless inference",
+            "GPU clusters",
+            "Reserved capacity",
+            "Persistent storage",
+            "Model deployment"
+          ],
+          "customerSegments": [
+            "individual",
+            "freelancer",
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "AI infrastructure",
+            "Cloud computing",
+            "Developer tools"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas",
+            "self_hosted"
+          ],
+          "apiAvailability": "public_api"
+        },
+        "pricing": {
+          "pricingModel": "usage_based",
+          "freePlan": "no",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "USD hourly and per-second rates; Secure Cloud, Community Cloud, Serverless and Cluster pricing differ by GPU, availability and security tier.",
+          "startingPrice": 0.27,
+          "billingInterval": "usage_based",
+          "billingUnit": "GPU Pods from $0.27/hour; Serverless from $0.58/hour; clusters from $2.63/GPU-hour; storage billed separately.",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Secure Cloud GPU Pods",
+              "status": "available",
+              "price": 0.27,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "On-demand GPU instances billed by second; entry A5000 example $0.27/hour; H100 PCIe $2.89/hour, H100 SXM $4.39/hour, B200 $8.99/hour.",
+              "priceFormula": "GPU rates vary by model: A5000 $0.27/hr; L40 $0.82; L40S $1.09; A100 PCIe $2.09; H100 PCIe $2.89; H100 SXM $4.39; B200 $8.99.",
+              "priceOptions": [],
+              "evidenceRefs": [
+                "runpod-pricing"
+              ]
+            },
+            {
+              "name": "Serverless Inference",
+              "status": "available",
+              "price": 0.58,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "Serverless workers billed per second; entry A4000/A4500/RTX 4000/RTX 2000 group $0.58/hour; H100 $5.89, H200 $6.99, B200 $12.19 and B300 $13.99/hour.",
+              "priceFormula": "Serverless GPU rates vary by GPU: RTX A4000/A4500/RTX 4000/RTX 2000 $0.58/hr; A6000/A40 $1.22; L40/L40S/RTX6000 Ada $1.89; A100 $2.99; H100 $5.89; H200 $6.99; B200 $12.19; B300 $13.99.",
+              "priceOptions": [],
+              "evidenceRefs": [
+                "runpod-pricing"
+              ]
+            },
+            {
+              "name": "GPU Clusters",
+              "status": "available",
+              "price": 2.63,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "Multi-GPU clusters with no commitment; H100 SXM $5.27/GPU-hour, H200 SXM $6.35, A100 SXM $2.63, B200 $10.79 and B300 $11.15.",
+              "priceFormula": "Cluster GPU-hour rates depend on hardware; examples H100 SXM $5.27, H200 SXM $6.35, A100 SXM $2.63, B200 $10.79, B300 $11.15.",
+              "priceOptions": [],
+              "evidenceRefs": [
+                "runpod-pricing"
+              ]
+            },
+            {
+              "name": "Reserved Clusters",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Guaranteed availability, custom configurations, SLA-backed uptime and discounted enterprise rates for large-scale deployments.",
+              "priceFormula": null,
+              "priceOptions": [],
+              "evidenceRefs": [
+                "runpod-pricing"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "secure_cloud_a5000",
+              "planName": "Secure Cloud GPU Pods",
+              "value": 0.27,
+              "unit": "USD/GPU-hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "runpod-pricing"
+              ]
+            },
+            {
+              "metric": "secure_cloud_h100_pcie",
+              "planName": "Secure Cloud GPU Pods",
+              "value": 2.89,
+              "unit": "USD/GPU-hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "runpod-pricing"
+              ]
+            },
+            {
+              "metric": "secure_cloud_b200",
+              "planName": "Secure Cloud GPU Pods",
+              "value": 8.99,
+              "unit": "USD/GPU-hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "runpod-pricing"
+              ]
+            },
+            {
+              "metric": "serverless_h100",
+              "planName": "Serverless Inference",
+              "value": 5.89,
+              "unit": "USD/GPU-hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "runpod-pricing"
+              ]
+            },
+            {
+              "metric": "serverless_h200",
+              "planName": "Serverless Inference",
+              "value": 6.99,
+              "unit": "USD/GPU-hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "runpod-pricing"
+              ]
+            },
+            {
+              "metric": "serverless_b200",
+              "planName": "Serverless Inference",
+              "value": 12.19,
+              "unit": "USD/GPU-hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "runpod-pricing"
+              ]
+            },
+            {
+              "metric": "cluster_h100",
+              "planName": "GPU Clusters",
+              "value": 5.27,
+              "unit": "USD/GPU-hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "runpod-pricing"
+              ]
+            },
+            {
+              "metric": "storage_network_standard",
+              "planName": "All plans",
+              "value": 0.07,
+              "unit": "USD/GB-month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "runpod-pricing"
+              ]
+            }
+          ],
+          "regionalPricing": [],
+          "pricingNotes": "RunPod has no monthly subscription: Secure Cloud Pods, Serverless, Clusters and storage are metered by time/usage. Secure Cloud examples: A5000 $0.27/hr, L40 $0.82, L40S $1.09, A100 PCIe $2.09, H100 PCIe $2.89, H100 SXM $4.39, B200 $8.99. Serverless examples: A4000/A4500/RTX 4000/RTX 2000 $0.58/hr; L40/L40S/RTX6000 Ada $1.89; A100 $2.99; H100 $5.89; H200 $6.99; B200 $12.19; B300 $13.99. Clusters: A100 SXM $2.63/GPU-hour; H100 SXM $5.27; H200 SXM $6.35; B200 $10.79; B300 $11.15. Storage: container disk $0.10/GB/month; volume disk running $0.10, idle $0.20; network standard $0.07/GB under 1TB and $0.05 above 1TB; high-performance $0.14. Reserved clusters are custom.",
+          "pricingPageUrl": "https://www.runpod.io/pricing",
+          "checkedAt": "2026-12-14"
+        },
+        "evidence": [
+          {
+            "id": "runpod-pricing",
+            "url": "https://www.runpod.io/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Secure Cloud GPU examples A5000 $0.27/hr, H100 PCIe $2.89, H100 SXM $4.39, B200 $8.99; Serverless H100 $5.89, H200 $6.99, B200 $12.19, B300 $13.99; clusters H100 $5.27, H200 $6.35, A100 $2.63; storage rates published separately."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official pricing page or official developer documentation checked 2026-12-14."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Rates are hourly/per-second usage and depend on Secure Cloud vs Serverless vs Cluster. Hardware availability and price can change; storage and idle volume charges are separate."
+        }
+      }
+    },
+    {
+      "catalogId": 379,
+      "name": "fal.ai",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "fal",
+          "productName": "fal.ai",
+          "productUrl": "https://fal.ai/pricing",
+          "officialHomepageUrl": "https://fal.ai",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Generative media infrastructure platform with serverless image/video/audio model APIs, custom GPU deployments and output-unit billing.",
+          "primaryJobToBeDone": "Run generative image, video, audio and 3D models through serverless APIs or deploy custom GPU applications.",
+          "useCases": [
+            "Image generation APIs",
+            "Video generation APIs",
+            "Audio generation",
+            "Custom GPU deployments",
+            "Model training and fine-tuning"
+          ],
+          "customerSegments": [
+            "individual",
+            "freelancer",
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "AI infrastructure",
+            "Generative media",
+            "Cloud computing"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas",
+            "self_hosted"
+          ],
+          "apiAvailability": "public_api"
+        },
+        "pricing": {
+          "pricingModel": "usage_based",
+          "freePlan": "no",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "USD per output unit or GPU-hour; API rates vary by model, resolution, duration and output type. Custom deployment GPU list prices and discounted rates differ.",
+          "startingPrice": 0.015,
+          "billingInterval": "usage_based",
+          "billingUnit": "Model APIs are billed per output; video models from $0.015/second; custom GPU deployments from $1.99/hour.",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Serverless Model APIs",
+              "status": "available",
+              "price": 0.015,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "Output-priced image/video/audio generation; examples H3 Max Turbo video $0.015/output second, H3 Max $0.03–$0.05/second, Kling Video $0.07–$0.14/second, images from $0.08 each.",
+              "priceFormula": "Model-specific output prices; H3 Max Turbo video $0.015/sec, H3 Max $0.03–$0.05/sec, Kling v2.5 $0.07/sec, Kling v3 Pro $0.14/sec, Nano Banana 2 image $0.08/image.",
+              "priceOptions": [],
+              "evidenceRefs": [
+                "fal-pricing"
+              ]
+            },
+            {
+              "name": "Custom GPU Deployment",
+              "status": "available",
+              "price": 1.99,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "Dedicated app deployment on fal GPU fleet; RTX PRO 6000 as low as $1.99/hour, H100 as low as $2.49/hour; list rates vary by GPU.",
+              "priceFormula": "GPU list/discounted rates: RTX PRO 6000 $4.00/$1.99 per hour; H100 $4.50/$2.49; H200 $6.00/$2.99; B200 $7.99/$5.49; B300 $12.99/$5.99.",
+              "priceOptions": [],
+              "evidenceRefs": [
+                "fal-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise / Custom Capacity",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom throughput, dedicated capacity, private deployment, security and commercial support.",
+              "priceFormula": null,
+              "priceOptions": [],
+              "evidenceRefs": [
+                "fal-pricing"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "video_output_h3_turbo",
+              "planName": "Serverless Model APIs",
+              "value": 0.015,
+              "unit": "USD/output second",
+              "period": "usage_based",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "fal-pricing"
+              ]
+            },
+            {
+              "metric": "video_output_h3_max",
+              "planName": "Serverless Model APIs",
+              "value": 0.05,
+              "unit": "USD/output second",
+              "period": "usage_based",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "fal-pricing"
+              ]
+            },
+            {
+              "metric": "video_output_kling_v3_pro",
+              "planName": "Serverless Model APIs",
+              "value": 0.14,
+              "unit": "USD/output second",
+              "period": "usage_based",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "fal-pricing"
+              ]
+            },
+            {
+              "metric": "image_output_nano_banana_2",
+              "planName": "Serverless Model APIs",
+              "value": 0.08,
+              "unit": "USD/image",
+              "period": "usage_based",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "fal-pricing"
+              ]
+            },
+            {
+              "metric": "gpu_h100_deployment",
+              "planName": "Custom GPU Deployment",
+              "value": 2.49,
+              "unit": "USD/GPU-hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "fal-pricing"
+              ]
+            },
+            {
+              "metric": "gpu_b200_deployment",
+              "planName": "Custom GPU Deployment",
+              "value": 5.49,
+              "unit": "USD/GPU-hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "fal-pricing"
+              ]
+            },
+            {
+              "metric": "gpu_b300_deployment",
+              "planName": "Custom GPU Deployment",
+              "value": 5.99,
+              "unit": "USD/GPU-hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "fal-pricing"
+              ]
+            }
+          ],
+          "regionalPricing": [],
+          "pricingNotes": "fal.ai has no fixed monthly subscription in the captured pricing page. Serverless APIs are billed by output unit: H3 Max Turbo video $0.015/output second, H3 Max $0.03–$0.05/second, Kling v2.5 $0.07/second, Kling v3 Pro $0.14/second, Nano Banana 2 image $0.08/image. Custom GPU deployments: RTX PRO 6000 list $4.00/hr, as low as $1.99; H100 list $4.50/as low as $2.49; H200 $6.00/$2.99; B200 $7.99/$5.49; B300 $12.99/$5.99. Discounted rates depend on capacity and configuration. Enterprise/private capacity custom.",
+          "pricingPageUrl": "https://fal.ai/pricing",
+          "checkedAt": "2026-12-14"
+        },
+        "evidence": [
+          {
+            "id": "fal-pricing",
+            "url": "https://fal.ai/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Serverless video output rates: H3 Max Turbo $0.015/sec, H3 Max $0.03–$0.05/sec, Kling v2.5 $0.07/sec, Kling v3 Pro $0.14/sec; Nano Banana 2 image $0.08. Custom GPU deployment list/low rates: RTX PRO 6000 $4/$1.99 per hour, H100 $4.50/$2.49, H200 $6/$2.99, B200 $7.99/$5.49, B300 $12.99/$5.99."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official pricing page or official developer documentation checked 2026-12-14."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "fal.ai model API rates are output-based, not token-based for every model. GPU deployment discounts are not guaranteed list prices; separate list and as-low-as rates."
+        }
+      }
+    }
+  ]
+}

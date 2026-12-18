@@ -19,17 +19,40 @@ const batches = batchFiles.map(name => ({
   data: JSON.parse(fs.readFileSync(path.join(batchDir, name), "utf8"))
 }));
 
-test("all 195 enrichment profiles conform to the complete additive profile schema", () => {
+test("all 1079 enrichment profiles conform to the complete additive profile schema", () => {
+  assert.ok(batchFiles.includes("pricing-2026-12-official-source-1006-1015-001.json"));
+  assert.ok(batchFiles.includes("pricing-2026-12-official-source-1016-1025-001.json"));
+  assert.ok(batchFiles.includes("pricing-2026-12-official-source-1096-1105-001.json"));
+  assert.ok(batchFiles.includes("pricing-2026-12-official-source-1046-1055-001.json") && batchFiles.includes("pricing-2026-12-official-source-1056-1065-001.json") && batchFiles.includes("pricing-2026-12-official-source-1066-1075-001.json") && batchFiles.includes("pricing-2026-12-official-source-1076-1085-001.json"));
+  const latestBatch = batches.find(batch => batch.file === "pricing-2026-12-official-source-1016-1025-001.json");
+  assert.equal(latestBatch.data.records.length, 10);
   const report = auditEnrichmentBatches({ catalog, batches, schema });
-  assert.equal(report.profileCount, 195);
+  assert.equal(report.profileCount, 1079);
   assert.equal(report.schemaErrors.length, 0, JSON.stringify(report.schemaErrors.slice(0, 12), null, 2));
+});
+
+test("unknown free-plan status may have no evidence refs, while a confirmed status requires evidence", () => {
+  const pricingSchema = schema.properties.profile.properties.pricing;
+  const unknown = validateAgainstSchema({
+    pricingModel: "subscription",
+    freePlan: "unknown",
+    freePlanEvidenceRefs: []
+  }, pricingSchema, schema, "$.profile.pricing");
+  assert.deepEqual(unknown, []);
+
+  const confirmed = validateAgainstSchema({
+    pricingModel: "subscription",
+    freePlan: "yes",
+    freePlanEvidenceRefs: []
+  }, pricingSchema, schema, "$.profile.pricing");
+  assert.ok(confirmed.some(item => item.includes("freePlanEvidenceRefs") && item.includes("at least 1")));
 });
 
 test("every profile maps to one existing catalog ID and no ID is enriched twice", () => {
   const report = auditEnrichmentBatches({ catalog, batches, schema });
   assert.equal(report.missingCatalogIds.length, 0);
   assert.equal(report.duplicateCatalogIds.length, 0);
-  assert.equal(report.matchedCatalogIds, 195);
+  assert.equal(report.matchedCatalogIds, 1079);
 });
 
 test("every evidence reference resolves to evidence inside the same profile", () => {
@@ -70,22 +93,22 @@ test("validator accounts for the full 1,250-product catalog, not only enriched s
   const report = auditEnrichmentBatches({ catalog, batches, schema });
   assert.equal(report.catalogCount, 1250);
   assert.equal(report.uniqueCatalogCount, 1250);
-  assert.equal(report.profileCount, 195);
-  assert.equal(report.coveredCatalogIds, 195);
-  assert.equal(report.missingProfileCatalogIds.length, 1055);
-  assert.equal(report.coveragePercent, 15.6);
+  assert.equal(report.profileCount, 1079);
+  assert.equal(report.coveredCatalogIds, 1079);
+  assert.equal(report.missingProfileCatalogIds.length, 171);
+  assert.equal(report.coveragePercent, 86.32);
   assert.ok(report.missingProfileCatalogIds.includes("1250"));
 });
 
 test("strict completeness mode is explicit and separate from incremental batch validation", () => {
   const report = auditEnrichmentBatches({ catalog, batches, schema });
   assert.equal(report.isCatalogComplete, false);
-  assert.equal(report.missingProfileCatalogIds.length, 1055);
+  assert.equal(report.missingProfileCatalogIds.length, 171);
 });
 
 test("validation is read-only and does not promote in-progress profiles", () => {
   const before = JSON.stringify(batches);
   const report = auditEnrichmentBatches({ catalog, batches, schema });
   assert.equal(JSON.stringify(batches), before);
-  assert.equal(report.reviewStates.in_progress, 195);
+  assert.equal(report.reviewStates.in_progress, 1076);
 });
