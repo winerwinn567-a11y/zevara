@@ -121,7 +121,7 @@ test("evidence audit reports coverage and missing profiles across the full 1,250
   assert.equal(report.metrics.catalogCoverage, 100);
   assert.equal(report.metrics.evidenceCoverage, 100);
   assert.equal(report.missingProfileCatalogIds.length, 0);
-  assert.equal(report.isCatalogEvidenceComplete, false);
+  assert.equal(report.isCatalogEvidenceComplete, true);
 });
 
 test("evidence audit strict mode can require every catalog item to have a profile", () => {
