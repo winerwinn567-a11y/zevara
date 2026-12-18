@@ -30,6 +30,23 @@ test("all 1070 enrichment profiles conform to the complete additive profile sche
   assert.equal(report.schemaErrors.length, 0, JSON.stringify(report.schemaErrors.slice(0, 12), null, 2));
 });
 
+test("unknown free-plan status may have no evidence refs, while a confirmed status requires evidence", () => {
+  const pricingSchema = schema.properties.profile.properties.pricing;
+  const unknown = validateAgainstSchema({
+    pricingModel: "subscription",
+    freePlan: "unknown",
+    freePlanEvidenceRefs: []
+  }, pricingSchema, schema, "$.profile.pricing");
+  assert.deepEqual(unknown, []);
+
+  const confirmed = validateAgainstSchema({
+    pricingModel: "subscription",
+    freePlan: "yes",
+    freePlanEvidenceRefs: []
+  }, pricingSchema, schema, "$.profile.pricing");
+  assert.ok(confirmed.some(item => item.includes("freePlanEvidenceRefs") && item.includes("at least 1")));
+});
+
 test("every profile maps to one existing catalog ID and no ID is enriched twice", () => {
   const report = auditEnrichmentBatches({ catalog, batches, schema });
   assert.equal(report.missingCatalogIds.length, 0);
