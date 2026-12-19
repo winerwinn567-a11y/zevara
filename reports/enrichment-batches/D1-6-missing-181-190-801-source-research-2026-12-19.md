@@ -59,3 +59,17 @@ All records remain drafts with `reviewState=in_progress`; this update does not c
   Sources: https://www.nice.com/pricing ; https://www.nice.com/information-for-ai-assistants
 
 All profiles remain `in_progress`; no independent-review completion is implied. No Main or Production changes.
+
+
+## Direct official-source refresh — 2026-12-20 (IDs 181–183)
+
+- **NiCE CXone (ID 181):** Live official pricing page currently displays Omnichannel USD 110, Essential USD 135, Core USD 169, Complete USD 209 and Ultimate USD 249 per agent/month, with USD 0.25/session on Ultimate. The official NiCE AI-assistant information page explicitly says CXone is not sold at a fixed public list price and actual pricing is usage-based/tiered. Keep these displayed amounts as reference figures only, not contract quotes. Free access, trial terms and GBP/CAD/AUD prices remain unknown.
+- **LiveAgent (ID 182):** Current official pricing page confirms Starter USD 15 annual-billing equivalent / USD 19 monthly, Team USD 29 / USD 35, Business USD 49 / USD 59 per agent/month. Starter supports up to 15 human agents, Team up to 30, Business any team size; Enterprise is USD 3,199/month equivalent on annual billing or USD 3,999 monthly, includes 80 agents, and additional agents cost USD 39 or USD 49 per month respectively. Trial is 30 days without a card. The page also exposes per-plan AI-agent and department limits; these are not yet fully structured in this profile.
+- **Front (ID 183):** Current official pricing page confirms annual-billed prices: Starter USD 25/seat/month (up to 10 seats), Professional USD 65 (up to 50 seats), Enterprise USD 105. The official Help Center article (edited 2026-12-14) confirms a 14-day Professional trial without a credit card; 15 teammates, 5 workspaces, 30 channels, 5,000 messages; 10-recipient per-message limit; and locked Sequences, guest invitations, auto-reply and forwarding rules. Four numerical trial limits are now represented in structured limit records. Enterprise trial requires contacting Front. No GBP/CAD/AUD price is inferred.
+
+Official sources rechecked:
+- NiCE: https://www.nice.com/pricing ; https://www.nice.com/information-for-ai-assistants
+- LiveAgent: https://www.liveagent.com/pricing/ ; https://support.liveagent.com/369705-LiveAgent-pricing-page
+- Front: https://front.com/pricing ; https://help.front.com/en/articles/2178
+
+These updates refresh the evidence timestamps and structure Front's numerical trial limits. All profiles remain `in_progress`; independent review and full profile enrichment remain outstanding. No Main or Production changes.
