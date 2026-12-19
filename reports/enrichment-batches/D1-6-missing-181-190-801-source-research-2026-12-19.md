@@ -31,3 +31,13 @@ Status: official-source facts captured in draft records; all profiles remain in_
 2. Recheck Front, HubSpot, Zoho and NiCE billing/seat and regional conditions.
 3. Confirm whether Jira Service Collection price is suitable for comparison with standalone Jira Service Management.
 4. Run the live official-source audit and build the per-tool evidence review queue when CI conditions/secrets permit.
+
+
+## Follow-up regional and entitlement audit — 2026-12-20
+
+- **HubSpot Service Hub (ID 187):** Rechecked the official currency-specific pages. UK GBP amounts are supported: Starter GBP 7 annual-commitment / GBP 18 monthly; Professional GBP 77 annual-commitment / GBP 85 monthly; Enterprise GBP 135 per seat/month. Australia AUD amounts are supported: Starter AUD 11 / AUD 31; Professional AUD 140 / AUD 155; Enterprise AUD 240 per seat/month. The attempted Canada currency selection returned a page displaying USD, not CAD; all five previously recorded CAD plan rows were removed and CAD values are now unverified. The USD page also shows Professional and Enterprise one-time onboarding charges (USD 1,500 and USD 3,500 respectively); onboarding fees should be displayed separately from recurring plan prices. The 14-day Customer Agent access is a separate offer, not a Service Hub subscription trial.
+  Sources: https://www.hubspot.com/pricing/service?currencyCode=GBP ; https://www.hubspot.com/pricing/service?currencyCode=AUD ; https://www.hubspot.com/pricing/service?currencyCode=CAD ; https://www.hubspot.com/pricing/service/
+- **Zoho Desk (ID 186):** Official pricing page/FAQ rechecked. USD view: Free for 3 users; Express USD 7/user/month annual or USD 9 monthly (maximum 5 users); Standard USD 14, Professional USD 23 and Enterprise USD 40 per user/month annual. A 15-day full-featured trial is available for any plan without a credit card; after trial, account downgrades to Free unless a paid plan is purchased. User caps are recorded where official details are explicit. The currency selector lists GBP, CAD and AUD, but this pass did not capture the localized amounts; no localized price is inferred.
+  Sources: https://www.zoho.com/desk/pricing.html ; https://www.zoho.com/desk/express/ ; https://www.zoho.com/desk/pricing-comparison.html
+
+The HubSpot Canada correction reduces the batch plan count by five; pricing audit expectations must be recalculated from the full catalog rather than assuming prior totals. Profiles remain `in_progress`; no Main or Production changes.
