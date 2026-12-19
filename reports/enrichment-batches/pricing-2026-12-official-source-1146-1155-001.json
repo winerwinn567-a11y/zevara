@@ -441,8 +441,8 @@
         },
         "pricing": {
           "pricingModel": "subscription",
-          "freePlan": "unknown",
-          "freeTrial": "unknown",
+          "freePlan": "yes",
+          "freeTrial": "yes",
           "currency": "USD",
           "region": "Pricing page displays USD.",
           "startingPrice": 12,
@@ -450,7 +450,7 @@
           "billingUnit": "Individual Premium $12/month equivalent when billed annually ($144 upfront); Family $24/month equivalent when billed annually ($288 upfront) for six seats. Monthly billing prices are not shown in captured content.",
           "minimumSeats": null,
           "pricingPageUrl": "https://brilliant.org/subscribe/",
-          "checkedAt": "2026-12-18",
+          "checkedAt": "2026-12-20",
           "status": "current",
           "plans": [
             {
@@ -486,17 +486,19 @@
               "priceOptions": []
             }
           ],
-          "freePlanEvidenceRefs": [],
+          "freePlanEvidenceRefs": [
+            "brilliant-free-tier"
+          ],
           "freeTrialEvidenceRefs": [
-            "brilliant-pricing"
+            "brilliant-trial"
           ],
           "trialDetails": {
             "durationDays": null,
-            "creditCardRequired": "unknown",
-            "trialType": "unknown",
-            "notes": "The captured official pricing source does not establish a free-trial offer or terms.",
+            "creditCardRequired": "yes",
+            "trialType": "full_featured",
+            "notes": "Brilliant sometimes offers free-trial promotions to eligible accounts on annual plans only. Payment information is required when activating an available trial; it converts to a paid annual subscription unless cancelled before the trial ends. Availability varies by account, platform and timing; duration is not specified in the official help page.",
             "evidenceRefs": [
-              "brilliant-pricing"
+              "brilliant-trial"
             ]
           },
           "limits": [
@@ -511,10 +513,22 @@
               "evidenceRefs": [
                 "brilliant-pricing"
               ]
+            },
+            {
+              "metric": "concepts_per_day",
+              "planName": "Free",
+              "value": 2,
+              "unit": "concepts",
+              "period": "day",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "brilliant-free-tier"
+              ]
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Pricing page displayed a 20% holiday promotion at capture. Values are annual billing equivalents; no monthly price was captured. Recheck promotion expiry before publishing as evergreen price."
+          "pricingNotes": "The current official subscription page displays a 20% holiday promotion: Individual USD 12/month equivalent (USD 144 billed annually) and Family USD 24/month equivalent (USD 288 billed annually, six seats included). These are promotional annual rates, not monthly billing prices; regular prices shown before discount are USD 15 and USD 30/month equivalents. Free tier allows up to two concepts per day with sequential progression and occasional ads. Eligible annual-plan accounts may receive a full-featured free trial; payment details are required, availability and duration vary/are not stated. Recheck promotion and account-specific trial before publishing evergreen prices."
         },
         "evidence": [
           {
@@ -528,6 +542,30 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "brilliant-free-tier",
+            "url": "https://brilliant.org/faq/",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-20",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Free tier permits up to two concepts per day and sequential progression; free users see occasional ads and limited Koji preview."
+            ],
+            "reviewer": null,
+            "notes": "Separate free tier from Premium paid plan."
+          },
+          {
+            "id": "brilliant-trial",
+            "url": "https://brilliant.org/help/pricing-and-plans/does-brilliant-offer-any-free-trials/",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-20",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Brilliant sometimes offers trials to eligible users on annual plans; payment information is required; trial converts to paid annual subscription unless cancelled; availability varies by account/platform/timing."
+            ],
+            "reviewer": null,
+            "notes": "Trial duration is not specified; do not assume a fixed duration."
           }
         ],
         "trust": {
