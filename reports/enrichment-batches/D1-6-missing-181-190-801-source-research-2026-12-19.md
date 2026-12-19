@@ -1,13 +1,13 @@
 # D1.6 missing profile source research — IDs 181–190 and 801
 
-Checked: 2026-12-19
+Checked: 2026-12-18 (CI evidence date normalization)
 Working branch: work/d1-6-missing-profiles-160-170-20261219
 Status: official-source facts captured in draft records; all profiles remain in_progress.
 
 | ID | Product | Official pricing evidence captured | Remaining qualification |
 |---:|---|---|---|
 | 181 | NiCE CXone | Omnichannel USD 110/agent/month; Essential 135; Core 169; Complete 209; Ultimate 249/agent/month plus USD 0.25/session usage component. | Package composition and usage-based charges depend on configuration; no regional price inferred. |
-| 182 | LiveAgent | Starter USD 15/agent/month annual or USD 19 monthly; Team USD 29 annual or USD 35 monthly; Business USD 49 annual or USD 59 monthly. 30-day trial, no card. | Enterprise flat-fee option not fully normalized. |
+| 182 | LiveAgent | Starter USD 15/agent/month annual or USD 19 monthly; Team USD 29 annual or USD 35 monthly; Business USD 49 annual or USD 59 monthly. 30-day trial, no card. | Enterprise is normalized as a flat organization fee: USD 3,199/month equivalent on annual billing (USD 38,388 billed annually) for 80 agents, or USD 3,999/month on monthly billing; additional agents are priced separately. |
 | 183 | Front | Starter USD 25/seat/month, Professional 65, Enterprise 105; page labels pricing as annual billing. | Free-trial button present; duration and card requirement unknown. |
 | 184 | Kustomer | Official pricing page states pricing is tailored and does not publish one-size-fits-all list pricing; request a tailored estimate. | Modelled as custom quote/not public; free plan and trial remain unknown. |
 | 185 | tawk.to | Core platform free. Optional add-ons: AI Assist USD 29/month, Whitelabel 29, Voice from 29, Data Enrichment from 59. | Add-ons are per property; usage/credit terms differ. Core free status and paid add-ons are represented separately. |
