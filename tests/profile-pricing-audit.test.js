@@ -184,7 +184,7 @@ test("audits all 1250 catalog profiles without mutating any batch", () => {
     file, data: JSON.parse(fs.readFileSync(pathLib.join(dir, file), "utf8"))
   }));
   const before = JSON.stringify(batches);
-  const report = auditProfilePricing({ batches, today: "2026-12-18" });
+  const report = auditProfilePricing({ batches, today: "2026-12-19" });
   assert.equal(report.metrics.profileCount, 1250);
   assert.equal(report.metrics.planCount, 4080);
   assert.equal(report.metrics.availablePlans, 3030);
@@ -228,7 +228,7 @@ test("CLI audits the real pricing batches and emits machine-readable JSON", () =
   const root = pathLib.join(__dirname, "..");
   const result = spawnSync(process.execPath, [
     pathLib.join(root, "scripts/audit-profile-pricing.js"),
-    "--today=2026-12-18"
+    "--today=2026-12-19"
   ], { encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr || result.stdout);
   const report = JSON.parse(result.stdout);
