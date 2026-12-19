@@ -33,3 +33,19 @@ ID 164 is intentionally excluded because it was not in the missing-profile audit
 2. Confirm Riverside's non-staging pricing and Vimeo's new plan mapping.
 3. Review regional pricing and usage limits for all ten profiles.
 4. Promote only after independent review and passing D1.6 evidence audit.
+
+## Follow-up correction — Vimeo 2026 plan transition (2026-12-19)
+
+The earlier Starter / Standard / Advanced USD 12 / 25 / 75 entries are legacy plan-family evidence and must not be treated as the current general plan structure. Vimeo's official 2026 transition article states that the new plans are:
+
+| Plan | Annual-billing monthly equivalent | Monthly billing | Audience |
+|---|---:|---:|---|
+| Free | USD 0 | USD 0 | Individual |
+| Creator | USD 9 | USD 16 | Individual |
+| Core | USD 24.50 | USD 40 | Individual |
+| Professional | USD 71 | USD 120 | Individual |
+| Studio | USD 400 | Not offered | Business; annual only |
+
+The new Free plan includes unlimited public storage and bandwidth, with 3 GB managed storage and 1 TB/month managed bandwidth. Creator includes 50 GB managed storage; Core 500 GB; Professional 7 TB; Studio 10 TB managed storage and 36 TB/year managed bandwidth. Business-use accounts are not eligible for the individual plan family and are transitioned to Studio. Source: https://help.vimeo.com/hc/en-us/articles/52596250640785-About-changes-to-Vimeo-plans-in-2026
+
+The JSON profile now uses the 2026 plan family and removes legacy Starter / Standard / Advanced from its current plan list. Regional prices and trial terms remain unknown. Profile remains `in_progress`; this is source correction, not independent verification.
