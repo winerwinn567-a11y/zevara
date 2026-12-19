@@ -87,3 +87,17 @@ Official sources rechecked:
 - Zoho Desk: https://www.zoho.com/desk/pricing.html
 
 All three profiles remain `in_progress`; this is source capture, not independent review. No Main or Production changes.
+
+
+## Direct official-source refresh — 2026-12-20 (IDs 187–189)
+
+- **HubSpot Service Hub (ID 187):** Rechecked the live USD, GBP and AUD official pricing pages. Free remains USD 0 for up to two users. Current paid plans include monthly HubSpot Credits: Starter 500, Professional 3,000 and Enterprise 5,000; additional credits are USD 0.010 each and unused credits do not roll over. Required one-time onboarding charges are separate from recurring seats: USD 1,500 / GBP 1,310 / AUD 2,160 for Professional and USD 3,500 / GBP 3,050 / AUD 5,040 for Enterprise. The 14-day Customer Agent offer requires at least one paid Service seat and is not a general Service Hub subscription trial. Canada currency selector still returned USD in the captured response; CAD prices remain unknown.
+- **Freshservice (ID 188):** Current official Freshservice for IT teams pricing shows Starter USD 19, Growth USD 49 and Pro USD 99 per agent/month billed annually; Enterprise is custom quote. Freddy AI Copilot is an optional USD 29/agent/month add-on. The pricing page offers a free trial, but the current capture does not establish its duration or card requirement; those fields remain unknown rather than borrowing the separate Freshservice for Business Teams 14-day terms. Monthly billing prices and GBP/CAD/AUD localized amounts remain unconfirmed.
+- **Jira Service Management (ID 189):** Current official Atlassian pricing and licensing pages confirm the cloud offer is now Service Collection, which bundles Jira Service Management, Customer Service Management, Assets and Rovo; included apps cannot be purchased separately. Current monthly public amounts remain Free for up to 3 agents, Standard USD 21.50/agent/month and Premium USD 55.28/agent/month. Standard/Premium trial is 14 days without payment information, with possible extension to 30 days. Atlassian states usage-based billing started 2026-12-03; included automation, Rovo credits and Assets object allowances vary by tier. Keep all paid prices explicitly labelled as Service Collection bundle prices, not standalone JSM prices.
+
+Official sources rechecked:
+- HubSpot: https://www.hubspot.com/pricing/service/ ; https://www.hubspot.com/pricing/service?currencyCode=GBP ; https://www.hubspot.com/pricing/service?currencyCode=AUD ; https://www.hubspot.com/pricing/service?currencyCode=CAD
+- Freshservice: https://www.freshworks.com/freshservice/pricing/
+- Atlassian: https://www.atlassian.com/collections/service/pricing ; https://www.atlassian.com/licensing/service-collection
+
+The pricing batch now contains one additional Freshservice Enterprise custom-quote plan; the catalog pricing-audit test expectation was increased from 4,081 to 4,082 total plan records (available-plan count unchanged). All three profiles remain `in_progress`; this is official-source capture, not independent review. No Main or Production changes.
