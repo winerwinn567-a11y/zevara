@@ -1392,7 +1392,7 @@
           "billingUnit": "user",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.hubspot.com/pricing/service",
-          "checkedAt": "2026-12-18",
+          "checkedAt": "2026-12-20",
           "status": "current",
           "plans": [
             {
@@ -1544,76 +1544,6 @@
               "priceNotes": "Localized price displayed by the official Service Hub pricing page; applicable tax and one-time onboarding fees may apply."
             },
             {
-              "name": "Starter annual (Canada)",
-              "status": "available",
-              "price": 10,
-              "currency": "CAD",
-              "billingInterval": "annually",
-              "billingUnit": "seat",
-              "minimumQuantity": null,
-              "region": "Canada",
-              "evidenceRefs": [
-                "hubspot-service-pricing-cad"
-              ],
-              "priceNotes": "Localized price displayed by the official Service Hub pricing page; applicable tax and one-time onboarding fees may apply."
-            },
-            {
-              "name": "Starter monthly (Canada)",
-              "status": "available",
-              "price": 26,
-              "currency": "CAD",
-              "billingInterval": "monthly",
-              "billingUnit": "seat",
-              "minimumQuantity": null,
-              "region": "Canada",
-              "evidenceRefs": [
-                "hubspot-service-pricing-cad"
-              ],
-              "priceNotes": "Localized price displayed by the official Service Hub pricing page; applicable tax and one-time onboarding fees may apply."
-            },
-            {
-              "name": "Professional annual (Canada)",
-              "status": "available",
-              "price": 117,
-              "currency": "CAD",
-              "billingInterval": "annually",
-              "billingUnit": "seat",
-              "minimumQuantity": null,
-              "region": "Canada",
-              "evidenceRefs": [
-                "hubspot-service-pricing-cad"
-              ],
-              "priceNotes": "Localized price displayed by the official Service Hub pricing page; applicable tax and one-time onboarding fees may apply."
-            },
-            {
-              "name": "Professional monthly (Canada)",
-              "status": "available",
-              "price": 130,
-              "currency": "CAD",
-              "billingInterval": "monthly",
-              "billingUnit": "seat",
-              "minimumQuantity": null,
-              "region": "Canada",
-              "evidenceRefs": [
-                "hubspot-service-pricing-cad"
-              ],
-              "priceNotes": "Localized price displayed by the official Service Hub pricing page; applicable tax and one-time onboarding fees may apply."
-            },
-            {
-              "name": "Enterprise (Canada)",
-              "status": "available",
-              "price": 195,
-              "currency": "CAD",
-              "billingInterval": "monthly",
-              "billingUnit": "seat",
-              "minimumQuantity": null,
-              "region": "Canada",
-              "evidenceRefs": [
-                "hubspot-service-pricing-cad"
-              ],
-              "priceNotes": "Localized price displayed by the official Service Hub pricing page; applicable tax and one-time onboarding fees may apply."
-            },
-            {
               "name": "Starter annual (Australia)",
               "status": "available",
               "price": 11,
@@ -1692,7 +1622,7 @@
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "US base pricing is stored separately. Official localized pages show GBP for UK, CAD for Canada and AUD for Australia; each currency is stored as a separate regional plan. Prices are monthly equivalents under annual commitment or monthly commitment as labeled. Taxes and required one-time onboarding fees may apply. The 14-day Customer Agent access offer is not a Service Hub subscription trial."
+          "pricingNotes": "US base pricing is stored separately. Official localized pages currently confirm GBP for the UK and AUD for Australia. The attempted Canada currency selection displayed USD in the captured official page response, so no CAD plan values are treated as verified and all five previously recorded CAD plan rows have been removed pending a reliable CAD source. Prices are monthly equivalents under annual commitment or monthly commitment as labeled. Taxes and required one-time onboarding fees may apply. The 14-day Customer Agent access offer is not a Service Hub subscription trial."
         },
         "evidence": [
           {
@@ -1711,7 +1641,7 @@
             "id": "hubspot-service-hub-pricing",
             "url": "https://www.hubspot.com/pricing/service/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-18",
+            "checkedAt": "2026-12-20",
             "evidenceLevel": "primary",
             "supports": [
               "Free edition USD 0 for up to two users; Starter starts at USD 7/seat/month annual commitment or USD 20 monthly; Professional USD 90/seat/month annual commitment or USD 100 monthly; Enterprise USD 150/seat/month. Premium editions offer 14-day trial."
@@ -1723,7 +1653,7 @@
             "id": "hubspot-service-pricing-gbp",
             "url": "https://www.hubspot.com/pricing/service?currencyCode=GBP",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-18",
+            "checkedAt": "2026-12-20",
             "evidenceLevel": "primary",
             "supports": [
               "Official localized Service Hub prices displayed in GBP: Starter 7 GBP/seat/month with annual commitment and 18 GBP/seat/month with monthly commitment; Professional 77 GBP/seat/month annual commitment and 85 GBP/seat/month monthly commitment; Enterprise 135 GBP/seat/month. Free edition for up to two users. Applicable taxes and required one-time onboarding fees may apply to Professional and Enterprise."
@@ -1735,19 +1665,19 @@
             "id": "hubspot-service-pricing-cad",
             "url": "https://www.hubspot.com/pricing/service?currencyCode=CAD",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-18",
+            "checkedAt": "2026-12-20",
             "evidenceLevel": "primary",
             "supports": [
-              "Official localized Service Hub prices displayed in CAD: Starter 10 CAD/seat/month with annual commitment and 26 CAD/seat/month with monthly commitment; Professional 117 CAD/seat/month annual commitment and 130 CAD/seat/month monthly commitment; Enterprise 195 CAD/seat/month. Free edition for up to two users. Applicable taxes and required one-time onboarding fees may apply to Professional and Enterprise."
+              "A current retrieval of the official pricing URL with a Canada currency selector displayed USD values, not CAD. This source therefore does not support any CAD price values."
             ],
             "reviewer": null,
-            "notes": "Localized official pricing page. Pricing selectors show annual commitment and monthly commitment; values are stored as monthly equivalent."
+            "notes": "Do not use as proof of localized CAD pricing. The currency selector/parameter response was inconsistent; Canada-specific amounts remain unknown until a reliable official CAD display is captured."
           },
           {
             "id": "hubspot-service-pricing-aud",
             "url": "https://www.hubspot.com/pricing/service?currencyCode=AUD",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-18",
+            "checkedAt": "2026-12-20",
             "evidenceLevel": "primary",
             "supports": [
               "Official localized Service Hub prices displayed in AUD: Starter 11 AUD/seat/month with annual commitment and 31 AUD/seat/month with monthly commitment; Professional 140 AUD/seat/month annual commitment and 155 AUD/seat/month monthly commitment; Enterprise 240 AUD/seat/month. Free edition for up to two users. Applicable taxes and required one-time onboarding fees may apply to Professional and Enterprise."
