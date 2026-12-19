@@ -73,3 +73,17 @@ Official sources rechecked:
 - Front: https://front.com/pricing ; https://help.front.com/en/articles/2178
 
 These updates refresh the evidence timestamps and structure Front's numerical trial limits. All profiles remain `in_progress`; independent review and full profile enrichment remain outstanding. No Main or Production changes.
+
+
+## Direct official-source refresh — 2026-12-20 (IDs 184–186)
+
+- **Kustomer (ID 184):** Current official pricing page confirms there is no one-size-fits-all published price. Buyers complete a short assessment for directional ROI/cost estimates, then speak with sales for exact pricing. The page explicitly says estimates are directional, not binding. Public list price, free plan and trial conditions remain unknown.
+- **tawk.to (ID 185):** Current official add-ons page confirms the core platform is free and add-ons are optional/per property. AI Assist is its own add-on: Free USD 0 (200 credits/month, 1 AI agent, 100 crawled pages); Growth USD 29/month or USD 290/year (2,000 credits, 3 agents, 500 pages); Business USD 99/month or USD 990/year (10,000 credits, 5 agents, 2,000 pages); Enterprise USD 399/month or USD 3,990/year (40,000 credits, 10 agents, 10,000 pages). Credits reset monthly; unused credits expire. Whitelabel USD 29/month, Voice from USD 29/month and Data Enrichment from USD 59/month. Voice is a separate add-on with a free tier and paid plans; do not conflate its limits with AI Assist. The profile now includes 12 structured AI Assist credit/agent/page limits.
+- **Zoho Desk (ID 186):** Current official USD page reconfirms Free for 3 users; Express USD 7/user/month annual or USD 9 monthly (max 5 users); Standard USD 14, Professional USD 23 and Enterprise USD 40/user/month billed annually. Any plan has a 15-day trial without a credit card; account downgrades to Free after trial unless a paid plan is purchased. Currency selector includes GBP, AUD and CAD, but this source capture supplied USD amounts only; no localized price is inferred.
+
+Official sources rechecked:
+- Kustomer: https://www.kustomer.com/pricing/
+- tawk.to: https://www.tawk.to/add-ons/ ; https://help.tawk.to/article/ai-assist-plans-and-subscriptions ; https://help.tawk.to/article/add-on-pricing-and-key-features
+- Zoho Desk: https://www.zoho.com/desk/pricing.html
+
+All three profiles remain `in_progress`; this is source capture, not independent review. No Main or Production changes.
