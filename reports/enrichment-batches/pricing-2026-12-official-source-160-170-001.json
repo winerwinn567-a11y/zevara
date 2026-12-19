@@ -1284,18 +1284,57 @@
         },
         "pricing": {
           "pricingModel": "subscription",
-          "freePlan": "unknown",
+          "freePlan": "yes",
           "freeTrial": "yes",
           "currency": "USD",
           "region": "USD pricing shown on official page; other target-market localized prices not confirmed.",
-          "startingPrice": 24,
-          "billingInterval": "annually",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
           "billingUnit": "account",
           "minimumSeats": null,
-          "pricingPageUrl": "https://riverside.com/pricing",
-          "checkedAt": "2026-12-18",
+          "pricingPageUrl": "https://riverside.com/pricing/switch",
+          "checkedAt": "2026-12-19",
           "status": "current",
           "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "account",
+              "minimumQuantity": null,
+              "region": "USD; free tier includes 2 hours one-off separate-track recording, 720p and Riverside watermark.",
+              "evidenceRefs": [
+                "riverside-current-pricing"
+              ]
+            },
+            {
+              "name": "Standard annual",
+              "status": "available",
+              "price": 15,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "account",
+              "minimumQuantity": null,
+              "region": "USD; billed USD 180 annually.",
+              "evidenceRefs": [
+                "riverside-current-pricing"
+              ]
+            },
+            {
+              "name": "Standard monthly",
+              "status": "available",
+              "price": 19,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "account",
+              "minimumQuantity": null,
+              "region": "USD.",
+              "evidenceRefs": [
+                "riverside-current-pricing"
+              ]
+            },
             {
               "name": "Pro annual",
               "status": "available",
@@ -1304,74 +1343,48 @@
               "billingInterval": "annually",
               "billingUnit": "account",
               "minimumQuantity": null,
-              "region": "United States",
+              "region": "USD; billed USD 288 annually.",
               "evidenceRefs": [
-                "riverside-pricing"
+                "riverside-current-pricing"
               ]
             },
             {
               "name": "Pro monthly",
               "status": "available",
-              "price": 35,
+              "price": 29,
               "currency": "USD",
               "billingInterval": "monthly",
               "billingUnit": "account",
               "minimumQuantity": null,
-              "region": "United States",
+              "region": "USD.",
               "evidenceRefs": [
-                "riverside-pricing"
+                "riverside-current-pricing"
               ]
             },
             {
-              "name": "Grow annual",
+              "name": "Live annual",
               "status": "available",
               "price": 34,
               "currency": "USD",
               "billingInterval": "annually",
               "billingUnit": "account",
               "minimumQuantity": null,
-              "region": "United States",
+              "region": "USD; billed USD 408 annually; includes live streaming features.",
               "evidenceRefs": [
-                "riverside-pricing"
+                "riverside-current-pricing"
               ]
             },
             {
-              "name": "Grow monthly",
+              "name": "Live monthly",
               "status": "available",
-              "price": 45,
+              "price": 39,
               "currency": "USD",
               "billingInterval": "monthly",
               "billingUnit": "account",
               "minimumQuantity": null,
-              "region": "United States",
+              "region": "USD; includes live streaming features.",
               "evidenceRefs": [
-                "riverside-pricing"
-              ]
-            },
-            {
-              "name": "Webinar annual",
-              "status": "available",
-              "price": 79,
-              "currency": "USD",
-              "billingInterval": "annually",
-              "billingUnit": "account",
-              "minimumQuantity": null,
-              "region": "United States",
-              "evidenceRefs": [
-                "riverside-pricing"
-              ]
-            },
-            {
-              "name": "Webinar monthly",
-              "status": "available",
-              "price": 99,
-              "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "account",
-              "minimumQuantity": null,
-              "region": "United States",
-              "evidenceRefs": [
-                "riverside-pricing"
+                "riverside-current-pricing"
               ]
             },
             {
@@ -1384,28 +1397,38 @@
               "minimumQuantity": null,
               "region": null,
               "evidenceRefs": [
-                "riverside-pricing"
+                "riverside-current-pricing"
               ]
             }
           ],
           "freePlanEvidenceRefs": [
-            "riverside-pricing"
+            "riverside-current-pricing"
           ],
           "freeTrialEvidenceRefs": [
-            "riverside-pricing"
+            "riverside-current-pricing"
           ],
           "trialDetails": {
             "durationDays": 14,
             "creditCardRequired": "unknown",
             "trialType": "full_featured",
-            "notes": "Official pricing page advertises a 14-day trial for paid plans; card requirement not confirmed from the pricing page.",
+            "notes": "14-day free trial is explicitly offered for Pro and Live plans; Standard is not shown with a trial CTA in the captured page. Card requirement not confirmed.",
             "evidenceRefs": [
-              "riverside-pricing"
+              "riverside-current-pricing"
             ]
           },
-          "limits": [],
+          "limits": [
+            {
+              "name": "Free separate-track recording",
+              "value": 2,
+              "unit": "hours one-off",
+              "scope": "Free plan",
+              "evidenceRefs": [
+                "riverside-current-pricing"
+              ]
+            }
+          ],
           "regionalPricing": [],
-          "pricingNotes": "Pricing candidates are documented in the accompanying research note. Numeric prices, currency, billing toggle, seat basis and regional variations are intentionally withheld until rechecked against the live official page."
+          "pricingNotes": "Updated from official /pricing/switch page checked 2026-12-19. It explicitly lists a Free plan, Standard, Pro, Live and Business. This conflicts with Riverside's official September 2026 blog article claiming no free plan and a Pro/Grow/Webinar lineup; current pricing page is used for plan data, while conflict remains documented. USD is explicitly stated by page. Do not infer UK/Canada/Australia localized prices. Standard annual USD 15/month (USD 180/year), monthly USD 19; Pro annual USD 24/month (USD 288/year), monthly USD 29; Live annual USD 34/month (USD 408/year), monthly USD 39."
         },
         "evidence": [
           {
@@ -1431,6 +1454,18 @@
             ],
             "reviewer": null,
             "notes": "Main pricing page captured without staging warning. Pricing page variants differ in plan lineup; preserve this caveat."
+          },
+          {
+            "id": "riverside-current-pricing",
+            "url": "https://riverside.com/pricing/switch",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-19",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current official page explicitly shows Free USD 0/month with 2 hours one-off separate-track recording; Standard USD 15/month billed USD 180 annually or USD 19 monthly; Pro USD 24/month billed USD 288 annually or USD 29 monthly; Live USD 34/month billed USD 408 annually or USD 39 monthly; Business custom quote; page states all prices are USD; 14-day trial CTA appears for Pro and Live."
+            ],
+            "reviewer": null,
+            "notes": "Preferred over the /pricing path because that page displays a staging-environment warning. Conflicts with official Riverside blog dated 2026-09-10 that says there is no free plan and describes Pro/Grow/Webinar. Current pricing page checked directly; retain conflict warning pending account/checkout confirmation."
           }
         ],
         "trust": {
