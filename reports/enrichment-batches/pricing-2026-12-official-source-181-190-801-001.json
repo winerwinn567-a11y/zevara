@@ -2527,8 +2527,8 @@
           "billingInterval": "custom",
           "billingUnit": "organization",
           "minimumSeats": null,
-          "pricingPageUrl": "https://www.servicenow.com/products/itsm.html",
-          "checkedAt": "2026-12-18",
+          "pricingPageUrl": "https://www.servicenow.com/products/itsm/pricing.html",
+          "checkedAt": "2026-12-20",
           "status": "not_public",
           "plans": [
             {
@@ -2588,7 +2588,7 @@
           },
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Public fixed list pricing was not identified; request vendor quote for deployment and scope."
+          "pricingNotes": "The current official ServiceNow ITSM pricing page lists ITSM Foundation, ITSM Advanced and ITSM Prime packages and directs buyers to Get Custom Quote; no public fixed price, free plan or trial terms are displayed in the captured page. Keep all three packages as custom_quote with no numeric amount. Regional GBP/CAD/AUD contract pricing requires direct quote."
         },
         "evidence": [
           {
@@ -2607,10 +2607,12 @@
             "id": "servicenow-itsm-pricing",
             "url": "https://www.servicenow.com/products/itsm/pricing.html",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-18",
+            "checkedAt": "2026-12-20",
             "evidenceLevel": "primary",
             "supports": [
-              "Official ITSM packages Foundation, Advanced and Prime are presented with Get Custom Quote; no public fixed list price captured."
+              "Current official ServiceNow ITSM pricing page names ITSM Foundation, ITSM Advanced and ITSM Prime packages.",
+              "The official page directs buyers to request a custom quote and does not publish fixed numeric package prices in the captured page.",
+              "No public free-plan or trial terms were established by this pricing-page capture."
             ],
             "reviewer": null,
             "notes": "Official vendor pricing page captured; this does not constitute independent human review."
@@ -2714,8 +2716,8 @@
           "billingInterval": "custom",
           "billingUnit": "organization",
           "minimumSeats": null,
-          "pricingPageUrl": "https://www.coupa.com/",
-          "checkedAt": "2026-12-18",
+          "pricingPageUrl": "https://www.coupa.com/pricing",
+          "checkedAt": "2026-12-20",
           "status": "not_public",
           "plans": [],
           "freePlanEvidenceRefs": [
@@ -2735,7 +2737,7 @@
           },
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Public fixed list pricing was not identified; pricing is scoped to enterprise requirements and requires vendor confirmation."
+          "pricingNotes": "No public fixed list price for Coupa's buyer-side Business Spend Management platform was confirmed on the official Coupa site; obtain a scoped vendor quote. Do not conflate buyer-side platform pricing with Coupa Supplier Portal subscriptions: official Coupa documentation says the standard supplier portal is free, while optional supplier products (e.g. Verified and Advanced) have separate paid terms. Coupa Advanced offers a 30-day trial only to qualifying suppliers; this is not evidence of a trial for the buyer-side platform. Core platform free-plan and trial status remain unknown."
         },
         "evidence": [
           {
@@ -2752,15 +2754,29 @@
           },
           {
             "id": "coupa-pricing",
-            "url": "https://www.coupa.com/",
+            "url": "https://www.coupa.com/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-18",
+            "checkedAt": "2026-12-20",
             "evidenceLevel": "primary",
             "supports": [
-              "Official pricing destination; exact current prices and commercial terms remain unknown or require confirmation."
+              "The official Coupa pricing destination does not expose a public fixed list price for the buyer-side Business Spend Management platform in the current capture; buyer pricing requires vendor confirmation."
             ],
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "coupa-supplier-portal-offerings",
+            "url": "https://docs.coupa.com/en/supplier-documentation/coupa-for-suppliers/announcements-and-general-information/programs-for-you",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-20",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Coupa's official documentation says the standard Coupa Supplier Portal remains free to suppliers.",
+              "Optional supplier subscriptions are separate products: Coupa Verified USD 549/year, Coupa Advanced USD 4,800/year and premium support tiers from USD 499/year.",
+              "Coupa Advanced has a 30-day trial only for qualifying suppliers; this is not a trial claim for the buyer-side Business Spend Management platform."
+            ],
+            "reviewer": null,
+            "notes": "Kept separate from buyer-side Coupa platform pricing; do not present supplier add-ons as the price of Coupa procurement software."
           }
         ],
         "trust": {
