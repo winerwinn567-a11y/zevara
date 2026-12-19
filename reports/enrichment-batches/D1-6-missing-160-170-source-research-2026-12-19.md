@@ -49,3 +49,20 @@ The earlier Starter / Standard / Advanced USD 12 / 25 / 75 entries are legacy pl
 The new Free plan includes unlimited public storage and bandwidth, with 3 GB managed storage and 1 TB/month managed bandwidth. Creator includes 50 GB managed storage; Core 500 GB; Professional 7 TB; Studio 10 TB managed storage and 36 TB/year managed bandwidth. Business-use accounts are not eligible for the individual plan family and are transitioned to Studio. Source: https://help.vimeo.com/hc/en-us/articles/52596250640785-About-changes-to-Vimeo-plans-in-2026
 
 The JSON profile now uses the 2026 plan family and removes legacy Starter / Standard / Advanced from its current plan list. Regional prices and trial terms remain unknown. Profile remains `in_progress`; this is source correction, not independent verification.
+
+## Follow-up correction — Riverside current pricing page (2026-12-19)
+
+The direct official pricing route `https://riverside.com/pricing/switch` explicitly lists a Free plan, Standard, Pro, Live and Business. It states all prices are USD:
+
+| Plan | Annual-billing monthly equivalent | Monthly billing |
+|---|---:|---:|
+| Free | USD 0 | USD 0 |
+| Standard | USD 15 (USD 180/year) | USD 19 |
+| Pro | USD 24 (USD 288/year) | USD 29 |
+| Live | USD 34 (USD 408/year) | USD 39 |
+| Business | Custom | Custom |
+
+Free includes 2 hours one-off separate-track recording, 720p and watermark. The 14-day trial CTA is shown for Pro and Live; card requirement was not confirmed. The direct `/pricing` page shows a staging warning and older Pro/Grow/Webinar lineup, while Riverside's official September 10, 2026 blog says no free plan and only Pro/Grow/Webinar. This is a genuine official-source conflict. The profile now follows the direct pricing page for current plan data but preserves the conflict in pricingNotes; independent account/checkout confirmation is still required. The page says all prices are USD, so no regional GBP/CAD/AUD values are inferred.
+
+Source: https://riverside.com/pricing/switch
+Conflicting official article: https://riverside.com/blog/is-riverside-free
