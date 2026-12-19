@@ -80,7 +80,7 @@
           "billingUnit": "agent",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.nice.com/pricing",
-          "checkedAt": "2026-12-19",
+          "checkedAt": "2026-12-20",
           "status": "current",
           "plans": [
             {
@@ -190,7 +190,7 @@
             "id": "nice-cxone-pricing",
             "url": "https://www.nice.com/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-18",
+            "checkedAt": "2026-12-20",
             "evidenceLevel": "primary",
             "supports": [
               "Official packages list Omnichannel Suite USD 110/agent/month, Essential USD 135, Core USD 169, Complete USD 209, and Ultimate USD 249/agent/month plus USD 0.25/session. Pricing is usage-based and package composition varies."
@@ -215,7 +215,7 @@
             "id": "nice-cxone-pricing-page",
             "url": "https://www.nice.com/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-19",
+            "checkedAt": "2026-12-20",
             "evidenceLevel": "primary",
             "supports": [
               "Public CXone pricing page displays package reference amounts and usage components."
@@ -323,7 +323,7 @@
           "billingUnit": "agent",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.liveagent.com/pricing/",
-          "checkedAt": "2026-12-19",
+          "checkedAt": "2026-12-20",
           "status": "current",
           "plans": [
             {
@@ -514,7 +514,7 @@
             "id": "liveagent-pricing",
             "url": "https://www.liveagent.com/pricing/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-19",
+            "checkedAt": "2026-12-20",
             "evidenceLevel": "primary",
             "supports": [
               "Current official pricing page lists Starter USD 15/agent/month annual or USD 19 monthly; Team USD 29 annual or USD 35 monthly; Business USD 49 annual or USD 59 monthly.",
@@ -625,7 +625,7 @@
           "billingUnit": "seat",
           "minimumSeats": null,
           "pricingPageUrl": "https://front.com/pricing",
-          "checkedAt": "2026-12-19",
+          "checkedAt": "2026-12-20",
           "status": "current",
           "plans": [
             {
@@ -679,15 +679,60 @@
             "durationDays": 14,
             "creditCardRequired": "no",
             "trialType": "full_featured",
-            "notes": "Official Front pricing FAQ confirms a 14-day Professional-plan trial without a credit card. Trial has limits: 15 teammates, 5 workspaces, 30 channels and 5,000 messages; selected features are locked.",
+            "notes": "Official Help Center confirms a 14-day Professional-plan trial without a credit card. Trial limits: 15 teammates, 5 workspaces, 30 channels and 5,000 messages; Sequences, guest invitations, auto-reply and forwarding rules are locked. Enterprise trial requires contacting Front.",
             "evidenceRefs": [
               "front-pricing",
               "front-trial-faq"
             ]
           },
-          "limits": [],
+          "limits": [
+            {
+              "metric": "maximum_teammates",
+              "planName": "Professional trial",
+              "value": 15,
+              "unit": "teammates",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "front-trial-faq"
+              ]
+            },
+            {
+              "metric": "maximum_workspaces",
+              "planName": "Professional trial",
+              "value": 5,
+              "unit": "workspaces",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "front-trial-faq"
+              ]
+            },
+            {
+              "metric": "maximum_channels",
+              "planName": "Professional trial",
+              "value": 30,
+              "unit": "channels",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "front-trial-faq"
+              ]
+            },
+            {
+              "metric": "maximum_messages",
+              "planName": "Professional trial",
+              "value": 5000,
+              "unit": "messages",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "front-trial-faq"
+              ]
+            }
+          ],
           "regionalPricing": [],
-          "pricingNotes": "Official pricing page lists Starter at USD 25 per seat/month billed annually; trial button is present, duration and conditions require confirmation."
+          "pricingNotes": "Official pricing page lists Starter USD 25/seat/month (up to 10 seats), Professional USD 65/seat/month (up to 50 seats), and Enterprise USD 105/seat/month; all are billed annually. Official Help Center confirms 14-day Professional trial without a card, with limits captured in structured trial-limit records. No GBP, CAD or AUD price is inferred."
         },
         "evidence": [
           {
@@ -706,11 +751,11 @@
             "id": "front-pricing",
             "url": "https://front.com/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-19",
+            "checkedAt": "2026-12-20",
             "evidenceLevel": "primary",
             "supports": [
-              "Starter USD 25/seat/month, Professional USD 65/seat/month, Enterprise USD 105/seat/month; public pricing page labels prices as billed annually.",
-              "14-day Professional-plan free trial without a credit card; trial limits include 15 teammates, 5 workspaces, 30 channels and 5,000 messages."
+              "Starter USD 25/seat/month up to 10 seats, Professional USD 65/seat/month up to 50 seats, Enterprise USD 105/seat/month; all billed annually.",
+              "14-day Professional-plan free trial without a credit card; trial constraints are supported by the official Help Center evidence record."
             ],
             "reviewer": null,
             "notes": "Official Front pricing page and official Help Center trial FAQ rechecked 2026-12-20; Front Help Center states accepted currency is USD. No GBP, CAD or AUD amount is inferred."
@@ -719,7 +764,7 @@
             "id": "front-trial-faq",
             "url": "https://help.front.com/en/articles/2178",
             "sourceType": "official_documentation",
-            "checkedAt": "2026-12-19",
+            "checkedAt": "2026-12-20",
             "evidenceLevel": "primary",
             "supports": [
               "14-day Professional-plan trial; no credit card required; trial limits: 15 teammates, 5 workspaces, 30 channels, 5,000 messages; Help Center states accepted currency is USD."
