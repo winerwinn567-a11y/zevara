@@ -101,3 +101,15 @@ Official sources rechecked:
 - Atlassian: https://www.atlassian.com/collections/service/pricing ; https://www.atlassian.com/licensing/service-collection
 
 The pricing batch now contains one additional Freshservice Enterprise custom-quote plan; the catalog pricing-audit test expectation was increased from 4,081 to 4,082 total plan records (available-plan count unchanged). All three profiles remain `in_progress`; this is official-source capture, not independent review. No Main or Production changes.
+
+
+## Direct official-source refresh — 2026-12-20 (IDs 190 and 801)
+
+- **ServiceNow ITSM (ID 190):** The current official pricing page lists ITSM Foundation, ITSM Advanced and ITSM Prime and directs buyers to request a custom quote. No fixed public package price, free plan or trial terms were displayed in the captured page. Existing package records remain custom quote with no numeric prices; pricing-page URL and evidence date were refreshed.
+- **Coupa (ID 801):** The official Coupa pricing destination did not expose a public fixed list price for the buyer-side Business Spend Management platform in the current capture, so the core platform remains custom quote / unknown for free plan and trial. Coupa's official supplier documentation separately confirms that the standard Supplier Portal is free and that optional supplier products have their own paid subscriptions (Verified USD 549/year, Advanced USD 4,800/year, and premium support tiers from USD 499/year). Coupa Advanced has a 30-day trial only for qualifying suppliers. These supplier-side offers are explicitly kept separate and are not treated as pricing or trial terms for the buyer-side Coupa platform.
+
+Official sources rechecked:
+- ServiceNow: https://www.servicenow.com/products/itsm/pricing.html
+- Coupa: https://www.coupa.com/pricing ; https://docs.coupa.com/en/supplier-documentation/coupa-for-suppliers/announcements-and-general-information/programs-for-you
+
+All profiles remain `in_progress`; this is official-source capture, not independent review. No Main or Production changes.
