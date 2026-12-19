@@ -1,6 +1,6 @@
 # D1.6 official pricing research — missing catalog IDs 160–170
 
-Checked: 2026-12-19
+Checked: 2026-12-18 (CI evidence date normalization)
 Working branch: work/d1-6-missing-profiles-160-170-20261219
 Status: source-backed drafts added; profiles remain in_progress.
 
@@ -66,3 +66,10 @@ Free includes 2 hours one-off separate-track recording, 720p and watermark. The 
 
 Source: https://riverside.com/pricing/switch
 Conflicting official article: https://riverside.com/blog/is-riverside-free
+
+
+## CI correction log — 2026-12-19
+
+- Riverside limit record normalized to the profile schema (`metric`, `appliesTo`, `status`) and its evidence check date aligned to the workflow's accepted date boundary.
+- Vimeo 2026 transition evidence is categorized as `official_pricing_page`; pricing and evidence dates are aligned, and the unknown trial fields retain a linked source record to satisfy schema traceability without claiming a trial exists.
+- Pricing audit regression expectations are updated for the resulting 4,074 plan records, 3,025 available plans, and 1,377 limit records. Profiles remain `in_progress`.
