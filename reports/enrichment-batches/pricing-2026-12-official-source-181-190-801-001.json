@@ -1166,7 +1166,7 @@
           "billingUnit": "user",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.zoho.com/desk/pricing.html",
-          "checkedAt": "2026-12-18",
+          "checkedAt": "2026-12-20",
           "status": "current",
           "plans": [
             {
@@ -1255,17 +1255,72 @@
             "zoho-desk-pricing"
           ],
           "trialDetails": {
-            "durationDays": null,
+            "durationDays": 15,
             "creditCardRequired": "no",
             "trialType": "full_featured",
-            "notes": "Express page says flexible trial and no credit card required; duration not stated.",
+            "notes": "Official Zoho Desk FAQ says a 15-day free trial is available for any plan without providing a credit card; after trial, account downgrades to Free unless a paid plan is purchased.",
             "evidenceRefs": [
               "zoho-desk-pricing"
             ]
           },
-          "limits": [],
+          "limits": [
+            {
+              "metric": "included_users",
+              "value": 3,
+              "unit": "users",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "zoho-desk-pricing"
+              ]
+            },
+            {
+              "metric": "maximum_users",
+              "planName": "Express",
+              "value": 5,
+              "unit": "users",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "zoho-desk-pricing"
+              ]
+            },
+            {
+              "metric": "minimum_users_included",
+              "planName": "Standard",
+              "value": 5,
+              "unit": "users",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "zoho-desk-pricing"
+              ]
+            },
+            {
+              "metric": "user_limit",
+              "planName": "Professional",
+              "value": "unlimited",
+              "unit": "users",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "zoho-desk-pricing"
+              ]
+            },
+            {
+              "metric": "user_limit",
+              "planName": "Enterprise",
+              "value": "unlimited",
+              "unit": "users",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "zoho-desk-pricing"
+              ]
+            }
+          ],
           "regionalPricing": [],
-          "pricingNotes": "Official USD pricing: Free for up to three users; Express USD 7/user/month billed annually or USD 9 monthly (Express limited to five users); Standard USD 14, Professional USD 23 and Enterprise USD 40 per user/month billed annually. Taxes may apply; localized pricing requires separate review."
+          "pricingNotes": "Official pricing page rechecked 2026-12-20. USD view: Free for up to three users; Express USD 7/user/month billed annually or USD 9 monthly (maximum five users); Standard USD 14, Professional USD 23 and Enterprise USD 40 per user/month billed annually. Monthly/annual selector exists; monthly values for Standard, Professional and Enterprise were not captured in this pass. Any plan has a 15-day full-featured trial without credit card; after trial, account downgrades to Free unless a paid plan is purchased. Local taxes may apply. Page exposes currency selector including GBP, AUD and CAD, but localized values were not captured in this pass."
         },
         "evidence": [
           {
@@ -1284,13 +1339,13 @@
             "id": "zoho-desk-pricing",
             "url": "https://www.zoho.com/desk/pricing.html",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-18",
+            "checkedAt": "2026-12-20",
             "evidenceLevel": "primary",
             "supports": [
-              "Free edition USD 0 with three user licenses. Express USD 7/user/month billed annually or USD 9 monthly; Express limited to five users. Standard USD 14/user/month, Professional USD 23/user/month and Enterprise USD 40/user/month, all billed annually. Official pricing FAQ states a 15-day trial and downgrade to Free after trial."
+              "Official pricing page: Free edition for 3 users; Express USD 7/user/month billed annually, USD 9 monthly and limited to 5 users; Standard USD 14/user/month billed annually; Professional USD 23/user/month billed annually; Enterprise USD 40/user/month billed annually. Official FAQ confirms 15-day full-featured trial for any plan without credit card; after trial, account downgrades to Free. Pricing page currency selector lists USD, INR, EUR, GBP, JPY, SGD, AUD, AED, SAR, MXN, ZAR, NGN, KES, EGP and CAD."
             ],
             "reviewer": null,
-            "notes": "Official vendor pricing page captured; this does not constitute independent human review."
+            "notes": "Official Zoho Desk pricing page and FAQ rechecked 2026-12-20. Localized currency options exist, but this pass captured only USD prices; do not infer GBP/CAD/AUD amounts from the selector."
           }
         ],
         "trust": {
