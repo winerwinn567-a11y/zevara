@@ -91,3 +91,19 @@ The following details were visible on the live official pages during a follow-up
   Source: https://www.descript.com/pricing
 
 No GBP, CAD or AUD figures are added from currency conversion. Profiles remain `in_progress`; no Main or Production changes.
+
+
+## Official pricing page recheck — 2026-12-19 (follow-up)
+
+- **Sketch (ID 160):** The official page confirms the separate Mac-only perpetual license at USD 120 per seat, including one year of updates. It excludes collaboration features and the free trial. The 30-day subscription trial requires no credit card. The page also offers a monthly/yearly subscription selector; only the yearly-billed monthly-equivalent subscription prices were captured in this pass, so monthly subscription amounts remain unknown. Prices exclude VAT/other applicable taxes; direct purchases from India are no longer supported from 15 July 2026.
+  Source: https://www.sketch.com/pricing/
+- **Descript (ID 166):** The official pricing page confirms all tiers: Free USD 0; Hobbyist USD 16 annual-billing monthly equivalent / USD 24 monthly; Creator USD 24 / USD 35; Business USD 50 / USD 65; Enterprise custom quote. Business and Enterprise were added/confirmed in structured pricing. No GBP/CAD/AUD price is exposed in this page capture.
+  Source: https://www.descript.com/pricing
+- **StreamYard (ID 168):** The current public pricing page includes a paid **Essential** tier in addition to Core and Advanced: USD 14.99 annual-billing monthly equivalent or USD 18.99 monthly; Core USD 35.99 / USD 44.99; Advanced USD 68.99 / USD 88.99. The paid individual plans show a 7-day trial. Official help-center policy distinguishes individual plans from Business and Enterprise plans; company/business usage must follow that policy. The pricing page shows some promotional/seasonal variation, so checkout is still authoritative.
+  Sources: https://streamyard.com/pricing ; https://support.streamyard.com/hc/en-us/articles/38359472253204-Plan-Usage-Policy
+- **Zeplin (ID 165):** The live official page shows Basic as flat-rate project packs (1, 3, 6, 9 or 12 projects), with displayed amounts USD 13.75, 35.75, 63.25, 90.75 and 118.25 per month respectively, and says annual plans get one month free. The capture does not unambiguously establish whether these displayed Basic amounts are the selected annual or monthly cadence; they remain excluded from numeric structured pricing until the billing toggle is confirmed. Advanced is USD 12/seat/month paid annually; Enterprise custom.
+  Source: https://zeplin.io/pricing/
+- **Axure RP (ID 163):** Official page confirms Pro USD 29/user/month and Team USD 49/user/month in the displayed monthly view; annual/monthly toggle exists. No GBP/CAD/AUD prices were captured. Perpetual licenses are no longer offered.
+  Source: https://www.axure.com/pricing
+
+No currency conversions or inferred localized prices were added. All profiles remain `in_progress` pending independent review.
