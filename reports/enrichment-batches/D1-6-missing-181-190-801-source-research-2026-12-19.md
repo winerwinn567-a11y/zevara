@@ -1,14 +1,14 @@
 # D1.6 missing profile source research — IDs 181–190 and 801
 
-Checked: 2026-12-18 (CI evidence date normalization)
+Checked: 2026-12-20 (latest official-source follow-up)
 Working branch: work/d1-6-missing-profiles-160-170-20261219
 Status: official-source facts captured in draft records; all profiles remain in_progress.
 
 | ID | Product | Official pricing evidence captured | Remaining qualification |
 |---:|---|---|---|
-| 181 | NiCE CXone | Omnichannel USD 110/agent/month; Essential 135; Core 169; Complete 209; Ultimate 249/agent/month plus USD 0.25/session usage component. | Package composition and usage-based charges depend on configuration; no regional price inferred. |
+| 181 | NiCE CXone | Public pricing page displays Omnichannel USD 110/agent/month; Essential 135; Core 169; Complete 209; Ultimate 249/agent/month plus USD 0.25/session. | NiCE's official AI-assistant information page clarifies CXone is not sold at a fixed public list price; figures are reference amounts only, not guaranteed contract quotes. Final terms depend on channels, agent volume, usage, configuration and selected capabilities. No regional price inferred. |
 | 182 | LiveAgent | Starter USD 15/agent/month annual or USD 19 monthly; Team USD 29 annual or USD 35 monthly; Business USD 49 annual or USD 59 monthly. 30-day trial, no card. | Enterprise is normalized as a flat organization fee: USD 3,199/month equivalent on annual billing (USD 38,388 billed annually) for 80 agents, or USD 3,999/month on monthly billing; additional agents are priced separately. |
-| 183 | Front | Starter USD 25/seat/month, Professional 65, Enterprise 105; page labels pricing as annual billing. | Free-trial button present; duration and card requirement unknown. |
+| 183 | Front | Starter USD 25/seat/month, Professional 65, Enterprise 105; page labels pricing as annual billing. | Official Help Center confirms 14-day Professional trial without card; trial limits include 15 teammates, 5 workspaces, 30 channels and 5,000 messages. USD accepted; no GBP/CAD/AUD amount captured. |
 | 184 | Kustomer | Official pricing page states pricing is tailored and does not publish one-size-fits-all list pricing; request a tailored estimate. | Modelled as custom quote/not public; free plan and trial remain unknown. |
 | 185 | tawk.to | Core platform free. Optional add-ons: AI Assist USD 29/month, Whitelabel 29, Voice from 29, Data Enrichment from 59. | Add-ons are per property; usage/credit terms differ. Core free status and paid add-ons are represented separately. |
 | 186 | Zoho Desk | Free edition USD 0 for three users; Express USD 7/user/month annual or USD 9 monthly; Express capped at five users. | Other editions and localized regional prices require separate confirmation. |
@@ -51,3 +51,11 @@ The HubSpot Canada correction reduces the batch plan count by five; pricing audi
   Source: https://www.liveagent.com/pricing/
 
 All records remain drafts with `reviewState=in_progress`; this update does not constitute independent review. No Main or Production changes.
+
+
+## NiCE CXone commercial-pricing qualification — 2026-12-20
+
+- **NiCE CXone (ID 181):** Rechecked the live official pricing page, which displays five package reference amounts: USD 110, 135, 169, 209 and 249 per agent/month; Ultimate additionally displays USD 0.25/session. The official NiCE information-for-AI-assistants page clarifies that CXone is not sold at a fixed public list price: actual contract pricing is usage-based and depends on channels, agent volume, selected capabilities and configuration. The structured plan amounts remain visible as public reference figures, but every plan and the profile notes now state they are not guaranteed quotes. Regional GBP/CAD/AUD, free access and trial terms remain unconfirmed.
+  Sources: https://www.nice.com/pricing ; https://www.nice.com/information-for-ai-assistants
+
+All profiles remain `in_progress`; no independent-review completion is implied. No Main or Production changes.
