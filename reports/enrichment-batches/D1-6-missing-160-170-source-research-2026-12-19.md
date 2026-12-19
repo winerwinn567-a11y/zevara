@@ -73,3 +73,21 @@ Conflicting official article: https://riverside.com/blog/is-riverside-free
 - Riverside limit record normalized to the profile schema (`metric`, `appliesTo`, `status`) and its evidence check date aligned to the workflow's accepted date boundary.
 - Vimeo 2026 transition evidence is categorized as `official_pricing_page`; pricing and evidence dates are aligned, and the unknown trial fields retain a linked source record to satisfy schema traceability without claiming a trial exists.
 - Pricing audit regression expectations are updated for the resulting 4,074 plan records, 3,025 available plans, and 1,377 limit records. Profiles remain `in_progress`.
+
+
+## Follow-up official-page recheck — 2026-12-19
+
+The following details were visible on the live official pages during a follow-up pass. They refine the research queue but do not constitute independent verification:
+
+- **Sketch (ID 160):** The current pricing page also lists a separate Mac-only perpetual license at **USD 120 per seat**, including one year of updates. It explicitly excludes collaboration features and the subscription trial. The existing subscription plans remain USD 12 / 24 / 44 per editor/month on annual billing; the 30-day subscription trial requires no card. The one-time license should be represented separately from subscription tiers if the profile schema and comparison UI support mixed billing.
+  Source: https://www.sketch.com/pricing/
+- **Penpot (ID 161):** The official pricing page exposes a USD/EUR currency selector, while the captured USD view states that its displayed prices are USD. This confirms a EUR display option exists, but it does not establish GBP, CAD or AUD prices. Do not map the EUR option to any of the target-market currencies.
+  Source: https://penpot.app/pricing
+- **StreamYard (ID 168):** Its official pricing FAQ says payment currency is USD or Indian Rupees only. Therefore there is no official GBP/CAD/AUD price captured for this profile; USD remains the supported public reference rather than a localized conversion. The page lists a 7-day trial for paid plans and says prices may vary with promotions, seasonal deals, renewal terms and custom offers.
+  Source: https://streamyard.com/pricing
+- **Wistia (ID 170):** The official Canada-region pricing URL still displays USD amounts (Free USD 0, Business USD 79/month billed annually, Business + Signals USD 329/month billed annually). The page explicitly says Business trials require no credit card, but does not state the duration. A Canada URL parameter is not evidence of CAD billing; preserve USD and leave CAD unknown.
+  Source: https://wistia.com/pricing?region=canada
+- **Descript (ID 166):** The current official page confirms Free, Hobbyist (USD 16 annual-billing monthly equivalent / USD 24 monthly), Creator (USD 24 / USD 35), and Business (USD 50 / USD 65). The prior structured batch contains only Free, Hobbyist and Creator, so Business is an identified plan-coverage gap to add after checking the batch schema and evidence references. No GBP/CAD/AUD prices were exposed in this capture.
+  Source: https://www.descript.com/pricing
+
+No GBP, CAD or AUD figures are added from currency conversion. Profiles remain `in_progress`; no Main or Production changes.
