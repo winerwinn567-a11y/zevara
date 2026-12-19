@@ -41,3 +41,13 @@ Status: official-source facts captured in draft records; all profiles remain in_
   Sources: https://www.zoho.com/desk/pricing.html ; https://www.zoho.com/desk/express/ ; https://www.zoho.com/desk/pricing-comparison.html
 
 The HubSpot Canada correction reduces the batch plan count by five; pricing audit expectations must be recalculated from the full catalog rather than assuming prior totals. Profiles remain `in_progress`; no Main or Production changes.
+
+
+## Trial and usage-limit recheck — 2026-12-20
+
+- **Front (ID 183):** Official pricing page and Help Center FAQ confirm a 14-day Professional-plan trial with no credit card. Trial constraints: up to 15 teammates, 5 workspaces, 30 channels and 5,000 messages; some features remain locked. Help Center states Front accepts US dollars. The draft now records the trial details and the official Help Center evidence; no GBP, CAD or AUD prices are inferred.
+  Sources: https://front.com/pricing ; https://help.front.com/en/articles/2178
+- **LiveAgent (ID 182):** Current official pricing page reconfirms 30-day trial without a credit card and clarifies agent capacity: Starter up to 15 agents, Team up to 30, Business any team size, Enterprise 80 included. Enterprise extra agents are USD 49/month on monthly billing or USD 39/month on annual billing. Four structured limit records were added for Enterprise/Starter/Team capacity and the additional-agent rate.
+  Source: https://www.liveagent.com/pricing/
+
+All records remain drafts with `reviewState=in_progress`; this update does not constitute independent review. No Main or Production changes.
