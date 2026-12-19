@@ -107,3 +107,8 @@ No GBP, CAD or AUD figures are added from currency conversion. Profiles remain `
   Source: https://www.axure.com/pricing
 
 No currency conversions or inferred localized prices were added. All profiles remain `in_progress` pending independent review.
+
+
+## Vimeo (ID 169) — separate business pricing recheck — 2026-12-20
+
+The current official pricing page at https://vimeo.com/upgrade-plan shows a distinct business per-seat family: Starter USD 12/seat/month, Standard USD 25/seat/month, Advanced USD 75/seat/month, and Enterprise via sales with no public numeric price in the captured page. These business tiers are recorded separately from the 2026 individual plans (Free, Creator, Core, Professional and Studio) described at https://help.vimeo.com/hc/en-us/articles/52596250640785-About-changes-to-Vimeo-plans-in-2026. Do not merge the two plan families or imply that individual Studio is the same SKU as business Starter/Standard/Advanced. The page capture does not establish annual commitment terms or GBP/CAD/AUD localized amounts; no conversions were added. Profile remains `in_progress` pending independent review.
