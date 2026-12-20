@@ -282,17 +282,17 @@
           "formerlyKnownAs": []
         },
         "pricing": {
-          "pricingModel": "mixed",
+          "pricingModel": "usage_based",
           "freePlan": "yes",
           "freeTrial": "unknown",
           "currency": "USD",
           "region": "United States",
           "startingPrice": 15,
           "billingInterval": "monthly",
-          "billingUnit": null,
+          "billingUnit": "Performance starts at USD 15/month; credit-based consumption varies by active users, compute resource, and add-ons. Additional credits cost USD 15 per 25,000 credits.",
           "minimumSeats": null,
           "pricingPageUrl": "https://circleci.com/pricing/",
-          "checkedAt": "2026-12-12",
+          "checkedAt": "2026-12-20",
           "status": "current",
           "plans": [
             {
@@ -301,9 +301,11 @@
               "price": 0,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Cloud plan",
+              "billingUnit": "30,000 credits/month; up to 5 active users; up to 6,000 build minutes on small Docker resource class; 30x concurrency; 1 GB network and 2 GB storage.",
+              "minimumQuantity": 1,
+              "region": "Global",
               "evidenceRefs": [
-                "circleci-price"
+                "circleci-price-2026"
               ]
             },
             {
@@ -312,24 +314,28 @@
               "price": 15,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Starting price; usage/credits based",
-              "priceNotes": "Starting at USD 15/month; actual usage varies by credits, active users, resource classes and add-ons.",
+              "billingUnit": "Starting price; 30,000 credits included; 5 active users included; usage charges vary by resource class and add-ons. Additional 25,000 credits cost USD 15.",
+              "minimumQuantity": 1,
+              "region": "Global",
               "evidenceRefs": [
-                "circleci-price"
+                "circleci-price-2026"
               ]
             },
             {
               "name": "Scale",
               "status": "custom_quote",
+              "price": null,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "Custom annual plan",
+              "billingUnit": "Custom annual plan; enterprise controls and custom usage terms.",
+              "minimumQuantity": 1,
+              "region": "Global",
               "evidenceRefs": [
-                "circleci-price"
+                "circleci-price-2026"
               ]
             }
           ],
-          "pricingNotes": "Free includes up to 6,000 build minutes using small Docker resource class, up to 5 active users/month, and 30x concurrency. Performance includes 30,000 credits and 5 active users."
+          "pricingNotes": "CircleCI uses credits rather than a fixed per-build price. Free plan includes 30,000 credits/month, up to 5 active users, and up to 6,000 minutes only when using the small Docker resource class. Performance starts at USD 15/month; resource usage, active users and add-ons affect consumption. Scale is custom and billed annually."
         },
         "monetization": {
           "affiliateStatus": "not_checked",
@@ -339,22 +345,28 @@
         },
         "evidence": [
           {
-            "id": "circleci-price",
+            "id": "circleci-price-2026",
             "url": "https://circleci.com/pricing/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-12",
+            "checkedAt": "2026-12-20",
             "supports": [
-              "Free includes up to 6,000 build minutes using small Docker resource class, up to 5 active users/month, and 30x concurrency. Performance includes 30,000 credits and 5 active users."
+              "Free is USD 0/month with 30,000 credits/month, up to 5 active users and up to 6,000 small-Docker build minutes",
+              "Performance starts at USD 15/month and includes 30,000 credits and 5 active users",
+              "Scale is customizable and billed annually",
+              "Additional credits cost USD 15 per 25,000",
+              "Credits are consumed by active users, compute resources and add-ons"
             ],
-            "evidenceLevel": "primary"
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official pricing page checked 2026-12-20. Credit consumption varies by compute resource class and usage; 6,000 build minutes is specific to small Docker and should not be generalized."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-12",
+          "reviewedAt": "2026-12-20",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Initial pricing evidence capture only; independent review and schema validation required before publication."
+          "notes": "Official pricing page refreshed. Independent review and schema validation still required; remains in_progress."
         }
       }
     },
