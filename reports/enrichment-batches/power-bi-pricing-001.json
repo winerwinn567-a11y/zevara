@@ -1,0 +1,158 @@
+{
+  "batchId": "power-bi-pricing-001",
+  "createdAt": "2026-12-20",
+  "scope": "D1.6 pricing evidence for existing catalog record ID 64, Microsoft Power BI. Internal review artifact; do not replace public catalog record.",
+  "targetMarket": "United States / USD for displayed per-user prices; regional checkout pricing must be confirmed separately.",
+  "rules": [
+    "Official Microsoft pricing and Learn pages only.",
+    "Per-user annual billing is distinguished from monthly equivalents.",
+    "Free license restrictions are explicitly stated; Fabric capacity and Embedded are variable.",
+    "Profile remains in_progress pending independent review and schema validation."
+  ],
+  "records": [
+    {
+      "catalogId": 64,
+      "name": "Microsoft Power BI",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Microsoft",
+          "productName": "Power BI",
+          "productUrl": "https://www.microsoft.com/en-us/microsoft-fabric/features/power-bi",
+          "officialHomepageUrl": "https://www.microsoft.com/en-us/microsoft-fabric/features/power-bi",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "United States",
+          "startingPrice": 14,
+          "billingInterval": "annually",
+          "billingUnit": "Per user/month, paid yearly. Displayed USD values are US marketing prices; actual checkout varies by country and currency.",
+          "minimumSeats": 1,
+          "pricingPageUrl": "https://www.microsoft.com/en-us/microsoft-fabric/features/power-bi/pricing",
+          "checkedAt": "2026-12-20",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Fabric Free / Power BI Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Free per-user license; create and view own reports, but cannot share/collaborate in shared capacity without qualifying paid capacity.",
+              "minimumQuantity": 1,
+              "region": "Global",
+              "evidenceRefs": [
+                "powerbi-pricing-2026"
+              ]
+            },
+            {
+              "name": "Power BI Pro",
+              "status": "available",
+              "price": 14,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "USD 14 per user/month, paid yearly; publish, share and collaborate; included in Microsoft 365 E5 and Office 365 E5.",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "powerbi-pricing-2026"
+              ]
+            },
+            {
+              "name": "Power BI Premium Per User",
+              "status": "available",
+              "price": 24,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "USD 24 per user/month, paid yearly; includes Pro features plus larger model sizes and more frequent refreshes.",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "powerbi-pricing-2026"
+              ]
+            },
+            {
+              "name": "Power BI Embedded",
+              "status": "custom_quote",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "Variable; contact sales. Embedded analytics for customer-facing applications.",
+              "minimumQuantity": 1,
+              "region": "Global",
+              "evidenceRefs": [
+                "powerbi-pricing-2026"
+              ]
+            },
+            {
+              "name": "Microsoft Fabric Capacity",
+              "status": "custom_quote",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "Variable capacity reservation or pay-as-you-go; price depends on Fabric SKU, region and runtime.",
+              "minimumQuantity": 1,
+              "region": "Global",
+              "evidenceRefs": [
+                "powerbi-pricing-2026"
+              ]
+            }
+          ],
+          "pricingNotes": "US official pricing page lists Power BI Pro at USD 14/user/month paid yearly and Premium Per User at USD 24/user/month paid yearly. Free license allows personal report creation but not normal sharing/collaboration in shared capacity. Microsoft 365 E5 and Office 365 E5 include Pro. Fabric capacity and Embedded are variable; do not represent them as fixed monthly prices. Microsoft notes displayed marketing prices may differ by country, currency and checkout."
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "evidence": [
+          {
+            "id": "powerbi-pricing-2026",
+            "url": "https://www.microsoft.com/en-us/microsoft-fabric/features/power-bi/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Fabric Free / Power BI Free is $0 and does not include normal sharing in shared capacity",
+              "Power BI Pro is USD 14 per user/month paid yearly",
+              "Power BI Premium Per User is USD 24 per user/month paid yearly",
+              "Power BI Embedded is variable and contact sales",
+              "Fabric capacity reservation and pay-as-you-go pricing are variable",
+              "US marketing prices may vary by country, currency and checkout"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Microsoft US pricing page. Pro and PPU are per-user subscriptions billed yearly. Free license is not equivalent to paid collaboration. Fabric capacity is a separate capacity-based cost and Embedded is variable."
+          },
+          {
+            "id": "powerbi-license-2026",
+            "url": "https://learn.microsoft.com/en-us/power-bi/fundamentals/service-features-license-type",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Free license can create and view own reports but cannot share or collaborate in shared capacity",
+              "Pro supports publishing, sharing and collaboration",
+              "PPU includes most Premium features and requires PPU licensing for workspace consumers unless capacity exceptions apply"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Microsoft Learn licensing documentation; used to clarify free-tier and license restrictions."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-20",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "New D1.6 pricing evidence record created because no prior enrichment batch file existed for catalog ID 64. Independent review and schema validation remain required; do not publish until approved."
+        }
+      }
+    }
+  ]
+}
