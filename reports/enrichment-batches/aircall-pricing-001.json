@@ -1,0 +1,127 @@
+{
+  "batchId": "aircall-pricing-001",
+  "createdAt": "2026-12-20",
+  "scope": "D1.6 official pricing evidence for catalog ID 200, Aircall; internal artifact, not public catalog overwrite.",
+  "targetMarket": "USD official vendor pricing display.",
+  "rules": [
+    "Official vendor source only.",
+    "Keep annual/monthly billing distinction and units explicit.",
+    "Do not infer dynamic, regional or unpublished prices.",
+    "Distinguish minimum seats/licenses and usage-based charges.",
+    "Remain in_progress pending independent review and schema validation."
+  ],
+  "records": [
+    {
+      "catalogId": 200,
+      "name": "Aircall",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Aircall",
+          "productName": "Aircall",
+          "productUrl": "https://aircall.io/pricing/",
+          "officialHomepageUrl": "https://aircall.io",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "per_license_subscription_usage_addons",
+          "freePlan": "unknown",
+          "freeTrial": "yes",
+          "currency": "USD",
+          "region": "USD vendor display; regional taxes/currency and local checkout may vary",
+          "startingPrice": 30,
+          "billingInterval": "varies_by_plan",
+          "billingUnit": "See plan-level unit; per seat, agent, organizer, license, endpoint, message or contract as applicable.",
+          "minimumSeats": null,
+          "pricingPageUrl": "https://aircall.io/pricing/",
+          "checkedAt": "2026-12-20",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Essentials",
+              "status": "available",
+              "price": 30,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "per license/month; minimum 3 licenses",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "aircall-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Professional",
+              "status": "available",
+              "price": 50,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "per license/month; minimum 3 licenses",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "aircall-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_or_unpublished",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "minimum 25 licenses",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "aircall-pricing-001-official"
+              ]
+            },
+            {
+              "name": "AI Voice Agents",
+              "status": "available",
+              "price": 99,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "standalone starting monthly price",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "aircall-pricing-001-official"
+              ]
+            }
+          ],
+          "pricingNotes": "Essentials $30/license/month billed annually; Professional $50/license/month billed annually; both minimum 3 licenses. Enterprise custom, minimum 25 licenses. Additional phone number $6/month. AI Voice Agents standalone from $99/month; international calling and SMS rates may apply. Free access/trial offered; duration not confirmed."
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "evidence": [
+          {
+            "id": "aircall-pricing-001-official",
+            "url": "https://aircall.io/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Essentials $30/license/month billed annually; Professional $50/license/month billed annually; both minimum 3 licenses. Enterprise custom, minimum 25 licenses. Additional phone number $6/month. AI Voice Agents standalone from $99/month; international calling and SMS rates may apply. Free access/trial offered; duration not confirmed."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official vendor page checked; unpublished or region-dependent values remain null."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-20",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "Batch capture from official pricing page. Independent review and schema validation required; null values intentionally preserve unknown pricing."
+        }
+      }
+    }
+  ]
+}
