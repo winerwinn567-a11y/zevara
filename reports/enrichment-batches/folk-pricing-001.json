@@ -1,0 +1,118 @@
+{
+  "batchId": "folk-pricing-001",
+  "createdAt": "2026-12-20",
+  "scope": "D1.6 pricing evidence for catalog ID 81, folk. Internal artifact only.",
+  "targetMarket": "USD list pricing from official vendor pages.",
+  "rules": [
+    "Official vendor sources prioritized.",
+    "Monthly allowances and billing units distinguished.",
+    "Unknown trial details are not inferred.",
+    "Profile remains in_progress pending independent review and schema validation."
+  ],
+  "records": [
+    {
+      "catalogId": 81,
+      "name": "folk",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "folk",
+          "productName": "folk CRM",
+          "productUrl": "https://www.folk.app/",
+          "officialHomepageUrl": "https://www.folk.app/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "subscription",
+          "freePlan": "no",
+          "freeTrial": "yes",
+          "currency": "USD",
+          "region": "USD list prices shown by official page",
+          "startingPrice": 24,
+          "billingInterval": "annually",
+          "billingUnit": "Per workspace member/month, annual billing; monthly price Standard $30, Premium $60. Enterprise annual-only starting price.",
+          "minimumSeats": 1,
+          "pricingPageUrl": "https://www.folk.app/pricing",
+          "checkedAt": "2026-12-20",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Standard",
+              "status": "available",
+              "price": 24,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "Per member/month, billed yearly; $30/member/month when billed monthly.",
+              "minimumQuantity": 1,
+              "region": "USD list price",
+              "evidenceRefs": [
+                "folk-pricing-2026"
+              ]
+            },
+            {
+              "name": "Premium",
+              "status": "available",
+              "price": 48,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "Per member/month, billed yearly; $60/member/month when billed monthly.",
+              "minimumQuantity": 1,
+              "region": "USD list price",
+              "evidenceRefs": [
+                "folk-pricing-2026"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "available",
+              "price": 80,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "Starting price per member/month, annual billing only; custom limits and services.",
+              "minimumQuantity": 1,
+              "region": "USD list price",
+              "evidenceRefs": [
+                "folk-pricing-2026"
+              ]
+            }
+          ],
+          "pricingNotes": "All plans start with a 14-day workspace trial; no credit card required. Annual billing page states 20% savings. Standard includes 500 contact enrichments and 2,000 AI fields/month per workspace, 2,000 messages/member/month. Premium includes 1,000 enrichments and 5,000 AI fields/month per workspace, 5,000 messages/member/month. Enterprise limits are custom. Billing is per workspace member and per workspace; added/removed members are prorated. No ongoing free plan."
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "evidence": [
+          {
+            "id": "folk-pricing-2026",
+            "url": "https://www.folk.app/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Standard $24/member/month annual, $30 monthly",
+              "Premium $48/member/month annual, $60 monthly",
+              "Enterprise starts at $80/member/month annual only",
+              "14-day free trial; no card required",
+              "Per workspace member billing and prorated member changes",
+              "Enrichment, AI field and message monthly allowances"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official pricing page; annual billing reflects 20% savings. Trial applies to all plans."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-20",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "New D1.6 pricing evidence; no prior enrichment batch file for catalog ID 81. Independent review and schema validation remain required."
+        }
+      }
+    }
+  ]
+}
