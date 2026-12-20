@@ -1,0 +1,101 @@
+{
+  "batchId": "paddle-pricing-001",
+  "createdAt": "2026-12-20",
+  "scope": "D1.6 official pricing evidence for catalog ID 137, Paddle. Internal artifact; does not overwrite public catalog data.",
+  "targetMarket": "USD official vendor pricing pages.",
+  "rules": [
+    "Official vendor sources only.",
+    "Distinguish monthly equivalent from monthly billing and annual prepaid totals.",
+    "Distinguish SaaS license, hosting, usage, seats, projects, MAU, capacity and transaction fees.",
+    "Do not infer unpublished prices, trial duration or card requirements.",
+    "Profile remains in_progress pending independent review and schema validation."
+  ],
+  "records": [
+    {
+      "catalogId": 137,
+      "name": "Paddle",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Paddle",
+          "productName": "Paddle",
+          "productUrl": "https://www.paddle.com/pricing",
+          "officialHomepageUrl": "https://www.paddle.com",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "transaction_fee",
+          "freePlan": "unknown",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "USD official vendor pricing display; regional currency/taxes may vary",
+          "startingPrice": null,
+          "billingInterval": "varies_by_plan",
+          "billingUnit": "See plan-level billingUnit; may be per user, project, tenant, MAU, capacity, usage or transaction.",
+          "minimumSeats": null,
+          "pricingPageUrl": "https://www.paddle.com/pricing",
+          "checkedAt": "2026-12-20",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Pay as you go",
+              "status": "custom_quote",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "per_transaction",
+              "billingUnit": "5% + $0.50 per checkout transaction; no monthly fee",
+              "minimumQuantity": null,
+              "region": "USD vendor display",
+              "evidenceRefs": [
+                "paddle-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Custom",
+              "status": "custom_quote",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "high-volume or complex billing requirements",
+              "minimumQuantity": null,
+              "region": "USD vendor display",
+              "evidenceRefs": [
+                "paddle-pricing-001-official"
+              ]
+            }
+          ],
+          "pricingNotes": "Pay-as-you-go Merchant of Record: 5% + $0.50 per checkout transaction. No monthly, migration or hidden fees. High-volume/complex businesses can request custom pricing. Invoice and under-$10 transaction fees may differ; ask Paddle. Transaction fee, not SaaS subscription; no free plan/trial claim."
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "evidence": [
+          {
+            "id": "paddle-pricing-001-official",
+            "url": "https://www.paddle.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Pay-as-you-go Merchant of Record: 5% + $0.50 per checkout transaction. No monthly, migration or hidden fees. High-volume/complex businesses can request custom pricing. Invoice and under-$10 transaction fees may differ; ask Paddle. Transaction fee, not SaaS subscription; no free plan/trial claim."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official vendor source; billing unit and unknown terms called out."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-20",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "Bulk pass; independent review and schema validation remain required. Unknown details not inferred."
+        }
+      }
+    }
+  ]
+}
