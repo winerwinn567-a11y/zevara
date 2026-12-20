@@ -26,13 +26,13 @@
           "formerlyKnownAs": []
         },
         "pricing": {
-          "pricingModel": "usage_based_per_message_and_commitment",
+          "pricingModel": "mixed",
           "freePlan": "yes",
           "freeTrial": "unknown",
           "currency": "USD",
           "region": "USD vendor display; regional taxes/currency and local checkout may vary",
           "startingPrice": 0,
-          "billingInterval": "varies_by_plan",
+          "billingInterval": "usage_based",
           "billingUnit": "See plan-level unit; per seat, agent, organizer, license, endpoint, message or contract as applicable.",
           "minimumSeats": null,
           "pricingPageUrl": "https://cpaas.8x8.com/en/pricing/sms-pricing/",
@@ -57,7 +57,7 @@
               "status": "available",
               "price": 500,
               "currency": "USD",
-              "billingInterval": "monthly_minimum",
+              "billingInterval": "unknown",
               "billingUnit": "minimum $500/month spend; annual commitment; customized rates",
               "minimumQuantity": null,
               "region": "USD official vendor display; verify localized checkout",
@@ -67,7 +67,7 @@
             },
             {
               "name": "Enterprise",
-              "status": "custom_or_unpublished",
+              "status": "unknown",
               "price": null,
               "currency": "USD",
               "billingInterval": "custom",
@@ -103,7 +103,7 @@
           {
             "id": "8x8-cpaas-rate-guide",
             "url": "https://support.cpaas.8x8.com/hc/en-us/articles/115005112526-Where-do-I-find-SMS-pricing",
-            "sourceType": "official_help_center",
+            "sourceType": "official_documentation",
             "checkedAt": "2026-12-20",
             "supports": [
               "SMS rates are obtained in 8x8 Connect by selecting destination country and subaccount or via SMS price list API"
@@ -118,7 +118,7 @@
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Batch capture from official pricing page. Independent review and schema validation required; null values intentionally preserve unknown pricing."
+          "notes": "Batch capture from official pricing page. Independent review and schema validation required; null values intentionally preserve unknown pricing. Schema enum normalization applied; independent review still required."
         }
       }
     }
