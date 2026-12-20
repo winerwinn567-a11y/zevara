@@ -1,0 +1,114 @@
+{
+  "batchId": "whimsical-pricing-001",
+  "createdAt": "2026-12-20",
+  "scope": "D1.6 pricing evidence for catalog ID 157, Whimsical; internal review artifact only, not public catalog overwrite.",
+  "targetMarket": "USD official vendor pricing display.",
+  "rules": [
+    "Use official vendor pages only.",
+    "Keep annual equivalent and actual annual prepaid amount explicit.",
+    "Separate adjacent products from requested product pricing.",
+    "Keep unknown and custom quote values null.",
+    "Profile remains in_progress pending independent review and schema validation."
+  ],
+  "records": [
+    {
+      "catalogId": 157,
+      "name": "Whimsical",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Whimsical",
+          "productName": "Whimsical",
+          "productUrl": "https://whimsical.com/pricing",
+          "officialHomepageUrl": "https://whimsical.com",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium_per_editor",
+          "freePlan": "yes",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "USD official pricing display; taxes/checkout localization may vary",
+          "startingPrice": 0,
+          "billingInterval": "varies_by_plan",
+          "billingUnit": "Plan-level billing units and usage constraints described per plan; verify final checkout and region.",
+          "minimumSeats": null,
+          "pricingPageUrl": "https://whimsical.com/pricing",
+          "checkedAt": "2026-12-20",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "50 board objects and 50 doc blocks/month",
+              "minimumQuantity": null,
+              "region": "USD official vendor display",
+              "evidenceRefs": [
+                "whimsical-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": 10,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "per editor/month; $12 monthly",
+              "minimumQuantity": null,
+              "region": "USD official vendor display",
+              "evidenceRefs": [
+                "whimsical-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Business",
+              "status": "available",
+              "price": 20,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "per editor/month; $24 monthly",
+              "minimumQuantity": null,
+              "region": "USD official vendor display",
+              "evidenceRefs": [
+                "whimsical-pricing-001-official"
+              ]
+            }
+          ],
+          "pricingNotes": "Free $0/editor/month: 50 board objects/month, 50 doc blocks/month, watermark on exports, 7-day version history. Pro $10/editor/month annual billing or $12 monthly; unlimited board objects/doc blocks and 90-day history. Business $20/editor/month annual or $24 monthly; private channels, SAML SSO, SCIM, unlimited history. Viewers free. Annual discount 17%."
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "evidence": [
+          {
+            "id": "whimsical-pricing-001-official",
+            "url": "https://whimsical.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Free $0/editor/month: 50 board objects/month, 50 doc blocks/month, watermark on exports, 7-day version history. Pro $10/editor/month annual billing or $12 monthly; unlimited board objects/doc blocks and 90-day history. Business $20/editor/month annual or $24 monthly; private channels, SAML SSO, SCIM, unlimited history. Viewers free. Annual discount 17%."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official vendor pricing capture; limits and billing basis are summarized in the claim."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-20",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "Bulk official-source capture. All remain in_progress pending independent review and schema validation. Unknown values are not inferred."
+        }
+      }
+    }
+  ]
+}
