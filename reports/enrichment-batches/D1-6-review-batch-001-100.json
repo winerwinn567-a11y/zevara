@@ -21,7 +21,7 @@
     "reviewedProfiles": 100,
     "profileUpdates": 100,
     "pendingProfiles": 0,
-    "note": "Batch 001 evidence collection reached 100/100. Structural schema and evidence-reference checks passed for the batch artifacts. All 100 profiles remain in_progress pending independent factual review, conflict resolution and final QA; do not publish as completed.",
+    "note": "Batch 001 evidence collection reached 100/100. Structural schema and evidence-reference checks passed for the batch artifacts. A first set of 20 target profiles has selected pricing claims independently cross-checked against official sources, with corrections to Claude and Miro. All 100 profiles remain in_progress pending full independent factual review, conflict resolution and final QA; do not publish as completed.",
     "schemaValidation": {
       "status": "passed_for_all_batch_001_profile_artifacts",
       "validatedAt": "2026-12-20",
@@ -33,6 +33,39 @@
         "All evidenceRefs resolve to evidence IDs within each profile"
       ],
       "note": "Profile artifacts remain in_progress. This check is schema/structural validation only; it is not independent factual review, live checkout confirmation, or final QA."
+    },
+    "independentQa": {
+      "checkedProfiles": 20,
+      "targetCatalogIds": [
+        3,
+        8,
+        9,
+        11,
+        12,
+        17,
+        20,
+        22,
+        29,
+        35,
+        36,
+        39,
+        40,
+        43,
+        45,
+        46,
+        51,
+        52,
+        53,
+        54
+      ],
+      "correctedProfiles": [
+        52,
+        53
+      ],
+      "status": "selected_claims_crosschecked_not_final_qa",
+      "report": "reports/enrichment-batches/D1-6-independent-qa-batch-001-001-020.json",
+      "checkedAt": "2026-12-21",
+      "note": "Only selected pricing/free-plan/billing/usage claims cross-checked against current official sources. Full-profile reconciliation and final QA remain pending. Do not mark profiles completed."
     }
   },
   "items": [
@@ -42,7 +75,7 @@
       "category": "Email Marketing",
       "existingProfileBatch": "email-marketing-001.json",
       "pricingStatus": "candidate_signals_needs_review",
-      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "nextAction": "full_profile_evidence_reconciliation_schema_validation_and_final_qa",
       "officialSourceCandidates": [
         {
           "url": "https://www.brevo.com/pricing/",
@@ -60,7 +93,10 @@
         "meta_price": 3
       },
       "reviewState": "official_source_checked_profile_updated",
-      "reviewedAt": "2026-12-20"
+      "reviewedAt": "2026-12-20",
+      "independentQaCheckedAt": "2026-12-21",
+      "independentQaReport": "D1-6-independent-qa-batch-001-001-020.json",
+      "independentQaState": "selected_claims_crosschecked"
     },
     {
       "catalogId": 8,
@@ -68,7 +104,7 @@
       "category": "CRM",
       "existingProfileBatch": "crm-productivity-project-management-001.json",
       "pricingStatus": "candidate_signals_needs_review",
-      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "nextAction": "full_profile_evidence_reconciliation_schema_validation_and_final_qa",
       "officialSourceCandidates": [
         {
           "url": "https://www.zoho.com/crm/complete-feature-list.html",
@@ -88,7 +124,10 @@
         "free_trial": 1
       },
       "reviewState": "official_source_checked_profile_updated",
-      "reviewedAt": "2026-12-20"
+      "reviewedAt": "2026-12-20",
+      "independentQaCheckedAt": "2026-12-21",
+      "independentQaReport": "D1-6-independent-qa-batch-001-001-020.json",
+      "independentQaState": "selected_claims_crosschecked"
     },
     {
       "catalogId": 9,
@@ -96,7 +135,7 @@
       "category": "Productivity",
       "existingProfileBatch": "crm-productivity-project-management-001.json",
       "pricingStatus": "candidate_signals_needs_review",
-      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "nextAction": "full_profile_evidence_reconciliation_schema_validation_and_final_qa",
       "officialSourceCandidates": [
         {
           "url": "https://www.notion.com/pricing",
@@ -112,7 +151,10 @@
         "custom_quote": 2
       },
       "reviewState": "official_source_checked_profile_updated",
-      "reviewedAt": "2026-12-20"
+      "reviewedAt": "2026-12-20",
+      "independentQaCheckedAt": "2026-12-21",
+      "independentQaReport": "D1-6-independent-qa-batch-001-001-020.json",
+      "independentQaState": "selected_claims_crosschecked"
     },
     {
       "catalogId": 11,
@@ -120,7 +162,7 @@
       "category": "Project Management",
       "existingProfileBatch": "crm-productivity-project-management-001.json",
       "pricingStatus": "candidate_signals_needs_review",
-      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "nextAction": "full_profile_evidence_reconciliation_schema_validation_and_final_qa",
       "officialSourceCandidates": [
         {
           "url": "https://asana.com/billing",
@@ -132,7 +174,10 @@
         "custom_quote": 1
       },
       "reviewState": "official_source_checked_profile_updated",
-      "reviewedAt": "2026-12-20"
+      "reviewedAt": "2026-12-20",
+      "independentQaCheckedAt": "2026-12-21",
+      "independentQaReport": "D1-6-independent-qa-batch-001-001-020.json",
+      "independentQaState": "selected_claims_crosschecked"
     },
     {
       "catalogId": 12,
@@ -140,7 +185,7 @@
       "category": "Project Management",
       "existingProfileBatch": "crm-productivity-project-management-001.json",
       "pricingStatus": "candidate_signals_needs_review",
-      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "nextAction": "full_profile_evidence_reconciliation_schema_validation_and_final_qa",
       "officialSourceCandidates": [
         {
           "url": "https://clickup.com/pricing",
@@ -156,7 +201,10 @@
         "custom_quote": 1
       },
       "reviewState": "official_source_checked_profile_updated",
-      "reviewedAt": "2026-12-20"
+      "reviewedAt": "2026-12-20",
+      "independentQaCheckedAt": "2026-12-21",
+      "independentQaReport": "D1-6-independent-qa-batch-001-001-020.json",
+      "independentQaState": "selected_claims_crosschecked"
     },
     {
       "catalogId": 17,
@@ -164,7 +212,7 @@
       "category": "Accounting",
       "existingProfileBatch": "design-accounting-communication-commerce-001.json",
       "pricingStatus": "candidate_signals_needs_review",
-      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "nextAction": "full_profile_evidence_reconciliation_schema_validation_and_final_qa",
       "officialSourceCandidates": [
         {
           "url": "https://www.waveapps.com/pricing",
@@ -177,7 +225,10 @@
         "billing_interval": 5
       },
       "reviewState": "official_source_checked_profile_updated",
-      "reviewedAt": "2026-12-20"
+      "reviewedAt": "2026-12-20",
+      "independentQaCheckedAt": "2026-12-21",
+      "independentQaReport": "D1-6-independent-qa-batch-001-001-020.json",
+      "independentQaState": "selected_claims_crosschecked"
     },
     {
       "catalogId": 20,
@@ -185,7 +236,7 @@
       "category": "Ecommerce",
       "existingProfileBatch": "design-accounting-communication-commerce-001.json",
       "pricingStatus": "candidate_signals_needs_review",
-      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "nextAction": "full_profile_evidence_reconciliation_schema_validation_and_final_qa",
       "officialSourceCandidates": [
         {
           "url": "https://woocommerce.com/pricing/",
@@ -199,7 +250,10 @@
         "billing_interval": 4
       },
       "reviewState": "official_source_checked_profile_updated",
-      "reviewedAt": "2026-12-20"
+      "reviewedAt": "2026-12-20",
+      "independentQaCheckedAt": "2026-12-21",
+      "independentQaReport": "D1-6-independent-qa-batch-001-001-020.json",
+      "independentQaState": "selected_claims_crosschecked"
     },
     {
       "catalogId": 22,
@@ -207,7 +261,7 @@
       "category": "AI Tools",
       "existingProfileBatch": "ai-analytics-hr-documents-support-001.json",
       "pricingStatus": "candidate_signals_needs_review",
-      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "nextAction": "full_profile_evidence_reconciliation_schema_validation_and_final_qa",
       "officialSourceCandidates": [
         {
           "url": "https://www.grammarly.com/plans",
@@ -220,7 +274,10 @@
         "custom_quote": 1
       },
       "reviewState": "official_source_checked_profile_updated",
-      "reviewedAt": "2026-12-20"
+      "reviewedAt": "2026-12-20",
+      "independentQaCheckedAt": "2026-12-21",
+      "independentQaReport": "D1-6-independent-qa-batch-001-001-020.json",
+      "independentQaState": "selected_claims_crosschecked"
     },
     {
       "catalogId": 29,
@@ -228,7 +285,7 @@
       "category": "Customer Support",
       "existingProfileBatch": "support-scheduling-seo-automation-001.json",
       "pricingStatus": "candidate_signals_needs_review",
-      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "nextAction": "full_profile_evidence_reconciliation_schema_validation_and_final_qa",
       "officialSourceCandidates": [
         {
           "url": "https://www.freshworks.com/pricing/",
@@ -241,7 +298,10 @@
         "custom_quote": 1
       },
       "reviewState": "official_source_checked_profile_updated",
-      "reviewedAt": "2026-12-20"
+      "reviewedAt": "2026-12-20",
+      "independentQaCheckedAt": "2026-12-21",
+      "independentQaReport": "D1-6-independent-qa-batch-001-001-020.json",
+      "independentQaState": "selected_claims_crosschecked"
     },
     {
       "catalogId": 35,
@@ -249,7 +309,7 @@
       "category": "Automation",
       "existingProfileBatch": "support-scheduling-seo-automation-001.json",
       "pricingStatus": "candidate_signals_needs_review",
-      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "nextAction": "full_profile_evidence_reconciliation_schema_validation_and_final_qa",
       "officialSourceCandidates": [
         {
           "url": "https://www.make.com/pricing",
@@ -264,7 +324,10 @@
         "custom_quote": 1
       },
       "reviewState": "official_source_checked_profile_updated",
-      "reviewedAt": "2026-12-20"
+      "reviewedAt": "2026-12-20",
+      "independentQaCheckedAt": "2026-12-21",
+      "independentQaReport": "D1-6-independent-qa-batch-001-001-020.json",
+      "independentQaState": "selected_claims_crosschecked"
     },
     {
       "catalogId": 36,
@@ -272,7 +335,7 @@
       "category": "Social Media",
       "existingProfileBatch": "social-hosting-storage-security-forms-video-001.json",
       "pricingStatus": "candidate_signals_needs_review",
-      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "nextAction": "full_profile_evidence_reconciliation_schema_validation_and_final_qa",
       "officialSourceCandidates": [
         {
           "url": "https://buffer.com/pricing",
@@ -288,7 +351,10 @@
         "billing_interval": 4
       },
       "reviewState": "official_source_checked_profile_updated",
-      "reviewedAt": "2026-12-20"
+      "reviewedAt": "2026-12-20",
+      "independentQaCheckedAt": "2026-12-21",
+      "independentQaReport": "D1-6-independent-qa-batch-001-001-020.json",
+      "independentQaState": "selected_claims_crosschecked"
     },
     {
       "catalogId": 39,
@@ -296,7 +362,7 @@
       "category": "Security",
       "existingProfileBatch": "social-hosting-storage-security-forms-video-001.json",
       "pricingStatus": "candidate_signals_needs_review",
-      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "nextAction": "full_profile_evidence_reconciliation_schema_validation_and_final_qa",
       "officialSourceCandidates": [
         {
           "url": "https://1password.com/pricing/personal",
@@ -317,7 +383,10 @@
         "custom_quote": 3
       },
       "reviewState": "official_source_checked_profile_updated",
-      "reviewedAt": "2026-12-20"
+      "reviewedAt": "2026-12-20",
+      "independentQaCheckedAt": "2026-12-21",
+      "independentQaReport": "D1-6-independent-qa-batch-001-001-020.json",
+      "independentQaState": "selected_claims_crosschecked"
     },
     {
       "catalogId": 40,
@@ -325,7 +394,7 @@
       "category": "Security",
       "existingProfileBatch": "social-hosting-storage-security-forms-video-001.json",
       "pricingStatus": "candidate_signals_needs_review",
-      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "nextAction": "full_profile_evidence_reconciliation_schema_validation_and_final_qa",
       "officialSourceCandidates": [
         {
           "url": "https://bitwarden.com/pricing/",
@@ -342,7 +411,10 @@
         "structured_price": 5
       },
       "reviewState": "official_source_checked_profile_updated",
-      "reviewedAt": "2026-12-20"
+      "reviewedAt": "2026-12-20",
+      "independentQaCheckedAt": "2026-12-21",
+      "independentQaReport": "D1-6-independent-qa-batch-001-001-020.json",
+      "independentQaState": "selected_claims_crosschecked"
     },
     {
       "catalogId": 43,
@@ -350,7 +422,7 @@
       "category": "Database",
       "existingProfileBatch": "database-web-payments-ai-support-vpn-email-001.json",
       "pricingStatus": "candidate_signals_needs_review",
-      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "nextAction": "full_profile_evidence_reconciliation_schema_validation_and_final_qa",
       "officialSourceCandidates": [
         {
           "url": "https://airtable.com/pricing",
@@ -363,7 +435,10 @@
         "custom_quote": 1
       },
       "reviewState": "official_source_checked_profile_updated",
-      "reviewedAt": "2026-12-20"
+      "reviewedAt": "2026-12-20",
+      "independentQaCheckedAt": "2026-12-21",
+      "independentQaReport": "D1-6-independent-qa-batch-001-001-020.json",
+      "independentQaState": "selected_claims_crosschecked"
     },
     {
       "catalogId": 45,
@@ -371,7 +446,7 @@
       "category": "Payments",
       "existingProfileBatch": "database-web-payments-ai-support-vpn-email-001.json",
       "pricingStatus": "candidate_signals_needs_review",
-      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "nextAction": "full_profile_evidence_reconciliation_schema_validation_and_final_qa",
       "officialSourceCandidates": [
         {
           "url": "https://stripe.com/pricing",
@@ -385,7 +460,10 @@
         "custom_quote": 2
       },
       "reviewState": "official_source_checked_profile_updated",
-      "reviewedAt": "2026-12-20"
+      "reviewedAt": "2026-12-20",
+      "independentQaCheckedAt": "2026-12-21",
+      "independentQaReport": "D1-6-independent-qa-batch-001-001-020.json",
+      "independentQaState": "selected_claims_crosschecked"
     },
     {
       "catalogId": 46,
@@ -393,7 +471,7 @@
       "category": "AI Writing",
       "existingProfileBatch": "database-web-payments-ai-support-vpn-email-001.json",
       "pricingStatus": "candidate_signals_needs_review",
-      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "nextAction": "full_profile_evidence_reconciliation_schema_validation_and_final_qa",
       "officialSourceCandidates": [
         {
           "url": "https://www.jasper.ai/pricing",
@@ -409,7 +487,10 @@
         "structured_price": 3
       },
       "reviewState": "official_source_checked_profile_updated",
-      "reviewedAt": "2026-12-20"
+      "reviewedAt": "2026-12-20",
+      "independentQaCheckedAt": "2026-12-21",
+      "independentQaReport": "D1-6-independent-qa-batch-001-001-020.json",
+      "independentQaState": "selected_claims_crosschecked"
     },
     {
       "catalogId": 51,
@@ -417,7 +498,7 @@
       "category": "Email Marketing",
       "existingProfileBatch": "email-marketing-002.json",
       "pricingStatus": "candidate_signals_needs_review",
-      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "nextAction": "full_profile_evidence_reconciliation_schema_validation_and_final_qa",
       "officialSourceCandidates": [
         {
           "url": "https://systeme.io/pricing",
@@ -433,7 +514,10 @@
         "structured_price": 4
       },
       "reviewState": "official_source_checked_profile_updated",
-      "reviewedAt": "2026-12-20"
+      "reviewedAt": "2026-12-20",
+      "independentQaCheckedAt": "2026-12-21",
+      "independentQaReport": "D1-6-independent-qa-batch-001-001-020.json",
+      "independentQaState": "selected_claims_crosschecked"
     },
     {
       "catalogId": 52,
@@ -441,7 +525,7 @@
       "category": "AI Assistants",
       "existingProfileBatch": "pricing-2026-12-official-source-001.json",
       "pricingStatus": "candidate_signals_needs_review",
-      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "nextAction": "full_profile_evidence_reconciliation_schema_validation_and_final_qa",
       "officialSourceCandidates": [
         {
           "url": "https://claude.com/resources/articles/claude-duet",
@@ -453,7 +537,10 @@
         "custom_quote": 1
       },
       "reviewState": "official_source_checked_profile_updated",
-      "reviewedAt": "2026-12-20"
+      "reviewedAt": "2026-12-20",
+      "independentQaCheckedAt": "2026-12-21",
+      "independentQaReport": "D1-6-independent-qa-batch-001-001-020.json",
+      "independentQaState": "correction_applied"
     },
     {
       "catalogId": 53,
@@ -461,7 +548,7 @@
       "category": "Collaboration & Whiteboarding",
       "existingProfileBatch": "pricing-2026-12-official-source-001.json",
       "pricingStatus": "candidate_signals_needs_review",
-      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "nextAction": "full_profile_evidence_reconciliation_schema_validation_and_final_qa",
       "officialSourceCandidates": [
         {
           "url": "https://miro.com/pricing/",
@@ -475,7 +562,10 @@
         "custom_quote": 1
       },
       "reviewState": "official_source_checked_profile_updated",
-      "reviewedAt": "2026-12-20"
+      "reviewedAt": "2026-12-20",
+      "independentQaCheckedAt": "2026-12-21",
+      "independentQaReport": "D1-6-independent-qa-batch-001-001-020.json",
+      "independentQaState": "correction_applied"
     },
     {
       "catalogId": 54,
@@ -483,7 +573,7 @@
       "category": "AI Model APIs",
       "existingProfileBatch": "pricing-2026-12-official-source-002.json",
       "pricingStatus": "candidate_signals_needs_review",
-      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "nextAction": "full_profile_evidence_reconciliation_schema_validation_and_final_qa",
       "officialSourceCandidates": [
         {
           "url": "https://openrouter.ai/pricing",
@@ -498,7 +588,10 @@
         "custom_quote": 2
       },
       "reviewState": "official_source_checked_profile_updated",
-      "reviewedAt": "2026-12-20"
+      "reviewedAt": "2026-12-20",
+      "independentQaCheckedAt": "2026-12-21",
+      "independentQaReport": "D1-6-independent-qa-batch-001-001-020.json",
+      "independentQaState": "selected_claims_crosschecked"
     },
     {
       "catalogId": 55,
