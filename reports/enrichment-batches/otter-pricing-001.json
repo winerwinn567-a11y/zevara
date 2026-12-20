@@ -1,0 +1,127 @@
+{
+  "batchId": "otter-pricing-001",
+  "createdAt": "2026-12-20",
+  "scope": "D1.6 official pricing evidence for catalog ID 176, Otter; internal artifact, not public catalog overwrite.",
+  "targetMarket": "USD official vendor pricing display.",
+  "rules": [
+    "Official vendor source only.",
+    "Keep annual/monthly billing distinction and units explicit.",
+    "Do not infer dynamic, regional or unpublished prices.",
+    "Distinguish minimum seats/licenses and usage-based charges.",
+    "Remain in_progress pending independent review and schema validation."
+  ],
+  "records": [
+    {
+      "catalogId": 176,
+      "name": "Otter",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Otter",
+          "productName": "Otter",
+          "productUrl": "https://otter.ai/pricing",
+          "officialHomepageUrl": "https://otter.ai",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium_per_user_subscription",
+          "freePlan": "yes",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "USD vendor display; regional taxes/currency and local checkout may vary",
+          "startingPrice": 0,
+          "billingInterval": "varies_by_plan",
+          "billingUnit": "See plan-level unit; per seat, agent, organizer, license, endpoint, message or contract as applicable.",
+          "minimumSeats": null,
+          "pricingPageUrl": "https://otter.ai/pricing",
+          "checkedAt": "2026-12-20",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Basic",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "300 transcription minutes/month; 3 lifetime file imports",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "otter-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": 8.49,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "per user/month annual; $16.99 monthly",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "otter-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Business",
+              "status": "available",
+              "price": 30,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "per user/month; $24 promotional price for first 3 months",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "otter-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_or_unpublished",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "custom pricing",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "otter-pricing-001-official"
+              ]
+            }
+          ],
+          "pricingNotes": "Basic free: 300 transcription minutes/month and 3 lifetime audio/video imports. Pro $8.49/user/month billed annually or $16.99 monthly; 1,200 in-app recording minutes and 10 monthly file imports. Business list price $30/user/month; temporary promotion $24 for first 3 months; unlimited meetings and imports. Enterprise custom. Trial not stated."
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "evidence": [
+          {
+            "id": "otter-pricing-001-official",
+            "url": "https://otter.ai/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Basic free: 300 transcription minutes/month and 3 lifetime audio/video imports. Pro $8.49/user/month billed annually or $16.99 monthly; 1,200 in-app recording minutes and 10 monthly file imports. Business list price $30/user/month; temporary promotion $24 for first 3 months; unlimited meetings and imports. Enterprise custom. Trial not stated."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official vendor page checked; unpublished or region-dependent values remain null."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-20",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "Batch capture from official pricing page. Independent review and schema validation required; null values intentionally preserve unknown pricing."
+        }
+      }
+    }
+  ]
+}
