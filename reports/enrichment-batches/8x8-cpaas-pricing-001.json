@@ -1,0 +1,126 @@
+{
+  "batchId": "8x8-cpaas-pricing-001",
+  "createdAt": "2026-12-20",
+  "scope": "D1.6 official pricing evidence for catalog ID 199, 8x8 CPaaS; internal artifact, not public catalog overwrite.",
+  "targetMarket": "USD official vendor pricing display.",
+  "rules": [
+    "Official vendor source only.",
+    "Keep annual/monthly billing distinction and units explicit.",
+    "Do not infer dynamic, regional or unpublished prices.",
+    "Distinguish minimum seats/licenses and usage-based charges.",
+    "Remain in_progress pending independent review and schema validation."
+  ],
+  "records": [
+    {
+      "catalogId": 199,
+      "name": "8x8 CPaaS",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "8x8 CPaaS",
+          "productName": "8x8 CPaaS",
+          "productUrl": "https://cpaas.8x8.com/en/pricing/sms-pricing/",
+          "officialHomepageUrl": "https://cpaas.8x8.com",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "usage_based_per_message_and_commitment",
+          "freePlan": "yes",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "USD vendor display; regional taxes/currency and local checkout may vary",
+          "startingPrice": 0,
+          "billingInterval": "varies_by_plan",
+          "billingUnit": "See plan-level unit; per seat, agent, organizer, license, endpoint, message or contract as applicable.",
+          "minimumSeats": null,
+          "pricingPageUrl": "https://cpaas.8x8.com/en/pricing/sms-pricing/",
+          "checkedAt": "2026-12-20",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Pay as you go",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "100 free messages; destination-country rates vary",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "8x8-cpaas-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Subscription",
+              "status": "available",
+              "price": 500,
+              "currency": "USD",
+              "billingInterval": "monthly_minimum",
+              "billingUnit": "minimum $500/month spend; annual commitment; customized rates",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "8x8-cpaas-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_or_unpublished",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "custom omnichannel messaging quote",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "8x8-cpaas-pricing-001-official"
+              ]
+            }
+          ],
+          "pricingNotes": "Pay-as-you-go: top up by message usage, no commitment/contract; 100 free messages via 8x8 Connect. Subscription: customized SMS rates with annual commitment and minimum US$500/month spend; 3 seats. Enterprise custom. Actual per-message rates depend on destination country and account/subaccount; pricing portal/API required. Do not assign one universal SMS rate."
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "evidence": [
+          {
+            "id": "8x8-cpaas-pricing-001-official",
+            "url": "https://cpaas.8x8.com/en/pricing/sms-pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Pay-as-you-go: top up by message usage, no commitment/contract; 100 free messages via 8x8 Connect. Subscription: customized SMS rates with annual commitment and minimum US$500/month spend; 3 seats. Enterprise custom. Actual per-message rates depend on destination country and account/subaccount; pricing portal/API required. Do not assign one universal SMS rate."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official vendor page checked; unpublished or region-dependent values remain null."
+          },
+          {
+            "id": "8x8-cpaas-rate-guide",
+            "url": "https://support.cpaas.8x8.com/hc/en-us/articles/115005112526-Where-do-I-find-SMS-pricing",
+            "sourceType": "official_help_center",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "SMS rates are obtained in 8x8 Connect by selecting destination country and subaccount or via SMS price list API"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Rates are account/country specific."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-20",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "Batch capture from official pricing page. Independent review and schema validation required; null values intentionally preserve unknown pricing."
+        }
+      }
+    }
+  ]
+}
