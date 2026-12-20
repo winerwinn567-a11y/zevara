@@ -21,7 +21,19 @@
     "reviewedProfiles": 100,
     "profileUpdates": 100,
     "pendingProfiles": 0,
-    "note": "Batch 001 evidence collection reached 100/100. This is NOT QA completion: all profiles remain in_progress pending independent review, schema validation, conflict resolution, and final QA."
+    "note": "Batch 001 evidence collection reached 100/100. Structural schema and evidence-reference checks passed for the batch artifacts. All 100 profiles remain in_progress pending independent factual review, conflict resolution and final QA; do not publish as completed.",
+    "schemaValidation": {
+      "status": "passed_for_all_batch_001_profile_artifacts",
+      "validatedAt": "2026-12-20",
+      "checks": [
+        "JSON structure and required schema fields",
+        "Allowed enum values",
+        "Field types and formats",
+        "Required evidence arrays",
+        "All evidenceRefs resolve to evidence IDs within each profile"
+      ],
+      "note": "Profile artifacts remain in_progress. This check is schema/structural validation only; it is not independent factual review, live checkout confirmation, or final QA."
+    }
   },
   "items": [
     {
