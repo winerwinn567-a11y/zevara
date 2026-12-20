@@ -36,7 +36,7 @@
           "billingUnit": "Pro $17/month equivalent with $200 billed upfront annually; $20 monthly. Team Standard $20/seat/month annual or $25 monthly; Premium $100 annual or $125 monthly. Enterprise seat price $20/seat/month annual plus API usage, 20-seat minimum.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://claude.com/pricing",
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-21",
           "status": "current",
           "plans": [
             {
@@ -58,7 +58,7 @@
               "price": 17,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "$200 billed upfront annually ($17/month equivalent); $20 monthly; tax excluded",
+              "billingUnit": "$200 billed annually ($17/month equivalent); $20 monthly; tax excluded.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
@@ -71,7 +71,7 @@
               "price": 100,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Individual Max subscription; usage tier and exact price options should be checked at checkout; source page lists Max but dynamic individual price values not captured in extract",
+              "billingUnit": "$100/month; 5x Pro usage every 5 hours and weekly; includes $100/month API credits; usage limits apply.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
@@ -115,6 +115,19 @@
               "region": "United States",
               "evidenceRefs": [
                 "claude-price-2026"
+              ]
+            },
+            {
+              "name": "Ultra",
+              "status": "available",
+              "price": 200,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$200/month; 10x Pro weekly usage; no 5-hour limit for verified accounts; includes $200/month API credits",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "claude-price-2026-12-21"
               ]
             }
           ],
@@ -169,14 +182,28 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Current official pricing page extraction. Max individual tier was listed but exact amount not captured in the page extract; existing $100 value retained but explicitly marked for checkout verification rather than treated as freshly verified. Ultra tier omitted pending visible price capture."
+          },
+          {
+            "id": "claude-price-2026-12-21",
+            "url": "https://claude.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-21",
+            "supports": [
+              "Individual plans Free, Pro, Max and Ultra; Pro $17/month equivalent on annual billing ($200 upfront) or $20 monthly; Max $100/month; Ultra $200/month.",
+              "Team Standard $20/seat/month annual or $25 monthly; Premium $100 annual or $125 monthly; teams 2–150 seats.",
+              "Max includes 5x Pro usage and $100/month API credits; Ultra includes 10x Pro weekly usage and $200/month API credits."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current official pricing page. Prices exclude applicable taxes; usage allowances are subject to rolling session/weekly limits and model/feature use. Enterprise pricing not listed on this page."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-12",
+          "reviewedAt": "2026-12-21",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Initial pricing evidence capture from official vendor pricing page; requires independent review and schema validation before publication."
+          "notes": "Independent QA update: official current pricing page explicitly lists Ultra $200/month, which was missing from the earlier captured individual tiers. Team Standard/Premium are separately scoped. Enterprise pricing not established by this public page; do not infer from Team pricing."
         }
       }
     },
