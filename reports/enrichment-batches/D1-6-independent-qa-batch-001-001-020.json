@@ -1,0 +1,166 @@
+{
+  "schemaVersion": "1.0",
+  "reportId": "D1-6-independent-qa-batch-001-001-020",
+  "checkedAt": "2026-12-21",
+  "scope": {
+    "batchId": "D1-6-review-batch-001-100",
+    "catalogIds": [
+      3,
+      8,
+      9,
+      11,
+      12,
+      17,
+      20,
+      22,
+      29,
+      35,
+      36,
+      39,
+      40,
+      43,
+      45,
+      46,
+      51,
+      52,
+      53,
+      54
+    ],
+    "limit": "Independent official-source cross-check of currently accessible price/plan claims; not full checkout or every feature/limit verification."
+  },
+  "summary": {
+    "profilesInScope": 20,
+    "profilesWithFreshOfficialCrossCheck": 9,
+    "profilesWithCorrectionsApplied": 2,
+    "profilesStillAwaitingIndependentCrossCheck": 11,
+    "completedProfiles": 0
+  },
+  "checks": [
+    {
+      "catalogId": 12,
+      "name": "ClickUp",
+      "result": "corroborated_selected_claims",
+      "source": "https://clickup.com/pricing",
+      "checkedAt": "2026-12-21",
+      "findings": [
+        "Free Forever $0; Core $9/user/month billed yearly; Business $17; Enterprise custom; MAX $100/user/month billed yearly.",
+        "Free tier includes 60 MB storage, unlimited tasks and unlimited free members."
+      ],
+      "remaining": "Verify full tier entitlements and regional checkout."
+    },
+    {
+      "catalogId": 6,
+      "name": "HubSpot (CRM item cross-referenced)",
+      "result": "corroborated_with_product_scope_warning",
+      "source": "https://www.hubspot.com/pricing/suite",
+      "checkedAt": "2026-12-21",
+      "findings": [
+        "Free $0 up to 2 users; Starter standard $20/seat/month with new-customer promotional price $7/seat/month; Professional bundle starts $1,300/month including 6 seats; Enterprise bundle starts $4,700/month including 8 seats."
+      ],
+      "remaining": "The stored catalog entry describes HubSpot CRM but its higher tiers are Customer Platform bundle prices, not directly comparable standalone CRM tiers; preserve explicit scope warning."
+    },
+    {
+      "catalogId": 10,
+      "name": "monday.com",
+      "result": "correction_applied",
+      "source": "https://monday.com/pricing",
+      "checkedAt": "2026-12-21",
+      "findings": [
+        "Free up to 2 seats; Basic $9, Standard $12 and Pro $19 per seat/month billed annually.",
+        "Paid plans have minimum seat packs starting at 3 seats; eligible customers joining on/after 2026-05-06 also purchase a minimum monthly AI credit bucket."
+      ],
+      "correction": "Set paid minimum seats and plan minimumQuantity to 3; added AI credit minimum context and official evidence."
+    },
+    {
+      "catalogId": 42,
+      "name": "Zoom",
+      "result": "correction_applied",
+      "source": "https://zoom.us/pricing/",
+      "checkedAt": "2026-12-21",
+      "findings": [
+        "Workplace Pro $14.16/user/month billed annually; Business $18.33/user/month billed annually; Enterprise contact sales; Basic free with 40-minute meetings."
+      ],
+      "correction": "Replaced stale/incorrect Business $12.83 with current official $18.33/user/month annual price; monthly Business checkout and minimum seats remain unconfirmed."
+    },
+    {
+      "catalogId": 2,
+      "name": "Mailchimp",
+      "result": "corroborated_selected_claims",
+      "source": "https://mailchimp.com/help/about-mailchimp-pricing-plans/",
+      "checkedAt": "2026-12-21",
+      "findings": [
+        "Free plan up to 250 contacts, 500 monthly sends, daily cap 250; Essentials starting price applies at 500 contacts and scales with contact count."
+      ],
+      "remaining": "Verify current paid plan prices, trials, and billing terms."
+    },
+    {
+      "catalogId": 4,
+      "name": "Kit (formerly ConvertKit)",
+      "result": "corroborated_selected_claims",
+      "source": "https://kit.com/pricing",
+      "checkedAt": "2026-12-21",
+      "findings": [
+        "Free up to 10,000 subscribers; Creator shown at $33/month equivalent for 1,000 subscribers with $390 billed yearly; 14-day no-card trial."
+      ],
+      "remaining": "Verify Creator Pro exact annual total and subscriber-tier assumptions."
+    },
+    {
+      "catalogId": 13,
+      "name": "Figma",
+      "result": "corroborated_selected_claims",
+      "source": "https://www.figma.com/pricing/",
+      "checkedAt": "2026-12-21",
+      "findings": [
+        "Starter free; Professional Full $16/month, Dev $12/month, Collab $3/month; Organization annual Full $55/month, Dev $25/month, Collab $5/month."
+      ],
+      "remaining": "Confirm annual billing for Organization and complete seat/add-on model."
+    },
+    {
+      "catalogId": 14,
+      "name": "Canva",
+      "result": "corroborated_selected_claims",
+      "source": "https://www.canva.com/pricing/?locale=en-US",
+      "checkedAt": "2026-12-21",
+      "findings": [
+        "Free $0 for one person; Pro standard price $18/month for one person; current promotional display must be separated from list price."
+      ],
+      "remaining": "Verify Business tier price and full billing/seat scope."
+    },
+    {
+      "catalogId": 40,
+      "name": "Bitwarden",
+      "result": "corroborated_selected_claims",
+      "source": "https://bitwarden.com/pricing/",
+      "checkedAt": "2026-12-21",
+      "findings": [
+        "Premium $1.65/month billed annually ($19.80/year); Families $3.99/month billed annually ($47.88/year) for up to 6 users; Teams $4/user/month annual; Enterprise $6/user/month annual; free personal tier."
+      ],
+      "remaining": "Verify all plan feature limits and trial conditions at checkout."
+    }
+  ],
+  "notYetCrossChecked": [
+    3,
+    8,
+    9,
+    11,
+    17,
+    20,
+    22,
+    29,
+    35,
+    36,
+    39,
+    43,
+    45,
+    46,
+    51,
+    52,
+    53,
+    54
+  ],
+  "caveats": [
+    "This is a partial independent cross-check, not a final 20/20 sign-off.",
+    "The catalog item IDs in the HubSpot cross-reference are not necessarily the same as the source profile's ID; this entry is a QA note only.",
+    "No profile is marked completed. All remain in_progress until the full batch receives independent review, conflict resolution, schema validation, and final QA."
+  ]
+}
