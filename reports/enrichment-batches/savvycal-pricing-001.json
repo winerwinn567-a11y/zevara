@@ -1,0 +1,129 @@
+{
+  "batchId": "savvycal-pricing-001",
+  "createdAt": "2026-12-20",
+  "scope": "D1.6 official pricing evidence for catalog ID 203, SavvyCal; internal artifact, not public catalog overwrite.",
+  "targetMarket": "USD official vendor pricing display.",
+  "rules": [
+    "Official vendor source only.",
+    "Keep annual/monthly billing distinction and units explicit.",
+    "Do not infer dynamic, regional or unpublished prices.",
+    "Distinguish minimum seats/licenses and usage-based charges.",
+    "Remain in_progress pending independent review and schema validation."
+  ],
+  "records": [
+    {
+      "catalogId": 203,
+      "name": "SavvyCal",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "SavvyCal",
+          "productName": "SavvyCal",
+          "productUrl": "https://savvycal.com/pricing",
+          "officialHomepageUrl": "https://savvycal.com",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium_per_user_subscription",
+          "freePlan": "yes",
+          "freeTrial": "no",
+          "currency": "USD",
+          "region": "USD vendor display; regional taxes/currency and local checkout may vary",
+          "startingPrice": 0,
+          "billingInterval": "varies_by_plan",
+          "billingUnit": "See plan-level unit; per seat, agent, organizer, license, endpoint, message or contract as applicable.",
+          "minimumSeats": null,
+          "pricingPageUrl": "https://savvycal.com/pricing",
+          "checkedAt": "2026-12-20",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "polls and setup; links cannot accept bookings",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "savvycal-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Basic",
+              "status": "available",
+              "price": 10,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "per user/month annual ($120/year); $12 monthly",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "savvycal-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Premium",
+              "status": "available",
+              "price": 16.67,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "per user/month annual ($200/year); $20 monthly",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "savvycal-pricing-001-official"
+              ]
+            }
+          ],
+          "pricingNotes": "Free account allows calendar connections, polls and link setup but booking links cannot accept bookings. Basic $10/user/month annual ($120/year) or $12 monthly. Premium $16.67/user/month annual ($200/year) or $20 monthly. 30-day money-back guarantee; no self-serve free trial. Paid seat required for each meeting host."
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "evidence": [
+          {
+            "id": "savvycal-pricing-001-official",
+            "url": "https://savvycal.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Free account allows calendar connections, polls and link setup but booking links cannot accept bookings. Basic $10/user/month annual ($120/year) or $12 monthly. Premium $16.67/user/month annual ($200/year) or $20 monthly. 30-day money-back guarantee; no self-serve free trial. Paid seat required for each meeting host."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official vendor page checked; unpublished or region-dependent values remain null."
+          },
+          {
+            "id": "savvycal-official-docs",
+            "url": "https://docs.savvycal.com/plans-and-pricing",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Free account cannot accept bookings",
+              "Basic $12 monthly or $120 annually",
+              "Premium $20 monthly or $200 annually",
+              "No self-serve trial; 30-day money-back guarantee"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official vendor documentation corroborates commercial terms."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-20",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "Batch capture from official pricing page. Independent review and schema validation required; null values intentionally preserve unknown pricing."
+        }
+      }
+    }
+  ]
+}
