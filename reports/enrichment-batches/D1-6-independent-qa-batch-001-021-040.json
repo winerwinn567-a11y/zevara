@@ -1,0 +1,263 @@
+{
+  "reportId": "D1-6-independent-qa-batch-001-021-040",
+  "createdAt": "2026-12-21",
+  "scope": "Selected-claim independent cross-check for the next 20 unreviewed profiles in D1-6 review batch 001-100. This is not full profile QA or completion approval.",
+  "targetCatalogIds": [
+    55,
+    56,
+    59,
+    61,
+    62,
+    64,
+    68,
+    70,
+    75,
+    76,
+    78,
+    81,
+    83,
+    84,
+    85,
+    86,
+    87,
+    89,
+    90,
+    91
+  ],
+  "method": "Compared selected plan price, billing basis, free-plan/trial and usage-limit claims with official vendor pricing or help documentation. Regional prices are not inferred. Dynamic checkout, tax, legacy plans and usage-based charges remain caveated where relevant.",
+  "summary": {
+    "checkedProfiles": 20,
+    "selectedClaimsCrosschecked": 20,
+    "profileCorrections": 2,
+    "correctedCatalogIds": [
+      68,
+      84
+    ],
+    "completedProfiles": 0,
+    "profilesRemainInProgress": 20,
+    "ciStatus": "not_verified_for_latest_commit"
+  },
+  "findings": [
+    {
+      "id": 55,
+      "name": "Lovable",
+      "url": "https://lovable.dev/pricing",
+      "checked": [
+        "Free tier grants 5 build credits daily up to 30/month, 20 Cloud credits/month, plus limited AI/connectors credits.",
+        "Workspace credits are shared; plans are not priced per seat; unlimited members.",
+        "Enterprise volume-based quote."
+      ],
+      "result": "Existing recorded $25 Pro/$50 Business and 100 monthly workspace credits require rechecking against current page's selected billing toggle; this cross-check confirms credit-sharing and free grants, not every price."
+    },
+    {
+      "id": 56,
+      "name": "CircleCI",
+      "url": "https://circleci.com/pricing/",
+      "checked": [
+        "Free: up to 6,000 build minutes on small Docker resource class; 5 active users; 30,000 credits/month.",
+        "Performance starts at $15/month and includes 30,000 credits; additional 25,000 credits cost $15.",
+        "Scale is custom; consumption varies by active users and resource class."
+      ],
+      "result": "Existing credit-based model and starting price consistent."
+    },
+    {
+      "id": 59,
+      "name": "Google Gemini",
+      "url": "https://gemini.google/us/subscriptions/?hl=en",
+      "checked": [
+        "US page: Free $0; Google AI Plus $4.99/month; Pro $19.99/month; Ultra displayed with 5x and 20x options at $99.99 and $199.99/month.",
+        "Storage allowances shown as 15GB, 400GB, 5TB, and Ultra tier-specific storage."
+      ],
+      "result": "Selected US price claims consistent; region and feature eligibility vary."
+    },
+    {
+      "id": 61,
+      "name": "Grok",
+      "url": "https://grok.com/pricing",
+      "checked": [
+        "Free $0; Plus $8; Premium $30; Super $100; Ultra $200/month.",
+        "Usage multipliers displayed as 4x, 15x, and 50x Plus for Premium/Super/Ultra."
+      ],
+      "result": "New X Subscription prices differ from legacy Grok Build pricing; keep legacy plans distinct."
+    },
+    {
+      "id": 62,
+      "name": "DeepSeek",
+      "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "checked": [
+        "API rates are token/service based, not a flat subscription.",
+        "V4 Flash/Pro token rates vary by cache hit/miss and peak/off-peak; off-peak is half peak.",
+        "Search/Fetch APIs billed per successful request."
+      ],
+      "result": "Usage-based representation and peak/off-peak caveats consistent; preserve model and service-specific rate units."
+    },
+    {
+      "id": 64,
+      "name": "Microsoft Power BI",
+      "url": "https://www.microsoft.com/en-us/microsoft-fabric/features/power-bi/pricing",
+      "checked": [
+        "US displayed Power BI Pro $14/user/month billed annually; Premium Per User $24/user/month billed annually.",
+        "Free license supports report creation; sharing requires Pro/Premium or qualifying capacity.",
+        "Pro included in Microsoft 365 E5 and Office 365 E5."
+      ],
+      "result": "Selected price and sharing restrictions consistent; local currency/tax may differ."
+    },
+    {
+      "id": 68,
+      "name": "Sentry",
+      "url": "https://sentry.io/pricing/",
+      "checked": [
+        "Current pricing page displays Developer free, Team $29/month, Business $89/month, Enterprise custom.",
+        "Plan baseline telemetry with extra usage billed as consumed; $5 Seer credit/month on paid plans."
+      ],
+      "result": "Corrected previously recorded Team/Business monthly prices from $26/$80 annual-equivalent values to currently displayed $29/$89 monthly list prices. Annual discount was not established in the current page extraction."
+    },
+    {
+      "id": 70,
+      "name": "Squarespace",
+      "url": "https://www.squarespace.com/pricing",
+      "checked": [
+        "14-day free trial; no permanent free plan evidenced.",
+        "Annual/monthly prices: Basic $19/$25; Core $29/$39; Plus $49/$65; Advanced $99/$139 per website/month equivalent.",
+        "Annual website plan includes one year of eligible domain registration; tier-specific AI credits and transaction fees."
+      ],
+      "result": "Existing selected prices and trial status consistent."
+    },
+    {
+      "id": 75,
+      "name": "Trello",
+      "url": "https://trello.com/pricing",
+      "checked": [
+        "Free $0 up to 10 collaborators and 10 boards per Workspace.",
+        "Standard $5 annual/$6 monthly; Premium $10 annual/$12.50 monthly; Enterprise $17.50/user/month billed annually."
+      ],
+      "result": "Selected price and free collaborator cap consistent; trial details should remain unknown unless duration/card requirement independently sourced."
+    },
+    {
+      "id": 76,
+      "name": "BambooHR",
+      "url": "https://www.bamboohr.com/pricing",
+      "checked": [
+        "Core starts $10.25/employee/month, Pro $17.50, Elite $25 for organizations above 25 employees.",
+        "For 25 or fewer employees, flat monthly prices $250/$425/$650.",
+        "Automatic volume discounts; month-to-month or extended term."
+      ],
+      "result": "Recorded FAQ exacts and flat-rate thresholds consistent; headline rounded rates should not replace exact FAQ values."
+    },
+    {
+      "id": 78,
+      "name": "Close",
+      "url": "https://close.com/pricing",
+      "checked": [
+        "Annual prices Solo $9, Essentials $35, Growth $99, Scale $139 per seat/month; monthly $19/$49/$109/$149.",
+        "Solo one user and up to 10,000 leads; 14-day trial without credit card.",
+        "Calling/SMS usage billed separately; AI credits refresh monthly."
+      ],
+      "result": "Selected pricing, trial and usage caveats consistent."
+    },
+    {
+      "id": 81,
+      "name": "folk",
+      "url": "https://www.folk.app/pricing",
+      "checked": [
+        "Standard $24 and Premium $48 per user/month billed yearly; Enterprise starts $80/user/month annual.",
+        "14-day trial, no card required; monthly billing toggle available."
+      ],
+      "result": "Selected price and trial claims consistent; monthly exacts not copied where not shown."
+    },
+    {
+      "id": 83,
+      "name": "Gorgias",
+      "url": "https://www.gorgias.com/pricing",
+      "checked": [
+        "Helpdesk billed by monthly ticket allowance, not agent seats; 50–5,000 tickets/month.",
+        "AI Agent is outcome-billed; Voice and SMS are volume-based add-ons.",
+        "Help Center article updated Dec 14, 2026 confirms ticket usage fee plus additional AI outcome fee."
+      ],
+      "result": "Keep exact plan amounts as requiring checkout confirmation because dynamic pricing breakdown amounts were not visible in the current landing page extraction."
+    },
+    {
+      "id": 84,
+      "name": "Help Scout",
+      "url": "https://www.helpscout.com/pricing/",
+      "checked": [
+        "Free plan: up to 5 users, one Inbox and one Docs site.",
+        "Dedicated Help Scout Support Free Plan article states 25 contacts per monthly cycle; pricing comparison table displays 100 contacts/month.",
+        "Standard $25, Plus $45, Pro $75 per user/month; Envoy $0.75/resolution."
+      ],
+      "result": "Corrected Free contact limit to 25/month using dedicated support documentation; retained note that pricing comparison table conflicts and displays 100."
+    },
+    {
+      "id": 85,
+      "name": "Tidio",
+      "url": "https://help.tidio.com/articles/pricing/",
+      "checked": [
+        "Free: 50 human-handled conversations/month and 100 Flows visitors/month; 50 Lyro AI conversations are one-time.",
+        "New accounts receive 7-day Growth trial without card, then fall to Free.",
+        "Human-only Starter $29/month or $290/year; Growth pricing scales by monthly conversation allowance; Lyro-enabled tiers differ."
+      ],
+      "result": "Trial and free allowance claims confirmed; plan prices must distinguish human-only from Lyro AI pricing."
+    },
+    {
+      "id": 86,
+      "name": "LiveChat / Text",
+      "url": "https://www.livechat.com/pricing/",
+      "checked": [
+        "Current new-trial pricing is Text: Essential $19/user/month annual or $25 monthly; Growth $79 annual or $99 monthly; Enterprise custom.",
+        "Essential 10 AI resolutions/month; Growth 200; AI add-on packages billed separately.",
+        "14-day trial, no card; existing legacy LiveChat customers retain their own plans."
+      ],
+      "result": "Important product boundary: do not apply Text pricing to existing legacy LiveChat subscriptions."
+    },
+    {
+      "id": 87,
+      "name": "Basecamp",
+      "url": "https://basecamp.com/pricing",
+      "checked": [
+        "Personal free: one project, 3 users, 1GB storage.",
+        "Freelancer $29/month, Pro $79, Pro Plus $99; flat account prices with caps.",
+        "Pro Unlimited $199/month billed annually; unlimited users/projects; 30-day trial."
+      ],
+      "result": "Existing flat-account pricing model and selected tiers consistent."
+    },
+    {
+      "id": 89,
+      "name": "Smartsheet",
+      "url": "https://www.smartsheet.com/pricing",
+      "checked": [
+        "Pro $9/member/month annual or $12 monthly; Business $19 annual or $24 monthly.",
+        "Pro 1–10 members; Business minimum 3; Enterprise custom and minimum 10.",
+        "Pro 250 automations/month; unlimited free Contributors; Business unlimited automations."
+      ],
+      "result": "Selected prices and seat minimums consistent; trial duration not established."
+    },
+    {
+      "id": 90,
+      "name": "Teamwork",
+      "url": "https://www.teamwork.com/pricing/",
+      "checked": [
+        "Free up to 5 projects and 5 users.",
+        "Basics $9.99/user/month billed yearly; Accelerate $24.99/user/month billed yearly.",
+        "14-day paid-plan trial without card; AI credit allowances shared at account level; Optimize/Enterprise quote-based."
+      ],
+      "result": "Selected annual prices and free limits consistent; do not infer monthly rates from annual savings."
+    },
+    {
+      "id": 91,
+      "name": "Todoist",
+      "url": "https://www.todoist.com/pricing",
+      "checked": [
+        "Beginner free; Pro $5/month equivalent billed $60 yearly or $7 monthly.",
+        "Business $8/user/month billed $96 yearly or $10 monthly plus local tax.",
+        "Free includes 5 personal and 5 team projects; Pro 300 personal projects; Business up to 500 team projects."
+      ],
+      "result": "Current pricing page confirms price; Business tax caveat and separate billing for multiple teams retained."
+    }
+  ],
+  "limitations": [
+    "This is selected-claim verification, not full feature/security/support/regional-price/add-on/contract review.",
+    "Where official pages are dynamic or show different product families, only directly visible claims are considered verified.",
+    "All 20 profiles remain in_progress; no profile is marked completed.",
+    "No latest-commit CI run has been verified."
+  ]
+}
