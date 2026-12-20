@@ -1,0 +1,161 @@
+{
+  "batchId": "help-scout-pricing-001",
+  "createdAt": "2026-12-20",
+  "scope": "D1.6 pricing evidence for catalog ID 84, Help Scout. Internal review artifact only.",
+  "targetMarket": "USD official sources.",
+  "rules": [
+    "Do not resolve conflicting free-plan limits by guess.",
+    "Paid prices require billing-toggle confirmation.",
+    "Separate per-user pricing from add-on usage fees.",
+    "Profile remains in_progress pending independent review and schema validation."
+  ],
+  "records": [
+    {
+      "catalogId": 84,
+      "name": "Help Scout",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Help Scout",
+          "productName": "Help Scout",
+          "productUrl": "https://www.helpscout.com/",
+          "officialHomepageUrl": "https://www.helpscout.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium_subscription_plus_usage_addons",
+          "freePlan": "yes",
+          "freeTrial": "yes",
+          "currency": "USD",
+          "region": "USD official pricing",
+          "startingPrice": 25,
+          "billingInterval": "monthly",
+          "billingUnit": "Paid plans priced per user/month; Free plan limited by monthly contacts and users. Pricing page offers monthly and annual billing toggle.",
+          "minimumSeats": 1,
+          "pricingPageUrl": "https://www.helpscout.com/pricing/",
+          "checkedAt": "2026-12-20",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Up to 5 users, one Inbox and one Docs site; Help Center support article updated recently states 25 contacts/month. Pricing comparison page crawl shows 100 contacts/month, conflicting source data; confirm account UI before publication.",
+              "minimumQuantity": 1,
+              "region": "Global",
+              "evidenceRefs": [
+                "helpscout-free-plan-2026",
+                "helpscout-pricing-2026"
+              ]
+            },
+            {
+              "name": "Standard",
+              "status": "available",
+              "price": 25,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Per user/month; pricing page shows $25; annual toggle offers 16% discount, but exact annual rate not transcribed from source.",
+              "minimumQuantity": 1,
+              "region": "USD list price",
+              "evidenceRefs": [
+                "helpscout-pricing-2026"
+              ]
+            },
+            {
+              "name": "Plus",
+              "status": "available",
+              "price": 45,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Per user/month; pricing page shows $45; annual toggle offers 16% discount, exact annual rate not transcribed.",
+              "minimumQuantity": 1,
+              "region": "USD list price",
+              "evidenceRefs": [
+                "helpscout-pricing-2026"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "custom_quote",
+              "price": 75,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Per user/month display price $75; pricing page directs users to book a demo; actual contract/availability should be confirmed with sales.",
+              "minimumQuantity": 10,
+              "region": "USD list price",
+              "evidenceRefs": [
+                "helpscout-pricing-2026"
+              ]
+            }
+          ],
+          "pricingNotes": "Pricing page currently presents Free, Standard, Plus and Pro; Free has up to 5 users and 1 Inbox. Free contact allowance conflicts: pricing comparison page crawl reports 100 contacts/month, while Help Scout Support's Free Plan article updated two weeks ago says 25 contacts/month. Keep conflict explicit and do not publish a definitive limit until product UI/source owner reconciles it. Standard $25, Plus $45, Pro $75 per user/month displayed with Monthly/Annual toggle and 16% annual discount label; verify the exact selected toggle at checkout. Envoy AI resolution add-on is $0.75/resolution; a 3-month free trial is advertised. Additional inboxes and Docs sites incur separate fees. Paid plans have a free trial CTA; exact duration/card requirement not established from reviewed source."
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "evidence": [
+          {
+            "id": "helpscout-pricing-2026",
+            "url": "https://www.helpscout.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Free plan, Standard, Plus and Pro plan tiers",
+              "Standard $25/user/month, Plus $45/user/month, Pro $75/user/month displayed",
+              "Monthly/annual billing toggle and 16% annual discount indicator",
+              "Free tier up to five users and one inbox",
+              "Envoy add-on $0.75 per resolution and three-month free trial",
+              "Additional inbox and Docs site add-on charges"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Search extraction did not preserve selected billing toggle, so listed plan prices are provisional monthly display amounts; verify before external publication."
+          },
+          {
+            "id": "helpscout-free-plan-2026",
+            "url": "https://docs.helpscout.com/article/1597-free-plan",
+            "sourceType": "official_help_center",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Free plan up to five users, one Inbox, one Docs site",
+              "Free plan limit of 25 contacts per monthly cycle",
+              "Scout AI services three-month trial"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Recent support article conflicts with pricing comparison page's 100 contacts/month claim. Do not silently reconcile."
+          },
+          {
+            "id": "helpscout-billing-guide-2026",
+            "url": "https://docs.helpscout.com/article/596-billing-and-plans-guide",
+            "sourceType": "official_help_center",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Paid user-based plans billed per user per month",
+              "Monthly and annual billing available",
+              "Additional inboxes and Docs sites priced separately",
+              "30-day money-back guarantee on first payment"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official billing guide."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-20",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "New D1.6 pricing evidence; free-plan contact cap conflict explicitly flagged. Independent review and schema validation required before publication."
+        }
+      }
+    }
+  ]
+}
