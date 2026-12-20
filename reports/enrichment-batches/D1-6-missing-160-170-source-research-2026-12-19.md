@@ -120,3 +120,9 @@ Official source: https://wistia.com/pricing. The current page lists Free at USD 
 
 
 Wistia webinar plan clarification (2026-12-20): the dedicated official webinar pricing page (https://wistia.com/pricing/webinars) lists Webinars at USD 429/month billed annually, up to 500 attendees per webinar and 1.5-hour streams; Webinars Plus at USD 829/month billed annually, up to 1,000 attendees and 3-hour streams. Both are distinct paid webinar tiers, not merely a generic starting-price range.
+
+## Vimeo structured-limit enrichment — 2026-12-20
+
+Added official plan-specific help-center evidence for Core, Professional and Studio, then structured 13 usage-limit records in the ID 169 profile. The records distinguish managed storage (for embeddable and non-public video) from unlimited public non-embeddable storage/bandwidth, and capture managed bandwidth and included seats by plan. Source pages: https://help.vimeo.com/hc/en-us/articles/49786876885137-About-the-Vimeo-Core-plan ; https://help.vimeo.com/hc/en-us/articles/49786887852049-About-the-Vimeo-Professional-plan ; https://help.vimeo.com/hc/en-us/articles/47197205924241-About-the-Vimeo-Studio-plan .
+
+Important unresolved conflict: the 2026 transition notice says legacy Starter, Standard and Advanced plans are being phased out and business-use accounts transition to Studio, while the public upgrade page still displays Starter/Standard/Advanced per-seat pricing. Keep both source captures separate and do not imply that the legacy business tiers are confirmed as generally purchasable after the transition. No trial was inferred from the 2026 transition page. Profile remains `in_progress` pending independent review and reconciliation of the business-page availability, trial terms, and US/UK/Canada/Australia localized pricing.
