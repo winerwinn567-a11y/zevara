@@ -1054,7 +1054,7 @@
           "startingPrice": 9,
           "billingInterval": "annually",
           "billingUnit": "Basic starts at $9/seat/month in a 10-seat annual example; minimum seat packs and team size affect total.",
-          "minimumSeats": 2,
+          "minimumSeats": 3,
           "pricingPageUrl": "https://monday.com/pricing",
           "checkedAt": "2026-12-12",
           "status": "requires_confirmation",
@@ -1079,7 +1079,7 @@
               "currency": "USD",
               "billingInterval": "annually",
               "billingUnit": "Annual example at 10 seats; 250 automation and integration actions/month",
-              "minimumQuantity": 1,
+              "minimumQuantity": 3,
               "region": "United States",
               "evidenceRefs": [
                 "monday-price"
@@ -1092,7 +1092,7 @@
               "currency": "USD",
               "billingInterval": "annually",
               "billingUnit": "$12 per seat/month on annual billing; 10-seat example is $120/month before optional AI credits; final total depends on seat pack and credits.",
-              "minimumQuantity": 1,
+              "minimumQuantity": 3,
               "region": "United States",
               "evidenceRefs": [
                 "monday-price"
@@ -1123,7 +1123,7 @@
               "currency": "USD",
               "billingInterval": "annually",
               "billingUnit": "Displayed annual per-seat amount in retrieved page; verify seat selector and promotion",
-              "minimumQuantity": 1,
+              "minimumQuantity": 3,
               "region": "United States",
               "evidenceRefs": [
                 "monday-price"
@@ -1183,6 +1183,18 @@
               "evidenceRefs": [
                 "monday-price"
               ]
+            },
+            {
+              "metric": "Minimum paid seats",
+              "planName": "Basic, Standard, Pro",
+              "value": 3,
+              "unit": "seats",
+              "period": null,
+              "appliesTo": "paid_plans",
+              "status": "available",
+              "evidenceRefs": [
+                "monday-price-2026"
+              ]
             }
           ]
         },
@@ -1227,14 +1239,28 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Pricing page dynamically uses seat selector; displayed amounts may include promotions and minimum seat packs."
+          },
+          {
+            "id": "monday-price-2026",
+            "url": "https://monday.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-21",
+            "supports": [
+              "AI Workspace Free supports up to 2 seats; Basic $9, Standard $12 and Pro $19 per seat/month billed annually.",
+              "Paid AI Workspace plans require minimum seat packs, starting at 3 seats.",
+              "For customers who joined on or after May 6, 2026, paid plans also include a minimum monthly AI credit bucket purchased alongside seats; Basic 1,000, Standard 2,000 and Pro 3,000 minimum monthly credits."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Independent factual QA cross-check using the current official pricing page and vendor pricing explainer updated Dec 11, 2026. Seat-pack selection and minimum AI credit purchase affect total cost; the published per-seat rate alone is not the complete monthly bill."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-05",
+          "reviewedAt": "2026-12-21",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Pricing page is interactive and displayed a 10-seat configuration; do not compare total monthly cost without normalizing seats and billing period."
+          "notes": "Independent factual QA on 2026-12-21 confirmed annual per-seat rates and corrected paid-plan minimum seat count from an ambiguous value to 3. Minimum monthly AI credit buckets also apply to eligible customers who joined on/after May 6, 2026. Keep in_progress pending checkout normalization and remaining independent checks."
         }
       }
     },
