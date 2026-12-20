@@ -1,0 +1,127 @@
+{
+  "batchId": "zoho-desk-pricing-001",
+  "createdAt": "2026-12-20",
+  "scope": "D1.6 official pricing evidence for catalog ID 186, Zoho Desk; internal artifact, not public catalog overwrite.",
+  "targetMarket": "USD official vendor pricing display.",
+  "rules": [
+    "Official vendor source only.",
+    "Keep annual/monthly billing distinction and units explicit.",
+    "Do not infer dynamic, regional or unpublished prices.",
+    "Distinguish minimum seats/licenses and usage-based charges.",
+    "Remain in_progress pending independent review and schema validation."
+  ],
+  "records": [
+    {
+      "catalogId": 186,
+      "name": "Zoho Desk",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Zoho Desk",
+          "productName": "Zoho Desk",
+          "productUrl": "https://www.zoho.com/desk/pricing.html",
+          "officialHomepageUrl": "https://www.zoho.com",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium_per_user_subscription",
+          "freePlan": "unknown",
+          "freeTrial": "yes",
+          "currency": "USD",
+          "region": "USD vendor display; regional taxes/currency and local checkout may vary",
+          "startingPrice": 7,
+          "billingInterval": "varies_by_plan",
+          "billingUnit": "See plan-level unit; per seat, agent, organizer, license, endpoint, message or contract as applicable.",
+          "minimumSeats": null,
+          "pricingPageUrl": "https://www.zoho.com/desk/pricing.html",
+          "checkedAt": "2026-12-20",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Express",
+              "status": "available",
+              "price": 7,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "per user/month; $9 monthly; max 5 users",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "zoho-desk-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Standard",
+              "status": "available",
+              "price": 14,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "per user/month billed annually",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "zoho-desk-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Professional",
+              "status": "custom_or_unpublished",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "unknown",
+              "billingUnit": "published tier; price not verified",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "zoho-desk-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_or_unpublished",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "unknown",
+              "billingUnit": "published tier; price not verified",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "zoho-desk-pricing-001-official"
+              ]
+            }
+          ],
+          "pricingNotes": "Express $7/user/month annual or $9 monthly, capped at 5 users; flexible trial without credit card. Standard $14/user/month annual displayed; higher Professional and Enterprise tiers exist but full current prices not confirmed in captured official pricing page. Do not fill unknown tiers from third-party sources."
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "evidence": [
+          {
+            "id": "zoho-desk-pricing-001-official",
+            "url": "https://www.zoho.com/desk/pricing.html",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Express $7/user/month annual or $9 monthly, capped at 5 users; flexible trial without credit card. Standard $14/user/month annual displayed; higher Professional and Enterprise tiers exist but full current prices not confirmed in captured official pricing page. Do not fill unknown tiers from third-party sources."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official vendor page checked; unpublished or region-dependent values remain null."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-20",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "Batch capture from official pricing page. Independent review and schema validation required; null values intentionally preserve unknown pricing."
+        }
+      }
+    }
+  ]
+}
