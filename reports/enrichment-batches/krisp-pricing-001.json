@@ -1,0 +1,114 @@
+{
+  "batchId": "krisp-pricing-001",
+  "createdAt": "2026-12-20",
+  "scope": "D1.6 official pricing evidence for catalog ID 175, Krisp; internal artifact, not public catalog overwrite.",
+  "targetMarket": "USD official vendor pricing display.",
+  "rules": [
+    "Official vendor source only.",
+    "Keep annual/monthly billing distinction and units explicit.",
+    "Do not infer dynamic, regional or unpublished prices.",
+    "Distinguish minimum seats/licenses and usage-based charges.",
+    "Remain in_progress pending independent review and schema validation."
+  ],
+  "records": [
+    {
+      "catalogId": 175,
+      "name": "Krisp",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Krisp",
+          "productName": "Krisp",
+          "productUrl": "https://krisp.ai/pricing/",
+          "officialHomepageUrl": "https://krisp.ai",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium_per_user_subscription",
+          "freePlan": "yes",
+          "freeTrial": "yes",
+          "currency": "USD",
+          "region": "USD vendor display; regional taxes/currency and local checkout may vary",
+          "startingPrice": 8,
+          "billingInterval": "varies_by_plan",
+          "billingUnit": "See plan-level unit; per seat, agent, organizer, license, endpoint, message or contract as applicable.",
+          "minimumSeats": null,
+          "pricingPageUrl": "https://krisp.ai/pricing/",
+          "checkedAt": "2026-12-20",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Free trial",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "7_day_trial",
+              "billingUnit": "7 days; no card; full premium feature access",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "krisp-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Core",
+              "status": "available",
+              "price": 8,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "per user/month billed annually; $16/user/month monthly",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "krisp-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Other team tiers",
+              "status": "custom_or_unpublished",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom_or_unpublished",
+              "billingUnit": "public pricing not confirmed",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "krisp-pricing-001-official"
+              ]
+            }
+          ],
+          "pricingNotes": "7-day free trial, no card required. Core is $8/user/month billed annually or $16 monthly. Core includes unlimited AI note-taker, transcription, noise cancellation and recording. Premium feature access during trial; detailed team/enterprise tiers not reliably exposed in page capture. Do not infer further tier pricing."
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "evidence": [
+          {
+            "id": "krisp-pricing-001-official",
+            "url": "https://krisp.ai/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "7-day free trial, no card required. Core is $8/user/month billed annually or $16 monthly. Core includes unlimited AI note-taker, transcription, noise cancellation and recording. Premium feature access during trial; detailed team/enterprise tiers not reliably exposed in page capture. Do not infer further tier pricing."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official vendor page checked; unpublished or region-dependent values remain null."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-20",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "Batch capture from official pricing page. Independent review and schema validation required; null values intentionally preserve unknown pricing."
+        }
+      }
+    }
+  ]
+}
