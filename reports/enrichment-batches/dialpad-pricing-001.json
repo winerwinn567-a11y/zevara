@@ -1,0 +1,114 @@
+{
+  "batchId": "dialpad-pricing-001",
+  "createdAt": "2026-12-20",
+  "scope": "D1.6 official pricing evidence for catalog ID 198, Dialpad; internal artifact, not public catalog overwrite.",
+  "targetMarket": "USD official vendor pricing display.",
+  "rules": [
+    "Official vendor source only.",
+    "Keep annual/monthly billing distinction and units explicit.",
+    "Do not infer dynamic, regional or unpublished prices.",
+    "Distinguish minimum seats/licenses and usage-based charges.",
+    "Remain in_progress pending independent review and schema validation."
+  ],
+  "records": [
+    {
+      "catalogId": 198,
+      "name": "Dialpad",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Dialpad",
+          "productName": "Dialpad",
+          "productUrl": "https://www.dialpad.com/pricing/",
+          "officialHomepageUrl": "https://www.dialpad.com",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "per_user_subscription",
+          "freePlan": "unknown",
+          "freeTrial": "yes",
+          "currency": "USD",
+          "region": "USD vendor display; regional taxes/currency and local checkout may vary",
+          "startingPrice": 15,
+          "billingInterval": "varies_by_plan",
+          "billingUnit": "See plan-level unit; per seat, agent, organizer, license, endpoint, message or contract as applicable.",
+          "minimumSeats": null,
+          "pricingPageUrl": "https://www.dialpad.com/pricing/",
+          "checkedAt": "2026-12-20",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Standard",
+              "status": "available",
+              "price": 15,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "per user/month; monthly billing display",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "dialpad-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": 25,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "per user/month; monthly billing display",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "dialpad-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_or_unpublished",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "custom quote",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "dialpad-pricing-001-official"
+              ]
+            }
+          ],
+          "pricingNotes": "Standard $15/user/month and Pro $25/user/month on monthly billing display; Enterprise custom. Annual/monthly selector and country currencies available, but annual rates not captured. Standard includes unlimited calls, AI meetings and messaging; Pro adds CRM integrations, 24/7 support and multi-office management. Free trial CTA; duration/card terms not confirmed."
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "evidence": [
+          {
+            "id": "dialpad-pricing-001-official",
+            "url": "https://www.dialpad.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Standard $15/user/month and Pro $25/user/month on monthly billing display; Enterprise custom. Annual/monthly selector and country currencies available, but annual rates not captured. Standard includes unlimited calls, AI meetings and messaging; Pro adds CRM integrations, 24/7 support and multi-office management. Free trial CTA; duration/card terms not confirmed."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official vendor page checked; unpublished or region-dependent values remain null."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-20",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "Batch capture from official pricing page. Independent review and schema validation required; null values intentionally preserve unknown pricing."
+        }
+      }
+    }
+  ]
+}
