@@ -1,0 +1,2357 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-12-20T09:44:52.805Z",
+  "purpose": "D1.6 operational review batch 001. Selects the first 100 catalog tools with official-source candidate signals from the latest full-catalog scan. Signals are leads only; no price or plan is verified by this manifest.",
+  "sourceReport": "d1-6-audit-reports:reports/d1-6-pricing-evidence-review-queue.json",
+  "rules": [
+    "Review existing profile first; do not recreate an existing profile.",
+    "Verify each claim directly against vendor-owned official pricing/help/API documentation.",
+    "Separate Free, free trial, paid tiers, usage limits, billing interval, currency and regional availability.",
+    "Do not infer price, convert currencies, or treat extracted text as verified evidence.",
+    "Mark unavailable or custom-quote pricing only when official evidence supports that conclusion.",
+    "Keep profile in_progress until independent review and schema tests pass."
+  ],
+  "summary": {
+    "batchNumber": 1,
+    "targetCount": 100,
+    "firstCatalogId": 3,
+    "lastCatalogId": 203,
+    "verifiedClaims": 0,
+    "completedProfiles": 0
+  },
+  "items": [
+    {
+      "catalogId": 3,
+      "name": "Brevo",
+      "category": "Email Marketing",
+      "existingProfileBatch": "email-marketing-001.json",
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.brevo.com/pricing/",
+          "title": "Pricing Plans | Brevo",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "free_plan": 1,
+        "usage_limit": 3,
+        "billing_interval": 4,
+        "custom_quote": 1,
+        "structured_price": 30,
+        "meta_price": 3
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 8,
+      "name": "Zoho CRM",
+      "category": "CRM",
+      "existingProfileBatch": "crm-productivity-project-management-001.json",
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.zoho.com/crm/complete-feature-list.html",
+          "title": "Feature-wise comparison of Zoho CRM Editions | Zoho CRM",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        },
+        {
+          "url": "https://www.zoho.com/en-us/crm/zohocrm-pricing.html",
+          "title": "Zoho CRM Pricing &amp; Editions | Forever Free for 3 Users",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "usage_limit": 7,
+        "billing_interval": 7,
+        "free_plan": 1,
+        "free_trial": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 9,
+      "name": "Notion",
+      "category": "Productivity",
+      "existingProfileBatch": "crm-productivity-project-management-001.json",
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.notion.com/pricing",
+          "title": "Notion Pricing Plans: Free, Plus, Business, &amp; Enterprise.",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 3,
+        "free_plan": 1,
+        "usage_limit": 4,
+        "billing_interval": 3,
+        "custom_quote": 2
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 11,
+      "name": "Asana",
+      "category": "Project Management",
+      "existingProfileBatch": "crm-productivity-project-management-001.json",
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://asana.com/billing",
+          "title": "Asana Billing • Asana",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "custom_quote": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 12,
+      "name": "ClickUp",
+      "category": "Project Management",
+      "existingProfileBatch": "crm-productivity-project-management-001.json",
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://clickup.com/pricing",
+          "title": "ClickUp Pricing and Plans",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "free_plan": 1,
+        "usage_limit": 5,
+        "billing_interval": 3,
+        "custom_quote": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 17,
+      "name": "Wave",
+      "category": "Accounting",
+      "existingProfileBatch": "design-accounting-communication-commerce-001.json",
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.waveapps.com/pricing",
+          "title": "Wave Pricing - Wave Financial",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "billing_interval": 5
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 20,
+      "name": "WooCommerce",
+      "category": "Ecommerce",
+      "existingProfileBatch": "design-accounting-communication-commerce-001.json",
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://woocommerce.com/pricing/",
+          "title": "WooCommerce Pricing Puts You In Control - WooCommerce",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "free_trial": 1,
+        "billing_interval": 4
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 22,
+      "name": "Grammarly",
+      "category": "AI Tools",
+      "existingProfileBatch": "ai-analytics-hr-documents-support-001.json",
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.grammarly.com/plans",
+          "title": "Grammarly Prices and Plans | Grammarly",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 3,
+        "custom_quote": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 29,
+      "name": "Freshdesk",
+      "category": "Customer Support",
+      "existingProfileBatch": "support-scheduling-seo-automation-001.json",
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.freshworks.com/pricing/",
+          "title": "Freshworks Pricing: Software for ITSM, Customer Service, CRM and more",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "free_trial": 1,
+        "custom_quote": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 35,
+      "name": "Make.com",
+      "category": "Automation",
+      "existingProfileBatch": "support-scheduling-seo-automation-001.json",
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.make.com/pricing",
+          "title": "Pricing &amp; Subscription Packages | Make",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "usage_limit": 2,
+        "billing_interval": 4,
+        "custom_quote": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 36,
+      "name": "Buffer",
+      "category": "Social Media",
+      "existingProfileBatch": "social-hosting-storage-security-forms-video-001.json",
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://buffer.com/pricing",
+          "title": "Pricing | Buffer",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 4,
+        "free_plan": 1,
+        "free_trial": 1,
+        "usage_limit": 4,
+        "billing_interval": 4
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 39,
+      "name": "1Password",
+      "category": "Security",
+      "existingProfileBatch": "social-hosting-storage-security-forms-video-001.json",
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://1password.com/pricing/personal",
+          "title": "Password Manager Pricing for Individuals &amp; Families | 1Password",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        },
+        {
+          "url": "https://1password.com/pricing",
+          "title": "1Password Pricing and Plans | 1Password",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "free_trial": 2,
+        "usage_limit": 3,
+        "billing_interval": 5,
+        "custom_quote": 3
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 40,
+      "name": "Bitwarden",
+      "category": "Security",
+      "existingProfileBatch": "social-hosting-storage-security-forms-video-001.json",
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://bitwarden.com/pricing/",
+          "title": "Bitwarden Password Manager Pricing & Plans | Bitwarden",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "free_trial": 1,
+        "usage_limit": 1,
+        "billing_interval": 3,
+        "custom_quote": 1,
+        "structured_price": 5
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 43,
+      "name": "Airtable",
+      "category": "Database",
+      "existingProfileBatch": "database-web-payments-ai-support-vpn-email-001.json",
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://airtable.com/pricing",
+          "title": "Airtable Pricing | Compare Plans, Features &amp; Costs",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "free_plan": 1,
+        "custom_quote": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 45,
+      "name": "Stripe",
+      "category": "Payments",
+      "existingProfileBatch": "database-web-payments-ai-support-vpn-email-001.json",
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://stripe.com/pricing",
+          "title": "Stripe Pricing &amp; Fees | Simple, Transparent Pricing",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "billing_interval": 2,
+        "custom_quote": 2
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 46,
+      "name": "Jasper",
+      "category": "AI Writing",
+      "existingProfileBatch": "database-web-payments-ai-support-vpn-email-001.json",
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.jasper.ai/pricing",
+          "title": "Plans &amp; Pricing | Jasper",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 2,
+        "usage_limit": 1,
+        "billing_interval": 2,
+        "custom_quote": 2,
+        "structured_price": 3
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 51,
+      "name": "Systeme.io",
+      "category": "Email Marketing",
+      "existingProfileBatch": "email-marketing-002.json",
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://systeme.io/pricing",
+          "title": "Systeme.io Pricing — Free, Startup, Webinar, Unlimited Plans",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "free_plan": 1,
+        "usage_limit": 5,
+        "billing_interval": 4,
+        "structured_price": 4
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 52,
+      "name": "Claude",
+      "category": "AI Assistants",
+      "existingProfileBatch": "pricing-2026-12-official-source-001.json",
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://claude.com/resources/articles/claude-duet",
+          "title": "Introducing Claude Duet | Claude by Anthropic",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "custom_quote": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 53,
+      "name": "Miro",
+      "category": "Collaboration & Whiteboarding",
+      "existingProfileBatch": "pricing-2026-12-official-source-001.json",
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://miro.com/pricing/",
+          "title": "Pricing",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 3,
+        "billing_interval": 4,
+        "custom_quote": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 54,
+      "name": "OpenRouter",
+      "category": "AI Model APIs",
+      "existingProfileBatch": "pricing-2026-12-official-source-002.json",
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://openrouter.ai/pricing",
+          "title": "Pricing | OpenRouter",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 1,
+        "usage_limit": 1,
+        "billing_interval": 2,
+        "custom_quote": 2
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 55,
+      "name": "Lovable",
+      "category": "AI App Builders",
+      "existingProfileBatch": "pricing-2026-12-official-source-002.json",
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://lovable.dev/pricing?product=breeze",
+          "title": "Lovable Pricing",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 3,
+        "free_plan": 1,
+        "usage_limit": 2,
+        "billing_interval": 4,
+        "custom_quote": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 56,
+      "name": "CircleCI",
+      "category": "CI/CD & DevOps",
+      "existingProfileBatch": "pricing-2026-12-official-source-002.json",
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://circleci.com/pricing/",
+          "title": "Pricing and Plan Information - CircleCI",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 4,
+        "usage_limit": 5,
+        "billing_interval": 3
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 59,
+      "name": "Google Gemini",
+      "category": "AI Assistants",
+      "existingProfileBatch": "pricing-2026-12-official-source-002.json",
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://gemini.google/us/subscriptions/?hl=en",
+          "title": "Google AI Pro &amp; Ultra — get access to Gemini 4 Neon &amp; more",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "usage_limit": 4
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 61,
+      "name": "Grok",
+      "category": "AI Assistants",
+      "existingProfileBatch": "pricing-2026-12-official-source-001.json",
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://grok.com/pricing",
+          "title": "Pricing | Grok",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "custom_quote": 2
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 62,
+      "name": "DeepSeek",
+      "category": "AI Assistants & Models",
+      "existingProfileBatch": "pricing-2026-12-official-source-002.json",
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "title": "Models &amp; Pricing | DeepSeek API Docs",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 64,
+      "name": "Microsoft Power BI",
+      "category": "Business Intelligence & Analytics",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.microsoft.com/en-us/microsoft-fabric/features/power-bi/pricing",
+          "title": "Power BI: Pricing Plan | Microsoft Power Platform",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        },
+        {
+          "url": "https://www.microsoft.com/en-us/microsoft-fabric/features/power-bi",
+          "title": "Power BI - Data Visualization | Microsoft Power Platform",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 4,
+        "free_trial": 1,
+        "usage_limit": 5,
+        "billing_interval": 3,
+        "custom_quote": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 68,
+      "name": "Sentry",
+      "category": "Application Monitoring",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://sentry.io/pricing/",
+          "title": "Pricing | Sentry",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "usage_limit": 3,
+        "billing_interval": 3,
+        "custom_quote": 1,
+        "structured_price_range": 2
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 70,
+      "name": "Squarespace",
+      "category": "Website Builders & Ecommerce",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.squarespace.com/invoicing",
+          "title": "Invoicing: Online Invoice Software &mdash; Squarespace",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "free_trial": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 75,
+      "name": "Trello",
+      "category": "Project Management",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://trello.com/pricing",
+          "title": "Which Trello Plan Is Best for You? Our Pricing Guide Can Help",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        },
+        {
+          "url": "https://trello.com/planner",
+          "title": "Trello Planner: Focus and flourish",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "free_plan": 2
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 76,
+      "name": "BambooHR",
+      "category": "HR & Payroll",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.bamboohr.com/pricing",
+          "title": "BambooHR Plans and Pricing",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "free_trial": 1,
+        "billing_interval": 5,
+        "structured_price": 6
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 78,
+      "name": "Close",
+      "category": "CRM & Sales Engagement",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://close.com/pricing",
+          "title": "Close CRM Pricing &amp; Plans | Scale your Sales",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "free_trial": 1,
+        "usage_limit": 1,
+        "billing_interval": 5,
+        "custom_quote": 1,
+        "structured_price": 8
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 81,
+      "name": "folk",
+      "category": "CRM",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.folk.app/pricing",
+          "title": "folk CRM Pricing: Standard, Premium and Enterprise plans",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 3,
+        "free_trial": 1,
+        "billing_interval": 5,
+        "structured_price": 3
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 83,
+      "name": "Gorgias",
+      "category": "Customer Support & Help Desk",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.gorgias.com/pricing",
+          "title": "Gorgias Pricing - AI-Powered Ecommerce CX Platform Plans",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        },
+        {
+          "url": "https://www.gorgias.com/industry/subscriptions",
+          "title": "Subscription Customer Support with Gorgias | Conversational AI for Ecommerce",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "free_trial": 1,
+        "usage_limit": 2,
+        "billing_interval": 3,
+        "custom_quote": 2,
+        "structured_price_range": 2,
+        "structured_price": 8
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 84,
+      "name": "Help Scout",
+      "category": "Customer Support & Help Desk",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.helpscout.com/pricing/",
+          "title": "Help Scout Pricing: Affordable Customer Support Software",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "free_plan": 1,
+        "usage_limit": 1,
+        "billing_interval": 5,
+        "structured_price": 4
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 85,
+      "name": "Tidio",
+      "category": "Customer Support & Live Chat",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.tidio.com/tidio-premium/",
+          "title": "Tailored CX with Trustworthy AI &amp; Expert Support | Tidio",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        },
+        {
+          "url": "https://www.tidio.com/pricing/",
+          "title": "Tidio Pricing—Find the Best Plan for Your Business Needs",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "custom_quote": 2,
+        "price": 5,
+        "free_trial": 1,
+        "billing_interval": 4
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 86,
+      "name": "LiveChat",
+      "category": "Customer Support & Live Chat",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.livechat.com/solutions/subscription-businesses/",
+          "title": "Live Chat for SaaS and Subscription Businesses | LiveChat® | LiveChat.com",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 1,
+        "free_trial": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 87,
+      "name": "Basecamp",
+      "category": "Project Management & Team Collaboration",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://basecamp.com/pricing",
+          "title": "Basecamp &mdash; Pricing",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        },
+        {
+          "url": "https://basecamp.com/projects/quarterly-planning",
+          "title": "Basecamp &mdash; Quarterly Planning project management example",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 4,
+        "free_plan": 2,
+        "free_trial": 1,
+        "usage_limit": 5,
+        "billing_interval": 3
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 89,
+      "name": "Smartsheet",
+      "category": "Work Management",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.smartsheet.com/platform/resource-planning",
+          "title": "Resource Planning | Smartsheet",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        },
+        {
+          "url": "https://www.smartsheet.com/pricing",
+          "title": "Smartsheet Pricing | Smartsheet",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "usage_limit": 1,
+        "billing_interval": 5,
+        "custom_quote": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 90,
+      "name": "Teamwork",
+      "category": "Project Management & Professional Services",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.teamwork.com/product/resource-management/",
+          "title": "Balance Workloads: Resource Management | Teamwork.com",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        },
+        {
+          "url": "https://www.teamwork.com/product/resource-management/capacity-planning/",
+          "title": "Capacity Planning - Resource Management | Teamwork.com",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "free_trial": 4,
+        "custom_quote": 2,
+        "structured_price_range": 4
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 91,
+      "name": "Todoist",
+      "category": "Task Management & Productivity",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.todoist.com/pricing",
+          "title": "Pricing | Todoist",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "billing_interval": 4,
+        "structured_price": 5
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 92,
+      "name": "GitLab",
+      "category": "DevOps & Software Development",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://about.gitlab.com/pricing/",
+          "title": "Pricing",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        },
+        {
+          "url": "https://about.gitlab.com/platform/",
+          "title": "GitLab Platform - Speed with control",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 4,
+        "free_trial": 2,
+        "usage_limit": 1,
+        "billing_interval": 6,
+        "custom_quote": 3,
+        "structured_price": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 94,
+      "name": "Docker",
+      "category": "Developer Tools & Containers",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.docker.com/newsletter-subscription/",
+          "title": "Docker Newsletter | Docker",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        },
+        {
+          "url": "https://www.docker.com/pricing/",
+          "title": "Pricing | Docker",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "custom_quote": 3,
+        "price": 5,
+        "usage_limit": 5,
+        "billing_interval": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 98,
+      "name": "Greenhouse",
+      "category": "Applicant Tracking & Recruiting",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.greenhouse.com/pricing",
+          "title": "Greenhouse Plans &amp; Pricing | Core, Plus &amp; Pro",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "custom_quote": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 102,
+      "name": "Qlik",
+      "category": "Business Intelligence & Data Integration",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.qlik.com/us/di/pricing",
+          "title": "Data integration pricing | Qlik Talend Cloud",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        },
+        {
+          "url": "https://www.qlik.com/us/da/pricing",
+          "title": "Analytics pricing | Qlik Cloud Analytics",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "free_trial": 2,
+        "custom_quote": 2,
+        "price": 3,
+        "usage_limit": 3,
+        "billing_interval": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 105,
+      "name": "Looker",
+      "category": "Business Intelligence & Embedded Analytics",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://cloud.google.com/pricing",
+          "title": "Pricing Overview | Google Cloud",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 2,
+        "free_trial": 1,
+        "billing_interval": 1,
+        "custom_quote": 3
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 112,
+      "name": "Crazy Egg",
+      "category": "Website Analytics & Optimization",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.crazyegg.com/pricing",
+          "title": "Crazy Egg Pricing",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 4,
+        "free_trial": 2,
+        "billing_interval": 2,
+        "custom_quote": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 114,
+      "name": "Optimizely",
+      "category": "Digital Experience & Experimentation",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.optimizely.com/plans",
+          "title": "Plans and pricing for Optimizely products",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "custom_quote": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 115,
+      "name": "LaunchDarkly",
+      "category": "Feature Management & Experimentation",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://launchdarkly.com/pricing/",
+          "title": "LaunchDarkly Pricing | Compare Plans &amp; Features",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        },
+        {
+          "url": "https://launchdarkly.com/policies/subscription-terms/",
+          "title": "Terms of Service | LaunchDarkly",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "free_trial": 3,
+        "billing_interval": 5,
+        "free_plan": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 116,
+      "name": "Statsig",
+      "category": "Product Development & Experimentation",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.statsig.com/pricing",
+          "title": "Statsig | The modern product development platform",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 2,
+        "billing_interval": 1,
+        "custom_quote": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 117,
+      "name": "GrowthBook",
+      "category": "Feature Flags & Experimentation",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.growthbook.io/pricing",
+          "title": "Predictable Pricing – Free Tiers, Enterprise Plans | GrowthBook",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 4,
+        "usage_limit": 5,
+        "custom_quote": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 118,
+      "name": "Flagsmith",
+      "category": "Feature Flags & Remote Configuration",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.flagsmith.com/pricing",
+          "title": "Pricing - Flagsmith",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "free_plan": 1,
+        "free_trial": 1,
+        "usage_limit": 4,
+        "billing_interval": 4,
+        "custom_quote": 1,
+        "structured_price": 5
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 119,
+      "name": "Clerk",
+      "category": "Authentication & User Management",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://clerk.com/pricing",
+          "title": "Pricing — Free Up to 50K Users | Plans from $0/mo",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "usage_limit": 1,
+        "billing_interval": 4,
+        "custom_quote": 2,
+        "structured_price_range": 2,
+        "structured_price": 3
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 120,
+      "name": "Auth0",
+      "category": "Identity & Access Management",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://auth0.com/startups",
+          "title": "Auth0 for Startups | Enjoy One Year Free | Auth0",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        },
+        {
+          "url": "https://auth0.com/nonprofits",
+          "title": "Authentication and Authorization for Nonprofits | Auth0",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "free_plan": 1,
+        "billing_interval": 1,
+        "structured_price": 2
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 121,
+      "name": "Okta",
+      "category": "Identity & Access Management",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.okta.com/pricing/",
+          "title": "Plans and Pricing | Okta",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        },
+        {
+          "url": "https://www.okta.com/services/success-and-support/",
+          "title": "Customer Success and Support Services",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "free_trial": 2
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 122,
+      "name": "WorkOS",
+      "category": "Enterprise Authentication & Identity",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://workos.com/support-plans",
+          "title": "Support Plans — WorkOS",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        },
+        {
+          "url": "https://workos.com/pricing",
+          "title": "Pricing — WorkOS",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 7,
+        "billing_interval": 3,
+        "custom_quote": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 123,
+      "name": "Supabase",
+      "category": "Backend as a Service & Database",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://supabase.com/pricing",
+          "title": "Pricing &amp; Fees | Supabase",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "free_plan": 1,
+        "usage_limit": 5,
+        "billing_interval": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 125,
+      "name": "MongoDB Atlas",
+      "category": "Cloud Database & Data Platform",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.mongodb.com/pricing",
+          "title": "Pricing | MongoDB",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "free_plan": 2,
+        "usage_limit": 5,
+        "billing_interval": 2,
+        "structured_price_range": 3
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 126,
+      "name": "Redis Cloud",
+      "category": "Managed Database & Caching",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://redis.io/pricing/",
+          "title": "Redis Pricing | Redis",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "billing_interval": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 129,
+      "name": "Ghost",
+      "category": "Publishing & Newsletter Platforms",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://ghost.org/pricing/",
+          "title": "Ghost(Pro) - Official managed hosting for Ghost",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 3,
+        "usage_limit": 1,
+        "billing_interval": 3,
+        "custom_quote": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 132,
+      "name": "Strapi",
+      "category": "Headless CMS & Developer Tools",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://strapi.io/pricing-cms",
+          "title": "Strapi | CMS Pricing &amp; Plans",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "free_plan": 1,
+        "usage_limit": 3,
+        "billing_interval": 4,
+        "custom_quote": 2
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 133,
+      "name": "Storyblok",
+      "category": "Headless CMS & Content Management",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.storyblok.com/pricing",
+          "title": "Pricing | Storyblok",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "free_trial": 1,
+        "usage_limit": 5,
+        "billing_interval": 5,
+        "custom_quote": 1,
+        "structured_price": 5
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 134,
+      "name": "Builder.io",
+      "category": "Visual Development & Headless CMS",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.builder.io/pricing",
+          "title": "Pricing — Builder.io",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 4,
+        "usage_limit": 2,
+        "billing_interval": 3,
+        "custom_quote": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 137,
+      "name": "Paddle",
+      "category": "SaaS Billing & Merchant of Record",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.paddle.com/billing-faqs",
+          "title": "Billing FAQs | Paddle",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 1,
+        "free_plan": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 138,
+      "name": "Chargebee",
+      "category": "Subscription Billing & Revenue Management",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.chargebee.com/pricing/",
+          "title": "Plans and Pricing - Chargebee",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "free_trial": 1,
+        "usage_limit": 1,
+        "billing_interval": 1,
+        "structured_price": 3
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 139,
+      "name": "Recurly",
+      "category": "Subscription Management & Billing",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://recurly.com/subscriptions-reimagined/",
+          "title": "Subscriptions reimagined: Grow and retain with Recurly",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        },
+        {
+          "url": "https://recurly.com/pricing/",
+          "title": "Recurly Pricing and Plans | Recurly",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "free_trial": 3,
+        "price": 5,
+        "billing_interval": 3,
+        "custom_quote": 1,
+        "structured_price": 3
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 144,
+      "name": "Adobe Acrobat Sign",
+      "category": "E-Signature & Document Management",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://mas.adobe.com/studio.html",
+          "title": "Merch at Scale Studio",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        },
+        {
+          "url": "https://www.adobe.com/acrobat/business/pricing-plans.html",
+          "title": "PDF and e-signature pricing and plans for business | Adobe Acrobat",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "free_trial": 1,
+        "billing_interval": 3,
+        "custom_quote": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 145,
+      "name": "Workato",
+      "category": "Integration Platform & Automation",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.workato.com/ai-control-plane",
+          "title": "Control &amp; Action Plane | Workato",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        },
+        {
+          "url": "https://www.workato.com/pricing",
+          "title": "Workato Pricing Model: Here’s How It Works | Workato",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "custom_quote": 2
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 146,
+      "name": "Tray.ai",
+      "category": "Integration Platform & Automation",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://tray.ai/pricing/",
+          "title": "Tray.io pricing, now Tray.ai: Free, Pro, Team | Tray.ai",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        },
+        {
+          "url": "https://tray.ai/platform/ipaas/connectivity/",
+          "title": "Integration Connectivity for Your Apps and APIs | Tray.ai",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "usage_limit": 4,
+        "custom_quote": 3,
+        "structured_price": 2
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 149,
+      "name": "SE Ranking",
+      "category": "SEO & Search Marketing",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://seranking.com/subscription.html",
+          "title": "Subscription - SE Ranking",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "free_trial": 2,
+        "usage_limit": 5,
+        "billing_interval": 4,
+        "custom_quote": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 152,
+      "name": "Clearscope",
+      "category": "SEO Content Optimization",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.clearscope.io/pricing",
+          "title": "Plans &amp; Pricing | Clearscope",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "free_trial": 1,
+        "billing_interval": 2,
+        "custom_quote": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 154,
+      "name": "Mural",
+      "category": "Visual Collaboration & Whiteboarding",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.mural.co/use-case/strategic-planning",
+          "title": "Strategic planning for setting objectives and goals | Mural",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        },
+        {
+          "url": "https://www.mural.co/pricing",
+          "title": "Mural pricing | From free to enterprise-grade plans",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "free_plan": 1,
+        "billing_interval": 4
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 157,
+      "name": "Whimsical",
+      "category": "Visual Workspace & Diagramming",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://whimsical.com/pricing",
+          "title": "Whimsical Pricing - Free &amp; Paid Plans",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 4,
+        "usage_limit": 4,
+        "billing_interval": 3,
+        "custom_quote": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 160,
+      "name": "Sketch",
+      "category": "UI/UX Design & Prototyping",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.sketch.com/pricing/",
+          "title": "Pricing for individuals, agencies & teams · Sketch",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 4,
+        "free_plan": 1,
+        "free_trial": 1,
+        "usage_limit": 2,
+        "billing_interval": 4,
+        "structured_price": 4
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 163,
+      "name": "Axure RP",
+      "category": "UX Prototyping & Documentation",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.axure.com/pricing",
+          "title": "Purchase Axure RP - Axure",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 2,
+        "free_plan": 1,
+        "billing_interval": 2,
+        "custom_quote": 2
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 164,
+      "name": "Balsamiq",
+      "category": "Wireframing & Prototyping",
+      "existingProfileBatch": "pricing-2026-12-official-source-006.json",
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://balsamiq.com/pricing/",
+          "title": "Balsamiq Pricing: Starter, Teams, Enterprise",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "free_trial": 2,
+        "usage_limit": 4,
+        "billing_interval": 3
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 165,
+      "name": "Zeplin",
+      "category": "Design Handoff & Collaboration",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://zeplin.io/pricing/",
+          "title": "Pricing · Zeplin",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "usage_limit": 5,
+        "billing_interval": 5,
+        "custom_quote": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 166,
+      "name": "Descript",
+      "category": "Audio & Video Editing",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.descript.com/pricing",
+          "title": "Descript Pricing | Plans for Every Creator, Free to Start",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "usage_limit": 4,
+        "billing_interval": 2,
+        "custom_quote": 2
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 167,
+      "name": "Riverside",
+      "category": "Podcast & Video Recording",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://riverside.com/content-planner",
+          "title": "Social Media Content Planner: Schedule &amp; Publish with Riverside",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        },
+        {
+          "url": "https://riverside.com/pricing",
+          "title": "Plans &amp; Pricing - Riverside",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "custom_quote": 2,
+        "price": 5,
+        "free_trial": 1,
+        "billing_interval": 5,
+        "structured_price": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 168,
+      "name": "StreamYard",
+      "category": "Live Streaming & Video Recording",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://streamyard.com/pricing",
+          "title": "StreamYard - Plans &amp; Pricing",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "free_plan": 1,
+        "free_trial": 1,
+        "usage_limit": 1,
+        "billing_interval": 3
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 169,
+      "name": "Vimeo",
+      "category": "Video Hosting & Collaboration",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://vimeo.com/upgrade-plan",
+          "title": "Pricing plans | From free plans to enterprise solutions",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 4,
+        "usage_limit": 3,
+        "structured_price_range": 2
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 170,
+      "name": "Wistia",
+      "category": "Video Marketing & Hosting",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://wistia.com/pricing",
+          "title": "Wistia Pricing | Free, Business, and Enterprise Plans | Wistia",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        },
+        {
+          "url": "https://wistia.com/pricing/getintouch?cta=nav",
+          "title": "Chat with a Wistia Sales Rep | Wistia",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "free_trial": 1,
+        "usage_limit": 5,
+        "billing_interval": 3,
+        "custom_quote": 4
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 173,
+      "name": "ElevenLabs",
+      "category": "AI Voice & Audio Generation",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://elevenlabs.io/pricing",
+          "title": "ElevenLabs Pricing For Creators &amp; Businesses Of All Sizes",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "usage_limit": 5,
+        "billing_interval": 4,
+        "custom_quote": 2,
+        "structured_price": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 174,
+      "name": "Murf AI",
+      "category": "AI Voice & Text-to-Speech",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://help.murf.ai/",
+          "title": "Help Center",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        },
+        {
+          "url": "https://murf.ai/pricing",
+          "title": "Murf AI Pricing &amp; Plans: TTS API, Voice Agents, Content Studio &amp; Dub",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "free_trial": 2,
+        "price": 5,
+        "usage_limit": 5,
+        "billing_interval": 3,
+        "custom_quote": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 175,
+      "name": "Krisp",
+      "category": "Meeting Productivity & Voice AI",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://krisp.ai/pricing/",
+          "title": "Krisp Pricing Plans",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "free_trial": 2,
+        "usage_limit": 2,
+        "billing_interval": 3,
+        "custom_quote": 2
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 176,
+      "name": "Otter",
+      "category": "Meeting Transcription & AI Notes",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://otter.ai/pricing",
+          "title": "Pricing | Otter.ai",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "free_plan": 1,
+        "free_trial": 1,
+        "usage_limit": 5,
+        "billing_interval": 3,
+        "custom_quote": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 178,
+      "name": "Fathom",
+      "category": "Meeting Assistant & AI Notes",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.fathom.ai/integrations/planhat",
+          "title": "Planhat Integration: Sync Fathom calls into your customer platform",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        },
+        {
+          "url": "https://www.fathom.ai/pricing",
+          "title": "Fathom Pricing 2026: Free Plan or Plans from $15/mo",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "free_plan": 2,
+        "free_trial": 1,
+        "usage_limit": 1,
+        "billing_interval": 3,
+        "custom_quote": 2,
+        "structured_price": 7
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 180,
+      "name": "Five9",
+      "category": "Contact Center & Customer Experience",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.five9.com/pricing",
+          "title": "Five9 Pricing - CCaaS Pricing - Cloud Contact Center Pricing | Five9",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 2,
+        "billing_interval": 1,
+        "custom_quote": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 182,
+      "name": "LiveAgent",
+      "category": "Customer Support & Help Desk",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.liveagent.com/pricing/",
+          "title": "LiveAgent Pricing & Plans: AI on Every Plan, 30-Day Free Trial",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        },
+        {
+          "url": "https://www.liveagent.com/migration/",
+          "title": "Migrate to LiveAgent: Free Help Desk Migration by Our Team",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 6,
+        "free_trial": 2,
+        "usage_limit": 4,
+        "billing_interval": 7,
+        "custom_quote": 2,
+        "structured_price_range": 2,
+        "structured_price": 4
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 183,
+      "name": "Front",
+      "category": "Customer Service & Shared Inbox",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://front.com/pricing",
+          "title": "Front Pricing and Plans | Front",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "usage_limit": 2,
+        "billing_interval": 3,
+        "custom_quote": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 184,
+      "name": "Kustomer",
+      "category": "Customer Service CRM",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.kustomer.com/pricing/",
+          "title": "Pricing &amp; ROI Calculator | Kustomer",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "usage_limit": 1,
+        "billing_interval": 2
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 186,
+      "name": "Zoho Desk",
+      "category": "Customer Support & Help Desk",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.zoho.com/desk/pricing.html?source_from=zdesk_homepage",
+          "title": "Zoho Desk Pricing &amp; Editions | Flexible free trial",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "free_trial": 1,
+        "billing_interval": 4,
+        "custom_quote": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 187,
+      "name": "HubSpot Service Hub",
+      "category": "Customer Service & CRM",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.hubspot.com/products/marketing",
+          "title": "Marketing Software that Grows and Converts Demand | HubSpot",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        },
+        {
+          "url": "https://www.hubspot.com/products/sales",
+          "title": "AI Sales Software for Pipeline &amp; Closed Deals | HubSpot",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "free_trial": 2,
+        "billing_interval": 2,
+        "custom_quote": 2,
+        "structured_price": 13
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 188,
+      "name": "Freshservice",
+      "category": "IT Service Management",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.freshworks.com/pricing/",
+          "title": "Freshworks Pricing: Software for ITSM, Customer Service, CRM and more",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "free_trial": 1,
+        "custom_quote": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 192,
+      "name": "NinjaOne",
+      "category": "IT Management & Endpoint Operations",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.ninjaone.com/pricing/",
+          "title": "NinjaOne Pricing - Endpoint Management Software | NinjaOne Pricing",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "free_trial": 1,
+        "billing_interval": 2,
+        "custom_quote": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 196,
+      "name": "GoTo Meeting",
+      "category": "Video Conferencing & Online Meetings",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.goto.com/pricing/meeting",
+          "title": "GoTo Meeting Plans &amp; Pricing | Online Meetings Solution | GoTo",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "free_trial": 2,
+        "billing_interval": 3,
+        "custom_quote": 1,
+        "structured_price": 3
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 198,
+      "name": "Dialpad",
+      "category": "Business Communications & Contact Center",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.dialpad.com/pricing/",
+          "title": "Dialpad Plans &amp; Pricing | Dialpad",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "free_trial": 1,
+        "usage_limit": 5,
+        "billing_interval": 3,
+        "custom_quote": 2
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 199,
+      "name": "8x8 CPaaS",
+      "category": "Communications Platform & APIs",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://cpaas.8x8.com/en/pricing/sms-pricing/",
+          "title": "SMS Pricing - 8x8 CPaaS",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        },
+        {
+          "url": "https://cpaas.8x8.com/en/pricing/messaging-apps-pricing/",
+          "title": "Flexible Messaging Apps Pricing - 8x8 CPaaS",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 6,
+        "usage_limit": 4,
+        "billing_interval": 6,
+        "custom_quote": 1
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 200,
+      "name": "Aircall",
+      "category": "Business Phone & Cloud Calling",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://aircall.io/pricing/",
+          "title": "Aircall Pricing &amp; Plans: AI-Powered Calling, Voice Agents &amp; 250+ Integrations | Aircall",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 3,
+        "billing_interval": 4,
+        "custom_quote": 2,
+        "structured_price": 17,
+        "structured_price_range": 2
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 202,
+      "name": "Acuity Scheduling",
+      "category": "Appointment Scheduling & Booking",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://www.acuityscheduling.com/pricing?entry_point=acuity&btn=nav",
+          "title": "Acuity Scheduling Pricing Plans &amp; Features",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        },
+        {
+          "url": "https://www.acuityscheduling.com/pricing",
+          "title": "Acuity Scheduling Pricing Plans &amp; Features",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 10,
+        "free_trial": 4,
+        "billing_interval": 4
+      },
+      "reviewState": "not_yet_reviewed"
+    },
+    {
+      "catalogId": 203,
+      "name": "SavvyCal",
+      "category": "Scheduling & Calendar Management",
+      "existingProfileBatch": null,
+      "pricingStatus": "candidate_signals_needs_review",
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms",
+      "officialSourceCandidates": [
+        {
+          "url": "https://savvycal.com/pricing",
+          "title": "Pricing: Plans from $10 per User per Month · SavvyCal",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "candidateSignalCounts": {
+        "price": 5,
+        "free_plan": 1,
+        "free_trial": 1,
+        "billing_interval": 5,
+        "structured_price": 4
+      },
+      "reviewState": "not_yet_reviewed"
+    }
+  ]
+}
