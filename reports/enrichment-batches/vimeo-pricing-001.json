@@ -28,9 +28,9 @@
         "pricing": {
           "pricingModel": "mixed",
           "freePlan": "yes",
-          "freeTrial": "unknown",
+          "freeTrial": "yes",
           "currency": "USD",
-          "region": "USD official pricing display; taxes/checkout localization may vary",
+          "region": "USD official pricing display; checkout localization may vary. Free plan is not available to accounts registered in Italy or Austria.",
           "startingPrice": 0,
           "billingInterval": "unknown",
           "billingUnit": "Plan-level billing units and usage constraints described per plan; verify final checkout and region.",
@@ -103,9 +103,34 @@
               "evidenceRefs": [
                 "vimeo-pricing-001-official"
               ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "Custom contract for large teams; contact Vimeo sales. Public numeric price not published.",
+              "minimumQuantity": null,
+              "region": "Custom contract; terms depend on sales quote.",
+              "evidenceRefs": [
+                "vimeo-enterprise-custom-2026"
+              ]
             }
           ],
-          "pricingNotes": "2026 plan family: Free, Creator, Core, Professional (individual) and Studio (business). Annual/monthly prices: Creator $9/$16; Core $24.50/$40; Professional $71/$120. Studio $400/month billed annually only. Public non-embeddable video storage/bandwidth is unlimited on all new plans; limits apply to managed storage for embeddable/non-public videos: Free 3GB + 1TB monthly managed bandwidth, Creator 50GB + 1TB/month, Core 500GB + 2TB/month, Professional 7TB + 2TB/month, Studio 10TB + 36TB/year. Free has one seat; Core 3 seats; Professional 10 seats (up to 20 total). Legacy accounts transition at renewal and may retain different limits temporarily."
+          "pricingNotes": "2026 plan family: Free, Creator, Core, Professional (individual) and Studio (business). Annual/monthly prices: Creator $9/$16; Core $24.50/$40; Professional $71/$120. Studio $400/month billed annually only. Public non-embeddable video storage/bandwidth is unlimited on all new plans; limits apply to managed storage for embeddable/non-public videos: Free 3GB + 1TB monthly managed bandwidth, Creator 50GB + 1TB/month, Core 500GB + 2TB/month, Professional 7TB + 2TB/month, Studio 10TB + 36TB/year. Free has one seat; Core 3 seats; Professional 10 seats (up to 20 total). Legacy accounts transition at renewal and may retain different limits temporarily. Enterprise is a separate sales-led custom plan for large teams; no public numeric price is published. Studio is the self-serve annual-only business plan and should not be conflated with Enterprise. Vimeo states free trials are available for paid memberships except Enterprise; trial duration and card requirement are not stated in the cited FAQ. The Free plan is unavailable to accounts registered in Italy and Austria. Annual-billed prices are monthly equivalents; the captured sources do not state annual prepaid totals, so totals are not inferred.",
+          "freeTrialEvidenceRefs": [
+            "vimeo-paid-trial-policy-2026"
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "unknown",
+            "notes": "Vimeo's official discounts and programs FAQ says free trials are available for paid memberships, excluding Enterprise. The source does not specify the trial duration, eligibility details, or whether a credit card is required; these remain unknown.",
+            "evidenceRefs": [
+              "vimeo-paid-trial-policy-2026"
+            ]
+          }
         },
         "monetization": {
           "affiliateStatus": "not_checked",
@@ -143,14 +168,50 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Dedicated official help article explains managed vs public storage distinction."
+          },
+          {
+            "id": "vimeo-paid-trial-policy-2026",
+            "url": "https://help.vimeo.com/hc/en-us/articles/12425463134865-FAQ-Discounts-and-Programs",
+            "sourceType": "official_support_article",
+            "checkedAt": "2026-12-22",
+            "supports": [
+              "Vimeo says free trials are available for paid memberships, excluding Enterprise; the FAQ does not specify duration or credit-card requirement."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Used only to establish paid-trial availability. Duration, eligibility conditions and card requirement remain unknown."
+          },
+          {
+            "id": "vimeo-enterprise-custom-2026",
+            "url": "https://help.vimeo.com/hc/en-us/articles/12425432033937-About-Vimeo-plans",
+            "sourceType": "official_support_article",
+            "checkedAt": "2026-12-22",
+            "supports": [
+              "Vimeo offers an Enterprise plan for large teams; storage and bandwidth are custom and the plan is sold through the sales team."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Enterprise is distinct from the self-serve Studio plan; no public numeric price captured."
+          },
+          {
+            "id": "vimeo-free-region-2026",
+            "url": "https://help.vimeo.com/hc/en-us/articles/12425432518801-About-the-Vimeo-Free-plan",
+            "sourceType": "official_support_article",
+            "checkedAt": "2026-12-22",
+            "supports": [
+              "The new Free plan is not available for accounts registered in Italy or Austria; existing accounts there retain prior storage limits."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Regional eligibility exception; do not assume Free plan availability in those countries."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-21",
+          "reviewedAt": "2026-12-22",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Correctly distinguishes unlimited public video storage from managed storage and managed bandwidth limits; current 2026 plan transition caveat retained. Full profile QA remains pending."
+          "notes": "Reconciled 2026 plan family against current official pricing and support pages; added separate Enterprise custom-quote plan, corrected paid-trial availability (duration/card terms unknown), and captured Free-plan country exceptions. Full profile QA and CI remain pending."
         }
       }
     }
