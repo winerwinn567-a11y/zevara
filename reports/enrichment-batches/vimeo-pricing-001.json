@@ -36,7 +36,7 @@
           "billingUnit": "Plan-level billing units and usage constraints described per plan; verify final checkout and region.",
           "minimumSeats": null,
           "pricingPageUrl": "https://vimeo.com/upgrade-plan",
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-21",
           "status": "current",
           "plans": [
             {
@@ -45,7 +45,7 @@
               "price": 0,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "public storage/bandwidth unlimited; 3GB managed storage; 1TB managed bandwidth/month",
+              "billingUnit": "Unlimited public non-embeddable videos/storage/bandwidth; 3GB managed storage for embeddable or non-public videos; 1TB managed bandwidth/month; 1 seat.",
               "minimumQuantity": null,
               "region": "USD official vendor display",
               "evidenceRefs": [
@@ -58,7 +58,7 @@
               "price": 9,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "monthly equivalent; $16 monthly; 50GB managed storage",
+              "billingUnit": "$9/month equivalent billed annually or $16 monthly; 50GB managed storage and 1TB managed bandwidth/month.",
               "minimumQuantity": null,
               "region": "USD official vendor display",
               "evidenceRefs": [
@@ -71,7 +71,7 @@
               "price": 24.5,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "monthly equivalent; $40 monthly; 500GB managed storage",
+              "billingUnit": "$24.50/month equivalent billed annually or $40 monthly; 500GB managed storage and 2TB managed bandwidth/month; 3 seats.",
               "minimumQuantity": null,
               "region": "USD official vendor display",
               "evidenceRefs": [
@@ -84,7 +84,7 @@
               "price": 71,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "monthly equivalent; $120 monthly; 7TB managed storage",
+              "billingUnit": "$71/month equivalent billed annually or $120 monthly; 7TB managed storage and 2TB managed bandwidth/month; 10 seats, up to 20 total team members.",
               "minimumQuantity": null,
               "region": "USD official vendor display",
               "evidenceRefs": [
@@ -97,7 +97,7 @@
               "price": 400,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "business tier; $400/month annual; 10TB storage and 36TB/year managed bandwidth",
+              "billingUnit": "$400/month billed annually only; 10TB managed storage and 36TB managed bandwidth/year.",
               "minimumQuantity": null,
               "region": "USD official vendor display",
               "evidenceRefs": [
@@ -105,7 +105,7 @@
               ]
             }
           ],
-          "pricingNotes": "2026 new individual plans are Free, Creator, Core, Professional; old Starter/Standard/Advanced plans being phased out. Annual monthly-equivalent prices: Creator $9, Core $24.50, Professional $71; monthly billed: $16, $40, $120. Free public video storage/bandwidth unlimited, but managed storage 3GB and managed bandwidth 1TB/month. Creator 50GB/1TB; Core 500GB/2TB; Professional 7TB/2TB. Studio business plan $400/month billed annually, 10TB storage/36TB yearly managed bandwidth. Transition roll-out means legacy customers may differ."
+          "pricingNotes": "2026 plan family: Free, Creator, Core, Professional (individual) and Studio (business). Annual/monthly prices: Creator $9/$16; Core $24.50/$40; Professional $71/$120. Studio $400/month billed annually only. Public non-embeddable video storage/bandwidth is unlimited on all new plans; limits apply to managed storage for embeddable/non-public videos: Free 3GB + 1TB monthly managed bandwidth, Creator 50GB + 1TB/month, Core 500GB + 2TB/month, Professional 7TB + 2TB/month, Studio 10TB + 36TB/year. Free has one seat; Core 3 seats; Professional 10 seats (up to 20 total). Legacy accounts transition at renewal and may retain different limits temporarily."
         },
         "monetization": {
           "affiliateStatus": "not_checked",
@@ -118,21 +118,39 @@
             "id": "vimeo-pricing-001-official",
             "url": "https://vimeo.com/upgrade-plan",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-20",
+            "checkedAt": "2026-12-21",
             "supports": [
-              "2026 new individual plans are Free, Creator, Core, Professional; old Starter/Standard/Advanced plans being phased out. Annual monthly-equivalent prices: Creator $9, Core $24.50, Professional $71; monthly billed: $16, $40, $120. Free public video storage/bandwidth unlimited, but managed storage 3GB and managed bandwidth 1TB/month. Creator 50GB/1TB; Core 500GB/2TB; Professional 7TB/2TB. Studio business plan $400/month billed annually, 10TB storage/36TB yearly managed bandwidth. Transition roll-out means legacy customers may differ."
+              "2026 new plans Free, Creator, Core, Professional, Studio replace legacy plans",
+              "Creator $9 annual monthly equivalent or $16 monthly; Core $24.50/$40; Professional $71/$120; Studio $400/month annual only",
+              "Free public storage/bandwidth unlimited; managed storage 3GB and 1TB managed bandwidth/month",
+              "Creator 50GB/1TB; Core 500GB/2TB; Professional 7TB/2TB; Studio 10TB/36TB yearly",
+              "Free one seat; Core 3 seats; Professional 10 seats up to 20 total",
+              "Legacy accounts transition gradually at renewal"
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor pricing capture; limits and billing basis are summarized in the claim."
+          },
+          {
+            "id": "vimeo-managed-storage-2026",
+            "url": "https://help.vimeo.com/hc/en-us/articles/51688797787281-About-managed-storage-on-Vimeo",
+            "sourceType": "official_support_article",
+            "checkedAt": "2026-12-21",
+            "supports": [
+              "Public non-embeddable videos are unlimited; managed storage applies to embeddable and non-public videos",
+              "Free 3GB managed storage/1TB bandwidth monthly; Creator 50GB/1TB; Core 500GB/2TB; Professional 7TB/2TB; Studio 10TB/36TB yearly"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Dedicated official help article explains managed vs public storage distinction."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-20",
+          "reviewedAt": "2026-12-21",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Bulk official-source capture. All remain in_progress pending independent review and schema validation. Unknown values are not inferred."
+          "notes": "Correctly distinguishes unlimited public video storage from managed storage and managed bandwidth limits; current 2026 plan transition caveat retained. Full profile QA remains pending."
         }
       }
     }
