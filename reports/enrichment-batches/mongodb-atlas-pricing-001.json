@@ -36,7 +36,7 @@
           "billingUnit": "See plan-level billingUnit; may be per user, project, tenant, MAU, capacity, usage or transaction.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.mongodb.com/pricing",
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-21",
           "status": "current",
           "plans": [
             {
@@ -58,7 +58,7 @@
               "price": 0.011,
               "currency": "USD",
               "billingInterval": "usage_based",
-              "billingUnit": "up to $30/month; 5GB storage",
+              "billingUnit": "Usage-based $0.011/hour base tier; $8–$30 for 30 days, capped at $30/month; includes 5GB storage, 100 operations/second and unlimited data transfer. Higher throughput is charged by tier.",
               "minimumQuantity": null,
               "region": "USD vendor display",
               "evidenceRefs": [
@@ -92,7 +92,7 @@
               ]
             }
           ],
-          "pricingNotes": "Atlas Free $0/hour forever, 512MB storage/shared RAM/vCPU. Flex $0.011/hour, up to $30/month, 5GB storage, shared compute. Dedicated from $0.08/hour and $56.94/month, 10GB–4TB storage. Atlas Infinite preview $0.09/hour and $65/month for eligible M10+ clusters. Enterprise Advanced self-managed separate, quote-based."
+          "pricingNotes": "Atlas Free $0/hour forever, 512MB storage/shared RAM/vCPU. Flex is usage-based at $0.011/hour for the base tier, $8–$30 per 30 days and capped at $30/month; includes 5GB storage, 100 operations/second and unlimited data transfer, with higher throughput charged by tier. Dedicated starts at $0.08/hour and $56.94/month, 10GB–4TB storage. Atlas Infinite public preview $0.09/hour and $65/month for eligible M10+ clusters. Enterprise Advanced self-managed is separate and quote-based."
         },
         "monetization": {
           "affiliateStatus": "not_checked",
@@ -105,13 +105,16 @@
             "id": "mongodb-atlas-pricing-001-official",
             "url": "https://www.mongodb.com/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-20",
+            "checkedAt": "2026-12-21",
             "supports": [
-              "Atlas Free $0/hour forever, 512MB storage/shared RAM/vCPU. Flex $0.011/hour, up to $30/month, 5GB storage, shared compute. Dedicated from $0.08/hour and $56.94/month, 10GB–4TB storage. Atlas Infinite preview $0.09/hour and $65/month for eligible M10+ clusters. Enterprise Advanced self-managed separate, quote-based."
+              "Atlas Free $0/hour forever, 512MB storage/shared RAM/vCPU",
+              "Flex $0.011/hour base tier, $8–$30 per 30 days, capped at $30/month, 5GB storage and 100 operations/second",
+              "Dedicated from $0.08/hour and $56.94/month, 10GB–4TB storage",
+              "Atlas Infinite preview $0.09/hour and $65/month for eligible M10+ clusters"
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official vendor source; billing unit and unknown terms called out."
+            "notes": "Current official pricing page plus Atlas Flex cost documentation; $8 minimum base cost and $30 monthly cap are explicit in Flex cost documentation."
           }
         ],
         "review": {
@@ -119,7 +122,7 @@
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Bulk pass; independent review and schema validation remain required. Unknown details not inferred."
+          "notes": "Selected-claim QA clarified Atlas Flex minimum base cost and monthly cap. Full profile QA remains pending."
         }
       }
     }
