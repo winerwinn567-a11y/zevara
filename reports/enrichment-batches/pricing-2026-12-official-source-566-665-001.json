@@ -1,14 +1,14 @@
 {
   "batchId": "pricing-2026-12-official-source-566-665-001",
   "createdAt": "2026-12-17",
-  "scope": "D1.6 official pricing evidence for catalog IDs 566–665. 17 of 100 profiles have structured official-source drafts; remaining catalog IDs are not represented as complete profiles.",
+  "scope": "D1.6 official pricing evidence for catalog IDs 566–665. This first 100-ID batch now contains 16 structured official-source drafts; ID 577 is maintained in batch 002 to avoid duplicate profile mapping.",
   "targetMarket": "United States / USD where the official page states it; otherwise currency left null.",
   "rules": [
     "Official vendor sources only for current pricing claims; distinguish product families when vendors sell multiple products.",
     "Keep annual/monthly billing distinction, units, seat limits and usage caps explicit.",
-    "Do not infer regional currency, trial duration, unpublished prices or product identity.",
     "Mark material source conflicts requires_confirmation; never reuse stale indexed prices as current.",
-    "Profiles remain in_progress pending independent review and schema validation."
+    "Profiles remain in_progress pending independent review and schema validation.",
+    "Do not infer regional currency, trial duration, unpublished prices or product identity."
   ],
   "records": [
     {
@@ -1196,138 +1196,6 @@
           "nextReviewAt": null,
           "method": "official_source_review",
           "notes": "Official plan documentation rechecked; reconciled monthly vs annual prepayment and current credit amounts, using 2026-12-08 updated documentation. Full profile QA, regional terms and independent review remain pending."
-        },
-        "monetization": {
-          "affiliateStatus": "not_checked",
-          "approvedTrackingUrl": null,
-          "approvalCheckedAt": null,
-          "disclosureRequired": true
-        }
-      }
-    },
-    {
-      "catalogId": 577,
-      "name": "Wordtune",
-      "profile": {
-        "schemaVersion": "1.0",
-        "reviewState": "in_progress",
-        "identity": {
-          "vendorName": "Wordtune",
-          "productName": "Wordtune",
-          "productUrl": "https://wordtune.com/plans",
-          "officialHomepageUrl": "https://wordtune.com",
-          "lifecycleStatus": "active",
-          "formerlyKnownAs": []
-        },
-        "overview": {
-          "shortDescription": "AI writing and editing assistant for rewriting, grammar correction, summarization and fluency improvements.",
-          "primaryJobToBeDone": "AI writing and editing assistant for rewriting, grammar correction, summarization and fluency improvements.",
-          "useCases": [],
-          "customerSegments": [
-            "small_business",
-            "mid_market",
-            "enterprise"
-          ],
-          "industries": []
-        },
-        "capabilities": {
-          "features": [],
-          "integrations": [],
-          "platforms": [],
-          "deploymentModels": [
-            "cloud_saas"
-          ],
-          "apiAvailability": "unknown"
-        },
-        "pricing": {
-          "pricingModel": "subscription",
-          "freePlan": "yes",
-          "freeTrial": "yes",
-          "currency": "USD",
-          "region": "Official vendor page display; regional currency and taxes not inferred.",
-          "startingPrice": 0,
-          "billingInterval": "annually",
-          "billingUnit": "Basic free; Advanced $6.99/month and Unlimited $9.99/month, both billed annually in the displayed US pricing view.",
-          "minimumSeats": null,
-          "pricingPageUrl": "https://wordtune.com/plans",
-          "checkedAt": "2026-12-22",
-          "status": "current",
-          "plans": [
-            {
-              "name": "Basic",
-              "status": "available",
-              "price": 0,
-              "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "Free; 10 rewrites/AI suggestions per day, 3 AI summaries per month, unlimited spelling and grammar checks.",
-              "evidenceRefs": [
-                "word-577-price",
-                "word-577-help"
-              ]
-            },
-            {
-              "name": "Advanced",
-              "status": "available",
-              "price": 6.99,
-              "currency": "USD",
-              "billingInterval": "annually",
-              "billingUnit": "$6.99/month billed annually; 30 rewrites/AI suggestions per day, 15 summaries per month and advanced AI tools.",
-              "evidenceRefs": [
-                "word-577-price",
-                "word-577-help"
-              ]
-            },
-            {
-              "name": "Unlimited",
-              "status": "available",
-              "price": 9.99,
-              "currency": "USD",
-              "billingInterval": "annually",
-              "billingUnit": "$9.99/month billed annually; unlimited rewrites, suggestions, summaries and premium support.",
-              "evidenceRefs": [
-                "word-577-price",
-                "word-577-help"
-              ]
-            }
-          ],
-          "pricingNotes": "Official Wordtune Plans page and Help Center article rechecked 2026-12-22. Basic is free with daily rewrite/AI suggestion limits and three summaries per month. Advanced $6.99/month billed annually; Unlimited $9.99/month billed annually. Unlimited offers a 3-day free trial; Help Center notes pricing may vary by region. Do not treat annual-billed monthly equivalents as month-to-month prices."
-        },
-        "evidence": [
-          {
-            "id": "word-577-price",
-            "url": "https://wordtune.com/plans",
-            "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-22",
-            "supports": [
-              "Basic is free; 10 rewrites/AI suggestions per day and 3 summaries per month.",
-              "Advanced $6.99/month billed annually; 30 rewrites/suggestions per day and 15 monthly summaries.",
-              "Unlimited $9.99/month billed annually; unlimited rewrites, suggestions and summaries; 3-day free trial displayed.",
-              "Regional pricing may vary; displayed monthly amounts are annual-billing equivalents."
-            ],
-            "evidenceLevel": "primary",
-            "reviewer": null,
-            "notes": "Official vendor page checked 2026-12-22; independent full-profile QA pending."
-          },
-          {
-            "id": "word-577-help",
-            "url": "https://support.wordtune.com/en/articles/8262930-wordtune-s-plans-pricing",
-            "sourceType": "official_documentation",
-            "checkedAt": "2026-12-22",
-            "supports": [
-              "Help Center confirms Basic, Advanced and Unlimited plan feature families.",
-              "Pricing may vary by region; Basic is free with daily usage limits."
-            ],
-            "evidenceLevel": "primary",
-            "reviewer": null,
-            "notes": "Official vendor page checked 2026-12-22; independent full-profile QA pending."
-          }
-        ],
-        "review": {
-          "reviewedAt": "2026-12-22",
-          "reviewer": null,
-          "nextReviewAt": null,
-          "method": "official_source_review",
-          "notes": "Official pricing and Help Center pages rechecked; annual-billing equivalents, daily/monthly limits and regional caveat recorded. Full profile QA, regional terms and independent review remain pending."
         },
         "monetization": {
           "affiliateStatus": "not_checked",
