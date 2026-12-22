@@ -1,7 +1,7 @@
 {
   "batchId": "pricing-2026-12-official-source-566-665-005",
   "createdAt": "2026-12-17",
-  "scope": "D1.6 official-source pricing drafts for ten pending catalog IDs in the 566-665 range. All records remain in_progress.",
+  "scope": "D1.6 official-source pricing drafts for ten pending catalog IDs in the 566–665 range. Profiles 579 and 580 refreshed with current official source details; all records remain in_progress.",
   "targetMarket": "Official source pricing observed on vendor pages; numeric currency fields are populated only where the source explicitly identifies an ISO currency code.",
   "rules": [
     "Official vendor pricing pages or official vendor help documentation only.",
@@ -819,13 +819,13 @@
           "formerlyKnownAs": []
         },
         "overview": {
-          "shortDescription": "Writing improvement and editing software with grammar, style, rephrasing, reports and authoring tools.",
-          "primaryJobToBeDone": "Improve grammar, clarity, style and consistency in long-form writing.",
+          "shortDescription": "AI-powered writing editor with grammar, style, rewriting and manuscript feedback features; free use is limited to 500 words at a time.",
+          "primaryJobToBeDone": "Improve grammar, clarity, style and long-form writing quality.",
           "useCases": [],
           "customerSegments": [
-            "small_business",
-            "mid_market",
-            "enterprise"
+            "individual",
+            "freelancer",
+            "small_business"
           ],
           "industries": []
         },
@@ -839,74 +839,111 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "subscription",
+          "pricingModel": "mixed",
           "freePlan": "yes",
-          "freePlanEvidenceRefs": [
-            "prowritingaid-pricing-20261217"
-          ],
           "freeTrial": "unknown",
-          "freeTrialEvidenceRefs": [
-            "prowritingaid-pricing-20261217"
-          ],
-          "currency": null,
-          "region": "As stated on official vendor source",
-          "startingPrice": null,
-          "billingInterval": "monthly",
-          "billingUnit": "Free plan with 500-word limit; Premium displays $30 monthly or $10/month billed yearly ($120/year); lifetime option $399. Currency code not explicit.",
+          "currency": "USD",
+          "region": "US dollar pricing displayed on the official ProWritingAid pricing page.",
+          "startingPrice": 10,
+          "billingInterval": "annually",
+          "billingUnit": "Premium from USD 10 per month when billed yearly (USD 120/year); monthly and lifetime options also listed.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://prowritingaid.com/en/Appclick/webeditor/App/Purchase",
-          "checkedAt": "2026-12-17",
+          "pricingPageUrl": "https://prowritingaid.com/pricing",
+          "checkedAt": "2026-12-23",
           "status": "current",
           "plans": [
             {
               "name": "Free",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 0,
+              "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Free tier; 500-word limit, grammar/spelling/punctuation and 10 rephrases per day.",
+              "billingUnit": "Free; 500-word editing limit, 10 rephrases per day.",
               "evidenceRefs": [
-                "prowritingaid-pricing-20261217"
+                "d16-579-official"
               ]
             },
             {
               "name": "Premium",
               "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "monthly",
-              "billingUnit": "$30/month billed monthly; $10/month billed yearly ($120/year); lifetime option $399 one-time.",
+              "price": 10,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "USD 10 per month billed yearly (USD 120/year); monthly billing is USD 30/month.",
               "evidenceRefs": [
-                "prowritingaid-pricing-20261217"
+                "d16-579-official"
               ],
-              "priceNotes": "Dollar symbol only; no explicit ISO currency code."
+              "priceNotes": "Official page also lists a USD 399 one-time lifetime option; yearly and monthly subscription amounts are recorded separately in billingUnit."
+            },
+            {
+              "name": "Premium Pro",
+              "status": "available",
+              "price": 12,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "USD 12 per month billed yearly (USD 144/year); monthly billing is USD 36/month.",
+              "evidenceRefs": [
+                "d16-579-official"
+              ],
+              "priceNotes": "Official page also lists a USD 699 one-time lifetime option; yearly and monthly subscription amounts are recorded separately in billingUnit."
+            },
+            {
+              "name": "Premium Lifetime",
+              "status": "available",
+              "price": 399,
+              "currency": "USD",
+              "billingInterval": "one_time",
+              "billingUnit": "USD 399 one-time payment.",
+              "evidenceRefs": [
+                "d16-579-official"
+              ],
+              "priceNotes": "Lifetime license; not a recurring subscription."
+            },
+            {
+              "name": "Premium Pro Lifetime",
+              "status": "available",
+              "price": 699,
+              "currency": "USD",
+              "billingInterval": "one_time",
+              "billingUnit": "USD 699 one-time payment.",
+              "evidenceRefs": [
+                "d16-579-official"
+              ],
+              "priceNotes": "Lifetime license; not a recurring subscription."
             }
-          ]
+          ],
+          "pricingNotes": "Official US pricing display checked 2026-12-23. The page lists Free, Premium and Premium Pro. Premium is USD 30/month billed monthly or USD 10/month billed yearly (USD 120/year), with a USD 399 one-time option. Premium Pro is USD 36/month billed monthly or USD 12/month billed yearly (USD 144/year), with a USD 699 one-time option. Free editing is limited to 500 words at a time and includes 10 rephrases per day. Lifetime prices are described in the official source but not modeled as separate plan entries to avoid mixing subscription and one-time terms. No trial duration established. The official page also lists Premium Lifetime at USD 399 one-time and Premium Pro Lifetime at USD 699 one-time; these are represented as separate one-time plan entries."
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
         },
         "evidence": [
           {
-            "id": "prowritingaid-pricing-20261217",
-            "url": "https://prowritingaid.com/en/Appclick/webeditor/App/Purchase",
+            "id": "d16-579-official",
+            "url": "https://prowritingaid.com/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-17",
+            "checkedAt": "2026-12-23",
             "supports": [
-              "Free plan includes a 500-word limit and basic writing suggestions.",
-              "Premium displays $30/month billed monthly.",
-              "Premium displays $10/month billed yearly, total $120/year.",
-              "Premium lifetime option displays $399 one-time.",
-              "Page displays dollar symbols without explicitly naming an ISO currency code."
+              "Free plan: 500-word limit and 10 rephrases per day.",
+              "Premium: USD 30/month billed monthly or USD 10/month billed yearly (USD 120/year).",
+              "Premium Pro: USD 36/month billed monthly or USD 12/month billed yearly (USD 144/year).",
+              "Premium lifetime option USD 399 and Premium Pro lifetime option USD 699.",
+              "Free, Premium and Premium Pro feature differences are displayed on the vendor pricing page."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Dynamic pricing page may show options based on account state; paid numeric fields remain null because ISO currency is not explicit."
+            "notes": "Official pricing page captured 2026-12-23. Currency is USD in the US display. Regional variants and promotional pricing may differ; lifetime purchase options are described separately from subscriptions."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official pricing page reviewed 2026-12-23, including subscription and lifetime options; profile remains in_progress pending independent review and full schema validation."
         }
       }
     },
@@ -918,20 +955,21 @@
         "reviewState": "in_progress",
         "identity": {
           "vendorName": "LanguageTool",
-          "productName": "LanguageTool Premium",
+          "productName": "LanguageTool",
           "productUrl": "https://languagetool.org/",
           "officialHomepageUrl": "https://languagetool.org/",
           "lifecycleStatus": "active",
           "formerlyKnownAs": []
         },
         "overview": {
-          "shortDescription": "Grammar, spelling, style and writing assistant for individuals and teams.",
-          "primaryJobToBeDone": "Check and improve grammar, spelling, punctuation and writing style.",
+          "shortDescription": "AI-assisted spelling, grammar and style checker with individual Premium and team subscriptions.",
+          "primaryJobToBeDone": "Detect and improve spelling, grammar, punctuation and writing style.",
           "useCases": [],
           "customerSegments": [
+            "individual",
+            "freelancer",
             "small_business",
-            "mid_market",
-            "enterprise"
+            "mid_market"
           ],
           "industries": []
         },
@@ -945,98 +983,109 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "subscription",
+          "pricingModel": "mixed",
           "freePlan": "unknown",
-          "freePlanEvidenceRefs": [
-            "languagetool-pricing-20261217"
-          ],
           "freeTrial": "unknown",
-          "freeTrialEvidenceRefs": [
-            "languagetool-pricing-20261217"
-          ],
-          "currency": null,
-          "region": "As stated on official vendor source",
-          "startingPrice": null,
-          "billingInterval": "monthly",
-          "billingUnit": "Individual Premium €19.90 monthly, €39.90 quarterly, €59.89 yearly, €99.90 for two years; Team €56.90 per user/year. Currency ISO code not explicit.",
-          "minimumSeats": null,
+          "currency": "EUR",
+          "region": "EUR amounts published in the official LanguageTool help article; geographic availability of this currency display is not specified.",
+          "startingPrice": 4.9,
+          "billingInterval": "annually",
+          "billingUnit": "Individual Premium from EUR 59.89/year (shown as EUR 4.90/month equivalent); additional monthly and multi-year terms available.",
+          "minimumSeats": 1,
           "pricingPageUrl": "https://help.languagetool.org/hc/en-us/articles/39254510973335-What-subscriptions-does-LanguageTool-offer",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-23",
           "status": "current",
           "plans": [
             {
-              "name": "Individual Premium monthly",
+              "name": "Premium Individual — monthly",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 19.9,
+              "currency": "EUR",
               "billingInterval": "monthly",
-              "billingUnit": "€19.90/month.",
+              "billingUnit": "EUR 19.90 per month.",
               "evidenceRefs": [
-                "languagetool-pricing-20261217"
-              ],
-              "priceNotes": "Euro symbol shown; ISO currency code not explicit."
+                "d16-580-subscriptions"
+              ]
             },
             {
-              "name": "Individual Premium quarterly",
+              "name": "Premium Individual — quarterly",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 39.9,
+              "currency": "EUR",
               "billingInterval": "quarterly",
-              "billingUnit": "€39.90/quarter (€13.30/month equivalent).",
+              "billingUnit": "EUR 39.90 per quarter (EUR 13.30 per month equivalent).",
               "evidenceRefs": [
-                "languagetool-pricing-20261217"
-              ],
-              "priceNotes": "Euro symbol shown; ISO currency code not explicit."
+                "d16-580-subscriptions"
+              ]
             },
             {
-              "name": "Individual Premium annual",
+              "name": "Premium Individual — annual",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 59.89,
+              "currency": "EUR",
               "billingInterval": "annually",
-              "billingUnit": "€59.89/year (€4.90/month equivalent).",
+              "billingUnit": "EUR 59.89 per year (EUR 4.90 per month equivalent).",
               "evidenceRefs": [
-                "languagetool-pricing-20261217"
-              ],
-              "priceNotes": "Euro symbol shown; ISO currency code not explicit."
+                "d16-580-subscriptions"
+              ]
             },
             {
-              "name": "Team",
+              "name": "Premium Individual — 2 years",
               "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "annually",
-              "billingUnit": "€56.90 per user/year for teams up to 20 users.",
+              "price": 99.9,
+              "currency": "EUR",
+              "billingInterval": "custom",
+              "billingUnit": "EUR 99.90 for 2 years (EUR 4.16 per month equivalent).",
               "evidenceRefs": [
-                "languagetool-pricing-20261217"
+                "d16-580-subscriptions"
               ],
-              "priceNotes": "Euro symbol shown; ISO currency code not explicit."
+              "priceNotes": "The schema has no 2-year billing interval; interval is recorded as custom and the exact two-year term is retained in billingUnit."
+            },
+            {
+              "name": "Team — annual per user",
+              "status": "available",
+              "price": 56.9,
+              "currency": "EUR",
+              "billingInterval": "annually",
+              "billingUnit": "EUR 56.90 per user per year; team subscription supports up to 20 users.",
+              "evidenceRefs": [
+                "d16-580-subscriptions"
+              ]
             }
-          ]
+          ],
+          "pricingNotes": "Official LanguageTool Help Center article dated 2026-03-24 lists individual Premium at EUR 19.90 monthly, EUR 39.90 quarterly, EUR 59.89 annually and EUR 99.90 for two years. Team pricing for up to 20 users is EUR 56.90 per user annually. Educational discounts of up to 20% are mentioned but eligibility and final prices vary. The article does not establish USD prices, free-plan details or trial terms; those remain unknown."
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
         },
         "evidence": [
           {
-            "id": "languagetool-pricing-20261217",
+            "id": "d16-580-subscriptions",
             "url": "https://help.languagetool.org/hc/en-us/articles/39254510973335-What-subscriptions-does-LanguageTool-offer",
-            "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-17",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-23",
             "supports": [
-              "Individual Premium subscriptions are €19.90 monthly, €39.90 quarterly, €59.89 annually, or €99.90 for two years.",
-              "Team subscriptions for up to 20 users are €56.90 per user annually.",
-              "Educational discounts up to 20% may be available.",
-              "Source displays euro symbols but does not explicitly state an ISO currency code."
+              "Individual Premium monthly subscription: EUR 19.90/month.",
+              "Individual Premium quarterly subscription: EUR 39.90/quarter.",
+              "Individual Premium annual subscription: EUR 59.89/year.",
+              "Individual Premium two-year subscription: EUR 99.90/2 years.",
+              "Team subscriptions for up to 20 users: EUR 56.90 per user annually.",
+              "Educational discounts up to 20% for eligible students, teachers and professors."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official Help Center article dated March 24, 2026. Amounts retained as notes because ISO currency code is not explicit."
+            "notes": "Official LanguageTool Help Center article published 2026-03-24. EUR pricing is recorded as displayed; exact country coverage for the EUR display is not stated."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Subscription terms transcribed from official Help Center article. Free-plan and trial details were not established from this source; profile remains in_progress pending independent review."
         }
       }
     },
