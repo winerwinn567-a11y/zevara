@@ -57,61 +57,99 @@
           ],
           "freeTrial": "yes",
           "freeTrialEvidenceRefs": [
-            "guesty-pricing-20261217"
+            "guesty-pricing-20261223"
           ],
-          "currency": null,
-          "region": "US page; currency ISO not explicit",
-          "startingPrice": null,
+          "currency": "USD",
+          "region": "USD default currency according to Guesty Lite Help Center; VAT may apply by location.",
+          "startingPrice": 9,
           "billingInterval": "monthly",
-          "billingUnit": "Guesty Lite starts at $9 per listing/month plus 1% per reservation and includes a 14-day free trial. Pro is quoted by listing count; Enterprise is custom for 200+ listings.",
+          "billingUnit": "Guesty Lite with PriceOptimizer from USD 9 per listing/month plus 1% per reservation; standard annual option from USD 20 per listing/month and monthly option from USD 29 per listing/month.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.guesty.com/pricing/",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-23",
           "status": "current",
           "plans": [
             {
-              "name": "Lite",
+              "name": "Guesty Lite with PriceOptimizer",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 9,
+              "currency": "USD",
               "billingInterval": "monthly",
+              "billingUnit": "USD 9 per listing/month plus 1% per reservation.",
+              "minimumQuantity": 1,
+              "region": "USD default currency",
               "evidenceRefs": [
-                "guesty-pricing-20261217"
+                "guesty-pricing-20261223",
+                "guesty-currency-20261223"
               ],
-              "billingUnit": "Starts at $9 per listing/month plus 1% per reservation; 14-day free trial.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+              "priceFormula": "USD 9 per listing per month + 1% per reservation."
             },
             {
-              "name": "Pro",
+              "name": "Guesty Lite Annual",
+              "status": "available",
+              "price": 20,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "From USD 20 per listing/month, billed annually.",
+              "minimumQuantity": 1,
+              "region": "USD default currency",
+              "evidenceRefs": [
+                "guesty-pricing-20261223",
+                "guesty-currency-20261223"
+              ]
+            },
+            {
+              "name": "Guesty Lite Monthly",
+              "status": "available",
+              "price": 29,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "From USD 29 per listing/month, billed monthly.",
+              "minimumQuantity": 1,
+              "region": "USD default currency",
+              "evidenceRefs": [
+                "guesty-pricing-20261223",
+                "guesty-currency-20261223"
+              ]
+            },
+            {
+              "name": "Guesty Pro",
               "status": "custom_quote",
               "price": null,
               "currency": null,
               "billingInterval": "custom",
+              "billingUnit": "Per listing; quote required.",
               "evidenceRefs": [
-                "guesty-pricing-20261217"
-              ],
-              "billingUnit": "Priced by listing count; quote provided before contract; no booking fees on direct booking engine reservations.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+                "guesty-pricing-20261223"
+              ]
             },
             {
-              "name": "Enterprise",
+              "name": "Guesty Enterprise",
               "status": "custom_quote",
               "price": null,
               "currency": null,
               "billingInterval": "custom",
+              "billingUnit": "Customized offer for 200+ listings.",
               "evidenceRefs": [
-                "guesty-pricing-20261217"
-              ],
-              "billingUnit": "Customized offer for 200+ listings with enterprise security, tailored onboarding and advanced reporting.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+                "guesty-pricing-20261223"
+              ]
             }
-          ]
+          ],
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "no",
+            "trialType": "limited",
+            "notes": "Guesty Lite includes a 14-day free trial with no credit card required; Guesty Pro has no free trial and offers a demo.",
+            "evidenceRefs": [
+              "guesty-pricing-20261223"
+            ]
+          }
         },
         "evidence": [
           {
             "id": "guesty-pricing-20261217",
             "url": "https://www.guesty.com/pricing/",
-            "checkedAt": "2026-12-17",
+            "checkedAt": "2026-12-23",
             "supports": [
               "Guesty Lite starts at $9 per listing per month plus 1% per reservation.",
               "Guesty Lite includes 1–3 listings and a 14-day free trial.",
@@ -123,14 +161,43 @@
             "reviewer": null,
             "notes": "Official Guesty pricing page and FAQ. Dollar price remains text-only; percentage fee is recorded separately.",
             "sourceType": "official_pricing_page"
+          },
+          {
+            "id": "guesty-pricing-20261223",
+            "url": "https://www.guesty.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-23",
+            "supports": [
+              "Guesty Lite starts at USD 9 per listing/month plus 1% per reservation with PriceOptimizer.",
+              "Guesty Lite standard annual pricing starts at USD 20 per listing/month and monthly pricing starts at USD 29 per listing/month.",
+              "Guesty Lite serves 1–3 listings; Guesty Pro serves 4–199; Enterprise is for 200+ listings.",
+              "Guesty Lite includes a 14-day free trial with no credit card required.",
+              "Guesty Pro is priced by listing count and requires a quote."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official current Guesty pricing page and Lite package page."
+          },
+          {
+            "id": "guesty-currency-20261223",
+            "url": "https://help-lite.guesty.com/hc/en-gb/articles/26163270264605-How-are-Guesty-Lite-fees-calculated",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-23",
+            "supports": [
+              "Guesty Lite subscription currency appears in USD by default.",
+              "Subscription charges are calculated per active listing; monthly and annual billing are available."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Guesty Lite Help Center article explicitly states USD is the default subscription currency."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Pricing and currency details refreshed against official Guesty pricing page and Help Center. Profile remains in_progress pending independent review."
         }
       }
     },
@@ -491,47 +558,32 @@
         },
         "pricing": {
           "pricingModel": "custom_quote",
-          "freePlan": "yes",
-          "freePlanEvidenceRefs": [
-            "seesaw-pricing-20261217"
-          ],
+          "freePlan": "unknown",
+          "freePlanEvidenceRefs": [],
           "freeTrial": "unknown",
           "freeTrialEvidenceRefs": [
             "seesaw-pricing-20261217"
           ],
-          "currency": "USD",
-          "region": "US starting price; regional quote elsewhere",
-          "startingPrice": 2500,
-          "billingInterval": "monthly",
-          "billingUnit": "School/district subscription pricing is based on student enrollment. Official page shows schoolwide subscriptions start at USD 2,500; outside the US, request a quote in local currency. No individual paid teacher subscriptions.",
+          "currency": null,
+          "region": "School/district licenses only; regional pricing requires a quote.",
+          "startingPrice": null,
+          "billingInterval": "custom",
+          "billingUnit": "School or district licenses only; no public numeric amount on current pricing page; individual paid teacher subscriptions are not offered.",
           "minimumSeats": null,
           "pricingPageUrl": "https://seesaw.com/pricing-packages/",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-23",
           "status": "custom_quote",
           "plans": [
             {
-              "name": "Seesaw Starter",
-              "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "unknown",
-              "evidenceRefs": [
-                "seesaw-pricing-20261217"
-              ],
-              "billingUnit": "Starter plan allows educators to explore and preview the platform with limited features.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
-            },
-            {
               "name": "Seesaw LMS",
               "status": "custom_quote",
-              "price": 2500,
-              "currency": "USD",
+              "price": null,
+              "currency": null,
               "billingInterval": "custom",
+              "billingUnit": "School/district quote; teaching and learning tools, dashboards, gradebook/progress monitoring and family engagement.",
               "evidenceRefs": [
-                "seesaw-pricing-20261217"
-              ],
-              "billingUnit": "School/district subscription; schoolwide pricing based on enrollment; starting price USD 2,500.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+                "seesaw-pricing-20261223"
+              ]
             },
             {
               "name": "Seesaw Instruction & Insights",
@@ -539,11 +591,21 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
+              "billingUnit": "Premium school/district package; contact sales.",
               "evidenceRefs": [
-                "seesaw-pricing-20261217"
-              ],
-              "billingUnit": "Premium school/district package with instructional tools, dashboards, gradebook, progress monitoring and family engagement.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+                "seesaw-pricing-20261223"
+              ]
+            },
+            {
+              "name": "Seesaw AI",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "AI-enhanced school/district package; request a demo.",
+              "evidenceRefs": [
+                "seesaw-pricing-20261223"
+              ]
             }
           ]
         },
@@ -552,7 +614,7 @@
             "id": "seesaw-pricing-20261217",
             "url": "https://seesaw.com/pricing-packages/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-17",
+            "checkedAt": "2026-12-23",
             "supports": [
               "Official Seesaw pricing page says school pricing is based on enrollment and includes every teacher and administrator.",
               "The official pricing page displays school subscriptions starting at USD 2,500.",
@@ -562,14 +624,29 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Seesaw pricing page explicitly labels the starting amount USD; billing period is not specified, so no monthly/annual interval is inferred."
+          },
+          {
+            "id": "seesaw-pricing-20261223",
+            "url": "https://seesaw.com/pricing-packages/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-23",
+            "supports": [
+              "Current official pricing page lists Seesaw LMS and Seesaw Instruction & Insights as school/district packages with Talk to Sales.",
+              "Seesaw AI is offered through a demo request.",
+              "The page states licenses are only available for schools or districts and paid individual teacher licenses are not offered.",
+              "Current page does not display a numeric price."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current official Seesaw pricing page; older promotional starting-price material was not carried forward as current."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Current pricing page reviewed; prior numeric starting price removed because current page is quote-led and does not show a public amount. Profile remains in_progress."
         }
       }
     },
@@ -615,57 +692,54 @@
           "pricingModel": "freemium",
           "freePlan": "yes",
           "freePlanEvidenceRefs": [
-            "nearpod-pricing-20261217"
+            "nearpod-pricing-20261223"
           ],
           "freeTrial": "unknown",
           "freeTrialEvidenceRefs": [
             "nearpod-pricing-20261217"
           ],
-          "currency": null,
-          "region": "Global; prices not publicly exposed in page content",
-          "startingPrice": null,
-          "billingInterval": "monthly",
-          "billingUnit": "Individual educator Silver plan includes 300 MB storage and 40 student joins/lesson. Gold and Platinum are paid annual subscriptions but no numeric rates are displayed. School/district licenses require a quote.",
+          "currency": "USD",
+          "region": "USD display on official Nearpod pricing page.",
+          "startingPrice": 0,
+          "billingInterval": "annually",
+          "billingUnit": "Silver free; Gold USD 159/year; Platinum USD 397/year; School and District require quote.",
           "minimumSeats": null,
           "pricingPageUrl": "https://nearpod.com/pricing/",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-23",
           "status": "current",
           "plans": [
             {
               "name": "Silver",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 0,
+              "currency": "USD",
               "billingInterval": "annually",
+              "billingUnit": "Free individual educator plan; 40 student joins per lesson and 300 MB storage.",
               "evidenceRefs": [
-                "nearpod-pricing-20261217"
-              ],
-              "billingUnit": "Individual educator plan; 300 MB storage and 40 student joins per lesson.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+                "nearpod-pricing-20261223"
+              ]
             },
             {
               "name": "Gold",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 159,
+              "currency": "USD",
               "billingInterval": "annually",
+              "billingUnit": "USD 159 per year; 75 student joins per lesson and 1 GB storage.",
               "evidenceRefs": [
-                "nearpod-pricing-20261217"
-              ],
-              "billingUnit": "Individual educator plan; 1 GB storage and 75 student joins per lesson; numeric price not displayed.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+                "nearpod-pricing-20261223"
+              ]
             },
             {
               "name": "Platinum",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 397,
+              "currency": "USD",
               "billingInterval": "annually",
+              "billingUnit": "USD 397 per year; 90 student joins per lesson and 5 GB storage.",
               "evidenceRefs": [
-                "nearpod-pricing-20261217"
-              ],
-              "billingUnit": "Individual educator plan; 5 GB storage and 90 student joins per lesson; numeric price not displayed.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+                "nearpod-pricing-20261223"
+              ]
             },
             {
               "name": "School & District",
@@ -673,11 +747,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
+              "billingUnit": "Request a quote; unlimited storage and up to 250 student joins per lesson.",
               "evidenceRefs": [
-                "nearpod-pricing-20261217"
-              ],
-              "billingUnit": "Unlimited storage, 250 student joins per lesson, LMS integrations, reporting and dedicated support; request a quote.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+                "nearpod-pricing-20261223"
+              ]
             }
           ]
         },
@@ -686,7 +759,7 @@
             "id": "nearpod-pricing-20261217",
             "url": "https://nearpod.com/pricing/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-17",
+            "checkedAt": "2026-12-23",
             "supports": [
               "Official Nearpod pricing page lists Silver with 300 MB storage and 40 student joins per lesson.",
               "Gold includes 1 GB storage and 75 student joins per lesson.",
@@ -697,14 +770,29 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Nearpod pricing page. Paid individual prices are not visible in accessible content; school/district pricing is quote-based."
+          },
+          {
+            "id": "nearpod-pricing-20261223",
+            "url": "https://nearpod.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-23",
+            "supports": [
+              "Silver individual educator plan is USD 0 and supports 40 student joins per lesson with 300 MB storage.",
+              "Gold costs USD 159 per year and supports 75 student joins per lesson with 1 GB storage.",
+              "Platinum costs USD 397 per year and supports 90 student joins per lesson with 5 GB storage.",
+              "School and District plans require a quote."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Nearpod pricing page with public individual educator rates."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Public Silver, Gold and Platinum rates refreshed from official pricing page; no trial claim added. Profile remains in_progress."
         }
       }
     },
@@ -895,23 +983,24 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "freemium",
+          "pricingModel": "mixed",
           "freePlan": "yes",
           "freePlanEvidenceRefs": [
             "wayground-pricing-20261217"
           ],
           "freeTrial": "yes",
           "freeTrialEvidenceRefs": [
-            "wayground-pricing-20261217"
+            "wayground-pricing-20261217",
+            "wayground-business-pricing-20261223"
           ],
           "currency": null,
-          "region": "Region-dependent; ISO currency not explicit",
+          "region": "Educator plans vary by region; Business plans explicitly display USD in official help documentation.",
           "startingPrice": null,
           "billingInterval": "monthly",
-          "billingUnit": "Starter (Basic) is available for free; Individual (Super) is displayed at $18/month billed annually ($216/year) with a 7-day free trial; School & District is quote-based. Dollar symbol only, no ISO code.",
+          "billingUnit": "Educator Starter (Basic) and Individual (Super) plans are region-dependent; separate Business plans: Essential USD 125/month monthly or USD 75/month billed annually (USD 900/year), up to 3 seats; Pro USD 125/month billed annually (USD 1,500/year), minimum 5 seats.",
           "minimumSeats": null,
           "pricingPageUrl": "https://wayground.com/super-pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-23",
           "status": "current",
           "plans": [
             {
@@ -949,15 +1038,60 @@
               ],
               "billingUnit": "Custom quote for unlimited library/AI/Instructional Suite, multi-class assignments, LMS/rostering and district reporting.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+            },
+            {
+              "name": "Wayground Business Essential Monthly",
+              "status": "available",
+              "price": 125,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "USD 125/month, individual seat.",
+              "evidenceRefs": [
+                "wayground-business-pricing-20261223"
+              ]
+            },
+            {
+              "name": "Wayground Business Essential Annual",
+              "status": "available",
+              "price": 75,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "USD 75/month billed annually (USD 900/year), up to 3 seats.",
+              "minimumQuantity": 1,
+              "evidenceRefs": [
+                "wayground-business-pricing-20261223"
+              ]
+            },
+            {
+              "name": "Wayground Business Pro",
+              "status": "available",
+              "price": 125,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "USD 125/month billed annually (USD 1,500/year), minimum 5 seats.",
+              "minimumQuantity": 5,
+              "evidenceRefs": [
+                "wayground-business-pricing-20261223"
+              ]
             }
-          ]
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "full_featured",
+            "notes": "The Individual (Super) plan source lists a 7-day free trial; Wayground for Business automatically activates a 14-day free trial. Card requirement is not stated in the cited business article.",
+            "evidenceRefs": [
+              "wayground-pricing-20261217",
+              "wayground-business-pricing-20261223"
+            ]
+          }
         },
         "evidence": [
           {
             "id": "wayground-pricing-20261217",
             "url": "https://wayground.com/super-pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-17",
+            "checkedAt": "2026-12-23",
             "supports": [
               "Official Wayground pricing page lists an Individual plan at $18/month billed annually, or $216/year.",
               "The Individual plan offers a 7-day free trial.",
@@ -968,14 +1102,29 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Wayground pricing page and Help Center. Individual price remains text-only because ISO currency is not explicit; regional plan differences are noted."
+          },
+          {
+            "id": "wayground-business-pricing-20261223",
+            "url": "https://forbusiness-help.wayground.com/support/solutions/articles/158000411055-participant-limits-in-wayground-for-business-plans",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-23",
+            "supports": [
+              "Business Essential monthly is USD 125/month for one seat.",
+              "Business Essential annual is USD 75/month billed annually (USD 900/year), up to 3 seats.",
+              "Business Pro is USD 125/month billed annually (USD 1,500/year), minimum 5 seats.",
+              "A 14-day free trial is activated automatically for new Wayground for Business accounts."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Wayground for Business Help Center; distinct from educator plans."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Educator and Business plans are kept distinct; business USD pricing and 14-day trial added from official help article. Profile remains in_progress."
         }
       }
     },
