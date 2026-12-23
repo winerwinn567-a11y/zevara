@@ -1405,11 +1405,58 @@
         "capabilities": {
           "features": [
             {
-              "name": "Host, manage, share and collaborate on video content.",
-              "description": null,
-              "availability": "Official product scope; detailed feature inventory not yet independently checked.",
+              "name": "Video hosting and sharing",
+              "description": "Host, manage and share public, private, unlisted and embeddable videos.",
+              "availability": "Plan-dependent privacy and managed-storage limits; public non-embeddable videos have unlimited storage on current plans.",
               "evidenceRefs": [
-                "vimeo-product"
+                "vimeo-plan-feature-comparison",
+                "vimeo-2026-plan-transition"
+              ]
+            },
+            {
+              "name": "Player customization and privacy",
+              "description": "Customizable player, domain-level embed privacy and embed-only options.",
+              "availability": "Customization and advanced privacy vary by plan; domain-level privacy is available on Core and above.",
+              "evidenceRefs": [
+                "vimeo-plan-feature-comparison",
+                "vimeo-developer-tools"
+              ]
+            },
+            {
+              "name": "Team collaboration and review",
+              "description": "Team seats, shared folders, review links and admin controls.",
+              "availability": "Seat and collaboration limits vary by plan; Studio provides 10 included seats and up to 200 team members.",
+              "evidenceRefs": [
+                "vimeo-studio-feature-inventory",
+                "vimeo-plan-feature-comparison"
+              ]
+            },
+            {
+              "name": "Live events and webinars",
+              "description": "Live events, event analytics and webinar workflows.",
+              "availability": "Professional includes virtual events and webinars; Studio supports up to 3 concurrent live events; Live API is Enterprise-only.",
+              "evidenceRefs": [
+                "vimeo-studio-feature-inventory",
+                "vimeo-plan-feature-comparison",
+                "vimeo-developer-tools"
+              ]
+            },
+            {
+              "name": "Video analytics and marketing",
+              "description": "Video and event analytics, lead capture and marketing integrations.",
+              "availability": "Feature availability varies by plan; Professional and Studio feature sets include marketing-related capabilities.",
+              "evidenceRefs": [
+                "vimeo-studio-feature-inventory",
+                "vimeo-plan-feature-comparison"
+              ]
+            },
+            {
+              "name": "Developer API and embeds",
+              "description": "REST API, oEmbed and Player SDK for video metadata, upload and player integration.",
+              "availability": "Vimeo API is available to all plans without payment, but some features require paid plans; Live API access is Enterprise-only.",
+              "evidenceRefs": [
+                "vimeo-api-prerequisites",
+                "vimeo-developer-tools"
               ]
             }
           ],
@@ -1420,7 +1467,7 @@
           "deploymentModels": [
             "cloud_saas"
           ],
-          "apiAvailability": "unknown"
+          "apiAvailability": "yes"
         },
         "pricing": {
           "pricingModel": "subscription",
@@ -1946,6 +1993,69 @@
             ],
             "reviewer": null,
             "notes": "Official Vimeo Help Center plan comparison rechecked 2026-12-24; supports plan eligibility, seat counts, and managed-vs-public resource distinctions. Does not establish localized GBP/CAD/AUD checkout prices."
+          },
+          {
+            "id": "vimeo-studio-feature-inventory",
+            "url": "https://help.vimeo.com/hc/en-us/articles/47197205924241-About-the-Vimeo-Studio-plan",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-23",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Studio includes priority human customer support, team/admin management, up to 3 concurrent live events and 10 external guests per event, advanced privacy and player branding, shared folders, review links, translation, captions, transcripts, teleprompter, analytics, SEO/indexing, and integrations including Constant Contact, HubSpot, Mailchimp, Keap and Campaign Monitor.",
+              "Studio is annual-only and eligibility depends on organization size, usage and Enterprise Use criteria; organizations over 10 employees may be eligible only if they do not meet Enterprise Use criteria."
+            ],
+            "notes": "Current Vimeo Help Center Studio feature and eligibility article reviewed independently; does not imply all features exist on lower plans."
+          },
+          {
+            "id": "vimeo-plan-feature-comparison",
+            "url": "https://help.vimeo.com/hc/en-us/articles/12425432033937-About-Vimeo-plans",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-23",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Current plan comparison lists plan-level features for Free, Creator, Core, Professional, Studio and Enterprise, including privacy, player customization, storage/bandwidth, seats, showcases and live features.",
+              "Core adds brand kit/custom fonts, unlisted links, embed domain-level privacy, embed-only, highlight reels and Ask AI; Professional adds live events/webinars, event analytics, marketing integrations and lead capture; Studio adds business/team controls and advanced collaboration features."
+            ],
+            "notes": "Official plan matrix; feature availability is plan-dependent. Retain individual plan-level qualifications."
+          },
+          {
+            "id": "vimeo-api-prerequisites",
+            "url": "https://help.vimeo.com/hc/en-us/articles/12427702473105-API-technical-and-developer-prerequisites",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-23",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Vimeo API is available to all plans and users without payment; some API features require a paid account. API use requires an API app and valid authentication token."
+            ],
+            "notes": "Official API prerequisite article. API access availability does not mean every API capability is available on every plan."
+          },
+          {
+            "id": "vimeo-developer-tools",
+            "url": "https://help.vimeo.com/hc/en-us/articles/12427681730577-Overview-Developer-Tools",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-23",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Vimeo developer tools include Vimeo API, Live API, oEmbed and Player SDK; Live API access is restricted to Vimeo Enterprise members."
+            ],
+            "notes": "Official developer tools overview; differentiates general API access from Enterprise-only Live API."
+          },
+          {
+            "id": "vimeo-indie-program-current-terms",
+            "url": "https://help.vimeo.com/hc/en-us/articles/54069174943761-About-the-Indie-program",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-23",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Indie Program is a 90% discount on Professional for eligible independent filmmakers, with no expiry while eligibility is maintained and limited spots; applications are open at the source review date.",
+              "The program's eligibility centers on original films where the applicant holds rights and creative control; companies, studios, agencies and production companies are not eligible. Checkout displays the accepted applicant's discounted rate, currency, tax and billing date."
+            ],
+            "notes": "Current official Indie Program FAQ. Do not treat the 90% discount as generally available pricing; no actual GBP/CAD/AUD checkout price captured."
           }
         ],
         "trust": {
@@ -1956,9 +2066,11 @@
           "documentationUrl": null
         },
         "support": {
-          "channels": [],
+          "channels": [
+            "help_center"
+          ],
           "availability": null,
-          "supportUrl": "https://vimeo.com/"
+          "supportUrl": "https://help.vimeo.com/"
         },
         "market": {
           "alternatives": [],
@@ -1976,7 +2088,7 @@
           "reviewer": null,
           "nextReviewAt": null,
           "method": "not_reviewed",
-          "notes": "Official-source pricing, plan lifecycle, storage/bandwidth/seat limits and paid-trial availability rechecked 2026-12-22. Free trials are available for paid memberships except Enterprise; duration, card requirement and detailed entitlements are unspecified. Legacy business plan cards conflict with the official transition/lifecycle documentation and are not treated as currently purchasable. Localized GBP/CAD/AUD checkout prices and full independent profile QA remain outstanding. Do not promote to verified. The official Indie Program page also confirms a 90% lifetime discount on Professional for eligible independent filmmakers; limited spots and eligibility requirements apply, so this is recorded as a separate restricted discount rather than a standard tier. Official-source cross-check refreshed 2026-12-23 UTC against the current plan transition notice, current plan comparison, legacy-plan notice, Free-plan article, current paid-trial FAQ, and current Core/Professional pricing pages. Confirmed Studio eligibility and Enterprise-use carve-out; no localized GBP/CAD/AUD prices captured. This remains source cross-check only, not independent full-profile approval."
+          "notes": "Official-source pricing, plan lifecycle, storage/bandwidth/seat limits and paid-trial availability rechecked 2026-12-22. Free trials are available for paid memberships except Enterprise; duration, card requirement and detailed entitlements are unspecified. Legacy business plan cards conflict with the official transition/lifecycle documentation and are not treated as currently purchasable. Localized GBP/CAD/AUD checkout prices and full independent profile QA remain outstanding. Do not promote to verified. The official Indie Program page also confirms a 90% lifetime discount on Professional for eligible independent filmmakers; limited spots and eligibility requirements apply, so this is recorded as a separate restricted discount rather than a standard tier. Official-source cross-check refreshed 2026-12-23 UTC against the current plan transition notice, current plan comparison, legacy-plan notice, Free-plan article, current paid-trial FAQ, and current Core/Professional pricing pages. Confirmed Studio eligibility and Enterprise-use carve-out; no localized GBP/CAD/AUD prices captured. This remains source cross-check only, not independent full-profile approval. Additional independent feature/API cross-check 2026-12-23 UTC: current plan comparison and Studio documentation reviewed for video privacy, customization, team collaboration, live events, analytics, marketing integrations and support; Vimeo API is available across plans but some features require paid accounts, while Live API is Enterprise-only. Indie Program terms were cross-checked against current Help Center FAQ: 90% Professional discount for eligible independent filmmakers, limited spots, checkout displays local currency/tax for accepted applicants. Support channels beyond Help Center and localized checkout prices for target markets remain unverified."
         }
       }
     },
