@@ -2138,11 +2138,11 @@
             "id": "vimeo-trust-center",
             "url": "https://trust.vimeo.com/",
             "sourceType": "official_documentation",
-            "checkedAt": "2026-12-23",
+            "checkedAt": "2026-12-24",
             "evidenceLevel": "primary",
             "reviewer": null,
             "supports": [
-              "Vimeo's Trust Center lists SOC 2, ISO 27001:2022, ISO 27701, GDPR, HIPAA, HITRUST, NYDFS, PCI DSS 4.0.1 and TX-RAMP compliance/security resources; access to detailed reports may require a request."
+              "Vimeo's Trust Center currently lists SOC 2, ISO 27001:2022, ISO 27701, GDPR, HIPAA, HITRUST, NYDFS, PCI DSS 4.0.1 and TX-RAMP resources, including several 2026 reports/certificates and a 2026 SOC 2 bridge letter."
             ],
             "notes": "Trust Center index; listed frameworks/certifications should not be interpreted as every control applying to every plan or customer use case."
           },
@@ -2161,15 +2161,15 @@
           },
           {
             "id": "vimeo-data-residency",
-            "url": "https://vimeo.com/features/data-residency",
+            "url": "https://help.vimeo.com/hc/en-us/articles/33965163171601-About-Data-Residency-with-Vimeo-Enterprise",
             "sourceType": "official_documentation",
-            "checkedAt": "2026-12-23",
+            "checkedAt": "2026-12-24",
             "evidenceLevel": "primary",
             "reviewer": null,
             "supports": [
-              "Vimeo states the platform is primarily located in the United States with selected components in Europe; Enterprise customers can choose video-file storage at rest in the United States or Europe, with European hosting locations including Germany and Belgium."
+              "Optional EU residency is available to Enterprise customers for specified content stored in Belgium or Germany. In-region data includes video source/transcoded files, transcripts/captions, search index, thumbnails, user profile pictures and live streams; video metadata, user profiles, Enterprise account information, analytics/logs, notifications, comments/interactions and webinar registrants remain outside the EU region."
             ],
-            "notes": "Data residency is an Enterprise option for video files at rest; do not generalize to all account data or self-serve plans."
+            "notes": "Current Help Center page explicitly distinguishes in-region content from out-of-region account and analytics data. Do not describe the entire Vimeo account or all personal data as EU-resident."
           },
           {
             "id": "vimeo-trust-faq",
@@ -2207,21 +2207,103 @@
               "Vimeo documents captions/subtitles/transcripts, audio-description tracks, keyboard-operable player controls and compatibility with JAWS, NVDA, VoiceOver and TalkBack; the page states WCAG 2.1 AA."
             ],
             "notes": "Vendor accessibility statement; this is not an independent accessibility audit of every product surface."
+          },
+          {
+            "id": "vimeo-enterprise-hipaa-features",
+            "url": "https://help.vimeo.com/hc/en-us/articles/19995462298897-What-are-the-key-features-Vimeo-Enterprise-provides-to-support-HIPAA-regulated-customers",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-24",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Vimeo documents a shared-responsibility HIPAA model with SSO/2FA, access controls, privacy settings, data-protection controls and retention responsibilities; its HIPAA-specific page qualifies video-data encryption and describes disaster-recovery controls."
+            ],
+            "notes": "Use with the configuration requirements and applicable BAA. Does not establish that every Vimeo product or integration is HIPAA-covered."
+          },
+          {
+            "id": "vimeo-enterprise-hipaa-configuration",
+            "url": "https://help.vimeo.com/hc/en-us/articles/19995531067025-How-do-I-configure-Vimeo-Enterprise-for-HIPAA",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-24",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "HIPAA use requires an executed BAA for the covered Enterprise account and customer configuration including Embed-only privacy, DNT, disabling comments, SSO and 2FA; third-party integrations need their own appropriate BAA."
+            ],
+            "notes": "Critical shared-responsibility and scope qualification; BAA does not automatically cover other Vimeo products/features or third-party integrations."
+          },
+          {
+            "id": "vimeo-enterprise-scim",
+            "url": "https://help.vimeo.com/hc/en-us/articles/12425733528465-Configure-SCIM-on-Vimeo",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-24",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "SCIM provisioning is available to Enterprise accounts with SSO enabled and supports management of team members and user groups."
+            ],
+            "notes": "Official setup prerequisite; not a general feature claim for self-serve tiers."
+          },
+          {
+            "id": "vimeo-enterprise-security-docs",
+            "url": "https://help.vimeo.com/hc/en-us/articles/12427652452369-Security-and-privacy-information-and-documentation-available-to-customers",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-24",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Vimeo describes protected trust-profile access for current and prospective Enterprise customers under NDA, including SOC 2 Type 2, penetration-test attestation, architecture diagrams, ISO 27001, TX-RAMP, PCI and VPAT materials."
+            ],
+            "notes": "Access to protected materials is gated; listing does not mean all reports are publicly downloadable."
           }
         ],
         "trust": {
           "securityClaims": [
-            "Vimeo states TLS 1.2+ encryption in transit and AES-256 encryption at rest.",
-            "Enterprise security features include SAML SSO, SCIM provisioning, 2FA, role-based access controls, domain-level privacy and video retention controls."
+            {
+              "claim": "Vimeo states that data in transit uses TLS 1.2 or higher and data at rest uses AES-256 encryption; HIPAA-specific documentation describes qualifications and exceptions for video data encryption.",
+              "scope": "Vendor-described platform controls; verify the current report and contractual scope for the specific Enterprise service.",
+              "evidenceRefs": [
+                "vimeo-enterprise-security",
+                "vimeo-enterprise-hipaa-features"
+              ]
+            },
+            {
+              "claim": "Enterprise security features include SAML single sign-on, SCIM provisioning, two-factor authentication, role-based access, domain-level privacy and video retention controls.",
+              "scope": "Enterprise-specific features; some privacy controls are also available on lower plans.",
+              "evidenceRefs": [
+                "vimeo-enterprise-security",
+                "vimeo-enterprise-scim"
+              ]
+            }
           ],
           "complianceClaims": [
-            "Vimeo Trust Center lists SOC 2, ISO 27001:2022, ISO 27701, GDPR, HIPAA, HITRUST, NYDFS, PCI DSS 4.0.1 and TX-RAMP resources; scope and plan eligibility must be checked against current reports/contracts.",
-            "HIPAA solution and Business Associate Agreements are available for eligible Vimeo Enterprise healthcare customers.",
-            "A DPA is included in standard Terms for Enterprise and Vimeo OTT; not offered for self-serve users."
+            {
+              "claim": "Vimeo's Trust Center lists SOC 2, ISO 27001:2022, ISO 27701, GDPR, HIPAA, HITRUST, NYDFS, PCI DSS 4.0.1 and TX-RAMP resources; its current portal includes 2026 reports/certificates for several frameworks.",
+              "scope": "Vendor Trust Center index; individual certification scope, validity, service coverage and customer eligibility require direct review.",
+              "evidenceRefs": [
+                "vimeo-trust-center"
+              ]
+            },
+            {
+              "claim": "Vimeo offers a HIPAA-oriented solution and signs Business Associate Agreements for eligible Vimeo Enterprise accounts with the applicable BAA SKU; customers must configure and use the service in compliance.",
+              "scope": "Enterprise contract and configuration requirements apply; BAA does not automatically cover every product, AI feature or integration.",
+              "evidenceRefs": [
+                "vimeo-enterprise-hipaa-configuration",
+                "vimeo-enterprise-hipaa-features"
+              ]
+            },
+            {
+              "claim": "Vimeo's Trust Center describes its DPA and privacy policy and provides Enterprise/OTT subprocessor resources; DPA applicability must be checked against the customer's product and contract.",
+              "scope": "Do not infer self-serve DPA availability from the Trust Center overview.",
+              "evidenceRefs": [
+                "vimeo-trust-faq",
+                "vimeo-enterprise-security-docs"
+              ]
+            }
           ],
           "dataResidency": [
-            "Default storage/processing is in the United States.",
-            "Eligible Enterprise customers can choose European storage at rest for video files; Vimeo identifies Germany and Belgium as European hosting locations. This does not establish EU residency for all account data."
+            "Vimeo says customer data is stored and processed in the United States by default.",
+            "Eligible Enterprise customers can enable optional EU residency for specified content in Belgium or Germany. Vimeo's current Help Center lists video source/transcoded files, transcripts/captions, search index, thumbnails, user profile pictures and live streams as stored in-region; video metadata, Vimeo user profiles, Enterprise account information, analytics/logs, notifications, comments/interactions and webinar registrants remain outside the region."
           ],
           "statusPageUrl": null,
           "documentationUrl": "https://trust.vimeo.com/"
@@ -2252,7 +2334,7 @@
           "reviewer": null,
           "nextReviewAt": null,
           "method": "not_reviewed",
-          "notes": "Official-source pricing, plan lifecycle, storage/bandwidth/seat limits and paid-trial availability rechecked 2026-12-22. Free trials are available for paid memberships except Enterprise; duration, card requirement and detailed entitlements are unspecified. Legacy business plan cards conflict with the official transition/lifecycle documentation and are not treated as currently purchasable. Localized GBP/CAD/AUD checkout prices and full independent profile QA remain outstanding. Do not promote to verified. The official Indie Program page also confirms a 90% lifetime discount on Professional for eligible independent filmmakers; limited spots and eligibility requirements apply, so this is recorded as a separate restricted discount rather than a standard tier. Official-source cross-check refreshed 2026-12-23 UTC against the current plan transition notice, current plan comparison, legacy-plan notice, Free-plan article, current paid-trial FAQ, and current Core/Professional pricing pages. Confirmed Studio eligibility and Enterprise-use carve-out; no localized GBP/CAD/AUD prices captured. This remains source cross-check only, not independent full-profile approval. Additional independent feature/API cross-check 2026-12-23 UTC: current plan comparison and Studio documentation reviewed for video privacy, customization, team collaboration, live events, analytics, marketing integrations and support; Vimeo API is available across plans but some features require paid accounts, while Live API is Enterprise-only. Indie Program terms were cross-checked against current Help Center FAQ: 90% Professional discount for eligible independent filmmakers, limited spots, checkout displays local currency/tax for accepted applicants. Support channels beyond Help Center and localized checkout prices for target markets remain unverified. Support/platform review 2026-12-23 UTC: official Support article documents 24/7 written support with typical first response within 24 hours, 24/7 live-event chat for Professional/Studio/Enterprise, and Enterprise phone support with package-dependent SLAs. Official mobile app docs confirm Android 8.0+ and iOS/iPadOS 16+; both mobile apps support video upload. Profile platforms updated to web, Android and iOS. Additional trust/security and completeness cross-check 2026-12-23 UTC: reviewed Vimeo Trust Center, enterprise security, DPA/data-residency FAQ, integrations hub and accessibility statement. Recorded security controls and compliance resources with Enterprise scope qualifiers; default US data processing and optional Enterprise European video-at-rest residency; DPA unavailable for self-serve plans. Added integration categories and accessibility features. No independent audit of claims, report scope, or every product surface has been performed; profile remains in_progress and not verified."
+          "notes": "Official-source pricing, plan lifecycle, storage/bandwidth/seat limits and paid-trial availability rechecked 2026-12-22. Free trials are available for paid memberships except Enterprise; duration, card requirement and detailed entitlements are unspecified. Legacy business plan cards conflict with the official transition/lifecycle documentation and are not treated as currently purchasable. Localized GBP/CAD/AUD checkout prices and full independent profile QA remain outstanding. Do not promote to verified. The official Indie Program page also confirms a 90% lifetime discount on Professional for eligible independent filmmakers; limited spots and eligibility requirements apply, so this is recorded as a separate restricted discount rather than a standard tier. Official-source cross-check refreshed 2026-12-23 UTC against the current plan transition notice, current plan comparison, legacy-plan notice, Free-plan article, current paid-trial FAQ, and current Core/Professional pricing pages. Confirmed Studio eligibility and Enterprise-use carve-out; no localized GBP/CAD/AUD prices captured. This remains source cross-check only, not independent full-profile approval. Additional independent feature/API cross-check 2026-12-23 UTC: current plan comparison and Studio documentation reviewed for video privacy, customization, team collaboration, live events, analytics, marketing integrations and support; Vimeo API is available across plans but some features require paid accounts, while Live API is Enterprise-only. Indie Program terms were cross-checked against current Help Center FAQ: 90% Professional discount for eligible independent filmmakers, limited spots, checkout displays local currency/tax for accepted applicants. Support channels beyond Help Center and localized checkout prices for target markets remain unverified. Support/platform review 2026-12-23 UTC: official Support article documents 24/7 written support with typical first response within 24 hours, 24/7 live-event chat for Professional/Studio/Enterprise, and Enterprise phone support with package-dependent SLAs. Official mobile app docs confirm Android 8.0+ and iOS/iPadOS 16+; both mobile apps support video upload. Profile platforms updated to web, Android and iOS. Additional trust/security and completeness cross-check 2026-12-23 UTC: reviewed Vimeo Trust Center, enterprise security, DPA/data-residency FAQ, integrations hub and accessibility statement. Recorded security controls and compliance resources with Enterprise scope qualifiers; default US data processing and optional Enterprise European video-at-rest residency; DPA unavailable for self-serve plans. Added integration categories and accessibility features. No independent audit of claims, report scope, or every product surface has been performed; profile remains in_progress and not verified. Trust/security recheck 2026-12-24 UTC: schema corrected to structured claim objects with mandatory evidenceRefs. Updated EU data-residency boundaries from Vimeo's current Help Center: several video-content assets are stored in Belgium/Germany, while metadata, account information, analytics/logs and interactions remain outside the EU region. HIPAA is explicitly shared responsibility and BAA/SKU-limited; third-party integrations require their own BAA. SCIM requires Enterprise with SSO. Trust Center lists current 2026 reports/certificates; customer must verify scope and access protected reports. This is still vendor-source research, not independent assurance or legal advice."
         }
       }
     },
