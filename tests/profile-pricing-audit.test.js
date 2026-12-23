@@ -184,7 +184,7 @@ test("audits all 1250 catalog profiles without mutating any batch", () => {
     file, data: JSON.parse(fs.readFileSync(pathLib.join(dir, file), "utf8"))
   }));
   const before = JSON.stringify(batches);
-  const report = auditProfilePricing({ batches, today: "2026-12-22" });
+  const report = auditProfilePricing({ batches, today: "2026-12-23" });
   assert.equal(report.metrics.profileCount, 1250);
   assert.equal(report.metrics.planCount, 4061);
   assert.equal(report.metrics.availablePlans, 3009);
@@ -193,7 +193,7 @@ test("audits all 1250 catalog profiles without mutating any batch", () => {
   assert.equal(report.metrics.formulaPricedPlans, 93);
   assert.equal(report.metrics.priceOptionCount, 414);
   assert.equal(report.metrics.limitRecords, 1220);
-  assert.equal(report.metrics.regionalPricingRecords, 10);
+  assert.equal(report.metrics.regionalPricingRecords, 12);
   assert.equal(report.errors.length, 0, JSON.stringify(report.errors.slice(0, 20), null, 2));
   assert.equal(JSON.stringify(batches), before);
 });
