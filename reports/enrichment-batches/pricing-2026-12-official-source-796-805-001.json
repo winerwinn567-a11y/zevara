@@ -1,7 +1,7 @@
 {
   "batchId": "pricing-2026-12-official-source-796-805-001",
   "createdAt": "2026-12-17",
-  "scope": "Nine new official-source pricing drafts for catalog IDs 796-800 and 802-805. ID 801 Coupa is intentionally excluded because an official pricing source was not confirmed in this research pass; it remains pending and no price is inferred.",
+  "scope": "Nine new official-source pricing drafts for catalog IDs 796-800 and 802-805. ID 801 Coupa is intentionally excluded because an official pricing source was not confirmed in this research pass; it remains pending and no price is inferred. Coupa ID 801 added as a separate core BSM quote-based profile; Supplier Portal Advanced is documented separately and not conflated with enterprise pricing.",
   "targetMarket": "Official vendor pricing pages; numeric price fields are populated only where the source explicitly identifies ISO currency.",
   "rules": [
     "Official vendor pricing pages and official vendor documentation only.",
@@ -1128,6 +1128,164 @@
           "nextReviewAt": null,
           "method": "official_source_review",
           "notes": "Official Precoro pricing page rechecked 2026-12-23. Three public starting-price modules and Enterprise quote model updated; ISO currency remains unconfirmed. Profile remains in_progress."
+        }
+      }
+    },
+    {
+      "catalogId": 801,
+      "name": "Coupa",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Coupa",
+          "productName": "Coupa Business Spend Management",
+          "productUrl": "https://www.coupa.com/",
+          "officialHomepageUrl": "https://www.coupa.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Enterprise business spend management platform covering procurement, invoicing, expenses, payments, contracts, supplier management and spend analytics.",
+          "primaryJobToBeDone": "Unify and control organizational spend across procurement, accounts payable, expenses, suppliers and financial workflows.",
+          "useCases": [
+            "source_to_pay",
+            "procurement",
+            "invoice_automation",
+            "expense_management",
+            "supplier_management",
+            "spend_analytics"
+          ],
+          "customerSegments": [
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "cross_industry"
+          ]
+        },
+        "capabilities": {
+          "features": [
+            "procurement",
+            "invoice_management",
+            "expense_management",
+            "supplier_management",
+            "spend_analytics",
+            "contract_management",
+            "workflow_automation"
+          ],
+          "integrations": [],
+          "platforms": [],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "custom_quote",
+          "freePlan": "unknown",
+          "freePlanEvidenceRefs": [
+            "d16-801-core-pricing"
+          ],
+          "freeTrial": "unknown",
+          "freeTrialEvidenceRefs": [
+            "d16-801-core-pricing"
+          ],
+          "currency": null,
+          "region": "Global enterprise BSM platform; pricing depends on selected applications, scale and implementation scope",
+          "startingPrice": null,
+          "billingInterval": "custom",
+          "billingUnit": "Enterprise subscription quote based on selected applications, business scale and implementation scope; Platform Standard and Platform Plus are distinct subscription variants. No public numeric platform price.",
+          "minimumSeats": null,
+          "pricingPageUrl": null,
+          "checkedAt": "2026-12-23",
+          "status": "custom_quote",
+          "plans": [
+            {
+              "name": "Platform Standard",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Core Coupa Platform subscription with sandbox, reporting/insights, contracts, compliance, workflows, budgets, AI, master data, integrations, SSO and mobility.",
+              "evidenceRefs": [
+                "d16-801-core-pricing",
+                "d16-801-platform-tiers"
+              ],
+              "priceNotes": "No public numeric rate; quote required."
+            },
+            {
+              "name": "Platform Plus",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Includes Platform Standard capabilities plus embedded apps, custom objects and project management capabilities.",
+              "evidenceRefs": [
+                "d16-801-core-pricing",
+                "d16-801-platform-tiers"
+              ],
+              "priceNotes": "No public numeric rate; quote required."
+            }
+          ],
+          "pricingNotes": "Official Coupa sources reviewed 2026-12-23. Core Business Spend Management pricing is sales-quoted and depends on selected applications, scale and implementation. Platform Standard and Platform Plus differ by feature scope; neither has a public numeric rate. Coupa Advanced Supplier Portal is a separate supplier subscription at USD $4,800/year with a 30-day trial for qualifying suppliers; this supplier product is not treated as the enterprise BSM platform price."
+        },
+        "evidence": [
+          {
+            "id": "d16-801-core-pricing",
+            "url": "https://www.coupa.com/",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-23",
+            "supports": [
+              "Coupa presents an enterprise Business Spend Management platform covering procurement, invoicing, expenses, payments and supplier workflows.",
+              "The official site directs enterprise buyers to product demonstrations and sales consultation.",
+              "No public numeric subscription price for the core Business Spend Management platform is displayed."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Coupa product site rechecked 2026-12-23; core enterprise pricing remains quote-based."
+          },
+          {
+            "id": "d16-801-platform-tiers",
+            "url": "https://compass.coupa.com/en-us/products/product-documentation/total-spend-management-platform/platform-plus",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-23",
+            "supports": [
+              "Coupa Platform Standard includes one sandbox, reporting/insights, contracts, compliance, workflows, budgets, AI, master data, infrastructure/security, integrations, SSO and mobility.",
+              "Coupa Platform Plus includes Platform Standard plus embedded apps, custom objects and project management.",
+              "The official documentation does not publish subscription prices; buyers contact their Customer Value Manager."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Coupa documentation for Platform Standard vs Platform Plus; pricing is not listed."
+          },
+          {
+            "id": "d16-801-supplier-advanced",
+            "url": "https://docs.coupa.com/en-us/supplier-documentation/coupa-for-suppliers/announcements-and-general-information/programs-for-you",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-23",
+            "supports": [
+              "Coupa Advanced is a separate Supplier Portal subscription at USD $4,800 annually.",
+              "Qualifying suppliers may receive a 30-day trial that auto-renews unless cancelled before trial end.",
+              "This supplier subscription is distinct from the enterprise Coupa Business Spend Management platform."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Separate supplier-side product; not used as the enterprise BSM platform rate."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-23",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "Official Coupa product site and platform documentation rechecked 2026-12-23. Platform Standard/Plus feature differences and quote-led enterprise pricing captured; separate Supplier Portal Advanced price is explicitly excluded from the core platform. Profile remains in_progress."
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
         }
       }
     }
