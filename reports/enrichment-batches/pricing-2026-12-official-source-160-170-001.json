@@ -1851,10 +1851,32 @@
               "evidenceRefs": [
                 "vimeo-studio-plan"
               ]
+            },
+            {
+              "metric": "maximum_team_members",
+              "planName": "Professional",
+              "value": 20,
+              "unit": "people",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "vimeo-seat-limits-current"
+              ]
+            },
+            {
+              "metric": "maximum_team_members",
+              "planName": "Studio",
+              "value": 200,
+              "unit": "people",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "vimeo-seat-limits-current"
+              ]
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Current 2026 plan family: Free, Creator, Core and Professional are individual plans; Studio is the business plan; Enterprise remains a sales-led custom offering. Free stays free for active accounts. Vimeo confirms free trials for paid memberships except Enterprise, but does not publish trial duration, card requirement or detailed trial entitlements in the cited FAQ. Creator, Core and Professional are available monthly or annually; Studio is annual-only. Published USD prices: Free $0; Creator $9/month billed annually or $16 monthly; Core $24.50/month billed annually or $40 monthly; Professional $71/month billed annually or $120 monthly; Studio $400/month equivalent billed annually only. Public non-embeddable videos have unlimited storage and bandwidth; managed limits apply to non-public or embeddable videos. Managed storage/bandwidth: Free 3 GB and 1 TB/month; Creator 50 GB and 1 TB/month; Core 500 GB and 2 TB/month; Professional 7 TB and 2 TB/month; Studio 10 TB and 36 TB/year. Core includes 3 seats, Professional 10 included seats (up to 20 team members), and Studio 10 seats. Legacy Starter/Standard/Advanced/Plus/Pro/Business/Premium tiers are being phased out and are no longer offered to new customers, even though some old cards remain visible on Vimeo's public upgrade page. Those legacy business rows remain for transition context only, with null numeric prices; the Enterprise $0 display is a placeholder because the same page directs buyers to sales and custom terms. UK GBP, Canada CAD and Australia AUD checkout amounts have not been independently captured. Profile remains in_progress pending independent review and broader feature/support QA. Separate discount program: eligible independent filmmakers may apply for 90% off Vimeo Professional through the Indie Program. The discount has no expiry date while eligibility is maintained, spots are limited, and it applies only to Professional; it is not treated as a standard public plan price. Rechecked 2026-12-23 UTC: Vimeo's current plan comparison confirms 10 included seats and up to 200 team members for Studio; Studio is for eligible organizations with more than 10 employees, while Enterprise Use criteria require Enterprise. Individual plans are available monthly or annually; Studio annual-only; Enterprise sales-led. No GBP/CAD/AUD amounts were found in the reviewed official USD pages."
+          "pricingNotes": "Current 2026 plan family: Free, Creator, Core and Professional are individual plans; Studio is the business plan; Enterprise remains a sales-led custom offering. Free stays free for active accounts. Vimeo confirms free trials for paid memberships except Enterprise, but does not publish trial duration, card requirement or detailed trial entitlements in the cited FAQ. Creator, Core and Professional are available monthly or annually; Studio is annual-only. Published USD prices: Free $0; Creator $9/month billed annually or $16 monthly; Core $24.50/month billed annually or $40 monthly; Professional $71/month billed annually or $120 monthly; Studio $400/month equivalent billed annually only. Public non-embeddable videos have unlimited storage and bandwidth; managed limits apply to non-public or embeddable videos. Managed storage/bandwidth: Free 3 GB and 1 TB/month; Creator 50 GB and 1 TB/month; Core 500 GB and 2 TB/month; Professional 7 TB and 2 TB/month; Studio 10 TB and 36 TB/year. Core includes 3 seats, Professional 10 included seats (up to 20 team members), and Studio 10 seats. Legacy Starter/Standard/Advanced/Plus/Pro/Business/Premium tiers are being phased out and are no longer offered to new customers, even though some old cards remain visible on Vimeo's public upgrade page. Those legacy business rows remain for transition context only, with null numeric prices; the Enterprise $0 display is a placeholder because the same page directs buyers to sales and custom terms. UK GBP, Canada CAD and Australia AUD checkout amounts have not been independently captured. Profile remains in_progress pending independent review and broader feature/support QA. Separate discount program: eligible independent filmmakers may apply for 90% off Vimeo Professional through the Indie Program. The discount has no expiry date while eligibility is maintained, spots are limited, and it applies only to Professional; it is not treated as a standard public plan price. Rechecked 2026-12-23 UTC: Vimeo's current plan comparison confirms 10 included seats and up to 200 team members for Studio; Studio is for eligible organizations with more than 10 employees, while Enterprise Use criteria require Enterprise. Individual plans are available monthly or annually; Studio annual-only; Enterprise sales-led. No GBP/CAD/AUD amounts were found in the reviewed official USD pages. Additional official pricing/usage audit 2026-12-23 UTC: confirmed Free-plan details and Italy/Austria exception; distinguished unlimited public/non-embeddable storage and bandwidth from managed storage/bandwidth for embeddable or non-public video; confirmed team-seat ceilings (Professional up to 20, Studio up to 200). Added cancellation and lapse behavior: paid features continue through billing-cycle end; over-limit managed videos may be locked/frozen after lapse/downgrade, but Vimeo says they are not automatically deleted. Legacy accounts may retain older total-storage, video-usage or weekly-upload quota models, so current plan rules must not be projected onto every legacy account. No regional GBP/CAD/AUD checkout prices found in reviewed official sources."
         },
         "evidence": [
           {
@@ -2255,6 +2277,93 @@
               "Vimeo describes protected trust-profile access for current and prospective Enterprise customers under NDA, including SOC 2 Type 2, penetration-test attestation, architecture diagrams, ISO 27001, TX-RAMP, PCI and VPAT materials."
             ],
             "notes": "Access to protected materials is gated; listing does not mean all reports are publicly downloadable."
+          },
+          {
+            "id": "vimeo-free-plan-current",
+            "url": "https://help.vimeo.com/hc/en-us/articles/12425432518801-About-the-Vimeo-Free-plan",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-23",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Free includes one owner seat, unlimited public non-embeddable video storage/bandwidth, 3 GB managed storage and 1 TB/month managed bandwidth; inactive accounts unused for a full year may be removed after notice and opportunity to reactivate.",
+              "Free plan is not currently available for accounts registered in Italy or Austria; their existing limits remain."
+            ],
+            "notes": "Current Free plan terms; regional exception is specific to Italy and Austria."
+          },
+          {
+            "id": "vimeo-managed-storage-current",
+            "url": "https://help.vimeo.com/hc/en-us/articles/51688797787281-About-managed-storage-on-Vimeo",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-23",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "As of October 2026, public videos with embedding disabled have unlimited storage on current plans; embeddable and non-public videos count toward Managed storage.",
+              "Current plan managed storage: Free 3 GB; Creator 50 GB; Core 500 GB; Professional 7 TB; Studio 10 TB. Managed bandwidth: 1 TB/month for Free and Creator, 2 TB/month for Core and Professional, 36 TB/year for Studio."
+            ],
+            "notes": "The official source defines the storage distinction and current plan table. Existing migrated Core accounts may have 2 TB while new/downgraded Core accounts have 500 GB."
+          },
+          {
+            "id": "vimeo-bandwidth-current",
+            "url": "https://help.vimeo.com/hc/en-us/articles/12426275404305-Bandwidth-on-Vimeo",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-23",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Public non-embeddable videos have unlimited bandwidth; embeddable and non-public videos consume Managed bandwidth with plan limits. Vimeo may contact accounts whose needs exceed plan design to discuss custom plan, reducing usage or migration."
+            ],
+            "notes": "Do not generalize unlimited public bandwidth to embeddable/private video delivery."
+          },
+          {
+            "id": "vimeo-seat-limits-current",
+            "url": "https://help.vimeo.com/hc/en-us/articles/20950416001041-How-many-team-members-can-I-add-to-my-Vimeo-account",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-23",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Current seat limits: Free and Creator one owner; Core 3; Professional 10 included and up to 20 team members; Studio 10 included and up to 200 team members; Enterprise according to contract. Viewer seats have no additional charge but count toward Studio's 200-seat cap."
+            ],
+            "notes": "Team member count and paid seat count are distinct; Professional and Studio have admin limits."
+          },
+          {
+            "id": "vimeo-downgrade-effects",
+            "url": "https://help.vimeo.com/hc/en-us/articles/12425417275665-FAQ-Lapsing-from-a-paid-account-to-a-Free-account",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-23",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "When a paid account lapses to Free, videos exceeding the Free managed-storage limit may be frozen/locked; Vimeo says videos are not currently deleted automatically and can be restored by upgrading."
+            ],
+            "notes": "Current lapse/downgrade behavior; distinguish frozen access from deletion."
+          },
+          {
+            "id": "vimeo-cancel-subscription",
+            "url": "https://help.vimeo.com/hc/en-us/articles/12425433330577-How-to-cancel-my-Vimeo-subscription",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-23",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Paid features remain available until the end of the current billing cycle after cancellation; account then lapses to Free and loses paid managed storage for embeddable/non-public videos, player customization and some privacy features. Cancellation does not automatically issue a refund."
+            ],
+            "notes": "Applies to paid memberships other than Enterprise, which follows Enterprise contract terms."
+          },
+          {
+            "id": "vimeo-legacy-storage-models",
+            "url": "https://help.vimeo.com/hc/en-us/articles/26238558836881-What-is-the-difference-between-upload-quota-video-usage-and-total-storage",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-23",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Current plans use unlimited public non-embeddable storage and managed storage for embeddable/non-public videos; when managed storage is exceeded, newest uploads are locked and are not deleted.",
+              "Legacy plans can retain older total-storage, video-usage or weekly-upload quota models depending on account creation date and plan history."
+            ],
+            "notes": "Important migration caveat: do not apply current plan storage rules to legacy accounts without checking account plan and creation date."
           }
         ],
         "trust": {
@@ -2334,7 +2443,7 @@
           "reviewer": null,
           "nextReviewAt": null,
           "method": "not_reviewed",
-          "notes": "Official-source pricing, plan lifecycle, storage/bandwidth/seat limits and paid-trial availability rechecked 2026-12-22. Free trials are available for paid memberships except Enterprise; duration, card requirement and detailed entitlements are unspecified. Legacy business plan cards conflict with the official transition/lifecycle documentation and are not treated as currently purchasable. Localized GBP/CAD/AUD checkout prices and full independent profile QA remain outstanding. Do not promote to verified. The official Indie Program page also confirms a 90% lifetime discount on Professional for eligible independent filmmakers; limited spots and eligibility requirements apply, so this is recorded as a separate restricted discount rather than a standard tier. Official-source cross-check refreshed 2026-12-23 UTC against the current plan transition notice, current plan comparison, legacy-plan notice, Free-plan article, current paid-trial FAQ, and current Core/Professional pricing pages. Confirmed Studio eligibility and Enterprise-use carve-out; no localized GBP/CAD/AUD prices captured. This remains source cross-check only, not independent full-profile approval. Additional independent feature/API cross-check 2026-12-23 UTC: current plan comparison and Studio documentation reviewed for video privacy, customization, team collaboration, live events, analytics, marketing integrations and support; Vimeo API is available across plans but some features require paid accounts, while Live API is Enterprise-only. Indie Program terms were cross-checked against current Help Center FAQ: 90% Professional discount for eligible independent filmmakers, limited spots, checkout displays local currency/tax for accepted applicants. Support channels beyond Help Center and localized checkout prices for target markets remain unverified. Support/platform review 2026-12-23 UTC: official Support article documents 24/7 written support with typical first response within 24 hours, 24/7 live-event chat for Professional/Studio/Enterprise, and Enterprise phone support with package-dependent SLAs. Official mobile app docs confirm Android 8.0+ and iOS/iPadOS 16+; both mobile apps support video upload. Profile platforms updated to web, Android and iOS. Additional trust/security and completeness cross-check 2026-12-23 UTC: reviewed Vimeo Trust Center, enterprise security, DPA/data-residency FAQ, integrations hub and accessibility statement. Recorded security controls and compliance resources with Enterprise scope qualifiers; default US data processing and optional Enterprise European video-at-rest residency; DPA unavailable for self-serve plans. Added integration categories and accessibility features. No independent audit of claims, report scope, or every product surface has been performed; profile remains in_progress and not verified. Trust/security recheck 2026-12-24 UTC: schema corrected to structured claim objects with mandatory evidenceRefs. Updated EU data-residency boundaries from Vimeo's current Help Center: several video-content assets are stored in Belgium/Germany, while metadata, account information, analytics/logs and interactions remain outside the EU region. HIPAA is explicitly shared responsibility and BAA/SKU-limited; third-party integrations require their own BAA. SCIM requires Enterprise with SSO. Trust Center lists current 2026 reports/certificates; customer must verify scope and access protected reports. This is still vendor-source research, not independent assurance or legal advice."
+          "notes": "Official-source pricing, plan lifecycle, storage/bandwidth/seat limits and paid-trial availability rechecked 2026-12-22. Free trials are available for paid memberships except Enterprise; duration, card requirement and detailed entitlements are unspecified. Legacy business plan cards conflict with the official transition/lifecycle documentation and are not treated as currently purchasable. Localized GBP/CAD/AUD checkout prices and full independent profile QA remain outstanding. Do not promote to verified. The official Indie Program page also confirms a 90% lifetime discount on Professional for eligible independent filmmakers; limited spots and eligibility requirements apply, so this is recorded as a separate restricted discount rather than a standard tier. Official-source cross-check refreshed 2026-12-23 UTC against the current plan transition notice, current plan comparison, legacy-plan notice, Free-plan article, current paid-trial FAQ, and current Core/Professional pricing pages. Confirmed Studio eligibility and Enterprise-use carve-out; no localized GBP/CAD/AUD prices captured. This remains source cross-check only, not independent full-profile approval. Additional independent feature/API cross-check 2026-12-23 UTC: current plan comparison and Studio documentation reviewed for video privacy, customization, team collaboration, live events, analytics, marketing integrations and support; Vimeo API is available across plans but some features require paid accounts, while Live API is Enterprise-only. Indie Program terms were cross-checked against current Help Center FAQ: 90% Professional discount for eligible independent filmmakers, limited spots, checkout displays local currency/tax for accepted applicants. Support channels beyond Help Center and localized checkout prices for target markets remain unverified. Support/platform review 2026-12-23 UTC: official Support article documents 24/7 written support with typical first response within 24 hours, 24/7 live-event chat for Professional/Studio/Enterprise, and Enterprise phone support with package-dependent SLAs. Official mobile app docs confirm Android 8.0+ and iOS/iPadOS 16+; both mobile apps support video upload. Profile platforms updated to web, Android and iOS. Additional trust/security and completeness cross-check 2026-12-23 UTC: reviewed Vimeo Trust Center, enterprise security, DPA/data-residency FAQ, integrations hub and accessibility statement. Recorded security controls and compliance resources with Enterprise scope qualifiers; default US data processing and optional Enterprise European video-at-rest residency; DPA unavailable for self-serve plans. Added integration categories and accessibility features. No independent audit of claims, report scope, or every product surface has been performed; profile remains in_progress and not verified. Trust/security recheck 2026-12-24 UTC: schema corrected to structured claim objects with mandatory evidenceRefs. Updated EU data-residency boundaries from Vimeo's current Help Center: several video-content assets are stored in Belgium/Germany, while metadata, account information, analytics/logs and interactions remain outside the EU region. HIPAA is explicitly shared responsibility and BAA/SKU-limited; third-party integrations require their own BAA. SCIM requires Enterprise with SSO. Trust Center lists current 2026 reports/certificates; customer must verify scope and access protected reports. This is still vendor-source research, not independent assurance or legal advice. Pricing and usage cross-check expanded with six official Help Center sources on Free plan terms, managed storage, bandwidth, seat limits, downgrade/lapse, cancellation and legacy quota models. No independent checkout capture for GBP/CAD/AUD."
         }
       }
     },
