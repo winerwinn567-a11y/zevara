@@ -118,6 +118,15 @@
         "Official documentation confirms Vimeo apps for Android 8.0+ and iOS/iPadOS 16+; both support uploading videos.",
         "Web remains the main hosting and account-management surface."
       ]
+    },
+    {
+      "area": "regional_access_availability",
+      "result": "corroborated_with_material_market_restriction",
+      "details": [
+        "Vimeo's current Help Center says China and Indonesia have government-blocked access to Vimeo.",
+        "This is an access restriction affecting the public vimeo.com service in Indonesia; do not represent the service as ordinarily accessible to Indonesian users.",
+        "Vimeo documents a custom vimeo.work subdomain for eligible Enterprise content as a possible way to serve internal enterprise video in blocked locations; this is not a general consumer workaround and requires Enterprise implementation."
+      ]
     }
   ],
   "sources": [
@@ -184,13 +193,21 @@
     {
       "url": "https://help.vimeo.com/hc/en-us/articles/12425991039249-What-are-the-requirements-for-the-Vimeo-iOS-app",
       "supports": "iOS/iPadOS 16+ app requirements."
+    },
+    {
+      "url": "https://help.vimeo.com/hc/en-us/articles/18332106845329-Vimeo-availability-and-regional-restrictions",
+      "supports": "Vimeo's current Help Center explicitly lists Indonesia and China as countries with government-blocked access to Vimeo."
+    },
+    {
+      "url": "https://help.vimeo.com/hc/en-us/articles/33950108181393-How-to-set-up-a-custom-subdomain-for-my-Vimeo-Enterprise-account/",
+      "supports": "Vimeo documents an Enterprise custom vimeo.work subdomain for internal content access where vimeo.com is blocked, including Indonesia; this is an Enterprise-only deployment detail, not general access."
     }
   ],
   "decision": {
     "keepProfileState": "in_progress",
     "keepReviewMethod": "not_reviewed",
     "markVerified": false,
-    "reason": "Current official sources support plan pricing, selected limits, feature/API scope, support channels and mobile platform availability. This remains assistant-performed source review, not independent human QA; full plan-by-plan feature mapping, localized checkout pricing, security/compliance and remaining profile dimensions are still open."
+    "reason": "Current official sources support plan pricing, selected limits, feature/API scope, support channels and mobile platform availability. This remains assistant-performed source review, not independent human QA; full plan-by-plan feature mapping, localized checkout pricing, security/compliance and remaining profile dimensions are still open. A material market-availability restriction is also documented: Vimeo says vimeo.com is blocked in Indonesia and China. This must be surfaced prominently wherever regional availability is shown; the Enterprise custom-subdomain option is not a general consumer workaround."
   },
   "sourcesCheckedAt": "2026-12-23"
 }
