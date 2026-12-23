@@ -828,38 +828,51 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "custom_quote",
+          "pricingModel": "mixed",
           "freePlan": "unknown",
           "freePlanEvidenceRefs": [
-            "opentable-for-restaurants-pricing-20261217"
+            "d16-782-current-pricing"
           ],
           "freeTrial": "unknown",
           "freeTrialEvidenceRefs": [
-            "opentable-for-restaurants-pricing-20261217"
+            "d16-782-current-pricing"
           ],
           "currency": null,
-          "region": "US restaurants; commercial terms vary by plan and reservation channel",
+          "region": "US restaurant plans; page displays dollar symbol without explicit ISO currency code",
           "startingPrice": null,
           "billingInterval": "monthly",
-          "billingUnit": "OpenTable restaurant plans combine subscription packages and reservation-related fees; the official site directs restaurants to a sales consultation. No public numeric subscription price is displayed on the accessible page.",
+          "billingUnit": "Core $299/month; Pro $499/month. Prepaid Experiences carry a separate 2% service fee; other add-ons may be billed separately. Dollar symbol only; ISO currency not explicit.",
           "minimumSeats": null,
-          "pricingPageUrl": null,
-          "checkedAt": "2026-12-17",
-          "status": "custom_quote",
+          "pricingPageUrl": "https://www.opentable.com/restaurant-solutions/plans/",
+          "checkedAt": "2026-12-23",
+          "status": "current",
           "plans": [
             {
-              "name": "OpenTable restaurant platform",
-              "status": "custom_quote",
+              "name": "Core",
+              "status": "available",
               "price": null,
               "currency": null,
-              "billingInterval": "custom",
+              "billingInterval": "monthly",
+              "billingUnit": "$299/month; reservation profile, booking widget, reviews, integrations, advertising, floor plans, table management, waitlist and POS integration.",
               "evidenceRefs": [
-                "opentable-for-restaurants-pricing-20261217"
+                "d16-782-current-pricing"
               ],
-              "billingUnit": "Customized restaurant subscription and reservation package; contact sales for plan, cover and channel fee details.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+              "priceNotes": "Dollar symbol displayed without explicit ISO currency code."
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "$499/month; includes Core features plus guest CRM, guest profiles, automated email campaigns, guest tags and additional insights.",
+              "evidenceRefs": [
+                "d16-782-current-pricing"
+              ],
+              "priceNotes": "Dollar symbol displayed without explicit ISO currency code."
             }
-          ]
+          ],
+          "pricingNotes": "Official OpenTable restaurant plans page rechecked 2026-12-23. Core is $299/month and Pro is $499/month. Prepaid Experiences carry a separate 2% service fee; Ticketing, Notify Me, event management and premium SMS may be add-ons. These transaction/add-on fees are not the base subscription rate. Dollar symbol is shown without an explicit ISO currency code; numeric price fields remain null."
         },
         "evidence": [
           {
@@ -876,14 +889,31 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official OpenTable restaurant solutions site and official prepaid Experiences documentation. Transaction fee is distinguished from subscription pricing."
+          },
+          {
+            "id": "d16-782-current-pricing",
+            "url": "https://www.opentable.com/restaurant-solutions/plans/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-23",
+            "supports": [
+              "Core restaurant plan is $299/month.",
+              "Pro restaurant plan is $499/month.",
+              "Pro adds guest CRM, guest profiles, automated email campaigns, guest tags and expanded guest insights.",
+              "Prepaid Experiences carry a separate 2% service fee; this is a transaction fee, not a subscription rate.",
+              "Ticketing, Notify Me, event management and premium SMS may be add-ons.",
+              "The page displays dollar symbols without explicitly stating an ISO currency code."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official OpenTable restaurant plans page rechecked 2026-12-23; subscription rates are separated from prepaid Experiences transaction fees and optional add-ons."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official OpenTable restaurant plans page rechecked 2026-12-23. Core/Pro monthly subscription rates and separate 2% prepaid Experiences fee captured; ISO currency remains unconfirmed. Profile remains in_progress."
         }
       }
     },
