@@ -1458,6 +1458,32 @@
                 "vimeo-api-prerequisites",
                 "vimeo-developer-tools"
               ]
+            },
+            {
+              "name": "Security, privacy and enterprise administration",
+              "description": "Security and administration controls including SSO, SCIM, 2FA, role-based access, domain privacy and video retention.",
+              "availability": "Enterprise-specific controls and contractual compliance options; individual privacy controls vary by plan.",
+              "evidenceRefs": [
+                "vimeo-enterprise-security",
+                "vimeo-trust-center",
+                "vimeo-trust-faq"
+              ]
+            },
+            {
+              "name": "Integrations and workflow connections",
+              "description": "Integrations across editing, cloud storage, CRM/marketing, collaboration, ecommerce and social publishing.",
+              "availability": "Official integration directory lists partner integrations; individual connector availability and administration may vary by plan.",
+              "evidenceRefs": [
+                "vimeo-integrations-hub"
+              ]
+            },
+            {
+              "name": "Accessibility features",
+              "description": "Captions, subtitles, transcripts, audio descriptions, keyboard operation and screen-reader-compatible player controls.",
+              "availability": "Vendor accessibility statement describes these features; statement is not an independent audit of every product surface.",
+              "evidenceRefs": [
+                "vimeo-accessibility"
+              ]
             }
           ],
           "integrations": [],
@@ -2107,14 +2133,98 @@
               "Vimeo iOS app supports Apple devices capable of running iOS 16, iPadOS 16 and newer."
             ],
             "notes": "Official iOS app requirements."
+          },
+          {
+            "id": "vimeo-trust-center",
+            "url": "https://trust.vimeo.com/",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-23",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Vimeo's Trust Center lists SOC 2, ISO 27001:2022, ISO 27701, GDPR, HIPAA, HITRUST, NYDFS, PCI DSS 4.0.1 and TX-RAMP compliance/security resources; access to detailed reports may require a request."
+            ],
+            "notes": "Trust Center index; listed frameworks/certifications should not be interpreted as every control applying to every plan or customer use case."
+          },
+          {
+            "id": "vimeo-enterprise-security",
+            "url": "https://vimeo.com/features/security",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-23",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Vimeo describes annual independent SOC 2 Type II attestation and ISO 27001/27701 certifications; enterprise security features include SAML SSO, SCIM provisioning, 2FA, domain-level privacy, password protection, retention controls and private team folders.",
+              "Vimeo states TLS 1.2 or higher encryption in transit and AES-256 encryption at rest; HIPAA solution and BAAs are available for eligible Vimeo Enterprise healthcare customers."
+            ],
+            "notes": "Vendor security page; Enterprise-specific feature availability and contractual eligibility apply. Verify reports and scope directly before procurement."
+          },
+          {
+            "id": "vimeo-data-residency",
+            "url": "https://vimeo.com/features/data-residency",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-23",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Vimeo states the platform is primarily located in the United States with selected components in Europe; Enterprise customers can choose video-file storage at rest in the United States or Europe, with European hosting locations including Germany and Belgium."
+            ],
+            "notes": "Data residency is an Enterprise option for video files at rest; do not generalize to all account data or self-serve plans."
+          },
+          {
+            "id": "vimeo-trust-faq",
+            "url": "https://trust.vimeo.com/faq",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-23",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Vimeo's Trust Center says data is stored/processed in the United States by default; Enterprise customers can choose European video data residency for certain video data.",
+              "Vimeo's DPA is included in standard Terms for Enterprise and Vimeo OTT customers; Vimeo does not offer a DPA for self-serve users."
+            ],
+            "notes": "Trust Center FAQ; scope differs by product and customer plan."
+          },
+          {
+            "id": "vimeo-integrations-hub",
+            "url": "https://help.vimeo.com/hc/en-us/articles/29298792217361-About-the-integrations-hub",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-23",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Vimeo's integration hub lists Adobe Media Encoder, Adobe Premiere Pro, Constant Contact, Cvent, Dropbox, Figma, Frame.io, Gmail, GoDaddy, Google Drive, Hive, HubSpot CRM/Media Bridge, Mailchimp, LinkedIn, Meta Business Suite, Salesforce Marketing Cloud, Shopify, Slack, TikTok, Webex, WordPress, YouTube and Zoom."
+            ],
+            "notes": "Official integration directory; availability and administration requirements may vary by plan and integration."
+          },
+          {
+            "id": "vimeo-accessibility",
+            "url": "https://vimeo.com/accessibility",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-23",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Vimeo documents captions/subtitles/transcripts, audio-description tracks, keyboard-operable player controls and compatibility with JAWS, NVDA, VoiceOver and TalkBack; the page states WCAG 2.1 AA."
+            ],
+            "notes": "Vendor accessibility statement; this is not an independent accessibility audit of every product surface."
           }
         ],
         "trust": {
-          "securityClaims": [],
-          "complianceClaims": [],
-          "dataResidency": [],
+          "securityClaims": [
+            "Vimeo states TLS 1.2+ encryption in transit and AES-256 encryption at rest.",
+            "Enterprise security features include SAML SSO, SCIM provisioning, 2FA, role-based access controls, domain-level privacy and video retention controls."
+          ],
+          "complianceClaims": [
+            "Vimeo Trust Center lists SOC 2, ISO 27001:2022, ISO 27701, GDPR, HIPAA, HITRUST, NYDFS, PCI DSS 4.0.1 and TX-RAMP resources; scope and plan eligibility must be checked against current reports/contracts.",
+            "HIPAA solution and Business Associate Agreements are available for eligible Vimeo Enterprise healthcare customers.",
+            "A DPA is included in standard Terms for Enterprise and Vimeo OTT; not offered for self-serve users."
+          ],
+          "dataResidency": [
+            "Default storage/processing is in the United States.",
+            "Eligible Enterprise customers can choose European storage at rest for video files; Vimeo identifies Germany and Belgium as European hosting locations. This does not establish EU residency for all account data."
+          ],
           "statusPageUrl": null,
-          "documentationUrl": null
+          "documentationUrl": "https://trust.vimeo.com/"
         },
         "support": {
           "channels": [
@@ -2142,7 +2252,7 @@
           "reviewer": null,
           "nextReviewAt": null,
           "method": "not_reviewed",
-          "notes": "Official-source pricing, plan lifecycle, storage/bandwidth/seat limits and paid-trial availability rechecked 2026-12-22. Free trials are available for paid memberships except Enterprise; duration, card requirement and detailed entitlements are unspecified. Legacy business plan cards conflict with the official transition/lifecycle documentation and are not treated as currently purchasable. Localized GBP/CAD/AUD checkout prices and full independent profile QA remain outstanding. Do not promote to verified. The official Indie Program page also confirms a 90% lifetime discount on Professional for eligible independent filmmakers; limited spots and eligibility requirements apply, so this is recorded as a separate restricted discount rather than a standard tier. Official-source cross-check refreshed 2026-12-23 UTC against the current plan transition notice, current plan comparison, legacy-plan notice, Free-plan article, current paid-trial FAQ, and current Core/Professional pricing pages. Confirmed Studio eligibility and Enterprise-use carve-out; no localized GBP/CAD/AUD prices captured. This remains source cross-check only, not independent full-profile approval. Additional independent feature/API cross-check 2026-12-23 UTC: current plan comparison and Studio documentation reviewed for video privacy, customization, team collaboration, live events, analytics, marketing integrations and support; Vimeo API is available across plans but some features require paid accounts, while Live API is Enterprise-only. Indie Program terms were cross-checked against current Help Center FAQ: 90% Professional discount for eligible independent filmmakers, limited spots, checkout displays local currency/tax for accepted applicants. Support channels beyond Help Center and localized checkout prices for target markets remain unverified. Support/platform review 2026-12-23 UTC: official Support article documents 24/7 written support with typical first response within 24 hours, 24/7 live-event chat for Professional/Studio/Enterprise, and Enterprise phone support with package-dependent SLAs. Official mobile app docs confirm Android 8.0+ and iOS/iPadOS 16+; both mobile apps support video upload. Profile platforms updated to web, Android and iOS."
+          "notes": "Official-source pricing, plan lifecycle, storage/bandwidth/seat limits and paid-trial availability rechecked 2026-12-22. Free trials are available for paid memberships except Enterprise; duration, card requirement and detailed entitlements are unspecified. Legacy business plan cards conflict with the official transition/lifecycle documentation and are not treated as currently purchasable. Localized GBP/CAD/AUD checkout prices and full independent profile QA remain outstanding. Do not promote to verified. The official Indie Program page also confirms a 90% lifetime discount on Professional for eligible independent filmmakers; limited spots and eligibility requirements apply, so this is recorded as a separate restricted discount rather than a standard tier. Official-source cross-check refreshed 2026-12-23 UTC against the current plan transition notice, current plan comparison, legacy-plan notice, Free-plan article, current paid-trial FAQ, and current Core/Professional pricing pages. Confirmed Studio eligibility and Enterprise-use carve-out; no localized GBP/CAD/AUD prices captured. This remains source cross-check only, not independent full-profile approval. Additional independent feature/API cross-check 2026-12-23 UTC: current plan comparison and Studio documentation reviewed for video privacy, customization, team collaboration, live events, analytics, marketing integrations and support; Vimeo API is available across plans but some features require paid accounts, while Live API is Enterprise-only. Indie Program terms were cross-checked against current Help Center FAQ: 90% Professional discount for eligible independent filmmakers, limited spots, checkout displays local currency/tax for accepted applicants. Support channels beyond Help Center and localized checkout prices for target markets remain unverified. Support/platform review 2026-12-23 UTC: official Support article documents 24/7 written support with typical first response within 24 hours, 24/7 live-event chat for Professional/Studio/Enterprise, and Enterprise phone support with package-dependent SLAs. Official mobile app docs confirm Android 8.0+ and iOS/iPadOS 16+; both mobile apps support video upload. Profile platforms updated to web, Android and iOS. Additional trust/security and completeness cross-check 2026-12-23 UTC: reviewed Vimeo Trust Center, enterprise security, DPA/data-residency FAQ, integrations hub and accessibility statement. Recorded security controls and compliance resources with Enterprise scope qualifiers; default US data processing and optional Enterprise European video-at-rest residency; DPA unavailable for self-serve plans. Added integration categories and accessibility features. No independent audit of claims, report scope, or every product surface has been performed; profile remains in_progress and not verified."
         }
       }
     },
