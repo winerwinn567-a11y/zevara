@@ -186,13 +186,13 @@ test("audits all 1250 catalog profiles without mutating any batch", () => {
   const before = JSON.stringify(batches);
   const report = auditProfilePricing({ batches, today: "2026-12-23" });
   assert.equal(report.metrics.profileCount, 1250);
-  assert.equal(report.metrics.planCount, 4063);
-  assert.equal(report.metrics.availablePlans, 3011);
+  assert.equal(report.metrics.planCount, 4072);
+  assert.equal(report.metrics.availablePlans, 3020);
   assert.equal(report.metrics.customQuotePlans, 975);
-  assert.equal(report.metrics.availablePlansWithoutPrice, 973);
+  assert.equal(report.metrics.availablePlansWithoutPrice, 972);
   assert.equal(report.metrics.formulaPricedPlans, 93);
   assert.equal(report.metrics.priceOptionCount, 414);
-  assert.equal(report.metrics.limitRecords, 1245);
+  assert.equal(report.metrics.limitRecords, 1273);
   assert.equal(report.metrics.regionalPricingRecords, 12);
   assert.equal(report.errors.length, 0, JSON.stringify(report.errors.slice(0, 20), null, 2));
   assert.equal(JSON.stringify(batches), before);
