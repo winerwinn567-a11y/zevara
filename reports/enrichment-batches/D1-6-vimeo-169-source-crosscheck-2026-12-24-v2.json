@@ -69,14 +69,15 @@
     },
     {
       "area": "regional_pricing",
-      "result": "not_found",
+      "result": "not_verified_for_self_serve_subscription_checkout",
       "details": [
-        "No official localized GBP, CAD or AUD checkout amounts were captured in this review. Do not convert USD or infer local prices."
+        "No official localized GBP, CAD or AUD checkout amounts were captured in this review. Do not convert USD or infer local prices.",
+        "Follow-up scope check: Vimeo's international-currency documentation describes seller-configured currency pricing for Vimeo OTT products, and a separate legacy Vimeo On Demand product; neither establishes GBP/CAD/AUD prices for the current self-serve Vimeo membership plans. No current official self-serve membership checkout amounts in GBP, CAD or AUD were captured. Do not reuse OTT/VOD seller prices or App Store in-app purchase prices as membership web-checkout prices."
       ]
     },
     {
       "area": "features_and_integrations",
-      "result": "partially_corroborated_full_plan_matrix_transcribed",
+      "result": "partially_corroborated_with_documented_entitlement_conflict",
       "details": [
         "Official Vimeo plan matrix lists shared capabilities across Free through Enterprise: ad-free playback, player embedding, GIF maker, trimming/timeline editing, video privacy settings, automated closed captioning, transcript upload/download/editing, templates, video chaptering and SEO enhancements, engagement/social analytics, email support, 4K/HDR/Dolby Vision support, and access to Vimeo AI features. Free screen recording is limited to 30 minutes per recording; paid plans list unlimited screen recordings.",
         "Free: 5 Showcases; 1 seat; no player customization, domain-level embed privacy, third-party player support, event analytics, team analytics, custom CTAs/end cards or lead capture. Includes captions/transcripts, social publishing and integrations with Slack, Zoom, Webex and Adobe Premiere Pro.",
@@ -86,7 +87,8 @@
         "Studio: Workspaces, team-level analytics, up to 200 team members with 10 included seats and 3 admin seats, up to 3 concurrent live events and 10 external guests per event, unlimited Showcases, priority human support, and attendee registration up to 200 per event.",
         "Enterprise: custom seats; custom permissions; SAML SSO and SCIM; advanced marketing integrations; interactive video; phone support, account manager, production services and training. Live/webinar/analytics/search APIs, backup streams, moderated live Q&A and branded invite/reminder emails require the Events feature add-on; event registration up to 500 per event with Events.",
         "AI highlight entitlement conflict remains unresolved: current general plan comparison and Core plan article list highlight generation/highlight reels at Core and above, while dedicated Vimeo AI help/settings articles identify highlights as Enterprise-only. Retain a conservative conflict note and do not state one unqualified entitlement until Vimeo clarifies.",
-        "The structured catalog profile for ID 169 has now been field-checked against this source comparison: 11 feature groups and 20 named integrations are mapped, with 56 evidence records and zero unresolved evidence references. Plan-specific entitlement depth still requires conservative interpretation; the AI-highlight conflict remains flagged, and the profile remains in_progress pending independent review."
+        "The structured catalog profile for ID 169 has now been field-checked against this source comparison: 11 feature groups and 20 named integrations are mapped, with 56 evidence records and zero unresolved evidence references. Plan-specific entitlement depth still requires conservative interpretation; the AI-highlight conflict remains flagged, and the profile remains in_progress pending independent review.",
+        "Follow-up source check on 2026-12-24: the dedicated Vimeo AI overview labels highlight-video generation Enterprise Only; the dedicated how-to says the feature requires Enterprise; and the AI settings page labels the Highlights control Enterprise. However, the general About Vimeo plans comparison and Core plan page list highlight videos/reels from Core upward, while the downgrade article says Core loses AI highlight videos. Treat this as a real official-documentation conflict; do not promise highlights on Core without written clarification from Vimeo. The feature-level documentation is more specific, but the plan comparison remains contradictory."
       ]
     },
     {
@@ -299,6 +301,26 @@
     {
       "url": "https://help.vimeo.com/hc/en-us/articles/12425432033937-About-Vimeo-plans",
       "supports": "Current cross-plan comparison including feature availability, event registration caps, API and Enterprise add-on entitlements."
+    },
+    {
+      "url": "https://help.vimeo.com/hc/en-us/articles/22089057744657-About-Vimeo-AI",
+      "supports": "Vimeo AI overview explicitly marks highlight-video generation Enterprise Only."
+    },
+    {
+      "url": "https://help.vimeo.com/hc/en-us/articles/22089158666641-How-to-use-Vimeo-AI-to-generate-highlights",
+      "supports": "Dedicated highlight-generation how-to says the feature requires an Enterprise plan."
+    },
+    {
+      "url": "https://help.vimeo.com/hc/en-us/articles/38885214219537-About-the-Vimeo-AI-settings-page",
+      "supports": "AI settings page labels the Highlights control Enterprise."
+    },
+    {
+      "url": "https://help.vimeo.com/hc/en-us/articles/12425416895249-How-to-downgrade-my-subscription",
+      "supports": "Downgrade comparison says Core loses AI highlight videos, supporting the plan-matrix side of the contradiction."
+    },
+    {
+      "url": "https://help.vimeo.com/hc/en-us/articles/12427197774993-International-pricing-on-your-Vimeo-OTT-subscription-or-product",
+      "supports": "International currency pricing described for Vimeo OTT seller products, not current Vimeo membership subscription checkout."
     }
   ],
   "decision": {
