@@ -32,9 +32,9 @@
           "region": null,
           "startingPrice": null,
           "billingInterval": "unknown",
-          "billingUnit": "Free $0 forever; Individual Lifetime $29 one-time via AppSumo; Agency Lifetime $79 one-time via AppSumo; Pro $12/month or $8.25/month billed annually at $99/year. Currency code not explicit.",
+          "billingUnit": "Free USD-denominated amount not explicit: Free $0 forever; Individual Lifetime $29 one-time via AppSumo; Agency Lifetime $79 one-time via AppSumo; Pro $12/month or $99/year ($8.25/month equivalent). Currency code remains unconfirmed.",
           "pricingPageUrl": "https://tidycal.com/pricing",
-          "checkedAt": "2026-12-11",
+          "checkedAt": "2026-12-25",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -43,7 +43,7 @@
               "price": null,
               "currency": null,
               "billingInterval": "unknown",
-              "billingUnit": "$0 forever; free plan",
+              "billingUnit": "Free plan, $0 forever; one calendar connection; no team seats.",
               "evidenceRefs": [
                 "tidycal-price"
               ]
@@ -54,7 +54,7 @@
               "price": null,
               "currency": null,
               "billingInterval": "one_time",
-              "billingUnit": "$29 one-time payment via AppSumo; crossed-out reference price $144",
+              "billingUnit": "$29 one-time via AppSumo; 10 calendar connections; no team scheduling.",
               "evidenceRefs": [
                 "tidycal-price"
               ]
@@ -65,7 +65,7 @@
               "price": null,
               "currency": null,
               "billingInterval": "one_time",
-              "billingUnit": "$79 one-time payment via AppSumo; crossed-out reference price $240",
+              "billingUnit": "$79 one-time via AppSumo; current licenses: 4 team members including owner, 10 calendar connections, 10 SMS segments/month for US and Canadian numbers.",
               "evidenceRefs": [
                 "tidycal-price"
               ]
@@ -76,14 +76,15 @@
               "price": null,
               "currency": null,
               "billingInterval": "unknown",
-              "billingUnit": "$12/month or $8.25/month billed annually at $99/year",
+              "billingUnit": "$12/month or $99/year ($8.25/month equivalent); unlimited calendar connections, team members and SMS reminders.",
               "evidenceRefs": [
                 "tidycal-price"
               ]
             }
           ],
           "freePlanEvidenceRefs": [
-            "tidycal-price"
+            "tidycal-price",
+            "tidycal-price-current-2026-12-25"
           ],
           "limits": [
             {
@@ -95,7 +96,7 @@
               "appliesTo": "free_plan",
               "status": "available",
               "evidenceRefs": [
-                "tidycal-price"
+                "tidycal-price-current-2026-12-25"
               ]
             },
             {
@@ -107,7 +108,7 @@
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "tidycal-price"
+                "tidycal-price-current-2026-12-25"
               ]
             },
             {
@@ -119,7 +120,7 @@
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "tidycal-price"
+                "tidycal-price-current-2026-12-25"
               ]
             },
             {
@@ -131,35 +132,47 @@
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "tidycal-price"
+                "tidycal-price-current-2026-12-25"
+              ]
+            },
+            {
+              "metric": "Team members",
+              "planName": "Agency Lifetime",
+              "value": 4,
+              "unit": "members including owner",
+              "period": "included for licenses purchased on/after 2026-09-01",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "tidycal-price-current-2026-12-25"
               ]
             },
             {
               "metric": "SMS reminders",
               "planName": "Agency Lifetime",
               "value": 10,
-              "unit": "messages",
-              "period": "per month; US and Canada",
+              "unit": "segments",
+              "period": "per month; US and Canada; licenses purchased on/after 2026-09-01",
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "tidycal-price"
+                "tidycal-price-current-2026-12-25"
               ]
             },
             {
-              "metric": "SMS reminders",
+              "metric": "Team members",
               "planName": "Pro",
               "value": "unlimited",
-              "unit": "messages",
+              "unit": "members",
               "period": "included",
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "tidycal-price"
+                "tidycal-price-current-2026-12-25"
               ]
             }
           ],
-          "pricingNotes": "Individual Lifetime and Agency Lifetime deals are sold through AppSumo, not directly through TidyCal checkout. Free, Individual Lifetime and Agency Lifetime plans charge a 1% platform fee on paid bookings in addition to Stripe fees; Pro has no platform fee. Currency code is not explicit."
+          "pricingNotes": "Official pricing and FAQ rechecked 2026-12-25. Four plans: Free $0 forever; Individual Lifetime $29 one-time and Agency Lifetime $79 one-time (both sold via AppSumo); Pro $12 monthly or $99 annually ($8.25/month equivalent). Free, Individual Lifetime and Agency Lifetime charge a 1% platform fee on paid Stripe bookings; Pro has no platform fee. Free has one calendar connection; Individual and current Agency licenses have 10; Pro is unlimited. Agency licenses purchased on/after 2026-09-01 are limited to four team members including owner and 10 SMS segments/month; earlier licenses retain legacy entitlements. Currency code is not explicitly identified in current official sources, so normalized numeric prices and ISO currency remain null."
         },
         "evidence": [
           {
@@ -179,13 +192,31 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Currency code is not explicit; lifetime offers are sold through AppSumo and are not direct TidyCal checkout prices."
+          },
+          {
+            "id": "tidycal-price-current-2026-12-25",
+            "url": "https://tidycal.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-25",
+            "supports": [
+              "Free plan $0 forever",
+              "Individual Lifetime $29 one-time via AppSumo",
+              "Agency Lifetime $79 one-time via AppSumo",
+              "Pro $12/month or $99/year ($8.25/month equivalent)",
+              "Free has one calendar connection; Individual and current Agency have 10; Pro unlimited",
+              "Current Agency licenses have four team members including owner and 10 SMS segments per month for US and Canadian numbers; earlier licenses retain legacy entitlements",
+              "Free and lifetime plans charge a 1% platform fee on paid Stripe bookings; Pro has no platform fee"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official pricing page and linked TidyCal FAQ rechecked 2026-12-25. Currency code is not explicitly stated; prices remain unnormalized. Lifetime plans are sold via AppSumo, Pro directly through TidyCal/Stripe."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-11",
+          "reviewedAt": "2026-12-25",
           "reviewer": null,
           "method": "official_source_review",
-          "notes": "Initial capture from official pricing page; only explicit currency and billing terms are structured numerically."
+          "notes": "Official pricing page and FAQ refreshed 2026-12-25; plan prices, billing, platform fee and current entitlements structured. Currency code remains unconfirmed; independent review and full QA still pending."
         }
       }
     },
