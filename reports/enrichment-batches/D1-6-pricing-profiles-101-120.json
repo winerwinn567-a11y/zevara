@@ -2010,79 +2010,274 @@
         "identity": {
           "vendorName": "Uploadcare",
           "productName": "Uploadcare",
-          "productUrl": "https://uploadcare.com/pricing/",
+          "productUrl": "https://uploadcare.com/",
           "officialHomepageUrl": "https://uploadcare.com",
           "lifecycleStatus": "active",
           "formerlyKnownAs": []
         },
         "pricing": {
-          "pricingModel": "usage_based",
+          "pricingModel": "mixed",
           "freePlan": "yes",
           "freeTrial": "no",
-          "currency": "USD",
-          "region": "USD official vendor display; taxes and regional checkout may vary",
-          "startingPrice": 0,
-          "billingInterval": "monthly",
-          "billingUnit": "See plan-level units, usage caps and billing basis.",
+          "currency": null,
+          "region": "Official page displays dollar amounts; ISO currency code and localized GBP/CAD/AUD checkout were not established.",
+          "startingPrice": null,
+          "billingInterval": "unknown",
+          "billingUnit": "Free $0; Pro $66/month equivalent yearly or $79 monthly; Business $166/month equivalent yearly or $199 monthly; Enterprise custom. Dollar symbol shown; ISO currency not explicit.",
           "minimumSeats": null,
           "pricingPageUrl": "https://uploadcare.com/pricing/",
-          "checkedAt": "2026-12-21",
-          "status": "current",
+          "checkedAt": "2026-12-24",
+          "status": "requires_confirmation",
           "plans": [
             {
               "name": "Free",
               "status": "available",
-              "price": 0,
-              "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "1,000 operations/mo, 5GB traffic, 1GB storage, 500MB max file.",
-              "minimumQuantity": null,
-              "region": "USD official display",
-              "evidenceRefs": [
-                "d16-1130-official"
-              ]
-            },
-            {
-              "name": "Pro",
-              "status": "available",
-              "price": 66,
-              "currency": "USD",
-              "billingInterval": "annually",
-              "billingUnit": "$66/mo annual or $79 monthly; 5,000 ops, 25GB traffic, 10GB storage.",
-              "minimumQuantity": null,
-              "region": "USD official display",
-              "evidenceRefs": [
-                "d16-1130-official"
-              ]
-            },
-            {
-              "name": "Business",
-              "status": "custom_quote",
               "price": null,
-              "currency": "USD",
-              "billingInterval": "usage_based",
-              "billingUnit": "50,000 ops included then $0.80/1,000; 125GB traffic, 50GB storage.",
-              "minimumQuantity": null,
-              "region": "USD official display",
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "$0; 1,000 operations/month, 500 MB max file size, 5 GB/month traffic and 1 GB storage; personal use only",
+              "region": "Dollar amount display; ISO currency not confirmed",
               "evidenceRefs": [
-                "d16-1130-official"
+                "d16-1130-official",
+                "uploadcare-price-current-2026-12-25"
+              ]
+            },
+            {
+              "name": "Pro — annual",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$66/month equivalent with yearly billing selected; 5,000 operations and 5,000 AI operations/month included",
+              "region": "Dollar amount display; ISO currency not confirmed",
+              "evidenceRefs": [
+                "uploadcare-price-current-2026-12-25"
+              ]
+            },
+            {
+              "name": "Pro — monthly",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "$79/month",
+              "region": "Dollar amount display; ISO currency not confirmed",
+              "evidenceRefs": [
+                "uploadcare-price-current-2026-12-25"
+              ]
+            },
+            {
+              "name": "Business — annual",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$166/month equivalent with yearly billing selected; 50,000 operations and 25,000 AI operations/month included",
+              "region": "Dollar amount display; ISO currency not confirmed",
+              "evidenceRefs": [
+                "uploadcare-price-current-2026-12-25"
+              ]
+            },
+            {
+              "name": "Business — monthly",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "$199/month",
+              "region": "Dollar amount display; ISO currency not confirmed",
+              "evidenceRefs": [
+                "uploadcare-price-current-2026-12-25"
               ]
             },
             {
               "name": "Enterprise",
               "status": "custom_quote",
               "price": null,
-              "currency": "USD",
+              "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom, rates from $0.10/1,000 ops.",
-              "minimumQuantity": null,
-              "region": "USD official display",
+              "billingUnit": "Custom limits and commercial terms; operations may be priced as low as $0.10 per 1,000",
+              "region": "Custom",
               "evidenceRefs": [
-                "d16-1130-official"
+                "uploadcare-price-current-2026-12-25"
               ]
             }
           ],
-          "pricingNotes": "Free: 1,000 operations/mo, 5GB traffic, 1GB storage, 500MB max file. Pro $66/mo annual display or $79 monthly, 5,000 operations/mo included then $1.60/1,000, 25GB traffic, 10GB storage. Business $0.80/1,000 operations over included 50K; 125GB traffic, 50GB storage. Enterprise custom."
+          "pricingNotes": "The official pricing page defaults to yearly billing and offers a monthly toggle. Pro is $66/month equivalent yearly or $79 monthly; Business is $166/month equivalent yearly or $199 monthly. Enterprise is custom. Included operations, AI operations, traffic, storage, file-size and seat limits are separated from overage rates. Dollar symbol is visible but ISO currency is not explicit, so numeric currency fields remain null. No GBP/CAD/AUD amount is inferred.",
+          "freePlanEvidenceRefs": [
+            "d16-1130-official",
+            "uploadcare-price-current-2026-12-25"
+          ],
+          "limits": [
+            {
+              "metric": "Operations",
+              "planName": "Free",
+              "value": 1000,
+              "unit": "operations",
+              "period": "per month",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "uploadcare-price-current-2026-12-25"
+              ]
+            },
+            {
+              "metric": "Traffic",
+              "planName": "Free",
+              "value": 5,
+              "unit": "GB",
+              "period": "per month",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "uploadcare-price-current-2026-12-25"
+              ]
+            },
+            {
+              "metric": "Storage",
+              "planName": "Free",
+              "value": 1,
+              "unit": "GB",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "uploadcare-price-current-2026-12-25"
+              ]
+            },
+            {
+              "metric": "Maximum file size",
+              "planName": "Free",
+              "value": 500,
+              "unit": "MB",
+              "period": "per file",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "uploadcare-price-current-2026-12-25"
+              ]
+            },
+            {
+              "metric": "Operations",
+              "planName": "Pro",
+              "value": 5000,
+              "unit": "operations",
+              "period": "per month included; overage $1.60 per 1,000",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "uploadcare-price-current-2026-12-25"
+              ]
+            },
+            {
+              "metric": "AI operations",
+              "planName": "Pro",
+              "value": 5000,
+              "unit": "operations",
+              "period": "per month included; overage $0.80 per 1,000",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "uploadcare-price-current-2026-12-25"
+              ]
+            },
+            {
+              "metric": "Traffic",
+              "planName": "Pro",
+              "value": 25,
+              "unit": "GB",
+              "period": "per month included; overage $0.35/GB",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "uploadcare-price-current-2026-12-25"
+              ]
+            },
+            {
+              "metric": "Storage",
+              "planName": "Pro",
+              "value": 10,
+              "unit": "GB",
+              "period": "included; overage $0.35/GB",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "uploadcare-price-current-2026-12-25"
+              ]
+            },
+            {
+              "metric": "Team members",
+              "planName": "Pro",
+              "value": 3,
+              "unit": "seats",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "uploadcare-price-current-2026-12-25"
+              ]
+            },
+            {
+              "metric": "Operations",
+              "planName": "Business",
+              "value": 50000,
+              "unit": "operations",
+              "period": "per month included; overage $0.80 per 1,000",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "uploadcare-price-current-2026-12-25"
+              ]
+            },
+            {
+              "metric": "AI operations",
+              "planName": "Business",
+              "value": 25000,
+              "unit": "operations",
+              "period": "per month included; overage $0.80 per 1,000",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "uploadcare-price-current-2026-12-25"
+              ]
+            },
+            {
+              "metric": "Traffic",
+              "planName": "Business",
+              "value": 125,
+              "unit": "GB",
+              "period": "per month included; overage $0.25/GB",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "uploadcare-price-current-2026-12-25"
+              ]
+            },
+            {
+              "metric": "Storage",
+              "planName": "Business",
+              "value": 50,
+              "unit": "GB",
+              "period": "included; overage $0.25/GB",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "uploadcare-price-current-2026-12-25"
+              ]
+            },
+            {
+              "metric": "Team members",
+              "planName": "Business",
+              "value": 4,
+              "unit": "seats",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "uploadcare-price-current-2026-12-25"
+              ]
+            }
+          ]
         },
         "monetization": {
           "affiliateStatus": "not_checked",
@@ -2103,14 +2298,30 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor pricing page; selected claims cross-checked, full profile QA pending."
+          },
+          {
+            "id": "uploadcare-price-current-2026-12-25",
+            "url": "https://uploadcare.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-24",
+            "supports": [
+              "Free is $0 and includes 1,000 operations/month, 500 MB maximum file size, 5 GB/month traffic and 1 GB storage.",
+              "Pro is $79/month monthly or $66/month equivalent with yearly billing selected; includes 5,000 operations and 5,000 AI operations/month.",
+              "Business is $199/month monthly or $166/month equivalent with yearly billing selected; includes 50,000 operations and 25,000 AI operations/month.",
+              "Pro includes 25 GB traffic, 10 GB storage and three seats; Business includes 125 GB traffic, 50 GB storage and four seats.",
+              "Enterprise is custom; usage overages vary by plan and dollar amounts are displayed without an explicit ISO currency code."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official pricing page rechecked 2026-12-25 WIB (2026-12-24 UTC). Dollar symbol shown; ISO currency and localized target-market checkout not confirmed."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-21",
+          "reviewedAt": "2026-12-24",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Selected pricing claims checked; full profile QA and schema validation pending."
+          "notes": "Official pricing page rechecked 2026-12-25 WIB (2026-12-24 UTC); current plan prices, usage overages and seat/storage/traffic limits structured. ISO currency and regional checkout remain unknown; independent full-profile QA pending."
         }
       }
     }
