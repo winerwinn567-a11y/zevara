@@ -438,14 +438,14 @@
         "pricing": {
           "pricingModel": "freemium",
           "freePlan": "yes",
-          "freeTrial": "unknown",
+          "freeTrial": "yes",
           "currency": null,
-          "region": null,
+          "region": "Official pricing page displays dollar amounts; ISO currency and target-market localized checkout not confirmed.",
           "startingPrice": null,
-          "billingInterval": "monthly",
-          "billingUnit": "Start $69/month; Grow $199/month; Scale $379/month; Platinum Support optional $100/month or $1,199.88 billed annually. Currency code not explicit.",
+          "billingInterval": "unknown",
+          "billingUnit": "Start $69/month; Grow $199/month or $1,079.88 billed annually ($90/month equivalent); Scale $379/month or $1,199.88 billed annually ($100/month equivalent). Dollar symbol shown; ISO currency not explicit.",
           "pricingPageUrl": "https://www.filestack.com/pricing/",
-          "checkedAt": "2026-12-11",
+          "checkedAt": "2026-12-24",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -454,42 +454,66 @@
               "price": null,
               "currency": null,
               "billingInterval": "unknown",
-              "billingUnit": "Free plan",
+              "billingUnit": "$0 forever; 1 GB bandwidth, 500 uploads, 1,000 transformations, 1 GB storage, one workflow and one team member",
               "evidenceRefs": [
-                "filestack-price"
+                "filestack-price",
+                "filestack-price-current-2026-12-25"
               ]
             },
             {
-              "name": "Start",
+              "name": "Start — monthly",
               "status": "available",
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "$69/month",
+              "billingUnit": "$69/month; 75 GB bandwidth, 20,000 uploads, 50,000 transformations and 50 GB storage",
               "evidenceRefs": [
-                "filestack-price"
+                "filestack-price",
+                "filestack-price-current-2026-12-25"
               ]
             },
             {
-              "name": "Grow",
+              "name": "Grow — monthly",
               "status": "available",
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "$199/month",
+              "billingUnit": "$199/month; 200 GB bandwidth, 50,000 uploads, 150,000 transformations and 150 GB storage",
               "evidenceRefs": [
-                "filestack-price"
+                "filestack-price-current-2026-12-25"
               ]
             },
             {
-              "name": "Scale",
+              "name": "Grow — annual",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$1,079.88 billed annually; page displays $90/month equivalent",
+              "evidenceRefs": [
+                "filestack-price-current-2026-12-25"
+              ]
+            },
+            {
+              "name": "Scale — monthly",
               "status": "available",
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "$379/month",
+              "billingUnit": "$379/month; 400 GB bandwidth, 125,000 uploads, 300,000 transformations and 350 GB storage",
               "evidenceRefs": [
-                "filestack-price"
+                "filestack-price-current-2026-12-25"
+              ]
+            },
+            {
+              "name": "Scale — annual",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$1,199.88 billed annually; page displays $100/month equivalent",
+              "evidenceRefs": [
+                "filestack-price-current-2026-12-25"
               ]
             },
             {
@@ -498,14 +522,15 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom solutions for large-scale operations and critical workloads",
+              "billingUnit": "Custom limits and negotiated commercial terms",
               "evidenceRefs": [
-                "filestack-price"
+                "filestack-price-current-2026-12-25"
               ]
             }
           ],
           "freePlanEvidenceRefs": [
-            "filestack-price"
+            "filestack-price",
+            "filestack-price-current-2026-12-25"
           ],
           "limits": [
             {
@@ -605,7 +630,19 @@
               ]
             }
           ],
-          "pricingNotes": "Platinum Support is an optional add-on at $100/month or $1,199.88 billed annually. Premium add-ons such as OCR, Envelope OCR, Document Detection, Image Enhancement and Image Upscaling are not included in Free. Currency code and regional applicability are not explicit."
+          "pricingNotes": "Free forever includes 1 GB bandwidth, 500 uploads, 1,000 transformations, 1 GB storage and one workflow. Start/Grow/Scale expose monthly prices; Grow and Scale also expose annual totals and monthly equivalents. Platinum Support is an optional add-on, separate from base plans. Paid-plan trial duration and card requirement remain unknown. Dollar symbol is visible but ISO currency is not explicit, so numeric currency fields remain null.",
+          "freeTrialEvidenceRefs": [
+            "filestack-price-current-2026-12-25"
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "unknown",
+            "notes": "Paid Start, Grow and Scale cards display Start Free Trial. Duration and card requirement are not stated in the captured official pricing page.",
+            "evidenceRefs": [
+              "filestack-price-current-2026-12-25"
+            ]
+          }
         },
         "evidence": [
           {
@@ -625,13 +662,31 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Currency code and region are not explicit; all dollar amounts remain raw strings."
+          },
+          {
+            "id": "filestack-price-current-2026-12-25",
+            "url": "https://www.filestack.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-24",
+            "supports": [
+              "Free is $0 forever and includes 1 GB bandwidth, 500 uploads, 1,000 transformations, 1 GB storage and one workflow.",
+              "Start is $69/month billed monthly.",
+              "Grow is $199/month billed monthly or $1,079.88 billed annually ($90/month equivalent).",
+              "Scale is $379/month billed monthly or $1,199.88 billed annually ($100/month equivalent).",
+              "Enterprise pricing is custom.",
+              "Paid Start, Grow and Scale cards display Start Free Trial; trial duration and card requirement are not stated.",
+              "The dollar symbol is displayed, but the ISO currency code is not explicit in the captured pricing page."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official pricing page rechecked 2026-12-25 WIB (2026-12-24 UTC). Dollar symbol shown; ISO currency and localized GBP/CAD/AUD checkout not confirmed."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-11",
+          "reviewedAt": "2026-12-24",
           "reviewer": null,
           "method": "official_source_review",
-          "notes": "Initial capture from official pricing page. Dollar values remain raw text because the captured page does not explicitly identify ISO currency."
+          "notes": "Official pricing page rechecked 2026-12-25 WIB (2026-12-24 UTC); free limits, paid plan cadence and annual totals structured. ISO currency, trial duration and card requirement remain unknown; independent full-profile QA pending."
         }
       }
     }
