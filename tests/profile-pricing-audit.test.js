@@ -184,7 +184,7 @@ test("audits all 1250 catalog profiles without mutating any batch", () => {
     file, data: JSON.parse(fs.readFileSync(pathLib.join(dir, file), "utf8"))
   }));
   const before = JSON.stringify(batches);
-  const report = auditProfilePricing({ batches, today: "2026-12-23" });
+  const report = auditProfilePricing({ batches, today: "2026-12-24" });
   assert.equal(report.metrics.profileCount, 1250);
   assert.equal(report.metrics.planCount, 4072);
   assert.equal(report.metrics.availablePlans, 3020);
