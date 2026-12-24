@@ -3668,5 +3668,56 @@
         }
       }
     }
-  ]
+  ],
+  "supplementalAudit": {
+    "checkedAt": "2026-12-24",
+    "scope": "Fresh official pricing and plan-eligibility crosscheck for video tools in this 8-profile batch; only StreamYard and Wistia received structured profile changes.",
+    "results": [
+      {
+        "catalogId": 168,
+        "name": "StreamYard",
+        "status": "updated",
+        "evidenceAdded": [
+          "streamyard-pricing-current-2026-12-24",
+          "streamyard-plan-usage-policy-2026-12-24"
+        ],
+        "features": 5,
+        "pricingPlans": 7,
+        "usageLimits": 10,
+        "notes": "Reconciled current individual plan prices, free-tier limits, 7-day trial CTA, business-vs-individual eligibility and accepted payment currency. GBP/CAD/AUD checkout prices and trial card requirement remain unknown."
+      },
+      {
+        "catalogId": 170,
+        "name": "Wistia",
+        "status": "updated",
+        "evidenceAdded": [
+          "wistia-pricing-current-2026-12-24"
+        ],
+        "features": 4,
+        "pricingPlans": 6,
+        "usageLimits": 16,
+        "notes": "Updated current Signals tier label and expanded Business/Signals capacity, analytics, lead generation and AI editing details. GBP/CAD/AUD checkout prices and trial duration remain unknown."
+      },
+      {
+        "catalogId": 167,
+        "name": "Riverside",
+        "status": "source_conflict_retained",
+        "notes": "Current /pricing page carries an explicit staging-environment warning and shows Pro/Grow/Webinar; /pricing/switch displays Free/Standard/Pro/Live. Conflicting official page variants prevent safe replacement of current structured plan rows. Do not merge the two lineups without checkout confirmation."
+      },
+      {
+        "catalogId": 169,
+        "name": "Vimeo",
+        "status": "previously_updated",
+        "notes": "Dedicated AI Highlights how-to evidence remains linked to the AI feature; Enterprise-only guidance is retained conservatively while the general plan matrix conflict remains unresolved."
+      }
+    ],
+    "automatedStructureAudit": {
+      "profilesChecked": 8,
+      "profilesWithAllRequiredSections": 8,
+      "brokenEvidenceReferences": 0,
+      "method": "checked profile required sections and evidenceRefs on plans, free/trial evidence and feature groups",
+      "limitations": "Not full claim-by-claim verification, not an independent reviewer sign-off, and not a full QA of integrations, regional pricing, legal/security, API or affiliate status."
+    },
+    "qualityStatus": "in_progress_not_verified"
+  }
 }
