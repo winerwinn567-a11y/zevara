@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "reportId": "D1-6-vimeo-169-source-crosscheck-2026-12-24",
-  "checkedAt": "2026-12-23",
+  "checkedAt": "2026-12-24",
   "scope": {
     "catalogId": 169,
     "vendor": "Vimeo",
@@ -14,7 +14,7 @@
     "profilesWithCorrectionsRequired": 0,
     "independentReviewerAssigned": false,
     "completedProfiles": 0,
-    "qaState": "expanded_source_crosscheck_support_platforms_review"
+    "qaState": "expanded_security_privacy_compliance_crosscheck"
   },
   "findings": [
     {
@@ -88,10 +88,11 @@
     },
     {
       "area": "support",
-      "result": "partially_corroborated",
+      "result": "corroborated",
       "details": [
-        "Help Center is the documented support destination. Studio documentation explicitly includes priority access to human customer support.",
-        "Support channels and service availability for Free/Creator/Core/Professional/Enterprise have not been fully established."
+        "Written support is available 24/7 to all users; typical first response is within 24 hours, not a resolution SLA.",
+        "Live-event chat is available 24/7 for Professional, Studio and Enterprise customers.",
+        "Phone support is Enterprise-only. First-response SLAs and phone hours vary by support package and issue severity; follow-up resolution may take multiple days."
       ]
     },
     {
@@ -126,6 +127,36 @@
         "Vimeo's current Help Center says China and Indonesia have government-blocked access to Vimeo.",
         "This is an access restriction affecting the public vimeo.com service in Indonesia; do not represent the service as ordinarily accessible to Indonesian users.",
         "Vimeo documents a custom vimeo.work subdomain for eligible Enterprise content as a possible way to serve internal enterprise video in blocked locations; this is not a general consumer workaround and requires Enterprise implementation."
+      ]
+    },
+    {
+      "area": "security_controls_and_certifications",
+      "result": "corroborated_vendor_claims_with_gated_artifacts",
+      "details": [
+        "Vimeo's public security page states that it undergoes annual independent SOC 2 Type II attestation and maintains ISO 27001 and ISO 27701 certifications through annual third-party audits.",
+        "The Trust Center lists SOC 2 Type II, SOC 3, ISO 27001:2022, ISO 27701, HITRUST, PCI DSS 4.0.1, TX-RAMP, and Data Privacy Framework resources; some reports and certificates require Trust Portal access or NDA.",
+        "Vimeo's public security page states TLS 1.2 or higher for data in transit and AES-256 at rest; Trust Center FAQ describes RBAC, SSO, 2FA, vulnerability management and penetration testing.",
+        "Treat these as vendor-published claims and document availability, not an independent assessment of scope, current certification validity, or coverage of every self-serve plan."
+      ]
+    },
+    {
+      "area": "hipaa_and_healthcare",
+      "result": "enterprise_only_shared_responsibility",
+      "details": [
+        "Vimeo's HIPAA solution is limited to eligible Vimeo Enterprise customers with an executed Business Associate Agreement (BAA) and the applicable BAA SKU.",
+        "Customers must configure and operate the service appropriately; Vimeo states the BAA does not automatically cover other products/features, including AI tools and early-access features.",
+        "Configuration requirements include Embed-only patient video delivery with DNT, SSO and 2FA, least-privilege access, audit-log review, retention controls, and separate BAAs for third-party integrations that handle PHI.",
+        "Vimeo prohibits using the service to receive patient communications or storing patient communication recordings/summaries; Vimeo is not a system of record for PHI. Do not label general Vimeo plans HIPAA-compliant."
+      ]
+    },
+    {
+      "area": "data_residency_and_dpa",
+      "result": "enterprise_and_contract_scope_limited",
+      "details": [
+        "Vimeo Trust Center FAQ says customer data is stored and processed in the United States by default; optional EU Data Residency is available to Enterprise customers.",
+        "EU Data Residency places specified video content assets (including source/transcoded files, transcripts/captions, search index, thumbnails, profile pictures and live streams) in Belgium or Germany, while metadata, user profiles, account information, analytics/logs, notifications, comments/interactions and webinar registrants remain outside the region.",
+        "Vimeo's Help Center says a DPA is included in standard Terms for Enterprise and Vimeo OTT customers; it is not offered for self-serve users. Embeddable-player users may have a separate controller-to-controller transfer mechanism.",
+        "Do not describe EU residency as full-account or all-data residency, and do not imply self-serve customers receive an Enterprise DPA."
       ]
     }
   ],
@@ -201,13 +232,45 @@
     {
       "url": "https://help.vimeo.com/hc/en-us/articles/33950108181393-How-to-set-up-a-custom-subdomain-for-my-Vimeo-Enterprise-account/",
       "supports": "Vimeo documents an Enterprise custom vimeo.work subdomain for internal content access where vimeo.com is blocked, including Indonesia; this is an Enterprise-only deployment detail, not general access."
+    },
+    {
+      "url": "https://trust.vimeo.com/",
+      "supports": "Trust Center compliance inventory and gated security/compliance resources, including SOC 2 Type II, SOC 3, ISO 27001:2022, ISO 27701, HITRUST, PCI DSS 4.0.1, TX-RAMP, Data Privacy Framework, 2026 bridge/certificate resources."
+    },
+    {
+      "url": "https://vimeo.com/features/security",
+      "supports": "Vimeo public security statements: annual independent SOC 2 Type II attestation, ISO 27001/27701 certifications, TLS 1.2+ in transit, AES-256 at rest, HIPAA Enterprise solution and TX-RAMP."
+    },
+    {
+      "url": "https://help.vimeo.com/hc/en-us/articles/12427652452369-Security-and-privacy-information-and-documentation-available-to-customers",
+      "supports": "Protected Trust Profile access requirements; SOC 2 Type 2, penetration test attestation, architecture, ISO, PCI, TX-RAMP and privacy documentation require NDA for current/prospective Enterprise customers."
+    },
+    {
+      "url": "https://trust.vimeo.com/faq",
+      "supports": "Trust Center FAQ: DPA/privacy policy, Enterprise subprocessor list, default US data storage, optional Enterprise EU residency, RBAC, SSO, 2FA, encryption, vulnerability management and penetration tests."
+    },
+    {
+      "url": "https://help.vimeo.com/hc/en-us/articles/19995531067025-How-do-I-configure-Vimeo-Enterprise-for-HIPAA",
+      "supports": "HIPAA BAA scope, customer configuration obligations, third-party BAAs, restrictions on PHI content, access, audit logs and retention."
+    },
+    {
+      "url": "https://help.vimeo.com/hc/en-us/articles/12427605151249-Is-Vimeo-HIPAA-compliant",
+      "supports": "HIPAA availability only for eligible Enterprise customers after signing a BAA; other users may not upload HIPAA-controlled materials."
+    },
+    {
+      "url": "https://help.vimeo.com/hc/en-us/articles/33965163171601-About-Data-Residency-with-Vimeo-Enterprise",
+      "supports": "EU Data Residency is optional and Enterprise-only; identifies data types stored in Belgium/Germany and categories remaining outside the region."
+    },
+    {
+      "url": "https://help.vimeo.com/hc/en-us/articles/18332128580241-Does-Vimeo-offer-a-Data-Processing-Agreement",
+      "supports": "DPA included in standard Terms for Enterprise and Vimeo OTT customers, not offered for self-serve users."
     }
   ],
   "decision": {
     "keepProfileState": "in_progress",
     "keepReviewMethod": "not_reviewed",
     "markVerified": false,
-    "reason": "Current official sources support plan pricing, selected limits, feature/API scope, support channels and mobile platform availability. This remains assistant-performed source review, not independent human QA; full plan-by-plan feature mapping, localized checkout pricing, security/compliance and remaining profile dimensions are still open. A material market-availability restriction is also documented: Vimeo says vimeo.com is blocked in Indonesia and China. This must be surfaced prominently wherever regional availability is shown; the Enterprise custom-subdomain option is not a general consumer workaround."
+    "reason": "Current official sources now support plan pricing, selected usage limits, feature/API scope, support channels, mobile platform availability, regional access, and a more detailed security/privacy/compliance picture. Security and compliance claims remain vendor-published; detailed artifacts are access-gated. HIPAA is conditional on eligible Enterprise + executed BAA + customer configuration; EU data residency is Enterprise-only and covers specified video content, not every data category; self-serve users do not receive a DPA. This is still assistant-performed source review, not independent human QA. Full plan-by-plan feature mapping, localized checkout pricing, and remaining profile dimensions are open."
   },
-  "sourcesCheckedAt": "2026-12-23"
+  "sourcesCheckedAt": "2026-12-24"
 }
