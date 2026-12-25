@@ -3471,3 +3471,334 @@ Chars: 10509
 - ![](https://www.highspot.com/wp-content/uploads/2025/12/autodocs-personalized-presentations-feature-focus-workflow-16x9-1.webp)
 - Optimize enterprise integrations and analytics with APIs, MCP Server, Data Lake access, advanced content sync, multi-CRM support, and automated provisioning for large-scale deployments.
 - ![](https://www.highspot.com/wp-content/uploads/2025/12/integration-buyer-engagement-templates-feature-focus.webp)
+
+
+### id-215 — Seismic Pricing: Plans for Sales Enablement Growth
+URL: https://www.seismic.com/pricing/
+Chars: 17098
+- Pricing
+- # Choose the plan that powers your _growth_
+- - ![ticker-logo-onesource-virtual](https://www.seismic.com/_next/image/?url=https%3A%2F%2Fassets.seismic.com%2Fapi%2Fpublic%2Fcontent%2F69185-ticker-logo-onesource-virtual%3Fv%3Dd45eb311&w=3840&q=75)
+- - ![ticker-logo-aerogen](https://www.seismic.com/_next/image/?url=https%3A%2F%2Fassets.seismic.com%2Fapi%2Fpublic%2Fcontent%2F68737-ticker-logo-aerogen%3Fv%3Dc91a670d&w=3840&q=75)
+- - ![ibm-logo](https://www.seismic.com/_next/image/?url=https%3A%2F%2Fassets.seismic.com%2Fapi%2Fpublic%2Fcontent%2F69042-ibm-logo%3Fv%3D814c802e&w=3840&q=75)
+- - ![alliance-berstein-logo](https://www.seismic.com/_next/image/?url=https%3A%2F%2Fassets.seismic.com%2Fapi%2Fpublic%2Fcontent%2F69004-alliance-berstein-logo%3Fv%3Dee2a65cf&w=3840&q=75)
+- AllianceBernstein$1.8M [in efficiency savings](https://www.seismic.com/customer-stories/alliancebernstein/ "in efficiency savings")
+- - ![oracle-logo](https://www.seismic.com/_next/image/?url=https%3A%2F%2Fassets.seismic.com%2Fapi%2Fpublic%2Fcontent%2F69149-oracle-logo%3Fv%3Db3a88334&w=3840&q=75)
+- - ![](https://www.seismic.com/_next/image/?url=https%3A%2F%2Fassets.seismic.com%2Fapi%2Fpublic%2Fcontent%2F68082-expediagrouplogo-1-1%3Fv%3Dc99b92c8&w=3840&q=75)
+- - ![ticker-logo-legal-general](https://www.seismic.com/_next/image/?url=https%3A%2F%2Fassets.seismic.com%2Fapi%2Fpublic%2Fcontent%2F69148-ticker-logo-legal-general%3Fv%3D6461aa87&w=3840&q=75)
+- LGIM10K [hours saved annually across the sales force](https://www.seismic.com/customer-stories/lg-asset-management/ "hours saved annually across the sales force")
+- - ![Elastic logo featuring a colorful abstract pattern next to the text "Elastic".](https://www.seismic.com/_next/image/?url=https%3A%2F%2Fassets.seismic.com%2Fapi%2Fpublic%2Fcontent%2F49156-elastic_logo_small1%3Fv%3Da5818561&w=3840&q=75)
+- - ![logo-ticker-experian](https://www.seismic.com/_next/image/?url=https%3A%2F%2Fassets.seismic.com%2Fapi%2Fpublic%2Fcontent%2F69076-logo-ticker-experian%3Fv%3D9955129f&w=3840&q=75)
+- - ![ameriprise-logo](https://www.seismic.com/_next/image/?url=https%3A%2F%2Fassets.seismic.com%2Fapi%2Fpublic%2Fcontent%2F69002-ameriprise-logo%3Fv%3Db29a5baa&w=3840&q=75)
+- - ![logo-ticker-ultimo](https://www.seismic.com/_next/image/?url=https%3A%2F%2Fassets.seismic.com%2Fapi%2Fpublic%2Fcontent%2F69114-logo-ticker-ultimo%3Fv%3Dfd46ca76&w=3840&q=75)
+- - ![ticker-logo-illumina](https://www.seismic.com/_next/image/?url=https%3A%2F%2Fassets.seismic.com%2Fapi%2Fpublic%2Fcontent%2F68842-ticker-logo-illumina%3Fv%3D34a873a1&w=3840&q=75)
+
+### id-216 — AI Sales Enablement Platform Pricing | Showpad
+URL: https://www.showpad.com/pricing
+Chars: 9899
+- ![Pricing masthead background image](https://www.showpad.com/_next/image?url=%2Fimages%2Fpricing-masthead-bg.avif&w=3840&q=75&dpl=dpl_3Qp8g1bfibn6ko4JfKUiS7jdquJj)
+- [Request a quote](https://www.showpad.com/pricing#pricing)
+- - CRM, Email, Chrome, Marketing Automation Integrations
+- - Sales Engagement Integrations
+- - Developer Bundle to Build Custom Apps (API/SDK, Webhooks, Reporting API)
+- - Genie Agent Integrations: Salesforce, MCP Connectors
+- - Remote MCP Server & Enterprise AI Integrations
+- ## Included in every plan:
+- | Features | ![professional icon](https://www.showpad.com/images/professional-icon.svg)<br>professional | ![advanced icon](https://www.showpad.com/images/advanced-icon.svg)<br>advanced | ![expert icon](https://www.showpad.com/images/expert-
+- | Simple integrations with your favorite tools | ![checkmark icon](https://www.showpad.com/_next/image?url=%2Fimages%2Fcheckmark.png&w=3840&q=75&dpl=dpl_3Qp8g1bfibn6ko4JfKUiS7jdquJj) | ![checkmark icon](https://www.showpad.com/_next/image?u
+- Absolutely. Showpad is built with flexibility in mind, offering more than 75 pre-configured integrations and an open API to fit smoothly into your existing workflows.
+- Every Showpad customer has access to our [Help Center](https://help.showpad.com/hc), on-demand training in the [Showpad Academy](https://showpad.com/showpad-academy), and vibrant community in [The Rev](https://therev.showpad.com/). For adde
+- Our team is here to help you find the plan that meets your goals and drives ROI — fast. Fill out the form and let’s get started.
+
+### id-217 — Explore pricing and packaging options at Braze 
+URL: https://www.braze.com/pricing
+Chars: 10308
+- # Explore pricing and packaging options and get started with Braze
+- [Get pricing](https://www.braze.com/get-started) [Start a free trial](https://try.braze.com/free_trial?locale=en-us&INT_Conversion_Date_Most_Recent__c=2026-12-25&INT_UTM_Medium_Most_Recent__c=Organic-Search&INT_UTM_Source_Most_Recent__c=www
+- - Core Braze features & functionality
+- - Enhanced security features and user provisioning
+- [Get pricing](https://www.braze.com/get-started)
+- ## Features included in every tier
+- - In-App Messages, Banners, Content Cards
+- - Landing Pages, Feature Flags
+- - Audience Sync, Webhooks
+- - Frequency capping & rate limiting
+- Pricing scales with your Monthly Active Users (MAU), the customers who actively interact with your brand across your digital experiences.
+- Store a complete view of your audience in Braze while aligning spend to active users—so you get full context without paying for dormant profiles.
+- Choose when and where to start tracking users on your website or app. Capture meaningful customer activity aligned with your engagement strategy.
+- ![A digital customer profile card for Claire Brown, displaying data like preferred channel, discount sensitivity, and purchase history.](https://cdn.sanity.io/images/b7pblshe/marketing-prod/52b923c183f3b2d919bf6712cd81dfd4061f365e-1184x1186
+- ## Fuel your reach with Action Credits
+- ![A smiling woman uses a laptop, surrounded by labels for Braze tools and messaging channels including email, WhatsApp, SMS, RCS, LINE, KakaoTalk, banners, content cards, webhooks, and audience sync.](https://cdn.sanity.io/images/b7pblshe/m
+
+### id-221 — Simple, Transparent Pricing - MailerLite
+URL: https://www.mailerlite.com/pricing
+Chars: 30272
+- # From launchpad to unlimited growth
+- Every paid plan gets our full feature set. You only pay more for a bigger list or more sending.
+- Email, audience & automation](https://www.mailerlite.com/pricing) [Transactional\
+- Email, SMS & inbound routing](https://www.mailerlite.com/pricing-mailersend)
+- $10.80
+- per month.
+- $22.50
+- Go unlimited
+- $25
+- $22.50USD/month
+- $270.00 billed yearly
+- - **Unlimited** monthly emails
+- [Start free trial](https://accounts.mailerlite.com/signup?plan=advanced)
+- No credit card required.
+- - Power up your plan with:
+- - [**Unlimited** automations](https://www.mailerlite.com/features/automation)
+
+### id-222 — Email Marketing Pricing & Packages | Campaign Monitor
+URL: https://www.campaignmonitor.com/pricing/
+Chars: 9450
+- # Plans designed with you in mind.
+- MonthlyAnnual
+- Custom pricing tailored to your volume and goals.
+- [Contact Sales](https://www.campaignmonitor.com/contact-sales/?sv=pricing&planSelected=enterprise)
+- **Get everything in the Premier plan, plus:**
+- - Custom annual contract with predictable, consolidated billing
+- - Enterprise-grade security (GDPR, SOC2) with custom DPAs and invoice/PO billing
+- [![icon with plus sign](https://www.campaignmonitor.com/wp-content/themes/cm-theme/assets/images/pricing/icon-plus.png?ver=444)![icon with minus sign](https://www.campaignmonitor.com/wp-content/themes/cm-theme/assets/images/pricing/icon-min
+- View plan features](https://www.campaignmonitor.com/pricing/)
+- $15383/month
+- $/month
+- with 10% annual discount
+- [Sign up](https://www.campaignmonitor.com/signup/?sv=pricing&planSelected=premier&term=annual)
+- **Get everything in the Essentials plan, plus:**
+- $31
+- $2245/month
+
+### id-224 — 
+Affordable Pricing for Email Marketing and More | AWeber
+
+URL: https://www.aweber.com/pricing.htm
+Chars: 7296
+- # Try AWeber free with a 14-day trial.
+- Get started for free and grow as your business grows.
+- Get up to 4 Months Free
+- Monthly
+- Annually
+- Our experts build your email system in 7 days – emails, landing pages, workflows & integrations. Plus 30 days of unlimited edits to perfect it. You focus on your business while we handle email setup.
+- ## $20.00/month
+- Billed annually.
+- \+ ~~$599~~ $79 setup fee
+- [Get Expert Services](https://www.aweber.com/checkout.htm?plan=plus&trial=14&upsell=done-for-you)
+- [View Plan Benefits ![Yes](https://assets.aweber-static.com/www/assets/img/icons/icon__drop-down-arrow__blue.b4480c96.svg)](https://www.aweber.com/pricing.htm#)
+- 30 days unlimited edits
+- Unlimited automations and landing pages, advanced subscriber and message insights, and priority 24/7 support from our team of experts are the perfect tools to help you grow. Start today and see the results for yourself.
+- [Start your 14-day trial](https://www.aweber.com/checkout.htm?plan=plus&trial=14)
+- [Send 12x subscriber max, monthly](https://www.aweber.com/pricing.htm#)
+- Unlimited email lists
+
+### id-225 — https://www.getresponse.com/pricing
+URL: https://www.getresponse.com/pricing
+Chars: 0
+- No pricing-related lines extracted; manual inspection required.
+
+### id-226 — Moosend Pricing
+URL: https://moosend.com/pricing/
+Chars: 11805
+- [Product](https://moosend.com/pricing/)
+- [Resources](https://moosend.com/pricing/)
+- [Pricing](https://moosend.com/pricing/)
+- [Partner Program Resources](https://moosend.com/pricing/)
+- [![icon](https://moosend.com/wp-content/uploads/2024/12/integrations.svg)Integrations](https://moosend.com/integrations/)
+- [![icon](https://moosend.com/wp-content/uploads/2024/12/api.svg)Moosend API](https://docs.moosend.com/api-documentation?lang=en_US)
+- Subscription Form TemplatesExpand your audience](https://moosend.com/templates/subscription-forms/) [![icon](https://moosend.com/wp-content/uploads/2024/12/Subscriber-automations-icon.svg)\
+- [![icon](https://moosend.com/wp-content/uploads/2025/12/integration-icon.svg)Intergrations](https://moosend.com/integrations/)
+- # Discover Moosend for free
+- Try core features with a 30-day free trial, no credit card required. Then choose a plan that scales with your business.
+- [Start your free trial](https://identity.moosend.com/register/)
+- Unlimited Email Campaigns / Sents
+- Transactional Emails
+- **Stay flexible**—pay monthly, cancel anytime
+- $7$9
+- Per month
+
+### id-227 — Twilio Pricing | Twilio
+URL: https://www.twilio.com/en-us/pricing
+Chars: 7578
+- Twilio pricing
+- # Start for free. Then pay as you go.
+- - Sign up for a free trial—no credit card required
+- - Pay as you go with usage-based pricing
+- [Start for free](https://www.twilio.com/try-twilio) [Contact sales](https://www.twilio.com/en-us/help/sales)
+- Pricing current as of November 2026
+- **Jump to:** [Conversations](https://www.twilio.com/en-us/pricing#conversations) [Communications](https://www.twilio.com/en-us/pricing#communications) [Authentication](https://www.twilio.com/en-us/pricing#authentication) [Customer Data](htt
+- **Starts at $0.0002/1k characters for conversation ingestion.**
+- **Starts at $0.005/1k characters for Twilio-authored Operators; $0.002/1k input characters and $0.018/1k output characters for Custom Operators**
+- **Starts at $0.0028/1k characters for memory generation - input + output. $0.007/memory recall.**
+- **Starts at $0.018/GB-Hour for knowledge storage and $0.005/retrieval for knowledge retrieval.**
+- **Starts at $0.07/min.**
+- **Starts at $0.0083 to send or receive a message.**
+- **WhatsApp Business API**
+- **Starts at $0.005 to send or receive a WhatsApp message. Prices vary by use case.**
+- **Conversations API**
+
+### id-229 — Pricing | Hightouch
+URL: https://hightouch.com/pricing
+Chars: 8995
+- Easy to predict pricing
+- Plans for teams looking to bring AI into their lifecycle and advertising marketing workflows.
+- Flexible and scalable usage based pricing to meet your growth needs.
+- Product features
+- - Pre-set amount of monthly personalized actions
+- - Integrations with any marketing platform
+- - Observability features
+- Plans for teams looking for a full Customer Data Platform solution or a la carte CDP functionality.
+- Composable and usage based pricing to ensure you only pay for what you need.
+- - Unlimited user seats
+- For teams with limited use cases who want to get started with the free tier Reverse ETL Platform.
+- - Unlimited destination count
+- ## Pricing built to scale with your business
+- Mix and match products to create a solution tailored to your specific needs. Only pay for what you use. No wasted spend on features you don’t need.
+- ### Usage-based
+- Get charged based on actual usage. No MTU (Monthly Tracked Users) limits, and no caps on sources, destinations, or user seats.
+
+### id-231 — Enterprise Resource Planning Partner Payroll Solutions | ADP
+URL: https://www.adp.com/who-we-serve/by-partner/enterprise-resource-planning
+Chars: 5029
+- # Enterprise resource planning (ERP) partners
+- ![](https://marketing-assets.adp.com/api/public/content/cb11260f790f4e1793588c566f44f6d2?v=cefc8463)
+- For decades, we’ve partnered with leading ERP software system providers to bring complete, powerful solutions that meet complex business needs in all industries — connecting people, processes and data seamlessly for enterprise organizations
+- When you partner with us, you’ll join ERP solution providers — like Oracle, SAP, Infor and others — to offer our shared clients a complete solution for payroll, tax and other human capital management-related compliance needs.
+- - ![Acumatica](https://www.adp.com/-/media/adp/redesign2018/images/what-we-offer/integration/erp-integration/acumatica-logo-2024.png?h=83&iar=0&w=340&rev=f0fb5132f52d45f48793993b6bf08ae7&hash=B9E23BD461B39ABFEA38263863F8DB5C)
+- - ![workday](https://www.adp.com/-/media/adp/redesign2018/images/what-we-offer/integration/workday-logo-adp.png?h=88&iar=0&w=222&rev=18ee7d67d58641e9bb265e2283f3ede4&hash=27DE90A58E54FC123386704E630F39A3)
+- - ![](https://www.adp.com/-/media/adp/redesign2018/images/what-we-offer/integration/unanet-website-logo.svg?iar=0&rev=2e5797a06642463cb94a3e7c7e1c1929&hash=40BE057CEDB27E9558FFCD830955A13E)
+- - ![SAP logo](https://www.adp.com/-/media/adp/redesign2018/images/what-we-offer/integration/sapsuccessfhorz1702x.png?h=41&iar=0&w=340&rev=4cf4c848d7a24b65a4670225180aa2f9&hash=EB62929B86707E63B1AE32643B5B5417)
+- - ![Sage](https://www.adp.com/-/media/adpca/redesign2019/images/what-we-offer/integration/sage-logo-sm.png?h=94&iar=0&w=167&rev=5180ed9767414276b816cfceddf99014&hash=55EABC7B13A5085926E974F79F83EFE6)
+- ### Turning human capital management (HCM) systems into compliance powerhouses
+- Employers of all sizes in nearly every industry can benefit from ADP solutions like [ADP SmartCompliance®](https://www.adp.com/what-we-offer/products/adp-smartcompliance), which helps address complex and costly workflows such as distributin
+- When companies lack integration between their ERP and HCM systems, HR and finance staffers spend many hours a week re-keying or searching for important data among multiple systems. This forces more strategic activities to take a back seat.
+
+### id-232 — Paylocity Pricing | Paylocity for HR, Finance, and IT
+URL: https://www.paylocity.com/pricing/
+Chars: 16383
+- [Get Pricing](https://www.paylocity.com/pricing/#PRICINGFORM)
+- [HR](https://www.paylocity.com/pricing/#tabs-9e10590fb4-item-83fa58c731-tabpanel)
+- - 30+ payroll audits with automatic alerts\
+- - Peer recognition functionality with leaderboard features\
+- [**Marketplace Integrations** \
+- - Streamline operations with prebuilt integrations and API/EDI/SFTP support\
+- Learn More](https://www.paylocity.com/products/capabilities/integrations/marketplace/)
+- - Seamless integrations with all your HR and business systems to unlock even higher levels of accuracy and efficiency\
+- [Finance](https://www.paylocity.com/pricing/#tabs-9e10590fb4-item-985b12c32a-tabpanel)
+- - Easily track and approve mileage, travel and corporate card expenses\
+- - Automate receipt capture and transaction coding\
+- - Rapid employee payments, direct to their bank account in their local currency\
+- [**Corporate Cards** \
+- Gain efficiency and ensure compliance with corporate card spend.\
+- - Virtual and physical cards with built-in policy controls\
+- - Use existing corporate cards or the Paylocity card program\
+
+### id-233 — UKG Ready plans | UKG
+URL: https://www.ukg.com/products/ukg-ready/plans
+Chars: 9147
+- # UKG Ready plans built to grow with you
+- [UKG Ready](https://www.ukg.com/products/ukg-ready) ® plans give you a strong foundation with the flexibility to add the capabilities that matter most to your business. Whether you’re just starting out or supporting a more complex workforce
+- [View plans](https://www.ukg.com/products/ukg-ready/plans#plans)
+- ## Customize your plan with features that fit your growing organization
+- [Compare UKG Ready plans and choose the right HR, payroll, and time management capabilities for your needs.](https://www.ukg.com/learn/resources/product-info/ukg-ready-smb-bundles-comparison-guide)
+- | FAST IMPLEMENTATION<br>UKG Ready Start<br>For businesses with fewer than 200 employees that want simplified HR and [payroll](https://www.ukg.com/products/payroll) solutions up and running quickly.<br>[Get pricing](https://www.ukg.com/prod
+- Integration plan is comprehensive and well defined. We have an overall pm guiding the project with SME’s guiding each module, for example, payroll. The UKG team meets with us...
+- Leigh BakerDirector of Human ResourcesTGW Systems Inc.Industrial Automation \| 201-500 employees
+- What are the different plans and features for UKG Ready?
+- UKG Ready offers four plans. UKG Ready Start is for organizations with fewer than 200 employees. UKG Ready Core provides a scalable foundation of HR, pay, and workforce management. UKG Ready Plus includes everything in UKG Ready Core plus t
+- What features are in UKG Ready Core?
+- Organizations have varying workforce needs, so we created plans that let you create the best solution for your business. UKG Ready Plus and Advanced both include all the features of UKG Ready Core. With UKG Ready Plus, you can choose three 
+- Can I choose a UKG Ready plan and add additional features or capabilities later?
+- Yes, UKG Ready is designed to be flexible. If you choose a plan and later want to add additional capabilities or features, you can do so without replacing your system or starting over. New capabilities can be added as your needs evolve, all
+- How do I choose the right UKG Ready plan for my business?
+- Consider your business size, workforce complexity, and growth plans.
+
+### id-234 — Payroll Services & Processing Software | Dayforce
+URL: https://www.dayforce.com/how-we-help/dayforce/payroll-solutions
+Chars: 16238
+- TRUSTED BY 7 MILLION USERS WORLDWIDE
+- Give your payroll team a flexible way to connect with third-party payroll providers using the Dayforce Payroll Interface. Our in-country payroll providers offer pre-built integrations that speed up deployment, keep data flowing smoothly, an
+- ## More financial freedom for your people
+- Give your people more control over their finances with fee-free on-demand pay, enabled by MastercardTM.
+- ![](https://www.dayforce.com/getmedia/c58494d7-0c5b-48b2-ac38-87c051db901b/DF-a_buyers_guide_to_modern_workforce_planning_software-1200x780-EN.jpg?format=webp)\
+- A buyer’s guide to modern workforce planning software\
+- ![](https://www.dayforce.com/getmedia/c58494d7-0c5b-48b2-ac38-87c051db901b/DF-a_buyers_guide_to_modern_workforce_planning_software-1200x780-EN.jpg?format=webp)](https://www.dayforce.com/resources/a-buyers-guide-to-modern-workforce-planning-
+- Reach out to us to learn more about our pricing and licensing.
+- Since payroll software collects, organizes, and distributes pay information and employee data, there are many opportunities for analytical reporting. Dayforce offers users compliance risk assessment, error reporting, tax documentation, gene
+- We take you through our plan for an agentic HCM platform that helps organizations move beyond AI experimentation to meaningful action and measurable impact.](https://www.dayforce.com/blog/dayforce-innovation-keynote-2026-announcements)
+
+### id-236 — Pricing Plans & Custom Quotes | Lever
+URL: https://www.lever.co/pricing
+Chars: 6722
+- Pricing
+- # Pricing That Works the Way You Do
+- Discover flexible, scalable pricing tailored to your hiring needs. Fill out the form and a representative will be in touch shortly.
+- - ATS & CRM in one:Manage sourcing, nurturing, and hiring in a single platform with built-in CRM and ATS functionality, no integrations or toggling required.
+- - Unlimited AI interview transcripts and summaries:Capture every interview automatically with unlimited AI-powered transcripts and summaries to streamline feedback and decision-making.
+- - AI-powered fraud prevention signals:Detect suspicious applications early with AI that flags potential fraud patterns to help protect hiring integrity.
+- ## Lever Pricing FAQs: Plans, Costs, and Feature Overview
+- Lever is built to grow with your business. Our pricing scales based on your team size and hiring needs, so you’re investing in what delivers the most value—without paying for features you don’t need. As your strategy evolves, Lever flexes w
+- Every AI innovation we deliver is built with watsonx.governance and backed by IBM’s leadership in responsible technology. That means embedding always-on support, verification, and toolsets across our intelligent hiring suite to ensure fairn
+- Every plan includes our core applicant tracking system, candidate relationship management, advanced reporting and analytics, and key integrations—so you have everything you need to hire efficiently from day one. Pricing scales with your tea
+- Lever offers a flexible, scalable pricing model that grows with your team and hiring needs, giving you access to a full suite of ATS, CRM, analytics, and integrations without paying for unused features. Compared to competitors, Lever stands
+- To get Lever pricing, you’ll need to contact Lever directly for a custom quote. Pricing is “available upon request” and is tailored based on your organization’s size and hiring needs.
+
+### id-237 — Workable Pricing | Recruiting, HR & AI Agent Plans
+URL: https://www.workable.com/pricing
+Chars: 7937
+- # Pick your plan
+- Fair, transparent, pricing for your complete Recruiting and HR solution.
+- _$_ 299_/month_
+- _$_ 3,588/year
+- - Unlimited active jobs
+- Subject to fair usage limits
+- - Hiring plan
+- - Texting+_$_ 89 _/mo_
+- - Video interviews+_$_ 109 _/mo_
+- - Assessments+_$_ 59 _/mo_
+- - Sourcing AgentUses AI credits
+- - Screening AgentUses AI credits
+- - Engagement AgentUses AI credits
+- Each ATS plan comes with 3,000 complimentary AI credits. [Learn how AI credits work](https://www.workable.com/pricing#workable-agent-credits)
+- - Payroll integrations
+- - Performance & Engagement+_$_ 39 _/mo_
+
+### id-238 — Pricing | Ashby
+URL: https://www.ashbyhq.com/pricing
+Chars: 26733
+- # Pricing
+- [View all features](https://www.ashbyhq.com/pricing#compare-plans)
+- ## All-In-OneFoundations Plan
+- ## $400 /Month
+- 10% discount for annual commitments available.
+- Emerging market pricing available.
+- ## All-In-OnePlus Plan
+- Our pricing is based on company size, usage, and commitment. Our product is competitive with industry leaders and offers a complete, cost-saving solution.
+- ## All-In-OneEnterprise Plan
+- For Enterprise plan accounts we offer a predictable pricing model helping you consolidate and simplify your spend.
+- We integrate with your existing tools to supercharge your data with real-time, actionable, and goal-oriented analytics from your ATS. Pricing is based on usage.
+- ## Compare our plans
+- Compare features across our Ashby All-in-One plans
+- | [**Sourcing & CRM**](https://www.ashbyhq.com/pricing#sourcing-and-crm) |
+- | Shared Sequences, Bulk Send, Send on Behalf Of<br>Share sequence templates across the team, enroll candidates in bulk, and send on behalf of other users. | | | |
+- | Sourcing Email Lookups<br>Finds candidates' personal email addresses via data enrichment, with a monthly lookup allotment set by your plan. | 200 included | 200 included | 200 included |
+
+### id-239 — 15Five Pricing | Pricing Plan Options for Your Business
+URL: https://www.15five.com/pricing
+Chars: 16133
+- ###### PRICING
+- #### $4
+- per user per month (billed annually)
+- - Action Planning
+- #### $11
+- - Career Paths & Plans
+- #### $16
+- ## Features
+- ← Scroll to see more plans →
+- | ##### Feature | ##### Included | ##### Included | ##### Included |
+- | ##### HRIS Integrations | ![Included](https://www.15five.com/hubfs/Group%201321315198.svg) | ![Included](https://www.15five.com/hubfs/checkmark-icon-orange.svg) | ![Included](https://www.15five.com/hubfs/checkmark-icon-navy.svg) |
+- | ##### Academy & Expert Support | ![Included](https://www.15five.com/hubfs/Group%201321315198.svg) | ![Included](https://www.15five.com/hubfs/checkmark-icon-orange.svg) | ![Included](https://www.15five.com/hubfs/checkmark-icon-navy.svg) |
+- | ##### Growth Studio (PIPs, IDPs, Succession Planning) | | ![Included](https://www.15five.com/hubfs/checkmark-icon-orange.svg) | ![Included](https://www.15five.com/hubfs/checkmark-icon-navy.svg) |
+- | ##### Career Paths & Development Plans | | ![Included](https://www.15five.com/hubfs/checkmark-icon-orange.svg) | ![Included](https://www.15five.com/hubfs/checkmark-icon-navy.svg) |
+- | ##### Action & Accountability Planning | | ![Included](https://www.15five.com/hubfs/checkmark-icon-orange.svg) | ![Included](https://www.15five.com/hubfs/checkmark-icon-navy.svg) |
+- | ##### Business Tool Integrations (Jira, Salesforce) | | ![Included](https://www.15five.com/hubfs/checkmark-icon-orange.svg) | ![Included](https://www.15five.com/hubfs/checkmark-icon-navy.svg) |
