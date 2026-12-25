@@ -45,3 +45,12 @@ Commit sebelumnya `4273720`: BENITEZH regression tests dan Catalog foundation te
 - Inspected the JSON Schema file location and profile shape, but did not execute the repository's full JSON Schema validator locally in this check. The two passing CI workflows on the prior PR head are the automated test evidence; no independent reviewer is assigned.
 - Vimeo remains `in_progress` / `not_reviewed`. AI Highlights conflict remains unresolved; GBP/CAD/AUD direct web-checkout amounts and trial duration/card requirements remain unknown. Indonesia's Enterprise custom-subdomain exception is explicitly qualified and must not be presented as general consumer Vimeo access.
 - No catalog records were changed, no profile was promoted to `verified`, and Main/Production were not changed.
+
+## Validator implementation review — 2026-12-26
+
+- Read `scripts/validate-catalog-profiles.js`, `tests/catalog-profile-validator.test.js`, and `schemas/catalog-profile.schema.json` from this branch.
+- The repository validator checks schema constraints, catalog-ID matching, duplicate enriched IDs, duplicate catalog IDs, identity warnings and per-profile evidenceRefs. Its CLI reads every JSON file in `reports/enrichment-batches`; the test suite asserts 1,250 profiles, zero schema errors, zero missing/duplicate catalog IDs, and zero unresolved evidence references.
+- The validator is a repository-local JavaScript implementation of a subset of JSON Schema; it is not a full standards-compliant JSON Schema engine. The implementation supports the constructs used by the current profile schema, but this review did not execute it.
+- Attempted to obtain an executable local checkout; the runtime could not resolve github.com, and no workflow-dispatch action is available through the connected GitHub tools in this session. Therefore no new schema-test pass is claimed for commit `496477a`; prior CI evidence must not be treated as validation of this new commit.
+- Batch-file inspection confirms the expected files for 1066–1075, 1076–1085, 1106–1115 and 1126–1135 exist, but omit IDs 1069, 1071, 1111 and 1130 respectively. ID 926 was not found in the checked 826–985 range files. Catalog records exist for all five, but their D1.6 profile coverage remains unconfirmed outside the files actually inspected.
+- No new profile data was added and no reviewState was promoted. Keep the five IDs on the reconciliation list until the full batch inventory can be scanned or source-backed enrichment is completed.
