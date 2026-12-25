@@ -9142,3 +9142,322 @@ Chars: 1736
 - - 50 person research runs per month
 - ## Pricing questions, answered
 - Everything you need to know about plans, billing, and what's included.
+
+
+### id-576 — Sudowrite - Plans and Pricing for the best AI writing partner for authors
+URL: https://sudowrite.com/pricing
+Chars: 11280
+- Features
+- [Pricing](https://sudowrite.com/pricing)
+- Monthly
+- Yearly
+- ### $10
+- per month
+- credits per month
+- [Start Free Trial](https://www.sudowrite.com/app)
+- No credit card, cancel anytime
+- ### $22
+- Unused credits rollover for 6 months
+- ### $75
+- Unused credits rollover for 12 months
+- [Try it for free](https://www.sudowrite.com/app)
+- If not, we’re only [an email away.](mailto:hi@sudowrite.com?subject=Question%20about%20Sudowrite%20pricing)
+- **What languages does Sudowrite work in?** You can write text in almost any language, click Write, and Sudowrite will match your language when it offers suggestions. When using other features, Sudowrite may fall back on English when it isn’
+
+### id-577 — Wordtune Pricing and Plans | Choose Your Plan
+URL: https://www.wordtune.com/plans
+Chars: 8751
+- For those looking to fix spelling and grammatical errors — for limited use only.
+- **$0.00**
+- [Current Plan](https://app.wordtune.com/account/signup?product=write&redirect=https://app.wordtune.com/welcome)
+- See all features
+- For those looking to perfect their writing — for limited daily use.
+- **$6.99**
+- **$4.89**
+- per month/ billed annually
+- [Start 3-day free trial](https://app.wordtune.com/editor/checkout?planid=57f3df9b-39be-4c06-b8b3-d04315088a5e&interval=ANNUALLY)
+- ### Unlimited
+- **$9.99**
+- [Start 3-day free trial](https://app.wordtune.com/editor/checkout?planid=ad17000c-c225-4f5f-8636-af1036e7de8e&interval=ANNUALLY)
+- ### Centralized billing
+- $0.00
+- [Current plan](https://app.wordtune.com/account/signup?product=write&redirect=https://app.wordtune.com/welcome)
+- 3 per month
+
+### id-579 — Pricing & Plans | Free Bookbndr Lifetime License
+URL: https://prowritingaid.com/pricing
+Chars: 24740
+- ## Free Bookbndr lifetime license (worth $199) ends in
+- ## Get Bookbndr free for life, worth $199
+- Polish your manuscript with ProWritingAid, then turn it into a beautifully formatted print book and ebook with Bookbndr, our new book formatting software. Choose any ProWritingAid yearly or lifetime plan by 6 January and Bookbndr is yours t
+- Monthly
+- Yearly
+- Save 67% compared to monthly
+- ### Free
+- [Try for free](https://prowritingaid.com/sign-up)
+- Free includes:
+- - Unlimited Rephrases
+- - Unlimited line editing report runs
+- - Discount on Story Credits
+- ### $30.00
+- per month, billed monthly
+- [Purchase Premium](https://prowritingaid.com/en/Payment/MakeSubscription?amount=30&exclusiveTaxAmount=0&currency=USD&actionParam1=1&actionParam2=1&verifyAction=CreateLicenceSubscription&refundAction=RefundLicenceSubscription&itemName=Monthl
+- Everything in Free, plus:
+
+### id-583 — Frase plans and pricing
+URL: https://www.frase.io/pricing
+Chars: 11189
+- # Plans and pricing.
+- Research, SEO & AI-search content, AI Visibility, and hosted Agentic CMS sites in one plan. Keep your current CMS or host on Frase. Start with a 7-day free trial, no credit card required.
+- ## Plans
+- Billed yearly. Upgrade or cancel anytime.
+- $55monthly rate $69
+- /mo, $660 billed yearly
+- [Start free trial](https://signin-next.frase.io/sign-up?plan=starter&utm_source=pricing&utm_medium=tier_card&utm_campaign=pricing_v1)
+- - 10 AI-researched articles/mo · 50 site audit pages/mo
+- - SERP research, SEO & AI-search scoring, and MCP/CLI/API
+- $127monthly rate $159
+- /mo, $1,524 billed yearly
+- [Start free trial](https://signin-next.frase.io/sign-up?plan=professional&utm_source=pricing&utm_medium=tier_card&utm_campaign=pricing_v1)
+- - 3 seats · up to 5 hosted Agentic CMS sites (or connect your CMS)
+- - 40 AI-researched articles/mo · 250 site audit pages/mo
+- $359monthly rate $449
+- /mo, $4,308 billed yearly
+
+### id-584 — https://www.scalenut.com/helpdoc/what-are-the-various-subscriptions-plans
+URL: https://www.scalenut.com/helpdoc/what-are-the-various-subscriptions-plans
+Chars: 3262
+- # What are the various subscriptions plans?
+- Explore Scalenut’s all-new GEO-centric subscription plans across GEO Core, Watchtower, Social UpReach, and Backlinks Marketplace.
+- Scalenut has evolved into a full-stack GEO (Generative Engine Optimization) platform. We no longer separate our features into distinct product subscriptions; instead, we have unified our power into three comprehensive plans—Starter, Plus, a
+- To view or manage your current plan, navigate to the ' **Subscriptions**' tab located in the bottom-left sidebar of your Scalenut Dashboard (see the profile icon area).
+- ### The New Unified GEO Plans
+- Our new plans are designed to scale with your content velocity and monitoring needs. Every plan now includes a mix of content creation and AI visibility tracking.
+- #### 1\. Starter – $59/month
+- - **Key Features**: Keyword Planner (Clusters), all GEO content creation features, Collaboration, and Basic Email & Chat support.
+- #### 2\. Plus – $89/month
+- - **Content Creation**: \\* Create 30 ready-to-rank GEO articles/mo.
+- 1. Optimize 30 existing articles/mo.
+- 2. Audit 200 web pages/mo.
+- - **Advanced Features**: Advanced Content Audit, On-page Pro, Internal Linking, Topic Gaps & Recommendations, Traffic Analyzer, and Auto-publish (WordPress/Shopify).
+- #### 3\. Professional – $199/month
+- - **Content Creation**: \*Create 75 ready-to-rank GEO articles/mo.
+- 1. Optimize 75 existing articles/mo.
+
+### id-585 — Pricing - NEURONwriter: Content Optimization & AI Visibility Platform
+URL: https://neuronwriter.com/pricing/
+Chars: 8778
+- Pricing
+- # Flexible Plans. Clear Value.
+- No hidden fees, no surprises. Just transparent pricing designed to scale with your needs. Whether you’re just starting or expanding fast, there’s a plan for you.
+- Bronze Plan
+- $23
+- or $230 billed yearly
+- - 15,000 AI credits
+- - Content planner
+- [Choose bronze plan](https://app.neuronwriter.com/order/neuron-bronze_1-month/)
+- Silver Plan
+- $45
+- or $450 billed yearly
+- - 30,000 AI credits
+- [Choose silver plan](https://app.neuronwriter.com/order/neuron-silver_1-month/)
+- Gold Plan
+- $69
+
+### id-587 — https://rankmath.com/offer/
+URL: https://rankmath.com/offer/
+Chars: 0
+- No pricing-related lines extracted; manual inspection required.
+
+### id-588 — Browse the Yoast Shop • Yoast
+URL: https://yoast.com/shop/
+Chars: 13180
+- # **Plans and pricing**
+- Includes all **Premium** features, plus:
+- Full access to Yoast SEO Academy
+- **$178.80**/ year (ex. VAT)
+- - [Yoast Local SEO](https://yoast.com/features/local-seo/)
+- - [Yoast News SEO](https://yoast.com/features/news-seo/)
+- - [Yoast Video SEO](https://yoast.com/features/video-seo/)
+- Includes all **free** features, plus:
+- Full access to the Yoast SEO Academy
+- **$118.80**/ year (ex. VAT)
+- Includes all **WooCommerce SEO** features, plus:
+- Track brand visibility, sentiment and citations across ChatGPT, Gemini, Perplexity and Claude
+- Full access to Yoast SEO Academy and 24/7 support
+- **$358.80**/ year (ex. VAT)
+- - [Yoast Local SEO](https://yoast.com/features/local-seo/), [Yoast News SEO](https://yoast.com/features/news-seo/), [Yoast Video SEO](https://yoast.com/features/video-seo/)
+- Free
+
+### id-589 — Pricing - AIOSEO
+URL: https://aioseo.com/pricing/
+Chars: 45760
+- # Get 6 Months Free When You Subscribe Today!
+- [AIOSEO](https://aioseo.com/pricing/) [Broken Link Checker](https://aioseo.com/pricing-broken-link-checker/)
+- [Complete Your Checkout and Get 60% OFF!](https://aioseo.com/checkout?add_coupon=pricing-reminder-60)
+- ![](https://aioseo.com/wp-content/uploads/2023/09/Logo-Unit-Pricing-Page-1024x78.png)![](https://aioseo.com/wp-content/uploads/2023/09/Green-Tag.png)
+- ~~normally $599.00~~
+- **$**299.50/ year
+- $299.50 savings\*
+- [Get Started](https://aioseo.com/checkout/?attribute_plans=Elite+%28August+2025%29&attribute_years=1+year&variation_id=679463&add-to-cart=5550&add_coupon=save50&pricing=18732)
+- Activate and utilize AIOSEO Pro across a vast network of 100 different websites or individual sites, providing extensive scalability. Custom plans are available for additional sites upon request.
+- Includes 200,000 AI CreditsNEW!
+- With AI Credits, you can automatically generate blog posts, summaries, images, FAQs, social media posts, SEO titles, meta descriptions, and more—all tailored to your content.
+- Unlimited SEO Audits
+- Unlimited SEO Revisions
+- Identify and highlight your best-performing content based on various metrics, ensuring you leverage what works best for your audience.
+- [See all features…](https://aioseo.com/pricing/#pricing-table)
+- ~~normally $399.00~~
+
+### id-590 — Pricing - Snappa
+URL: https://snappa.com/pricing
+Chars: 3022
+- # Simple pricing. One credit, one image.
+- Start free with every feature. Go Pro when you need more credits.
+- Free
+- $0 / month
+- Card required. Never charged.
+- 10 credits every month
+- - Every feature included
+- [Get started free](https://app.snappa.com/signup)
+- $10 / month
+- $120 billed yearly
+- 3,000credits a year, all up front
+- How credits work
+- ### Failed runs are free.
+- ### How far credits go.
+- ### When credits reset.
+- Monthly credits refresh on your billing date, and unused ones don’t roll over. Annual gives you all 3,000 on day one.
+
+### id-591 — How Much is a PicMonkey Subscription? | PicMonkey | PicMonkey Pricing
+URL: https://www.picmonkey.com/pricing
+Chars: 5762
+- # Start a 7-day free trial or buy today!
+- It's easy to switch plans; cancel anytime.
+- $72.00USD
+- Billed annually
+- or $7.99 billed monthly
+- [Free Trial](https://www.picmonkey.com/home/pricing?planType=P&intent=try) [Buy Now](https://www.picmonkey.com/home/pricing?planType=P)
+- - 1 GB storage across your devices
+- $120.00USD
+- or $12.99 billed monthly
+- [Free Trial](https://www.picmonkey.com/home/pricing?planType=S&intent=try) [Buy Now](https://www.picmonkey.com/home/pricing?planType=S)
+- ### Includes Basic features, plus:
+- - Unlimited storage across your devices
+- - One-click background remover (not available in trial)
+- - Premium stock photo library (not available in trial)
+- Unlimited storage, brand fonts; best for growing businesses.
+- $228.00USD
+
+### id-592 — Pricing | Fotor - Photo Editing & Collage Maker & Graphic Design
+URL: https://www.fotor.com/pricing/
+Chars: 17355
+- Photo EditorAI ImageAI VideoDesignVibe MarketingApps [Agent](https://www.fotor.com/agent/) [MCP](https://www.fotor.com/mcp/) [Pricing](https://www.fotor.com/pricing/)
+- [AI Image EnhancerImprove image quality and resolution.](https://www.fotor.com/ai-image-enhancer/) [AI Photo EditorInstant image editing with AI.](https://www.fotor.com/ai-photo-editor/) [Unblur ImageRemove blur from image.](https://www.fot
+- [Background RemoverRemove background from image instantly.](https://www.fotor.com/features/background-remover) [Change BackgroundReplace background of photo.](https://www.fotor.com/features/backgrounds.html) [PNG MakerCreate transparent PNG
+- [Photo to AnimeTurn photo into anime magically.](https://www.fotor.com/features/photo-to-anime/) [Photo to CartoonMake your photo into a cartoon instantly.](https://www.fotor.com/features/photo-to-cartoon/) [Photo to SketchConvert photo to 
+- [AI Image GeneratorCreate images from text with top models.](https://www.fotor.com/ai-image-generator/) [AI Headshot GeneratorCreate professional and realistic Headshots with AI.](https://www.fotor.com/features/ai-headshot-generator/) [AI I
+- [AI Video GeneratorCreate amazing videos with AI.](https://www.fotor.com/ai-video-generator/) [Image to VideoMake Video from Photo.](https://www.fotor.com/ai-video-generator/image-to-video/) [Video to VideoTransform your video style.](https
+- [Google Veo 3Fast video generation with synced audio.](https://www.fotor.com/ai-models/google-veo-3/) [Kling AIMultimodal video creation with strong composition control.](https://www.fotor.com/ai-models/kling-ai/) [Kling O1Flexible prompt-b
+- [All TemplatesExplore All graphic design templates.](https://www.fotor.com/templates/) [Image to LayerTurn a flat image into editable layers online.](https://www.fotor.com/features/image-to-layer/) [Vectorize ImageConvert images into scalab
+- [Background RemoverRemove background from image instantly.](https://www.fotor.com/features/background-remover) [Ghost Mannequincreate professional 3D ghost mannequin effects for clothing.](https://www.fotor.com/ai-image-generator/ghost-mann
+- [AI Poster GeneratorTransform your image into appealing poster with AI.](https://www.fotor.com/app/poster-generator/) [Photo to AngleChange photo angle online AI.](https://www.fotor.com/app/angles/) [Image TranslatorTranslate text from imag
+- # Pick YourPlan
+- Unlimited Models
+- Unlimited Vidu Q4 Preview
+- Unlimited PixVerse V7
+- Key features:
+- 100GB Cloud Storage & Device Sync
+
+### id-593 — Photo Editing Tools Pricing and Plans - Pixlr Editor
+URL: https://pixlr.com/pricing/
+Chars: 5042
+- {"premium-monthly":9.99,"premium-yearly":"7.99","plus-monthly":2.49,"plus-yearly":"1.99","ultra-monthly":24.99,"ultra-yearly":"19.99","ultra-max-monthly":49.99,"ultra-max-yearly":"39.99"}
+- # We got a plan for you!
+- Pay monthly or yearly. Cancel whenever you feel like it - no fuss and no hoops.
+- Monthly
+- Yearly \+ Save 20%
+- $2.49per month
+- $2.49Save 20%
+- $1.99per month
+- - Ad-Free
+- - Unlimited saves
+- - 80 monthly AI Credits
+- - 960 AI Credits valid for the year
+- - Credits valid for 1 month
+- - All credits valid for 1 year
+- Estimated monthly usage
+- Full access to all the premium features across all platforms with a nice chunk of AI credits.
+
+### id-594 — Photopea API
+URL: https://www.photopea.com/api/accounts
+Chars: 29772
+- Photopea offers two types of accounts: **Free** and **Premium**. The Free account is available to anybody
+- for free at Photopea.com. The Premium account lets you use Photopea without advertisement and may have other benefits.
+- Photopea API allows you to have the editor at your own website (using the `iframe`), and configure it as you wish, **for free**.
+- Order a distributor account (through the [Account Window](https://www.photopea.com/api/accounts#acc-window)) for the expected
+- **number of views per month**.
+- A self-Hosted version costs between $500 and $2000 per month. You should pay for a whole year (12 months) in advance,
+- (and get new resources), or terminate it. You can get two updates during a year for free (at any time), each next update costs $300.
+- and tell us an estimated number of your users (and the usage frequency), so we can discuss the terms of our agreement.
+- - [39](https://disqus.com/embed/comments/?base=default&f=photopeablog&t_u=https%3A%2F%2Fwww.photopea.com%2Fapi%2Faccounts&t_d=Photopea%20API&t_t=Photopea%20API&s_o=default# "Favorite this discussion")
+- [Share](https://disqus.com/embed/comments/?base=default&f=photopeablog&t_u=https%3A%2F%2Fwww.photopea.com%2Fapi%2Faccounts&t_d=Photopea%20API&t_t=Photopea%20API&s_o=default#)
+- - [Best](https://disqus.com/embed/comments/?base=default&f=photopeablog&t_u=https%3A%2F%2Fwww.photopea.com%2Fapi%2Faccounts&t_d=Photopea%20API&t_t=Photopea%20API&s_o=default#)
+- - [Newest](https://disqus.com/embed/comments/?base=default&f=photopeablog&t_u=https%3A%2F%2Fwww.photopea.com%2Fapi%2Faccounts&t_d=Photopea%20API&t_t=Photopea%20API&s_o=default#)
+- - [Oldest](https://disqus.com/embed/comments/?base=default&f=photopeablog&t_u=https%3A%2F%2Fwww.photopea.com%2Fapi%2Faccounts&t_d=Photopea%20API&t_t=Photopea%20API&s_o=default#)
+- - ![Avatar for DEV STORE](https://c.disquscdn.com/uploads/users/19657/3890/avatar92.jpg?1725968398)
+- P.S. Always been a huge supporter of [Photopea.com](http://disq.us/url?url=http%3A%2F%2FPhotopea.com%3AXLh-xB_gJfNsSnLrgK6BQIPFhTs&cuid=2549616 "Photopea.com") & Super Happy 😊 to help share the vision of creating without limits via Sharing
+- [Show more replies](https://disqus.com/embed/comments/?base=default&f=photopeablog&t_u=https%3A%2F%2Fwww.photopea.com%2Fapi%2Faccounts&t_d=Photopea%20API&t_t=Photopea%20API&s_o=default#)
+
+### id-595 — Clipdrop - pricing
+URL: https://clipdrop.co/pricing?openSubscriptionModal=true
+Chars: 716
+- Free
+- 0US$
+- 15US$per month
+- API
+- Usage-based cost
+- [API Documentation](https://clipdrop.co/apis)
+
+### id-597 — Cleanup.pictures - Remove objects, people, text and defects from any picture for free
+URL: https://cleanup.pictures/support
+Chars: 7582
+- ↑ Drag & drop an image above to get started for free
+- - Developers API
+- # Pricing
+- Free
+- - Unlimited images
+- - Resolution limited to 720p
+- - Unlimited resolution
+- Try Free
+- [Try Free](https://clipdrop.co/pricing?openSubscriptionModal=true&defaultPlan=year&cancelUrl=https://cleanup.pictures/&successUrl=https://cleanup.pictures/)
+- API
+- Usage-based pricing
+- - [API documentation](https://clipdrop.co/apis/docs/cleanup?utm_campaign=cleanup_pictures)
+- You can import and edit picture of any size in Cleanup.pictures. Export will be limited to 720px for the free version. There is no size limit for the Pro version. We're continuously improving the quality of the image exported by Cleanup.pic
+- Cleanup.Picture is free unless you need better quality and process hi-resolution images. The price is then $5 per month or $36 per year ($3 per month) for processing images of any size. The trial allows testing the HD quality for free.
+- We provide a free trial period of our offering to let you fully evaluate it before you make the decision to purchase the full version. Please use the trial period to ensure our product meets your needs before purchasing a license.
+- Our support team is standing by to answer all your questions if need be. Please test the product’s features and functionalities, and coordinate with our support team to clarify your doubts before making a final purchase.
+
+### id-598 — https://www.topazlabs.com/pricing
+URL: https://www.topazlabs.com/pricing
+Chars: 0
+- No pricing-related lines extracted; manual inspection required.
+
+### id-599 — Accessing Affinity for free with a Canva account - Affinity Help Center
+URL: https://www.affinity.studio/help/free-affinity-access/
+Chars: 4047
+- # Accessing Affinity for free with a Canva account
+- Affinity gives you professional-grade tools for photo editing, vector design, and publishing. It's free for everyone with a Canva account, including Canva Free users. With a paid Canva plan, you can also use Canva AI tools such as Generativ
+- [Copy link to heading](https://www.affinity.studio/help/free-affinity-access/#how-do-i-access-affinity-using-canva-)
+- To access Affinity for free, you must log in with your verified Canva account. Follow these steps:
+- [Copy link to heading](https://www.affinity.studio/help/free-affinity-access/#signing-in-with-sso)
+- [Copy link to heading](https://www.affinity.studio/help/free-affinity-access/#can-t-access-affinity-on-your-plan-)
+- ### **Can't access Affinity on your plan?**
+- Admins can learn more in [Managing access and feature controls](https://www.canva.com/help/admin-controls-for-enterprise/).
+- Not on Canva Enterprise yet? [Get in touch](https://www.canva.com/contact-sales/?cta_source=pricing_enterprise_banner/) with our Sales team to find the right setup for your organization.
+- [Copy link to heading](https://www.affinity.studio/help/free-affinity-access/#how-do-i-access-canva-ai-tools-in-affinity-)
+- With a paid Canva plan, you can use [Canva's AI tools in Affinity](https://www.affinity.studio/canva-integrations) and add them to any of your studios.
+- Learn more in [Managing access and feature controls](https://www.canva.com/help/admin-controls-for-enterprise/).
+- [Copy link to heading](https://www.affinity.studio/help/free-affinity-access/#trouble-signing-in-to-affinity-)
+- [Copy link to heading](https://www.affinity.studio/help/free-affinity-access/#which-terms-apply-when-i-log-in-to-affinity-with-my-canva-account-)
