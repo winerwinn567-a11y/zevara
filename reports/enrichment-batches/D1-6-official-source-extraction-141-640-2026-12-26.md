@@ -4430,3 +4430,347 @@ Chars: 9891
 - Learn more about the [Publer Free Plan](https://publer.com/help/en/article/what-is-included-in-publer-free-dliovh/).
 - ### 2\. Professional Plan
 - The **Professional Plan** is designed for solopreneurs, creators, freelancers, and users who need more flexibility when managing their social media.
+
+
+### id-284 — Social media campaign management | Sendible
+URL: https://www.sendible.com/features/campaign-management
+Chars: 17622
+- # Plan, tag and track every social media campaign in one place.
+- monthly social posts, $200 saved monthly
+- [See our impact](https://cta-service-cms2.hubspot.com/web-interactives/public/v1/track/click?encryptedPayload=AVxigLLSFlJK1Yqu0hc5fssWAJVdKXT2pbgC6GhZm%2BiHHtvkkNXdi%2BM%2FBc9n2PQMx3PAGA5Cbuuk225aSg4vmWcxCsj4wojjywR8eSlvGbWP3XgcoYQCLcv2AYKp
+- [Have everything in one place](https://cta-service-cms2.hubspot.com/web-interactives/public/v1/track/click?encryptedPayload=AVxigLLLDzHx1yya3RNg1mwAmcfT6T5IabW58k9tlGsRkKSM8ujePXlDCodBNN6Klm6UKovvhP4UZIIQoNdStMc7ldCv9vQZv071TtAaZ604p%2Fi5V6
+- ![campaigns-feature-dashboard-long](https://www.sendible.com/hs-fs/hubfs/website-media/product/Campaigns/Rounded%20Edge/campaigns-feature-dashboard-long.png?width=560&height=526&name=campaigns-feature-dashboard-long.png)
+- ![campaigns-feature-workflow-long](https://www.sendible.com/hs-fs/hubfs/website-media/product/Campaigns/Rounded%20Edge/campaigns-feature-workflow-long.png?width=560&height=526&name=campaigns-feature-workflow-long.png)
+- ![campaigns-feature-analytics-long](https://www.sendible.com/hs-fs/hubfs/website-media/product/Campaigns/Rounded%20Edge/campaigns-feature-analytics-long.png?width=560&height=526&name=campaigns-feature-analytics-long.png)
+- Plan campaigns months in advance.
+- ![campaigns-feature-planning-long](https://www.sendible.com/hs-fs/hubfs/website-media/product/Campaigns/Rounded%20Edge/campaigns-feature-planning-long.png?width=560&height=526&name=campaigns-feature-planning-long.png)
+- ![campaigns-feature-dashboard-long](https://www.sendible.com/hs-fs/hubfs/website-media/product/Campaigns/Rounded%20Edge/campaigns-feature-dashboard-long.png?width=560&height=526&name=campaigns-feature-dashboard-long.png)![campaigns-feature-
+- [Start a free trial](https://cta-service-cms2.hubspot.com/web-interactives/public/v1/track/click?encryptedPayload=AVxigLJXL6ZEXHE97FHxafkLms8i28B4KsSMrg26yBFR7fQh8O163N9A7QWOc688BFhmrVeRPdLgQUjpUZiIzZw8OhR7F%2BrnLdIq0IpXDhQ21cH0Rvdh%2Fbprmq
+- ![smart-queue-feature-planning-short](https://www.sendible.com/hubfs/website-media/product/Smart%20Queue/Rounded%20Edge/smart-queue-feature-planning-short.png)
+- [Save valuable resources](https://cta-service-cms2.hubspot.com/web-interactives/public/v1/track/click?encryptedPayload=AVxigLJIz%2F0QKboEyUNYFbqivJw6JuCA6o2BqEaa8VdMZH3NNzcb0WF%2FP1N9ROSS7Eerzj6yGIynbo7e17HvttsAE5NTLpcY5%2BN9hpQE1hTP2ivqwUi
+- ![optimal-time-feature-growth-short](https://www.sendible.com/hubfs/website-media/product/Optimal%20times/Rounded%20Edge/optimal-time-feature-growth-short.png)
+- #### Reach the audience when it's most active.
+- Sendible continuously learns and adapts optimal times based on evolving audience behaviour and engagement patterns to help you optimise posting schedule.
+
+### id-284 — Agorapulse alternative: Sendible vs Agorapulse pricing compared
+URL: https://www.sendible.com/agorapulse-alternative
+Chars: 36911
+- PRICING
+- # Sendible vs Agorapulse: Same price, very different limits.
+- Both are priced at $199/mo for their most popular plan. The difference is what that buys — Agorapulse Advanced still caps you at 10 social profiles and has no multi-step approval workflow at any published price; Sendible Premium includes 42
+- [Start your free 14-day trial on Premium](https://cta-service-cms2.hubspot.com/web-interactives/public/v1/track/click?encryptedPayload=AVxigLLiBSDlJOak0rotYyv3f4wBFW%2FLONQkHPQm1gCK%2BIOqnohqM4eMYlXSziTMjkBXvF5VXTqQetDzvx%2F%2F9V0G3O4aXviBm
+- PLAN
+- $149/mo
+- billed yearly
+- 10 social profiles (+$15/mo per extra profile)
+- $169/mo
+- Unlimited users
+- [Start a free trial](https://cta-service-cms2.hubspot.com/web-interactives/public/v1/track/click?encryptedPayload=AVxigLJmVuuL6OcnzYvE6nD6TFMukVKdjkLa1a1mfXgRtXwvNBqjBiZ3jpgmQgkoZyOv5Ze%2FRM1wyRsfe0maSv%2F5AZAgdhKxTeqtgOLjeMK4rCneMPD4LhFJK4
+- Every seat costs extra, starting at $99/mo.
+- All plans are priced per seat — adding a teammate means adding to the bill, every time.
+- The limit doesn't move from Standard through Advanced; extra profiles cost $15/mo each on any tier other than Custom (price not known).
+- Zapier requires Advanced, $199/mo/seat.
+- Canva requires Professional, $149/mo/seat.
+
+### id-285 — Loomly Pricing & Plans for Social Media Management
+URL: https://www.loomly.com/pricing
+Chars: 7042
+- # Choose your perfect _plan_
+- Get started for free. Upgrade as you grow
+- **3** users
+- **Unlimited** calendars
+- $65
+- Per month, billed monthly
+- $49
+- Per month, billed yearly ($588 per year)
+- [Start for free](https://app.loomly.com/signup?version=2.1)
+- Key features:
+- **Unlimited** users
+- $332
+- $249
+- Per month, billed yearly ($2,988 per year)
+- All starter features plus:
+- All beyond features plus:
+
+### id-287 — Ecwid Pricing - Choose the right Ecwid plan for your business!
+URL: https://www.ecwid.com/pricing
+Chars: 22420
+- [Pricing](https://www.ecwid.com/pricing)
+- [Checkout](https://www.ecwid.com/features/checkout)
+- [Integrations](https://www.ecwid.com/integrations)
+- [Ecwid Academy](https://ecommerce-academy.ecwid.com/)
+- [Changelog![Ecwid Pricing - Choose the right Ecwid plan for your business!](https://don16obqbay2c.cloudfront.net/wp-content/uploads/changelog-1724754830.png)](https://support.ecwid.com/hc/en-us/articles/18247837438492-Ecwid-updates-2025)
+- Offer your app to thousands of users of the Ecwid App Market.](https://www.ecwid.com/partners/app-market) [Migrate to Ecwid\
+- - [Checkout](https://www.ecwid.com/features/checkout)
+- - [Integrations](https://www.ecwid.com/integrations)
+- - [Ecwid Academy](https://ecommerce-academy.ecwid.com/)
+- - [Pricing](https://www.ecwid.com/pricing)
+- Choose the perfect plan to support your business from its first steps to the big leagues.
+- Annual (save 16%)
+- Monthly
+- $MX$£AU$₹55€/month
+- $MX$£AU$₹3529€/month
+- $MX$£AU$₹6549€/month
+
+### id-288 — B2B ecommerce built around your business | Shopware
+URL: https://www.shopware.com/en/products/b2b-components/
+Chars: 16488
+- - API-first and headless
+- Book your free demo
+- ![Woman seated at a desk in a bright office, looking thoughtfully at her screen](https://images.ctfassets.net/nqzs8zsepqpi/tbWiDVFzq3x6y7LuG4is1/b19014ad9cf5d783898e40b8148e46ce/academy-shop-owner-hero.jpg?fm=jpg&w=410&q=80)
+- Built on Shopware 6’s open-source core, B2B Components are modular, extensible, and fully customizable to fit your unique business processes. Your ERP, PIM, and CRM stay where they are and connect via API.
+- Automate quoting, approvals, and reordering to reduce manual work. Let buyers place repeat orders through your digital channel, freeing your sales team to focus on valuable customer relationships.
+- Customer-specific pricing, scoped product catalogs, and organization units let you treat each account the way your sales team already treats it, without a manual step per order.
+- Inquiries, offers, and negotiations run in the same platform your buyers already order in. Set spending limits and monthly, quarterly, or annual budgets, with order approvals for purchases that exceed the available budget.
+- ![Quarterly budget of €18,200 out of €25,000 next to quote #24654 in negotiation, with a reduced price of €11,800 and an Accept quote button](https://images.ctfassets.net/nqzs8zsepqpi/35dTFyjVswiiOEvysavzlh/aa71be82457ddbe078d847f9c5e0e236/
+- ### Individual and complex pricing structures
+- A rule-based pricing engine applies customer- and organization-unit-specific discounts – percentage, fixed, fixed-price, and volume tiers – directly in the storefront. Product catalogs are scoped alongside them, so each account sees the ass
+- ![Price table titled “Your assortment, your prices” with customer-specific unit prices and discounts for items such as ball bearings and safety gloves](https://images.ctfassets.net/nqzs8zsepqpi/7AfRpuiDKCAKBUKqH2DzDr/183c4f1dfbf20840df2e7d4
+- Buyers see availability for the location that serves them, so a quote or a bulk order reflects what can actually ship. Businesses running several warehouses with routing rules between them can add multi-inventory on the Beyond plan.
+- ![Fulfillment location card for the Hamburg warehouse showing 240 units available and a progress bar](https://images.ctfassets.net/nqzs8zsepqpi/3fJ948u49c78ppdH8EP62y/a81a50bcf73147635ac2a8462d974dc0/Inventory_visibility_for_buyers.svg?fm=j
+- Your ecommerce store is one part of a larger operation. Shopware’s APIs, extensions, and partner integrations help you connect it to the systems your teams already use.
+- ![Product card for an industrial valve showing the standard price and a customer-specific price of €240, marked “ERP synced”](https://images.ctfassets.net/nqzs8zsepqpi/boHDzCagKJYUFTPeqpX5V/1205fdecc1d20ecdd8ba93d4f67dd9e0/ERP_and_CRM_syste
+- Connect your ERP and CRM to support the flow of customer, product, pricing, and order data. For SAP-based procurement, punch-out via OCI and cXML is available through a certified extension. EDI can be supported through partner integrations 
+
+### id-289 — Choose your ecommerce solution | PrestaShop
+URL: https://prestashop.com/prestashop-offers/
+Chars: 5493
+- Our offers give you the freedom to design your store how you want it, with the support you need to launch, grow, and evolve your business.
+- Free Download
+- **From €24 excl. VAT / month**
+- _Free 14-day trial._
+- **All the features of the Classic offer, plus:**
+- Pricing
+- Free download
+- €24 excl. VAT/month (annual payment)
+- €29 excl. VAT/month (no commitment)
+- Main features
+- Add unlimited products to your catalog
+- Develop your skills in the PrestaShop Academy
+- [Download the white paper](https://content.prestashop.com/en/prestashop-edition-download-our-e-book-for-free?hs_preview=PYQHhGHj-137404170877)
+- Unlike the Classic version, the Hosted offer includes installation and hosting of your store, as well as a support package to help you set up your store with ease. The Hosted offer works as a monthly subscription, which is not the case for 
+
+### id-290 — Composable Commerce Pricing Plans
+URL: https://commercetools.com/pricing
+Chars: 4906
+- COMMERCETOOLS PLANS AND PRICING
+- At commercetools, we prioritize mutual success with transparent, growth-friendly pricing. Unlike GMV-based models, our order-based approach ensures no hidden fees or penalties for scaling. Enjoy unlimited catalogs, channels and storefronts 
+- ![The only commerce platform made for growth.](https://commercetools.com/cdn-assets/6a38f6b817cf6c8da550757a/6a7a181af8d7367db3b5c6e8_pricing-packaging-stage-2400x1960.webp)
+- TAILOR YOUR PLAN
+- ### Premium Support and Audit Log Premium
+- With [Premium Support](https://commercetools.com/products/premium-support), you can enjoy enhanced SLA, priority support, and personalized guidance. [Audit Log Premium](https://commercetools.com/products/audit-log) ensures transparency by t
+- ### Advanced B2B APIs by commercetools
+- ### Additional regions, connectors and more
+- Expand to new regions, integrate best-of-breed connectors and cost-effectively scale everything else you need. Scale your business with all the tools to support your growth.
+- From carts and order management to payments, manage the entire checkout journey seamlessly from a single solution. Integrate effortlessly with leading PSPs, tailor shipping and tax settings, and offer features like shopping lists and wishli
+- Healthcare businesses can leverage our [HIPAA compliance](https://docs.commercetools.com/offering/hipaa) to secure the processing of PHI (protected health information) in the US market and safeguard sensitive data in every transaction. This
+- The commercetools [Solution Hub](https://marketplace.commercetools.com/) offers a robust ecosystem of ready-to-go integrations, accelerators and connectors. Speed up time to market and leverage best-in-class partners for your technology sta
+- Purchasing commercetools through [Google Cloud Marketplace](https://console.cloud.google.com/marketplace/product/commercetools-public/commercetools-platform) or [AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-msebsxnshhblk?
+- Contact us for more information on pricing plans.
+- [Get started](https://commercetools.com/pricing#)
+
+### id-291 — The AI-Native commerce suite of choice for bold CIOs and CEOs
+URL: https://www.vtex.com/en-us/get-started
+Chars: 1629
+- - Learn about pricing and implementation.
+- Annual GMV (USD)\*
+
+### id-293 — Pricing - ShipStation
+URL: https://www.shipstation.com/pricing/
+Chars: 13031
+- # Flexible plans for every stage of growth
+- 30-day free trial
+- No credit card required
+- Looking for API Pricing? [Learn More](https://www.shipstation.com/shipping-api/pricing/)
+- 50 per month
+- $14.99/month
+- 100 per month
+- $29.99/month
+- 500 per month
+- $39.99/month
+- 1,000 per month
+- $79.99/month
+- 2,000 per month
+- $119.99/month
+- 5,000 per month
+- $174.99/month
+
+### id-294 — Shipping Software Pricing - Compare Shippo Pricing Plans
+URL: https://goshippo.com/pricing
+Chars: 6516
+- # A plan that's right for your business
+- Starting out, or growing fast, there's a pricing plan for every stage of your business.
+- [Get started](https://apps.goshippo.com/join) [See API pricing](https://goshippo.com/pricing/api)
+- Free\
+- - Unlimited store connections\
+- - Up to 30 labels per month\
+- Get started](https://apps.goshippo.com/join?plan=payg&next=%2Fuser%2Fsettings%2Fadjust-plan%2F%3Fplan%3Dpayg%26tier%3D%26cycle%3D) [**Pro** \
+- Monthly\
+- Annual\
+- $17/mo\
+- 10% savings! ($205/year)\
+- 1-200 labels per month\
+- - Connect your own carrier account (free)\
+- Get started](https://apps.goshippo.com/join?plan=professional&tier=1&_ga=2.239126339.1729643597.1719341858-2103856665.1719341858) [**Premier**\
+- - Unlimited shipments\
+- Contact an expert](https://goshippo.com/pricing/sales)
+
+### id-295 — Easyship Plans & Pricing | Instantly Save On Shipping
+URL: https://www.easyship.com/plans?country=United+States
+Chars: 37266
+- [Enterprise](https://www.easyship.com/enterprise-shipping-software) [Login](https://app.easyship.com/login) [START FREE](https://app.easyship.com/signup)
+- Get started for free
+- No credit card required
+- Free
+- Core features for small business shipping.
+- $0/mo
+- Free forever
+- Core Shipping Features
+- Up to 50 monthly shipments
+- [Start Free Plan](https://app.easyship.com/signup)
+- $29/mo
+- Billed monthly
+- Everything in Free
+- Up to 500 monthly shipments
+- [start free trial](https://app.easyship.com/signup)
+- Accelerate growth with more professional features.
+
+### id-296 — AfterShip Pricing: Tracking, Returns & Shipping Plans
+URL: https://www.aftership.com/pricing
+Chars: 14917
+- AfterShip pricing
+- # AfterShip pricing for tracking, returns and shipping
+- One AI post-purchase platform. Pick a plan for each product and pay only for the volume you need. Start with a free trial.
+- MonthlyAnnual Save 18%
+- Monthly volume
+- $49 ~~~~/month
+- [Start free trial](https://www.aftership.com/sso/authorize?continue=register&pd=tracking)
+- $99 ~~~~/month
+- - Full analytics, API and webhooks
+- Custom plan for multi-store and multi-brand teams.
+- Custom pricing ~~~~
+- - Custom integrations
+- - Custom API limits
+- Compare planCompare plan
+- | Features | Essentials [Start free trial](https://www.aftership.com/sso/authorize?continue=register&pd=tracking) | Premium [Start free trial](https://www.aftership.com/sso/authorize?continue=register&pd=tracking) | Enterprise [Contact sale
+- $205 ~~~~/month
+
+### id-298 — Yotpo Reviews pricing: free & paid plans
+URL: https://www.yotpo.com/pricing/reviews/
+Chars: 17286
+- # Reviews & UGC pricing
+- Plans built to maximize review impact and drive CVR, from SEO fundamentals to AI-powered display and syndication.
+- [Reviews & UGC](https://www.yotpo.com/pricing/reviews/) [Loyalty & Referrals](https://www.yotpo.com/pricing/loyalty/) [AI Visibility](https://www.yotpo.com/pricing/discover/) [Bundle](https://www.yotpo.com/pricing/bundle/)
+- $89/ month
+- Up to **500** orders per month
+- [Sign up](https://accounts.yotpo.com/#/signup?product=reviews&plan=Reviews%20-%20Growth%2050&signup_utm_source=yotpoweb&signup_utm_campaign=pricing_page_2024&signup_utm_page=pricing)
+- Plans include
+- $169/ month
+- - AI-driven display features that convert
+- Reach out for a custom quoteWe'll build a plan that's right for your business
+- Reach out for a custom quoteWe'll build a plan fit to your enterprise scale
+- - Custom API setup
+- [View as Markdown](https://www.yotpo.com/pricing/reviews.md)
+- Feature Breakdown
+- ## Feature Breakdown
+- Compare our plans side-by-side to see which will offer the greatest impact for your business.
+
+### id-299 — Pricing | Loox
+URL: https://loox.app/pricing
+Chars: 43944
+- [close button](https://loox.app/pricing#)
+- Find the right plan for your business, no matter its size. Get started for free.
+- USD/month
+- [Start Free](https://loox.io/app/website?utm_source=website&utm_medium=web&utm_campaign=pricing_beginner_plan_cta)
+- [Start Free Trial](https://loox.io/app/website?utm_source=website&utm_medium=web&utm_campaign=pricing_beginner_plan_cta)
+- [Start Free Trial](https://apps.shopify.com/loox?utm_source=website&utm_medium=web&utm_campaign=pricing_convert_plan_cta)
+- ![](https://cdn.prod.website-files.com/5ffc7412b3a51afe672e9657/696c84eafc38adc7e1526deb_unlimited-plan.svg)
+- Unlimited
+- [Start Free Trial](https://apps.shopify.com/loox?utm_source=website&utm_medium=web&utm_campaign=pricing_unlimited_plan_cta)
+- Unlimited review requests
+- Unlimited Referrals
+- [Compare plans\
+- ![](https://cdn.prod.website-files.com/5ffa9cb466ed902ac6f8fffc/6426f7b7354aaba055eb62d7_arrow-down-icon.svg)](https://loox.app/pricing#)
+- Discount limits
+- Free Reminder emails
+- **Integrations**
+
+### id-300 — Budget-Friendly Cloud Server Pricing | DigitalOcean
+URL: https://www.digitalocean.com/pricing
+Chars: 17525
+- # Simple, predictable pricing
+- Always know what you'll pay with monthly caps and flat pricing.
+- [Get help from our sales team](https://www.digitalocean.com/company/contact/sales?referrer=pricing)
+- **Run your agents on one plan, one bill.**
+- No more stitching together a harness, sandbox, model, or search API. One price and one bill, covers all of it.
+- [Learn more about Agent Droplets ->](https://www.digitalocean.com/pricing/agent-droplets)
+- $0.0535/hr
+- [View pricing for DigitalOcean Harness Runtime](https://www.digitalocean.com/pricing/harness-runtime)
+- $0.10/1,000 calls\*
+- - Connect SaaS apps, APIs, and MCP servers
+- - Built-in retries, rate limits, and policy controls
+- [View pricing for Action Gateway](https://www.digitalocean.com/pricing/action-gateway)
+- $0.05/M tokens
+- - Deploy with a single API
+- [View pricing](https://docs.digitalocean.com/products/inference/details/pricing)
+- $1.91/GPU/hour\*
+
+### id-301 — Pricing · Cloudflare Workers docs
+URL: https://developers.cloudflare.com/workers/platform/pricing/
+Chars: 28957
+- # Pricing
+- By default, users have access to the Workers Free plan. The Workers Free plan includes limited usage of Workers, Pages Functions, Workers KV and Hyperdrive. Read more about the [Free plan limits](https://developers.cloudflare.com/workers/pl
+- The Workers Paid plan includes Workers, Pages Functions, Workers KV, Hyperdrive, and Durable Objects usage for a minimum charge of $5 USD per month for an account. The plan includes increased initial usage allotments, with clear charges for
+- All included usage is on a monthly basis.
+- ## Control usage costs
+- Set a [Workers spending limit](https://developers.cloudflare.com/workers/platform/spend-management/) to block new invocations at a spending threshold. The limit counts request and CPU charges after included usage, excludes the subscription 
+- For email without blocking usage, configure an [email alert](https://developers.cloudflare.com/billing/manage/spend-management/cli/#create-an-email-alert). Durable Objects and other products have separate charges.
+- Users on the Workers Paid plan have access to the Standard usage model. Workers Enterprise accounts are billed based on the usage model specified in their contract. To switch to the Standard usage model, contact your Account Manager.
+- | **Free** | 100,000 per day | No charge for duration | 10 milliseconds of CPU time per invocation |
+- | **Standard** | 10 million included per month <br> +$0.30 per additional million | No charge or limit for duration | 30 million CPU milliseconds included per month<br> +$0.02 per additional million CPU milliseconds<br> Max of [5 minutes of
+- [subrequests](https://developers.cloudflare.com/workers/platform/limits/#subrequests) you make from your Worker.
+- 3 Requests to static assets are free and unlimited.
+- assets](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/) and [worker-to-worker\
+- invocations](https://developers.cloudflare.com/workers/platform/pricing/#service-bindings).
+- ### Example pricing
+- A Worker that serves 15 million requests per month, and uses an average of 7 milliseconds (ms) of CPU time per request, would have the following estimated costs:
+
+### id-302 — Pricing | Render
+URL: https://render.com/pricing
+Chars: 20757
+- Happy holidays! New customers get $15 in Render credits.
+- # Predictable pricing that scales with you.
+- Workspace Plans
+- $0/mo
+- $25/mo
+- $499/mo
+- Custom pricing
+- [Deploy for free](https://dashboard.render.com/register?next=%2Fselect-plan%3Fplan%3Dhobby)
+- [Start with Pro](https://dashboard.render.com/register?next=%2Fselect-plan%3Fplan%3Dprofessional)
+- [Start with Scale](https://dashboard.render.com/register?next=%2Fselect-plan%3Fplan%3Dorganization)
+- - Global regions & CDN
+- - All Hobby features, plus:
+- - Unlimited users & services
+- - Workspace audit logs
+- - All Pro features, plus:
+- - Organization audit logs
+
+### id-303 — Pricing | Railway Docs
+URL: https://docs.railway.com/pricing
+Chars: 3413
+- # Pricing
+- Railway uses a transparent pricing model: you pay a base subscription fee plus the resources you actually consume.
+- ## [How it works](https://docs.railway.com/pricing\#how-it-works)
+- Railway's pricing has two components:
+- | **Subscription** | A flat monthly fee based on your plan tier |
+- | **Resource Usage** | Pay only for the CPU, memory, storage, and egress you actually use |
+- Your subscription fee goes toward your resource usage - if you're on the Hobby plan at $5/month and use $3 in resources, you just pay the $5 subscription. If you use $8 in resources, you pay $8 total.
+- ## [Plans at a glance](https://docs.railway.com/pricing\#plans-at-a-glance)
+- | Plan | Price | Best For |
+- | **Free** | $0/mo | Small apps that can sleep when idle, $5 of monthly usage, no credit card |
+- | **Hobby** | $5/mo | Always-on services for personal projects and side hustles |
+- | **Pro** | $20/mo | Production apps and teams |
+- All paid plans include generous resource allowances, with the subscription fee counting toward your usage.
+- ## [Resource pricing](https://docs.railway.com/pricing\#resource-pricing)
+- | **RAM** | $10 / GB / month |
+- | **CPU** | $20 / vCPU / month |
