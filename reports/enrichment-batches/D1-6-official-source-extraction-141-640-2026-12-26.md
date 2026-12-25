@@ -7842,3 +7842,217 @@ Relevant homepage excerpts:
 - > "What it means to have a single source of truth to a RevOps person is essentially priceless. The data is the foundation for all decisions afterwards."
 - Salesloft captures every revenue signal across your stack, separates the ones that drive outcomes from the noise, and turns them into your next move — grounded in your data, not guesswork.
 - - Pricing questionOn website
+
+
+### id-211 — Your Partner For Agentic GTM | 6sense
+Homepage: https://6sense.com/
+HTTP: 200 | Text chars: 28757
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- We show you who's in market, where, and why, early enough to make the short list. Agentic activations help you act on it to drive more pipeline and higher win rates with fewer wasted dollars.
+- Match rates 10–15% higher than competitors, so more of your market is visible.
+- Match rates 10–15% higher than competitors, so more of your market is visible.
+- Match rates 10–15% higher than competitors, so more of your market is visible.
+- Find every account that matches your ideal customer profile, and spot the ones currently researching solutions. Know how much revenue is available so you can plan resources to win it.
+- ![Smiling man wearing glasses and a light pink blazer with a white shirt, looking to the side, featuring a graphic flowchart showing 'Signals Pricing visit' leading to 'Action 3 channels' connected to LinkedIn Ads, Sales
+- ![Smiling man wearing a denim jacket with a digital overlay showing a competitive watch list for Acme Corp., including reviewing competitor pricing, competitor tech evaluated, and a renewal in 60 days marked as upcoming,
+- increase in win rates YoY
+
+### id-218 — AI Customer Engagement Platform for Real-Time, Personalized Experiences
+Homepage: https://iterable.com/
+HTTP: 200 | Text chars: 6884
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- Cost
+
+### id-219 — Customer.io: Customer Engagement Platform For Better Outcomes
+Homepage: https://customer.io/
+HTTP: 200 | Text chars: 26143
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- Increase in click-through rates
+- Increase in email conversion rates
+
+### id-220 — Ecommerce Email Marketing & Automation | Drip
+Homepage: https://www.drip.com/
+HTTP: 200 | Text chars: 15622
+Pricing-related links:
+- https://www.drip.com/pricing
+Relevant homepage excerpts:
+- Welcome series, abandoned cart, post-purchase, win-back. Start from a proven ecommerce flow instead of a blank canvas, make it yours, and let it run. Or ask your AI to plan two weeks of sends around what's in stock, then
+- Yes. Drip's free MCP connector works with Claude, ChatGPT, and other MCP clients. Ask questions about your live data, or tell your AI to build, schedule, and tag. It's included at no extra cost. [See Drip MCP](https://ww
+- Yes, if you're a US brand. SMS is part of the same Drip account as your email, so you can text the same people and segments you already email. Send a one-off text for a flash sale, or add a text step to your abandoned ca
+- What does Drip’s pricing look like, and is it still affordable as I scale?
+- Your cost is based on the number of active people in your accounts and the volume of emails you send each month. Our platform also provides sophisticated features—like automated campaigns and smart segmentation—that are 
+- [Learn more about pricing](https://www.drip.com/pricing).
+
+### id-223 — Digital and Email Marketing Platform | Constant Contact
+Homepage: https://www.constantcontact.com/
+HTTP: 200 | Text chars: 18229
+Pricing-related links:
+- https://www.constantcontact.com/pricing
+Relevant homepage excerpts:
+- ## Transparent pricing. Powerful results.
+- \*Plan price is based on number of contacts and email sends. [Overage fees](https://knowledgebase.constantcontact.com/email-digital-marketing/articles/KnowledgeBase/46046-Constant-Contact-s-email-send-limit-and-overage-f
+- [Compare plans and pricing](https://www.constantcontact.com/pricing)
+- ### How much does Constant Contact cost?
+- ### Is AI included in all plans?
+- ### Are integrations included with all plans, or do they cost extra?
+
+### id-228 — RudderStack | The Agentic Customer Data Platform
+Homepage: https://www.rudderstack.com/
+HTTP: 200 | Text chars: 21730
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- - Enforce data quality with tracking plans and transformations
+- Define events in a central data catalog and manage tracking plans with agentic workflows and smart alerts to catch bad data before it gets downstream.
+
+### id-230 — 
+      The Enterprise AI Platform for HR, Finance, and IT | Workday
+    
+Homepage: https://www.workday.com/
+HTTP: 200 | Text chars: 7621
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- ## Meet Sana. Your single agentic experience that orchestrates agents behind the scenes to anticipate, advise, and act within your rules.
+- Get trusted Workday HR, payroll, finance, and AI solutions scoped and priced for organizations with fewer than 3,500 employees.
+
+### id-235 — Championing every side of HR's evolution | Personio
+Homepage: https://www.personio.com/
+HTTP: 200 | Text chars: 40916
+Pricing-related links:
+- https://www.personio.com/product/workforceplanning/
+- https://www.personio.com/pricing/
+Relevant homepage excerpts:
+- Planning
+- [Documents & E-Signatures](https://www.personio.com/product/electronic-signature/) [Time Tracking](https://www.personio.com/product/attendance-tracking/) [Personio Assistant](https://www.personio.com/product/assistant/) 
+- PLANS AND PRICING
+- ## Pricing that adapts as your business grows
+- **Plans that scale with you**
+- Per-employee pricing keeps costs simple
+- **Pricing for nonprofits**
+- - Workforce Planning
+- [Compare all features and plans](https://www.personio.com/pricing/)
+- - Start with a tailored kickoff and onboarding plan
+- - Start with a tailored kickoff and onboarding plan
+- Plan ahead with scheduled announcements, choose where they appear, and share up to three at once for maximum visibility, all from the new Home Dashboard.\
+
+### id-245 — TalentLMS: The #1 Cloud LMS Software for Online Learning
+Homepage: https://www.talentlms.com/
+HTTP: 200 | Text chars: 10055
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- No pricing-related excerpt detected
+
+### id-251 — Online Course Platform to Sell Courses and Communities | Thinkific
+Homepage: https://www.thinkific.com/
+HTTP: 200 | Text chars: 7869
+Pricing-related links:
+- https://www.thinkific.com/pricing/
+Relevant homepage excerpts:
+- [Start free trial](https://www.thinkific.com/pricing/)
+- Run checkout, subscriptions, tax and B2B invoicing on the same platform as your courses — with no separate payment stack to wire up.
+- Hosted checkout & order pages
+- One-time, subscription, and payment-plan pricing
+- Multi-currency and local currency at checkout
+- [Start free trial](https://www.thinkific.com/pricing/)
+
+### id-254 — Sage Business Management Software and Solutions
+Homepage: https://www.sage.com/en-us/
+HTTP: 200 | Text chars: 10340
+Pricing-related links:
+- https://www.sage.com/en-us/industry/subscription-saas/
+Relevant homepage excerpts:
+- [Request pricing](https://www.sage.com/en-us/#gate-2c758ca9-35c0-4a88-821f-fae6fc194619) [Discover Sage Intacct](https://www.sage.com/en-us/sage-business-cloud/intacct/)
+- ### The hidden cost of generic AI (and why finance-grade AI changes the economics)
+- Builds timesheets automatically from work activity, so billing and payroll stay accurate.
+- [Learn more](https://www.sage.com/en-us/industry/subscription-saas/)
+
+### id-262 — All-in-One Global Payment Platform for Businesses | Payoneer
+Homepage: https://www.payoneer.com/
+HTTP: 200 | Text chars: 10295
+Pricing-related links:
+- https://www.payoneer.com/checkout/
+Relevant homepage excerpts:
+- Checkout
+- [Checkout](https://www.payoneer.com/checkout/)
+- ![Home](https://www.payoneer.com/wp-content/uploads/card-checkout-v2.webp)
+- ![Home](https://www.payoneer.com/wp-content/uploads/card-checkout.webp)
+- [Checkout](https://www.payoneer.com/checkout/)
+- “Payoneer removed the payment friction that was impacting our client journey. Faster payments, lower fees, and full transparency have completely changed how we operate globally.”
+
+### id-263 — Online Business Banking For Startups, Small Businesses & Scaling Companies
+Homepage: https://mercury.com/
+HTTP: 200 | Text chars: 12218
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- Send money around the world and pay bills with no fees on USD payments, create free invoices, and get paid directly into your Mercury account.
+- ## Loved by 450K\+ of themost ambitious entrepreneurs on the planet
+- Stop losing money to fees. Start using it to fuel your growth.
+
+### id-270 — Legal AI with the Context to Move Work Forward | Clio
+Homepage: https://www.clio.com/
+HTTP: 200 | Text chars: 9737
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- Bring matters, clients, documents, communications, tasks, deadlines, and billing together in one picture. Use AI to stay ahead of what needs attention, automate everyday work, and gain insights to improve productivity an
+- Try out flexible plans that work for your firm. No commitment necessary.
+
+### id-274 — The Agentic Trust Management Platform | Drata
+Homepage: https://drata.com/
+HTTP: 200 | Text chars: 11313
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- > "We can tie due diligence impact directly to deals, understanding trust not as a cost center but a contributor to enabling the business."
+
+### id-280 — Later: Influencer Marketing and Social Media Management
+Homepage: https://later.com/
+HTTP: 200 | Text chars: 10809
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- Get a team to plan, produce, and manage your creator campaigns.
+- - Set fair creator rates
+- Plan, schedule, and analyze all your content in one place.
+- - Plan and publish content
+- Our experts plan, run, and optimize influencer campaigns that stand out, scale faster, and win big.
+
+### id-286 — METRICOOL ▷ Social Media Management Tool
+Homepage: https://metricool.com/
+HTTP: 200 | Text chars: 11613
+Pricing-related links:
+- https://metricool.com/planner/
+- https://metricool.com/#tab-planner
+Relevant homepage excerpts:
+- # Plan, measure, and manage it all in one tool that saves time and gives you full control over your social media.
+- - ![](https://metricool.com/wp-content/uploads/costco.png)
+- ![](https://metricool.com/wp-content/uploads/tabla-planificacion.webp)
+- [![](https://metricool.com/wp-content/uploads/flecha-transparente.webp)](https://metricool.com/planner/)
+- ## Plan smarter
+- - [Planner](https://metricool.com/#tab-planner)
+- ![](https://metricool.com/wp-content/uploads/metricool-home-planificador.webp)
+- ### Planner, assistant, and calendar
+- [Explore the Planner](https://metricool.com/planner/)
+- Can I cancel my paid subscription at any time?
+- Yes. You can cancel your plan at any time. You can continue to enjoy your payment plan until the end of the current billing cycle. Once it is terminated, your account will become free.
+- Can the plan be extended at any time?
+
+### id-292 — Adobe Commerce (Magento): B2B & B2C Enterprise Solutions | Adobe
+Homepage: https://business.adobe.com/products/magento/magento-commerce.html
+HTTP: 200 | Text chars: 16445
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- Increase your conversion and average order value with AI‑powered discovery, lightning‑fast storefronts, and single-click checkout. Scale easily across markets and channels, while delivering personalized and engaging comm
+- Adobe Commerce seamlessly connects with any back-office system, including enterprise resource planning (ERP), customer relationship management (CRM), product information management (PIM), warehouse management systems (WM
+- Adobe Commerce incorporates cutting-edge AI-powered merchandising tools designed to deliver personalized ecommerce experiences that significantly enhance sales and conversion rates. The platform uses AI-powered semantic 
+- Adobe delivers the highest level of support to equip your teams with the technical expertise and strategic guidance they need to drive business growth. With 24/7 access to expert assistance, teams can quickly troubleshoo
