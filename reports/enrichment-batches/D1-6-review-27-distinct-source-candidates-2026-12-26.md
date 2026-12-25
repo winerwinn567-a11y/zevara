@@ -1,6 +1,6 @@
-# D1.6 review of 27 materially different source URLs — 2026-12-26
+# D1.6 review of 29 non-identical source URL results — 2026-12-26
 
-These are URLs that differ materially from the current profile pricing URL after case/trailing-slash/query normalization. A difference does not prove the new URL is superior. The excerpts below are captured source snippets only; reviewers must inspect the linked official page and reconcile product scope.
+These are 29 URLs whose exact strings differ from the current profile pricing URL. Two normalize to the same URL after case/trailing-slash/query normalization; the other 27 are materially different. A difference does not prove the new URL is superior. The excerpts below are captured source snippets only; reviewers must inspect the linked official page and reconcile product scope.
 
 ## ID 153
 153 — Web Intelligence Pricing & Packages | Similarweb
