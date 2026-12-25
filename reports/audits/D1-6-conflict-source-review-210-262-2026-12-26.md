@@ -2,30 +2,30 @@
 
 ## ID 210 Clari
 Signals:
-
+- No candidate signals recorded.
 Sources:
 - No source content returned.
 
 ## ID 218 Iterable
 Signals:
-
+- No candidate signals recorded.
 Sources:
 - No source content returned.
 
 ## ID 219 Customer.io
 Signals:
-
+- No candidate signals recorded.
 Sources:
 - No source content returned.
 
 ## ID 222 Campaign Monitor
 Signals:
-- free_trial: undefined [unknown]
-- billing_interval: undefined [unknown]
-- billing_interval: undefined [unknown]
-- billing_interval: undefined [unknown]
-- custom_quote: undefined [unknown]
-- custom_quote: undefined [unknown]
+- free_trial: free trial — Resources Resources Blog Customer Testimonials Guides Webinars Training Videos Support Log in Start free trial Log in Plans designed with you in mind. Number of contacts 0 - 500 501 - 2,500 2,501 - 5,000 5,001 - 10,000 10,001 - 15
+- billing_interval: annual — | Campaign Monitor Get unlimited sends this season without paying more: Save 20% on our Essentials annual plan. Get started → Get started → × svg]:!block"> Platform Platform Features overview What's new Integrations Deliverab
+- billing_interval: Monthly — 00 501 - 2,500 2,501 - 5,000 5,001 - 10,000 10,001 - 15,000 15,001 - 25,000 25,001 - 50,000 50,001+ Monthly Annual Enterprise Great for businesses and teams ready to scale. Custom pricing tailored to your volume and goals. Cont
+- billing_interval: Quarterly — brand and multi-team account management Proactive deliverability monitoring and expert optimization Quarterly business reviews with strategic insights Enterprise-grade security (GDPR, SOC2) with custom DPAs and invoice/PO billing
+- custom_quote: Custom pricing — 00 25,001 - 50,000 50,001+ Monthly Annual Enterprise Great for businesses and teams ready to scale. Custom pricing tailored to your volume and goals. Contact Sales Get everything in the Premier plan, plus: Custom annual contract with
+- custom_quote: Contact Sales — se Great for businesses and teams ready to scale. Custom pricing tailored to your volume and goals. Contact Sales Get everything in the Premier plan, plus: Custom annual contract with predictable, consolidated billing Dedicated accou
 Sources:
 - URL: https://www.campaignmonitor.com/pricing/ (chars 9450)
   - # Plans designed with you in mind.
@@ -56,12 +56,20 @@ Sources:
 
 ## ID 224 AWeber
 Signals:
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- free_trial: undefined [unknown]
+- price: $599 — Affordable Pricing for Email Marketing and More | AWeber --> Limited-Time Offer 87% off ends soon! $599 $79 to launch your email marketing. Start for $79 &#10022; Newsletter Assistant Features Pricing Blog Sign in My accoun
+- price: $79 — rdable Pricing for Email Marketing and More | AWeber --> Limited-Time Offer 87% off ends soon! $599 $79 to launch your email marketing. Start for $79 &#10022; Newsletter Assistant Features Pricing Blog Sign in My account Ge
+- price: $ 20.00 /month — s 30 days of unlimited edits to perfect it. You focus on your business while we handle email setup. $ 20.00 /month Billed annually. + $599 $79 setup fee Get Expert Services View Plan Benefits Everything in Plus , and: List details & b
+- price: $ 19.99 /month — am of experts are the perfect tools to help you grow. Start today and see the results for yourself. $ 19.99 /month Billed annually. Start your 14-day trial View Plan Benefits Send 12x subscriber max, monthly Unlimited email lists Unli
+- price: $ 12.49 /month — ages, automate your sales funnel, and sell directly through email. Let's level up your side hustle. $ 12.49 /month Billed annually. Start your 14-day trial View Plan Benefits Send 10x subscriber max, monthly 1 Email list 3 Landing pag
+- free_trial: 14-day trial — lossary 24/7 Email Marketing Master Class Blog &#10022; Newsletter Assistant Try AWeber free with a 14-day trial Get started for free and grow as your business grows. Get up to 4 Months Free Monthly Annually I have 0-500 subscribers
+- usage_limit: 7 Email — d Experts App integrations Customer referral program Customer success stories Marketing Glossary 24/7 Email Marketing Master Class Blog &#10022; Newsletter Assistant Try AWeber free with a 14-day trial Get started for free and
+- usage_limit: 500 subscribers — started for free and grow as your business grows. Get up to 4 Months Free Monthly Annually I have 0-500 subscribers. Done For You Full email marketing setup done in 7 days. Our experts build your email system in 7 days &ndash; emails,
+- usage_limit: 1 Email — /month Billed annually. Start your 14-day trial View Plan Benefits Send 10x subscriber max, monthly 1 Email list 3 Landing pages 3 Email automations 3 Users 1 Custom segment 24/7 Support Advanced message analytics Advanced land
+- usage_limit: 3 Email — your 14-day trial View Plan Benefits Send 10x subscriber max, monthly 1 Email list 3 Landing pages 3 Email automations 3 Users 1 Custom segment 24/7 Support Advanced message analytics Advanced landing page features Sales track
+- usage_limit: 3 Users — iew Plan Benefits Send 10x subscriber max, monthly 1 Email list 3 Landing pages 3 Email automations 3 Users 1 Custom segment 24/7 Support Advanced message analytics Advanced landing page features Sales tracking and low transact
+- billing_interval: Monthly — e with a 14-day trial Get started for free and grow as your business grows. Get up to 4 Months Free Monthly Annually I have 0-500 subscribers. Done For You Full email marketing setup done in 7 days. Our experts build your email
+- billing_interval: Annually — 14-day trial Get started for free and grow as your business grows. Get up to 4 Months Free Monthly Annually I have 0-500 subscribers. Done For You Full email marketing setup done in 7 days. Our experts build your email system i
+- billing_interval: Billed annually — limited edits to perfect it. You focus on your business while we handle email setup. $ 20.00 /month Billed annually. + $599 $79 setup fee Get Expert Services View Plan Benefits Everything in Plus , and: List details & branding setup 1
 Sources:
 - URL: https://www.aweber.com/pricing.htm (chars 7296)
   - # Try AWeber free with a 14-day trial.
@@ -92,12 +100,22 @@ Sources:
 
 ## ID 226 Moosend
 Signals:
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- free_trial: undefined [unknown]
-- usage_limit: undefined [unknown]
+- price: $ 350 — ://identity.moosend.com/register/u0022u003eregister here!u003c/au003e Credits 350,000 Email credits $ 350 500,000 Email credits $ 500 750,000 Email credits $ 750 1,000,000 Email credits $ 1000 Unlimited Subscribers SMTP Serve
+- price: $ 500 — ster/u0022u003eregister here!u003c/au003e Credits 350,000 Email credits $ 350 500,000 Email credits $ 500 750,000 Email credits $ 750 1,000,000 Email credits $ 1000 Unlimited Subscribers SMTP Server Reporting & Analytics Perf
+- price: $ 750 — !u003c/au003e Credits 350,000 Email credits $ 350 500,000 Email credits $ 500 750,000 Email credits $ 750 1,000,000 Email credits $ 1000 Unlimited Subscribers SMTP Server Reporting & Analytics Perfect For Seasonal Senders No
+- price: $ 1000 — Email credits $ 350 500,000 Email credits $ 500 750,000 Email credits $ 750 1,000,000 Email credits $ 1000 Unlimited Subscribers SMTP Server Reporting & Analytics Perfect For Seasonal Senders No Time Limits Live Chat/Email Sup
+- free_trial: free trial — rt Intergrations Directory Blog Resources Discover Moosend for free Try core features with a 30-day free trial, no credit card required. Then choose a plan that scales with your business. Start your free trial Pro Enjoy affordable
+- usage_limit: 250,000 Contact — 5,000 5,001-8,000 8,001-10,000 10,001-25,000 25,001-50,000 50,001-100,000 100,000-250,000 More than 250,000 Contact us for a Moosend+ plan First name Last name Business Email Address Company Name &#8212;Please choose an option&#8212; R
+- usage_limit: 350,000 Email — u003ca href=u0022https://identity.moosend.com/register/u0022u003eregister here!u003c/au003e Credits 350,000 Email credits $ 350 500,000 Email credits $ 500 750,000 Email credits $ 750 1,000,000 Email credits $ 1000 Unlimited Subscrib
+- usage_limit: 500,000 Email — ntity.moosend.com/register/u0022u003eregister here!u003c/au003e Credits 350,000 Email credits $ 350 500,000 Email credits $ 500 750,000 Email credits $ 750 1,000,000 Email credits $ 1000 Unlimited Subscribers SMTP Server Reporting &
+- usage_limit: 750,000 Email — 0022u003eregister here!u003c/au003e Credits 350,000 Email credits $ 350 500,000 Email credits $ 500 750,000 Email credits $ 750 1,000,000 Email credits $ 1000 Unlimited Subscribers SMTP Server Reporting & Analytics Perfect For Season
+- usage_limit: 1,000,000 Email — /au003e Credits 350,000 Email credits $ 350 500,000 Email credits $ 500 750,000 Email credits $ 750 1,000,000 Email credits $ 1000 Unlimited Subscribers SMTP Server Reporting & Analytics Perfect For Seasonal Senders No Time Limits Live
+- billing_interval: Monthly — 00 75,000 100,000 150,000 200,000 250,000 300,000 400,000 500,000 600,000 700,000 800,000 1,000,000 Monthly Pay/month Biannual Save 15% Annual Save 20% Stay flexible —p ay monthly , cancel anytime Save 15% automatically—pay twi
+- billing_interval: /month — 00,000 150,000 200,000 250,000 300,000 400,000 500,000 600,000 700,000 800,000 1,000,000 Monthly Pay/month Biannual Save 15% Annual Save 20% Stay flexible —p ay monthly , cancel anytime Save 15% automatically—pay twice a year
+- billing_interval: Annual — 0,000 300,000 400,000 500,000 600,000 700,000 800,000 1,000,000 Monthly Pay/month Biannual Save 15% Annual Save 20% Stay flexible —p ay monthly , cancel anytime Save 15% automatically—pay twice a year Save 20% automatically—pa
+- billing_interval: Per month — hly , cancel anytime Save 15% automatically—pay twice a year Save 20% automatically—pay once a year Per month Create your free account All Pro features Transactional Emails Dedicated IPs Hosted Files Custom Reports SSO & SAML Aud
+- custom_quote: Contact Sales — Moosend Pricing Product Resources Pricing Contact Sales Login START FREE No credit card required Product Resources Pricing Contact Sales Partner Program Resources Login Blog M
+- custom_quote: Custom Plan — ils Dedicated IPs Hosted Files Custom Reports SSO & SAML Audience Discovery Additional Team Members Custom Plan Get all Moosend Pro features, select the Enterprise add-ons you want, and design a custom plan as unique as your busine
 Sources:
 - URL: https://moosend.com/pricing/ (chars 11805)
   - [Product](https://moosend.com/pricing/)
@@ -128,18 +146,19 @@ Sources:
 
 ## ID 228 RudderStack
 Signals:
-
+- No candidate signals recorded.
 Sources:
 - No source content returned.
 
 ## ID 248 360Learning
 Signals:
-- price: undefined [unknown]
-- free_trial: undefined [unknown]
-- usage_limit: undefined [unknown]
-- billing_interval: undefined [unknown]
-- billing_interval: undefined [unknown]
-- billing_interval: undefined [unknown]
+- price: $8 — omer education. One platform, one plan. 360Learning’s AI-powered LMS includes: Team Up to 100 users $8 / user per month Perfect for small to mid-sized businesses and training audiences. More about the Team plan Try it for
+- free_trial: free trial — ommitment to pricing transparency . There are no hidden setup fees, and you can start with a 30-day free trial to test the platfo
+- usage_limit: 100 users — ng to customer education. One platform, one plan. 360Learning’s AI-powered LMS includes: Team Up to 100 users $8 / user per month Perfect for small to mid-sized businesses and training audiences. More about the Team plan Try it f
+- billing_interval: per month — tion. One platform, one plan. 360Learning’s AI-powered LMS includes: Team Up to 100 users $8 / user per month Perfect for small to mid-sized businesses and training audiences. More about the Team plan Try it for free Try it for f
+- billing_interval: monthly — m plan Try it for free Try it for free Business Custom Flexible user models: combine registered and monthly active users in a single contract to support internal and external learners. Ideal for growing organizations and L&D te
+- billing_interval: billed monthly — s flexible contract options to suit your organization’s needs: Monthly commitment: Our Team plan is billed monthly with no annual commitment , so you can cancel anytime. Annual commitment: For Business and Enterprise plans, we general
+- billing_interval: annual — ions to suit your organization’s needs: Monthly commitment: Our Team plan is billed monthly with no annual commitment , so you can cancel anytime. Annual commitment: For Business and Enterprise plans, we generally offer annual
 Sources:
 - URL: https://360learning.com/pricing/ (chars 20751)
   - # One platform, one plan.
@@ -163,12 +182,14 @@ Sources:
 
 ## ID 253 LearnWorlds
 Signals:
-- free_trial: undefined [unknown]
-- usage_limit: undefined [unknown]
-- usage_limit: undefined [unknown]
-- billing_interval: undefined [unknown]
-- billing_interval: undefined [unknown]
-- billing_interval: undefined [unknown]
+- free_trial: free trial — LearnWorlds Pricing: Choose The Best Plan For Your eLearning Business Start a free trial Toggle Menu Create & grow your online school Watch a demo What's new Product updates Back Features Flexible courses Web
+- usage_limit: 5 email — in AI course builder and quizzes Sell with your own Stripe or PayPal Live 1:1 and group sessions 24/5 email support Next: Pro Trainer - when you pass 1,000 learners or want to drop enrollment fees. Compare full feature list ↓ 1
+- usage_limit: 200 users — Pro Trainer, plus: Full white-label - your brand, no LearnWorlds logos Train client groups of up to 200 users each Automate repetitive tasks with triggers, conditions, delays etc Course reports you can schedule and send 2 hours o
+- billing_interval: monthly — 60˚ Support 360˚ Support Start a free trial Login Make this the year your course goes live. 15% off monthly plans for 12 months, plus 10x AI credits for your first 2 months. 00 Days 00 Hours 00 Min 00 Sec Offer ends January 10
+- billing_interval: Annually — Solo course or coaching business Running a branded academy Enterprise or multi-org training Monthly Annually Save up to 20% STARTER 44 /month, billed annually 5 per course enrollment 49 /month 5 per course enrollment For launchi
+- billing_interval: billed annually — branded academy Enterprise or multi-org training Monthly Annually Save up to 20% STARTER 44 /month, billed annually 5 per course enrollment 49 /month 5 per course enrollment For launching your first paid course. Start for free &bull; 1
+- custom_quote: Custom Pricing — when you need higher limits, or training across many clients. Compare full feature list ↓ CORPORATE Custom Pricing tailored to your business For multi-school operations and high-volume programs. Get custom quote &bull; Custom active l
+- custom_quote: custom quote — Custom Pricing tailored to your business For multi-school operations and high-volume programs. Get custom quote &bull; Custom active learners /month &bull; Custom no. of admins & client groups &bull; Custom AI credits /month See wh
 Sources:
 - URL: https://www.learnworlds.com/pricing/ (chars 22203)
   - ![](https://www.learnworlds.com/app/uploads/2026/12/ny_2027-pricing-banner.png)
@@ -199,6 +220,6 @@ Sources:
 
 ## ID 262 Payoneer
 Signals:
-
+- No candidate signals recorded.
 Sources:
 - No source content returned.
