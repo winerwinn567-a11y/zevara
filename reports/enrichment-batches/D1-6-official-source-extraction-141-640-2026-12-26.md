@@ -7792,3 +7792,355 @@ Chars: 7531
 - - Unlimited localization
 - #### Startup plan
 - Starts at $279 for 2,000 MTUs
+
+
+### id-498 — eSignature Software Pricing - SignWell
+URL: https://www.signwell.com/pricing/
+Chars: 27765
+- # Predictable Pricing With Unlimited Signing Requests
+- ### Free
+- 0 per month, billed yearly;
+- - Limited to 1 sender
+- - API Included
+- - Audit Trail & Tamper-Proof
+- - Not included: Custom Plans (High Volume)
+- - Not included: High Volume API
+- [Sign Up for Free](https://www.signwell.com/sign_up/) [View all features](https://www.signwell.com/pricing/#details-free-plan)
+- 10 per month, billed yearly;
+- - $10/mo per additional sender, billed yearly;
+- - Unlimited Documents
+- [Sign Up for Free](https://www.signwell.com/sign_up/) [View all features](https://www.signwell.com/pricing/#details-light-plan)
+- 30 per month, billed yearly;
+- - $12/mo per additional sender, billed yearly;
+- - Unlimited Templates
+
+### id-499 — Digital Signature Pricing | eSignature Plans | Zoho Sign
+URL: https://www.zoho.com/sign/pricing.html
+Chars: 13690
+- # Simple, straightforward pricing.
+- #### Free 14-day trial available. No credit card required.
+- %Volume discounts available. [Get a quote](https://www.zoho.com/sign/get-quote.html?src=pricing)
+- [Plans to get you started](https://www.zoho.com/sign/pricing.html#general)[Plans tailored to your needs](https://www.zoho.com/sign/pricing.html#api)
+- USD
+- MonthlyYearly
+- FreeUS$0 [Try Now](https://www.zoho.com/sign/signup.html?src=pricing) [Get Started](https://sign.zoho.com/)
+- Show FeaturesHide Features
+- - 5 envelopes per month
+- - Audit trail
+- - Cloud storage import & export
+- STANDARDUS$10/user/month billed annually [Try Now](https://www.zoho.com/sign/signup.html?src=pricing) [Get Started](https://sign.zoho.com/)
+- ### Everything in Free +
+- - 25 envelopes per user per month
+- - Integration with WhatsApp Business
+- - Integration with popular apps
+
+### id-500 — Papersign Pricing | Papersign
+URL: https://papersign.com/pricing/
+Chars: 7075
+- [Go to Paperform](https://paperform.com/) [Pricing](https://papersign.com/pricing/) Solutions [Free PDF Templates](https://papersign.com/pdf-templates/) Resources
+- [Sign in](https://paperform.co/sign) [Get Papersign Free](https://paperform.co/register/papersign)
+- [Go to Paperform](https://paperform.com/) [Pricing](https://papersign.com/pricing/)
+- [Free PDF Templates](https://papersign.com/pdf-templates/)
+- [Sign In](https://paperform.co/sign) [Get Papersign Free](https://paperform.co/register/papersign)
+- # Papersign pricing
+- Start free, or go Pro for unlimited signing.
+- | | Free<br>For individuals and small teams just getting started with Papersign. | Pro<br>$20/user/month<br>Billed as$240/user/year<br>For organizations and businesses looking for multiple users or signed documents. | Enterprise<br>For orga
+- | \*All pricing is in USD, and exclude any sales taxes, including VAT. | [Try It](https://paperform.co/register/papersign?level=1) | [Try It](https://paperform.co/register/papersign?level=2) | [Talk to Sales](https://papersign.com/pricing/#
+- | Signed monthly documents | 3 | Unlimited\* | Unlimited |
+- | API signed documents | | 10 per seat, per month | Unlimited |
+- | Users | Unlimited | Unlimited | Unlimited |
+- | Paperform integration to automate document signing | | | |
+- | Papersign API | | | |
+- | | [Try Free Now](https://paperform.co/register/papersign?level=1) <br>No Credit Card | [Try Free Now](https://paperform.co/register/papersign?level=2) <br>No Credit Card | [Talk to Sales](https://papersign.com/pricing/#chat=I%20want%20to%
+- ## Pricing FAQs
+
+### id-501 — Pricing | AdRoll
+URL: https://www.adroll.com/pricing
+Chars: 14126
+- [Contact Sales](https://www.adroll.com/contact-for-pricing)
+- Get the full AdRoll platform, free ad credits, and guaranteed services; when you commit for a year.
+- _Social Ads is a self-service only feature._
+- ![AdRoll platform interface](https://www.adroll.com/assets/img/pricing/pricing-ui.png?auto=webp)
+- ## Compare Plans
+- Capture attention by prominently displaying an image (along with a headline, text and call-to-action). HTML5 ads stand-out by introducing movement and sound into engaging ads that utilize a combination of animations, videos, imagery and/or 
+- #### Audiences
+- Reach new audiences via category selection and keyword targeting that places ads alongside the content your ideal customers engage with.
+- Third-Party Audience Targeting
+- Broaden reach by target 2,000+ syndicated audiences from the industry’s foremost consumer data providers. Available to US customers only.
+- #### Monthly Recurring Ad Credits!
+- AdRoll ad credits give you dedicated funds to use towards advertising — all included in your package!
+- Set your report frequency to daily, weekly, or monthly and select recipients for your reports or export the data for other purposes at any time.
+- Reporting APIs
+- Eliminate manual work by viewing and analyzing your campaign performance via API-integrated ads, email, and SMS channels. Compare against imported conversions and revenue metrics from your trusted source: ecommerce store, CRM, or Google Ana
+- Insights (UTM & Integrations)
+
+### id-502 — Solutions for advertisers | Criteo
+URL: https://www.criteo.com/business/advertisers/
+Chars: 14150
+- - [Commerce AudiencesFind (and keep) your next best customer with Commerce Audiences built on real shopper data.](https://www.criteo.com/solutions/commerce-audiences/)
+- - [Ad GalleryReal-world examples for a variety of formats, verticals, and regions](https://www.criteo.com/ad-gallery/)
+- Reduce platform fatigue and measurement headaches. Streamline planning, activation, and measurement with the ability to access 200+ retailers and 1300+ premium publishers in one easy-to-use platform.
+- FEATURES
+- ![Smart Audience Targeting](https://www.criteo.com/wp-content/uploads/2025/03/Smart-Audience-Targeting.svg)Smart Audience Targeting
+- Find and engage audiences with the intent and the size to be worth it. We have thousands of quick-launch audiences designed for performance, or you can build your own, to engage relevant customers or the best new prospects at scale.
+- ##### Audience forecasting tool
+- Predict the potential reach of each audience you build.
+- Target audiences interested in a specific brand or category.
+- Launching your first performance campaign with Criteo includes a few steps to import your product catalog (product feed), check that the Criteo OneTag is running on your website, and build your first ad set. For more details, read our [Quic
+- For Criteo, privacy is not an afterthought — it’s our guiding principle. As a French company founded in 2005, Criteo’s privacy protections have consistently adhered to or surpassed what’s been required by law, including the GDPR. We underst
+- ### What is your pricing model?
+- Our solution pricing is IO based, supporting both CPC or CPM pricing.
+- ### What data sources do you use for commerce audiences?
+- Criteo builds audiences from our unique commerce data set, which is built as a result of trillions of customer journeys that result in over $900 billion in annual ecommerce transactions. Criteo makes sure that any data collected is aggregat
+- We have direct integrations with numerous platforms whether it is for creatives, analytics, or data management. You can see the full list [here](https://www.criteo.com/partners/).
+
+### id-503 — TABOOLA TERMS AND CONDITIONS FOR UNITED STATES - Taboola Policies
+URL: https://policies.taboola.com/terms-and-conditions/
+Chars: 43116
+- Select Billing Address:
+- - [Saudi Arabia](https://policies.taboola.com/terms-and-conditions/saudi-arabia/)
+- 1. Advertiser grants Taboola a limited, revocable, non-exclusive, royalty-free right and license to (i) access, index, host, compress (if applicable) and otherwise use the Advertiser Content and the Campaign details (e.g., Advertiser Conten
+- 2. Taboola grants Advertiser b. a limited, non-exclusive, non-assignable, non-transferable, non-sublicensable, royalty-free right during the term to access and use the Analytics Dashboard solely for purposes of managing Advertiser’s Campaig
+- 3. Except as otherwise specifically set forth herein, the grant of the foregoing licenses does not confer on either party any other proprietary rights, titles, and interests relating to patents, copyrights, trademarks, trade dresses, trade 
+- 1. Payment: Before distributing Advertiser’s Content on the Taboola Network, Taboola may require a prepayment of the Campaign Budget a. for any Campaign Month (“Prepayment”) a. from Advertiser before distributing the Advertiser’s Content un
+- 1. For each Campaign, , the parties will agree to one of the following payment, except that only video Advertiser Content will be eligible to be paid on a CPM, vCPM, or CPCV model (each as hereinafter defined): (i) Cost per Click (“CPC”): A
+- 2. Taboola may at any time during the Term, in its sole discretion, grant Advertiser a credit line. If Advertiser is given a credit line, within fourteen (14) days of the conclusion of each Campaign Month Taboola shall send Advertiser an in
+- 2. Invoice Taxes: Taboola may charge any applicable national, state, or local sales or use taxes or value added taxes that Taboola is legally obligated to charge (the “Taxes”). If applicable, Advertiser may provide Taboola with an exemption
+- 3. Video Bandwidth Fees: Impressions of any video Advertiser Content that is 6MB or larger, shall incur a “Video Bandwidth Fee”, at a rate equal to five cents per gigabyte served ($0.00005/MB). For example, if 1000 Impressions of an 8MB vid
+- 4. Data Fees: Advertiser may be given the ability to target its Advertiser Content to certain audiences on the Taboola Network by using Taboola-provided audience data segments based on inferred Visitor interests or demographics (“Data Segme
+- 5. Campaign Information: Advertiser may change the Campaign Details for a particular month, a portion of a month, or on a going-forward basis at any time dashboard in the Analytics Dashboard. Advertiser acknowledges and agrees that Taboola 
+- 1. Each party hereto represents and warrants that it has the full power and authority to enter into this Agreement and to consummate the transaction contemplated herein and that the persons executing this Agreement on each party’s behalf ha
+- 2. Advertiser Representations and Warranties: Advertiser represents and warrants that (i) it has all necessary rights, licenses, and clearances to enter into this Agreement, to grant the rights granted herein, and to use the Advertiser Cont
+- 1. Ownership of Content: As between the parties, Taboola owns all Intellectual Property Rights in the Platform as well as the data that it collects, along with all technology, data, designs and know-how used to deploy it, and Advertiser own
+- 2. Ownership of Data: Each party shall own all right, title and interest in and to all data (including all passively- collected or machine-readable data, such as data based on browser type and device identifiers) that is collected on or thr
+
+### id-504 — What is Outbrain's Pricing & Billing Model? | FAQ | Outbrain Help
+URL: https://www.outbrain.com/help/advertisers/pricing-billing-model/
+Chars: 2791
+- # What is Outbrain’s pricing and billing model?
+- ## Outbrain’s Pricing Model Outbrain runs on a Cost-Per-Click, or CPC, pricing model. You will be charged for the number of clicks each campaign receives based on the CPC you set. For example, if you set the campaign budget to $20 and the C
+- ## Outbrain’s Billing Cycle
+- As your campaign spends, we will charge your account based on the actual spend that was accrued (at round amounts). For example, if your campaign spends $230 within a few minutes, you will be charged for $200 right away. If the charge succe
+- The Invoices tab is where you can view and download your monthly invoices. The Payments tab is where you can view and download receipts of your previous payments from the last 4 months.
+- Please note that Outbrain charges all accounts that pay Credit Card a processing fee around 3% that will be charged on top of the actual media spend. Clients based in Brazil will be charged a processing fee of 4% on top of the actual media 
+- Have any other questions about pricing or billing or need an older invoice? Just [ask us](https://www.outbrain.com/contact/?who=support).
+- - [Pricing and Billing](https://www.outbrain.com/help/advertisers-category/pricing/)
+
+### id-505 — StackAdapt Plans and Packages | Get Started
+URL: https://www.stackadapt.com/plans-and-packages
+Chars: 21097
+- ##### PLANS AND PACKAGES
+- # StackAdapt plans: Flexible options to launch, grow, and scale
+- [Find Out More](https://www.stackadapt.com/plans-and-packages#sta-plg-table-anchor-link)
+- ## Scale your marketing with the right plan
+- Build confidence with guided onboarding, campaign planning support, and expert recommendations to improve performance.
+- Growing organizations expanding into new channels and audiences who want expert guidance and hands-on support to turn early wins into consistent, repeatable performance.
+- Brands and agencies that require a tailored partnership across planning, execution, and measurement with advanced analytics, custom solutions, and cross-channel orchestration.
+- Campaign Planning and Guidance
+- Campaign Planning, Setup Guidance, and Best Practices
+- Campaign Planning, Launch Support, and Strategic Guidance During Planning
+- Measurement Guidance and Analytics Planning
+- Measurement Guidance, Analytics Planning, and Advanced Analytics Consulting
+- CRM Integration
+- Unlimited
+- Limited
+- Beta Feature Testing
+
+### id-507 — Creative automation | AI advertising platform | Smartly
+URL: https://www.smartly.io/intelligence-suite
+Chars: 9176
+- Intelligence Pro brings planning, scaling, performance context, and incrementality closer to the decisions that shape your marketing investment.
+- ![Where should I invest?](https://cdn.prod.website-files.com/6ad772a5f22aca7ce9ac227f/6ad772a5f22aca7ce9ac3a87_Reach%20Planner%20-%20Supplemental%20(1).png)
+- Reach Planner
+- Make every dollar count. Balance budgets across channels, reach the right audiences, and reduce the guesswork before committing spend.
+- ### Plan with more confidence.
+- ![](https://cdn.prod.website-files.com/6ad772a5f22aca7ce9ac227f/6aea1776f94873a0a48cb243_reach-planner-bg.png)
+- ![](https://cdn.prod.website-files.com/6ad772a5f22aca7ce9ac227f/6aea1776dcd41c5ad7abc751_reach-planner-L1.png)
+- ![](https://cdn.prod.website-files.com/6ad772a5f22aca7ce9ac227f/6aea1776b976f9398719b80a_reach-planner-L2.png)
+- [See all Smartly features\
+- See all Smartly features](https://www.smartly.io/all-features)
+- Explore the trends shaping modern marketing—and how stronger intelligence can help turn uncertainty into more confident decisions.
+- [![](https://cdn.prod.website-files.com/6ad772a5f22aca7ce9ac227a/6ad772a5f22aca7ce9ac4282_26-From%20Guesswork%20to%20Confidence_%20How%20Marketers%20Can%20Plan%20Smarter%20Before%20Spend-%20Blog.jpg)\
+- **From Guesswork to Confidence: How Marketers Can Plan Smarter Before Spend**\
+- Read more](https://www.smartly.io/resources/from-guesswork-to-confidence-how-marketers-can-plan-smarter-before-spend)
+- See how Smartly Intelligence can bring stronger planning, performance, and measurement intelligence into the decisions that shape your marketing investment.
+
+### id-507 — AI marketing tool | Dynamic ads | Cross channel advertising
+URL: https://www.smartly.io/all-features
+Chars: 7136
+- All Smartly Features
+- Dive deeper into our AI Advertising platform’s super smart features.
+- [View Features\
+- View Features](https://www.smartly.io/all-features#View-Features)
+- Learn more](https://www.smartly.io/product-features/creative-predictive-potential)
+- ![](https://cdn.prod.website-files.com/6ad772a5f22aca7ce9ac227f/6ae8ae8894538eefdea4a85f_features-hero.png)
+- [AI Studio](https://www.smartly.io/all-features#AI-Studio)
+- [Creative Insights](https://www.smartly.io/all-features#Creative-Insights)
+- [Creative Predictive Potential](https://www.smartly.io/all-features#Creative-Predictive-Potential)
+- [Producer](https://www.smartly.io/all-features#Producer)
+- [Video and Image Templates](https://www.smartly.io/all-features#Video-Templates)
+- [Automated Ads](https://www.smartly.io/all-features#Automated-Ads)
+- [Brand Pulse](https://www.smartly.io/all-features#Brand-Pulse)
+- [Dynamic Creative Optimization](https://www.smartly.io/all-features#Dynamic-Creative-Optimization)
+- [Dynamic Product Ads](https://www.smartly.io/all-features#Dynamic-Product-Ads)
+- [Optimization Triggers](https://www.smartly.io/all-features#Optimization-Triggers)
+
+### id-508 — Madgicx Pricing: Plans by Monthly Ad Spend & Billing Cycle
+URL: https://madgicx.com/pricing
+Chars: 5745
+- # Madgicx Pricing
+- Start free with Madgicx AI. Launch Meta ads, manage budgets and share client reports. [Compare all pricing tiers](https://madgicx.com/pricing#pricing-tiers-heading).
+- What's your monthly ad spend (USD)?
+- Choose your monthly ad spend to see what Madgicx Pro Complete costs with monthly, quarterly or annual billing.
+- $
+- /mo
+- (Billed annually)
+- [Try for free\
+- Try for free](https://app.madgicx.com/auth/signup/)
+- Try 100% free for 7 days. Cancel Anytime
+- Check my planPlan value
+- Pro Complete costs $45 per month with monthly billing
+- for the “Less than $1K” ad spend tier.
+- [Change spend or billing](https://madgicx.com/pricing#ad-spend-input)
+- Contribution per extra order (USD)
+- Value of an hour saved (USD)
+
+### id-510 — Northbeam - Pricing
+URL: https://www.northbeam.io/pricing
+Chars: 8753
+- # **Plans** and **pricing.**
+- Based on your annual marketing spend, choose the option that's best for you.
+- Increase in **New Customer Transactions**
+- For seven-figure brands spending under $200K/month on ads that want Northbeam attribution with hands-on agency support.
+- - Preferred Northbeam pricing built into your agency engagement
+- **Up to $50,000 in ad credits** from our ad platform partners
+- For brands spending less than $1.5M a year on ads, who aspire to scale with laser-accurate ad attribution data.
+- **Up to $100,000 in ad credits** from our ad platform partners
+- For growth marketers spending up to $500K a month on ads. Test and expand into new ad channels with confidence.
+- - **Unlimited users, data exports, and integrations**
+- - **Integration with any ecommerce platform, not just Shopify**
+- **Up to $150,000 in ad credits** from our ad platform partners
+- For sophisticated teams spending more than $500K a month on ads. Scale new ad channels like never before.
+- - **Global, international or geo-specific dashboards** for deeper regional analysis
+- - **Direct integration with any ecommerce platform,** including custom builds
+- **Up to $200,000 in ad credits** from our ad platform partners
+
+### id-512 — Pricing Comparison Tool | TapClicks
+URL: https://www.tapclicks.com/pricing
+Chars: 16901
+- [Start Free](https://www.tapclicks.com/free-trial) [Request Demo](https://www.tapclicks.com/book-now) [Find my TapClicks instance](https://www.tapclicks.com/find-my-instance)
+- TapClicks plans and pricing
+- # TapClicks pricing, built around how your team grows
+- Four plans for agencies, brands and media companies, from AI-powered client reporting to a complete marketing intelligence platform. Every plan is quoted to fit your clients, channels and data, so you pay for the platform you actually use.
+- [Book a Demo for Pricing](https://www.tapclicks.com/book-now) [Start a Free Trial](https://www.tapclicks.com/free-trial)
+- [Compare all features](https://www.tapclicks.com/pricing#tcp-compare)
+- - MCP Access to connect your data to Claude, Gemini and ChatGPT
+- Analytics without limits
+- **Best for:** Teams that need custom blends, unlimited scale and AI that builds dashboards for them.
+- - Unlimited dashboards, users, accounts and connections
+- ### Included in every TapClicks plan
+- No plan starts from zero. Each one comes with your data warehouse, AI reporting and your first 10 clients.
+- ### Start for free. No credit card required.
+- Want to see TapClicks before you talk pricing? Connect your own data sources and build your first AI-written report with a 14-day free trial.
+- [Start a Free Trial](https://www.tapclicks.com/free-trial) [Book a Demo](https://www.tapclicks.com/book-now)
+- ## Add-ons that work with every plan
+
+### id-513 — Whatagraph Pricing – Compare Plans  | Whatagraph
+URL: https://whatagraph.com/pricing
+Chars: 14054
+- # Two plans. One governed foundation.
+- Start with your marketing data in Claude & ChatGPT. Add agents when your team is ready.
+- $43
+- per month, billed annually
+- Whatagraph in Claude & ChatGPT
+- Advanced integrations
+- $459from
+- Premium integrations
+- **Start a 7-day free trial.** Upgrade in-app or talk to us when you're ready.
+- ## Compare the plans
+- | | Data Hub**from $43** per month, billed annually | Intelligence Hub**from $459** per month, billed annually |
+- | | [Start for free](https://live.whatagraph.com/register-mcp) | [Get a demo](https://whatagraph.com/book-a-call) |
+- | **from $43** per month, billed annually<br>[Start for free](https://live.whatagraph.com/register-mcp) |
+- | Feature | Data Hub | Intelligence Hub |
+- | Whatagraph in AI toolsQuery and act on your data from Claude, ChatGPT and other AI tools | Yes | Yes |
+- Integrations
+
+### id-514 — Pick Your Plan - Flexible AgencyAnalytics Pricing for Growing Agencies
+URL: https://agencyanalytics.com/pricing
+Chars: 8305
+- Simple & Transparent Pricing
+- Currency
+- ![USD](https://9kwkhatg7a3q9d2z.public.blob.vercel-storage.com/img/flags/usa.svg)USD
+- Our core plan
+- Save 20% annually
+- $20USD
+- per client, per month
+- Billed annually
+- [Start Free Trial](https://app.agencyanalytics.com/signup?plan=Core&el=plan-card) [Contact Sales](https://agencyanalytics.com/company/contact/sales?el=pricing)
+- **Free 14-day trial.** No credit card required.
+- - Unlimited data sources
+- - Unlimited reports & dashboards
+- - Unlimited staff accounts
+- - 90+ marketing integrations
+- - MCP access (ChatGPT & Claude)
+- [Explore all platform features](https://agencyanalytics.com/pricing#pricing-table)
+
+### id-515 — Pricing - Swydo
+URL: https://www.swydo.com/pricing/
+Chars: 17886
+- MonthlyAnnuallySave 10%
+- $62
+- per month, billed annually
+- You save $83/year
+- for a custom plan.
+- Sources 11–100$4.05 each
+- Sources 101–500$2.70 each
+- Sources 501+$1.80 each
+- ExampleA client with data sources adds **≈ $12/mo**
+- [Try Swydo Pro for Free](https://app.swydo.com/signup?product=pro)
+- **Free 14-day trial.**
+- No credit card required. Cancel anytime.
+- - **Everything in Connect, including MCP & API**
+- - Free report migration from your current tool
+- Questions about pricing? [Talk to our team →](https://www.swydo.com/contact-us/)
+- For working with client data in Claude, ChatGPT, Slack & more.
+
+### id-516 — AI-powered analytics and reporting pricing | Databox
+URL: https://databox.com/pricing
+Chars: 14055
+- - Cloud and database integrations
+- - Custom integrations
+- - BI features
+- - CLI and API access
+- - UsersUp to 10
+- - AI credits/mo1,500
+- $399/mo
+- $4,788 billed annually, or $499 billed monthly. No credit card required.
+- [Start free 14-day trial](https://databox.com/signup)
+- - Data and reporting audit
+- - UsersUnlimited
+- - Data sourcesUnlimited
+- - AI credits/moFlexible
+- $15,000
+- No call required.
+- 1. #### Start a 14-day trial
+
+### id-517 — Geckoboard Pricing — Real-Time Dashboards for Teams
+URL: https://www.geckoboard.com/pricing/
+Chars: 15578
+- # Geckoboard pricing
+- Monthly
+- AnnuallySave 20%
+- From $79
+- /month (billed annually)
+- [Try for free](https://www.geckoboard.com/try-geckoboard/)
+- Data limits apply to the Aircall, Shopify, and Zendesk Support integrations. [Learn more](https://support.geckoboard.com/en/articles/6908232-data-volume-allowances-and-add-ons)
+- Create sharing links to quickly share your dashboards, or add view-only users when you need password protection.
+- Work with your metrics in Claude, ChatGPT, and other AI tools. [Learn more](https://www.geckoboard.com/product/metrics-mcp/)
+- From $319
+- Increased data volume limits for the Aircall, Shopify, and Zendesk Support integrations. [Learn more](https://support.geckoboard.com/en/articles/6908232-data-volume-allowances-and-add-ons)
+- Use templates to roll out the same dashboard across agents, brands, and teams. Only the template counts toward your dashboard limit. [Learn more](https://www.geckoboard.com/updates/239/)
+- pricing tailored to your organization
+- For organizations with additional integration, consulting, procurement, or support needs.
+- Need a bespoke metric or integration? We’ll build it for you. [Get in touch](https://www.geckoboard.com/about/contact-sales/)
+- Manage large numbers of users quickly and securely. [Learn more](https://support.geckoboard.com/en/articles/6055686-single-sign-on-sso-in-geckoboard)
