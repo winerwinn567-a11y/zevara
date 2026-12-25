@@ -2,12 +2,15 @@
 
 ## ID 141 Lemon Squeezy
 Signals:
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- usage_limit: undefined [unknown]
+- price: $0 — eases each year * per transaction * Some payments may be subject to additional fees email marketing $0 / m Monthly or annual charges for email marketing features are based on the total number of subscribers you have and ar
+- price: $0/mo — ou&#x27;re a small startup or an enormous enterprise, get all the features and benefits for exactly $0/mo. All-in-one How much moola will you save with Lemon Squeezy? Sure, other platforms allow you to accept payments online
+- price: $399 — imple and easy-to-understand pricing model. Features Sticky tape solution 01 Pricing $0/m $0/m $0 — $399/m compared to $0 — $399/m with a sticky tape solution Sign up for Lemon Squeezy and take it for a test drive for free —
+- price: $200 — isdictions so that you can sell with confidence. 06 International VAT + sales tax filing Included + $200 — $5000/m compared to + $200 — $5000/m with a sticky tape solution Lemon Squeezy provides more than just tax calculatio
+- price: $5000 — ons so that you can sell with confidence. 06 International VAT + sales tax filing Included + $200 — $5000/m compared to + $200 — $5000/m with a sticky tape solution Lemon Squeezy provides more than just tax calculation and co
+- usage_limit: 500 subscribers — ail marketing features are based on the total number of subscribers you have and are free for up to 500 subscribers. 500 subscribers Annual discount Thank you! Your submission has been received! Oops! Something went wrong while submitt
+- billing_interval: monthly — “No more taxes to worry about” “Finally, an all-in-one solution” ecommerce 5% + 50¢ * There are no monthly charges for ecommerce features, and we only take a small cut of each sale so that you keep the majority of what you ear
+- billing_interval: annual — per transaction * Some payments may be subject to additional fees email marketing $0 / m Monthly or annual charges for email marketing features are based on the total number of subscribers you have and are free for up to 500 s
+- billing_interval: yearly — ions? Whether you’re selling widgets, courses, or software, you can charge on a weekly, monthly, or yearly basis. Moreover, you have complete control over charging one-time or recurring fees within the same product. 03 How and
 Sources:
 - URL: https://www.lemonsqueezy.com/pricing (chars 13210)
   - Simple pricing with no hidden fees.
@@ -38,12 +41,17 @@ Sources:
 
 ## ID 142 Dropbox Sign
 Signals:
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- free_trial: undefined [unknown]
+- price: $15 — . Essentials Essentials Standard Premium Standard Essentials Standard Premium Essentials Individual $15 USD / mo $180 USD billed yearly Starting at $15 USD / mo $10.05 USD / mo $120.60 USD billed yearly $15 USD / mo $15 USD
+- price: $180 — Essentials Standard Premium Standard Essentials Standard Premium Essentials Individual $15 USD / mo $180 USD billed yearly Starting at $15 USD / mo $10.05 USD / mo $120.60 USD billed yearly $15 USD / mo $15 USD / mo $10.05 U
+- price: $10.05 — Standard Premium Essentials Individual $15 USD / mo $180 USD billed yearly Starting at $15 USD / mo $10.05 USD / mo $120.60 USD billed yearly $15 USD / mo $15 USD / mo $10.05 USD / mo Start free trial This is your plan or purc
+- price: $120.60 — Essentials Individual $15 USD / mo $180 USD billed yearly Starting at $15 USD / mo $10.05 USD / mo $120.60 USD billed yearly $15 USD / mo $15 USD / mo $10.05 USD / mo Start free trial This is your plan or purchase now Standard
+- price: $25 — $15 USD / mo $10.05 USD / mo Start free trial This is your plan or purchase now Standard Small team $25 USD / user / mo Starting at $600 USD billed yearly $25 USD / user / mo $17.50 USD / user / mo Starting at $420 USD bill
+- free_trial: Free trial — orld stories with real results Contact sales Sign up Contact Sales Sign in Dropbox Sign Dropbox Fax Free trial Coupon code: Enterprise994 99% off HelloSign Enterprise for 4 months Sign Pricing Unlimited signature requests with no
+- usage_limit: 5 users — y times as you want. Users The number of people that can send out signature requests. For more than 5 users, contact our sales team. Tamper-proof documents Allows you to tamper-proof individual documents within a signature requ
+- billing_interval: Billed monthly — off HelloSign Enterprise for 4 months Sign Pricing Unlimited signature requests with no hidden fees Billed monthly Billed yearly Thank you! Your submission has been received! Oops! Something went wrong while submitting the form. Essen
+- billing_interval: Billed yearly — nterprise for 4 months Sign Pricing Unlimited signature requests with no hidden fees Billed monthly Billed yearly Thank you! Your submission has been received! Oops! Something went wrong while submitting the form. Essentials Essentia
+- custom_quote: Contact sales — n pricing Find the right plan for you Dropbox Sign API pricing Real-world stories with real results Contact sales Sign up Contact Sales Sign in Dropbox Sign Dropbox Fax Free trial Coupon code: Enterprise994 99% off HelloSign Enterpri
+- custom_quote: custom quote — $17.50 USD / user / mo Start free trial This is your plan or purchase now Premium Large team Get a custom quote. ‍ Get a custom quote. Contact sales This is your plan Essentials Individual $15 USD / mo $180 USD billed yearly Starti
 Sources:
 - URL: https://sign.dropbox.com/products/dropbox-sign/pricing (chars 16325)
   - Pricing
@@ -74,9 +82,9 @@ Sources:
 
 ## ID 143 signNow
 Signals:
-- price: undefined [unknown]
-- free_trial: undefined [unknown]
-- custom_quote: undefined [unknown]
+- price: $30 — tically collect payments during the contract signing. Collect signatures 24x faster Reduce costs by $30 per document Save up to 40h per employee / month Our user reviews speak for themselves Kodi-Marie Evans Director of Net
+- free_trial: free trial — ew Developer center API Features Developer community MCP Server API Pricing Create Free Sandbox Get free trial Contact sales Detailed documentation Build, test, and launch your integrations in minutes instead of weeks. Pricing Log
+- custom_quote: Contact sales — r center API Features Developer community MCP Server API Pricing Create Free Sandbox Get free trial Contact sales Detailed documentation Build, test, and launch your integrations in minutes instead of weeks. Pricing Login Contact sal
 Sources:
 - URL: https://www.signnow.com/features/signnow-plans-and-pricing (chars 30037)
   - - [Features](https://www.signnow.com/features)
@@ -107,12 +115,16 @@ Sources:
 
 ## ID 146 Tray.ai
 Signals:
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- usage_limit: undefined [unknown]
+- price: $0 — Tray.io pricing, now Tray.ai: Free ($0), Pro, Team | Tray.ai Skip to content New research: how enterprise IT leaders build, secure, and pay for AI. Read Enter
+- price: $500 — ces Book a demo Tray.ai pricing: free to start, no seats Tray Free is $0 with no time limit. Pro is $500 a month, Team from $2,000 a month, Enterprise is custom. Flexible usage credits, no seats. Watch the video Tray Free Fo
+- price: $2,000 — pricing: free to start, no seats Tray Free is $0 with no time limit. Pro is $500 a month, Team from $2,000 a month, Enterprise is custom. Flexible usage credits, no seats. Watch the video Tray Free For anyone starting out, wit
+- price: $100 — usage credits, no seats. Watch the video Tray Free For anyone starting out, with one workspace. $0 $100 starter credit, once. Paid top-ups available Build integrations, AI-built apps, and agents 1 workspace, 24 hours of his
+- price: $250 — am For several teams, with users managed centrally by IT. Bought through sales. From $2,000 a month $250 of usage included every month Everything in Pro 10 workspaces, 90 days of history Single sign-on, log streaming, and lo
+- usage_limit: 1 workspace — $0 $100 starter credit, once. Paid top-ups available Build integrations, AI-built apps, and agents 1 workspace, 24 hours of history Unlimited builders and end users Community support No time limit, and no credit card to sign up St
+- usage_limit: 3 workspaces — and integrations in production. $500 a month $100 of usage included every month Everything in Free 3 workspaces, 7 days of history App Library Deployment management: restore and deploy access Standard support Get Pro Tray Team For
+- usage_limit: 10 workspaces — IT. Bought through sales. From $2,000 a month $250 of usage included every month Everything in Pro 10 workspaces, 90 days of history Single sign-on, log streaming, and log masking API Management and MCP Gateway Deploy from CI, and 3
+- custom_quote: Contact sales — nd pay for AI. Read Enterprise AI Signals 2026 Products Solutions Customers Pricing Resources Login Contact sales Start for free Products Tray Helix Apps Agents Tray iPaaS Integration Automation Both products Governance MCP Gateway S
+- custom_quote: Talk to sales — streaming, and log masking API Management and MCP Gateway Deploy from CI, and 3 on-premises agents Talk to sales Tray Enterprise For running Tray company-wide, with compliance needs. Custom talk to us Usage included Everything in Te
 Sources:
 - URL: https://tray.ai/pricing/ (chars 25366)
   - # Tray.ai pricing: free to start, no seats
@@ -143,24 +155,35 @@ Sources:
 
 ## ID 147 Pabbly Connect
 Signals:
-
+- No candidate signals recorded.
 Sources:
 - No source content returned.
 
 ## ID 148 IFTTT
 Signals:
-
+- No candidate signals recorded.
 Sources:
 - No source content returned.
 
 ## ID 149 SE Ranking
 Signals:
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- free_trial: undefined [unknown]
+- price: $ 103.20 — migration with an annual subscription Core For teams with focused SEO work and repeatable delivery $ 103.20 $ 129.00 /mo Start free 14-day trial No credit card required 10 projects & 1 manager seat 2k keywords to track daily 25
+- price: $ 129.00 /mo — n with an annual subscription Core For teams with focused SEO work and repeatable delivery $ 103.20 $ 129.00 /mo Start free 14-day trial No credit card required 10 projects & 1 manager seat 2k keywords to track daily 250k pages per
+- price: $ 223.20 — e got options when you need them. Growth For teams scaling SEO delivery, automation & collaboration $ 223.20 $ 279.00 /mo Start free 14-day trial No credit card required 30 projects & 3 manager seats 5k keywords to track daily 2
+- price: $ 279.00 /mo — ions when you need them. Growth For teams scaling SEO delivery, automation & collaboration $ 223.20 $ 279.00 /mo Start free 14-day trial No credit card required 30 projects & 3 manager seats 5k keywords to track daily 2M pages per m
+- price: $16 — t free trial Or get a bigger plan Account Projects 10 30 Manager Seats 1 3 Extra Manager Seats from $16 from $16 Project Insights Report Builder, reports 10 30 Data export, rows 50k 100k Guest link SEO limits Keywords, dail
+- free_trial: free trial — ble Analyze AI visibility strategically Planable Manage your socials as a team Request a demo Start free trial en en English de Deutsch fr Français es Español nl Nederlands it Italiano pt Português ua Українська ru Русский あ 日本語 S
+- free_trial: 14-day trial — ption Core For teams with focused SEO work and repeatable delivery $ 103.20 $ 129.00 /mo Start free 14-day trial No credit card required 10 projects & 1 manager seat 2k keywords to track daily 250k pages per month in audit 25K API c
+- usage_limit: 10 projects — work and repeatable delivery $ 103.20 $ 129.00 /mo Start free 14-day trial No credit card required 10 projects & 1 manager seat 2k keywords to track daily 250k pages per month in audit 25K API credits & MCP access What’s inside: R
+- usage_limit: 30 projects — y, automation & collaboration $ 223.20 $ 279.00 /mo Start free 14-day trial No credit card required 30 projects & 3 manager seats 5k keywords to track daily 2M pages per month in audit 100K API credits & MCP access All Core feature
+- usage_limit: 16 Project — al Or get a bigger plan Account Projects 10 30 Manager Seats 1 3 Extra Manager Seats from $16 from $16 Project Insights Report Builder, reports 10 30 Data export, rows 50k 100k Guest link SEO limits Keywords, daily 2k 5k Extra key
+- usage_limit: 5 Projects — tra articles from $39.20 from $39.20 SE Visible limits for GEO Prompts, daily 25 25 LLMs to track 5 5 Projects 1 1 Users Unlimited Unlimited Locations per project 1 1 MCP integration Audit Pages per account 250k 2mln Max pages per
+- usage_limit: 1 Users — from $39.20 from $39.20 SE Visible limits for GEO Prompts, daily 25 25 LLMs to track 5 5 Projects 1 1 Users Unlimited Unlimited Locations per project 1 1 MCP integration Audit Pages per account 250k 2mln Max pages per project 2
+- billing_interval: Monthly — 日本語 Sign in Request a demo Start free trial SEO data your team can act on. Pick the depth you need. Monthly Annually Save 20% Free migration with an annual subscription Core For teams with focused SEO work and repeatable delive
+- billing_interval: Annually — in Request a demo Start free trial SEO data your team can act on. Pick the depth you need. Monthly Annually Save 20% Free migration with an annual subscription Core For teams with focused SEO work and repeatable delivery $ 103.
+- billing_interval: annual — ata your team can act on. Pick the depth you need. Monthly Annually Save 20% Free migration with an annual subscription Core For teams with focused SEO work and repeatable delivery $ 103.20 $ 129.00 /mo Start free 14-day trial
+- billing_interval: per month — ay trial No credit card required 10 projects & 1 manager seat 2k keywords to track daily 250k pages per month in audit 25K API credits & MCP access What’s inside: Rank tracking across major search engines Unlimited keyword, compe
+- custom_quote: Talk to sales — eams and complex projects Flexible terms Custom limits and pricing Full API & advanced integrations Talk to sales Compare plans Monthly Annually Save 20% Free migration with an annual subscription Core $ 103.20 $ 129.00 /mo Start fre
 Sources:
 - URL: https://seranking.com/subscription.html (chars 10725)
   - Free migration with an annual subscription
@@ -191,10 +214,10 @@ Sources:
 
 ## ID 151 Surfer SEO
 Signals:
-- price: undefined [unknown]
-- free_trial: undefined [unknown]
-- billing_interval: undefined [unknown]
-- billing_interval: undefined [unknown]
+- price: $720 — e Compare all feature section. 💸 Choosing the annual plan gives you a discount of up to 17% (up to $720) compared to the monthly payments. Our subscription plans offer a range of features to meet the unique needs of our use
+- free_trial: free trial — hes. Need something custom? Check out the Enterprise plan , tailored to your needs! FAQs Is there a free trial? A: Yes. New Surfer accounts get a 7-day free trial of the Pro plan — full access to AI Visibility, content audit, keyw
+- billing_interval: annual — directly to our Pricing Page and scrolling down to the Compare all feature section. 💸 Choosing the annual plan gives you a discount of up to 17% (up to $720) compared to the monthly payments. Our subscription plans offer a ra
+- billing_interval: monthly — section. 💸 Choosing the annual plan gives you a discount of up to 17% (up to $720) compared to the monthly payments. Our subscription plans offer a range of features to meet the unique needs of our users. Besides different lim
 Sources:
 - URL: https://docs.surferseo.com/en/articles/7545943-pricing-faq (chars 5549)
   - [All collections](https://docs.surferseo.com/en) [Pricing, Account & Subscription](https://docs.surferseo.com/en/collections/3203190-pricing-account-and-subscription) [Subscription management](https://docs.surferseo.com/en/collections/3352947-subscription-management) [Pricing FAQ](https://docs.surferseo.com/en/articles/7545943-pricing-faq#)
@@ -225,7 +248,7 @@ Sources:
 
 ## ID 155 Lucidchart
 Signals:
-
+- No candidate signals recorded.
 Sources:
 - URL: https://lucid.co/blog/the-ultimate-lucidspark-guide (chars 9001)
   - Lucidspark is the online whiteboard built for collaboration, developed by Lucid Software. A Lucidspark board is comparable to an infinite canvas where you can place stickies, shapes, sketches, and images, gifs, and emojis. You can easily share your board with anyone you want to collaborate with on the visualization you need. These elements make Lucidspark the ultimate whiteboard for brainstorms, strategic planning, and much more.
@@ -256,6 +279,6 @@ Sources:
 
 ## ID 156 Lucidspark
 Signals:
-
+- No candidate signals recorded.
 Sources:
 - No source content returned.
