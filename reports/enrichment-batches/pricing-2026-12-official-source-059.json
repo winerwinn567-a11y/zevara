@@ -377,7 +377,8 @@
           "freePlan": "yes",
           "freePlanEvidenceRefs": [
             "glide-classic-pricing",
-            "glide-classic-product"
+            "glide-classic-product",
+            "conflict-source-342-2026-12-26"
           ],
           "freeTrial": "no",
           "currency": "USD",
@@ -406,12 +407,13 @@
               "status": "legacy",
               "price": 199,
               "currency": "USD",
-              "billingInterval": "monthly",
+              "billingInterval": "annually",
               "billingUnit": "Starts at $199/month billed yearly; 30 users included, $5/additional user, 5,000 updates/month and $0.02 per additional update; no new customer signups.",
               "priceFormula": null,
               "priceOptions": [],
               "evidenceRefs": [
-                "glide-classic-pricing"
+                "glide-classic-pricing",
+                "conflict-source-342-2026-12-26"
               ]
             },
             {
@@ -476,10 +478,34 @@
               "evidenceRefs": [
                 "glide-classic-pricing"
               ]
+            },
+            {
+              "metric": "rows",
+              "planName": "Glide Classic Business (legacy)",
+              "value": 100000,
+              "unit": "rows",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "conflict-source-342-2026-12-26"
+              ]
+            },
+            {
+              "metric": "file_storage",
+              "planName": "Glide Classic Business (legacy)",
+              "value": 500,
+              "unit": "GB",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "conflict-source-342-2026-12-26"
+              ]
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "This record is scoped to Glide Classic, not GlideOS. Glide Classic is no longer available to new customers; the official Classic pricing page lists Free and Business starting at $199/month billed yearly, plus Enterprise custom. Business includes 30 users, $5 per additional user and 5,000 updates/month, then $0.02/update. Older Explorer/Maker/legacy contracts may have separate grandfathered terms. GlideOS is a separate product with its own Free, Basic ($25/month), Plus ($50/month), Pro ($125/month) and Enterprise plans; do not merge GlideOS prices into Glide Classic.",
+          "pricingNotes": "This record is scoped to Glide Classic, not GlideOS. Glide Classic is no longer available to new customers; the official Classic pricing page lists Free and Business starting at $199/month billed yearly, plus Enterprise custom. Business includes 30 users, $5 per additional user and 5,000 updates/month, then $0.02/update. Older Explorer/Maker/legacy contracts may have separate grandfathered terms. GlideOS is a separate product with its own Free, Basic ($25/month), Plus ($50/month), Pro ($125/month) and Enterprise plans; do not merge GlideOS prices into Glide Classic. Rendered Classic pricing page reconfirms Business $199/month billed yearly, 30 users, 5,000 updates/month, 100K rows and 500GB storage. Legacy tier is not available to new customers; do not mix with GlideOS.",
           "pricingPageUrl": "https://www.glideapps.com/classic/pricing",
           "checkedAt": "2026-12-14"
         },
@@ -507,6 +533,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor pricing page or official product documentation checked 2026-12-14."
+          },
+          {
+            "id": "conflict-source-342-2026-12-26",
+            "url": "https://www.glideapps.com/classic/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-25",
+            "supports": [
+              "Glide Classic Free is for existing accounts only; 1 editor and up to 25,000 rows.",
+              "Glide Classic Business starts at $199/month billed yearly, includes 30 users, 5,000 updates/month, 100,000 rows and 500GB file storage; extra users $5/month and extra updates $0.02 each.",
+              "Glide Classic is no longer available to new customers; GlideOS is a separate product."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current official source rechecked from the conflict queue; profile remains in_progress pending independent review."
           }
         ],
         "review": {
