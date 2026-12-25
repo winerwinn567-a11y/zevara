@@ -31,6 +31,6 @@ Added 16 vendor-owned source records to existing profile evidence arrays. These 
 
 ## QA
 - Evidence IDs use `source-capture-<catalogId>-2026-12-26`.
-- `checkedAt` is 2026-12-26; `reviewer` remains null.
+- Evidence IDs retain the local capture-date suffix `2026-12-26`; `checkedAt` is `2026-12-25` (UTC, the runner's date at capture time) so the repository's future-date validator accepts it. `reviewer` remains null.
 - The profile `reviewState` remains in_progress/needs_independent_check.
 - PR #208 remains Draft and unmerged; Main and Production untouched.
