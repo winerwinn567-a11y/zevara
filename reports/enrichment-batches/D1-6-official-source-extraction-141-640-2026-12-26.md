@@ -9555,3 +9555,477 @@ HTTP: 200 | Text chars: 24483
 - 5.95 seconds · no audio · input video
 - $0.90 · 8 seconds · no audio
 - $0.049/ second
+
+
+### id-393 — GitHub plans and pricing · GitHub
+URL: https://github.com/pricing
+HTTP: 200 | Text chars: 18326
+- Plans & Pricing
+- We get it, there's a lot you can do with GitHub. That's why we've packed all of it into a single risk-free trial that includes GitHub Enterprise, Copilot, and Advanced Security.
+- [Start free for 30 days](https://github.com/organizations/enterprise_plan) [Compare plans](https://github.com/pricing#compare-plans)
+- ## Free
+- $0USD
+- [Create a free organization](https://github.com/account/organizations/new?plan=free&ref_cta=Join%2520for%2520free&ref_loc=cards&ref_page=%2Fpricing&source=pricing-card-free)
+- - Unlimited public/private repositories
+- - 2,000 CI/CD minutes/month
+- - 500MB of Packages storage
+- #### Featured add-ons
+- - **GitHub Codespaces Access**: With [GitHub Codespaces](https://github.com/features/codespaces), get an instant dev environment in the cloud, so you can code anywhere on any device.
+- $4USDper user / month
+- [Continue with Team](https://github.com/account/organizations/new?plan=business&pricing_exp=true&ref_cta=Continue%2520with%2520Team&ref_loc=cards&ref_page=%2Fpricing&setup_organization=true&source=pricing-card-team&plan_duration=month)
+- ### Everything from Free, plus:
+- - 3,000 CI/CD minutes/month
+- - 2GB of Packages storage
+- $21USDper user / month
+- [Start a free trial](https://github.com/organizations/enterprise_plan?ref_cta=Start%2520a%2520free%2520trial&ref_loc=card&ref_page=pricing) [Contact Sales](https://github.com/enterprise/contact?ref_page=/pricing&ref_cta=Contact%20Sales&ref_loc=cards)
+- - Enterprise Managed Users
+- - Audit Log API
+- - SOC1, SOC2, type 2 reports annually
+- - Advanced auditing
+- - 50,000 CI/CD minutes/month
+- - 50GB of Packages storage
+- - **Premium support**: With Premium, get a 30-minute SLA on Urgent tickets and 24/7 web and phone support via callback request. With Premium Plus, get everything in Premium, assigned Customer Reliability Engineer and more. [Learn more about Premium Support](https://github.com/pre
+- ### [GitHub Copilot](https://github.com/features/copilot/plans)
+- Get started for free with up to 2,000 completions per month.
+- Compare plans
+- ### [GitHub Advanced Security](https://github.com/security/plans)
+- See pricing
+- ### [GitHub Codespaces](https://github.com/features/codespaces)
+- Starting at $0.18 per hour of compute and $0.07 per GB of storage.
+- ### [GitHub sandbox](https://docs.github.com/billing/concepts/product-billing/cloud-and-local-sandboxes)
+- See pricing details
+- ### [Git Large File Storage](https://docs.github.com/repositories/working-with-files/managing-large-files/about-git-large-file-storage)
+- $5 per month for 50 GB bandwidth and 50 GB of storage.
+- ### [GitHub Code Quality](https://github.com/features/code-quality)
+- ### [GitHub Code Security](https://github.com/security/plans)
+- ### [GitHub Secret Protection](https://github.com/security/plans)
+- [Get started for free](https://github.com/join?plan=free&ref_cta=Join%2520for%2520free&ref_loc=cards&ref_page=%2Fpricing&source=pricing-card-free) [See plans & pricing](https://github.com/pricing)
+- | ## Compare plans | ### Free<br>$0 USD<br>[Join for free](https://github.com/join?ref_cta=Join%2520for%2520free&ref_loc=pricing%2520comparison&ref_page=%2Fpricing&source=pricing-comparison-free) | ### Team<br>$4 USD per user/month<br>[Continue with Team](https://github.com/join?
+- | Host open source projects in public GitHub repositories, accessible via web or command line. Public repositories are accessible to anyone at GitHub.com. | Unlimited<br>Unlimited | Unlimited<br>Unlimited | Unlimited<br>Unlimited |
+- | Host code in private GitHub repositories, accessible via appliance, web, and command line. Private repositories are only accessible to you and people you share them with. | Unlimited<br>Unlimited | Unlimited<br>Unlimited | Unlimited<br>Unlimited |
+- | Spin up fully configured dev environments in the cloud with the power of your favorite editor. A "core hour" denotes compute usage. On a 2-core machine, you would get 60 hours free. On a 4-core machine, you would get 30 hours free, etc. Free hours are assigned to personal accou
+- | Use execution minutes with GitHub Actions to automate your software development workflows. Write tasks and combine them to build, test, and deploy any code project on GitHub. Minutes are free for public repositories.<br>[Learn more about billing](https://docs.github.com/billing
+
+### id-393 — GitHub Copilot · Plans & pricing for every developer & team · GitHub · GitHub
+URL: https://github.com/features/copilot/plans
+HTTP: 200 | Text chars: 49840
+- ## Pricing plans
+- ### Free
+- $0USD
+- - 2,000 completions per month
+- No credit card required. Verified students have access to the GitHub Copilot Student plan. [Learn more](https://github.com/education/students?locale=en-US)
+- $10USDper user / month
+- [Get started](https://github.com/github-copilot/pro?cft=copilot_li.copilot_plans.cfi&locale=en-US)
+- #### Everything in Free and:
+- - Access to Copilot in the cloud and code review[1](https://github.com/features/copilot/plans#footnote-1)
+- - **Unlimited** code completion and next edit suggestions[2](https://github.com/features/copilot/plans#footnote-2)
+- - Access to 3rd party agents (Claude Code and Codex)
+- - $15 monthly total credits for Pro[3](https://github.com/features/copilot/plans#footnote-3)
+- $39USDper user / month
+- [Get started](https://github.com/github-copilot/pro-plus?cft=copilot_li.copilot_plans.cfi&locale=en-US)
+- - Audit logs
+- - 4x+ included usage than Pro
+- - $70 monthly total credits for Pro+[3](https://github.com/features/copilot/plans#footnote-3)
+- $100USDper user / month
+- [Get started](https://github.com/github-copilot/max?cft=copilot_li.copilot_plans.cfi&locale=en-US)
+- - Priority access to new models and features
+- - 2.9x+ included usage than Pro+
+- - $200 monthly total credits for Max[3](https://github.com/features/copilot/plans#footnote-3)
+- Compare features
+- Pricing plans
+- Free
+- $0
+- $10 per month
+- $39 per month
+- $100 per month
+- GitHub AI Credits
+- Total GitHub AI Credits
+- Credits used when interacting with Copilot features. Agent mode, code review, Copilot in the cloud, Copilot CLI, and Copilot app consume GitHub AI Credits. Free plan supports CLI and agent mode. [Learn more](https://docs.github.com/copilot/concepts/billing/usage-based-billing-for
+- Freeplan
+- Limited chat and agent usage
+- Proplan
+- $15 per month
+- Pro+plan
+- $70 per month
+- Maxplan
+- $200 per month
+- Base credits
+- Variable additional usage on top of your base. Flex allotments may change over time.
+- $5 per month
+- $31 per month
+- Pooled usage
+
+### id-407 — Plans & Pricing: Enterprise & Team Plans for Developers   | Sonar
+URL: https://www.sonarsource.com/plans-and-pricing/
+HTTP: 200 | Text chars: 13074
+- Plans and pricing
+- # Find the plan that fits your team
+- Code quality, security, and AI code review on one platform. Start in minutes with a 14-day trial, no credit card. Free tier never expires.
+- $34
+- monthly
+- - SonarQube Team plan
+- - SonarQube Advanced Security (included in trial)
+- [Start free SonarQube trial](https://www.sonarsource.com/products/sonarqube/cloud/signup/)
+- Reviews every pull request in full context, writes the fix, and iterates until CI passes. Unlimited public and private repos.
+- $20
+- /user/mo, billed annually
+- - Gitar AI Code Review, Core Plan
+- [Start free Gitar trial](https://app.gitar.ai/sign-up)
+- - **Gitar AI Code Review** Outcome-based pricing per PR, not per seat, with unlimited iterations
+- [Contact sales](https://www.sonarsource.com/products/sonarqube/contact-sales/)
+- Free forever
+- Public, OSI-licensed repos get SonarQube for OSS and Gitar AI Code Review for OSS, with the same features as the paid Pro plan.
+- SonarQube Team Plan, free for your private projects up to 50k LOC. No card, no expiry.
+- [Start for free](https://www.sonarsource.com/products/sonarqube/cloud/signup-free/)
+- Claude Code, Cursor, Copilot, Windsurf, Gemini CLI. Same verification engine, wherever code gets written.
+- Open source and free. Bring analysis into any MCP-capable agent.
+- Free extension. On-the-fly analysis and guidance as you type.
+- ## Frequently asked questions [Frequently asked questions](https://www.sonarsource.com/plans-and-pricing/\#frequently-asked-questions "Frequently asked questions")
+- ### How does pricing work for private projects?
+- Subscribing to a paid plan on SonarQube allows you to create a private organization containing private projects.
+- There are two paid plans available: Team and Enterprise. You pay upfront for a maximum number of private lines of code to be analyzed in your organization.
+- SonarQube plan pricing starts at $34 monthly for analysis of up to 100k LOC. Other LOC increments are available.
+- We also offer a free tier that allows you to explore SonarQube using your private projects up to a maximum of 50k LoC.
+- ### Do you offer pricing for a self-hosted solution?
+- It's available in three editions — **Developer**, **Enterprise**, and **Data Center** — each priced per instance, per year, based on your lines of code (LOC).
+- [View SonarQube Server plans and pricing →](https://www.sonarsource.com/plans-and-pricing/sonarqube/)
+- For the Team plan, payment is completed online via credit card and will happen automatically every month. For all billing questions, use the [Contact Us](https://www.sonarsource.com/products/sonarcloud/contact/) form.
+- ### How are Lines of Code (LOCs) counted towards billing?
+- The count is not related to how frequently the source code is analyzed. If your private project has 6K LOCs and you analyze it 100 times in the month, this will be counted as 6K for the billing.
+- If you are getting close to the threshold, you will be notified to either upgrade your plan or reduce the number of LOCs in your projects.
+- Please note - in the future, we plan to introduce compute analysis measurements to enable admin monitoring of the volume of analyses made.
+- With SonarQube Team plan you will be invoiced once a month, the day of the month after your trial ends. For example if you start your free trial on January 1st, it will last until January 14th and you will be first billed on January 15th for your upcoming month, e.g. January 15th
+- SonarQube currently supports the following languages and frameworks in the Team plan: Ansible, Azure Resource Manager, Azure Pipelines, C, C#, C++, CloudFormation, CSS, Dart, Docker, Flex, GitHub Actions, Go, Groovy, HTML, Jupyter Notebooks, Java, JavaScript, JSON, Kotlin, Kubern
+- The SonarQube **Enterprise** plan includes [commercial support](https://www.sonarsource.com/support/) (starting at 5M LOC).
+- For the **Team** plan commercial support is available to purchase (contact sales).
+- For the **Free** plan (as well as **Enterprise** and **Team** plans) the [Sonar Community](https://community.sonarsource.com/) is a channel for you to ask questions and receive help from our community members.
+- ### Can I try a private project on SonarQube for free?
+- Yes. The free tier enables you to explore SonarQube with your private project up to a maximum size of 50k LoC. Sign up [here](https://www.sonarsource.com/products/sonarcloud/signup-free/)
+- Of course! There's no commitment. You can delete your paid organization whenever you wish. Or simply downgrade to the free tier if you wish to keep on analyzing some public projects.
+- ### Can I try the enterprise features?
+
+### id-416 — GitBook pricing & plans | GitBook
+URL: https://www.gitbook.com/pricing
+HTTP: 200 | Text chars: 42882
+- [Pricing](https://www.gitbook.com/pricing)
+- [Start for free](https://app.gitbook.com/join)
+- Plans
+- # Pricing
+- Create and publish product docs that work for users and AI.
+- Start for free, upgrade anytime.
+- GitBook has a Free plan for individuals. Premium starts at $125 per site/month and Ultimate at $250 per site/month when billed annually, with additional team members at $12 per user/month. Enterprise pricing is customized. With monthly billing, Premium is $150 per site/month and 
+- Annual
+- 2 months free!
+- ##### Free
+- #### $0
+- /mo
+- Custom domain
+- Block-based visual editor & custom blocks
+- Auto-generated & interactive API documentation
+- Advanced customization
+- #### $
+- **$12**
+- per user/mo
+- Includes $50 of AI credits
+- 5,000 credits
+- 14-day free trial
+- All **Free** features plus:
+- Includes $100 of AI credits
+- 10,000 credits
+- All **Premium** site features plus:
+- Set up custom authentication for your published content
+- #### Custom
+- Reach out for Enterprise pricing
+- All **Ultimate** features plus:
+- Custom integrations
+- Custom contract & invoicing
+- Unlimited adaptive content
+- Gantner](https://www.gitbook.com/customers/gantner)
+- ![FreedomPay logo](https://framerusercontent.com/images/f8K71EtSBHhyYkvSkasJxCBXReE.svg?width=273&height=55)
+- #### “On aesthetics, capability, usability, pricing, and AI features, GitBook was the clear winner. The team was collaborative and able to support all of our needs.”
+- FreedomPay
+- [Read the story](https://www.gitbook.com/customers/freedompay)
+- customers
+- [![](https://framerusercontent.com/images/TYhjODGFyZDZAWchSGe8L0R2Z8.svg?width=142&height=32)](https://docs.abtasty.com/)[![](https://framerusercontent.com/images/d4lWzHqpj6AOhVXLoJ4fM5BPxpI.svg?width=172&height=24)](https://bluebricks.co/docs)[![](https://framerusercontent.com/i
+- Want custom pricing, or need help selecting the right plan? [Contact our sales team](https://www.gitbook.com/demo).
+- Your total combines a per-site plan (Premium at $125 per month or Ultimate at $250 per month, when billed annually) with per-user pricing at $12 per user, per month. With monthly billing, Premium is $150 per month, Ultimate is $300 per month, and users are $15 per user, per month
+- Pricing calculator
+- Annual2 months free!
+- Select a site plan
+
+### id-474 — Estuary Pricing | Predictable Pricing & Free Tier
+URL: https://estuary.dev/pricing/
+HTTP: 200 | Text chars: 14855
+- # Move all the data you need, with predictable pricing
+- Pay for the data you move and the connectors you run. Start free, scale month to month, or save with an annual plan.
+- Monthly data volume
+- $250/ month
+- Free
+- Up to 10GB/month and 2 connectors at no cost. No credit card.
+- The full platform, free
+- [Start free](https://dashboard.estuary.dev/register/)
+- $0.50/GB + $100/mo per connector instance ($50 after your sixth)
+- Everything in Developer, no limits
+- Pay monthly, stop anytime
+- Starts with a 30-day free trial when you go past the Developer level.
+- Custom
+- Annual contract with discounts
+- Dedicated support, custom SLAs, migration help
+- Are you an AI agent? [See pricing in Markdown](https://estuary.dev/pricing.md)
+- [Compare all features](https://estuary.dev/pricing/#compare-plans)
+- ## Compare plans
+- | Feature | Developer | Cloud | Enterprise |
+- | [Kafka-compatible API (Dekaf)](https://docs.estuary.dev/reference/Connectors/dekaf/) | Included | Included | Included |
+- | Concurrent connector instances | 2 | Unlimited | Unlimited |
+- | Custom connector development | Not included | On request | Included |
+- | [dbt Cloud job triggers](https://docs.estuary.dev/guides/dbt-integration/) | Included | Included | Included |
+- | Multi-table transactions | Included | Included | Included |
+- | [OpenMetrics API for Prometheus, Datadog and Grafana](https://docs.estuary.dev/reference/openmetrics-api/) | Included | Included | Included |
+- | [Dedicated compute, isolated from other customers](https://docs.estuary.dev/private-byoc/private-deployments/) | Not included | Not included | Included(private and BYOC) |
+- | [MCP server for Estuary docs](https://docs.estuary.dev/features/mcp-integration/) | Included | Included | Included |
+- | [Agent skills for Claude Code, Cursor, Codex, and more](https://docs.estuary.dev/guides/agent-skills/) | Included | Included | Included |
+- | [Encryption in transit and at rest](https://docs.estuary.dev/security/security-features/) | Included | Included | Included |
+- | [Role-based access control (RBAC)](https://docs.estuary.dev/security/security-features/) | Included | Included | Included |
+- | [Field redaction and hashing](https://docs.estuary.dev/features/redaction/) | Included | Included | Included |
+- | [Store data in your own S3, GCS or Azure bucket](https://docs.estuary.dev/concepts/storage-mappings/) | Included | Included | Included |
+- | [IAM authentication for connectors](https://docs.estuary.dev/security/security-features/) | Included | Included | Included |
+- ### Support & billing
+- | Dedicated support with custom SLAs | Not included | Not included | Included |
+- | [Billing](https://docs.estuary.dev/getting-started/pricing/) | Free | Monthly, pay as you go | Annual contract with volume discounts |
+- ## Customers typically save 40–60%. Some save more.
+- Lower spend on data pipelines after leaving per-row pricing, with faster data at no extra cost.](https://estuary.dev/success-stories/envoy/)
+- Reduction in data integration costs on a private deployment built for maximum security.](https://estuary.dev/success-stories/xometry/)
+- [Start free](https://dashboard.estuary.dev/register)
+- [Estimate your cost](https://estuary.dev/pricing/#pricing-calculator)
+- ## Pricing FAQ
+- Estuary is free for up to 10 GB of data a month and 2 connector instances, with no credit card required. Beyond that, the Cloud plan costs $0.50 per GB of data plus $100 per connector instance per month, dropping to $50 for each instance after your sixth, and your first 30 days a
+- Your monthly bill adds up data volume and connector instances:
+- On the Cloud plan, data costs $0.50 per GB, and connector instances cost $100 per month each for your first six and $50 per month for each one after that. For example, moving 100GB a month from Postgres to Snowflake counts as 200GB of data ($100) and 2 connector instances ($200),
+
+### id-483 — Features and Pricing | Paperform
+URL: https://paperform.com/pricing/
+HTTP: 200 | Text chars: 51491
+- # Paperform Features and Pricing
+- All pricing is in USD, and excludes sales taxes.\*Unlimited usage is subject to our [fair use policy](https://paperform.com/pricing/#faq-what-does-unlimited-mean).
+- Free
+- $0/month
+- Free forever
+- For individuals and small teams, free permanently.
+- [Start free](https://paperform.co/register?level=1)
+- - Create as many Paperforms as you need across all our plans.
+- - The number of questions, widgets and content blocks you can put on a single form. Paperform sets no per-form field limit on any plan.
+- - The number of times your forms can be viewed. Paperform sets no view limit on any plan, including Free.
+- - Seats are unlimited on every Paperform plan, and a seat covers all three products: forms, signatures and workflows. One person counts once however many of them they use.
+- - Multi-step automations you can build and run with Stepper. Unlimited on every plan.
+- - The number of submissions you can receive. On a paid annual plan this is a yearly allowance counted from the first day of your billing year. The Free plan always has a monthly allowance.
+- - Connect your Paperforms to your favorite apps and software, with 500+ direct integrations (including Stepper) plus Zapier and Make.
+- - Separate spaces for different brands, clients or departments, each with their own forms, branding and access, administered from one account. Free and Pro run on a single shared workspace.
+- - How access is granted across your team. On Free and Pro every member can reach every product, with no roles to set up or manage. Business adds an admin/user hierarchy plus per-member, per-product access toggles, and Enterprise adds custom roles on top.
+- - Steps are the individual actions in a workflow: triggers, conditions, and tasks. Free includes 200 steps a month; every paid plan is unlimited.
+- - Documents you can get signed each month with Papersign, included on every plan. This isn't the Signature field in forms; that's a form field, and it's unlimited on every plan.
+- - Your monthly credit limit for running automations, which renews each month. Free includes 5,000 credits a month, Pro 20,000, and Business 100,000; Enterprise is set to your requirements. Add-ons raise the limit at $10/month per additional 10,000 on Pro and $25/month per additio
+- - Get an answer or a solution from our industry-leading Customer Success team via live chat.
+- - Free forms carry a Paperform badge that cannot be turned off. Every paid plan removes it, so your forms carry only your own branding.
+- - Style your forms to match your brand with colors, fonts, imagery and layout, on every plan.
+- $49/month
+- Billed annually
+- [Start free](https://paperform.co/register?level=2)
+- No credit card required
+- Everything in Free, plus
+- - Set up a custom domain for your Paperforms. Pro adds one for $20/month, Business includes one with extra domains at $20/month each, and Enterprise is unlimited.
+- - \+ $10/month/additional 10K Your monthly credit limit for running automations, which renews each month. Free includes 5,000 credits a month, Pro 20,000, and Business 100,000; Enterprise is set to your requirements. Add-ons raise the limit at $10/month per additional 10,000 on P
+- - Add custom HTML and CSS for fine control over the styling of your forms, success pages, custom PDFs and email responses.
+- $124/month
+- For operators after scale, powerful integrations, and priority support.
+- [Start free](https://paperform.co/register?level=3)
+- - \+ $20/month/additional domain Set up a custom domain for your Paperforms. Pro adds one for $20/month, Business includes one with extra domains at $20/month each, and Enterprise is unlimited.
+- - \+ $25/month/additional 30K Your monthly credit limit for running automations, which renews each month. Free includes 5,000 credits a month, Pro 20,000, and Business 100,000; Enterprise is set to your requirements. Add-ons raise the limit at $10/month per additional 10,000 on P
+- Custom pricing
+- - Get a dedicated Customer Success Manager to help you succeed.
+- - Assign roles and manage users to more easily control access across your team.
+- | Free<br>For individuals and small teams, free permanently. | Pro<br>$49/month<br>Billed annually<br>For teams that need powerful, on-brand forms and documents. | Business<br>$124/month<br>Billed annually<br>For operators after scale, powerful integrations, and priority support.
+- | | [Start free](https://paperform.co/register?level=2) | [Start free](https://paperform.co/register?level=3) | [Talk to Sales](https://talk-to-sales.paperform.co/) |
+- | - Unlimited Forms\*Create as many Paperforms as you need across all our plans.<br>- Unlimited Fields per formThe number of questions, widgets and content blocks you can put on a single form. Paperform sets no per-form field limit on any plan.<br>- Unlimited Form viewsThe number
+- | All pricing is in USD, and excludes sales taxes.\*Unlimited usage is subject to our [fair use policy](https://paperform.com/pricing/#faq-what-does-unlimited-mean). |
+- Paperform plan comparison
+- ## Paperform Feature Comparison
+- | | Free | Pro | Business | Enterprise |
+
+### id-497 — Userflow Pricing | Flexible Plans for Product Adoption
+URL: https://www.userflow.com/pricing
+HTTP: 200 | Text chars: 13250
+- Launch your first in-app experience today, with unlimited experiences and team members on every plan.
+- Pricing that grows with your product
+- Plans start with 1,000 MAUs and scale from there.
+- MAUs are unique users who sign in within a rolling 30-day window.
+- ## 01234567890123456789KMonthly Active Users
+- $
+- /month
+- $2,880 total billed annually · save $720/yr
+- [Start free trial\
+- Start free trial](https://app.userflow.com/app/create-account?pricing_cta=essentials&product=essentials_20261012)
+- Unlimited team members
+- Unlimited Experiences (Flows, Tours, Checklists, Tooltips, Announcements, etc.)
+- Userflow MCP (Claude, ChatGPT & others)
+- Zapier & Slack integrations
+- $4,800 total billed annually · save $1,200/yr
+- Start free trial](https://app.userflow.com/app/create-account?pricing_cta=studio&product=studio_20261012)
+- In-app agents that answer, guide & action for your users (500 AI credits/mo)
+- All integrations, including HubSpot & Salesforce
+- Custom CSS for fully branded experiences
+- Custom event trackers
+- Dedicated Customer Success Manager
+- Custom
+- Billed annually
+- Custom MAUs
+- Custom MAUs & AI credits
+- Custom number of products & environments
+- Security review & custom contract
+- [See full feature comparison\
+- See full feature comparison](https://www.userflow.com/pricing#pricing-table)
+- #### Need some help deciding on a plan or want to see Userflow in action?
+- customer-obsessed teams
+- Billed annually / Custom MAUs
+- Usage & Team
+- Unlimited seats on all plans. Add MAUs, environments, and products as you grow.
+- MAUs (Monthly Active Users)
+- Adoption Agent AI Credits per month
+- Seats/Team Members
+- ($100 each additional)
+- ($250 each additional)
+- All your core in-app experiences—unlimited on every plan
+- Custom user attributes
+- An always-on Agent that can guide users to value—or complete tasks for them.
+- AI credits per month
+- Integrations
+- REST API
+
+### id-553 — ERPNext Pricing: Free Open-Source ERP, Hosting by Site Size
+URL: https://frappe.io/erpnext/pricing
+HTTP: 200 | Text chars: 11483
+- Pricing
+- [Documentation](https://frappe.io/redirect?redirect_to=https%3A%2F%2Fdocs.frappe.io%2Flearning%2Fintroduction) [Blogs](https://frappelms.com/blog) [Start free trial](https://frappe.io/redirect?redirect_to=https%3A%2F%2Ffrappecloud.com%2Ferpnext%2Fsignup%3Futm_source%3Dewebnav)
+- Your cost will include two components - **Hosting** and **Implementation**. ERPNext is free and open-source, but needs to be hosted on cloud. Cloud providers charge a Hosting fee. Once hosting is decided, you can either start with the default setup or hire a Frappe partner for im
+- Every plan is your own VM, with ERPNext run for you: Pilot, backups, monitoring, and support directly from Frappe.
+- $50/mo
+- You can change size any time. [Start free trial](https://frappe.io/redirect?redirect_to=https%3A%2F%2Ffrappecloud.com%2Ferpnext%2Fsignup%3Futm_source%3Dgoogle%26utm_medium%3Dorganic)
+- (opens in a new tab)](https://frappe.io/cloud/new/pricing?utm_source=erpnext-pricing&utm_medium=website&utm_campaign=fc2-launch)
+- $10
+- onwards /mo
+- Scripting & custom apps
+- [Explore Site Pricing](https://frappe.io/cloud/sites)
+- $20
+- Limited uptime guarantees
+- $125
+- Advanced features like server snapshots, autoscaling, etc.
+- [Explore Server Pricing](https://frappe.io/cloud/servers)[View all plans](https://frappe.io/cloud/pricing)
+- | Feature | Frappe Cloud<br>Classic | New Frappe<br>Cloud |
+- | In-app actions for non-developer users | | |
+- | Frappe Support | Limited to 5 sites<br>per server | No limitation<br>per server |
+- | Pricing | Comparable pricing across both platforms. |
+- Need Enterprise plans?
+- [Contact us](https://frappe.io/contact-us) [View all plans](https://frappe.io/contact-us) [See enterprise plans](https://frappe.io/enterprise)
+- Your choice of implementation model depends on cost and customisation preferences. You can pick any one of the following options.
+- If you are just starting out, try ERPNext on your own. Refer to the ERPNext documentation if you want to learn more or troubleshoot. Ideal for freelancers and DIY-enthusiasts.
+- Our global network of 200+ partners helps businesses implement our products smoothly. Our partners are trained and certified to ensure that customers get the best Frappe experience. If your business requires help with **setup, support, customisations, or integrations**, we recomm
+- Nothing. ERPNext has no per-user fees. On Frappe Cloud you pay for the size of your site, not for how many people use it: from $25 / ₹2,500 a month on the New Frappe Cloud, or from $10 / ₹820 a month on Frappe Cloud Classic. If you host it yourself, it's free.
+- Can I try ERPNext for free?
+- Yes. Start a free trial on Frappe Cloud: 7 days on the New Frappe Cloud, 14 days on Frappe Cloud Classic. You can also download ERPNext from GitHub and run it on your own server at no cost.
+- If ERPNext is free and open-source, how do you make money?
+- ERPNext is free and open-source software and always will remain so. You can install this software locally and host it on your server and pay us absolutely nothing for running it and managing it on your own. While the product is free, we at Frappe offer hosting and enterprise supp
+- Do you have paid features hidden behind paywalls?
+- No. Unlike other companies that mislead customers with open-source claims and eventually require payment for enterprise features, we are 100% open-source. Our source code has been open source since 2009.
+- No, Frappe does not provide any implementation services directly. Instead, we work with a global network of certified partners who handle implementation, customisation, migration, and more. This allows us to focus on building high-quality products without competing with our partn
+- How does Frappe Cloud billing work?
+- Your free trial lasts 7 days on the New Frappe Cloud and 14 days on Frappe Cloud Classic. Once the trial ends, you will have to subscribe to a Frappe Cloud plan to continue using your site. For subscribing to a plan, you can add your card or add prepaid credits to your wallet (vi
+- Is the $5/month plan still available?
+- No. Since 1 December 2026, the $5/month plan is closed to new customers. If you already have sites on it, you can keep them at the same price and continue to receive support. [Read why we made this change](https://frappe.io/blog/frappe-cloud/an-update-on-frappe-cloud-5-month-plan
+- World's best free and
+- [Sign up](https://frappe.io/erpnext/pricing)
+- [Customer Stories](https://frappe.io/stories)
+- [Light](https://frappe.io/erpnext/pricing#)
+- [Dark](https://frappe.io/erpnext/pricing#)
+- [Auto](https://frappe.io/erpnext/pricing#)
+
+### id-603 — SugarAI (formerly SugarCRM) | Precision CRM
+URL: https://sugarai.com/pricing
+HTTP: 200 | Text chars: 14193
+- # Pricing and packaging
+- [Contact sales](https://sugarai.com/contact/contact-sales)
+- ## **$68**
+- (USD)
+- Per user per month, billed annually
+- ## **$98**
+- Mail & calendar integration
+- ## **$155**
+- Turn the ERP purchase data you already own into retention, cross-sell, and reorder intelligence. Sugar Predict reads what customers actually buy and surfaces the revenue hiding in your account base, right inside Sugar Sell.
+- [Contact sales for pricing](https://sugarai.com/contact/contact-sales)
+- ## **+$20**
+- Keep customers close and prospects moving, turning steady engagement into pipeline sellers can close.
+- Why We Use Sugar: TitanHQ \| SugarCRM Customer Success Stories
+- The real difference isn't feature checklists — it's what the CRM is _for_. Salesforce and HubSpot store what already happened. SugarAI is built for precision selling. It connects your ERP and CRM data and guides every seller to the next best move inside the accounts they already 
+- When SoftwareReviews surveyed more than 1,000 CRM users about how they felt about their CRM provider, SugarAI stood out in a few key areas. Compared to Salesforce and HubSpot, SugarAI was found to be more efficient and effective in terms of service, more generous and altruistic w
+- SugarAI [integrates](https://sugarai.com/implementation/integrations) with a wide range of systems and tools, both natively as connectors and through third-party add-ons in our [marketplace](https://marketplace.sugarai.com/). Our solutions integrate seamlessly with new and legacy
+- SugarAI is a good fit for mid- to large-size organizations that need sales, revenue intelligence marketing and service automation that matches their specific workflows. We are particularly strong for companies that have sophisticated account management requirements – those compan
+- We don’t want to sell you features you don’t need. Instead of trying to calculate the costs of our CRM on your own, get in touch with us and we’ll put together a package based on your requirements. Let us know the size of your company, the number of licenses you might need, the p
+- ###### Can I customize SugarAI to fit my specific business needs?
+- Yes, SugarAI is highly customizable, without requiring extensive coding, making it a more affordable option compared to other CRMs. Whether you require specific features, workflows, or integrations, our platform offers extensive no-code configuration capabilities, both directly i
+- When it comes to CRM costs, Nucleus Research found that compared to Salesforce, SugarAI users can lower their total cost of ownership by up to 32%, while using similar functionality. But the real benefit to your business comes through increased revenue through streamlined sales a
+- ###### What AI features does SugarAI offer?
+- Sugar provides AI features for predictive, generative and sentiment analysis. Features include content creation, summarization, meeting sentiment analysis and predictive lead scoring, with additional features coming out every quarter. Learn how [SugarAI’s AI features](https://sug
+- Sugar partners with AWS for storage and hosting across several globally distributed locations. We use robust security measures to protect your data, including data encryption in transit and at rest, regular security audits, compliance with industry standards like ISO 27001 and SO
+- [**Pricing request**\
+- Customers
+- Users
+- ERP integrations
+- Customer satisfaction
+- [Pricing](https://sugarai.com/pricing)
+- [Integrations](https://sugarai.com/implementation/integrations)
+
+### id-626 — Pricing and Plans: 2026 | Malwarebytes
+URL: https://www.malwarebytes.com/pricing
+HTTP: 200 | Text chars: 22415
+- # Pricing and Plans
+- “ **One of the** best cybersecurity suites **on the planet”**
+- Free customer support
+- [**Current customer?** Log into **MyAccount** for your personalized deals](https://my.malwarebytes.com/).
+- **$59.99/yr.**
+- **$79.99/yr.**
+- - Unrestricted data usage (no metering)
+- ## ~~$279.99/yr.~~
+- ## **$139.99/yr.**
+- Identity protection with $2M insurance
+- - $2 million identity insurance
+- - Bank, credit card, and investment account alerts
+- [Buy now](https://store.malwarebytes.com/342/purl-premium-www-lp?quantity=3&x-src=site-WWW_ctry-US_os-windows_flow-www.google.com%7Epricing_promo-&language=en&x-sign=0)
+- [Buy now](https://store.malwarebytes.com/342/purl-bundle-www-lp?quantity=3&x-src=site-WWW_ctry-US_os-windows_flow-www.google.com%7Epricing_promo-&language=en&x-sign=0)
+- [Buy now](https://store.malwarebytes.com/342/purl-mwbultimate-www-lp?quantity=3&coupon=50OFFULT&x-src=site-WWW_ctry-US_os-windows_flow-www.google.com%7Epricing_promo-50OFFULT&language=en&x-sign=0)
+- **\[ Purchase Price \]/yr.**
+- ## ~~\[ List Price \]/yr.~~
+- ## \[ Purchase Price \]/yr.
+- Identity protection with $1M insurance
+- - $1 million identity insurance
+- **$44.99** **/yr.**
+- [Buy now](https://store.malwarebytes.com/342/purl-premium-www-lp?quantity=1&x-src=site-WWW_ctry-US_os-windows_flow-www.google.com%7Epricing_promo-&language=en&x-sign=0)
+- **$119.99/yr.**
+- **$149.99/yr.**
+- ## ~~$399.99/yr.~~
+- ## **$199.99/yr.**
+- Comprehensive Identity theft protection and $2M insurance (2 adults, 10 kids)
+- [Buy now](https://store.malwarebytes.com/342/purl-premium-www-family-lp?quantity=10&x-src=site-WWW_ctry-US_os-windows_flow-www.google.com%7Epricing_promo-&language=en&x-sign=0)
+- [Buy now](https://store.malwarebytes.com/342/purl-bundle-www-family-lp?quantity=10&x-src=site-WWW_ctry-US_os-windows_flow-www.google.com%7Epricing_promo-&language=en&x-sign=0)
+- [Buy now](https://store.malwarebytes.com/342/purl-mwbultimate-www-family-lp?quantity=10&coupon=50OFFULT&x-src=site-WWW_ctry-US_os-windows_flow-www.google.com%7Epricing_promo-50OFFULT&language=en&x-sign=0)
+- ## ~~\[ List Price \]/yr~~~~.~~
+- ## **\[ Purchase Price \]/yr.**
+- Comprehensive Identity theft protection and $1M insurance (2 adults, 10 kids)
+- ## $119.99/yr.
+- [Buy now](https://store.malwarebytes.com/342/purl-teams-www?quantity=3&x-src=site-WWW_ctry-US_os-windows_flow-www.google.com%7Epricing_promo-&language=en&x-sign=0)
+- **$399.99/yr.**
+- [Buy now](https://store.malwarebytes.com/342/purl-teams-www?quantity=10&x-src=site-WWW_ctry-US_os-windows_flow-www.google.com%7Epricing_promo-&language=en&x-sign=0)
+- ## ~~$799.99/yr.~~
+- **$519.99/yr.**
+- [Buy now](https://store.malwarebytes.com/342/purl-teams-www?quantity=20&coupon=TEAMS35&x-src=site-WWW_ctry-US_os-windows_flow-www.google.com%7Epricing_promo-TEAMS35&language=en&x-sign=0)
+- Exact features vary by operating system
+- ## See what our customers have to say
+- Dark web monitoring, credit protection, recovery services, and up to $2 million identity insurance.](https://www.malwarebytes.com/identity-theft-protection)
+- Protect your identity with dark web monitoring, credit protection, recovery services, and up to $1 million identity insurance.](https://www.malwarebytes.com/identity-theft-protection)
