@@ -8471,3 +8471,321 @@ Chars: 29042
 - [Bahamas](https://pumble.com/pricing#BS)
 - [Bahrain](https://pumble.com/pricing#BH)
 - [Bangladesh](https://pumble.com/pricing#BD)
+
+
+### id-536 — https://quire.io/pricing
+URL: https://quire.io/pricing
+Chars: 0
+- No pricing-related lines extracted; manual inspection required.
+
+### id-537 — Proposify Pricing
+URL: https://www.proposify.com/pricing
+Chars: 14593
+- # **Pricing plans that fit how you sell.**
+- Get started for free, no credit-card needed. Cancel anytime.
+- Monthly
+- Annual
+- 3 months free
+- $49/user/mo
+- $39/user/mo
+- $49/user when billed monthly.
+- Unlimited documents + signatures
+- Integrations and automations
+- [Start free trial](https://app.proposify.com/register?_gl=1*1h0mmxs*_gcl_au*NTI2NzA2MjQyLjE3NzAxMjc3MTU.*_ga*OTc0NDg0NzkwLjE3NzAxMjc3MDc.*_ga_Y2LDL0ZF40*czE3NzA5MTUyOTIkbzkkZzEkdDE3NzA5MTUzMDIkajUzJGwwJGgxNTQ1MTE4MTgy)
+- 14 day trial, no card needed.
+- Custom template design $1,500.
+- $65/user/mo
+- Billed annually. Extra users billed at $780/year.
+- API access
+
+### id-538 — Qwilr Pricing: Starter, Growth & Scale Plans
+URL: https://qwilr.com/pricing/
+Chars: 14003
+- Qwilr Pricing: Plans for Interactive Sales Proposals
+- $35
+- USD per user/month
+- Annual billing
+- [Start free trial](https://app.qwilr.com/#/signup)
+- ##### Key features
+- - Essential features
+- - HubSpot, Zoho & Pipedrive integrations
+- - AI assistant integration (MCP)
+- - API access (usage costs apply)
+- $55
+- **Minimum 5 users**
+- Annual billing only
+- [Book a demo](https://qwilr.com/book-a-demo/?from=pricing-plan-growth)
+- - Microsoft Dynamics integration
+- $75
+
+### id-539 — Better Proposals Pricing to Suit Every Business
+URL: https://betterproposals.io/pricing
+Chars: 18031
+- Start with a free 14 day trial. No credit card required.
+- # Pricing to Suit Every Business
+- Pay Monthly
+- Pay Annually (Save up to 35%)
+- For freelancers and solo business owners who want every proposal they send to look professional.
+- $13
+- /per month (1 user only)
+- [Try it Free](https://betterproposals.io/signup?p=1)
+- Core features:
+- - Interactive pricing tables
+- - Payment integrations
+- $21
+- /user per month
+- [Try it Free](https://betterproposals.io/signup?p=2)
+- - CRM integrations
+- - API, Zapier and MCP Server
+
+### id-540 — Plans and Pricing for Nusii | Nusii
+URL: https://nusii.com/pricing/
+Chars: 12365
+- Plans & Pricing
+- # Simple tool, simple trial.
+- Nusii has three plans: Freelancer is $29 a month for 1 user, Agency $49 a month for 3 users and Business $129 a month for 5 users. Try any of them free for 14 days.
+- MonthlyYearly 2 months free
+- ## Freelancer
+- $29/ month
+- $290/ year
+- Save $58
+- For consultants, solos, and freelancers
+- [Start with 14 days free](https://app.nusii.com/register/freelancer)
+- - Zapier integration
+- - Chat integrations
+- $49/ month
+- $490/ year
+- Save $98
+- 3 users
+
+### id-541 — QuoteWerks Web Pricing | CPQ, Quoting & Proposal Software Plans - QuoteWerks | Sales Quoting and Proposal Solution | CPQ
+URL: https://quotewerks.com/prices/
+Chars: 21424
+- # Stop Overpaying for Users Who Aren’t Even Logged In
+- ###### With QuoteWerks, you only pay for concurrent users...not every employee who might ever use the software. If your team members use QuoteWerks at different times, they can share a license. This flexible concurrent model can slash your 
+- ### Why Limit Yourself?
+- Unlike many CPQ solutions, these capabilities are included as standard, without add-ons, per-template fees, or usage limits.
+- [View pricing](https://quotewerks.com/prices/#pricing)
+- #### Unlimited Named Users
+- With QuoteWerks, you only pay for concurrent users. So, if 7 team members use QuoteWerks, but only 2 at a time, you only need 2 licenses. It’s like getting 7 users for the price of 2.
+- #### Unlimited Templates
+- #### Unlimited Quotes
+- With QuoteWerks, you are not limited to the number of quotes you can create.
+- #### Unlimited Products
+- With QuoteWerks, you can have an unlimited number of product sources and products within those sources.
+- ###### **Monthly Billing** (No Contract)
+- ###### **Annual Billing** (Annual Contract)
+- $49/mo
+- - Unlimited Quotes
+
+### id-542 — Request Conga pricing
+URL: https://conga.com/pricing
+Chars: 2644
+- # Request Pricing
+- No two businesses are the same, so we don’t have a generic, one-size-fits-all price list. Tell us how you sell, sign, and scale and we’ll build a plan that fits. Get pricing for the Conga solutions that connect your commerce chain: Configur
+- ## Request Pricing
+
+### id-543 — Mutual Action Plan Software | GetAccept
+URL: https://www.getaccept.com/product/mutual-action-plan
+Chars: 17497
+- # Mutual Action Plan Software: Set the deal’s next steps together with your buyer
+- [Start free trial](https://app.getaccept.com/signup)
+- - Action plan
+- Creating the action plan…
+- **Your discovery call with NestBuy just ended. Want me to create the action plan from it?**
+- _Create plan_
+- Updating the action plan…
+- **Here's what I'd change in the action plan based on our call.**
+- Dealfront aligns every stakeholder on its complex deals with a mutual action plan.
+- SalesScreen builds a deal room for each enterprise customer, with its business case and mutual action plan.
+- Betterway runs each onboarding as a mutual action plan, and its CSMs step in half as often.
+- When creating a joint go-live plan, you can figure out all the stakeholders that need to be involved, when the contract can be reviewed and signed, and what other steps should be added to the process. Start from a template that already hold
+- Hold your buyers accountable for reaching a common end goal and make them feel as if you are working together as a team to get something done instead of continuously having to chase the next steps. The plan sits in the deal room beside your
+- Align your mutual action plan with your sales process so you always know how far you are from closing the deal, better understand bottlenecks in the deal cycle, and take a proactive approach to moving the deal forward. When the buyer comple
+- ## Mutual Action Plan software that integrates with your tech stack
+- View all your active mutual action plans directly within your CRM. Track key details like completion rates, room owners, and associated accounts, giving you a clear overview of each deal’s progress.
+
+### id-544 — Pricing - ProjectManager
+URL: https://www.projectmanager.com/pricing
+Chars: 12702
+- # Plan projects and manage resources on one platform. **Start free.**
+- Effective project management with planning & tracking
+- $ 15
+- billed annually
+- [Get started](https://www.projectmanager.com/freetrial?edition=d)
+- [Watch why Team](https://www.projectmanager.com/pricing#)
+- - No user minimum: up to 10 users
+- - Guests will have read-only access to project plans, project status, milestones and dashboards, staying looped in on progress along the way.
+- - Unlimited tasks and subtasks
+- - Plan and execute projects as a team in five different views. Data updates in real time.
+- - Import your existing projects to ProjectManager to kickstart your plan, and export project data for reporting.
+- - Pull together important project data and download it. Access project status, project plan, task reports and more.
+- - Copy a project and retain your tasks, dependencies, planned hours, assignees and more. Customize your selection and make new projects quickly.
+- - Free companion app that you can use to update tasks, upload photos, log hours and more. Perfect for field teams who aren’t behind a computer.
+- - Use our API to integrate with thousands of tools. Create custom applications or integrate with your own internal systems.
+- $ 28
+
+### id-545 — Zoho Projects Pricing plans : Free for 5 users
+URL: https://www.zoho.com/projects/zohoprojects-pricing.html
+Chars: 9044
+- # 15-day free trial. No credit card required.
+- USD
+- MonthlyYearly
+- FreeUS$0Up to 5 users [Get Started](https://www.zoho.com/projects/signup.html?plan=Free) [Get Started](https://projects.zoho.com/)
+- Show FeaturesHide Features
+- - 5 GB of storage space
+- - Integration with Google apps and Office 365
+- PremiumUS$4/user/month billed annually [Try for free](https://www.zoho.com/projects/signup.html?plan=Premium) [Get Started](https://projects.zoho.com/)
+- Free Features +
+- - Unlimited Projects
+- EnterpriseUS$9/user/month billed annually [Try for free](https://www.zoho.com/projects/signup.html?plan=Enterprise) [Get Started](https://projects.zoho.com/)
+- Premium Features +
+- - 10 Read-Only Users
+- - Power BI Integration
+- UltimateUS$14/user/month billed annually [Try for free](https://www.zoho.com/projects/signup.html?plan=Ultimate) [Get Started](https://projects.zoho.com/)
+- Enterprise Features +
+
+### id-546 — Zoho Sprints - Pricing plan for agile project management software
+URL: https://www.zoho.com/sprints/pricing.html
+Chars: 14538
+- # The right plan for every stage of your growth
+- - 15-day free trial
+- - No credit card required
+- USD
+- MonthlyYearly
+- No. of users:
+- FreeUS$03 users [Try free](https://www.zoho.com/sprints/signup.html?plan=Free) [Try free](https://sprints.zoho.com/)
+- Show FeaturesHide Features
+- 500 MB Storage
+- - Unlimited work items
+- - Unlimited sprint cycles
+- - Backlog Management (Limited)
+- - Integrations with Google apps & Office 365
+- StarterUS$1Available in yearly plan/user/month billed annually12 - 100 users
+- User count exceeds this plan's limit
+- [Get started](https://www.zoho.com/sprints/signup.html?plan=Starter) [Get started](https://sprints.zoho.com/)
+
+### id-547 — Inventory Plans and Pricing | Zoho Inventory
+URL: https://www.zoho.com/us/inventory/pricing/
+Chars: 10985
+- MonthlyYearly
+- £25
+- per organization / monthbilled annually
+- 2. 2 users
+- [Start my free trial](https://www.zoho.com/uk/inventory/signup/?plan_type=standard_new)
+- Customize your plan
+- [and a lot more](https://www.zoho.com/uk/inventory/pricing-comparison/)
+- £65
+- [Start my free trial](https://www.zoho.com/uk/inventory/signup/?plan_type=professional_new)
+- £105
+- [Start my free trial](https://www.zoho.com/uk/inventory/signup/?plan_type=premium_new)
+- £199
+- 2. 7 users
+- [Start my free trial](https://www.zoho.com/uk/inventory/signup/?plan_type=enterprise_new)
+- 3. Multi-currency transactions for each contact
+- #### Free plan
+
+### id-548 — https://www.zoho.com/creator/pricing.html
+URL: https://www.zoho.com/creator/pricing.html
+Chars: 0
+- No pricing-related lines extracted; manual inspection required.
+
+### id-549 — Pricing Plans - Zoho Analytics
+URL: https://www.zoho.com/analytics/pricing.html
+Chars: 18930
+- - 15-day free trial
+- - No credit card required
+- [Cloud](https://www.zoho.com/analytics/pricing.html) [On-premise](https://www.zoho.com/analytics/onpremise-pricing.html)
+- Plans to get you startedPlans for scaling up
+- GBPEUR
+- MonthlyYearly
+- BASIC£19/month billed annually [START FREE TRIAL](https://www.zoho.com/analytics/signup.html?zdbreferer=zohoanalytics-pricing&PLANID=13&WEBSITETRYNOW=true) [TRY NOW](https://analytics.zoho.uk/)
+- Show FeaturesHide Features
+- - Starts at 2 Users
+- - 10K AI credits/month
+- STANDARD£39/month billed annually [START FREE TRIAL](https://www.zoho.com/analytics/signup.html?zdbreferer=zohoanalytics-pricing&PLANID=14&WEBSITETRYNOW=true) [TRY NOW](https://analytics.zoho.uk/)
+- - Starts at 5 Users
+- - 20K AI credits/month
+- PREMIUM£92/month billed annually [START FREE TRIAL](https://www.zoho.com/analytics/signup.html?zdbreferer=zohoanalytics-pricing&PLANID=15&WEBSITETRYNOW=true) [TRY NOW](https://analytics.zoho.uk/)
+- - Starts at 15 Users
+- - 40K AI credits/month
+
+### id-550 — Email Marketing Pricing & Plans - Zoho Campaigns
+URL: https://www.zoho.com/campaigns/pricing.html
+Chars: 15731
+- # Email, SMS, and WhatsApp. All in one plan.
+- - 14-day free trial
+- - No credit card required
+- - Free Onboarding support
+- [For Businesses](https://www.zoho.com/campaigns/pricing.html) [For Agencies](https://www.zoho.com/campaigns/pricing/agencies.html)
+- USD
+- MonthlyYearly
+- FreeContact limit exceededUS$0 [Get started for free](https://www.zoho.com/campaigns/signup.html?src=new-pricing&e=free) [Get started for free](https://campaigns.zoho.com/campaigns/home.do)
+- Show FeaturesHide Features
+- - 5 users
+- Most PopularStandardContact limit exceeded For more than 100K contacts, sign up to the Professional plan.
+- US$3
+- US$5.25
+- US$12.75
+- US$13.5
+- US$18
+
+### id-551 — Zoho Social - Plans and Pricing
+URL: https://www.zoho.com/social/pricing.html
+Chars: 16255
+- # A plan to fit every business.
+- Try our all-access free version for 15 days
+- - No credit card
+- - Switch plans anytime
+- [For Businesses](https://www.zoho.com/social/pricing.html#business) [For Agencies](https://www.zoho.com/social/pricing.html#agency)
+- USD
+- MonthlyYearly
+- FREEUS$0/month billed annually [TRY NOW](https://www.zoho.com/social/signup.html?plan=free) [TRY NOW](https://social.zoho.com/Home.do?isAccessRequested=true&plan=free)
+- Show FeaturesHide Features
+- 5 AI credits
+- STANDARDUS$10/month billed annually [TRY NOW](https://www.zoho.com/social/signup.html?plan=standard) [TRY NOW](https://social.zoho.com/Home.do?isAccessRequested=true&plan=standard)
+- 40 AI credits
+- Free Features +
+- - Add audio
+- PROFESSIONALUS$30/month billed annually [TRY NOW](https://www.zoho.com/social/signup.html?plan=professional) [TRY NOW](https://social.zoho.com/Home.do?isAccessRequested=true&plan=professional)
+- Standard Features +
+
+### id-552 — Odoo Pricing | Discover Odoo Plans
+URL: https://www.odoo.com/pricing
+Chars: 12947
+- Yearly
+- Monthly
+- ### One App Free
+- $0
+- - **One app**, unlimited users
+- [START NOW](https://www.odoo.com/trial)
+- $2431
+- US$ 31.10US$ 38.90 \*
+- [BUY NOW](https://www.odoo.com/pricing-configurator?plan=standard#price_by=yearly) [FREE TRIAL](https://www.odoo.com/trial)
+- $4961
+- US$ 61.00US$ 76.20 \*
+- - External API
+- [BUY NOW](https://www.odoo.com/pricing-configurator?plan=custom#price_by=yearly) [FREE TRIAL](https://www.odoo.com/trial)
+- Light User at US$ 8.90 [More info](https://www.odoo.com/pricing#faq-light-user-info)
+- The **Standard** and **Custom** plans include all apps for a single fee:
+- All our plans include **unlimited support, hosting** and **maintenance**.
+
+### id-555 — Pricing | Microsoft Dynamics 365
+URL: https://www.microsoft.com/en/dynamics-365/pricing-overview
+Chars: 6936
+- # Dynamics 365 pricing overview
+- [Access Licensing Resources](https://go.microsoft.com/fwlink/?linkid=2320604&culture=en-us) [Try for free](https://www.microsoft.com/en/dynamics-365/free-trial)
+- ## Get pricing for all Dynamics 365 applications
+- [See pricing](https://www.microsoft.com/en/dynamics-365/products/business-central/pricing)
+- [See pricing](https://www.microsoft.com/en/dynamics-365/products/sales/pricing)
+- [See pricing](https://www.microsoft.com/en/dynamics-365/products/customer-insights/pricing)
+- [See pricing](https://www.microsoft.com/en/dynamics-365/products/customer-service/pricing)
+- [See pricing](https://www.microsoft.com/en/dynamics-365/products/contact-center/pricing)
+- [See pricing](https://www.microsoft.com/en/dynamics-365/products/field-service/pricing)
+- [See pricing](https://www.microsoft.com/en/dynamics-365/products/supply-chain-management/pricing)
+- [See pricing](https://www.microsoft.com/en/dynamics-365/products/finance/pricing)
+- [See pricing](https://www.microsoft.com/en/dynamics-365/products/project-operations/pricing)
+- [See pricing](https://www.microsoft.com/en/dynamics-365/products/human-resources/pricing)
+- [See pricing](https://www.microsoft.com/en/dynamics-365/products/commerce/pricing)
+- Explore product features and capabilities
+- Learn more about our products, discuss use cases, or get pricing information.
