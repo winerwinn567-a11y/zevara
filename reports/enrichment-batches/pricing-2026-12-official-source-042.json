@@ -65,11 +65,13 @@
           "pricingModel": "freemium",
           "freePlan": "yes",
           "freePlanEvidenceRefs": [
-            "expensify-pricing"
+            "expensify-pricing",
+            "rendered-source-256-2026-12-26"
           ],
           "freeTrial": "yes",
           "freeTrialEvidenceRefs": [
-            "expensify-pricing"
+            "expensify-pricing",
+            "rendered-source-256-2026-12-26"
           ],
           "currency": "USD",
           "region": "United States pricing page; USD prices shown on official pricing page.",
@@ -116,14 +118,14 @@
           ],
           "trialDetails": {
             "durationDays": 30,
-            "creditCardRequired": "no",
+            "creditCardRequired": "unknown",
             "trialType": "unknown",
             "notes": "Official pricing FAQ says Collect and Control plans have a 30-day free trial; the Submit plan is free. The page states Submit does not require a credit card, but does not establish the card requirement for paid-plan trials.",
             "evidenceRefs": [
               "expensify-pricing"
             ]
           },
-          "pricingNotes": "Control's starting amount is not treated as a fixed plan price because the vendor labels it custom pricing. Free Submit and paid Collect/Control are distinct tiers."
+          "pricingNotes": "Control's starting amount is not treated as a fixed plan price because the vendor labels it custom pricing. Free Submit and paid Collect/Control are distinct tiers. Rendered pricing page confirms Free Submit, Collect from $5/member/month, Control custom from $9/member/month and a 30-day paid-plan trial. Card requirement for the paid-plan trial is not stated; retain unknown."
         },
         "evidence": [
           {
@@ -141,6 +143,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Expensify pricing page and FAQ. Trial duration applies to Collect and Control; card requirement is only explicitly stated for Submit."
+          },
+          {
+            "id": "rendered-source-256-2026-12-26",
+            "url": "https://www.expensify.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-25",
+            "supports": [
+              "Expensify offers a Free Submit plan for receipt scanning, mileage tracking and expense reports.",
+              "Expensify's Collect plan starts at $5 per member/month; Control has custom pricing from $9 per member/month.",
+              "Expensify offers a 30-day free trial for plans; the captured page does not establish that paid-plan trial requires no card."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "JavaScript-rendered official page capture; added as current source evidence. Claim-level independent review remains pending; profile reviewState unchanged."
           }
         ],
         "review": {
