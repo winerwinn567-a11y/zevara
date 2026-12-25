@@ -2813,3 +2813,325 @@ Chars: 11455
 - $90.75per month
 - $118.25per month
 - [Select plan](https://app.zeplin.io/profile/billing?period=annual&tier=1)
+
+
+### id-166 — Descript Pricing | Plans for Every Creator, Free to Start
+URL: https://www.descript.com/pricing
+Chars: 38673
+- # PRICING
+- ## A plan for whatever you create
+- Saving up to 35% over monthly plan
+- $16
+- Elevate your projects, watermark-free
+- [Get started![](https://static-cdn.descript.com/descript-website/images/arrow-right-white.svg)](https://web.descript.com/checkout?selected_product_group=descript_hobbyist_v3&selected_interval=year&upgrade_origin=marketing-pricing)
+- - ![](https://static-cdn.descript.com/descript-website/images/pricing/clock-icon.svg)
+- - ![](https://static-cdn.descript.com/descript-website/images/pricing/magic-icon.svg)
+- 400 AI credits / month
+- - ![](https://static-cdn.descript.com/descript-website/images/pricing/download-icon.svg)
+- Export 1080p, watermark-free
+- - ![](https://static-cdn.descript.com/descript-website/images/pricing/underlord-icon.svg)
+- - ![](https://static-cdn.descript.com/descript-website/images/pricing/studio-sound-icon.svg)
+- - ![](https://static-cdn.descript.com/descript-website/images/pricing/feature-icon.svg)
+- $24
+- [Get started![](https://static-cdn.descript.com/descript-website/images/arrow-right-white.svg)](https://web.descript.com/checkout?selected_product_group=descript_creator_v3&selected_interval=year&upgrade_origin=marketing-pricing)
+
+### id-167 — Plans & Pricing - Riverside
+URL: https://riverside.com/pricing/switch
+Chars: 51226
+- # There’s a planfor every story.
+- Start yours with a [free trial.](https://riverside.com/checkout?method=get&planId=price_1TM1etGcqNE24Ue5lXGEhpi0&isTrial=true)
+- Monthly
+- Yearly
+- Up to 20% off Yearly plans
+- It appears you’re viewing the page in the staging environment, so the information shown may not be up to date. To view the most accurate and up-to-date version, please [visit the pricing page on the official website.](https://riverside.com/
+- Not sure which plan you need? Let us help you
+- ## $35
+- ## $24
+- ![](https://cdn.prod.website-files.com/685be7dcd32275d3830651d3/685be7dcd32275d383066d17_pricing-arrow_mobile.svg)
+- Billed $288 annually
+- [Start 14-day free trial](https://riverside.com/checkout?method=get&planId=price_1TebGwGcqNE24Ue59MauLflM&isTrial=true)
+- 48kHz audio
+- Unlimited text-based editingⓘ
+- Unlimited transcriptions
+- Audio enhancement
+
+### id-168 — StreamYard - Plans & Pricing
+URL: https://streamyard.com/pricing
+Chars: 6103
+- # Plans & Pricing
+- ### Choose the perfect plan to grow your audience and brand
+- Explore essential features and enjoy high-quality streaming.
+- ###### $18
+- ###### $14
+- ###### /mo
+- All Free features with:
+- - Unlimited streaming
+- ###### $44
+- ###### $35
+- All Essential features with:
+- - Unlimited local recordings
+- - 50 hours of permanent storage
+- ###### $88
+- ###### $68
+- ## Free
+
+### id-170 — Wistia Pricing | Free, Business, and Enterprise Plans | Wistia
+URL: https://wistia.com/pricing
+Chars: 10423
+- # Plans that grow with your _video strategy_
+- [Sign up free](https://app.wistia.com/auth/wistia_auth_register_pre_auth?plan_type=free "Sign up free")
+- $79/mo billed annually
+- [Start free trial](https://app.wistia.com/auth/wistia_auth_register_pre_auth?plan_type=business_trial "Start free trial")
+- No credit card required
+- $329/mo billed annually
+- [Start free trial](https://app.wistia.com/auth/wistia_auth_register_pre_auth?plan_type=business_automation_trial "Start free trial")
+- - [![](https://wistia.com/_next/image?url=%2Freno_static%2Fimages%2Fintegrations%2Flogos%2Fhubspot.jpg&w=1080&q=75)](https://wistia.com/integrations/hubspot)
+- - [![](https://wistia.com/_next/image?url=%2Freno_static%2Fimages%2Fintegrations%2Flogos%2Fmarketo.jpg&w=1080&q=75)](https://wistia.com/integrations/marketo)
+- - [![](https://wistia.com/_next/image?url=%2Freno_static%2Fimages%2Fintegrations%2Flogos%2Fpardot.jpg&w=1080&q=75)](https://wistia.com/integrations/pardot)
+- - [![](https://wistia.com/_next/image?url=%2Freno_static%2Fimages%2Fintegrations%2Flogos%2Factivecampaign.jpg&w=1080&q=75)](https://wistia.com/integrations/active-campaign)
+- - [![](https://wistia.com/_next/image?url=%2Freno_static%2Fimages%2Fintegrations%2Flogos%2Feloqua.jpg&w=1080&q=75)](https://wistia.com/integrations/eloqua)
+- - [![](https://wistia.com/_next/image?url=%2Freno_static%2Fimages%2Fintegrations%2Flogos%2Fklaviyo.jpg&w=1080&q=75)](https://wistia.com/integrations/klaviyo)
+- $429+/mo billed annually
+- [Get a demo](https://wistia.com/pricing/getintouch?feature=live-video "Get a demo")
+- [Talk to sales](https://wistia.com/pricing/getintouch "Talk to sales")
+
+### id-172 — HeyGen - Login
+URL: https://app.heygen.com/
+Chars: 401
+- No pricing-related lines extracted; manual inspection required.
+
+### id-173 — ElevenLabs Pricing For Creators & Businesses Of All Sizes
+URL: https://elevenlabs.io/pricing
+Chars: 8742
+- First month for $1Get your first month for only $1Ends January 12
+- [Subscribe](https://elevenlabs.io/app/subscription/creative?tier=starter&billing_period=monthly_period)
+- # Flexible pricing for your needs
+- Creative](https://elevenlabs.io/pricing) [ElevenAgents\
+- Agents](https://elevenlabs.io/pricing/agents) [ElevenAPI\
+- API](https://elevenlabs.io/pricing/api)
+- ![](https://elevenlabs.io/_next/image?url=https%3A%2F%2Feleven-public-cdn.elevenlabs.io%2Fmarketing_website%2F_next%2Fstatic%2Fmedia%2FFree.489beebc.png&w=3840&q=90)
+- ### Free
+- $0/mo
+- [Build for free](https://elevenlabs.io/app/subscription)
+- - 11 Workspace Seats
+- 10k creditsper month
+- Billed monthly
+- $1first month
+- Then $6 per month
+- Billed yearly, $60 a year
+
+### id-174 — Murf AI Pricing & Plans: TTS API, Voice Agents, Content Studio & Dub
+URL: https://murf.ai/pricing
+Chars: 25435
+- # Choose a Pricing Plan
+- Start free, then pay only for API usage. Simplified pricing that scales from prototype to production.
+- Dub your videos into other languages with credits. Start with free credits, then pay as you go.
+- Create studio-quality AI voiceovers on Murf Studio. Pick the plan that fits you or your team.
+- [Try for Free](https://murf.ai/api/dashboard)
+- ## Studio plans
+- ### Free
+- Get started. No Credit Card required
+- $0 / month
+- $0 Billed Annually
+- Try Business Plan for free
+- - Everything in Business Plan (No Downloads)
+- Starter plan to create voiceovers for Individuals & Freelancers
+- $19 / month
+- $228 Billed Annually
+- - Unlimited Downloads
+
+### id-175 — Krisp Pricing Plans
+URL: https://krisp.ai/pricing/
+Chars: 45103
+- - Krisp API ![Icon for opening sub menu](https://krisp.ai/wp-content/themes/krisp-v4/imgs//home/icon_arrow.svg)
+- Krisp API
+- [Explore Krisp API ![](https://krisp.ai/wp-content/themes/krisp-v4/imgs/icon_cta_pointer.svg)](https://krisp.ai/developers/)
+- [![icon for Krisp API](https://krisp.ai/wp-content/themes/krisp-v4/imgs/icon_meeting_recording.svg)\
+- [![icon for Krisp API](https://krisp.ai/wp-content/themes/krisp-v4/imgs/icon_echo_nav.svg)\
+- [![icon for Krisp API](https://krisp.ai/wp-content/themes/krisp-v4/imgs/icon_chart.svg)\
+- [![icon for Krisp API](https://krisp.ai/wp-content/themes/krisp-v4/imgs/icon_accent_conversion.svg)\
+- [![icon for Krisp API](https://krisp.ai/wp-content/themes/krisp-v4/imgs/icon_noise_cancellation.svg)\
+- [![icon for Krisp API](https://krisp.ai/wp-content/themes/krisp-v4/imgs/icon_interpreter.svg)\
+- **Voice Translation API** New\
+- Real-time translation, self-serve](https://krisp.ai/developers/voice-translation-api/)
+- **Compare Translation API**\
+- - [Pricing](https://krisp.ai/pricing/)
+- **Krisp API** For voice AI developers
+- # Pricing - **Krisp Work**
+- Supercharge your meetings with AI. Flexible plans for teams of all sizes.
+
+### id-176 — Pricing | Otter.ai
+URL: https://otter.ai/pricing
+Chars: 18164
+- # Choose the plan that's right for you
+- [Monthly](https://otter.ai/pricing#w-tabs-0-data-w-pane-0) [Annual\
+- save 51%](https://otter.ai/pricing#w-tabs-0-data-w-pane-1)
+- Prices in USD
+- Free
+- [Get started](https://otter.ai/signup?ref=pricing_monthly_basic-signup)
+- [Download for Mac](https://assets.otter.ai/desktop-app/mac/production/otter_latest.dmg?ref=pricing_monthly_basic-download-mac)
+- [Download for Windows](https://assets.otter.ai/desktop-app/win/production/otter_latest.exe?ref=pricing_monthly_basic-download-windows)
+- 3 lifetime audio/video file imports
+- Audio recording playback
+- 300 monthly transcription minutes
+- ![Soft gradient background](https://cdn.prod.website-files.com/618e9316785b3582a5178502/687a47daf1b6e6b90d181ed3_pricing-card-head-gradient.avif)
+- $16.99
+- $8.49\*
+- [Buy now](https://otter.ai/purchase/pro?h=month&f=pricing&target=_self&ref=pricing_monthly_pro-buy)
+- 10 monthly audio/video file imports
+
+### id-178 — Fathom Pricing 2026: Free Plan or Plans from $15/mo
+URL: https://www.fathom.ai/pricing
+Chars: 9816
+- # Pricing to **supercharge every meeting**
+- Monthly
+- **Annually**
+- Free plan
+- Unlimited recordings, instant call summaries, integrations with LLMs & more.
+- [Sign up. Free forever. →](https://fathom.video/users/sign_up)
+- $19
+- $15
+- [start free trial](https://fathom.video/users/sign_in/?for_team_edition=1&__hstc=17958374.1666c593f96881158f2da53d3c043d6d.1761055800858.1766488492221.1767889426636.13&__hssc=17958374.4.1767889426636&__hsfp=1254833279&_gl=1*1lcw4id*_gcl_au*
+- - Unlimited meetings captured & instant AI summaries
+- - Unlimited MCP connected users
+- $34
+- $25
+- - Unlimited CRM connected users
+- - Coaching metrics & AI scorecards to automatically evaluate team's calls against defined criteria
+- $35
+
+### id-179 — Genesys: Subscribe to newsletter
+URL: https://www.genesys.com/subscribe
+Chars: 397
+- No pricing-related lines extracted; manual inspection required.
+
+### id-180 — Five9 Pricing - CCaaS Pricing - Cloud Contact Center Pricing | Five9
+URL: https://www.five9.com/pricing
+Chars: 16777
+- # Five9 Solution Bundles & Pricing
+- As your trusted customer experience partner, Five9 knows every business is unique. CX solutions should be too. That’s why our five straightforward bundles empower you with unparalleled flexibility: choose your ideal mix of AI capabilities, 
+- **All fields are required.**
+- $119
+- Monthly/Seat
+- USD
+- [Get a Quote](https://www.five9.com/pricing#mktoForm_1982)
+- $159
+- for flexible pricing
+- _1 **Voice**. Virtual Contact Center seat includes Agent Desktop Plus, Geo Redundancy, SRTP, Call Recording, ACD, IVR, dialer, reporting queue management, Five9 Inference Studio Access. WhatsApp integration coming soon. SMS usage charges ap
+- _2 **AI**: 3000 minutes per bundled seat + usage._
+- _4 **WEM** offered on a named-basis. When named seats required exceeds concurrent seats sold, additional sold as add-ons. Vendor choice: Five9 or existing WEM partners Verint (VCS) or Calabrio._
+- Prices above are per concurrent user and usage-based pricing may apply, with a minimum of 50 seats. At Five9 we believe in offering customer choice & flexibility, so we provide a variety of pricing and ordering options including preconfigur
+- \\* Additional usage-based pricing may apply.
+- ## $14.5 Million
+- ![icon-blue-Card-IVA](https://www.five9.com/sites/default/files/2023-07/icon-blue-Card-IVA.svg)
+
+### id-182 — LiveAgent Pricing & Plans: AI on Every Plan, 30-Day Free Trial
+URL: https://www.liveagent.com/pricing/
+Chars: 27734
+- # LiveAgent pricing: AI on every plan
+- [Help desk software](https://www.liveagent.com/help-desk-software/) with live chat, email, AI agents and, from the Team plan, a call center. You never pay per resolution.
+- - **30-day free trial** no credit card
+- Email and [live chat](https://www.liveagent.com/live-chat-software/ "Compare LiveAgent live chat software for websites. Add a fast chat widget, AI agents, automation, mobile apps, reporting, and 100+ integrations. Free 30-day trial!") for a
+- billed annually
+- $15$19/agent/mo
+- 5 agents: **$75/mo**
+- [Start free trial](https://www.liveagent.com/trial/?plan=starter&billing=annual)
+- - [AI](https://www.liveagent.com/pricing/#ai-cost) AI answer drafts and AI chatbot
+- - [Single sign-on](https://www.liveagent.com/features/single-sign-on/ "Single Sign-On (SSO) allows secure access to multiple systems with one login. Set up SSO in LiveAgent using Microsoft, Google, Facebook, or Okta for faster, safer logins
+- $29$35/agent/mo
+- 5 agents: **$145/mo**
+- [Start free trial](https://www.liveagent.com/trial/?plan=team&billing=annual)
+- $49$59/agent/mo
+- 5 agents: **$245/mo**
+- [Start free trial](https://www.liveagent.com/trial/?plan=business&billing=annual)
+
+### id-183 — Front Pricing and Plans | Front
+URL: https://front.com/pricing
+Chars: 12180
+- Pricing plans
+- Plans for startups, enterprises, and everything in between.
+- Billed Annually
+- $25/seat/mo, up to 10 seats
+- Key features include
+- $65/seat/mo, up to 50 seats
+- $105/seat/mo
+- - Unlimited rules and macros
+- Key Features
+- Connect external AI agents built with Claude, Codex, Sierra and more to collaborate with your teams in Front
+- Automate QA with AI-powered scorecards and reporting for your review
+- Unlimited macros and rules
+- Unlimited
+- Power up your plan with Front AI
+- $0.39/conversation
+- Surface account signals, plan next steps, and draft replies with your AI assistant
+
+### id-184 — Pricing and ROI calculator · Kustomer
+URL: https://www.kustomer.com/pricing/
+Chars: 3068
+- Pricing and ROI
+- [Estimate your ROI](https://www.kustomer.com/pricing/#roi) [Talk to sales](https://www.kustomer.com/demo)
+- Monthly conversationsall channels
+- - 2,000 API requests per minute
+- [See comprehensive pricing details](https://www.kustomer.com/comprehensive-pricing-details/)
+- ## Pricing questions
+- [Estimate your ROI](https://www.kustomer.com/pricing#roi)
+
+### id-185 — Add-ons | tawk.to
+URL: https://www.tawk.to/add-ons/
+Chars: 7088
+- # The platform is free. These are the extras.
+- tawk.to stays free because the business runs on optional services — not on locking software behind plans. Add only what you need, toggle it off any time.
+- · No credit card to start· Per property, not per seat· Cancel any time
+- ## Four things we charge for. Everything else is free.
+- Four software add-ons. Mix and match — or use tawk.to entirely for free, like 99% of businesses do.
+- $29/ mo
+- From $29/ mo
+- Phone numbers, calls and SMS, right in your Inbox. Switch plans any time.
+- - Free plan: 1 browser call at a time, up to 4 people per call
+- From $59/ mo
+- · 99% of businesses use tawk.to entirely for free. The other 1% pay for these add-ons.
+- Forever-free tier for limited volume — paid plans from $29 / mo.
+- Phone numbers, calls and SMS, right in your Inbox — plus browser and video calls with screen sharing. Start free and switch plans any time.
+- Free plan included. Pay yearly and get 2 months free: $290, $990 or $3,990 / yr.
+- Free · $0
+- 1 browser call at a time · Up to 4 people per call · Best available video. Stays free, no card needed.
+
+### id-186 — Zoho Desk Pricing & Editions | Flexible free trial
+URL: https://www.zoho.com/desk/pricing.html
+Chars: 13915
+- - Flexible free trial
+- MonthlyYearly
+- ExpressUS$7/user/month billed annually
+- [START FREE TRIAL](https://www.zoho.com/desk/signup.html?plan=Express&source_from=zdesk_pricing)
+- Features ListFeatures List
+- - Generative AI (BYOK) Connect your OpenAI (Availability: US, EU, AU, IN, JP, CA, UAE DCs ) or DeepSeek (Availability: CN DC) API key to enable GenAI capabilities such as customer sentiment analysis, contextual ticket summarization, and sma
+- StandardUS$14/user/month billed annually
+- [START FREE TRIAL](https://www.zoho.com/desk/signup.html?plan=Standard&source_from=zdesk_pricing)
+- - AI Agents Bring your own key or use Zoho's LLM to build and deploy AI agents. Includes access to pre-built agents and up to 30M free tokens/month.
+- ProfessionalUS$23/user/month billed annually
+- [START FREE TRIAL](https://www.zoho.com/desk/signup.html?plan=Professional&source_from=zdesk_pricing)
+- - TelephonyIntegrate with leading telephony providers and set up a toll-free number to provide inbound and outbound phone support to your customers.
+- EnterpriseUS$40/user/month billed annually
+- [START FREE TRIAL](https://www.zoho.com/desk/signup.html?plan=Enterprise&source_from=zdesk_pricing)
+- - Audit LogSee the sequence of events performed by users in chronological order.
+- [Request a price quote](https://www.zoho.com/desk/request-quote.html?source_from=zdesk_pricing)
+
+### id-187 — Service Software Pricing | HubSpot
+URL: https://www.hubspot.com/pricing/service/
+Chars: 13753
+- ##### 14-day unlimited free access to Customer Agent
+- When you purchase at least 1 Service Starter, Professional, or Enterprise Seat, use Customer Agent free for 14 days. No restrictions on the number of messages or features. Completely free for 14 days.
+- # ![](https://static.hsappstatic.net/pricing-pages-ui-components/static-1.7121/js/productIcon/inbound/ServiceHub.svg)Service Hub
+- Delight customers and grow your business with customer service software [Calculate your price](https://www.hubspot.com/pricing/bundle?products=service-hub-professional_1)
+- ## Free
+- Start crafting better customer experiences — for free
+- $0/mo
+- Free for up to 2 users. No credit card required.
+- [Get started free](https://app.hubspot.com/signup-hubspot/crm?hubs_signup-url=www.hubspot.com%2Fpricing%2Fservice&hubs_signup-cta=service-merch-signupcard-hubspot-free&uuid=7c5163b5-14a5-4e5c-9545-06821ea89ba8)
+- ![MARKETING_PRODUCTS Hub](https://static.hsappstatic.net/pricing-pages-ui-components/static-1.7121/js/productIcon/inbound/MarketingHub.svg)
+- Free Marketing tools
+- ![SALES_PRODUCTS Hub](https://static.hsappstatic.net/pricing-pages-ui-components/static-1.7121/js/productIcon/inbound/SalesHub.svg)
+- Free Sales tools
+- ![SERVICE_HUB_PRODUCTS Hub](https://static.hsappstatic.net/pricing-pages-ui-components/static-1.7121/js/productIcon/inbound/ServiceHub.svg)
+- Free Service tools
+- ![CMS_HUB_PRODUCTS Hub](https://static.hsappstatic.net/pricing-pages-ui-components/static-1.7121/js/productIcon/inbound/ContentHub.svg)
