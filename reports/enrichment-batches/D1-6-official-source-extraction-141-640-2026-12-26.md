@@ -7438,3 +7438,357 @@ Chars: 6056
 - - Pay-as-you-go $0.035/credit
 - - Up to 3 Users
 - ### Pro Plan
+
+
+### id-478 — Astronomer (Astro) Pricing - Transparent & Flexible at Scale
+URL: https://www.astronomer.io/pricing/
+Chars: 6702
+- Pricing
+- # Flexible, usage-based pricing for teams of all sizes.
+- Run Apache Airflow without the overhead. Astro's usage-based model means you only pay for the compute resources you actually use. Clusters, deployments, and workers scale with your workload.
+- [Get a Quote](https://www.astronomer.io/pricing/#get-a-quote)
+- Deployments starting at **$0.35/hr.**
+- [Try for Free](https://www.astronomer.io/lp/signup/)
+- - API access
+- [Compare this plan →](https://www.astronomer.io/pricing/compare/)
+- Deployments starting at **$0.42/hr.**
+- - Audit logging (7-day retention)
+- - Audit logging (90-day retention)
+- For platform teams running Airflow where resiliency and rapid support response are essential.
+- - Cross-region disaster recovery
+- - Manage deployments across multiple clusters and regions
+- - Enterprise SSO integration
+- - Houston API access
+
+### id-479 — Kestra Pricing: Open Source, Cloud & Enterprise Plans | Kestra
+URL: https://kestra.io/pricing
+Chars: 11179
+- You run Kestra, with no limits on flows or executions.
+- Usage-based
+- We run Kestra for you, with SSO, RBAC and audit logs from day one.
+- - Unlimited executions, flows, tasks, apps and assets
+- - SSO, RBAC, audit logs, secrets, policies, approvals
+- [Compare plans and features](https://kestra.io/pricing#comparison-table)
+- | Governance | Basic authentication | SSO, RBAC and audit logs | Full: SSO, LDAP, SCIM, RBAC, audit logs, policies |
+- | How you pay | Open Source | Usage-based | Instance-based |
+- GovernanceSSO, RBAC and audit logs
+- How you payUsage-based
+- GovernanceFull: SSO, LDAP, SCIM, RBAC, audit logs, policies
+- ## All features
+- | Feature | Kestra Core [Get started](https://kestra.io/get-started) | Kestra Cloud [Request access](https://kestra.io/cloud) | Kestra Enterprise [Contact sales](https://kestra.io/demo) |
+- | Declarative workflows, 3,100+ plugins, unlimited flows and executions No limit on the number of workflows or executions [Learn more\<br> \<br>about Declarative workflows, 3,100+ plugins, unlimited flows and executions](https://kestra.io/d
+- | AI Copilot on your own LLM Edit, Plan, and Ask modes with memory and a confirmation step, on any cloud or self-hosted LLM [Learn more\<br> \<br>about AI Copilot on your own LLM](https://kestra.io/docs/develop-with-ai/ai-copilot) | Not inc
+- | Remote task runners (Kubernetes, cloud batch) Run tasks on Kubernetes, cloud batch services, or dedicated VMs on AWS, Azure, Google Cloud, and Huawei Cloud [Learn more\<br> \<br>about Remote task runners (Kubernetes, cloud batch)](https:/
+
+### id-480 — Confluent Pricing–Save on Kafka Costs | Confluent
+URL: https://www.confluent.io/pricing/
+Chars: 21867
+- - [Stream](https://www.confluent.io/pricing/?pillar=stream&clusters=general#)
+- - [Connect](https://www.confluent.io/pricing/?pillar=stream&clusters=general#)
+- - [Process](https://www.confluent.io/pricing/?pillar=stream&clusters=general#)
+- - [Govern](https://www.confluent.io/pricing/?pillar=stream&clusters=general#)
+- - [Query](https://www.confluent.io/pricing/?pillar=stream&clusters=general#)
+- - [Add-Ons](https://www.confluent.io/pricing/?pillar=stream&clusters=general#)
+- [See discount tables](https://www.confluent.io/?modal=volume_pricing_section)
+- $0/Month
+- [Get started free](https://www.confluent.io/get-started/)
+- [Estimate your cost](https://www.confluent.io/pricing/cost-estimator/)
+- ~$385/Month
+- Great for most production-ready use cases with an extended feature set.
+- Infinite storage
+- Audit logs to detect security threats
+- 30%+ throughput savings that scale with usage
+- ~$895/Month
+
+### id-481 — Redpanda Cloud: No-Compromise Kafka Cloud | Redpanda
+URL: https://www.redpanda.com/redpanda-cloud
+Chars: 10888
+- [BYOC (bring your own cloud) clusters](https://www.redpanda.com/data-streaming/bring-your-own-cloud-byoc) are hosted on your cloud, but are fully managed by Redpanda! BYOC gives you a fully-managed Kafka API-compatible streaming data enviro
+- ### Complexity free
+- Runs on 3x fewer compute resources on average vs. Apache Kafka, reducing infra spend. Redpanda’s [tiered storage](https://www.redpanda.com/blog/cloud-native-streaming-data-lower-cost) delivers up to 8-9x savings in long term data retention 
+- ![](https://cdn.prod.website-files.com/68ed36e99e31581dedf5dc7c/68ed36e99e31581dedf5ddbf_gbps-performance.svg)
+- [Built-in connectors](https://docs.redpanda.com/docs/deploy/deployment-option/cloud/managed-connectors/) for popular data systems including MongoDB, Snowflake, S3, MySQL, PostgreSQL, etc. Native API compatibility with the full range of Kafk
+- million users
+- "Redpanda rose to the top of our list because we knew its obsessed over performance and reliability at scale. We tested the data platform for up to **100M users** with zero performance blips at **100GB/min throughput** and peaks of **100K t
+- [Ensure Flawless Performance for 100M Users](https://thenewstack.io/a-real-time-data-platform-for-player-driven-game-experiences)
+- "We have operational agility with Redpanda, meeting stringent SLOs while keeping developers focused on high-value work. Redpanda's tiered storage saves up to 30% on storage costs, easily handling 14.5GB/second."
+- Sign up and get your 14-day free trial, no credit card required. Serverless is the quickest route to cost-efficient streaming data applications. You'll get:
+- - **Usage-based pricing:** No long-term commitments.
+- - **Serverless Kafka API:** Use your favorite client library — Redpanda handles the rest.
+
+### id-482 — Formstack Pricing | Plans for Forms, Documents, and Sign
+URL: https://formstack.com/pricing
+Chars: 12962
+- # Formstack Pricing Plans
+- Save 2 months with annual plans
+- [Annually\
+- Monthly](https://www.formstack.com/pricing#)
+- $83
+- $99
+- paid annually
+- - 2GB Storage
+- [Buy Now](https://admin.formstack.com/signup/formstack-2024-forms?buyItNow=true&periodicity=annually) [Buy Now](https://admin.formstack.com/signup/formstack-2024-forms?buyItNow=true&periodicity=monthly) [Try It Free](https://admin.formstack
+- $250
+- $299
+- - 3 Builder users
+- - 10GB Storage
+- - 250 Document deliveries per month
+- - Unlimited eSignatures
+- [Buy Now](https://admin.formstack.com/signup/formstack-2024-suite?buyItNow=true&periodicity=annually) [Buy Now](https://admin.formstack.com/signup/formstack-2024-suite?buyItNow=true&periodicity=monthly) [Try It Free](https://admin.formstack
+
+### id-484 — Fillout | Plans & Pricing
+URL: https://www.fillout.com/pricing
+Chars: 17586
+- # Make unlimited forms for free
+- No per-seat charges. Invite your whole company for free.
+- All-in-one plan to deploy apps and forms
+- - Unlimited forms
+- - Unlimited seats
+- - 1000 responses/mo
+- - Unlimited file uploads
+- Free,
+- $0/ month
+- Explore premium features↓
+- One flat fee, unlimited users
+- Start free and upgrade based on your needs.
+- Pay monthly or save with an annual plan.
+- Billed annually (Save 20%)
+- Free
+- $0/month
+
+### id-485 — Tally Pricing | Free Form Builder with Unlimited Responses
+URL: https://tally.so/pricing
+Chars: 8694
+- # Build beautiful forms for free![highlight](https://tally.so/images/demo/v2/title-highlight-2.png)
+- Paywalls getting in the way? Not anymore. Tally gives you unlimited forms and submissions, completely free, as long as you stay within our [fair usage guidelines](https://tally.so/help/fair-use-policy).
+- Unlimited forms
+- Unlimited submissions
+- Close forms on limit or date
+- Google Sheets integration
+- Notion integration
+- Airtable integration
+- Zapier integration
+- Make integration
+- [And many, many more](https://tally.so/features)
+- Upgrade to access advanced features designed for growing teams and creators.
+- ![Upgrade plan](https://tally.so/images/demo/v2/subscription-plan-upgrade.png)
+- $24
+- per month
+- Collaboration.Invite unlimited team members to shared workspaces.
+
+### id-486 — Pricing | Wufoo
+URL: https://www.wufoo.com/pricing/
+Chars: 10975
+- # Plans & Pricing
+- $16.25/mo
+- Billed $195 annuallySave 25%! [Switch to monthly billing](https://www.wufoo.com/pricing/#) [Switch to annual billing](https://www.wufoo.com/pricing/#)
+- [Sign Up Now](https://www.wufoo.com/signup/30/register/) [Info](https://www.wufoo.com/pricing/#)
+- - **1** Users
+- - **Unlimited** Reports
+- - **10,000** API Requests
+- - **1GB** File Storage
+- - **Integrations**
+- $33.25/mo
+- Billed $399 annuallySave 25%! [Switch to monthly billing](https://www.wufoo.com/pricing/#) [Switch to annual billing](https://www.wufoo.com/pricing/#)
+- Collect **payments**, create unlimited forms, add additional users and secure your forms.
+- [Sign Up Now](https://www.wufoo.com/signup/32/register/) [Info](https://www.wufoo.com/pricing/#)
+- - **Unlimited** Forms
+- - **5** Users
+- - **25,000** API Requests
+
+### id-487 — FormAssembly Plans | Find Your Fit
+URL: https://www.formassembly.com/pricing/
+Chars: 8051
+- # FORMASSEMBLY PLANS
+- - API and MCP Access
+- [Start a Free Trial](https://app.formassembly.ai/?trial=collect&utm_medium=website "Start a Free Trial")
+- - Auditable chain of custody and data retention controls
+- - Unlimited responses and documents
+- - Processes subject to audit or records retention
+- Talk to the FormAssembly team for a full list of plan features.
+- | Talk to the FormAssembly team for a full list of plan features. | Collect<br>[Get Started](https://app.formassembly.ai/?trial=collect&utm_medium=website) | Automate<br>[Get Started](https://www.formassembly.com/demo-request/) | Best Busin
+- | Users and Usage |
+- | Admin Users | 1 | 1 | 5 | 5 |
+- | Standard Users | 1 | 5 | 10 | 10 |
+- | Unlimited forms | | | | |
+- | Responses | 12,000/yr | 60,000/yr | Unlimited | Tiered |
+- | Documents | 600/yr | 3,000/yr | Unlimited | 1000/yr |
+- | Add user, response, and document add-on packs anytime — no plan change required. |
+- ## Agentic AI in Every Plan
+
+### id-488 — Nonprofits Templates - Cognito Forms
+URL: https://www.cognitoforms.com/templates/non-profits
+Chars: 19966
+- Use our free community service form template to easily track activity completion and verify hours served.
+- Free donation form template built for nonprofits. Features giving tiers, recurring gifts, real-time impact statements, and automatic PDF receipts.
+- Use our free online donation form template to collect contributions for a worthy cause.
+- Use this free template to receive feedback about your event.
+- Our free media release form allows participants to provide consent to appear in media through an active opt-in and their parent or guardian's signature.
+- Use our free non-profit expense report form to allow your volunteers to submit expenses for reimbursement online.
+- Use our free pet adoption application form template for your shelter or rescue. It automatically adjusts for cats or dogs, and asks follow-up questions based on user responses.
+- - [![Go to Photo Release Form template](https://static.cognitoforms.com/content/templates/assets/images/template-Photo+Release+Form-ecad93a.png)](https://www.cognitoforms.com/templates/photo-release-form)
+- Use our free volunteer signup form to easily register new volunteers. Collect contact information, availability dates and times, and more.
+- Use our free volunteer signup form to easily organize participation for your next event.
+- Use our free volunteer survey to easily collect feedback from volunteers. Customize it with your own questions, logos, adjustable rating scales and more.
+- Whether you’re soliciting donations online, recruiting new volunteers, or surveying your members for feedback, you can easily create the online forms you need in just minutes. Our free form templates can get you started.
+- You can also manage internal operations, automate administrative processes and streamline event planning – easily and without knowing code.
+
+### id-489 — Spark pricing and billing FAQ – Productboard Support
+URL: https://support.productboard.com/hc/en-us/articles/48438638045459-Spark-pricing-and-billing-FAQ
+Chars: 12581
+- # Spark pricing and billing FAQ
+- Productboard Spark is included in all Productboard plans. This FAQ explains how credits work and what happens if you need to cancel or request a refund. For technical questions about Spark, see [Spark technical FAQ.](https://support.product
+- - [Pricing](https://support.productboard.com/hc/en-us/articles/48438638045459-Spark-pricing-and-billing-FAQ#pricing)
+- - [AI credit information](https://support.productboard.com/hc/en-us/articles/48438638045459-Spark-pricing-and-billing-FAQ#ai-credit-information)
+- - [Billing](https://support.productboard.com/hc/en-us/articles/48438638045459-Spark-pricing-and-billing-FAQ#billing)
+- - [Existing customers and legacy plans](https://support.productboard.com/hc/en-us/articles/48438638045459-Spark-pricing-and-billing-FAQ#existing-customers-and-legacy-plans)
+- - [See also](https://support.productboard.com/hc/en-us/articles/48438638045459-Spark-pricing-and-billing-FAQ#see-also)
+- ## Pricing
+- - Pre-built integrations to Notion, Google Drive, Confluence and many other customer feedback tools.
+- Spark is included in all Productboard plans.
+- The following plans are available (prices shown for annual billing):
+- | **Plan** | **Monthly price** | **Annual price** | **Credits included** |
+- | Free | $0 | $0 | 50 credits/month |
+- | Plus | $25 | $19/maker/month | 250 credits/maker/month |
+- | Business | $75 | $59/maker/month | 500 credits/maker/month |
+- | Enterprise | Custom | Custom | 1,500 base credits / month + 800 credits/maker/month |
+
+### id-490 — Canny's billing plans | Canny Help Center
+URL: https://help.canny.io/en/articles/9131812-canny-s-billing-plans
+Chars: 11277
+- As of June, 2026, Canny offers 3 different billing plans:
+- - Free
+- [Full overview of Canny's pricing](https://canny.io/pricing)
+- This article answers each plan's FAQs and explains in detail the features and restrictions of each option.
+- # Legacy Starter and Growth plans
+- Users who signed up for a paid plan (Starter & Growth) before May 9th, 2025 are grandfathered into the previous subscription tiers. If you are on a legacy plan and would like to move to the new pricing, you can start a chat or email us at [
+- # Current plans
+- - Canny pricing is largely based on [tracked users](https://help.canny.io/en/articles/1129559-what-is-a-tracked-user). A tracked user is anyone with a post, vote, or comment attributed to them. [Learn more about tracked users](https://help.
+- - As of May 9th, 2025, [Autopilot credits](https://help.canny.io/en/articles/10706905-autopilot-credits) are no longer capped on Canny's new Free, Pro, and Business plans. Limits are still in effect for legacy plans (Starter and Growth).
+- - All plans offer unlimited posts, boards, and admin seats with the Contributor [admin role](https://help.canny.io/en/articles/3847317-admin-roles).
+- - Every plan includes a public roadmap and a changelog.
+- ## Monthly spending limit
+- Canny allows you to set a monthly spending limit on paid plans. This ensures you're not caught off-guard by a sudden increase in user participation. You can set a spending limit in the [Billing page](https://canny.io/redirect?to=%2Fadmin%2F
+- [![](https://downloads.intercomcdn.com/i/o/dk4rtzsf/1534669451/3122e2714e36afec4819a1827746/image.png?expires=1798228800&signature=425e856fba4c64c0b554c9ef6375988972d17b4a4408008aef179ab117389c29&req=dSUkEs94lIVaWPMW1HO4zS9q%2Btdb4fvJp7d8iy
+- # Tracked user limits by plan
+- - Free plan: 25 tracked users
+
+### id-491 — UserVoice Pricing | Launch, Business and Enterprise Plans
+URL: https://uservoice.com/pricing
+Chars: 11884
+- **Year-end offer:** free migration, data ingestion and onboarding when you sign up before December 31.free migration, data ingestion and onboarding before Dec 31. [Book a demo](https://uservoice.com/demo)
+- Pricing
+- # Simple plans. Unlimited feedback.
+- Every modern plan includes unlimited feedback, unlimited portal users, unlimited view-only admins, the UserVoice agent and every core integration.
+- [Billed yearly\
+- Save 17%](https://uservoice.com/pricing#) [Billed monthly](https://uservoice.com/pricing#)
+- $1,000
+- Starting at $12,000, billed yearly
+- - **20 admins**, then $40 per admin / month
+- - Unlimited view-only admins
+- - Unlimited feedback and portal users
+- - UserVoice agent, UserVoice MCP and API
+- $1,833
+- Starting at $22,000, billed yearly
+- - **50 admins**, then $40 per admin / month
+- - One guided kickoff call to plan your setup
+
+### id-492 — Aha! Roadmaps pricing details
+URL: https://www.aha.io/roadmaps/pricing
+Chars: 19572
+- # Aha! Roadmaps pricing
+- [Try free for 30 days](https://www.aha.io/signup?product=roadmaps&referrer=%2Froadmaps%2Fpricing)
+- $74
+- $59
+- $124
+- $99
+- All read-only users free
+- Everything in the Premium plan plus:
+- Ability to add individual [Aha! Discovery](https://www.aha.io/discovery/pricing) users, [Aha! Whiteboards](https://www.aha.io/whiteboards/pricing) users, and [Aha! Knowledge](https://www.aha.io/knowledge/pricing) users
+- $Annual only
+- $149
+- Everything in the Enterprise plan plus:
+- - Create unlimited studies
+- - Conduct unlimited interviews
+- $40
+- (minimum 3 users)
+
+### id-493 — Strategic Roadmaps (Roadmunk) pricing | Tempo
+URL: https://www.tempo.io/pricing/roadmaps
+Chars: 7184
+- $19.00
+- per editor / per month
+- billed annually
+- [Start Free Trial](https://login.roadmunk.com/signup)
+- This plan includes:
+- - Unlimited roadmaps
+- - Unlimited shareable and interactive roadmaps without viewer limits
+- $49.00
+- - API access tokens
+- $9 per collaborator / month
+- $99.00
+- - On-demand account usage reports
+- - Seamless login with Single Sign-On (SSO) integration
+- - Packages include up to 10 free reviewers
+- $5.00
+- per additional reviewer / per month
+
+### id-494 — Pricing - Userpilot
+URL: https://userpilot.com/pricing/
+Chars: 10584
+- Pricing
+- # Choose Your Path to Growth: Flexible Plans for Every Stage
+- Scalable pricing tailored to your growth, based on Monthly Active Users
+- $299/moBilled annually
+- [Get Started Free](https://run.userpilot.io/signup)
+- #### Features Include
+- - Up to 2,000 Monthly Active Users
+- - Usage Trends Analysis
+- From $849/moBilled annually
+- - 100k Free Emails / Month
+- - 5k Free Session Replays / Month
+- - Premium CRM Integrations
+- - Security Audit & Compliance
+- 5,000Free AI session analyses
+- Understand how users interact with the AI agents inside your product.
+- - Agent usage tied to retention & Adoption
+
+### id-495 — Pricing: Simple, All-Inclusive Plans | Appcues
+URL: https://www.appcues.com/pricing
+Chars: 8542
+- Product usage, surveys, conversations, and intent, joined with your CRM and warehouse and open to the whole company.
+- ## Pricing that makes dollars and sense
+- $9,000/year
+- [See what each plan includes ↓](https://www.appcues.com/pricing#compare)
+- From $9,000/year
+- - Price scales with monthly active users, up to 50,000
+- Custom pricing
+- [![The Appcues workspace tour: Ask, answer, and launch with Appcues](https://cdn.prod.website-files.com/6a3458f1671a8f55edaa1863/6aed628b8e7543ae7466eb5c_pricing-product-tour.webp)](https://appcues.navattic.com/4t2c0igf)
+- ### Pricing that grows with you, not against you
+- - **Unlimited seats** for every team that touches the customer
+- - **Every feature, ungated,** plus every integration from day one
+- - **Simple value metrics:** active users, products installed, and published experiences
+- Partnership is built into every plan. Premium services are available when you want extra help. Work alongside our experts, or hand them the heavy lifting.
+- - Limited surface area
+- [See the plan](https://www.appcues.com/lp/switch-to-appcues-renewal)
+- 1. 1**Evaluate (under a week).** Technical review, a look at your current guides, and a plan built around your renewal date.
+
+### id-496 — Pricing | Chameleon
+URL: https://www.chameleon.io/plans
+Chars: 7531
+- Pricing
+- # Plans that grow with you
+- [Start 14-day free trial](https://www.chameleon.io/signup)
+- No credit card · Get 10k AI credits
+- Pricing by monthly tracked users
+- Pricing scales as you grow, so there are no surprises. For exact pricing based on your user count, [book a call](https://www.chameleon.io/demo).
+- $750
+- /mo
+- [Start free trial](https://www.chameleon.io/signup)
+- 10,000 free AI credits included
+- $1,750
+- /month - billed annually
+- - Unlimited live experiences
+- - Unlimited localization
+- #### Startup plan
+- Starts at $279 for 2,000 MTUs
