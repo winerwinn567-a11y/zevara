@@ -6856,3 +6856,266 @@ Chars: 12971
 - | [Labels & tags](https://akiflow.com/features/projects-folders) | Yes |
 - | [Availability sharing](https://akiflow.com/features/meeting-link) | Yes |
 - | [Keyboard shortcuts](https://akiflow.com/features/shortcuts) | Yes |
+
+
+### id-439 — Pricing - Sunsama
+URL: https://www.sunsama.com/pricing
+Chars: 11412
+- # Try it for free for 14 days.
+- ### Free trial
+- No credit card required. Unlimited access to all features.
+- $014-day free trial
+- [Try for free](https://app.sunsama.com/signup)
+- ### Pro Plan
+- One plan for busy professionals.
+- Yearly Monthly
+- $17per month, billed yearly (USD)
+- $22per month, billed monthly (USD)
+- - Unlimited usage
+- - Unlimited integrations
+- - AI + MCP + Zapier
+- For enterprises with custom security, compliance, integration and billing needs.
+- - SCIM + Audit Logs
+- - ![Zapier](https://pub-f7ae218077e542729e28e6f8f45a9a40.r2.dev/images/63ea391fea6422bbb2e66757_logo-zapier.svg)
+
+### id-440 — Pricing | Motion
+URL: https://www.usemotion.com/pricing
+Chars: 2136
+- Pricing
+- # A plan for everyone
+- Start your free trial. Risk free. Cancel anytime.
+- Pay monthly
+- Pay annually (Save 33%)
+- This plan is not available
+- $19/seat/mo
+- - AI Task Planner
+- - Unlimited Storage
+- - Integrations
+- - 7,500 credits/seat/month
+- For power users and businesses with complex needs
+- $29/seat/mo
+- - Team Capacity Planning
+- - Central Billing
+- - 15,000 credits/seat/month
+
+### id-441 — Login | Toggl Plan
+URL: https://accounts.toggl.com/plan/login/
+Chars: 273
+- # Log in and get planning!
+- [Sign up for an account](https://accounts.toggl.com/focus/signup/?origin=plan)
+
+### id-442 — Time Management & Invoicing at Cost Effective Pricing | Harvest
+URL: https://www.getharvest.com/pricing
+Chars: 7428
+- # Simple & flexible pricing
+- Get started on any plan with a free trial. No credit card required.
+- ## Free
+- individual freelancers
+- $0forever
+- **Free** includes:
+- The usage of some features may require the payment of fees. [See our Help Center](https://support.getharvest.com/hc/en-us).
+- $9seat/month
+- $108 per seat, billed annually
+- $11seat/month
+- free trial](https://www.getharvest.com/signup)
+- All **Free** features, and:
+- - Unlimited seats
+- - Accounting and payment integrations
+- Your base rate includes core features. As your team grows, additional invoices, projects, clients, and tasks are billed based on what you use, so you're never overpaying.
+- $14seat/month
+
+### id-443 — https://clockify.me/pricing
+URL: https://clockify.me/pricing
+Chars: 0
+- No pricing-related lines extracted; manual inspection required.
+
+### id-444 — Hubstaff Pricing Plans | Flexible Features for Your Team
+URL: https://hubstaff.com/pricing
+Chars: 7393
+- Sign up for a **free 14-day trial.** No credit card required. 30-day money-back guarantee.
+- [Start free trial](https://hubstaff.com/signup)
+- 2 months free
+- $499/ seat / mo
+- [Choose Starter plan](https://hubstaff.com/signup)
+- - Limited reports
+- - Limited payments
+- - Limited screenshots
+- - Limited app & URL tracking
+- $750/ seat / mo
+- Advanced tools, reporting, and one integration for growing teams.
+- [Choose Grow plan](https://hubstaff.com/signup)
+- - 1 integration
+- Insights trial
+- $10/ seat / mo
+- Payments, scheduling, and unlimited integrations for larger teams.
+
+### id-445 — Time Doctor pricing | One price. Everything you need.
+URL: https://www.timedoctor.com/pricing
+Chars: 6772
+- # Time Doctor pricing
+- ## Every feature, for $12 per user per month
+- See what your team is working on, validate the records behind every hour you pay for, and see who's stretched and who has capacity. Time Doctor AI is in the same plan.
+- Billed annually, or $14 per user month to month.
+- Try every feature free, no credit card required.
+- Estimate your monthly cost
+- Just an estimate. You don't commit to a number of users to start the free trial.
+- | Users | Billed annually | Billed monthly |
+- | 10 | $120 | $140 |
+- | 25 | $300 | $350 |
+- | 50 | $600 | $700 |
+- | 100 | $1,200 | $1,400 |
+- | 250 | $3,000 | $3,500 |
+- Monthly cost. For any other team size, multiply your users by $12 (billed annually) or $14 (billed monthly).
+- The optional [Data & Security](https://www.timedoctor.com/pricing#data-security) add-on is $3 more per user billed annually, or $4 monthly, from 15 users.
+- More than 50 people? [Ask about volume pricing](https://www.timedoctor.com/book-demo?homecta=pg-pricing-b2-estimator-volume)
+
+### id-446 — Everhour Pricing: Free Time Tracking or Full-Featured Team Plan
+    
+URL: https://everhour.com/pricing
+Chars: 4166
+- # Simple pricing
+- No upsells·no feature gating·no hidden limits. One price, every feature included. Start using Everhour for free — no credit card needed.
+- ### Free
+- $0
+- Absolutely free for up to 5 seats.
+- - Limited features
+- Includes 14-day trial of all features
+- $8.50
+- Monthly / per Seat, billed yearly
+- - All features
+- - Unlimited seats
+- - Native integrations
+- - Billing, budgeting & invoicing
+- Minimum 5 seats
+- [Get in touch](mailto:ask@everhour.com?subject=Everhour%20Custom%20Plan%20Inquiry)
+- Minimum 50 Seats
+
+### id-447 — Timely: Pricing for Every Team Size
+URL: https://www.timely.com/pricing/
+Chars: 14713
+- Pricing
+- # Timely Pricing & Plans
+- Team time management, automated with AI on every plan.
+- For freelancers and teams of up to 5
+- $9 usd/mo$11 usd/mo
+- billed yearlybilled monthly
+- - Up to 5 users
+- [Start your free trial](https://app.timelyapp.com/join)
+- - API and AI tool (MCP) access
+- $16 usd/mo$20 usd/mo
+- - No project limit
+- - Up to 50 users
+- ## Unlimited
+- For larger teams planning capacity across the business
+- Extra capacity management, planning, and security at scale.
+- $22 usd/mo$28 usd/mo
+
+### id-448 — RescueTime: Simple plans. Powerful focus.
+URL: https://www.rescuetime.com/plans/
+Chars: 12827
+- ### Features
+- [Learn More](https://www.rescuetime.com/features/focus/solo)
+- [Learn More](https://www.rescuetime.com/features/focus/team)
+- [Learn More](https://www.rescuetime.com/features/bundle/solo)
+- [Learn More](https://www.rescuetime.com/features/bundle/team)
+- ## Compare features across plans
+- ## $7/monthAnnual - $84 USD
+- ## $9/month
+- Focus features for individuals
+- [Try Solo](https://www.rescuetime.com/plans/#)
+- ## $12/monthAnnual - $144 USD
+- ## $15/month
+- Timesheets plus Focus features for individuals
+- [Try Solo+](https://www.rescuetime.com/plans/#)
+- ## $10/monthAnnual - $120 USD
+- ## $12/month
+
+### id-449 — https://reclaim.ai/pricing
+URL: https://reclaim.ai/pricing
+Chars: 0
+- No pricing-related lines extracted; manual inspection required.
+
+### id-450 — Pricing | JazzHR
+URL: https://www.jazzhr.com/pricing
+Chars: 7275
+- Pricing
+- Choose the plan that works the way your team does.
+- Save up to 24% by paying yearly
+- $1,000/yr
+- billed annually
+- - LinkedIn Recruiter Integration
+- [Get started](https://buy.jazzhr.com/direct-checkout?purchase=/offers2/Hero%20Plan%20-%20Annual%20-%20Direct)
+- $3,480/yr
+- [Get started](https://buy.jazzhr.com/direct-checkout?purchase=/offers2/Plus%20Plan%20-%20Annual%20-%20Direct)
+- [Compare all features](https://www.jazzhr.com/pricing#compare-plans)
+- $5,508/yr
+- [Get started](https://buy.jazzhr.com/direct-checkout?purchase=/offers2/Pro%20Plan%20-%20Annual%20-%20Direct)
+- \*Job posting and syndication availability is subject to eligibility criteria at JazzHR's sole discretion and may be limited by third-party job board partner restrictions, feed eligibility requirements, and applicable usage limits.
+- \*Standard pricing does not apply to staffing or recruiting agencies, HR service providers, franchises, multi-location businesses, organizations with over 250 employees, or certain other types of organizations at JazzHR's discretion. Terms,
+- Compare features across plans to find the best match for your hiring needs.
+- Post Jobs to Free Job Boards
+
+### id-451 — https://www.manatal.com/pricing
+URL: https://www.manatal.com/pricing
+Chars: 0
+- No pricing-related lines extracted; manual inspection required.
+
+### id-452 — Pricing | Tellent Recruitee
+URL: https://recruitee.com/pricing
+Chars: 22172
+- # Plans that grow with you
+- Choose the plan that best fits your hiring needs:
+- This plan includes:
+- 200+ integrations via marketplace
+- Unlimited data storage
+- Store unlimited candidate, job, and requisition data without worrying about space limits.
+- Get real-time help via live chat and access support tailored to your region and language for faster, more relevant assistance.
+- API access
+- Integrate with your existing systems using our robust API.
+- See all features
+- Not ready for a demo? [Start free trial](https://auth.tellent.com/sign-up)
+- All Start features, plus
+- Unlimited job posts
+- No limits on active job postings - hire as much as you need.
+- AI-powered Screening Assistant (100 credits/month)
+- For HR teams needing advanced analytics, compliance & integrations
+
+### id-453 — Pricing | Teamtailor
+URL: https://www.teamtailor.com/en/pricing/
+Chars: 3787
+- - ![](https://www.teamtailor.com/images/ref/check.svg)Unlimited job postings and unlimited users
+- - ![](https://www.teamtailor.com/images/ref/check.svg)Customer support for all users
+- - ![](https://www.teamtailor.com/images/ref/check.svg)Over 250 features, and growing
+- - ![](https://www.teamtailor.com/images/ref/check.svg)Integration with your existing HR tech stack
+- - ### 550+ Integrations & Open API
+- We're independently audited every year under SOC 2 Type 2, to make sure data is managed securely across all our systems.
+
+### id-454 — 
+  Talent Acquisition Suite Pricing | SmartRecruiters
+URL: https://www.smartrecruiters.com/pricing/
+Chars: 7573
+- [Talk to an expert →](https://www.smartrecruiters.com/pricing/#)
+- KEY FEATURES:
+- - ![](https://www.smartrecruiters.com/wp-content/themes/smartrecruiters/img/2025/infinite-logo-scroller/SVGs/Public-Storage.svg)
+
+### id-455 — Get a Free Demo of iCIMS Recruiting Software
+URL: https://www.icims.com/get-demo/
+Chars: 15857
+- - [Integrations](https://www.icims.com/products/talent-cloud-platform/integrations/) \>
+- ### [Infirmary Health](https://www.icims.com/community/success-stories/infirmary-health/?targeting_method=FeaturedStoryCTA)
+- [Read story](https://www.icims.com/community/success-stories/infirmary-health/?targeting_method=FeaturedStoryCTA)
+- [ICIMS AI \>](https://www.icims.com/products/ai-recruiting-software/?vendor=Website&targeting_method=TopNav&asset=Demo-TalentCloudAI-BR&asset_type=Demo&product_interest=Talent%20Cloud%20AI&ad_campaign=7018X0000017ILBQA2) [Integrations \>](h
+
+### id-456 — Jobvite Pricing | Find the Right Talent Acquisition Solution for You
+URL: https://www.jobvite.com/pricing
+Chars: 3641
+- Jobvite Pricing
+- [Get My Quote](https://www.jobvite.com/pricing#get-quote)
+- ### [AI Interview Companion](https://www.jobvite.com/pricing/ai-interview-companion)
+- Employee Referrals24Active Referrals8Hired This Month$2.4kRewards PaidJDJane DoeReferred by Mike T.HiredASAlex SmithReferred by Sarah K.Interview
+- ## Jobvite Pricing FAQs: Your Questions, Answered
+- Everything you need to know about Jobvite pricing and plans.
+- Jobvite provides flexible, scalable pricing tailored to your hiring needs. You can start with the core Jobvite applicant tracking system (ATS) and add modules like Onboarding, AI Companion, and recruitment marketing software as needed. This
+- Yes, Jobvite integration capabilities play nice with your HRIS, payroll, background checks, assessments, and pretty much everything else in your HR tech stack. Data flows smoothly between systems, accuracy stays intact, and your team isn't 
+- Users consistently praise Jobvite for improving recruitment efficiency and reducing time spent on administrative tasks. They appreciate that Jobvite ATS adapts to existing processes while delivering substantial ROI returns and improving emp
+- Your hiring isn’t one-size-fits-all. Your pricing shouldn’t be either. Tell us what you’re solving for, and we’ll build a plan that fits.
