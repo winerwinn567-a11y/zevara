@@ -8502,3 +8502,206 @@ Relevant homepage excerpts:
 - ![Supermetrics AI chat replying with a LinkedIn migration plan table and a link to the saved record](https://supermetrics.com/cdn-cgi/image/onerror=redirect,width=1920,height=960,format=png/https://cdn.sanity.io/images/8
 - Get enterprise-grade marketing intelligence without enterprise overhead. Supermetrics sets up in minutes, offers predictable pricing, and scales as your channels and growth ambitions expand.
 - ## “Typically if a big corporation wants to do sales or marketing mix modeling, the process can take up to one year. However, if we automate the data transfer, it’ll take less time, less manpower, and less cost to do dat
+
+
+### id-553 — Open Source Cloud ERP Software | ERPNext
+Homepage: https://erpnext.com/
+HTTP: 200 | Text chars: 33509
+Pricing-related links:
+- https://frappe.io/erpnext/pricing
+Relevant homepage excerpts:
+- ERPNext is a 100% open-source enterprise resource planning software with a modern, comprehensive, and user-friendly Enterprise Resource Planning (ERP) solution. We don't have any features hidden behind expensive paywalls
+- ERPNext is a comprehensive enterprise resource planning software with everything your business needs to operate and grow. This includes accounts, invoicing, sales, procurement, stock, manufacturing, projects, POS, HR, pa
+- ✓ Pricing rules
+- ✓ Production planning
+- ✓ Quality assurance plans
+- - Pricing rules
+- - Production planning
+- - Quality Assurance Plans
+- - Pricing Rules
+- - Material Resource Planning
+- - Quality Assurance Plans
+- ### No per-user pricing; pay only for hosting
+
+### id-554 — NetSuite ERP: AI-Powered Cloud Accounting and Financial Management Software
+Homepage: https://www.netsuite.com/
+HTTP: 200 | Text chars: 10735
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- - ![Lonely Planet](https://www.netsuite.com/portal/assets/netsuite-design-system/img/logos/logo-lonely-planet.png)
+- **45% cost reduction**\
+
+### id-562 — Inventory Management Software - Made Easy - inFlow
+Homepage: https://www.inflowinventory.com/
+HTTP: 200 | Text chars: 7405
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- inFlow’s built-in AI Report Assistant gets you fast, insightful answers about your orders and inventory. Or hook up Claude through inFlow’s MCP to create orders or update pricing by just chatting.
+- ![A product in inFlow showing 75 in stock, its price, and a serial number barcode label](https://www.inflowinventory.com/wp-content/uploads/2026/09/Frame-1261152323.png)
+- ![inFlow features: organize products, stock tracking, pricing and costing, reordering, and barcoding](https://www.inflowinventory.com/wp-content/uploads/2026/09/inflow-features-tags.png)
+- Every plan includes technical support from our teams in Toronto and Lisbon.
+
+### id-570 — ShipMonk: Leading 3PL Fulfillment for D2C Ecommerce Brands
+Homepage: https://www.shipmonk.com/
+HTTP: 200 | Text chars: 18803
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- Our AI-powered Virtual Carrier Network balances speed, reliability, and costs to get orders out to customers faster.
+- ## From shipping cost to growth engine
+- Our AI shows shoppers a delivery date they can trust, on the product page and at checkout. Then the Virtual Carrier Network picks the best carrier to keep that promise, at your guaranteed rate. Dense volume across our ca
+- **$36M+** in carrier cost reductions
+- ### One network with predictable costs
+- On every order, ShipMonk’s VCN finds the carrier best placed to hit the promised date, so your costs stay predictable and your delivery promise holds.
+- Our AI weighs carrier capacity, on-time performance and more to show one reliable date on the product page and at checkout.
+
+### id-578 — Quillbot: Write, Design & Create
+Homepage: https://quillbot.com/
+HTTP: 200 | Text chars: 14898
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- ## The only AI subscription you'll ever need
+
+### id-580 — Free AI Grammar Checker - LanguageTool
+Homepage: https://languagetool.org/
+HTTP: 200 | Text chars: 11364
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- - Max-Planck-Gesellschaft
+- ## Integrates With Your Favorite Office Program
+
+### id-581 — DeepL Write: AI-powered writing companion
+Homepage: https://www.deepl.com/en/write
+HTTP: 200 | Text chars: 1486
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- No pricing-related excerpt detected
+
+### id-582 — MarketMuse is now part of Siteimprove.ai
+Homepage: https://www.marketmuse.com/
+HTTP: 200 | Text chars: 3556
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- ### Briefs and planning
+- content you plan and draft can be checked against WCAG before it
+- content plan.
+- research, planning, and brief-writing tools are now
+- Yes. Nothing changes. Your content plans, briefs,
+
+### id-586 — outranking.io | 522: Connection timed out
+Homepage: https://outranking.io/
+HTTP: 522 | Text chars: 1129
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- No pricing-related excerpt detected
+
+### id-596 — Background Remover: Remove BG from an image for free | Canva
+Homepage: https://www.remove.bg/
+HTTP: 200 | Text chars: 8883
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- - Yes, you can try the background remover with a limited number of free high-resolution downloads. Upgrade to a paid plan to unlock unlimited downloads.
+
+### id-601 — Insightly CRM: Modern, scalable Customer Relationship Management software platform
+Homepage: https://www.insightly.com/
+HTTP: 200 | Text chars: 13146
+Pricing-related links:
+- https://accounts.insightly.com/?plan=trial
+Relevant homepage excerpts:
+- ![Insightly CRM pipeline board showing deal stages, ticket history and email open rates](https://www.insightly.com/wp-content/uploads/2026/08/img-hero-desktop.webp)
+- [Start my free trial](https://accounts.insightly.com/?plan=trial)
+- Insightly’s significantly faster go live time plus a low total cost of ownership put the time to ROI for Insightly way
+
+### id-603 — SugarAI (formerly SugarCRM) | Precision Selling CRM
+Homepage: https://www.sugarcrm.com/
+HTTP: 200 | Text chars: 9339
+Pricing-related links:
+- https://sugarai.com/pricing
+Relevant homepage excerpts:
+- - SugarAI integrates with modern and legacy systems, including almost every ERP.
+- [**Pricing request**\
+- Figure out the cost for you.\
+- [Pricing](https://sugarai.com/pricing)
+
+### id-605 — CRM Made Simple | Capsule CRM
+Homepage: https://capsulecrm.com/
+HTTP: 200 | Text chars: 75092
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- "Well priced, easy to use and quick"
+- "Well priced, easy to use and quick"
+- "Well priced, easy to use and quick"
+- "Well priced, easy to use and quick"
+- "Well priced, easy to use and quick"
+- "Well priced, easy to use and quick"
+- "Well priced, easy to use and quick"
+- "Well priced, easy to use and quick"
+- "Well priced, easy to use and quick"
+- "Well priced, easy to use and quick"
+- "Well priced, easy to use and quick"
+- "Well priced, easy to use and quick"
+
+### id-620 — Customer Experience (CX) | Oracle
+Homepage: https://www.oracle.com/cx/
+HTTP: 200 | Text chars: 1959
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- Oracle Fusion Cloud Sales Command Center demonstrates the system-of-outcomes model behind Oracle Fusion Agentic Applications. In this demo, specialized AI agents reason over business conditions, share context across cust
+
+### id-621 — SentinelOne | AI-Powered Enterprise Cybersecurity Platform
+Homepage: https://www.sentinelone.com/
+HTTP: 200 | Text chars: 16120
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- No pricing-related excerpt detected
+
+### id-626 — All-in-One Cybersecurity Protection: Antivirus, VPN & Scam Guard
+Homepage: https://www.malwarebytes.com/
+HTTP: 200 | Text chars: 14528
+Pricing-related links:
+- https://www.malwarebytes.com/pricing
+Relevant homepage excerpts:
+- [Download now](https://malwarebytes.com/getprotection) [Explore plans](https://www.malwarebytes.com/pricing)
+- [Visit the app store](https://malwarebytes.com/getprotection) [Explore plans](https://www.malwarebytes.com/pricing)
+- ## Plans that put your safety first
+- 60-day money-back guarantee on all annual plans
+- **\[ List Price \]/yr.**
+- **\[ List Price \]/yr.**
+- **\[ Purchase Price \]/yr**
+- ~~\[ List Price \]/yr.~~
+- **\[ List Price \]/yr.**
+- **\[ List Price \]/yr.**
+- **\[ Purchase Price \]/yr****.**
+- **~~\[ List Price \]/yr.~~**
+
+### id-630 — Netskope: modern security and networking for the cloud and AI era
+Homepage: https://www.netskope.com/
+HTTP: 200 | Text chars: 16115
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- Reduce cost and complexity using one cloud-native open platform, one console, one client, and one private security cloud.
+- One easy-to-use platform that modernizes security and networking while removing costs and complexity.
+- One easy-to-use platform that modernizes security and networking while removing costs and complexity.
+- The Netskope One Orchestrator provides a single point for policy management across all components of the Netskope One platform. The 100% cloud-based console unifies management of SSE, SD-WAN, AI security and data securit
+- The Netskope One Orchestrator provides a single point for policy management across all components of the Netskope One platform. The 100% cloud-based console unifies management of SSE, SD-WAN, AI security and data securit
+- Cost savings
+
+### id-631 — Agentic Security for People, Data, and AI | Proofpoint US
+Homepage: https://www.proofpoint.com/us
+HTTP: 200 | Text chars: 9105
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- No pricing-related excerpt detected
