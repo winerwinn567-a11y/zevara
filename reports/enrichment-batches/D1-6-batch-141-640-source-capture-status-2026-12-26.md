@@ -6,10 +6,10 @@
 - No catalog profile was marked Verified; Main and Production were not changed.
 
 ## Source retrieval
-- Existing candidate-source batch: 408/408 scrape operations completed successfully (job `job_59e0a9047117c034482aca66`; billed 373.45 included credits).
+- Existing candidate-source batch: 408/408 scrape operations completed successfully (job `job_59e0a9047117c034482aca66`; billed 373.45 credits).
 - The review queue initially showed 94/500 profiles with no candidate URL.
-- Official-domain search for those 94 profiles: 94/94 completed (job `job_2c6647a863e42573983a93a2`; billed 175.45 included credits).
-- Official pricing pages discovered and fetched for 93 of the 94 profiles; all fetch jobs completed. ID 586 (Outranking) remains unresolved: official host `outranking.io` returned a Cloudflare 522 timeout; third-party lookalikes were excluded.
+- Official-domain search for those 94 profiles: 94/94 completed (job `job_2c6647a863e42573983a93a2`; billed 175.45 credits).
+- Official-domain searches for 94 profiles completed; 93 result URLs were fetched. Cross-check against the original profile JSON shows 59 URLs already present, 7 equivalent after slash/query normalization, and 27 materially different candidates. Of those 27, 13 appear to be help/docs/blog/legal/signup/homepage/product pages rather than dedicated pricing pages and need claim-level review. ID 586 (Outranking) remains unresolved: official host `outranking.io` returned a Cloudflare 522 timeout; third-party lookalikes were excluded.
 - New source excerpts and search-discovery reports were committed under `reports/enrichment-batches/D1-6-*` on the PR head branch.
 - Existing 500-profile review queue remains the source for profile identity, candidate signal, and original field status. Search results/snippets and scraped excerpts are evidence candidates only; they are not themselves independent reviewer approval.
 
