@@ -4109,3 +4109,324 @@ Chars: 4822
 URL: https://www.airwallex.com/en-us/pricing
 Chars: 0
 - No pricing-related lines extracted; manual inspection required.
+
+
+### id-261 — Wise Business Fees & Pricing: Only Pay for What You Use
+URL: https://wise.com/us/pricing/business
+Chars: 3259
+- [Switch to Wise Personal](https://wise.com/us/pricing)
+- ### Wise Business pricing
+- Check the prices for each of our features.
+- Make low-cost global transfers with great rates, guaranteed](https://wise.com/us/pricing/business/send-money) [**Receive money** \
+- Get paid from abroad in the way that suits your business](https://wise.com/us/pricing/business/receive) [**Convert money** \
+- Exchange currencies quickly without hidden fees](https://wise.com/us/pricing/business/hold-fees) [**Use the Wise Multi-Currency Card** \
+- Save on your expenses in different currencies](https://wise.com/us/pricing/business/card-fees)
+- - All in for 31 USD
+- Get every Wise Business feature for one set-up fee
+- Spend over 25,000 USD (or equivalent) and you'll get a volume discount
+- Free
+- Fee varies by currency
+- - ##### Spending with your card
+- Relocated Wise card customers can check ATM fees under 'Your spending limits' in the app or on our [webpage](https://wise.com/cards/account-limits).
+- - ATM withdrawals up to a total of 250 USD per calendar month will not have an ATM withdrawal fee.
+- - 1.95 USD + 1.95% fee applies to each ATM withdrawal after you withdraw 250 USD in a calendar month.
+
+### id-264 — Pricing and Plans to Fit Your Needs | Ironclad
+URL: https://ironcladapp.com/pricing
+Chars: 40185
+- FLEXIBLE PRICING FOR EVERY CONTRACTING PROGRAM
+- # Pricing That Fits _the Way You Contract_
+- Build the right Ironclad solution for your team, with pricing shaped by your products, users, workflows, and growth. Get a tailored quote based on what you need today and where you’re going next.
+- Get started with one or more of our contract lifecycle management, AI assistant, or eSignature solutions. Bonus: Get access to our academy, community, and in-app guides for free!
+- Connect to your favorite apps with our API and integrations; unlock additional instances; or enhance your team’s success plan.
+- ## Millions of users worldwide trust Ironclad
+- ![The Dropbox logo featuring a blue, open box icon symbolizes innovation, with the word Dropbox in bold, black text on a light background—reflecting its integration of ai clm capabilities.](https://ironcladapp.com/wp-content/uploads/2025/06
+- ![extraspace storage logo](https://ironcladapp.com/wp-content/uploads/2025/09/2025_Website_Logo-Color_ExtraSpaceStorage_112x44.svg)
+- ![The Databricks logo features a red geometric cube design above the word databricks written in bold, black lowercase letters.](https://ironcladapp.com/wp-content/uploads/2025/07/Frame-2029269963.svg)
+- > “The _Salesforce integration makes it so easy for our sales team_ because they can automatically populate a workflow with information, which makes launching workflows quicker and easier.”
+- ![forrester wave report cover](https://ironcladapp.com/wp-content/uploads/2025/09/pricing-page-forrester-report-tall-e1686084640252.png)
+- Security Scorecard gave Ironclad a grade of A, higher than all of our known competitors.
+- Ironclad was built by legal professionals, for everyone. We pride ourselves on providing end-to-end contract management that anyone can use — meaning sales, procurement, operations, marketing and other departments also have the ability to c
+- **Do integrations cost extra?**
+- It depends; some integrations are complementary and some are an add-ons. Ironclad supports integrations with many popular platforms, like Coupa, HelloSign, and Box, as well as provide our own API. Our Salesforce integration is AppExchange a
+- [Request Demo](https://ironcladapp.com/pricing#request-demo)
+
+### id-265 — Juro | Pricing that works for all teams
+URL: https://juro.com/pricing
+Chars: 13259
+- # Find the right plan for your business
+- ## We’ll create a custom plan that works for your business
+- Consult with our team to understand which features and workflows work best for your business.
+- Pick integrations, configure SSO, and access our API to scale your workflows alongside your business.
+- [Read More](https://juro.com/pricing#)
+- $8000
+- saved per year
+- saved per month
+- [Hear Clio's story >](https://juro.com/pricing#)
+- [![](https://cdn.prod.website-files.com/612c95056c9d4b399ddfd2ef/686fc4921036db9271decdf0_play%20button.svg)](https://juro.com/pricing#)
+- [Hear Paul's story >](https://juro.com/pricing#)
+- contracts agreed annually with Juro
+- [See customer stories >](https://juro.com/pricing#)
+- [Hear Jessica's story >](https://juro.com/pricing#)
+- [Hear Victoria's story >](https://juro.com/pricing#)
+- [![](https://cdn.prod.website-files.com/612c95056c9d4b399ddfd2ef/68bfe15552854cc8ebe01e3a__.svg)](https://juro.com/pricing#faq)
+
+### id-266 — Packages
+URL: https://contractbook.com/pricing
+Chars: 18920
+- # Find the right plan for your needs. Start free.
+- SMB-friendly pricing
+- **Save** up to 25% with annual plans
+- Change the currency
+- USD
+- GBP
+- Start free trial
+- Key features:
+- **Up to** 100 signed contracts/year **\- with unlimited e-signatures**
+- [Compare features](https://contractbook.com/pricing#comparisson)
+- ![](https://cdn.prod.website-files.com/622f565bf125560c02725fde/665460eccf5e29d5c22f74c0_pricing-plan-2.svg)
+- [Request a quote](https://contractbook.com/pricing#sectionDemo)
+- 5 users included
+- - 5 Users included
+- ![](https://cdn.prod.website-files.com/622f565bf125560c02725fde/665460f0c6a41f56ad796200_pricing-plan-3.svg)
+- 10 users included
+
+### id-267 — SpotDraft Pricing and Plans
+URL: https://www.spotdraft.com/pricing
+Chars: 12826
+- # Pricing
+- - **Flexible Pricing:** Plans that fit your business, price based on contract volume. No wasted spend.
+- - **In-House Implementation, Always Included:** Our team helps set up your workflows & integrations, and migrate legacy contracts, no extra fees, no outsourcing.
+- ## Features
+- Get Pricing\
+- ![SpotDraft Contract Creation feature illustration](https://cdn.prod.website-files.com/5f2c07287a7a7437ea684517/69452337092b9fdd3f36847d_Contract%20Creation.avif)](https://www.spotdraft.com/pricing#w-tabs-0-data-w-pane-0) [**eSignatures**![
+- ![SpotDraft eSignature feature illustration](https://cdn.prod.website-files.com/5f2c07287a7a7437ea684517/6945233770ceec3c856747dc_ESIGN.avif)](https://www.spotdraft.com/pricing#w-tabs-0-data-w-pane-1) [**Automated Workflows**![Dropdown arro
+- Create your own workflows to automate key legal processes like contract creation, reviews, and approvals – no technical expertise required.\
+- ![SpotDraft automated workflows feature illustration](https://cdn.prod.website-files.com/5f2c07287a7a7437ea684517/69452337e737595235f87f77_Automated%20workflows.avif)](https://www.spotdraft.com/pricing#w-tabs-0-data-w-pane-2) [**Management 
+- ![SpotDraft Management and Repository feature illustration](https://cdn.prod.website-files.com/5f2c07287a7a7437ea684517/694523373ab594a562f4566b_Management%20and%20Repository.avif)](https://www.spotdraft.com/pricing#w-tabs-0-data-w-pane-3) 
+- Get complete, end-to-end implementation done for you. In-house experts set up all your contract templates workflow automations, and integrations. We’ll also migrate your contract data into SpotDraft for you. Every customer gets a dedicated 
+- ![SpotDraft implementation and support feature illustration](https://cdn.prod.website-files.com/5f2c07287a7a7437ea684517/69452337cccd64bbaeeba8d0_Implementation%20and%20Support.avif)](https://www.spotdraft.com/pricing#w-tabs-0-data-w-pane-4
+- ![SpotDraft Contract Creation feature illustration](https://cdn.prod.website-files.com/5f2c07287a7a7437ea684517/69452337092b9fdd3f36847d_Contract%20Creation.avif)
+- ![SpotDraft eSignature feature illustration](https://cdn.prod.website-files.com/5f2c07287a7a7437ea684517/6945233770ceec3c856747dc_ESIGN.avif)
+- ![SpotDraft automated workflows feature illustration](https://cdn.prod.website-files.com/5f2c07287a7a7437ea684517/69452337e737595235f87f77_Automated%20workflows.avif)
+- ![SpotDraft Management and Repository feature illustration](https://cdn.prod.website-files.com/5f2c07287a7a7437ea684517/694523373ab594a562f4566b_Management%20and%20Repository.avif)
+
+### id-268 — Agiloft Pricing Options - Contact Us & Get Quote
+URL: https://www.agiloft.com/pricing
+Chars: 19684
+- ## Get Pricing
+- ![Carhartt](https://cdn.prod.website-files.com/69d616f09e245e088a0baffa/6ae884c733cad682d1e35826_carhartt_logo_1.svg)
+- [Get Pricing](https://www.agiloft.com/pricing#)
+- Report on contract values, performance, KPIs, churn risk, etc. Identify top-performing negotiation and pricing. Optimize strategies. Eliminate unwanted auto-renewals.
+- Agiloft syncs with your existing enterprise tools through the choice of over 1,000 pre-built connectors so Finance, Sales, Legal, and IT all work from inside the tools they already use. No complicated IT support needed. [Explore Agiloft's i
+- ![](https://cdn.prod.website-files.com/69d616f09e245e088a0baffa/6a1d98f109615122d9e832ba_Connected%20PlanetScale%20account.webp)
+- ### Universal Integrations
+- ## Included Features:
+- ![Arrow Down](https://cdn.prod.website-files.com/69d616f09e245e088a0baffa/6ae35b66503fbf93dd42dcb2_features-arrow-down.svg)![Arrow Up](https://cdn.prod.website-files.com/69d616f09e245e088a0baffa/6ae35b6676ed00a2f11ed3ed_features-arrow-up.sv
+- ![Check icon](https://cdn.prod.website-files.com/69d616f09e245e088a0baffa/6ae34a394f896baa7a1db9c3_features-check.svg)
+- ![Info icon](https://cdn.prod.website-files.com/69d616f09e245e088a0baffa/6ae34a39bba5993f53341651_features-tooltip-info.svg)
+- Audit controls
+- Auto-check contracts against internal compliance policies. Get full audit trails.
+- Web services and REST API
+
+### id-269 — Contact Us - Icertis Contract Intelligence | Icertis
+URL: https://www.icertis.com/contact-us/
+Chars: 7194
+- ![](https://www.icertis.com/globalassets/5.-image-library/icons/two-color/features/user-experience.svg)
+- ### [Training & Certification](https://www.icertis.com/research/icertis-academy/)
+- We understand that success with our solutions goes beyond implementation; it's about empowering you with the knowledge and skills to optimize your contract management processes. Icertis Academy is your go-to resource for in-depth training, 
+- [Explore Icertis Academy](https://www.icertis.com/research/icertis-academy/)
+- ![](https://www.icertis.com/globalassets/5.-image-library/icons/two-color/features/secure-access.svg)
+- ![](https://www.icertis.com/globalassets/5.-image-library/icons/two-color/features/discovery.svg)
+
+### id-271 — MyCase Pricing | Start Your 10-Day Free Trial Today
+URL: https://www.mycase.com/pricing/
+Chars: 12648
+- MyCase Plans
+- Start your free trial. Full access. No credit card required.
+- Save $120/year
+- $50
+- $60
+- USD/user/month
+- [Try MyCase free](https://www.mycase.com/free-trial/)
+- No credit card required
+- - Unlimited Document Storage
+- - Client Portal (Limited)
+- Save $240/year
+- $100
+- $120
+- - Unlimited eSignature and Document Generation
+- - Premium Billing, Invoicing, and Reporting
+- - 70+ Integrations
+
+### id-272 — PracticePanther Pricing | Start for as Low as $49/Month
+URL: https://www.practicepanther.com/pricing/
+Chars: 16100
+- # Choose the perfect plan
+- Flexible plans to fit your firm, with no surprises
+- [Get Started](https://www.practicepanther.com/free-trial/)
+- MONTHLY
+- ANNUALLY(Save $120/user/year)
+- ## $59
+- ## $49
+- - [See All Features](https://www.practicepanther.com/pricing/#new-price-table-section)
+- ## $79
+- ## $69
+- ## $99
+- ## $89
+- - Native eSignature (Unlimited sends)
+- - LEDES Billing
+- ## $124
+- ## $114
+
+### id-273 — https://www.vanta.com/pricing
+URL: https://www.vanta.com/pricing
+Chars: 0
+- No pricing-related lines extracted; manual inspection required.
+
+### id-275 — Secureframe packages
+URL: https://secureframe.com/pricing
+Chars: 18810
+- Starting at $7,500/year
+- Features
+- - Custom Integrations
+- - System Security Plan (SSP)
+- - Plan of Action & Milestones (POA&M)
+- Feature
+- 300+ Native Integrations
+- Custom Integrations
+- Unlimited
+- Task Management and Bi-Directional Task Integrations
+- Access to the Secureframe Audit Partner Network
+- AI Questionnaire Response Automation (questions/yr)
+- \# of Document Requests/yr
+- Zapier Automation for Trust Center
+- Annual and One-Time Reviews
+- API
+
+### id-276 — Wiz pricing - get a custom quote | Wiz
+URL: https://www.wiz.io/pricing
+Chars: 1749
+- Pricing request
+- # Wiz Platform Pricing
+- Wiz licensing is designed to be simple and flexible while providing complete cloud and AI security from code to runtime. Unified offerings meet customers wherever they are on their cloud security journey while enabling teams to shift usage 
+
+### id-277 — Endpoint, Cloud & Identity Security Products | CrowdStrike
+URL: https://www.crowdstrike.com/en-us/pricing/
+Chars: 41427
+- Seraphic Enterprise BrowserSecure the modern workforce — protecting users, data and AI in the browser.](https://www.crowdstrike.com/en-us/platform/falcon-seraphic-enterprise-browser/)
+- - [Services RetainerOn-demand access to CrowdStrike expertise, from rapid response to long term resilience.](https://www.crowdstrike.com/en-us/services/services-retainer/)
+- Featured
+- - Pricing
+- [Pricing](https://www.crowdstrike.com/en-us/pricing/)
+- Falcon GoSimplified cybersecurity — install AI-powered antivirus to protect your business from ransomware and breaches.](https://www.crowdstrike.com/en-us/pricing/falcon-go/)
+- Falcon ProComprehensive cybersecurity — deploy rapidly with simplified policy enforcement & comprehensive cybersecurity solutions.](https://www.crowdstrike.com/en-us/pricing/falcon-pro/)
+- Falcon EnterpriseUnified endpoint security — unify security with AI-powered endpoint protection and real-time threat detection.](https://www.crowdstrike.com/en-us/pricing/falcon-enterprise/)
+- per endpoint / per year
+- per endpoint / per month
+- [View Order](https://www.crowdstrike.com/en-us/pricing/#checkout)
+- [Start free trial](https://www.crowdstrike.com/en-us/products/trials/try-falcon/)
+- Endpoint SecurityThe leader in EPP and EDR, built to secure the agentic endpoint.](https://www.crowdstrike.com/en-us/pricing/)
+- Next-Gen Identity SecurityContinuous Identity Security for human, non-human and AI identities.](https://www.crowdstrike.com/en-us/pricing/)
+- Cloud SecurityThe most complete CNAPP with unified agent and agentless protection, from code to cloud.](https://www.crowdstrike.com/en-us/pricing/)
+- SaaS SecurityLeading SaaS Security (SSPM) that delivers deep visibility into identities and misconfigurations.](https://www.crowdstrike.com/en-us/pricing/)
+
+### id-278 — Social Media Scheduler & Publishing Tool | Hootsuite Perch
+URL: https://www.hootsuite.com/perch
+Chars: 15802
+- [Start your free trial](https://www.hootsuite.com/plans?product=perch)[Request a demo](https://www.hootsuite.com/request-demo)
+- Perch suggests post angles, hooks, and campaign themes tuned to your audience and what’s trending right now.
+- Generate fresh ideas, draft content faster, and turn social insights into posts your audience actually cares about.
+- Plan ahead and schedule content to go live at the best time to post. Reach your target audience the moment they’re scrolling — and boost engagement as a result.
+- [Try it for free](https://www.hootsuite.com/plans?product=perch)[Request a demo](https://www.hootsuite.com/request-demo)
+- ## Plan, create, and publish — all from one Perch
+- Discover what your audience cares about, create content faster, and publish at the moments that matter. Perch combines planning, scheduling, collaboration, and Wisdom-powered recommendations in one workspace.
+- Measure your performance with [social media analytics](https://www.hootsuite.com/platform/analytics) in Perch. Take your social strategy to the next level by posting at the exact time your audience is online. See heat maps showing when to p
+- ## Plan and create great content in seconds
+- Create compelling, on-brand content in just a few clicks with built-in Canva and Adobe Express templates, free stock images, and effortless approval workflows. Plus, reach the right audience with a hashtag generator that automatically tags 
+- ![A social media calendar interface showing scheduled posts for June 7-13, 2026, with a Schedule Post panel displaying recommended times.](https://www.hootsuite.com/_next/image?url=https%3A%2F%2Fimages.ctfassets.net%2Fta4ffdi8h2om%2F4gHwVTc
+- ## See what's trending and capture your audience's attention
+- Figure out precisely what gets your audience engaged by tapping into social listening. [Find the latest hot topics](https://www.hootsuite.com/platform/trend-research) by industry and then have AI instantly draft posts based on those trends.
+- Check out a few of the top Hootsuite publishing features that help you whip up high-quality content, sell more online, and grow your following.
+- Get access to your favorite [Canva and Adobe Express templates](https://www.hootsuite.com/platform/integrations) right from Perch. Create from scratch or access your edited templates.
+- Draft and schedule posts in Hootsuite via your LLM of choice (Claude, ChatGPT, Gemini, etc.) using the Perch MCP connector from Hootsuite.
+
+### id-279 — Sprout Social Pricing - How Much Does Sprout Social Cost?
+URL: https://sproutsocial.com/pricing/
+Chars: 9529
+- ![](https://brandfolder.sproutsocial.com/VXTUTVL1/at/9k2rmpm96tvz8qnnghsfr9r4/pricing-gradient-mobile.png?auto=webp&format=png)
+- # Try Sprout free for 30 days
+- No credit card required. Annual billing.
+- ## Plans
+- $199per seat/month
+- [Start your free trial](https://app.sproutsocial.com/signup/start/standard_v11)
+- $299per seat/month
+- [Start your free trial](https://app.sproutsocial.com/signup/start/professional_v11)
+- - Unlimited social profiles
+- $399per seat/month
+- [Start your free trial](https://app.sproutsocial.com/signup/start/advanced_v11)
+- - The Sprout API and Helpdesk integrations
+- - Plan tailored to your enterprise business
+- - Dedicated service for hassle-free SSO setup
+- [Navigate to plan 1](https://sproutsocial.com/pricing/#card-0) [Navigate to plan 2](https://sproutsocial.com/pricing/#card-1) [Navigate to plan 3](https://sproutsocial.com/pricing/#card-2) [Navigate to plan 4](https://sproutsocial.com/prici
+- $79per seat/month
+
+### id-281 — AI-Powered Social Media Copilot & Strategy Builder | SocialBee
+URL: https://socialbee.com/ai-social-media-manager/
+Chars: 19943
+- # AI social media managerfor planning, creating & scheduling content
+- SocialBee Copilot brings AI for social media into one workflow. Build a clear strategy, get content ideas, create posts, and plan when to publish. Made for social media managers, agencies, businesses, marketing teams, and creators who want 
+- [Get started for free](https://app.socialbee.com/signup/)
+- No credit card required
+- SocialBee Copilot is an AI tool for social media planning and content creation that turns ideas into ready-to-publish posts. This social media management AI helps overcome writer’s block, build content plans, and generate optimized captions
+- [Try Copilot for free](https://app.socialbee.com/signup/)
+- Share your website, and Copilot reads your business details to understand your brand, tone and audience. No website? Answer a few questions in a short chat instead, and Copilot uses your answers as the starting point for your plan.
+- Copilot looks at your business and recommends the platforms that suit it. Review them, choose the ones you want, and connect them. Everything that follows is based on the channels you choose, so your content fits your audience.
+- [Start your free trial](https://app.socialbee.com/signup/)
+- - 14-day free trial
+- - No credit card required
+- [Try the free AI post generator](https://socialbee.com/ai-post-generator/)
+- ## Compare SocialBee’s AI social media management features
+- FEATURES
+- SocialBee’s AI-powered social media management tools help every user plan, create, and organize content. See how this social media management AI fits the way you work.
+- Get content ideas, keep your brand voice, and build a consistent calendar without starting from a blank page. Copilot helps you plan and draft posts.
+
+### id-282 — Social media planning for multiple brands | Planable
+URL: https://planable.io/social-media-planning/
+Chars: 9248
+- # Social media planning tool for each brand’s campaigns, assets & calendar
+- Plan in Feed, Calendar, Grid, and List views, with campaigns, labels, and a shared media library for each client. For social media managers at agencies and brands.
+- [Try for free](https://app.planable.io/register/)
+- [Book a demo](https://planable.io/book-a-demo/)
+- ![Frame 1407274251 (1)](https://planable.io/wp-content/uploads/2026/10/Frame-1407274251-1.png)
+- ###### Views for every kind of planning
+- Feed shows posts as your audience will see them, Calendar lets you drag and drop, List speeds up triage, and Grid previews an Instagram feed before it’s live (Pro and up).
+- ![](https://planable.io/wp-content/uploads/2026/10/Frame-1407274366.png)
+- ![](https://planable.io/wp-content/uploads/2026/11/Frame-1407274181-5.png)
+- ![](https://planable.io/wp-content/uploads/2026/10/Frame-1407274181-1.png)
+- Group posts into campaigns, label them by pillar, audience, brand, or product, and filter the calendar by either.
+- ![](https://planable.io/wp-content/uploads/2026/11/Frame-1407274362-e1793868383815.png)
+- Connect your content calendar to Google Calendar, Outlook, or any external calendar. See your social pipeline alongside your team's wider plans.
+- ![](https://planable.io/wp-content/uploads/2026/10/Frame-1407274142.png)
+- ![](https://planable.io/wp-content/uploads/2026/10/Frame-1407274181-2-1.png)
+- ![](https://planable.io/wp-content/uploads/2026/10/Visual-Container-1.png)
+
+### id-283 — What are Publer’s Plans and Pricing? | Publer Help Center | Social Media Guides
+URL: https://publer.com/help/en/article/what-are-publers-plans-and-pricing-15h4yqh/
+Chars: 9891
+- Articles on: [Plans & Pricing](https://publer.com/help/en/category/plans-pricing-c6qfh8/)
+- # What are Publer’s Plans and Pricing?
+- Publer offers different plans designed for individuals, creators, businesses, agencies, and larger organizations. You can choose between **Free, Professional, Business, and Enterprise**, depending on the features, number of social accounts,
+- With Publer's paid plans, you can have unlimited [Workspaces](https://publer.com/help/en/article/how-to-use-workspaces-on-publer-1j5jzil/) and as many social accounts as you need.
+- The number of social accounts is independent from the number of Workspaces. You can [increase or decrease the number of your social accounts and members](https://publer.com/help/en/article/can-i-downgrade-or-upgrade-my-subscription-at-anyti
+- A social account is a single social profile, Page, Group, or channel. For example, 5 Facebook Pages, 2 LinkedIn Pages, and 3 Instagram accounts count as 10 social accounts. For every 9 social accounts or additional members, the 10th one is 
+- # What are Publer's plans?
+- ### 1\. Free Plan
+- The **Free Plan** is best for individuals who are getting started with social media management.
+- - Free trials of selected paid features
+- - [Linkie](https://publer.com/help/en/article/what-is-publers-linkie-4lmfmd/) integration to create and manage your Link in Bio page
+- - [Canva integration](https://publer.com/help/en/article/how-to-design-illustrations-with-the-canva-integration-xavxfk/)
+- You can use the Free Plan for as long as you want.
+- Learn more about the [Publer Free Plan](https://publer.com/help/en/article/what-is-included-in-publer-free-dliovh/).
+- ### 2\. Professional Plan
+- The **Professional Plan** is designed for solopreneurs, creators, freelancers, and users who need more flexibility when managing their social media.
