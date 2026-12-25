@@ -36,3 +36,12 @@ Hasil ini adalah pemeriksaan struktur dan referensi evidence, bukan eksekusi pen
 ## CI dan batas perubahan
 
 Commit sebelumnya `4273720`: BENITEZH regression tests dan Catalog foundation tests lulus. PR #208 tetap Draft, open, unmerged. Main dan Production tidak diubah.
+
+## Follow-up exact catalog and Vimeo checks — 2026-12-26
+
+- Parsed the complete `features/catalog.json` on this branch: 1,250 catalog entries. All six IDs in the reconciliation set (801, 926, 1069, 1071, 1111, 1130) exist in the canonical catalog with the expected names.
+- Coupa (801) has a D1.6 profile in another batch. WebinarJam (926), Invoice Ninja (1069), Saleor (1071), TidyCal (1111), and Uploadcare (1130) remain absent from the specific batch files checked. Their catalog pricing URLs are null and price verification is unverified; no price or profile was fabricated.
+- Rechecked the Vimeo (169) structured profile directly: 13 plans, 43 limits, 11 feature groups, 20 integrations, 67 evidence records; zero duplicate evidence IDs and zero broken evidenceRefs. All plan records have name, status, billingInterval and billingUnit.
+- Inspected the JSON Schema file location and profile shape, but did not execute the repository's full JSON Schema validator locally in this check. The two passing CI workflows on the prior PR head are the automated test evidence; no independent reviewer is assigned.
+- Vimeo remains `in_progress` / `not_reviewed`. AI Highlights conflict remains unresolved; GBP/CAD/AUD direct web-checkout amounts and trial duration/card requirements remain unknown. Indonesia's Enterprise custom-subdomain exception is explicitly qualified and must not be presented as general consumer Vimeo access.
+- No catalog records were changed, no profile was promoted to `verified`, and Main/Production were not changed.
