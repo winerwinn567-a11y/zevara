@@ -7618,3 +7618,227 @@ The existing review queue had no candidate pricing/evidence URL for these 94 pro
 - ID 634: Darktrace — https://www.darktrace.com/
 - ID 635: Arctic Wolf — https://arcticwolf.com/
 - ID 639: Orca Security — https://orca.security/
+
+
+## Homepage discovery results
+
+### id-147 — Pabbly Connect - Automate All Your Integrations & Task
+Homepage: https://www.pabbly.com/connect/
+HTTP: 200 | Text chars: 51233
+Pricing-related links:
+- https://www.pabbly.com/connect/#pricing
+- https://payments.pabbly.com/subscribe/6062b38cdd7554075c8a6c98/STANDARD---one-time-payment-plan
+- https://payments.pabbly.com/subscribe/6062b54cdd7554075c8a6ca2/ULTIMATE---one-time-payment-plan
+- https://payments.pabbly.com/subscribe/69254dcf0d6dcb5fa7dbf7a7/pabbly-connect-one-time-plan-ultimate-plus-usd-1764049742
+- https://accounts.pabbly.com/signup/?s=pabbly-subscriptions&pl=https://payments.pabbly.com/subscribe/673b2124d3488a023015860a/pabbly-connect-monthly-plan-tier-1-per-month-10000-tasks?auth=success
+Relevant homepage excerpts:
+- [START NOW - IT'S FREE!](https://www.pabbly.com/connect/#pricing)
+- [START NOW - IT'S FREE!](https://www.pabbly.com/connect/#pricing)
+- 2. ChatGPT rates the lead by budget and requirements.
+- 2. AI rates it by budget and needs.
+- [START NOW - IT'S FREE!](https://www.pabbly.com/connect/#pricing)
+- [START NOW - IT'S FREE!](https://www.pabbly.com/connect/#pricing)
+- With the Pabbly Connect Unlimited Plan, your workflows consume zero tasks. With competitors, the same workflows consume tasks, forcing you to purchase multiple plans and spend 99X more money.
+- Unlimited Task Plan
+- [START NOW - IT'S FREE!](https://www.pabbly.com/connect/#pricing)
+- "If you love Zapier but hate its expensive monthly subscription fee, then this is the answer! I have never had to pay a monthly subscription fee for Zap subscription after I discovered the application existed!"
+- [START NOW - IT'S FREE!](https://www.pabbly.com/connect/#pricing)
+- ![PhonePe](https://www.pabbly.com/assets/images/billing/payment-gateways/PhonePe.png) PhonePe
+
+### id-148 — The easiest way to automate anything - IFTTT
+Homepage: https://ifttt.com/
+HTTP: 200 | Text chars: 37762
+Pricing-related links:
+- https://ifttt.ai/applets/gh6UGnVv-email-a-weekly-healthy-meal-plan-from-chatgpt
+- https://ifttt.ai/applets/GKt29uSs-send-a-weekly-meal-plan-by-email
+- https://ifttt.ai/plans?source=homepage-upsell
+Relevant homepage excerpts:
+- Email a Weekly Healthy Meal Plan from ChatGPT\
+- ![](https://web-assets.ifttt.com/builds/assets/user-count-icon-zMeeccvZ.svg)120](https://ifttt.ai/applets/gh6UGnVv-email-a-weekly-healthy-meal-plan-from-chatgpt)
+- Send a weekly meal plan by Email\
+- ![](https://web-assets.ifttt.com/builds/assets/user-count-icon-zMeeccvZ.svg)44](https://ifttt.ai/applets/GKt29uSs-send-a-weekly-meal-plan-by-email)
+- Track price drops, restocks, job postings, and listings. Get notified the moment something changes on any website.
+- [Explore plans](https://ifttt.ai/plans?source=homepage-upsell)
+- - [Rental HostsCheckout to check-in, handledLearn more](https://ifttt.ai/solutions/rental-hosts?source=homepage-solutions)
+
+### id-150 — Screaming Frog SEO Spider Website Crawler
+Homepage: https://www.screamingfrog.co.uk/seo-spider/
+HTTP: 200 | Text chars: 21825
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- social meta tags, additional headings, prices, SKUs or more!
+- #### Price per licence
+- The Screaming Frog SEO Spider is my "go to" tool for initial SEO audits and quick validations: powerful, flexible and low-cost. I couldn't recommend it more.
+- An in-app explanation of each issue and potential actions is provided. Each issue has a ‘type’ and an estimated ‘priority’ based upon the potential impact.
+
+### id-153 — Similarweb: AI-Powered Digital Data Intelligence Solutions
+Homepage: https://www.similarweb.com/
+HTTP: 200 | Text chars: 18785
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- Uncover competitor tactics and benchmark your performance as you scale with the freshest data on the planet.
+
+### id-161 — Penpot: The open-source design platform for teams.
+Homepage: https://penpot.app/
+HTTP: 200 | Text chars: 3519
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- No pricing-related excerpt detected
+
+### id-162 — ProtoPie: AI-driven Prototyping Platform
+Homepage: https://www.protopie.io/
+HTTP: 200 | Text chars: 11459
+Pricing-related links:
+- https://www.protopie.io/plans#features
+- https://www.protopie.io/plans#compare-plans
+Relevant homepage excerpts:
+- [View All Features](https://www.protopie.io/plans#features)
+- [Read Comparison](https://www.protopie.io/plans#compare-plans)
+
+### id-169 — https://vimeo.com/
+Homepage: https://vimeo.com/
+HTTP: 200 | Text chars: 6631
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- No pricing-related excerpt detected
+
+### id-171 — Synthesia: #1 AI Video Platform for Business
+Homepage: https://www.synthesia.io/
+HTTP: 200 | Text chars: 26861
+Pricing-related links:
+- https://www.synthesia.io/pricing
+Relevant homepage excerpts:
+- Everything you need to go from idea to finished video, fast. Save up to 90% of time and cost on video production.
+- [Get started for free](https://www.synthesia.io/pricing) [Book demo](https://www.synthesia.io/book-a-demo)
+- [Get started](https://www.synthesia.io/pricing)
+- [Get started](https://www.synthesia.io/pricing)
+- [Get started](https://www.synthesia.io/pricing)
+- [Get started](https://www.synthesia.io/pricing)
+- [Get started](https://www.synthesia.io/pricing)
+- [Get started for free](https://www.synthesia.io/pricing) [Book demo](https://www.synthesia.io/book-a-demo)
+- Get custom pricing, a personalized demo, and see how teams like yours train, market, and sell with Synthesia.
+- [Learn more about pricing](https://www.synthesia.io/pricing)
+- Yes, our Basic plan is free, with no credit card required. You can choose from our stock avatars, give them any outfit or scene you like, or design your own with Avatar Builder. Then you can generate videos in 140+ langu
+- [Get started for free](https://www.synthesia.io/pricing) [Book demo](https://www.synthesia.io/book-a-demo)
+
+### id-177 — Fireflies.ai | AI Teammate for Meetings, Email & Slack
+Homepage: https://fireflies.ai/
+HTTP: 200 | Text chars: 10317
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- No pricing-related excerpt detected
+
+### id-181 — Customer Experience AI Platform | NiCE CXone
+Homepage: https://www.nice.com/products/cxone
+HTTP: 200 | Text chars: 8438
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- Plan, coach, and supervise employees and AI agents together, so each does the work it does best.
+
+### id-188 — AI-Powered ITSM Platform | Simple, Scalable IT Service for Every Business
+Homepage: https://www.freshworks.com/freshservice/
+HTTP: 200 | Text chars: 9828
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- No pricing-related excerpt detected
+
+### id-189 — Revolutionize IT Support with Jira Service Management | Atlassian
+Homepage: https://www.atlassian.com/software/jira/service-management
+HTTP: 200 | Text chars: 9705
+Pricing-related links:
+- https://www.atlassian.com/collections/service/pricing
+Relevant homepage excerpts:
+- Discover how AI orchestrates workflows across the business using real context from your teams’ daily work. Connect projects, assets, services, people, past incidents, and more to accelerate service delivery from request 
+- [See pricing](https://www.atlassian.com/collections/service/pricing)
+
+### id-190 — IT Service Management (ITSM) - ServiceNow   
+Homepage: https://www.servicenow.com/products/itsm.html
+HTTP: 200 | Text chars: 17976
+Pricing-related links:
+- https://www.servicenow.com/products/itsm/pricing.html
+Relevant homepage excerpts:
+- [Plans and Packages](https://www.servicenow.com/products/itsm/pricing.html)
+- OverviewPlans and PackagesGetting Started
+- Get the support and expertise you need to realize value fast. Achieve success your way with a success plan tailored to you.
+- ServiceNow is for any business that needs work to flow across teams. The ServiceNow AI Platform connects IT, HR, customer service, security, finance, and procurement on a single AI architecture with shared data and workf
+- [Autonomous IT](https://www.servicenow.com/solutions/enterprise-it/autonomous-it.html) is ServiceNow's unified vision for the entire IT organization. It integrates service, operations, assets, risk, security, and strateg
+
+### id-193 — Atera | IT Management Platform with built-in AI Agents
+Homepage: https://www.atera.com/
+HTTP: 200 | Text chars: 27233
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- Billing AND contracts
+- ![billing contacts icon](https://www.atera.com/app/uploads/2026/03/billing-contacts-icon.svg)
+- ### Access flexible contracts and billing
+- ![check-sml](https://www.atera.com/app/uploads/2026/03/check-sml.svg)Integrated PSA and billing
+- ![integrated_psa_and_billing_mobile](https://www.atera.com/app/uploads/2026/03/integrated_psa_and_billing_mobile.webp)
+- ![](https://www.atera.com/app/uploads/2026/03/smart_ticket_management_and_automation_desktop.webp)![](https://www.atera.com/app/uploads/2026/03/approval_workflows_desktop.webp)![](https://www.atera.com/app/uploads/2026/0
+- Billing AND contracts
+- ![billing contacts icon](https://www.atera.com/app/uploads/2026/03/billing-contacts-icon.svg)
+- ### Access flexible contracts and billing
+
+### id-194 — Microsoft Teams: AI Video Conferencing & Free Meetings
+Homepage: https://www.microsoft.com/en-us/microsoft-teams/group-chat-software
+HTTP: 200 | Text chars: 27368
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- Simplify deployment, security, and management across your workspaces and gain insights for smart planning.
+- ![ Teams Room Pro Management - Planning and inventory graphs and info](https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/3380400-teams-rooms-optimize-workspaces?resMode=sharp2&op_usm=1.5,0.65,15,0&wid=2904&hei=
+- "Review my presentation for today's Q3 planning meeting. List the objections attendees are most likely to raise and suggest a response to each one in a table."
+- "@Facilitator, create an agenda that covers customer feedback, product updates, and launch planning. Keep us on time, take notes, and capture action items and owners."
+- ![](https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/06%20Draft%20a%20plan%20from%20your%20meeting?resMode=sharp2&op_usm=1.5,0.65,15,0&wid=40&hei=40&qlt=100&fmt=png-alpha&fit=constrain)
+- ### Draft a plan from your meeting
+- "@Facilitator, create a draft GTM strategy from today's discussion, outlining the problem statement, key objectives, and workback plan."
+- ## Find the right Teams plan and add-ons for your needs
+- Choose between plans with and without Microsoft Teams and get desktop versions of Microsoft 365 apps and Clipchamp.
+- Plan events, share photos, and connect with your friends, family, and community.
+- Choose from three different plans to suit your school’s needs.
+- [See plans and pricing](https://www.microsoft.com/en-us/microsoft-teams/compare-microsoft-teams-business-options?activetab=pivot:primaryr1)
+
+### id-197 — RingCentral: The Voice of Your Business
+Homepage: https://www.ringcentral.com/
+HTTP: 200 | Text chars: 33489
+Pricing-related links:
+- https://www.ringcentral.com/pricing/business-phone
+Relevant homepage excerpts:
+- [See pricing](https://www.ringcentral.com/pricing/business-phone) [Contact sales](https://www.ringcentral.com/#contact-sales-modal)
+- RingCentral delivers [mission-critical communications](https://www.ringcentral.com/trust-center) for organizations of all sizes. From small businesses to Fortune 1000 companies, brands across the planet rely on RingCentr
+- > RingCentral rollout is already saving us 30% on our overall phone system costs.
+- Annual phone system cost savings
+- > With RingCentral, we've been able to shift to an all-digital format so that we can connect with audiences virtually during this challenging time. RingCentral is allowing us to plan and execute events that bring the spi
+- 42%Reduction in costs
+- [See pricing](https://www.ringcentral.com/pricing/business-phone)[Contact sales](https://www.ringcentral.com/#contact-sales-modal)
+
+### id-201 — CloudTalk - AI Call Center Software
+Homepage: https://www.cloudtalk.io/
+HTTP: 200 | Text chars: 29515
+Pricing-related links:
+- https://www.cloudtalk.io/customer-stories/planradar/
+Relevant homepage excerpts:
+- [![](https://media.cloudtalk.io/cdn-cgi/image/format=auto,quality=85,width=286,fit=scale-down/2026/06/BrandPlanradar-SizeL-BackgroundDefault-Transparent-Case-StudyOff-HoverOff.png)Case Study](https://www.cloudtalk.io/cus
+- [![](https://media.cloudtalk.io/cdn-cgi/image/format=auto,quality=85,width=286,fit=scale-down/2026/06/BrandPlanradar-SizeL-BackgroundDefault-Transparent-Case-StudyOff-HoverOff.png)Case Study](https://www.cloudtalk.io/cus
+- Everything you need to know about the product and billing.
+- ### What does it cost?
+- Plans run from €19 to €49 per user per month on annual billing, and every plan includes a calling package, so domestic calls aren't metered on top of the licence. AI Voice Agents are billed separately by the minute. No s
+- Only if you want the discount. On monthly billing you cancel yourself from the Billing page, any time. Annual is a 12-month commitment and costs around 30% less per seat. Start monthly if you're still deciding.
+- Yes, on every plan. Our onboarding team helps you get set up, whichever plan you're on. Some plans also come with a named account manager who stays with you after that.
+
+### id-210 — The Leading Predictive Revenue System | Salesloft
+Homepage: https://www.clari.com/
+HTTP: 200 | Text chars: 4440
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- > "What it means to have a single source of truth to a RevOps person is essentially priceless. The data is the foundation for all decisions afterwards."
+- Salesloft captures every revenue signal across your stack, separates the ones that drive outcomes from the noise, and turns them into your next move — grounded in your data, not guesswork.
+- - Pricing questionOn website
