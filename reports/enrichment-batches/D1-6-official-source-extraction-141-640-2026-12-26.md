@@ -8296,3 +8296,209 @@ Relevant homepage excerpts:
 - Pay only for what you use. Choose per-output pricing for Serverless, or hourly GPU pricing with Compute. Scale without lock-in or hidden fees.
 - [See Pricing](https://fal.ai/pricing)
 - ### Usage-based or reserved pricing
+
+
+### id-388 — Langflow | Low-code AI builder for agentic and RAG applications
+Homepage: https://www.langflow.org/
+HTTP: 200 | Text chars: 4186
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- No pricing-related excerpt detected
+
+### id-393 — GitHub · Change is constant. GitHub keeps you ahead. · GitHub · GitHub
+Homepage: https://github.com/
+HTTP: 200 | Text chars: 7396
+Pricing-related links:
+- https://github.com/pricing
+- https://github.com/features/copilot/plans
+Relevant homepage excerpts:
+- Copilot Fusion selects or combines models to balance quality, speed, and cost for the task.
+- [Learn more](https://github.com/platform) [See plans and pricing](https://github.com/pricing)
+- [Learn more](https://github.com/features/copilot) [See plans and pricing](https://github.com/features/copilot/plans)
+
+### id-394 — Bitbucket Home Page
+Homepage: https://bitbucket.org/
+HTTP: 200 | Text chars: 9339
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- Reduce friction and automate busywork across software development with agentic AI for developers. Generate code plans, turn Jira items into code, review code and more.
+
+### id-407 — SonarQube | Code Quality, Security & Verification Tools | Sonar
+Homepage: https://www.sonarsource.com/products/sonarqube/
+HTTP: 200 | Text chars: 34206
+Pricing-related links:
+- https://www.sonarsource.com/plans-and-pricing/
+Relevant homepage excerpts:
+- [Get started for free](https://www.sonarsource.com/products/sonarqube/cloud/signup/) [Compare plans](https://www.sonarsource.com/plans-and-pricing/)
+- - Detect critical vulnerabilities: Identifies OWASP Top 10 and beyond — injection, authentication flaws, XSS, and more — with high precision and low false-positive rates.
+- Yes. SonarQube Community Build and the free tier of SonarQube Cloud let you start at no cost, and SonarQube for IDE is free to install.
+- Paid plans add enterprise capabilities such as advanced security analysis, governance, reporting, and support. Compare plans on the pricing page.
+- [Start free trial](https://www.sonarsource.com/products/sonarqube/free-trial/) [Compare plans](https://www.sonarsource.com/plans-and-pricing/)
+
+### id-416 —  GitBook | The documentation platform for humans and AI
+Homepage: https://www.gitbook.com/
+HTTP: 200 | Text chars: 13311
+Pricing-related links:
+- https://www.gitbook.com/pricing
+Relevant homepage excerpts:
+- [Pricing](https://www.gitbook.com/pricing)
+- [Pricing](https://www.gitbook.com/pricing)
+
+### id-417 — ReadMe · Developer-friendly API documentation
+Homepage: https://readme.com/
+HTTP: 200 | Text chars: 20486
+Pricing-related links:
+- https://docs.pricelinepartnersolutions.com/
+Relevant homepage excerpts:
+- [![Priceline](https://readme.com/assets/clients/priceline/white?dpl=dpl_4spS2WmjdXNHg1R8RcccAfXky76m)](https://docs.pricelinepartnersolutions.com/)
+- Upload your Open API spec and ReadMe generates a dynamic API Reference with
+- /api/v1/billing
+- /api/v1/billing
+
+### id-428 — Fern: Docs, SDKs, and CLIs for your API
+Homepage: https://buildwithfern.com/
+HTTP: 200 | Text chars: 11454
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- Gate your docs so customers see only the content relevant to them. Connect any SAML or OIDC provider and lock pages down by role, team, or plan.\
+- acme/billing/billing](https://buildwithfern.com/learn/docs/preview-publish/multi-source-docs) [**Self-host** \
+
+### id-436 — MeisterTask | Secure Work Management Software for Teams
+Homepage: https://www.meistertask.com/
+HTTP: 200 | Text chars: 17337
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- Make plans and documents instantly accessible. Not lost in emails or buried in paperwork.
+- Make plans and documents instantly accessible. Not lost in emails or buried in paperwork.
+- Plan out your work
+- Use straightforward timeline and capacity planning tools to spot dependencies, remove blockers, and keep projects on track.
+- **VR-Bank Würzburg: what the Meister bundle gives them that MS Teams and Planner can’t** \
+- - Find the right plan for you
+
+### id-437 — https://www.taskade.com/
+Homepage: https://www.taskade.com/
+HTTP: unknown | Text chars: 0
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- No pricing-related excerpt detected
+
+### id-464 — Deliver trusted data with dbt | dbt Labs
+Homepage: https://www.getdbt.com/
+HTTP: 200 | Text chars: 14120
+Pricing-related links:
+- https://www.getdbt.com/product/cost-optimization
+Relevant homepage excerpts:
+- ### [Drive efficiency & reduce cost](https://www.getdbt.com/product/cost-optimization)
+- dbt helps teams spot inefficiencies, automate routine work, and use compute smarter—cutting costs and speeding delivery.
+- [See how dbt streamlines work](https://www.getdbt.com/product/cost-optimization)
+- Optimize costs
+- [Schedule a cost-saving consult](https://www.getdbt.com/contact)
+- Join the thousands of companies that rely on dbt to accelerate analytics, lower costs, and achieve extraordinary outcomes.
+- implementation delivering cost savings in hours instead of months
+
+### id-471 — https://soda.io/
+Homepage: https://soda.io/
+HTTP: unknown | Text chars: 0
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- No pricing-related excerpt detected
+
+### id-474 — Estuary | One Platform for CDC, ETL and Streaming Pipelines
+Homepage: https://estuary.dev/
+HTTP: 200 | Text chars: 22130
+Pricing-related links:
+- https://estuary.dev/pricing/
+Relevant homepage excerpts:
+- From shared infrastructure to a dedicated data plane in your own account.
+- Estuary's account, with a data plane dedicated to you and isolated from shared infrastructure.
+- Your cloud account, with the data plane deployed and managed by Estuary.
+- Pricing
+- ## Simple, usage-based pricing that scales with you.
+- Priced on data moved in GB and connector instances. Predictable pricing with no seats, no minimums, and no surprise bills.
+- The per-connector rate drops as you add more, with volume pricing for large deployments.
+- than row-based pricing, for the teams who switched. Sometimes much more.](https://estuary.dev/success-stories/)
+- Lower replication costs with Snowflake spend down another 30%.](https://estuary.dev/success-stories/prodege/)
+- Lower spend on data pipelines after leaving per-row pricing, with faster data at no extra cost.](https://estuary.dev/success-stories/envoy/)
+- Reduction in data integration costs on a private deployment built for maximum security.](https://estuary.dev/success-stories/xometry/)
+- [Estimate your cost](https://estuary.dev/pricing/)
+
+### id-483 — Free Online Form Builder & Form Creator for SMBs in 2026 | Paperform
+Homepage: https://paperform.co/
+HTTP: 200 | Text chars: 16416
+Pricing-related links:
+- https://paperform.com/pricing/
+Relevant homepage excerpts:
+- Free plan · No code needed · SOC 2 Type II & SSO · Trusted by 500K+ businesses
+- Sell services and products, take deposits, manage bookings and registrations, and calculate pricing and discounts directly inside your forms.
+- "Paperform can process payments through Paperform without having to integrate with some other tool, without having to set up a sales page and a checkout process and whatever. That was an absolute game changer."
+- Sell services and products, take deposits, manage bookings and registrations, and calculate pricing and discounts directly inside your forms.
+- "Paperform can process payments through Paperform without having to integrate with some other tool, without having to set up a sales page and a checkout process and whatever. That was an absolute game changer."
+- Start on our free plan for simple forms and workflows, then upgrade when you need more responses, automation and collaboration. Paperform is priced for SMB budgets—with generous limits and no surprise fees.
+- [View pricing →](https://paperform.com/pricing/)
+- "Ecommerce conversion rates tend to average around 2% on mobile devices... Our campaign managed to overcome this, as we reached a staggering 10% conversion rate on our Paperform store. This was largely due to Paperform’s
+- "My clients have to collect a lot of information from our forms based on the customer’s requests, questions and to allow images to be uploaded. Their previous forms had long interfaces, so they had high abandonment rates
+- AI can get details wrong. Check [current plans](https://paperform.com/pricing/) before you choose.
+- You'll sign in to Paperform and approve access. It works on every Paperform plan, including Free. [Setup and permissions](https://paperform.com/mcp/)
+- Free plan · Upgrade only when you grow · Cancel anytime
+
+### id-497 — The AI-Powered Product Adoption & Onboarding Platform | Userflow
+Homepage: https://www.userflow.com/
+HTTP: 200 | Text chars: 16883
+Pricing-related links:
+- https://www.userflow.com/pricing
+Relevant homepage excerpts:
+- Personalized tours, checklists, and tooltips walk each user through setup based on their role, plan, or what they've already done.
+- product adoption rates
+- Yes. The Userflow MCP connects your workspace to Claude, ChatGPT, and any MCP-compatible AI tool. From there you can draft and update flows, create segments, and ask how your flows are performing, all in plain language. 
+- How much does Userflow cost?
+- Userflow offers tiered pricing designed to support growing teams and enterprise organizations alike:
+- - **Enterprise:** custom pricing for larger teams
+- Essentials and Studio each include 1,000 monthly active users (MAUs), and pricing scales as your MAUs grow. Start a free trial of either plan, or talk to our team about Enterprise.
+- ‍ [See pricing details →](https://www.userflow.com/pricing)
+
+### id-506 — An objectively better way to advertise | The Trade Desk
+Homepage: https://www.thetradedesk.com/
+HTTP: 200 | Text chars: 5233
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- No pricing-related excerpt detected
+
+### id-509 — AI Platform for Ecommerce Growth · Triple Whale
+Homepage: https://www.triplewhale.com/
+HTTP: 200 | Text chars: 6774
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- Get a weekly action plan showing where to increase, decrease, or hold spend.
+
+### id-511 — Rockerbox: Multi-Touch Attribution, Marketing Mix Modeling, & Testing | Rockerbox
+Homepage: https://www.rockerbox.com/
+HTTP: 200 | Text chars: 14444
+Pricing-related links:
+- https://www.rockerbox.com/blog/2025-media-benchmarks-what-actually-changed-and-what-it-means-for-planning
+- https://www.rockerbox.com/blog/is-your-q1-measurement-plan-ready-heres-how-to-prioritize-for-impact-webinar
+Relevant homepage excerpts:
+- MTA provides tactical, campaign-level insights for day-to-day decisions. MMM delivers strategic planning and forecasting for budget allocation. Incrementality Testing validates true channel impact through controlled expe
+- ### Scenario Planning
+- Yes. Rockerbox works seamlessly with your [data warehouse](https://www.rockerbox.com/data-warehousing) and integrates with BigQuery, Redshift, and Snowflake, giving you analytics-ready datasets to use in your own BI tool
+- [![blog post featured image](https://www.rockerbox.com/hubfs/2025-media-benchmarks.jpg)](https://www.rockerbox.com/blog/2025-media-benchmarks-what-actually-changed-and-what-it-means-for-planning "")
+- ## [2025 Media Benchmarks What Actually Changed and What It Means for Planning](https://www.rockerbox.com/blog/2025-media-benchmarks-what-actually-changed-and-what-it-means-for-planning)
+- [![blog post featured image](https://www.rockerbox.com/hubfs/webinar-prioritizing-roadmap.jpg)](https://www.rockerbox.com/blog/is-your-q1-measurement-plan-ready-heres-how-to-prioritize-for-impact-webinar "")
+- ## [Is Your Q1 Measurement Plan Ready? Here’s How to Prioritize for Impact \[Webinar\]](https://www.rockerbox.com/blog/is-your-q1-measurement-plan-ready-heres-how-to-prioritize-for-impact-webinar)
+
+### id-520 — Marketing Intelligence Platform: Supermetrics
+Homepage: https://supermetrics.com/
+HTTP: 200 | Text chars: 28190
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- ![Supermetrics AI chat replying with a LinkedIn migration plan table and a link to the saved record](https://supermetrics.com/cdn-cgi/image/onerror=redirect,width=1920,height=960,format=png/https://cdn.sanity.io/images/8
+- Get enterprise-grade marketing intelligence without enterprise overhead. Supermetrics sets up in minutes, offers predictable pricing, and scales as your channels and growth ambitions expand.
+- ## “Typically if a big corporation wants to do sales or marketing mix modeling, the process can take up to one year. However, if we automate the data transfer, it’ll take less time, less manpower, and less cost to do dat
