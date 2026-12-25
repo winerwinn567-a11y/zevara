@@ -62,7 +62,21 @@
               "minimumQuantity": null,
               "region": "USD official vendor display; verify localized checkout",
               "evidenceRefs": [
-                "otter-pricing-001-official"
+                "otter-pricing-001-official",
+                "conflict-source-176-2026-12-26"
+              ],
+              "priceOptions": [
+                {
+                  "price": 16.99,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per user/month",
+                  "status": "current",
+                  "checkedAt": "2026-12-25",
+                  "evidenceRefs": [
+                    "conflict-source-176-2026-12-26"
+                  ]
+                }
               ]
             },
             {
@@ -75,7 +89,23 @@
               "minimumQuantity": null,
               "region": "USD official vendor display; verify localized checkout",
               "evidenceRefs": [
-                "otter-pricing-001-official"
+                "otter-pricing-001-official",
+                "conflict-source-176-2026-12-26"
+              ],
+              "priceOptions": [
+                {
+                  "price": 24,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per user/month for first 3 months",
+                  "status": "promotional",
+                  "checkedAt": "2026-12-25",
+                  "promotionDurationMonths": 3,
+                  "promotionEligibility": "Current pricing-page promotion for the first 3 months; then list price $30/user/month.",
+                  "evidenceRefs": [
+                    "conflict-source-176-2026-12-26"
+                  ]
+                }
               ]
             },
             {
@@ -92,7 +122,36 @@
               ]
             }
           ],
-          "pricingNotes": "Basic free: 300 transcription minutes/month and 3 lifetime audio/video imports. Pro $8.49/user/month billed annually or $16.99 monthly; 1,200 in-app recording minutes and 10 monthly file imports. Business list price $30/user/month; current promotion $24 for first 3 months, unlimited meetings and imports. Enterprise custom. Trial not stated on current pricing page. Do not treat the $24 promotion as standard price."
+          "pricingNotes": "Basic free: 300 transcription minutes/month and 3 lifetime audio/video imports. Pro $8.49/user/month billed annually or $16.99 monthly; 1,200 in-app recording minutes and 10 monthly file imports. Business list price $30/user/month; current promotion $24 for first 3 months, unlimited meetings and imports. Enterprise custom. Trial not stated on current pricing page. Do not treat the $24 promotion as standard price.",
+          "freePlanEvidenceRefs": [
+            "conflict-source-176-2026-12-26"
+          ],
+          "limits": [
+            {
+              "metric": "Transcription minutes",
+              "planName": "Basic",
+              "value": 300,
+              "unit": "minutes",
+              "period": "month",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "conflict-source-176-2026-12-26"
+              ]
+            },
+            {
+              "metric": "File imports",
+              "planName": "Basic",
+              "value": 3,
+              "unit": "imports",
+              "period": "lifetime",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "conflict-source-176-2026-12-26"
+              ]
+            }
+          ]
         },
         "monetization": {
           "affiliateStatus": "not_checked",
@@ -112,6 +171,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor page checked; unpublished or region-dependent values remain null."
+          },
+          {
+            "id": "conflict-source-176-2026-12-26",
+            "url": "https://otter.ai/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-25",
+            "supports": [
+              "Otter Basic Free plan includes 300 transcription minutes per month and 3 lifetime audio/video file imports.",
+              "Pro is $16.99/user/month billed monthly or $8.49/user/month billed annually.",
+              "Business list price is $30/user/month; current promotion is $24/user/month for the first 3 months."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current official pricing page rechecked from source-conflict queue; supplementary evidence added. Profile remains in_progress pending independent claim-level review."
           }
         ],
         "review": {
