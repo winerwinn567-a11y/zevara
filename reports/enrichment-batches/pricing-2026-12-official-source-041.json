@@ -285,7 +285,8 @@
           "freePlan": "unknown",
           "freeTrial": "yes",
           "freeTrialEvidenceRefs": [
-            "learnworlds-pricing"
+            "learnworlds-pricing",
+            "conflict-source-253-2026-12-26"
           ],
           "currency": null,
           "region": null,
@@ -347,10 +348,61 @@
             "trialType": "full_featured",
             "notes": "Official FAQ states that the 30-day trial includes core features and functionality. Card requirement is not stated in the captured page.",
             "evidenceRefs": [
-              "learnworlds-pricing"
+              "learnworlds-pricing",
+              "conflict-source-253-2026-12-26"
             ]
           },
-          "pricingNotes": "Amounts are deliberately not normalized because the official page does not identify a currency in the captured pricing content. Starter has an enrollment fee; Pro Trainer and Learning Center show no enrollment fees. Corporate is custom quote."
+          "pricingNotes": "Amounts are deliberately not normalized because the official page does not identify a currency in the captured pricing content. Starter has an enrollment fee; Pro Trainer and Learning Center show no enrollment fees. Corporate is custom quote. Rendered pricing page confirms 30-day trial and current promotion: 15% off monthly plans for 12 months plus 10x AI credits for first 2 months. Displayed prices are $49/$44 Starter, $99/$79 Pro Trainer and $299/$249 Learning Center (monthly/annual equivalent); currency ISO not explicit, so existing price fields remain null. Regular AI credits are 300/500/1,000 per month.",
+          "limits": [
+            {
+              "metric": "AI credits",
+              "planName": "Starter",
+              "value": 300,
+              "unit": "credits",
+              "period": "month",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "conflict-source-253-2026-12-26"
+              ]
+            },
+            {
+              "metric": "AI credits",
+              "planName": "Pro Trainer",
+              "value": 500,
+              "unit": "credits",
+              "period": "month",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "conflict-source-253-2026-12-26"
+              ]
+            },
+            {
+              "metric": "AI credits",
+              "planName": "Learning Center",
+              "value": 1000,
+              "unit": "credits",
+              "period": "month",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "conflict-source-253-2026-12-26"
+              ]
+            },
+            {
+              "metric": "Client group users",
+              "planName": "Pro Trainer",
+              "value": 200,
+              "unit": "users",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "conflict-source-253-2026-12-26"
+              ]
+            }
+          ]
         },
         "evidence": [
           {
@@ -369,6 +421,21 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official LearnWorlds pricing page. Currency symbol/code is absent from the captured price text; no numeric normalized price is stored."
+          },
+          {
+            "id": "conflict-source-253-2026-12-26",
+            "url": "https://www.learnworlds.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-25",
+            "supports": [
+              "LearnWorlds offers a 30-day full-featured free trial; card requirement is not stated.",
+              "Displayed monthly/annual-equivalent prices: Starter $49/$44, Pro Trainer $99/$79, Learning Center $299/$249; currency ISO not explicit.",
+              "Regular AI credits are 300/month Starter, 500/month Pro Trainer and 1,000/month Learning Center; temporary 10x promo for first 2 months.",
+              "Pro Trainer supports client groups up to 200 users each."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current official page capture; promotion and currency ambiguity preserved. Profile remains in_progress pending independent review."
           }
         ],
         "review": {
