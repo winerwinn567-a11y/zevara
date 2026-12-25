@@ -8,7 +8,7 @@ Scope: selected records within IDs 141–640 whose official pages directly suppo
 | 194 | Microsoft Teams | Added a trial user cap of up to 300 users. Existing one-month trial remains; eligibility/card terms remain unknown. | Added source capture reference to trial details and a free-trial user limit. |
 | 230 | Workday Adaptive Planning | Set freeTrial=yes and durationDays=30. Card requirement and trial feature scope remain unknown. | Added official pricing-page evidence reference. |
 | 354 | Magnific | Set freeTrial=yes; notes record 3- or 7-day options; durationDays stays null because there are two durations. | Added official documentation reference; trialType full_featured. |
-| 367 | SurveyMonkey | Added a Team plan row with numeric price left null; raw source text records $30/user/month, starts at 3 users, billed annually. | Currency ISO code not explicit, so no numeric price/currency was structured. |
+| 367 | SurveyMonkey | Recorded Team pricing in notes only: $30/user/month, starting at 3 users, billed annually; no structured price or Team plan row was added because the currency ISO code is not explicit. | Currency ISO code not explicit, so no numeric price/currency was structured. |
 | 369 | Alchemer | Added 7-day trial duration; card requirement remains unknown. | Added official documentation reference to trial details. |
 | 605 | Capsule CRM | Added 14-day trial, no card required, and Free plan limit of 2 users. | Added official signup/pricing source references. |
 
