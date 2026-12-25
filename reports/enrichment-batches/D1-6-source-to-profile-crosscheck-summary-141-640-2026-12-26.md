@@ -4,12 +4,11 @@ Compared the 93 pages discovered by the 94-profile search batch against the exis
 
 - Profiles compared: 77/93.
 - Discovered URLs already present in profile pricing URL or evidence: 46.
-- URLs differing only by slash/query normalization: 5.
-- URLs materially different from current profile pricing URL: 26.
+- URLs differing only by case, trailing slash or query normalization: 6.
+- URLs materially different from current profile pricing URL: 25.
 - Among materially different URLs, paths that look like help/docs/blog/legal/signup/homepage rather than a dedicated pricing page: 13 (manual claim review required).
 
 ## Material URL differences
-- ID 201 CloudTalk: discovered https://www.cloudtalk.io/pricing/; existing https://www.cloudtalk.io/Pricing/; evidence refs 1; pricing status current
 - ID 210 Clari: discovered https://prod.clari.com/products/forecast/; existing https://aws.amazon.com/marketplace/pp/prodview-vdg3htlrsg24y; evidence refs 1; pricing status requires_confirmation
 - ID 218 Iterable: discovered https://iterable.com/; existing https://iterable.com/request-a-demo/; evidence refs 1; pricing status requires_confirmation
 - ID 228 RudderStack: discovered https://www.rudderstack.com/docs/dashboard-guides/billings-plans/; existing https://www.rudderstack.com/pricing/; evidence refs 1; pricing status requires_confirmation
