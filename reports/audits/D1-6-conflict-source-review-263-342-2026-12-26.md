@@ -2,13 +2,13 @@
 
 ## ID 263 Mercury
 Signals:
-
+- No candidate signals recorded.
 Sources:
 - No source content returned.
 
 ## ID 276 Wiz
 Signals:
-- custom_quote: undefined [unknown]
+- custom_quote: custom quote — Wiz pricing - get a custom quote | Wiz Pricing request Wiz Platform Pricing Wiz licensing is designed to be simple and flexible while providing complete
 Sources:
 - URL: https://www.wiz.io/pricing (chars 1749)
   - Pricing request
@@ -17,8 +17,8 @@ Sources:
 
 ## ID 284 Sendible
 Signals:
-- free_trial: undefined [unknown]
-- free_trial: undefined [unknown]
+- free_trial: free trial — onal health content and attract local practice appointments. Pricing Sign in Book a demo Start your free trial Features Features Workspaces Keep client brands separate and scale retainers without chaos. Client connect Never ask a
+- free_trial: free trial — onal health content and attract local practice appointments. Pricing Sign in Book a demo Start your free trial Features Features Workspaces Keep client brands separate and scale retainers without chaos. Client connect Never ask a
 Sources:
 - URL: https://www.sendible.com/features/campaign-management (chars 0)
 
@@ -27,10 +27,10 @@ Sources:
 
 ## ID 287 Ecwid
 Signals:
-- billing_interval: undefined [unknown]
-- billing_interval: undefined [unknown]
-- billing_interval: undefined [unknown]
-- billing_interval: undefined [unknown]
+- billing_interval: Annual — business Choose the perfect plan to support your business from its first steps to the big leagues. Annual (save 16%) Monthly Starter For beginners $ MX$ £ AU$ ₹ 5 5 5 8 99 450 5 5 5 8 99 450 € /month Get started Start selling
+- billing_interval: Monthly — he perfect plan to support your business from its first steps to the big leagues. Annual (save 16%) Monthly Starter For beginners $ MX$ £ AU$ ₹ 5 5 5 8 99 450 5 5 5 8 99 450 € /month Get started Start selling fast with: Up to 1
+- billing_interval: per month — Let’s break it down Annual (save 16%) Monthly Starter $ MX$ £ AU$ ₹ 5 5 5 8 99 450 5 5 5 8 99 450 € per month Get started Venture $ MX$ £ AU$ ₹ 35 35 35 49 560 1680 29 29 29 40 459 1399 € per month Get started Business $ MX$ £ AU
+- billing_interval: annually — $ MX$ £ AU$ ₹ 65 65 65 89 950 2999 € $ MX$ £ AU$ ₹ 149 149 149 220 2400 7799 € Monthly price, paid annually $ MX$ £ AU$ ₹ 5 5 5 8 99 450 € $ MX$ £ AU$ ₹ 29 29 29 40 459 1399 € $ MX$ £ AU$ ₹ 49 49 49 75 799 2499 € $ MX$ £ AU$ ₹
 Sources:
 - URL: https://www.ecwid.com/pricing (chars 22420)
   - [Pricing](https://www.ecwid.com/pricing)
@@ -61,10 +61,10 @@ Sources:
 
 ## ID 290 commercetools
 Signals:
-- price: undefined [unknown]
-- free_trial: undefined [unknown]
-- custom_quote: undefined [unknown]
-- custom_quote: undefined [unknown]
+- price: $6.2 — Composable Commerce Pricing Plans New Press release commercetools Processes $6.2 Billion GMV During Black Friday Cyber Monday 2026 Learn more Why commercetools How We Compare Adobe Commerce Oracle Sal
+- free_trial: free trial — entation Merchant Center Tutorials Open Support Ticket System Status Get Started Self-serve Start a free trial Explore the platform hands-on, free. → Guided Contact sales Talk to an expert Talk through your use case and pricing. G
+- custom_quote: Contact sales — stem Status Get Started Self-serve Start a free trial Explore the platform hands-on, free. → Guided Contact sales Talk to an expert Talk through your use case and pricing. Get advice on your use case and pricing. → COMMERCETOOLS PLAN
+- custom_quote: Talk to sales — Enjoy unlimited catalogs, channels and storefronts with predictable pricing as your business grows. Talk to sales Trusted by global enterprises TAILOR YOUR PLAN Flexible technology, flexible packages: Add-ons made easy. Customize you
 Sources:
 - URL: https://commercetools.com/pricing (chars 4906)
   - COMMERCETOOLS PLANS AND PRICING
@@ -83,7 +83,7 @@ Sources:
 
 ## ID 291 VTEX
 Signals:
-- custom_quote: undefined [unknown]
+- custom_quote: custom pricing — nified commerce across web, mobile, social, and physical stores. B2B Commerce Self-service portals, custom pricing, and complex order flows for business buyers. Agentic Customer Service AI agents that handle support, returns, and orde
 Sources:
 - URL: https://www.vtex.com/en-us/get-started (chars 1629)
   - - Learn about pricing and implementation.
@@ -91,17 +91,17 @@ Sources:
 
 ## ID 292 Adobe Commerce
 Signals:
-
+- No candidate signals recorded.
 Sources:
 - No source content returned.
 
 ## ID 298 Yotpo
 Signals:
-- price: undefined [unknown]
-- price: undefined [unknown]
-- billing_interval: undefined [unknown]
-- billing_interval: undefined [unknown]
-- custom_quote: undefined [unknown]
+- price: $89 — on. Reviews & UGC Loyalty & Referrals AI Visibility Bundle Monthly order volume Starter Recommended $89 / month Up to 500 orders per month Launch your reviews program and start building shopper trust. Sign up Plans include
+- price: $169 — n-site display Powerful tools to collect and share content Support center tutorials Pro Recommended $169 / month Up to 500 orders per month Grow your reviews program to drive stronger conversion. Contact us Everything in Sta
+- billing_interval: Monthly — ntals to AI-powered display and syndication. Reviews & UGC Loyalty & Referrals AI Visibility Bundle Monthly order volume Starter Recommended $89 / month Up to 500 orders per month Launch your reviews program and start building
+- billing_interval: per month — eferrals AI Visibility Bundle Monthly order volume Starter Recommended $89 / month Up to 500 orders per month Launch your reviews program and start building shopper trust. Sign up Plans include Launch a fully branded review exper
+- custom_quote: custom quote — ail support Product Sampling: get more reviews (add-on) Premium Recommended / month Reach out for a custom quote We&#039;ll build a plan that&#039;s right for your business Strengthen your reviews strategy with deeper insight and ex
 Sources:
 - URL: https://www.yotpo.com/pricing/reviews/ (chars 17286)
   - # Reviews & UGC pricing
@@ -132,12 +132,19 @@ Sources:
 
 ## ID 340 Draftbit
 Signals:
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- free_plan: undefined [unknown]
+- price: $0 /month — rt free, ship sooner, and upgrade when you need more. Free Get started building with AI assistance. $0 /month Free Forever Get Started Everything you need to get started building: 1 open project at a time Build with Claude Code &
+- price: $12 /month — get started 1-click publishing to Web (draftbit.dev) Standard Everything you need to ship your app. $12 /month, billed yearly Monthly Yearly · Save 20% Get Started Add editor seats for $8 /seat/mo Works with your Claude or ChatGPT
+- price: $8 /seat — ship your app. $12 /month, billed yearly Monthly Yearly · Save 20% Get Started Add editor seats for $8 /seat/mo Works with your Claude or ChatGPT subscription, or your own API key. Add monthly credits Everything in Free, plus: 1
+- price: $24 /month — & Web Custom Domains Remove Draftbit Branding Pro Most popular Advanced features for full control. $24 /month, billed yearly Monthly Yearly · Save 20% Get Started Add editor seats for $16 /seat/mo Works with your Claude or ChatGP
+- price: $16 /seat — full control. $24 /month, billed yearly Monthly Yearly · Save 20% Get Started Add editor seats for $16 /seat/mo Works with your Claude or ChatGPT subscription, or your own API key. Add monthly credits Everything in Standard, plu
+- free_plan: Free Forever — hip sooner, and upgrade when you need more. Free Get started building with AI assistance. $0 /month Free Forever Get Started Everything you need to get started building: 1 open project at a time Build with Claude Code & OpenAI Codex
+- usage_limit: 5,000 credits — -in Supabase backend for development Use your own AI subscription or API key (20 agent runs a week) 5,000 credits to get started 1-click publishing to Web (draftbit.dev) Standard Everything you need to ship your app. $12 /month, bill
+- usage_limit: 1,000 credits — g Don't have an AI subscription? Any paid plan can add monthly credits, or buy them once from $5 at 1,000 credits per dollar. How credits work Compare plans See what changes as you move up. The core workflow stays the same. What chan
+- billing_interval: billed yearly — 1-click publishing to Web (draftbit.dev) Standard Everything you need to ship your app. $12 /month, billed yearly Monthly Yearly · Save 20% Get Started Add editor seats for $8 /seat/mo Works with your Claude or ChatGPT subscription,
+- billing_interval: Monthly — hing to Web (draftbit.dev) Standard Everything you need to ship your app. $12 /month, billed yearly Monthly Yearly · Save 20% Get Started Add editor seats for $8 /seat/mo Works with your Claude or ChatGPT subscription, or your
+- billing_interval: Yearly — Web (draftbit.dev) Standard Everything you need to ship your app. $12 /month, billed yearly Monthly Yearly · Save 20% Get Started Add editor seats for $8 /seat/mo Works with your Claude or ChatGPT subscription, or your own API
+- billing_interval: annual — We set it up with you directly. Enterprise Custom solutions for large organizations. Custom Custom annual pricing Talk to us Everything in Pro, plus: Custom credit allocations Unlimited editor seats Unlimited concurrent agent
+- billing_interval: per Month — nches Publishing Web Publishing draftbit.dev iOS Publishing Android Publishing iOS & Android Builds per Month 15 per seat 30 per seat Unlimited Custom Domains Remove Branding iOS & Android Simulators Testing Builds Over-the-Air U
 Sources:
 - URL: https://draftbit.com/pricing/ (chars 16635)
   - # Start for free. Upgrade to go live.
@@ -168,12 +175,20 @@ Sources:
 
 ## ID 342 Glide
 Signals:
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- free_plan: undefined [unknown]
-- usage_limit: undefined [unknown]
+- price: $ 199 per month — 40+ components Community Support Best value Business Turn your spreadsheets into tools. Starting at $ 199 per month billed yearly Usage Unlimited apps 30 users included $5/additional user 5,000 updates +2¢ / update Up to 100k rows Data
+- price: $5 — sheets into tools. Starting at $ 199 per month billed yearly Usage Unlimited apps 30 users included $5/additional user 5,000 updates +2¢ / update Up to 100k rows Data Sources All Free features, plus Workflows Call API Glid
+- price: $0.02 — your needs. Monthly Yearly Save 20% Plan Maker Business Users $5 per additional user 30 30 Updates $0.02 per additional update 500 500 Your estimated monthly bill Starting at $ 199 per month billed yearly Select your plan Co
+- price: $6 — atch your business needs. Business Usage Users included 30 users included Price per additional user $6 (monthly) $5 (annual) Updates included 5,000 Price per additional update 2¢ Team Editors 10 Published apps Unlimited Da
+- free_plan: Free plan — cing work? We offer free and paid plans based on the usage needs of individuals and businesses. The Free plan is available at no charge and provides the essentials to start building apps for personal use. The Explorer plan lets u
+- usage_limit: 30 users — s Turn your spreadsheets into tools. Starting at $ 199 per month billed yearly Usage Unlimited apps 30 users included $5/additional user 5,000 updates +2¢ / update Up to 100k rows Data Sources All Free features, plus Workflows C
+- usage_limit: 500GB — ync Excel Sync Spreadsheet data source rows 25,000 High-scale data source rows 100,000 File Storage 500GB Support Community Support Glide Support Express Account Manager Features Third-Party Integrations 40+ Components 90+ Co
+- usage_limit: 10GB — ata source rows 25,000 25,000 25,000 High-scale data source rows 25,000 50,000 100,000 File Storage 10GB 25GB 500GB Support Community Support Glide Support AI Standard Express Account Manager See Enterprise Features Third-Pa
+- usage_limit: 25GB — ource rows 25,000 25,000 25,000 High-scale data source rows 25,000 50,000 100,000 File Storage 10GB 25GB 500GB Support Community Support Glide Support AI Standard Express Account Manager See Enterprise Features Third-Party I
+- billing_interval: Monthly — nd Pricing Flexible plans and solutions for businesses of all sizes. For Individuals For Businesses Monthly Yearly Save 20% Free Learn how to create your first app. Free Usage Unlimited drafts 1 editor No updates needed Up to 2
+- billing_interval: Yearly — ng Flexible plans and solutions for businesses of all sizes. For Individuals For Businesses Monthly Yearly Save 20% Free Learn how to create your first app. Free Usage Unlimited drafts 1 editor No updates needed Up to 25k rows
+- billing_interval: per month — mponents Community Support Best value Business Turn your spreadsheets into tools. Starting at $ 199 per month billed yearly Usage Unlimited apps 30 users included $5/additional user 5,000 updates +2¢ / update Up to 100k rows Data
+- billing_interval: billed yearly — ommunity Support Best value Business Turn your spreadsheets into tools. Starting at $ 199 per month billed yearly Usage Unlimited apps 30 users included $5/additional user 5,000 updates +2¢ / update Up to 100k rows Data Sources All F
+- billing_interval: annual — s needs. Business Usage Users included 30 users included Price per additional user $6 (monthly) $5 (annual) Updates included 5,000 Price per additional update 2¢ Team Editors 10 Published apps Unlimited Data Data Sources Googl
 Sources:
 - URL: https://www.glideapps.com/classic/pricing (chars 11661)
   - # Plans and Pricing
