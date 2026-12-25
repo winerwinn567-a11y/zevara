@@ -3135,3 +3135,339 @@ Chars: 13753
 - ![SERVICE_HUB_PRODUCTS Hub](https://static.hsappstatic.net/pricing-pages-ui-components/static-1.7121/js/productIcon/inbound/ServiceHub.svg)
 - Free Service tools
 - ![CMS_HUB_PRODUCTS Hub](https://static.hsappstatic.net/pricing-pages-ui-components/static-1.7121/js/productIcon/inbound/ContentHub.svg)
+
+
+### id-191 — Service desk software pricing - ManageEngine ServiceDesk Plus
+URL: https://www.manageengine.com/products/service-desk/pricing.html
+Chars: 20898
+- [ServiceDesk Plus](https://www.manageengine.com/products/service-desk/ "ServiceDesk Plus") >IT help desk software pricing
+- [Home](https://www.manageengine.com/products/service-desk/ "ServiceDesk Plus") >IT help desk software pricing
+- [Get a personalized quote](https://www.manageengine.com/products/service-desk/get-quote.html?pricing-cta "Get a personalized quote")
+- Powerful plans to supercharge IT support
+- | Technician / IT assets<br>Language<br>Multilingual<br>English<br>Only EnglishMultilingual<br>Subscription Period<br>Monthly<br>Yearly<br>YearlyMonthly<br>Note:<br>IT assets are only applicable to the Professional and Enterprise editions. 
+- | 2 tech and 250 IT assets | US$ 0 | US$ 645 | US$ 1595 |
+- | 5 tech and 500 IT assets | US$ 0 | US$ 1545 | US$ 3895 |
+- | 10 tech and 500 IT assets | US$ 1545 | US$ 2945 | US$ 7795 |
+- | 20 tech and 500 IT assets<br>(1000 IT assets for enterprise edition) | US$ 3145 | US$ 5945 | US$ 14095 |
+- | 50 tech and 1000 IT assets<br>(2000 IT assets for enterprise edition) | US$ 6245 | US$ 13945 | US$ 27995 |
+- | 100 tech and 1000 IT assets<br>(2000 IT assets for enterprise edition) | US$ 10945 | US$ 24945 | US$ 38995 |
+- | 200 tech and 1000 IT assets<br>(3000 IT assets for enterprise edition) | US$ 19545 | US$ 42845 | US$ 59795 |
+- Pricing is based on the number of technicians for the standard edition, while Professional and Enterprise editions also factor in the number of IT assets managed. There are no separate charges for end users.
+- | Standard Edition is free for up to five technicians, with a paid plan starting at $1,545 per year for 10 technicians.<br>Professional Edition starts at $645 per year for two technicians and 250 assets.<br>Enterprise Edition starts at $1,5
+- | A 30-day, free trial is also available for both cloud and on-premises deployments. |
+- | The pricing model above applies | Same pricing model as above applies to ServiceDesk Plus with the following conditions:<br>1\. For each instance of ServiceDesk Plus, you can choose different license editions from among Standard, Professi
+
+### id-192 — NinjaOne Pricing - Endpoint Management Software | NinjaOne Pricing
+URL: https://www.ninjaone.com/pricing/
+Chars: 6541
+- # Pricing for the \#1 Unified IT Operations Platform
+- Simple, transparent pricing built to scale.
+- Pay monthly or annually with flexible contracts.
+- - Flexible per-device pricing
+- - Free onboarding and training
+- [See the ROI](https://www.ninjaone.com/pricing/#roi-calc)
+- Most NinjaOne users are fully operational in less than 1 week
+- We use per-device pricing, which can vary based on the following:
+- - NinjaOne starts as low as $1.50 USD per month at 10,000 endpoints, increasing to $3.75 USD at 50 or fewer endpoints; pricing varies by region and products purchased. This pricing is only applicable to customers on the commercial, non-FedR
+- - **Number of endpoints the agent is deployed to:** We use a tiered pricing model that provides volume discounts. The more devices you deploy the agent to, the lower the cost-per-device.
+- - **Promotions and incentives:** Just like most organizations, we offer monthly or quarterly promos, rebates, referral discounts, and other sales incentives that result in varying discounted rates. That includes potentially offering a disco
+- Based on these factors, pricing can vary, but one variable that will **never** play a part in NinjaOne pricing is hidden fees. As mentioned in our previous NinjaOne pricing-related [post](https://www.ninjaone.com/blog/ninjarmm-sales-tactics
+- Because implementation is so easy and intuitive, we don’t need to charge for it. Support, meanwhile, is completely free and unlimited (it’s also [rated the highest of any RMM](https://www.g2.com/categories/remote-monitoring-management-rmm#h
+- Do you offer a free trial?
+- Yes, we offer a 14-day free trial.
+- ACH payment, credit cards, wire transfer, and check.
+
+### id-195 — Webex Meetings | Powerful video conferencing experience
+URL: https://pricing.webex.com/us/en/
+Chars: 11600
+- **Get 6 months free with 5+ licenses. Save $360 or more.**](https://pricing.webex.com/us/en/cart/?default_product_id=WEBEX-MEET-A&ft=cart-migration&ft=newcountryenable&locale=en_US&plan=starter&qty=5&term=annually&terms=annually)
+- # Choose your Webex plan
+- ###### Billed monthly
+- ###### Billed annually
+- 6 months free
+- ![plan card section burst](https://pricing.webex.com/images/plan-card-section-burst.svg)
+- Webex Free
+- $0
+- [Sign Up, It’s Free](https://signup.webex.com/?locale=en_US)
+- ![Green check icon](https://pricing.webex.com/images/check-icon-green-bold.svg)
+- Unlimited meetings, **up to 40 min** per meeting
+- Unlimited **Whiteboards**
+- Calendar service integration
+- **Unlimited** messaging
+- Integration of leading apps
+- Buy 5 or more, get 6 months free.
+
+### id-196 — GoTo Meeting Plans & Pricing | Online Meetings Solution | GoTo
+URL: https://www.goto.com/pricing/meeting
+Chars: 21676
+- Currency
+- Monthly
+- Annually
+- /organizer /month, billed annually
+- Web Audio
+- Unlimited Meetings
+- Unlimited Cloud Recording
+- Enhanced Audio for GoTo Meeting (Add On)
+- Toll Free Numbers
+- Workflow Integrations
+- Salesforce Integration
+- Security Compliance Features
+- Account Management Features
+- Advanced Webinar Features
+- Advertised price valid for the first year of GoTo annual plans. Price not valid for renewals or for existing customers.
+- What's the GoTo Meeting pricing?
+
+### id-198 — Dialpad Plans & Pricing | Dialpad
+URL: https://www.dialpad.com/pricing/
+Chars: 1481
+- Plans & Pricing
+- # Pick the perfect plan
+- # Pricing
+- Custom Pricing
+- ## Conversation-based pricing
+- #### How does conversation-based pricing work?
+- - You purchase a pool of AI Agent Credits
+- - Credits are used only when AI delivers value
+
+### id-199 — SMS Pricing - 8x8 CPaaS
+URL: https://cpaas.8x8.com/en/pricing/sms-pricing/
+Chars: 8816
+- # Scalable SMS pricing for businesses of any size
+- Choose from flexible SMS messaging plans, including pay-as-you-go, subscriptions, or custom enterprise pricing, designed to fit your business needs and scale with your growth.
+- ##### Top up based on your usage
+- [Get started on 8×8 Connect with 100 free messages](https://connect.8x8.com/signup)
+- [Calculate price](https://cpaas.8x8.com/en/pricing/sms-pricing/#calculatorsms) [Download rates](https://cpaas.8x8.com/wp-content/uploads/2026/04/8x8-SMS-Pricing-April-2026-Pay-as-you-go.xlsx)
+- - Unlimited campaigns
+- ##### Billed monthly with annual commitment
+- Customized SMS pricing with discounted rates as your usage grows. For growing businesses with low volumes or variable usage.
+- Minimum spend of US$500 per month required
+- [Calculate price](https://cpaas.8x8.com/en/pricing/sms-pricing/#calculatorsms) [Download rates](https://cpaas.8x8.com/wp-content/uploads/2026/04/8x8-SMS-Pricing-April-2026-Subscription.xlsx)
+- - API access
+- - 3 seats
+- ##### Tailored SMS pricing for large businesses
+- For enterprises looking to deploy and operate a full-featured, customizable omnichannel and integrated messaging solution.
+- Customized pricing depending on business requirements
+- [Get quote](https://cpaas.8x8.com/en/pricing/sms-pricing/#talk-to-expert) [Get quote](https://cpaas.8x8.com/en/pricing/sms-pricing/#talk-to-expert)
+
+### id-200 — Aircall Pricing & Plans: AI-Powered Calling, Voice Agents & 250+ Integrations | Aircall
+URL: https://aircall.io/pricing/
+Chars: 6887
+- Plans that scale with your business, with AI Voice Agents built in from day one.
+- Save 25% by paying annually
+- $99
+- per month minimum [See pricing details](https://aircall.io/pricing/#aiva-calculator)
+- [Get free access](https://aircall.io/get-started/)
+- $30
+- - Unlimited calls within US & Canada\*
+- - 250+ integrations
+- - 50 min AI Voice Agents per month
+- Powerful automations, real-time analytics and AI features for growing businesses.
+- $50
+- - Unlimited calls within US & Canada
+- - Full API & MCP access
+- Custom pricing
+- - Unlimited global calls
+- - Access to API developer support
+
+### id-202 — Acuity Scheduling Pricing Plans & Features
+URL: https://acuityscheduling.com/pricing
+Chars: 13738
+- # Simple pricing for smarter scheduling
+- ## Try any plan free for 7 days
+- ## Powerful scheduling automation plans. Simple prices. Award-winning customer service included in every plan.
+- ### Try it for 7 blissful days absolutely free. Prices do not include applicable taxes.
+- All prices are in USD.Prices do not include applicable taxes.
+- $16/ month
+- $20/ month
+- [Get started](https://acuityscheduling.com/get-started?type=professional&btn=pricing-plans-top&click_location=emerging-trial) [Start free trial](https://acuityscheduling.com/get-started?type=professional&btn=pricing-plans-top&click_location
+- 7-day trial, no credit card needed
+- $27/ month
+- $34/ month
+- [Get started](https://acuityscheduling.com/get-started?type=premium&btn=pricing-plans-top&click_location=growing-trial) [Start free trial](https://acuityscheduling.com/get-started?type=premium&btn=pricing-plans-top&click_location=growing-tr
+- $55/ month
+- $69/ month
+- [Get started](https://acuityscheduling.com/get-started?type=business&btn=pricing-plans-top&click_location=powerhouse-trial) [Start free trial](https://acuityscheduling.com/get-started?type=business&btn=pricing-plans-top&click_location=power
+- Custom API and CSS
+
+### id-203 — Plans and pricing | SavvyCal Docs
+URL: https://docs.savvycal.com/plans-and-pricing
+Chars: 6018
+- [Billing](https://docs.savvycal.com/billing)
+- # Plans and pricing
+- SavvyCal has two paid plans, **Basic** and **Premium**, and you can set up your account for free. You need a paid plan before people can book from your scheduling links. Both plans are priced per user, and annual billing gets you two months
+- | | Free | Basic | Premium |
+- | Monthly billing | $0 | $12 per user / month | $20 per user / month |
+- | Annual billing | $0 | $120 per user / year ($10 / month) | $200 per user / year ($16.67 / month) |
+- | API, webhooks, and AI assistants | Yes | Yes | Yes |
+- ## [What can I do on the Free plan?](https://docs.savvycal.com/plans-and-pricing\#what-can-i-do-on-the-free-plan)
+- You can sign up, connect your calendars, and set up your scheduling links for free. New links stay inactive until you upgrade, so nobody can book from them yet.
+- Some things are free for good:
+- - Sharing your availability with other SavvyCal users and being added as a guest on their links (see [Sharing availability with people outside your team](https://docs.savvycal.com/sharing-availability-outside-your-team))
+- People who book from your links never need a SavvyCal account or a paid plan.
+- ## [Is there a free trial?](https://docs.savvycal.com/plans-and-pricing\#is-there-a-free-trial)
+- There's no self-serve trial. Instead, every paid plan comes with a 30-day money-back guarantee: if SavvyCal isn't right for you, ask for a full refund within 30 days of your first payment. If you need to try it with your team first, email [
+- ## [Which plan do I need?](https://docs.savvycal.com/plans-and-pricing\#which-plan-do-i-need)
+- **Basic** covers what most people need to get booked: unlimited scheduling links, polls, and calendars, team scheduling with round robin and collective links, availability controls, workflows, and integrations.
+
+### id-204 — Pricing | Cal.com
+URL: https://cal.com/pricing
+Chars: 7383
+- Pricing
+- Start scheduling for free, with no usage limits. For collaborative features, choose one of our premium plans that fits your company size.
+- [Talk to sales](https://cal.com/talk-to-sales) [See feature breakdown](https://cal.com/pricing#feature-breakdown)
+- Free
+- [Use for free](https://app.cal.com/signup)
+- \*Free forever
+- Free features:
+- - Unlimited links & calendars
+- Yearly
+- $12per user/monthSave 25%
+- [Try for free](https://app.cal.com/signup?redirect=https://app.cal.com/settings/teams/new)
+- \*14 day free trial
+- Free plan features, plus:
+- - Custom APIs
+- $28per user/monthSave 25%
+- [Try for free](https://app.cal.com/signup?redirect=https://app.cal.com/settings/organizations/new)
+
+### id-205 — Apollo.io Pricing Plans | Sales Intelligence Platform Pricing
+URL: https://www.apollo.io/pricing
+Chars: 22956
+- Free
+- ###### $0
+- 900 credits
+- per seat per year, granted monthly
+- AI Assistant (5 chat limit)
+- Website Visitors (Identify 20 companies monthly)
+- Real-time Form Enrichment (5 limit)
+- CRM Enrichment (100 per month)
+- API Access
+- 2 Lead Score Limit
+- ###### $49
+- Per seat per month,
+- billed annually
+- 30,000 credits
+- per seat per year, granted upfront
+- Unlimited Sequences
+
+### id-206 — ZoomInfo Pricing: Packages Start From $3K
+URL: https://www.zoominfo.com/pricing
+Chars: 11121
+- # Flexible pricing. Choose how you pay.
+- Add a contact or company once. Every update for the next 12 months is free.
+- Packages start at $3K per year.
+- Rather try it first? [Start a free trial](https://www.zoominfo.com/free-trial?camp_id=7017y00002wRh07AAC)
+- $3Kper year
+- [Start free trial](https://www.zoominfo.com/free-trial?camp_id=7017y00002wQzaBAAS)
+- - Agents, apps and audiences
+- - Workflow credits to explore AI chat, agent orchestration and AI call mining
+- [Compare every feature](https://www.zoominfo.com/pricing#compare)
+- $10Kper year
+- [Start free trial](https://www.zoominfo.com/free-trial?camp_id=7017y000030YlUhAAK)
+- - Discounted credit pricing
+- - Enough credits for basic CRM enrichment
+- - Workflow credits to scale agent orchestration, mine for call insights, and more
+- [Get a demo](https://www.zoominfo.com/free-trial?camp_id=7017y00002wQwHOAA0)
+- - Data Passport Control: choose which regions and data your team sees
+
+### id-207 — Outreach Pricing & Plans | AI Credits Consumption Model
+URL: https://www.outreach.ai/pricing
+Chars: 12048
+- Outreach Pricing and Packages
+- # AI Agent Platform Pricing for Revenue Teams
+- Reach out to our team for custom pricing based on your team’s needs.
+- Outreach is the [AI Agent Platform for Revenue teams](https://www.outreach.ai/ai-agents) — built to help [AEs](https://www.outreach.ai/persona/account-executives), [sales leaders](https://www.outreach.ai/persona/sales-leadership), and [reve
+- ### How Outreach pricing works:
+- Outreach pricing combines two models: seat-based access, where you pay for each user, and consumption-based AI credits, where you pay for what you use. AI credits power your agentic AI workflows—research, personalization, sequencing automat
+- Pay based on actual AI usage
+- AI Credits
+- - AI Coach Cards with Automated Scoring
+- - Live Coaching: Real-time Content Cards
+- - Slack App Integration
+- Account Planning
+- - Account Planning
+- - Integrations: Zoom, Microsoft Teams, Google Meet, Cisco Webex
+- 500,000 API Calls
+- - Scenario Planner
+
+### id-208 — Salesloft Pricing & Packages | Salesloft
+URL: https://www.salesloft.com/pricing
+Chars: 6960
+- PRICING & PACKAGING
+- # Salesloft **Pricing** **.**
+- Find the right pricing plan for your team. Costs are upfront with no hidden platform fees.
+- - Cadence: Automated multi-channel cadences
+- - Connects all Salesloft features that drive sales execution and revenue predictability.
+- [Get your quote started](https://www.salesloft.com/pricing#talk-to-sales)
+- - AI-powered battle cards and guidance surface live on calls
+- How pricing works
+- ## **Predictable pricing** built around your team.
+- Budget with confidence. Salesloft pricing reflects the package you choose and the size of your team, not credits or usage.
+- | Pricing you can plan around | No platform fee or hidden add-on costs. Additional capabilities are added by seat without moving you into a new package tier. |
+- | A lower tech bill | Unify your tech stack: Keep what is helpful and eliminate what you no longer need. Salesloft has helped companies reduce tech stack costs by $1.3 million. |
+- | Post-sale support | Every customer receives 24/7 access to Salesloft Community, Salesloft Academy, and our knowledge base. Additional consulting services can be added to help your team reach its KPIs faster. |
+- 2.5xFaster time to close.Read the story](https://www.salesloft.com/resources/case-studies/3m-shrinks-time-to-close-by-60-percent) [![Blackbaud logo - Salesloft customer](https://images.contentstack.io/v3/assets/blt48e9deb40787970b/blt20a350
+- $3M+Added annual revenue.Read the story](https://www.salesloft.com/resources/case-studies/why-nielseniq-can-t-live-without-salesloft)
+- ## Frequently Asked Pricing Questions
+
+### id-209 — Gong Revenue AI Pricing
+URL: https://www.gong.io/pricing
+Chars: 962
+- # Get the scoop on Gong pricing
+- Gong’s pricing model depends on a few factors specific to your team.
+- - There is a platform fee based on the number of users supported
+- - You can integrate your existing tech stack for free.
+
+### id-212 — Pricing | Demandbase
+URL: https://www.demandbase.com/pricing/
+Chars: 7756
+- Pricing & Packaging
+- # Scale your GTM efforts with flexible pricing that grows with your team
+- Fill out the form, and we’ll customize a pricing plan that works perfectly for you.
+- ## How does Demandbase pricing work?
+- How does the pricing work for Demandbase for Sales & Marketing?
+- Demandbase for Sales and Marketing is designed for flexibility and simplicity. Our pricing model features a clear platform fee that covers all the essential software and services. In addition, there’s a flat fee per user, allowing you to ea
+- Our platform is built to change the way B2B organizations go to market by bringing Sales and Marketing together under one roof, using unified data, tools, and insights. That’s why we don’t split Demandbase into separate solutions. Instead, 
+- Complete account view and reliable intent signals, but weak integrations
+- Complete and useful account view, but some features I didn’t use
+- Lead Engagement, Strategic Planning, and Dashboard Creation are valuable because they connect the dots between identifying the rig…
+- Demandbase One: Accurate Intent Signals, Seamless CRM Integration
+
+### id-213 — Chili Piper Pricing | Plans Starting at $15K/Year
+URL: https://www.chilipiper.com/pricing
+Chars: 13891
+- ![Gong](https://www.chilipiper.com/pricing/partner-1.svg)![PandaDoc](https://www.chilipiper.com/pricing/partner-2.svg)![Verkada](https://www.chilipiper.com/pricing/partner-verkada.png)
+- **$1,250**/Month
+- Includes 15 seats, $45/seat/mo after that
+- AI CREDITS
+- 45,000 credits included per year
+- - Run Chili Piper from ChatGPT, Claude, or Gemini via our MCP
+- **$3,500**/Month
+- Includes 30 seats, $50/seat/mo after that
+- 150,000 credits included per year
+- Everything in Scale for teams of 250+ seats, with volume pricing.
+- **250 seats**
+- - Volume pricing from 250 seats
+- - More AI credits included
+- **$12** / user / month
+- Minimum 200 seats
+- - Full ChiliCal feature set
+
+### id-214 — Highspot AI Sales Enablement Platform Pricing
+URL: https://www.highspot.com/pricing/
+Chars: 10509
+- ## Get Pricing
+- [Previous](https://www.highspot.com/pricing/) [Continue](https://www.highspot.com/pricing/)
+- [Previous](https://www.highspot.com/pricing/)
+- ## Choose the right plan to enable your team
+- Highspot plans are built to power your entire go-to-market and help you achieve the outcomes that matter—predictable revenue growth, stronger execution, and measurable impact. From equipping reps and managing content, to training and buildi
+- Key features:
+- - CRM integration
+- - Analytics and scorecards for initiatives, content, plays, and more
+- All features from the previous package, plus:
+- - Analytics and scorecards for courses, events, learning paths, and more
+- - Analytics and scorecards for reps and teams to support coaching
+- - Insights Layer APIs
+- ![](https://www.highspot.com/wp-content/uploads/2025/12/autodocs-document-automation-feature-focus-workflow-16x9-1.webp)
+- ![](https://www.highspot.com/wp-content/uploads/2025/12/autodocs-personalized-presentations-feature-focus-workflow-16x9-1.webp)
+- Optimize enterprise integrations and analytics with APIs, MCP Server, Data Lake access, advanced content sync, multi-CRM support, and automated provisioning for large-scale deployments.
+- ![](https://www.highspot.com/wp-content/uploads/2025/12/integration-buyer-engagement-templates-feature-focus.webp)
