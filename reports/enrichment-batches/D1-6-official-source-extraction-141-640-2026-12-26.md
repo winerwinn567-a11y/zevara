@@ -3,7 +3,7 @@
 - Scope: 500 catalog IDs (141–640).
 - Source retrieval: 408 unique candidate URLs scraped successfully; 0 scrape failures.
 - Scraped source text is evidence material; it does not by itself make a profile verified.
-- 92 profiles in this range had no candidate URL in the existing review queue and therefore still require official-source discovery.
+- 94 profiles in this range had no candidate URL in the existing review queue and therefore still require official-source discovery.
 - Firecrawl batch: `job_59e0a9047117c034482aca66`.
 - This report contains concise source excerpts; verify each claim against the linked source before changing profile fields or review state.
 
@@ -7518,3 +7518,103 @@ Chars: 3591
 - [Explore pricing](https://www.sysdig.com/pricing#pr-ai)
 - Get a free assessment, or explore Sysdig at your own pace.
 - [Get a demo](https://www.sysdig.com/request-a-demo) [Get AI Assessment](https://www.sysdig.com/ai-defense-trial) [Explore product tours](https://www.sysdig.com/tour)
+
+
+## Profiles requiring official-source discovery
+
+The existing review queue had no candidate pricing/evidence URL for these 94 profiles. Their official homepages are listed in the queue and will be used for a separate discovery pass:
+
+- ID 147: Pabbly Connect — https://www.pabbly.com/connect/
+- ID 148: IFTTT — https://ifttt.com/
+- ID 150: Screaming Frog SEO Spider — https://www.screamingfrog.co.uk/seo-spider/
+- ID 153: Similarweb — https://www.similarweb.com/
+- ID 161: Penpot — https://penpot.app/
+- ID 162: ProtoPie — https://www.protopie.io/
+- ID 169: Vimeo — https://vimeo.com/
+- ID 171: Synthesia — https://www.synthesia.io/
+- ID 177: Fireflies.ai — https://fireflies.ai/
+- ID 181: NiCE CXone — https://www.nice.com/products/cxone
+- ID 188: Freshservice — https://www.freshworks.com/freshservice/
+- ID 189: Jira Service Management — https://www.atlassian.com/software/jira/service-management
+- ID 190: ServiceNow ITSM — https://www.servicenow.com/products/itsm.html
+- ID 193: Atera — https://www.atera.com/
+- ID 194: Microsoft Teams — https://www.microsoft.com/en-us/microsoft-teams/group-chat-software
+- ID 197: RingCentral — https://www.ringcentral.com/
+- ID 201: CloudTalk — https://www.cloudtalk.io/
+- ID 210: Clari — https://www.clari.com/
+- ID 211: 6sense — https://6sense.com/
+- ID 218: Iterable — https://iterable.com/
+- ID 219: Customer.io — https://customer.io/
+- ID 220: Drip — https://www.drip.com/
+- ID 223: Constant Contact — https://www.constantcontact.com/
+- ID 228: RudderStack — https://www.rudderstack.com/
+- ID 230: Workday — https://www.workday.com/
+- ID 235: Personio — https://www.personio.com/
+- ID 245: TalentLMS — https://www.talentlms.com/
+- ID 251: Thinkific — https://www.thinkific.com/
+- ID 254: Sage — https://www.sage.com/en-us/
+- ID 262: Payoneer — https://www.payoneer.com/
+- ID 263: Mercury — https://mercury.com/
+- ID 270: Clio — https://www.clio.com/
+- ID 274: Drata — https://drata.com/
+- ID 280: Later — https://later.com/
+- ID 286: Metricool — https://metricool.com/
+- ID 292: Adobe Commerce — https://business.adobe.com/products/magento/magento-commerce.html
+- ID 297: Recharge — https://www.getrecharge.com/
+- ID 318: Grafana Cloud — https://grafana.com/products/cloud/
+- ID 323: Better Stack — https://betterstack.com/
+- ID 329: Firebase — https://firebase.google.com/
+- ID 333: Prisma — https://www.prisma.io/
+- ID 336: WeWeb — https://www.weweb.io/
+- ID 350: Runway — https://runway.com/
+- ID 351: Midjourney — https://www.midjourney.com/
+- ID 353: Leonardo AI — https://leonardo.ai/
+- ID 354: Magnific — https://www.magnific.com/
+- ID 355: Krea — https://www.krea.ai/
+- ID 359: Gamma — https://gamma.app/
+- ID 362: Pitch — https://pitch.com/
+- ID 364: Mentimeter — https://www.mentimeter.com/
+- ID 367: SurveyMonkey — https://www.surveymonkey.com/
+- ID 369: Alchemer — https://www.alchemer.com/
+- ID 372: Together AI — https://www.together.ai/
+- ID 379: fal.ai — https://fal.ai/
+- ID 388: Langflow — https://www.langflow.org/
+- ID 393: GitHub — https://github.com/
+- ID 394: Bitbucket — https://bitbucket.org/
+- ID 407: SonarQube — https://www.sonarsource.com/products/sonarqube/
+- ID 416: GitBook — https://www.gitbook.com/
+- ID 417: ReadMe — https://readme.com/
+- ID 428: Fern — https://buildwithfern.com/
+- ID 436: MeisterTask — https://www.meistertask.com/
+- ID 437: Taskade — https://www.taskade.com/
+- ID 464: dbt — https://www.getdbt.com/
+- ID 471: Soda — https://soda.io/
+- ID 474: Estuary — https://estuary.dev/
+- ID 483: Paperform — https://paperform.co/
+- ID 497: Userflow — https://www.userflow.com/
+- ID 506: The Trade Desk — https://www.thetradedesk.com/
+- ID 509: Triple Whale — https://www.triplewhale.com/
+- ID 511: Rockerbox — https://www.rockerbox.com/
+- ID 520: Supermetrics — https://supermetrics.com/
+- ID 553: ERPNext — https://erpnext.com/
+- ID 554: NetSuite — https://www.netsuite.com/
+- ID 562: inFlow Inventory — https://www.inflowinventory.com/
+- ID 570: ShipMonk — https://www.shipmonk.com/
+- ID 578: QuillBot — https://quillbot.com/
+- ID 580: LanguageTool — https://languagetool.org/
+- ID 581: DeepL Write — https://www.deepl.com/en/write
+- ID 582: MarketMuse — https://www.marketmuse.com/
+- ID 586: Outranking — https://outranking.io/
+- ID 596: remove.bg — https://www.remove.bg/
+- ID 601: Insightly — https://www.insightly.com/
+- ID 603: SugarCRM — https://www.sugarcrm.com/
+- ID 605: Capsule CRM — https://capsulecrm.com/
+- ID 620: Oracle CX — https://www.oracle.com/cx/
+- ID 621: SentinelOne — https://www.sentinelone.com/
+- ID 626: Malwarebytes — https://www.malwarebytes.com/
+- ID 630: Netskope — https://www.netskope.com/
+- ID 631: Proofpoint — https://www.proofpoint.com/us
+- ID 632: Mimecast — https://www.mimecast.com/
+- ID 634: Darktrace — https://www.darktrace.com/
+- ID 635: Arctic Wolf — https://arcticwolf.com/
+- ID 639: Orca Security — https://orca.security/
