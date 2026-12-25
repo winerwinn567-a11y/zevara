@@ -2452,3 +2452,364 @@
 - Scraped characters: 0
 - Status: completed
 
+
+
+### id-141 — Pricing • Lemon Squeezy
+URL: https://www.lemonsqueezy.com/pricing
+Chars: 13210
+- Simple pricing with no hidden fees.
+- No trial, no contract, no risk.
+- There are no monthly charges for ecommerce features, and we only take a small cut of each sale so that you keep the majority of what you earn.
+- A.I. fraud protection with payment risk intelligence
+- Access to existing features + future releases each year
+- \\* per transaction
+- ## $0/m
+- Monthly or annual charges for email marketing features are based on the total number of subscribers you have and are free for up to 500 subscribers.
+- At the core of Lemon Squeezy, **our mission is to help people earn a living online**. That means providing the best all-in-one platform for selling and marketing your digital products. Whether you're a small startup or an enormous enterpris
+- Sure, other platforms allow you to accept payments online but do you know the real hidden costs? As your merchant of record, **get all the solutions you need to sell your digital products** with a simple and easy-to-understand pricing model
+- ## Features
+- ### Pricing
+- $0/m
+- $0 — $399/m
+- compared to $0 — $399/m with a sticky tape solution
+- Sign up for Lemon Squeezy and take it for a test drive for free — no strings attached, no card required. Every feature is included and free to use.
+
+### id-142 — Plans & Pricing | Dropbox Sign - Dropbox
+URL: https://sign.dropbox.com/products/dropbox-sign/pricing
+Chars: 16325
+- Pricing
+- # Unlimited signature requests with no hidden fees
+- $15 USD / mo
+- $180 USD billed yearly Starting at
+- $10.05 USD / mo
+- $120.60 USD billed yearly
+- $20 USD / mo
+- [Start free trial](https://app.sign.dropbox.com/pricing/selectPlanForSignUp?plan_id=bded2be6&period=Y&source=hs-pricing)
+- This is your plan
+- [or purchase now](https://app.sign.dropbox.com/pricing/selectPlanForSignUp?plan_id=bded2be6&period=Y&is_direct_purchase=1&source=hs-pricing)
+- $25 USD / user / mo
+- Starting at $600 USD billed yearly
+- $17.50 USD / user / mo
+- Starting at $420 USD billed yearly
+- $30 USD / user / mo
+- [Start free trial](https://app.sign.dropbox.com/pricing/selectPlanForSignUp?plan_id=49afed6e&period=Y&source=hs-pricing)
+
+### id-143 — SignNow Plans and Pricing | SignNow
+URL: https://www.signnow.com/features/signnow-plans-and-pricing
+Chars: 30037
+- - [Features](https://www.signnow.com/features)
+- - [All Features](https://www.signnow.com/features/all-features)
+- - Discover SignNow Plans and Pricing for Seamless eSigning Solutions
+- # Discover SignNow plans and pricing for seamless eSigning solutions
+- [![](https://marketing-static.signnow.com/434/images/global/badges/easiest-to-use-winter-2027.svg)](https://www.g2.com/products/signnow/reviews?utm_source=rewards-badge "SignNow is a leader in Autodesk Construction Cloud Integration Partner
+- Enhance your document security and keep contracts safe from unauthorized access with dual-factor authentication options. Ask your recipients to prove their identity before opening a contract to SignNow plans and pricing.
+- Install the SignNow app on your iOS or Android device and close deals from anywhere, 24/7. Work with forms and contracts even offline and SignNow plans and pricing later when your internet connection is restored.
+- Incorporate SignNow into your business applications to quickly SignNow plans and pricing without switching between windows and tabs. Benefit from SignNow integrations to save time and effort while eSigning forms in just a few clicks.
+- Update any document with fillable fields, make them required or optional, or add conditions for them to appear. Make sure signers complete your form correctly by assigning roles to fields.
+- Collect documents from clients and partners in minutes instead of weeks. Ask your signers to SignNow plans and pricing and include a charge request field to your sample to automatically collect payments during the contract signing.
+- $30
+- **SignNow provides us with the flexibility** needed to get the right signatures on the right documents, in the right formats, based on our integration with NetSuite.
+- - **Free 7-day trial**. Choose the plan you need and try it risk-free.
+- - **Honest pricing for full-featured plans**. SignNow offers subscription plans with no overages or hidden fees at renewal.
+- [Start free trial](https://snseats.signnow.com/purchase/business_free_trial/loggedout)
+- ## Your step-by-step guide — SignNow plans and pricing
+
+### id-144 — PDF and e-signature pricing and plans for business | Adobe Acrobat
+URL: https://www.adobe.com/acrobat/business/pricing-plans.html
+Chars: 16202
+- # Explore PDF and e-signature plans for business.
+- _Basic PDF tools, plus AI Assistant and admin features_
+- _Fee applies of half your remaining annual commitment if you cancel after 14 days._
+- Regularly at US$11.99/moAlternatively at US$8.26/moper license
+- [Free trial](https://commerce.adobe.com/store/email?items%5B0%5D%5Bid%5D=6FEC440483E0C512B662B0F7380B4D09&items%5B0%5D%5Bq%5D=2&cli=doc_cloud&ctx=fp&co=US&lang=en) [Buy now](https://commerce.adobe.com/store/email?items%5B0%5D%5Bid%5D=8BC0F7
+- - ![](https://www.adobe.com/dc-shared/assets/images/tests/dc1198/admin-features-icon-20x20.svg)
+- **Admin features**
+- _PDF essentials, plus admin features_
+- US$16.99/moper license
+- _Advanced PDF tools, plus admin features_
+- US$23.99/moper license
+- [Free trial](https://commerce.adobe.com/store/recommendation?items%5B0%5D%5Bid%5D=4B43CE3C95D80F8C0FE83F6C13E05003&items%5B0%5D%5Bq%5D=2&cli=doc_cloud&ctx=fp&co=US&lang=en) [Buy now](https://commerce.adobe.com/store/recommendation?items%5B0
+- **70+ advanced PDF features**
+- Everything in one plan
+- _Everything in Acrobat Pro, plus AI Assistant and admin features_
+- US$29.99/moper license
+
+### id-145 — Plans and pricing | Workato
+URL: https://www.workato.com/pricing
+Chars: 5820
+- Plans and pricing
+- # Flexible pricing designed to scale with your business
+- One platform to unify your data, APIs, agents, events, MCPs, and AI workloads.Start with the plan that fits today, and add credits as you grow.
+- **AIRO, your AI engineering team, is available on every plan.** What can AIRO do?
+- Ask AIRO to plan a project, explain a workflow you’ve inherited or take a change live. In production, AIRO watches for problems and helps you fix them.
+- Included features
+- - Application integration and process automation
+- - API Platform
+- - Unlimited workspaces, users, and connections
+- Business features, plus
+- - Data masking and activity audits
+- - Unlimited Enterprise Workbots for Slack and Teams
+- - Platform APIs
+- Enterprise features, plus
+- All Workato ONE features
+- Available on all plans
+
+### id-146 — Tray.io pricing, now Tray.ai: Free ($0), Pro, Team | Tray.ai
+URL: https://tray.ai/pricing/
+Chars: 25366
+- # Tray.ai pricing: free to start, no seats
+- Tray Free is $0 with no time limit. Pro is $500 a month, Team from $2,000 a month, Enterprise is custom. Flexible usage credits, no seats.
+- ### Tray Free
+- $0
+- $100 starter credit, once. Paid top-ups available
+- - Build integrations, AI-built apps, and agents
+- - Unlimited builders and end users
+- - No time limit, and no credit card to sign up
+- [Start free](https://tray.ai/signup/)
+- For a team running its first apps and integrations in production.
+- $500
+- $100 of usage included every month
+- - Everything in Free
+- [Get Pro](https://tray.ai/signup/?plan=pro)
+- For several teams, with users managed centrally by IT. Bought through sales.
+- $2,000
+
+### id-149 — Subscription - SE Ranking
+URL: https://seranking.com/subscription.html
+Chars: 10725
+- Free migration with an annual subscription
+- $103.20
+- $129.00
+- /mo
+- [Start free 14-day trial](https://seranking.com/sign-up.html)
+- No credit card required
+- - **250k** pages per month in audit
+- - **25K** API credits & **MCP** access
+- - Unlimited keyword, competitor, backlink research
+- - Website & on-page audit
+- - Data Studio / Matomo / GA / GSC integrations
+- $223.20
+- $279.00
+- - **30** projects & **3** manager seats
+- - **2M** pages per month in audit
+- - **100K** API credits & **MCP** access
+
+### id-151 — Pricing FAQ | Surfer
+URL: https://docs.surferseo.com/en/articles/7545943-pricing-faq
+Chars: 5549
+- [All collections](https://docs.surferseo.com/en) [Pricing, Account & Subscription](https://docs.surferseo.com/en/collections/3203190-pricing-account-and-subscription) [Subscription management](https://docs.surferseo.com/en/collections/33529
+- # Pricing FAQ
+- ## Everything you need to know about our pricing!
+- Here at Surfer, we believe pricing should be simple, fair, and affordable for businesses of all sizes. In this article, we will provide a comprehensive overview of our rates and answer all of your frequently asked questions.
+- ## **Plans and features**
+- 🔍 For full plan details and features, we recommend navigating directly to our [Pricing Page](https://surferseo.com/pricing/) and scrolling down to the Compare all feature section.
+- 💸 Choosing the annual plan gives you a discount of **up to 17% (up to $720)** compared to the monthly payments.
+- Our subscription plans offer a range of features to meet the unique needs of our users. Besides different limit pools for each plan, you can also choose based on your requirements for organization size, potential integrations, or additional
+- ## Surfer Plans Breakdown
+- To make sure you are choosing the best plan for your business, here is a short breakdown of the plans with our suggestions:
+- | **DISCOVERY** | Best for solo content creators looking to optimize articles for search engines without the need for advanced features. |
+- | **PEACE OF MIND** | Perfect for large companies and high-demand agencies requiring unlimited resources, API access, and top-tier support for handling competitive niches. |
+- Need something custom? [Check out the Enterprise plan](https://surferseo.com/enterprise/), tailored to your needs!
+- #### **Is there a free trial?**
+- **A:** Yes. New Surfer accounts get a 7-day free trial of the Pro plan — full access to AI Visibility, content audit, keyword research, AI writing, 1-click automations, and [more »](https://docs.surferseo.com/en/articles/12944181-how-does-t
+- #### **What currency can I pay in?**
+
+### id-152 — Plans & Pricing | Clearscope
+URL: https://www.clearscope.io/pricing
+Chars: 5647
+- # Plans & Pricing
+- Simple, transparent pricing for SEO and AI search visibility. No contracts. No hidden costs. 14 day free trial.
+- $129/month
+- [Start for free](https://www.clearscope.io/signup/2026-free-trial)
+- - 20 monthly Discoveries
+- - 20 monthly Drafts
+- $399/month
+- - 50 monthly Discoveries
+- - Custom credits
+- ## Flexible Usage & Addons
+- Customize your plan as your needs grow
+- | Users | Unlimited | Unlimited | Unlimited |
+- | Projects | Unlimited | Unlimited | Unlimited |
+- | Additional Tracked Queries: | $6.50/mo | $5.50/mo | Custom |
+- | Additional Pages: | $25/mo | $15/mo | Custom |
+- | Additional Drafts: | $50 | $20 | Custom |
+
+### id-154 — Mural pricing | From free to enterprise-grade plans
+URL: https://www.mural.co/pricing
+Chars: 13928
+- ## Free
+- $0
+- USD
+- for unlimited members
+- [Start for free](https://app.mural.co/signup)
+- ### Free features
+- Collaborate frequently with your team with unlimited editable murals
+- $
+- annually
+- monthly
+- [$9.99 per month, billed annually\
+- $12 per month, billed monthly](https://www.mural.co/pricing#)
+- ### Team+ features
+- Collaborate across teams with the security of SSO and unlimited guests
+- $17
+- billed annually
+
+### id-155 — The ultimate Lucidspark guide
+URL: https://lucid.co/blog/the-ultimate-lucidspark-guide
+Chars: 9001
+- Lucidspark is the online whiteboard built for collaboration, developed by Lucid Software. A Lucidspark board is comparable to an infinite canvas where you can place stickies, shapes, sketches, and images, gifs, and emojis. You can easily sh
+- ## Features within Lucidspark
+- Lucidspark offers various features that help you get started as quickly as possible and have everything you need at your fingertips to get to work, whatever you want to achieve.
+- An overview of the features:
+- - **Visualization tools:** Lucidspark offers you all the possibilities you need to visualize your ideas or plans, such as sticky notes, shapes, freehand drawing, images, gifs, and emojis.
+- - **Integrations:** Lucidspark is a product of Lucid Software, and, together with Lucidchart, forms the Lucid Visual Collaboration Suite. Lucidchart is built for intelligent diagrams that help you visualize processes, organizations, and sys
+- - **Templates:** Lucidspark offers templates for numerous use cases, so you can get started right away with sprint planning, backlog refinement, or brainstorming.
+- With the tools Lucidspark offers, the possibilities on your infinite canvas are endless. Below is an overview of the most common ways users use Lucidspark.
+- - **Agile planning:** Work agilely (at scale). For example, Lucidspark can help you with sprint planning and backlog refinement, and the entire board is very suitable as a scrum board.
+- - **Strategic planning:** Organize your vision into actionable plans, share them with relevant stakeholders, and ensure everyone in your organization knows what needs to be done to achieve critical objectives.
+- - **User stories:** Elaborate on your users' experiences and ensure you optimize their journey.
+- - **Online planner:** Visually map out your tasks. Use timelines and visual elements to make your to-do list actionable and just a bit more fun.
+- These are some of the most used ways our users use Lucidspark to bring ideas to life. However, the possibilities are endless.
+- There are, of course, multiple online whiteboards on the market that may seem the same. However, they all offer different features, so it is important to determine your goal in using the tool.
+- - **Miro:** Miro is an online whiteboard with strong AI integration that focuses on every phase of work. The tool claims to support online whiteboarding, diagramming, and visualizing product roadmaps, but it offers limited functionality for
+- - **FigJam:** FigJam was built by Figma to offer users a place where they can collaborate and brainstorm ideas. FigJam is often seen as a supporting product for Figma and, therefore, does not offer the depth that a standalone product like L
+
+### id-157 — Whimsical Pricing - Free & Paid Plans
+URL: https://whimsical.com/pricing
+Chars: 6902
+- # Pricing
+- Use Whimsical for free, or upgrade for advanced features and controls. Viewers are always free.
+- 1. Free
+- ## $0/ Month / Editor
+- ### Free includes:
+- - Create up to 50 board objects per month
+- - Create up to 50 doc blocks per month
+- ## $10/ Month / Editor
+- ### Everything in Free, and:
+- - Unlimited board objects
+- - Unlimited doc blocks
+- ## $20/ Month / Editor
+- - Unlimited version history
+- [More workflow features…](https://whimsical.com/pricing#compare)
+- [See complete feature list](https://whimsical.com/pricing#compare) [Explore our FAQs](https://whimsical.com/pricing#faqs)
+- ## Compare plans and features
+
+### id-158 — Alat Desain, Foto, dan Video Gratis – Aplikasi cepat dan mudah untuk membuat konten sesuai merek | Adobe Express
+URL: https://www.adobe.com/id_id/express/
+Chars: 13581
+- [Dapatkan Adobe Express Gratis](https://adobesparkpost.app.link/GJrBPFUWBBb?url=%2Fid_id%2Fexpress%2F&placement=grid-marquee&locale=id-ID&contentRegion=id) [Coba Asisten AI](https://adobesparkpost.app.link/XyUY6j9ZwWb?url=%2Fid_id%2Fexpress
+- [![apple-store-id](https://www.adobe.com/express/code/icons/apple-store-id.svg)](https://adobesparkpost.app.link/GJrBPFUWBBb?url=%2Fid_id%2Fexpress%2F&placement=outside-blocks&locale=id-ID&contentRegion=id)
+- [![google-store-id](https://www.adobe.com/express/code/icons/google-store-id.svg)](https://adobesparkpost.app.link/GJrBPFUWBBb?url=%2Fid_id%2Fexpress%2F&placement=outside-blocks&locale=id-ID&contentRegion=id)
+- Dapatkan alat-alat yang diperlukan untuk membuat konten sesuai merek yang memberikan dampak nyata, dilengkapi kolaborasi, keamanan, dan kontrol admin level perusahaan.
+- ![](https://www.adobe.com/id_id/express/media_13acfce65ab9aa1994fd8e0a2820ef303cad2fe79.png?width=750&format=png&optimize=medium)
+- [Coba Asisten AI (beta)](https://adobesparkpost.app.link/XyUY6j9ZwWb?url=%2Fid_id%2Fexpress%2F&placement=discover-cards&locale=id-ID&contentRegion=id "Coba Asisten AI (beta)")
+- Buat konten di platform yang sudah Anda gunakan. Adobe Express terintegrasi dengan Acrobat dan terhubung ke Claude, ChatGPT, dan Microsoft Copilot. Semuanya sudah termasuk dalam paket Adobe Creative Cloud Anda.
+- [Memulai](https://adobesparkpost-web.app.link/e/6LiNS8YaP7b?url=%2Fid_id%2Fexpress%2F&placement=discover-cards&locale=id-ID&contentRegion=id "Memulai")
+- Ubah video, gambar, dan audio menjadi klip pendek, hilangkan latar belakang video dalam satu klik, animasikan gambar diam dengan cepat, dan sebagainya.
+- [Tekan putar](https://adobesparkpost.app.link/c4bWARQhWAb?category=templat&tab=videos&loadPrintAddon=true&url=%2Fid_id%2Fexpress%2F&placement=discover-cards&locale=id-ID&contentRegion=id "Tekan putar")
+- [Ubah ukuran sekarang](https://adobesparkpost.app.link/K7QlvIv7FDb?category=media&height=1080&width=1080&unit=px&sceneline=true&tab=images&url=%2Fid_id%2Fexpress%2F&placement=discover-cards&locale=id-ID&contentRegion=id "Ubah ukuran sekaran
+- [Buat sekarang](https://adobesparkpost.app.link/K7QlvIv7FDb?category=templates&height=1080&width=1080&unit=px&url=%2Fid_id%2Fexpress%2F&placement=discover-cards&locale=id-ID&contentRegion=id "Buat sekarang")
+- [Temukan kit merek](https://adobesparkpost.app.link/NlWkfRp7FDb?url=%2Fid_id%2Fexpress%2F&placement=discover-cards&locale=id-ID&contentRegion=id "Temukan kit merek")
+- [Dapatkan paket gratis](https://adobesparkpost.app.link/GJrBPFUWBBb?showCsatOnExportOnce=True&promoid=GCWTYG5N&mv=other&referrer=https://www.adobe.com/express/&url=/express/pricing&ctaid=plans-card)
+- [Mulai uji coba gratis 30 hari](https://commerce.adobe.com/store/segmentation?cli=cc_express&ctx=fp&co=ID&svar=express_M2M&lang=id&ms=COM&ot=TRIAL&cs=INDIVIDUAL&pa=PA-55)
+- [Mulai uji coba gratis 7 hari](https://commerce.adobe.com/store/segmentation?cli=cc_express&ctx=fp&co=ID&lang=id&ms=COM&ot=TRIAL&cs=INDIVIDUAL&pa=PA-1929)
+
+### id-159 — Adobe Creative Cloud Plans, Pricing, and Membership
+URL: https://www.adobe.com/creativecloud/plans.html
+Chars: 23368
+- # Plans and pricing for Creative Cloud apps and more.
+- plan, 1
+- [All](https://www.adobe.com/creativecloud/plans.html#)![](https://www.adobe.com/libs/img/plans-icons/svg/s2-icon-appsall-20-n.svg)[Photo](https://www.adobe.com/creativecloud/plans.html#)![](https://www.adobe.com/libs/img/plans-icons/svg/cam
+- Regularly at US$69.99/moAlternatively at US$34.99/moAnnual, billed monthly
+- **Save** **50%** **.** Get 20+ apps, including Photoshop, Illustrator, and Premiere, plus Adobe Firefly creative AI. Pay US$34.99/mo for the first 3 months and US$69.99/mo after that. New subscribers only. [See terms.](https://www.adobe.com
+- [See all plans & pricing details](https://commerce.adobe.com/store/segmentation?cli=creative&ctx=if&co=US&lang=en&ms=COM&ot=BASE&cs=INDIVIDUAL&pa=ccsn_direct_individual&rtc=t&lo=sl&af=uc_new_user_iframe%2Cuc_new_system_close)
+- Add a 7-day free trial of Adobe Stock.\*
+- US$34.99/mo
+- US$419.88/yr
+- US$52.49/mo
+- US$19.99/moAnnual, billed monthly
+- Take photos further with Photoshop and Lightroom across your devices, Lightroom Classic, and 1TB of cloud storage.
+- [Compare photography plans](https://www.adobe.com/creativecloud/photography/compare-plans.html "Compare photography plans")
+- [See all plans & pricing details](https://commerce.adobe.com/store/segmentation?cli=creative&ctx=if&co=US&lang=en&ms=COM&ot=BASE&cs=INDIVIDUAL&pa=PA-128&rtc=t&lo=sl&af=uc_new_user_iframe%2Cuc_new_system_close)
+- [See all plans & pricing details](https://commerce.adobe.com/store/segmentation?cli=creative&ctx=if&co=US&lang=en&ms=COM&ot=BASE&cs=INDIVIDUAL&pa=apcc_direct_individual&rtc=t&lo=sl&af=uc_new_user_iframe%2Cuc_new_system_close)
+- US$22.99/moAnnual, billed monthly
+
+### id-160 — Pricing for individuals, agencies & teams · Sketch
+URL: https://www.sketch.com/pricing/
+Chars: 16748
+- # Pricing
+- Start using Sketch for free for 30 days — no credit card needed.
+- Pick a subscription or one-time license when your trial is up.
+- $12
+- Monthly / per Editor, billed yearly
+- - Unlimited documents
+- - Unlimited free viewers
+- - Free developer handoff
+- - Free MCP server
+- [Start a subscription](https://www.sketch.com/signup/?source=pricing)
+- [Or start a free trial](https://www.sketch.com/downloads/mac/)
+- $24
+- [Sign up for Professional](https://www.sketch.com/signup/?source=pricing)
+- $44
+- - Unlimited Workspaces
+- [Contact for pricing](https://www.sketch.com/support/contact/?topic=enterprise&subject=purchase)
+
+### id-163 — Purchase Axure RP - Axure
+URL: https://www.axure.com/pricing
+Chars: 4191
+- Each Axure RP subscription includes unlimited publishing and hosting on Axure Cloud
+- $29month/per user
+- [Choose Pro](https://cart.axure.com/?sub=true&pro=1&annual=true)
+- - Unlimited prototypes
+- - Unlimited reviewers
+- - Unlimited projects on Cloud
+- $49month/per user
+- [Choose Team](https://cart.axure.com/?sub=true&team=1&annual=true)
+- - Unlimited projects
+- Qualified students and educators at accredited high schools, universities, and community colleges may use Axure RP Team edition free of charge.
+- [Request a free education license](https://www.axure.com/edu)
+- [How to get in touch](https://www.axure.com/pricing#anc=9977)
+- If you are a current subscriber just [download](https://www.axure.com/downloadthanks) the latest version and sign in. For license key holders for RP 9 and below, RP 11 is only available as a monthly or annual subscription. Please enter your
+- Axure no longer offers perpetual licenses. Monthly and annual subscriptions are available. Your existing perpetual licenses will not be affected.
+- - Number of annual subscriptions (monthly subscriptions are only available online)
+- - Your company's billing address, contact name, and phone number
+
+### id-164 — Balsamiq Pricing: Starter, Teams, Enterprise
+URL: https://balsamiq.com/pricing/
+Chars: 7378
+- # Balsamiq pricing
+- Wireframe, prototype, and align your whole team. Only pay for the ones editing. Try Balsamiq free for 14 days, no credit card required.
+- #### $16
+- Billed annually ($192/year)
+- - Up to 10 projectsA project holds the wireframes and prototypes for one flow or major feature.
+- - Invite unlimited reviewersReviewers can view or comment on projects. They can't edit. Add as many as you want at no extra cost.
+- - **500 monthly Balsamiq AI credits** per editorEnough for around 31 wireframes or 10 prototypes.
+- - [Slack integration](https://balsamiq.com/support/integrations/slack/)
+- [Start your free trial](https://balsamiq.cloud/#signup)
+- #### $24
+- Billed annually ($288/year)
+- - Up to 100 projectsA project holds the wireframes and prototypes for one flow or major feature.
+- - **1,000 monthly Balsamiq AI credits** per editorEnough for around 62 wireframes or 20 prototypes.
+- - Billing admin role and permissions
+- #### $35
+- Billed annually ($420/year)
+
+### id-165 —  Pricing · Zeplin 
+URL: https://zeplin.io/pricing/
+Chars: 11455
+- # Pricing
+- Plans that scale with your team
+- — with transparent pricing
+- AnnualSave up to 2 months
+- Monthly
+- One flat fee, unlimited designers and devs
+- Free
+- $0
+- - Unlimited users\*Invite unlimited designers and devs at no extra cost.
+- - AI Beta: Limited usage• 3 screen reviews / week
+- $13.75per month
+- $35.75per month
+- $63.25per month
+- $90.75per month
+- $118.25per month
+- [Select plan](https://app.zeplin.io/profile/billing?period=annual&tier=1)
