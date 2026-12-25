@@ -3802,3 +3802,310 @@ Chars: 16133
 - | ##### Career Paths & Development Plans | | ![Included](https://www.15five.com/hubfs/checkmark-icon-orange.svg) | ![Included](https://www.15five.com/hubfs/checkmark-icon-navy.svg) |
 - | ##### Action & Accountability Planning | | ![Included](https://www.15five.com/hubfs/checkmark-icon-orange.svg) | ![Included](https://www.15five.com/hubfs/checkmark-icon-navy.svg) |
 - | ##### Business Tool Integrations (Jira, Salesforce) | | ![Included](https://www.15five.com/hubfs/checkmark-icon-orange.svg) | ![Included](https://www.15five.com/hubfs/checkmark-icon-navy.svg) |
+
+
+### id-240 — Pricing | Lattice
+URL: https://lattice.com/pricing
+Chars: 9390
+- # Simple, scalable pricing
+- Integrations
+- $13 seat/month
+- Enterprise pricing varies based on seats, complexity, and scale.
+- Key Features
+- - Succession Planning
+- $10 seat/month
+- - Cascading Goals
+- - SFDC Integration
+- - JIRA Integration
+- $8 seat/month
+- - Action Planning
+- $4 seat/month
+- + $6 seat/month
+- - 1:1 Integration
+- \+ $4 seat/month
+
+### id-241 — Pricing | Culture Amp
+URL: https://www.cultureamp.com/platform/plans-and-pricing
+Chars: 10693
+- Stop managing engagement, performance, and growth in silos. Culture Amp unifies them - backed by decades of People Science and AI Coach built into every module - so workforce data drives real business outcomes, not just reports.
+- - [Proven action plans](https://www.cultureamp.com/platform/engage/proven-action-plans)
+- - [Employee development plans](https://www.cultureamp.com/platform/perform/employee-development-software)
+- Enterprise pricing available
+- ![](https://www.cultureamp.com/assets/slices/main/assets/public/media/pricing/people-science-consulting-981ca4e1d158cb810c76.webp)
+- ### Every plan includes:
+- - HRIS integrations
+- - Slack & MS Teams integrations
+- AI Coach turns workforce data into instant insights, expert guidance, and tailored action plans — built into Engage and Perform, and grounded in decades of People Science, so every manager gets a coach in their pocket.
+- ![Portrait of man in front of purple backdrop](https://www.cultureamp.com/assets/slices/main/assets/public/media/pricing/purple-portrait-aed0e9d2ed66422e3f43.webp)
+- Pricing depends on the number of employees, product chosen, and service tier. All Culture Amp products are billed on an annual basis.
+- Yes, these features work to amplify the experience for your managers and employees and help you to create a culture of feedback and growth. Since they are core to transforming your employee experience and deeply embedded into our platform, 
+- There are so many things that set Culture Amp apart from our peers in this space, including (but certainly not limited to!) powerful people science you won’t find anywhere else, unparalleled data & insights to fuel your workforce, and our t
+
+### id-242 — Pricing | Leapsome
+URL: https://www.leapsome.com/pricing
+Chars: 13937
+- # Simple pricing for your HR platform
+- Choose Agentic HRIS Foundation or Pro, then add the talent modules you need. One price per employee per month, no setup fees.
+- "We chose Leapsome HRIS because it offers not only smart features and flexibility, but also a strong sense of partnership and trust. We felt supported from the very beginning — that personal touch made all the difference."
+- ## Questions about pricing
+- Agentic HRIS Foundation is the HR system of record: employee profiles, absence management, document management, payroll prep, meetings and instant feedback, plus core analytics and workflows. Custom attributes, e-signatures, workflows, anal
+- Pro removes the limits. You get full custom attributes, advanced workflows and approvals, advanced analytics, unlimited e-signatures, advanced AI agents and advanced integrations (e.g. DATEV). Foundation needs at least one talent module. Pr
+- Why does Agentic HRIS Foundation start at €3?
+- Foundation has no separate platform fee when you add at least one talent module. You pay per employee per month for the modules you choose, and the most affordable module starts at €3.
+- Yes. Every module reads from your employee record, so a platform plan is always part of the package. With Agentic HRIS Foundation, the platform comes at no extra cost as long as you add at least one talent module.
+- Yes, after a consultation with our team we can provide you with free access to a sandbox.
+
+### id-243 — ChartHop Pricing & Plans – Get a Custom Quote
+URL: https://www.charthop.com/pricing
+Chars: 5927
+- Pricing
+- # Get pricing that _works for you_
+- Every plan includes
+- - 100+ integrations
+- - Document storage
+
+### id-244 — Explore Docebo LMS Pricing and Plans Guide
+URL: https://www.docebo.com/pricing/
+Chars: 13725
+- One readiness platform. Unlimited flexibility.
+- Unlock learning and upskilling for any audience in a unified enterprise AI platform. Two products, one closed loop of skills and learning.
+- All the essentials for world-class learning, for any audience.
+- [Explore Learning packages](https://www.docebo.com/pricing/#learning)
+- [Explore Skills packages](https://www.docebo.com/pricing/#skills-intelligence)
+- Priced by **Registered or Active Users**
+- - Personalization and multi-audience support
+- [Get your pricing](https://www.docebo.com/request-pricing/?from=/pricing/&button=elevate)
+- [Get your pricing](https://www.docebo.com/request-pricing/?from=/pricing/&button=enterprise)
+- - Search company resources and Docebo content like SCORM and xAPI together
+- - Scorecards on clarity, confidence, energy, and more
+- Roleplay is an add-on to Docebo Learning. Pricing is based on annual simulation volume.
+- ### Agents **AI Credits** _No-code agents that run the platform, simplify admin, and personalize learning._
+- - Permissions, human approvals, and audit-ready logs keep agents in bounds
+- Docebo Agents draw from AI Credits when they take an action or provide an output. Credits are a shared pool with granular Credit Management available. Per-seat agent pricing is also available upon request.
+- ### See more features
+
+### id-246 — Get Pricing | Absorb LMS Software
+URL: https://www.absorbai.com/get-pricing
+Chars: 6022
+- ## Get Pricing
+- ![Two people](https://cdn.prod.website-files.com/67e5b0da600dc9b00112eac4/6941b5bf1efe1f74a31c653b_f7dfabc3cade4d6cab4745fe91fb9865_2%20people.svg)
+- - Saudi Arabia+966
+
+### id-247 — Pricing & Plans - LearnUpon
+URL: https://www.learnupon.com/pricing/
+Chars: 4361
+- [See plan comparison](https://www.learnupon.com/pricing/#plan-features)
+- From 100 Users
+- From 300 Users
+- - Keep your data connected with HubSpot and other integrations
+- - Enterprise plan available including: White Labelling, eCommerce, Group Branding
+- From 150 Users
+- ### All plans come with:
+- ### Compare plans in detail:
+- SCORM and xAPI Support
+- [HRIS Integrations](https://www.learnupon.com/features/integrations/)
+- HubSpot Integration
+- Salesforce Integration
+- Webinar Integrations
+- Zapier Integration
+- Two-way API Access
+- ## LearnUpon's Pricing FAQs
+
+### id-248 — Pricing & Plans | 360Learning
+URL: https://360learning.com/pricing/
+Chars: 20751
+- # One platform, one plan.
+- **$8** / user per month
+- Perfect for small to mid-sized businesses and training audiences.
+- [More about the Team plan](https://360learning.com/solution/team-plan/) [Try it for free](https://360learning.com/form/free-trial/?from=/pricing/) [Try it for free](https://360learning.com/form/free-trial/?from=/pricing/)
+- [Request a demo](https://360learning.com/form/demo/?from=/pricing/) [Request a demo](https://360learning.com/form/demo/?from=/pricing/)
+- **Setup & integration**
+- MS Teams or Zoom webinar integration\*
+- etc. integrations
+- Our team of L&D experts ensures a smooth, customized onboarding experience, including integrations that fit your existing tech stack.
+- Learn at your own pace with our Self-paced Academy and practical guides, templates, and tips designed to maximize your LMS experience.
+- ![Logo Galeries Lafayette | 360Learning](https://360learning.cdn.prismic.io/360learning/68da7139-9a28-4f43-8456-cadad5512f93_gelerieslafayette_logo_color.svg)
+- ![Color logo pernod ricard](https://360learning.cdn.prismic.io/360learning/c2247150-fc15-452b-9b44-948daa1f2624_pernod-ricard_logo_color.svg)
+- ![Prosapient logo](https://360learning.cdn.prismic.io/360learning/829c473a-bf67-4754-b0dc-36afcf76a556_prosapient_logo_color.svg)
+- Is there a minimum number of users?
+- What’s the main difference between the Teams, Business, and Enterprise plans?
+- How is pricing calculated—by users, admins, or usage?
+
+### id-249 — Canvas LMS by Instructure: Core, Plus & Next with AI for Teaching & Learning | Instructure
+URL: https://www.instructure.com/products/canvas-tiers
+Chars: 12852
+- ![](https://www.instructure.com/sites/default/files/styles/large_hq/public/image/2026-04/Canvas-Tiers-iconCards-p1-core-v1.png?itok=Yf1inUD7)
+- ![](https://www.instructure.com/sites/default/files/styles/large_hq/public/image/2026-04/Canvas-Tiers-iconCards-p2-plus-v1.png?itok=rNGFM8mi)
+- ![](https://www.instructure.com/sites/default/files/styles/large_hq/public/image/2026-04/Canvas-Tiers-iconCards-p3-next-v1.png?itok=BG6JXEcA)
+- Main Features
+- In-app messaging and engagement tools with Impact _iDeliver just-in-time communication to engage and support users_
+- IgniteAI Agent for admins and instructors _iComplete tasks across 500+ Canvas APIs in a single prompt_
+- IgniteAI Agent for admins and instructors\* _iComplete tasks across 500+ Canvas APIs in a single prompt_
+- #### Hide - heading required
+- Take action across 500+ Canvas APIs using natural language. Complete tasks and workflows more efficiently.
+- Enable students to generate flashcards, quizzes, and study aids directly from their course content.
+
+### id-250 — Teachable Pricing: Compare Plans and Start Your Free Trial
+URL: https://www.teachable.com/pricing
+Chars: 16918
+- # Plans and pricing
+- [Monthly](https://www.teachable.com/pricing#w-tabs-0-data-w-pane-0) [Yearly\
+- 22% OFF](https://www.teachable.com/pricing#w-tabs-0-data-w-pane-1)
+- $39/mo
+- Billed monthly
+- [Try for free](https://sso.teachable.com/secure/teachable_accounts/sign_up?trial_plan_id=starter-usd-monthly)
+- 7-day free trial. 30-day guarantee.
+- 7.5% transaction fee
+- [Compare all features](https://www.teachable.com/pricing#Features-Matrix)
+- Essential features to build your multi-product offering
+- $89/mo
+- [Try for free](https://sso.teachable.com/secure/teachable_accounts/sign_up?trial_plan_id=builder-usd-monthly)
+- 0% transaction fee
+- Powerful tools for growing your revenue and audience
+- $189/mo
+- [Try for free](https://sso.teachable.com/secure/teachable_accounts/sign_up?trial_plan_id=growth-usd-monthly)
+
+### id-252 — Transparent Pricing for Expert Businesses | Kajabi
+URL: https://www.kajabi.com/pricing
+Chars: 10630
+- [Monthly](https://www.kajabi.com/pricing#w-tabs-0-data-w-pane-0) [Annual\
+- Save 20%](https://www.kajabi.com/pricing#w-tabs-0-data-w-pane-1)
+- Best for experts making their first $10k a year.
+- $179
+- /mo
+- [Try for free](https://app.kajabi.com/signup/v3_kajabi_basic_monthly?signup_source=kajabi_basic_monthly)
+- 14 days free. 30 day money-back guarantee.
+- **2,500 contacts** included, unlimited email sends.
+- - Unlimited emails, landing pages, and funnels
+- Perfect for getting to $50k a year and beyond.
+- $249
+- [Try for free](https://app.kajabi.com/signup/v3_kajabi_growth_monthly?signup_source=kajabi_growth_monthly)
+- **25,000 contacts** included, unlimited email sends.
+- Built for $200k+ a year businesses that want their own app.
+- $499
+- [Try for free](https://app.kajabi.com/signup/v3_kajabi_pro_monthly?signup_source=kajabi_pro_monthly)
+
+### id-253 — LearnWorlds Pricing: Choose The Best Plan For Your eLearning Business
+URL: https://www.learnworlds.com/pricing/
+Chars: 22203
+- ![](https://www.learnworlds.com/app/uploads/2026/12/ny_2027-pricing-banner.png)
+- 15% off monthly plans for 12 months, plus 10x AI credits for your first 2 months.
+- Offer ends Jan 10 EST. For new monthly plans only.
+- LEARNWORLDS PRICING
+- # Plans that fit how you actually run training.
+- Choose your goal so we can recommend a plan
+- [Start for free](https://www.learnworlds.com/getstarted/?startnow=155875431)
+- - • ~~300~~ 3,000 AI credits /month
+- [Compare full feature list ↓](https://www.learnworlds.com/pricing/#compare-anchor)
+- - • ~~500~~ 5,000 AI credits /month
+- - Subscriptions, memberships, and payment plans
+- - Unlimited courses and learning paths
+- - 50+ built-in integrations
+- **Next: Learning Center** \- when you need full white-label, more admins, or tools like single sign-on and API.
+- For branded academies and training teams.
+- - • ~~1,000~~ 10,000 AI credits /month
+
+### id-255 — Pricing | Zoho Books
+URL: https://www.zoho.com/us/books/pricing/
+Chars: 19688
+- ## FREE
+- Get started with free accounting software for solopreneurs and micro businesses
+- Price/Org/Month Billed Annually
+- [Get started for free](https://www.zoho.com/us/books/signup/?plan_type=free) \+ Add to compare
+- - [and a lot more](https://www.zoho.com/us/books/pricing/pricing-comparison.html?highlight=free)
+- Efficiently organize your transactions, accounts, reports, and books
+- $15
+- [Start my free trial](https://www.zoho.com/us/books/signup/?plan_type=standard) \+ Add to compare
+- - Everything in Free +
+- - Enable transaction period locking
+- - API Access
+- - [and a lot more](https://www.zoho.com/us/books/pricing/pricing-comparison.html?highlight=standard)
+- 3 Users
+- $40
+- [Start my free trial](https://www.zoho.com/us/books/signup/?plan_type=professional) \+ Add to compare
+- - Record multi-currency transactions
+
+### id-256 — Expensify - Pricing
+URL: https://www.expensify.com/pricing
+Chars: 15390
+- # Expensify pricing and plans
+- Try Expensify free for 30 days and simplify expenses, travel, and corporate cards all in one place. Plans start at just $5 per member per month.
+- Just need to submit expenses? The free Submit plan lets you SmartScan receipts, track mileage, and create expense reports to send to your boss, even if they don't use Expensify.
+- ## Choose your plan
+- From solopreneurs and small businesses to mid-market and enterprises, Expensify has a plan that fits. All plans include unlimited, AI-powered SmartScan receipt scanning and automated expense reporting.
+- Freefor all members
+- The free plan for employees. Scan receipts, track mileage, and submit expenses – no company approval or credit card required.
+- - Personal card import
+- $5per member/month
+- The small business plan that gives your team expense management, reimbursements, travel, corporate cards, and accounting integrations.
+- - Corporate card management
+- - QuickBooks/Xero integrations
+- Custom pricingas low as $9/member/month
+- - ERP integration (NetSuite, Sage Intacct)
+- - HR integrations with Workday/Certinia
+- [Learn more](https://help.expensify.com/articles/new-expensify/billing-and-subscriptions/explore-plans-subscriptions-and-pricing/Understand-Expensify-Pricing) about Expensify pricing, plans, and discounts.
+
+### id-257 — Dext Pricing | Plans, Costs and Add-ons | Dext
+URL: https://dext.com/us/business/pricing
+Chars: 7085
+- # Dext pricing
+- - ###### Monthly
+- - ###### Annual
+- Up to 20% cheaper with an annual subscription
+- ###### $25.21
+- Per Month
+- USD, Excludes Tax,
+- ###### $302.50
+- billed annually
+- ###### Users
+- [Start a free trial](https://app.dext.com/en/signups?country_code=us)
+- ###### Free credits included
+- bespoke pricing options →](https://dext.com/multiple-entities)
+- [View pricing](https://dext.com/us/business/pricing "View pricing")
+- ![](https://assets.dext.com/api/v1/image/assets%2F1b6ae8870b9341c0bb10634cd51cea2b%2Fc0a5db5f9b9d4cd49417cd7aaad75245)
+- ##### $10.5 per month until 31 Jan 2027
+
+### id-258 — Pricing & Plans | BILL
+URL: https://www.bill.com/product/pricing
+Chars: 42732
+- [For businesses](https://www.bill.com/product/pricing#w-tabs-0-data-w-pane-0) [For accountants](https://www.bill.com/product/pricing#w-tabs-0-data-w-pane-1)
+- # Pricing and plans
+- Spend 34% less time on AP1 and automate invoicing and get paid 2x faster.2 Access credit lines from $1000-$5M.3 Startups, established brands, and accountants do more with BILL.
+- [Accounts Payable & Receivable](https://www.bill.com/product/pricing#w-tabs-1-data-w-pane-0) [Spend & Expense](https://www.bill.com/product/pricing#w-tabs-1-data-w-pane-1)
+- Custom Pricing
+- Includes all the features of the Corporate plan, **plus**:
+- API access
+- 1 Don't see your software listed? Talk to our team about our data integration services.
+- 2 Features vary by accounting software. Contact BILL to learn more.
+- $89
+- Accounts Payable Features
+- Access unlimited document storage
+- Pay by ACH, virtual card, credit card, and more
+- Get discounts for approver-only users
+- Accounts Receivable Features
+- Get paid by ACH and credit card
+
+### id-259 — Brex Pricing Plans | Get Started Today
+URL: https://www.brex.com/pricing
+Chars: 4822
+- # Find the right plan for your needs.
+- ![Pricing-logos-desktop](https://www.brex.com/_next/image?url=https%3A%2F%2Fbrand.brex.com%2Ftransform%2Fe9b10da1-2cbc-4702-bb01-3278a8ebd0ad%2FPricing-logos-desktop&w=3840&q=85)
+- #### $0 user/month
+- [Try Brex for free](https://www.brex.com/signup?edition=ESSENTIALS)
+- - Global card acceptance and 1 local card program
+- - Accounting integrations
+- - Local currency wires
+- - Travel booking (free on Essentials)
+- - Brex API access
+- #### $12 user/month
+- - AI-powered compliance audit detection and insights
+- - Advanced approvals with dynamic Spend Limit approval chains
+- - Customizable ERP integrations and HRIS integrations
+- #### Custom pricing
+- - Unlimited US or global entities
+- - Local card issuance, collections, reimbursements, and policies
+
+### id-260 — https://www.airwallex.com/en-us/pricing
+URL: https://www.airwallex.com/en-us/pricing
+Chars: 0
+- No pricing-related lines extracted; manual inspection required.
