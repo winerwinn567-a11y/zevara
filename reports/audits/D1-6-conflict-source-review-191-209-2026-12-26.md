@@ -2,12 +2,19 @@
 
 ## ID 191 ManageEngine ServiceDesk Plus
 Signals:
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- free_plan: undefined [unknown]
+- price: $13 — ble to the Professional and Enterprise editions. On-Premises STANDARD IT service desk Starts from US$13 / technician / month PROFESSIONAL IT service desk + asset Starts from US$27 / technician / month ENTERPRISE IT service
+- price: $27 — vice desk Starts from US$13 / technician / month PROFESSIONAL IT service desk + asset Starts from US$27 / technician / month ENTERPRISE IT service desk + asset + change + projects Starts from US$67 / technician / month 2 te
+- price: $67 — rom US$27 / technician / month ENTERPRISE IT service desk + asset + change + projects Starts from US$67 / technician / month 2 tech and 250 IT assets Free US$495 US$1195 5 tech and 500 IT assets Free US$1195 US$2995 10 tech
+- price: $495 — + asset + change + projects Starts from US$67 / technician / month 2 tech and 250 IT assets Free US$495 US$1195 5 tech and 500 IT assets Free US$1195 US$2995 10 tech and 500 IT assets US$1195 US$2295 US$5995 20 tech and 500
+- price: $1195 — t + change + projects Starts from US$67 / technician / month 2 tech and 250 IT assets Free US$495 US$1195 5 tech and 500 IT assets Free US$1195 US$2995 10 tech and 500 IT assets US$1195 US$2295 US$5995 20 tech and 500 IT asse
+- free_plan: free version — nal, or Enterprise. 2. While using multiple instances, only one of those instances can leverage the free version of ServiceDesk Plus ? Standard edition upto 5 technicians. For single teams ? Let each team run their ServiceDesk Plus
+- free_plan: free edition — mote Control NA Custom Functions Annual maintenance service (AMS) (Optional and applicable only for free edition, up to 5 technicians) US$ 35 / technician annually US$ 3.5 / technician monthly NA NA More Questions Before Signing Up?
+- free_trial: free trial — e Edition starts at $1,195 per year for two technicians and 250 IT assets per technician. A 30-day, free trial is also available for both cloud and on-premises deployments. Prices shown are current as of September 2026 and are sub
+- billing_interval: Monthly — Technician / IT assets Language Multilingual English Only English Multilingual Subscription Period Monthly Yearly Yearly Monthly Note: IT assets are only applicable to the Professional and Enterprise editions. On-Premises STAN
+- billing_interval: Yearly — ian / IT assets Language Multilingual English Only English Multilingual Subscription Period Monthly Yearly Yearly Monthly Note: IT assets are only applicable to the Professional and Enterprise editions. On-Premises STANDARD IT
+- billing_interval: per year — Deployment Standard Edition is free for up to five technicians, with a paid plan starting at $1,545 per year for 10 technicians. Professional Edition starts at $645 per year for two technicians and 250 assets. Enterprise Edition
+- billing_interval: Annual — f the box Change and release management Out of the box Live chat Remote Control NA Custom Functions Annual maintenance service (AMS) (Optional and applicable only for free edition, up to 5 technicians) US$ 35 / technician annu
+- billing_interval: annually — vice (AMS) (Optional and applicable only for free edition, up to 5 technicians) US$ 35 / technician annually US$ 3.5 / technician monthly NA NA More Questions Before Signing Up? What kind of payment methods do you accept? We cur
 Sources:
 - URL: https://www.manageengine.com/products/service-desk/pricing.html (chars 20898)
   - [ServiceDesk Plus](https://www.manageengine.com/products/service-desk/ "ServiceDesk Plus") >IT help desk software pricing
@@ -38,21 +45,21 @@ Sources:
 
 ## ID 193 Atera
 Signals:
-
+- No candidate signals recorded.
 Sources:
 - No source content returned.
 
 ## ID 194 Microsoft Teams
 Signals:
-
+- No candidate signals recorded.
 Sources:
 - No source content returned.
 
 ## ID 195 Webex
 Signals:
-- price: undefined [unknown]
-- free_plan: undefined [unknown]
-- custom_quote: undefined [unknown]
+- price: $0 /user — x fuels businesses of all sizes. Meetings Calling Webinars & Events Contact Center CPaaS Webex Free $0 /user/year Sign Up, It’s Free Unlimited meetings, up to 40 min per meeting Up to 100 attendees per meeting Screen sharing wit
+- free_plan: free plan — or a free account? No, we don’t take your credit card or any payment details when you sign up for a free plan. It will always be free, and you never have to worry about any surprise charges. When you’re ready to upgrade to a paid
+- custom_quote: Contact Sales — Webex Meetings | Powerful video conferencing experience 🇺🇸 United States English Download Support Contact Sales (888) 469-3239 Webex Webex Webex Sign Up, It’s Free Products Devices Solutions Resources Plans & Pricing Download Join
 Sources:
 - URL: https://pricing.webex.com/us/en/ (chars 11600)
   - **Get 6 months free with 5+ licenses. Save $360 or more.**](https://pricing.webex.com/us/en/cart/?default_product_id=WEBEX-MEET-A&ft=cart-migration&ft=newcountryenable&locale=en_US&plan=starter&qty=5&term=annually&terms=annually)
@@ -83,12 +90,12 @@ Sources:
 
 ## ID 196 GoTo Meeting
 Signals:
-- free_trial: undefined [unknown]
-- free_trial: undefined [unknown]
-- billing_interval: undefined [unknown]
-- billing_interval: undefined [unknown]
-- billing_interval: undefined [unknown]
-- custom_quote: undefined [unknown]
+- free_trial: free trial — for team and company, are there discounts available? What's the GoTo Meeting pricing? How does the free trial work? Whom do I contact if I have a billing question? How do I change my plan? Can I host a meeting with more than 250
+- free_trial: Try Free — Discover what happens when the best in cloud communications meets the best in cloud collaboration. Try Free RELATED LINKS : Empower callers with interactive voice response software. AI Virtual Receptionist Improve engagement wi
+- billing_interval: Monthly — enter Download App Blog Support Pricing Buy Now Get a Demo Currency USD AUD CAD EUR GBP MXN BRL INR Monthly Annually NEW Monthly Annually NEW Professional /organizer /month, billed annually Included: 150 Participants Buy Now Se
+- billing_interval: Annually — wnload App Blog Support Pricing Buy Now Get a Demo Currency USD AUD CAD EUR GBP MXN BRL INR Monthly Annually NEW Monthly Annually NEW Professional /organizer /month, billed annually Included: 150 Participants Buy Now See Add-ons
+- billing_interval: billed annually — D CAD EUR GBP MXN BRL INR Monthly Annually NEW Monthly Annually NEW Professional /organizer /month, billed annually Included: 150 Participants Buy Now See Add-ons Business /organizer /month, billed annually Included: 250 Participants B
+- custom_quote: Contact Sales — us get bundled discounts on: meetings, webinars, room solutions, and phones. Up to 250 Participants Contact Sales Professional Business Enterprise Video Meeting Meeting Capacity 150 250 250 HD Video Screen Sharing Web Audio Dial in C
 Sources:
 - URL: https://www.goto.com/pricing/meeting (chars 21676)
   - Currency
@@ -116,18 +123,28 @@ Sources:
 
 ## ID 197 RingCentral
 Signals:
-
+- No candidate signals recorded.
 Sources:
 - No source content returned.
 
 ## ID 198 Dialpad
 Signals:
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- free_trial: undefined [unknown]
+- price: $89 — ieve impressive customer experiences. USD $ CAD $ EUR € GBP £ NZD $ AUD $ Monthly Annual Essentials $89 user/month Everything you need to run a contact center, from day one. See all features Omnichannel routing (voice + dig
+- price: $119 — ecording Reach Booster included — local presence dialing + voicemail drop Try free Buy now Advanced $119 user/month Smarter support with AI-powered real-time coaching and quality management. See all features Everything in Es
+- price: $149 — ts Quality Management included — AI CSAT, Scorecards, Playbooks, Coaching Hub Talk to sales Premium $149 user/month The complete package with built-in full workforce management. See all features Everything in Advanced, plus:
+- price: $39 — coaching to improve rep performance. USD $ CAD $ EUR € GBP £ NZD $ AUD $ Monthly Annual Essentials $39 user/month AI transcripts, call recording, and CRM integrations to close deals faster. See all features Unlimited domes
+- price: $59 — aps, PII redaction Coaching Teams 1-year recording & transcript retrieval Try free Buy now Advanced $59 user/month Local presence dialing and real-time AI guidance to help you reach more prospects. See all features Everythi
+- free_trial: Try free — nter all features Products Platform Solutions Learn Pricing Language Help Call sales Download Login Try free Request a demo Try free Request a demo Plans & Pricing Pick the perfect plan One AI platform for every conversation, wo
+- usage_limit: 89 user — eve impressive customer experiences. USD $ CAD $ EUR € GBP £ NZD $ AUD $ Monthly Annual Essentials $89 user/month Everything you need to run a contact center, from day one. See all features Omnichannel routing (voice + digital)
+- usage_limit: 119 user — cording Reach Booster included — local presence dialing + voicemail drop Try free Buy now Advanced $119 user/month Smarter support with AI-powered real-time coaching and quality management. See all features Everything in Essenti
+- usage_limit: 149 user — s Quality Management included — AI CSAT, Scorecards, Playbooks, Coaching Hub Talk to sales Premium $149 user/month The complete package with built-in full workforce management. See all features Everything in Advanced, plus: Work
+- usage_limit: 39 user — coaching to improve rep performance. USD $ CAD $ EUR € GBP £ NZD $ AUD $ Monthly Annual Essentials $39 user/month AI transcripts, call recording, and CRM integrations to close deals faster. See all features Unlimited domestic (
+- usage_limit: 59 user — ps, PII redaction Coaching Teams 1-year recording & transcript retrieval Try free Buy now Advanced $59 user/month Local presence dialing and real-time AI guidance to help you reach more prospects. See all features Everything in
+- billing_interval: Monthly — e AI to help your team achieve impressive customer experiences. USD $ CAD $ EUR € GBP £ NZD $ AUD $ Monthly Annual Essentials $89 user/month Everything you need to run a contact center, from day one. See all features Omnichanne
+- billing_interval: Annual — help your team achieve impressive customer experiences. USD $ CAD $ EUR € GBP £ NZD $ AUD $ Monthly Annual Essentials $89 user/month Everything you need to run a contact center, from day one. See all features Omnichannel routi
+- billing_interval: /month — ressive customer experiences. USD $ CAD $ EUR € GBP £ NZD $ AUD $ Monthly Annual Essentials $89 user/month Everything you need to run a contact center, from day one. See all features Omnichannel routing (voice + digital) Power
+- custom_quote: Custom Pricing — solve Support Sell Connect Resolve Support Sell Connect Agentic AI for voice & digital interactions Custom Pricing Voice & digital AI agents that automate workflows and scale your support. Build AI agents that work the way your busine
+- custom_quote: Talk to sales — tcomes as you scale Expand into new workflows with coordinated multi-agent teams Calculate your ROI Talk to sales Back Conversation-based pricing Estimate your ROI How does conversation-based pricing work? Dialpad prices Agentic AI t
 Sources:
 - URL: https://www.dialpad.com/pricing/ (chars 1481)
   - Plans & Pricing
@@ -141,12 +158,17 @@ Sources:
 
 ## ID 203 SavvyCal
 Signals:
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- free_plan: undefined [unknown]
+- price: $0 — re priced per user, and annual billing gets you two months free. Free Basic Premium Monthly billing $0 $12 per user / month $20 per user / month Annual billing $0 $120 per user / year ($10 / month) $200 per user / year ($1
+- price: $12 per user — priced per user, and annual billing gets you two months free. Free Basic Premium Monthly billing $0 $12 per user / month $20 per user / month Annual billing $0 $120 per user / year ($10 / month) $200 per user / year ($16.67 / month)
+- price: $20 per user — annual billing gets you two months free. Free Basic Premium Monthly billing $0 $12 per user / month $20 per user / month Annual billing $0 $120 per user / year ($10 / month) $200 per user / year ($16.67 / month) Connect your calenda
+- price: $120 per user — . Free Basic Premium Monthly billing $0 $12 per user / month $20 per user / month Annual billing $0 $120 per user / year ($10 / month) $200 per user / year ($16.67 / month) Connect your calendars Yes Yes Yes Meeting polls Yes Yes Yes
+- price: $10 — onthly billing $0 $12 per user / month $20 per user / month Annual billing $0 $120 per user / year ($10 / month) $200 per user / year ($16.67 / month) Connect your calendars Yes Yes Yes Meeting polls Yes Yes Yes Share your
+- free_plan: Free plan — ess to an assistant No No Yes Take payment when people book (Stripe) No No Yes What can I do on the Free plan? You can sign up, connect your calendars, and set up your scheduling links for free. New links stay inactive until you
+- free_trial: free trial — 27;s links People who book from your links never need a SavvyCal account or a paid plan. Is there a free trial? There&#x27;s no self-serve trial. Instead, every paid plan comes with a 30-day money-back guarantee: if SavvyCal isn&#
+- usage_limit: 50 users — our organization, and we&#x27;ll apply it. Do you offer volume pricing? Yes. For teams of more than 50 users, email support@savvycal.com to ask about volume pricing. How do I upgrade? Go to Settings &gt; Billing , choose Basic o
+- billing_interval: annual — a paid plan before people can book from your scheduling links. Both plans are priced per user, and annual billing gets you two months free. Free Basic Premium Monthly billing $0 $12 per user / month $20 per user / month Annua
+- billing_interval: Monthly — ks. Both plans are priced per user, and annual billing gets you two months free. Free Basic Premium Monthly billing $0 $12 per user / month $20 per user / month Annual billing $0 $120 per user / year ($10 / month) $200 per user
+- billing_interval: per year — much do I save with annual billing? Annual billing gets you two months free: Basic is $120 per user per year instead of $144. Premium is $200 per user per year instead of $240. Do you offer nonprofit, education, or student disco
 Sources:
 - URL: https://docs.savvycal.com/plans-and-pricing (chars 6018)
   - [Billing](https://docs.savvycal.com/billing)
@@ -177,7 +199,7 @@ Sources:
 
 ## ID 207 Outreach
 Signals:
-- custom_quote: undefined [unknown]
+- custom_quote: custom pricing — Outreach Pricing and Packages AI Agent Platform Pricing for Revenue Teams Reach out to our team for custom pricing based on your team’s needs. Outreach is the AI Agent Platform for Revenue teams — built to help AEs , sales leaders , a
 Sources:
 - URL: https://www.outreach.ai/pricing (chars 12048)
   - Outreach Pricing and Packages
@@ -208,7 +230,7 @@ Sources:
 
 ## ID 209 Gong
 Signals:
-
+- No candidate signals recorded.
 Sources:
 - URL: https://www.gong.io/pricing (chars 962)
   - # Get the scoop on Gong pricing
