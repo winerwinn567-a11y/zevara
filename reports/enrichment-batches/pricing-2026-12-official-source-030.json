@@ -46,7 +46,22 @@
               "billingInterval": "unknown",
               "billingUnit": "Free up to five technicians; paid pricing varies by deployment and technician count.",
               "evidenceRefs": [
-                "managedengine-pricing"
+                "managedengine-pricing",
+                "conflict-source-191-2026-12-26"
+              ],
+              "priceOptions": [
+                {
+                  "price": 13,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per technician/month, On-Premises starting price",
+                  "region": "United States",
+                  "status": "current",
+                  "checkedAt": "2026-12-25",
+                  "evidenceRefs": [
+                    "conflict-source-191-2026-12-26"
+                  ]
+                }
               ]
             },
             {
@@ -57,7 +72,22 @@
               "billingInterval": "unknown",
               "billingUnit": "IT service desk plus asset management; pricing depends on deployment, technician count and IT assets.",
               "evidenceRefs": [
-                "managedengine-pricing"
+                "managedengine-pricing",
+                "conflict-source-191-2026-12-26"
+              ],
+              "priceOptions": [
+                {
+                  "price": 27,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per technician/month, On-Premises starting price",
+                  "region": "United States",
+                  "status": "current",
+                  "checkedAt": "2026-12-25",
+                  "evidenceRefs": [
+                    "conflict-source-191-2026-12-26"
+                  ]
+                }
               ]
             },
             {
@@ -68,12 +98,28 @@
               "billingInterval": "unknown",
               "billingUnit": "IT service desk, asset management, change and project capabilities; pricing depends on deployment, technician count and IT assets.",
               "evidenceRefs": [
-                "managedengine-pricing"
+                "managedengine-pricing",
+                "conflict-source-191-2026-12-26"
+              ],
+              "priceOptions": [
+                {
+                  "price": 67,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per technician/month, On-Premises starting price",
+                  "region": "United States",
+                  "status": "current",
+                  "checkedAt": "2026-12-25",
+                  "evidenceRefs": [
+                    "conflict-source-191-2026-12-26"
+                  ]
+                }
               ]
             }
           ],
           "freePlanEvidenceRefs": [
-            "managedengine-pricing"
+            "managedengine-pricing",
+            "conflict-source-191-2026-12-26"
           ],
           "trialDetails": {
             "durationDays": 30,
@@ -81,10 +127,28 @@
             "trialType": "full_featured",
             "notes": "Official pricing page states a 30-day free trial for Cloud and On-Premises deployments; card requirement not stated.",
             "evidenceRefs": [
-              "managedengine-pricing"
+              "managedengine-pricing",
+              "conflict-source-191-2026-12-26"
             ]
           },
-          "pricingNotes": "The page exposes separate Cloud and On-Premises selectors and multiple technician/asset configurations. Numeric values are retained in source notes but not normalized into one starting price because the configuration selector and deployment basis must be confirmed."
+          "pricingNotes": "The page exposes separate Cloud and On-Premises selectors and multiple technician/asset configurations. Numeric values are retained in source notes but not normalized into one starting price because the configuration selector and deployment basis must be confirmed. Rendered official page confirms On-Premises starting rates of $13/$27/$67 per technician/month for Standard/Professional/Enterprise; Cloud prices vary by technician and IT-asset count. Kept these as deployment-specific priceOptions rather than flattening into the mixed plan price.",
+          "freeTrialEvidenceRefs": [
+            "conflict-source-191-2026-12-26"
+          ],
+          "limits": [
+            {
+              "metric": "Technicians",
+              "planName": "Standard",
+              "value": 5,
+              "unit": "technicians",
+              "period": null,
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "conflict-source-191-2026-12-26"
+              ]
+            }
+          ]
         },
         "evidence": [
           {
@@ -101,6 +165,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Vendor-owned pricing page. Search capture also displays US$ starting rates for on-premises; exact selected configuration and current checkout basis require manual confirmation."
+          },
+          {
+            "id": "conflict-source-191-2026-12-26",
+            "url": "https://www.manageengine.com/products/service-desk/pricing.html",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-25",
+            "supports": [
+              "ManageEngine ServiceDesk Plus offers a 30-day free trial for Cloud and On-Premises deployments.",
+              "Standard is free for up to 5 technicians.",
+              "On-Premises starting prices are $13/technician/month Standard, $27/technician/month Professional and $67/technician/month Enterprise; Cloud pricing varies by deployment, technician count and asset count."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current official pricing source rechecked from conflict queue; claim-level evidence attached. Profile remains in_progress pending independent review."
           }
         ],
         "monetization": {
