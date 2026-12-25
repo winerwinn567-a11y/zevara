@@ -8056,3 +8056,243 @@ Relevant homepage excerpts:
 - Adobe Commerce seamlessly connects with any back-office system, including enterprise resource planning (ERP), customer relationship management (CRM), product information management (PIM), warehouse management systems (WM
 - Adobe Commerce incorporates cutting-edge AI-powered merchandising tools designed to deliver personalized ecommerce experiences that significantly enhance sales and conversion rates. The platform uses AI-powered semantic 
 - Adobe delivers the highest level of support to equip your teams with the technical expertise and strategic guidance they need to drive business growth. With 24/7 access to expert assistance, teams can quickly troubleshoo
+
+
+### id-297 — Recharge: The world’s leading subscription platform
+Homepage: https://www.getrecharge.com/
+HTTP: 200 | Text chars: 22548
+Pricing-related links:
+- https://getrecharge.com/subscriptions/
+- https://getrecharge.com/shopify-subscriptions/
+Relevant homepage excerpts:
+- # The world’s leading subscription platform
+- Powering 71% of subscriptions sold on Shopify stores.
+- More than a platform. Our team works directly with yours to manage and scale your subscription program.
+- ## Easily start, scale, and manage your subscription business
+- **10x faster innovation**, powered by the biggest team in subscription commerce.
+- ### Subscriptions
+- [Learn more about subscriptions powered by Recharge](https://getrecharge.com/subscriptions/)
+- ![Product details for green-based protein powder with flavor options and subscription details.](https://getrecharge.com/wp-content/themes/getrecharge/assets/img/blocks/front/start-scale-manage/mobile/green-based-protein-
+- ![Monthly sales and subscriber report from Recharge showing growth rates and sales figures.](https://getrecharge.com/wp-content/themes/getrecharge/assets/img/blocks/front/designed-to-outperform/insights-email-mobile.webp
+- Unlock endless customizations with our robust API and SDK, empowering you to tailor every detail to match your one-of-a-kind subscription vision.
+- [Learn more about the force multiplier of Recharge x Shopify](https://getrecharge.com/shopify-subscriptions/)
+- Leverage a vast partner network to connect your business and optimize your subscription lifecycle.
+
+### id-318 — Grafana Cloud | AI-Powered Full-Stack Observability | Grafana Labs
+Homepage: https://grafana.com/products/cloud/
+HTTP: 200 | Text chars: 18684
+Pricing-related links:
+- https://grafana.com/products/cloud/#control-costs-maximize-insight
+- https://grafana.com/press/2026/grafana-labs-ships-six-tools-that-power-agentic-operations-from-planning-to-production?pg=prod-cloud&plcmt=txt-img-alternating
+- https://grafana.com/auth/sign-up/create-user/?pg=prod-cloud&plcmt=pricing-card&cta=free
+- https://grafana.com/auth/sign-up/create-user/?pg=prod-cloud&plcmt=pricing-card&cta=pro
+- https://grafana.com/contact/enterprise/?value=volume+based+pricing+inquiry&topic=volume-pricing&pg=prod-cloud&plcmt=pricing-card&cta=enterprise
+- https://grafana.com/pricing/?pg=prod-cloud&plcmt=pricing-card&cta=details
+- https://grafana.com/blog/cut-costs-keep-what-you-need-adaptive-telemetry/?pg=prod-cloud&plcmt=resources-4
+- https://grafana.com/pricing/?pg=prod-cloud&plcmt=footer-btn-2&cta=plans
+Relevant homepage excerpts:
+- Faster answers, predictable costs, and no lock-in—built by the team helping to make observability accessible to anyone.
+- Simplify cost management with [Adaptive Telemetry](https://grafana.com/products/cloud/adaptive-telemetry)
+- ### [Link to section: Control costs, maximize insight](https://grafana.com/products/cloud/\#control-costs-maximize-insight) Control costs, maximize insight
+- - **Track AI token usage and model costs** with [Agent Observability](https://grafana.com/products/cloud/agent-observability?pg=prod-cloud&plcmt=txt-img-alternating)
+- - **Find a rare log line in seconds** with faster full-text search in [Grafana Cloud Logs](https://grafana.com/products/cloud/logs?pg=prod-cloud&plcmt=txt-img-alternating), at no additional cost
+- - **Evaluate production AI agents** with [Agent Observability](https://grafana.com/products/cloud/agent-observability?pg=prod-cloud&plcmt=txt-img-alternating), now with [OpenTelemetry support](https://grafana.com/press/2
+- [Start free](https://grafana.com/auth/sign-up/create-user/?pg=prod-cloud&plcmt=pricing-card&cta=free)
+- Ready for scaling with more retention, basic support, and usage-based pricing.
+- [Sign up](https://grafana.com/auth/sign-up/create-user/?pg=prod-cloud&plcmt=pricing-card&cta=pro)
+- [Contact us](https://grafana.com/contact/enterprise/?value=volume+based+pricing+inquiry&topic=volume-pricing&pg=prod-cloud&plcmt=pricing-card&cta=enterprise)
+- [See pricing details](https://grafana.com/pricing/?pg=prod-cloud&plcmt=pricing-card&cta=details)
+- [**Break the link between data volume and your observability bill with Adaptive Telemetry**](https://grafana.com/blog/cut-costs-keep-what-you-need-adaptive-telemetry/?pg=prod-cloud&plcmt=resources-4)
+
+### id-323 — Infrastructure for software engineers | Better Stack
+Homepage: https://betterstack.com/
+HTTP: 200 | Text chars: 10010
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- Predictable pricing. Exceptional customer support.
+- Unbeatable price-to-performance ratio without sacrificing quality.
+- or save up to98%of your costs
+- New incident for checkout.acme.com
+- **Monitor:** checkout.acme.com
+- **Checked URL:**`GET https://checkout.acme.com`
+- @Maya Chen acknowledged checkout.acme.com incident
+- **Monitor:** checkout.acme.com
+- **Checked URL:**`GET https://checkout.acme.com`
+- @Maya Chen resolved checkout.acme.com incident
+- **Monitor:** checkout.acme.com
+- **Checked URL:**`GET https://checkout.acme.com`
+
+### id-329 — Firebase | Google's Mobile and Web App Development Platform
+Homepage: https://firebase.google.com/
+HTTP: 200 | Text chars: 10454
+Pricing-related links:
+- https://console.cloud.google.com/freetrial?om=fb&redirectPath=https://console.firebase.google.com/project/_/overview?purchaseBillingPlan=metered&redirectWithId=true&flow=firebaseMetered&accountNameKey=firebase
+Relevant homepage excerpts:
+- Create a Billing Account and instantly get $300 in credit to spend on services you need to build and run AI apps, including hosting, scaling storage, running event triggers, and more.
+- [Get Started](https://console.cloud.google.com/freetrial?om=fb&redirectPath=https://console.firebase.google.com/project/_/overview?purchaseBillingPlan=metered&redirectWithId=true&flow=firebaseMetered&accountNameKey=fireb
+
+### id-333 — Prisma | Agent Infrastructure for TypeScript
+Homepage: https://www.prisma.io/
+HTTP: 200 | Text chars: 15692
+Pricing-related links:
+- https://www.prisma.io/pricing
+Relevant homepage excerpts:
+- [Get started free](https://console.prisma.io/sign-up) [See pricing](https://www.prisma.io/pricing)
+- neonctl branches create--name feature/checkoutneonctl connection-stringfeature/checkoutpostgresql://neondb\_owner:••••@ep-…aws.neon.tech/neondbvercel env add DATABASE\_URLpreview feature/checkout? What’s the value of DAT
+- npx prisma deploy--environment feature/checkoutstorefrontdb postgres-database db\_7q2k9xweb compute-service cps\_4m8d1z https://k2x9qf.ewr.prisma.build
+- - Operation-based pricing with spend limits, no bill shock
+- ## Pricing that scales with you
+- Start free with the ORM, which will always be free. Prisma Postgres has a [free tier](https://www.prisma.io/postgres/free-postgresql-hosting) with a hard cap, so you can build without a credit card. When you outgrow it, 
+- [See pricing](https://www.prisma.io/pricing)
+- - Paid Vercel plan for commercial use
+- - Free plan needs no credit card
+- ![](https://www.prisma.io/logos/customers/pearly.png)Sean EmmerCTO & Co-Founder, Pearly Plan
+- ![](https://www.prisma.io/logos/customers/pearly.png)Sean EmmerCTO & Co-Founder, Pearly Plan
+- ### How do I know what an operation will cost me?
+
+### id-336 — WeWeb | Build apps for your business with AI
+Homepage: https://www.weweb.io/
+HTTP: 200 | Text chars: 13452
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- Countries where PwC operates
+- Soraia replaced a slow, costly recruitment system with a custom internal platform and a candidate portal. Everything is now fast, reliable, and the company saves $400k in productivity.
+- Create AI agents that take action in your app. See what they do and cost, and adjust them.
+- Yes. WeWeb has its own MCP server, a secure connection that lets AI assistants work with WeWeb. Connect it to Claude or ChatGPT and you can build and update your apps right from the conversation, with the subscription yo
+- Yes. WeWeb hosts your apps for you by default, but you can also download their full code at any time and host them on your own servers or cloud. Exported apps run on their own, with no dependency on WeWeb, and code expor
+- Yes. You can start building on WeWeb for free by describing your first app. When your team is ready to go further, you can upgrade to a paid plan or book a call with our team.
+
+### id-350 — The generative media platform trusted by the world’s top brands, agencies and studios
+Homepage: https://runway.com/
+HTTP: 200 | Text chars: 13952
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- Get access to all of the world’s leading generative media models with a single enterprise plan. Fully configurable to your organization’s needs.
+- Optimize for quality, speed or cost, and set a cost cap and the models to allow. The router picks the best model for each request. [Explore Model Router(opens in a new tab)](https://dev.runway.com/model-routers)
+- ![Model Router selects a video model based on quality, cost or latency.](https://image.mux.com/bM7wDe0100Lk01UAIJAsznw02Et9HLD3N00IJc02jSOpNqznE/thumbnail.webp?time=8.5)
+- See how teams use Runway to plan shoots, create visual effects and finish films.
+- Your organization keeps the rights to the content it uploads and generates with Runway. You can use your outputs in commercial projects.
+
+### id-351 — Midjourney
+Homepage: https://www.midjourney.com/
+HTTP: 200 | Text chars: 2182
+Pricing-related links:
+- mailto:billing@midjourney.com
+Relevant homepage excerpts:
+- For billing support email us at: [billing@midjourney.com](mailto:billing@midjourney.com)
+
+### id-353 — Leonardo.Ai - Generative AI Platform for Images, Art & Video
+Homepage: https://leonardo.ai/
+HTTP: 200 | Text chars: 14522
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- See how leading brands use Leonardo’s AI creative suite to scale campaigns, streamline AI-powered video production, and reduce content costs.
+- Cutting production costs by 50%
+- Cutting production costs by 50%
+
+### id-354 — Magnific AI (by Freepik) | The AI Creative Platform
+Homepage: https://www.magnific.com/
+HTTP: 200 | Text chars: 21585
+Pricing-related links:
+- https://www.magnific.com/pricing?view=business#from_element=home_team_plans
+Relevant homepage excerpts:
+- Connect via MCP and use Magnific from any AI agent. Or go deeper with the API. Both run on credits, like the rest of your plan.
+- ### Team plans built for creative work at scale
+- [Learn more](https://www.magnific.com/pricing?view=business#from_element=home_team_plans)
+- ## Plans that cover your needs
+- No model training on your dataPrices exclude VAT and local taxes.
+- - Nothing changes for your subscription: [magnific.ai](https://magnific.ai/legacy) keeps working for existing users until your plan expires. magnific.ai is the original upscaling service; magnific.com is the full Magnifi
+- - Nothing changes. Your plan, price, billing cycle, and payment method stay exactly as they are. You keep access to everything your plan includes.
+
+### id-355 — Krea | Free AI video and image studio for Pros
+Homepage: https://www.krea.ai/
+HTTP: 200 | Text chars: 18672
+Pricing-related links:
+- https://www.krea.ai/pricing
+Relevant homepage excerpts:
+- [Claim offer](https://www.krea.ai/pricing)
+- [Claim offer](https://www.krea.ai/pricing)
+
+### id-359 — Gamma | Best AI Presentation Maker & Website Builder
+Homepage: https://gamma.app/
+HTTP: 200 | Text chars: 12174
+Pricing-related links:
+- https://gamma.app/pricing
+Relevant homepage excerpts:
+- [About](https://gamma.app/about) [Pricing](https://gamma.app/pricing)
+- Any AI tool can make slides. Gamma's agent orchestrates the best models for each part of the job, so every deck gets a sharper story, a wider visual range, and edits that respect the goal.
+- - Iterates in chat, right beside your deck
+- Head of DD&IT Operational Excellence and Planning and Head of DD&IT AI PMO, Novartis
+- - [Pricing](https://gamma.app/pricing)
+
+### id-362 — The agentic presentation platform | Pitch
+Homepage: https://pitch.com/
+HTTP: 200 | Text chars: 19981
+Pricing-related links:
+- https://pitch.com/pricing
+Relevant homepage excerpts:
+- With Pitch, your team generates and edits slides together, in one cloud-based workspace. So you can benefit from AI, without losing sight of what your team is doing.
+- Yes, Pitch’s [Free plan](https://pitch.com/pricing) lets you create unlimited presentations forever.
+- You can learn more about our Plus, Team, and Business plans on [our pricing page](https://pitch.com/pricing). Each plan’s price depends on the amount of seats you need and is billed on a monthly or annual subscription.
+
+### id-364 — Interactive presentation & audience engagement tool - Mentimeter
+Homepage: https://www.mentimeter.com/
+HTTP: 200 | Text chars: 8229
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- 20xHigher global community feedback survey response rates.
+
+### id-367 — SurveyMonkey: The World’s Most Popular Survey Platform
+Homepage: https://www.surveymonkey.com/
+HTTP: 200 | Text chars: 7004
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- Our new AI agents handle your research end-to-end, from planning to presentation. Join the free beta now.
+
+### id-369 — Alchemer | Online Survey Software & Tools
+Homepage: https://www.alchemer.com/
+HTTP: 200 | Text chars: 12920
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- - World-class support at no cost
+- ### Enterprise power without the enterprise price tag.
+- You shouldn’t need a six-figure budget and a dedicated IT team to run a serious feedback program. Alchemer gives you the depth and flexibility of platforms twice the price but without complexity.
+
+### id-372 — Together AI | The AI Native Cloud
+Homepage: https://www.together.ai/
+HTTP: 200 | Text chars: 59539
+Pricing-related links:
+- https://www.together.ai/blog/plan-divide-conquer
+- https://www.together.ai/blog/august-2023-pricing-update
+- https://www.together.ai/blog/introducing-preemptible-compute-the-same-compute-half-the-price
+Relevant homepage excerpts:
+- Cost-effectively process massive workloads asynchronously. Scale to 30 billion tokens per model with any serverless model or private deployment.
+- Committed inference capacity with token-based pricing, reserved throughput, and a 99% uptime SLA. Drop-in API compatibility for production workloads with no infrastructure to manage.
+- ![Together.ai interface showing MiniMax M3 FP4 details: author, price, SLA, and provisioned throughput deployment.](https://cdn.prod.website-files.com/69654e88dce9154b5f1206dd/6a44163a30a2d126b37f5fec_provisioned-through
+- ![Together.ai interface showing MiniMax M3 FP4 details: author, price, SLA, and provisioned throughput deployment.](https://cdn.prod.website-files.com/69654e88dce9154b5f1206dd/6a44163a30a2d126b37f5fec_provisioned-through
+- High-performance managed storage for AI-native workloads. Object storage and parallel filesystems optimized for AI, with zero egress fees.
+- ![Diagram showing one reinforcement learning step with functions categorized by color: sample(), forward_backward(), optim_step(), and weights_sync() marked as "Together" in purple, and your_reward() marked as "Your Code
+- ![Diagram showing one reinforcement learning step with functions categorized by color: sample(), forward_backward(), optim_step(), and weights_sync() marked as "Together" in purple, and your_reward() marked as "Your Code
+- Plan, divide, and conquer: How weak models excel at long context tasks
+- [Read More](https://www.together.ai/blog/plan-divide-conquer)
+- Minions: embracing small LMs, shifting compute on-device, and cutting cloud costs in the process
+- Faster inference enables up to 5x price reduction on Together API
+- [Read More](https://www.together.ai/blog/august-2023-pricing-update)
+
+### id-379 — AI Model APIs & AI Inference for Generative Media | fal — fal, Creative infrastructure for Generative Media
+Homepage: https://fal.ai/
+HTTP: 200 | Text chars: 9753
+Pricing-related links:
+- https://fal.ai/pricing
+Relevant homepage excerpts:
+- ByteDance Seedance 2.5 generates video with native audio from up to 30 images, 10 videos, and 10 audio references. Supports reference-guided generation, video editing, and extension at 480p, 720p or 1080p.](https://fal.a
+- Pay only for what you use. Choose per-output pricing for Serverless, or hourly GPU pricing with Compute. Scale without lock-in or hidden fees.
+- [See Pricing](https://fal.ai/pricing)
+- ### Usage-based or reserved pricing
