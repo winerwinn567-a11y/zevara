@@ -38,4 +38,4 @@ Compared all newly discovered pages against the existing profile records in thei
 - ID 639 Orca Security: discovered https://orca.security/resources/blog/orca-security-free-trial-aws-marketplace/; existing none; evidence refs 1; pricing status custom_quote
 
 ## Safety
-No profile fields were changed by this comparison. A different URL is not automatically a better pricing source; some are support, trial, legal, product, homepage, or marketplace pages. Keep current pricing values unchanged until each source is assessed claim-by-claim.
+No pricing values, plan terms, free/trial fields, limits, features, pricing statuses or review states were changed. Supplementary source evidence records were added for 16 profiles only. A different URL is not automatically a better pricing source; some are support, trial, legal, product, homepage, or marketplace pages. Keep current pricing values unchanged until each source is assessed claim-by-claim.
