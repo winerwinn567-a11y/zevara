@@ -9803,3 +9803,165 @@ Chars: 12189
 - [Terms and conditions SAP Sales Cloud, service add-on](https://www.sap.com/products/crm/sales-cloud/pricing.html#) Terms and conditions
 - [See all pricing details SAP Sales Cloud, field sales add-on](https://www.sap.com/products/crm/sales-cloud/pricing.html#) See all pricing details
 - USD 53.00
+
+
+### id-622 — Autonomous Cloud Security | Cortex Cloud - Palo Alto Networks
+URL: https://www.paloaltonetworks.com/cortex/cloud
+Chars: 17300
+- Cortex Cloud embeds security directly into developer workflows, code repositories and CI/CD pipelines to identify and prevent risks early in development. By combining native scanning, third-party AppSec integrations and context-aware securi
+
+### id-623 — Request a Quote | Fortinet
+URL: https://www.fortinet.com/corporate/about-us/request-a-quote
+Chars: 2170
+- Get pricing tailored to your security needs—fast, simple, and backed by expert guidance.
+- - **Clear, Customized Pricing**—Get transparent pricing based on your organization's unique needs—no guesswork, no surprises.
+- [Request a quote](https://www.fortinet.com/corporate/about-us/request-a-quote) [Contact Us](https://www.fortinet.com/corporate/about-us/contact-us) [Free Demo](https://www.fortinet.com/demo-center)
+
+### id-624 — Get Pricing for Sophos Endpoint Powered by Intercept X
+URL: https://www.sophos.com/en-us/products/endpoint-security/request-pricing
+Chars: 285
+- # Sophos Endpoint Get Pricing
+- - **Simple Pricing**– Simple per-user pricing with no hidden extras.
+
+### id-625 — All products | ESET
+URL: https://buy.eset.com/
+Chars: 11580
+- [Winter SavingsEnds Jan 12**Save up to 50%** on ESET HOME Security Shop now](https://www.eset.com/us/home/protection-plans/)
+- **5+ devices**](https://www.eset.com/us/home-store/#subscription-plans)
+- [![ESET HOME SECURITY ESSENTIAL BOX](https://web-assets.eset.com/fileadmin/_processed_/1/f/csm_EHSE-box_75db0b6a10.webp)](https://www.eset.com/us/home/protection-plans/ "ESET HOME SECURITY ESSENTIAL BOX")
+- **[ESSENTIAL](https://www.eset.com/us/home/protection-plans/)**
+- - Unlimited VPN data
+- - Identity recovery + $1M insurance
+- [![ESET HOME SECURITY PREMIUM BOX](https://web-assets.eset.com/fileadmin/_processed_/9/a/csm_EHSP-box_0487b32c68.webp)](https://www.eset.com/us/home/protection-plans/ "ESET HOME SECURITY PREMIUM BOX")
+- **[PREMIUM](https://www.eset.com/us/home/protection-plans/)**
+- Advanced protection with unlimited **VPN** data, **encryption** of sensitive files, and **AI chat and interaction security**.
+- [![ESET HOME SECURITY ULTIMATE BOX](https://web-assets.eset.com/fileadmin/_processed_/c/7/csm_EHSU-box_101a2f9241.webp)](https://www.eset.com/us/home/protection-plans/ "ESET HOME SECURITY ULTIMATE BOX")
+- **[ULTIMATE](https://www.eset.com/us/home/protection-plans/)**
+- Unlimited VPN Traffic
+- ### **Free local support**
+- \*Premium features – free for 30 days
+- - Storage optimization
+- ## Choose an ESET PROTECT subscription plan
+
+### id-627 — Bitdefender - All Business Products List
+URL: https://www.bitdefender.com/en-us/business/all-products
+Chars: 8118
+- Advanced Security for Managed Service Providers with simple monthly usage-based licensing and a single web console to protect all customers. Next-gen AV, Tunable Machine Learning, Risk Management, Web Protection, Content Control, Device Con
+- Bitdefender MDR Foundations offers MSPs a tailored Managed Detection & Response service, featuring 24x7 monitoring, threat hunting and rapid response, and expert cybersecurity advice at a competitive price, enhancing cyber resilience for yo
+- ### GravityZone Security for Storage
+- Machine learning-driven antimalware scanning for ICAP-compatible network-attached storage (NAS) and file-sharing systems
+- Automatic & fully featured patch management delivered from the GravityZone Console.
+- Simplify compliance with automated monitoring and real-time evidence collection to stay audit-ready and meet regulatory requirements.
+- Safeguard email with cloud-native, API-enabled protection and a secure email gateway (SEG) in one solution.
+- [Start Free Trial](https://www.bitdefender.com/en-us/business/products/free-trials/)
+
+### id-628 — Trend Micro (US) | Cybersecurity Solutions for Home
+URL: https://www.trendmicro.com/en_us/forHome.html
+Chars: 15415
+- $109.95
+- $154.95 (Save $45)
+- $74.95
+- $104.95 (Save $30)
+- $59.95
+- $83.95 (Save $24)
+- $29.95
+- $42.95 (Save $13)
+- $19.99
+- Defend against identity theft and fraud
+- $49.99
+- $89.99 (Save $40)
+- • Unlimited bandwidth
+- ![24/7 Comprehensive Personal Data Monitoring](https://www.trendmicro.com/content/dam/trendmicro/global/en/forhome/img_feature_TMC_desktop.webp)
+- ![24/7 Comprehensive Personal Data Monitoring](https://www.trendmicro.com/content/dam/trendmicro/global/en/forhome/img_feature_TMC_mobile.webp)
+- ![AI Security](https://www.trendmicro.com/content/dam/trendmicro/global/en/forhome/campaigns/img_feature_02_desktop_1@2x.webp)
+
+### id-629 — Pricing and Plans | Zscaler
+URL: https://www.zscaler.com/pricing-and-plans
+Chars: 13932
+- PLANS & PRICING
+- # Simple subscription pricing, set up in minutes
+- [Take the next step](https://www.zscaler.com/pricing-and-plans#request-a-demo)
+- Start your zero trust journey with secure, reliable internet access and limited private access, with other Zscaler innovations.
+- ###### Compare bundle featuresHide bundle features
+- Feature
+- Multiple Identity Providers (IdP), API Access, Device Posture
+- $
+- Cloud NSS (for >500 Users)
+- (1.5 GB of Traffic/User/Month, Measured Across All Cyber Isolation Users)
+- Zero Trust Browser Unlimited (No Traffic Usage Limits)
+- 1 user per 20 subscribed users
+- (Min: 500 subscribed users)
+- Unlimited
+- (more than 500 users)
+- As many as required (up to system max)
+
+### id-633 — Request a Demo | See Abnormal AI in Action
+URL: https://abnormal.ai/demo
+Chars: 5512
+- [**“Abnormal's automation gives our analysts time back to work on other projects, and the fact that it's API-based gives us flexibility to tie in other applications and their data.”** \
+
+### id-636 — Rapid7 Product Pricing
+URL: https://www.rapid7.com/pricing/
+Chars: 4342
+- Rapid7
+- # Pricing that works for you
+- Pick your product or solution - explore pricing - contact us - confirm your plan.
+- [Let´s talk](https://www.rapid7.com/contact)
+- ![background-pricing-hero.webp](https://www.rapid7.com/cdn/images/bltdfb05dc8fda0e2a8/67f92297f855bc1ee5d6ad5a/background-pricing-hero.webp?width=3840&quality=75)
+- ## Explore Rapid7 packages for core security offers
+- Learn more](https://www.rapid7.com/services/managed-detection-and-response-mdr/pricing) [EXPOSURE COMMAND\
+- Learn more](https://www.rapid7.com/products/command/pricing) [INCIDENT COMMAND\
+- Learn more](https://www.rapid7.com/products/siem/packages/)
+- Learn more](https://www.rapid7.com/services/managed-detection-and-response-mdr/pricing)
+- Learn more](https://www.rapid7.com/products/command/pricing)
+- **$1.62/mo** \
+- View InsightVM](https://www.rapid7.com/products/insightvm/) [INSIGHTAPPSEC\
+- **$175/mo** \
+- View Pricing](https://www.rapid7.com/products/insightappsec/pricing/) [INSIGHTCLOUDSEC\
+- **$5,775/mo** \
+
+### id-637 — Tenable and Nessus Pricing & Purchase Options | Tenable®
+URL: https://www.tenable.com/buy
+Chars: 7056
+- # Close your cyber risk with Tenable’s pricing and purchase options
+- Whatever size company, whatever industry, Tenable has security options that work for you. To learn more about Tenable cost, use the forms below. Tenable pricing is available for [Tenable Nessus](https://www.tenable.com/buy#tenable-nessus), 
+- ##### $4,790
+- [Buy now](https://store.tenable.com/1479/purl-nessuspro1y?x-promotion=webbuy&x-Source=web-buy&audience=pro1y&resetMvtCandidate=true)
+- - Unlimited vulnerability scanning
+- - Pre-built policies for configuration & compliance audits
+- **Save $249** with 2 years
+- $9,331\*
+- [Buy now](https://store.tenable.com/1479/purl-nessuspro1y?x-promotion=webbuy&x-Source=web-buy&audience=pro2y&resetMvtCandidate=true)
+- **Save $732** with 3 years
+- $13,638\*
+- [Buy now](https://store.tenable.com/1479/purl-nessuspro1y?x-promotion=webbuy&x-Source=web-buy&audience=pro3y&resetMvtCandidate=true)
+- ##### $6,790
+- [Buy now](https://store.tenable.com/1479/purl-nessusexpert?x-promotion=webbuy&x-Source=web-buy&audience=expert1y&resetMvtCandidate=true)
+- **Includes all Nessus Professional features plus:**
+- **Save $372** with 2 years
+
+### id-638 — Subscription Plans | Flexible Cybersecurity Solutions | Qualys
+URL: https://www.qualys.com/subscriptions
+Chars: 1980
+- Pricing depends on your selection of Cloud Platform Apps, the number of network addresses (IPs), web applications, and user licenses.
+- [Try it free](https://www.qualys.com/free-trial-new)
+- - Unlimited scans
+- - Unlimited [Cloud Agents](https://www.qualys.com/cloud-agent/) (Inventory)
+- - [Free training and support](https://www.qualys.com/support/#support-features)
+- ## Free training and support for all customers
+- ![](https://ik.imagekit.io/qualys/image/icon/features/support.svg)
+- ![](https://ik.imagekit.io/qualys/image/icon/features/conferences.svg)
+- ![](https://ik.imagekit.io/qualys/image/icon/features/training.svg)
+- ## See for yourself.Try Qualys for free.
+- Start your free trial today.No software to download or install.[Email us](https://www.qualys.com/company/contacts) or call us at [1 (800) 745-4355.](tel:+1800454355)
+
+### id-640 — Sysdig Pricing | Sysdig
+URL: https://www.sysdig.com/pricing
+Chars: 3591
+- # Pricing tailored to your needs
+- ![](https://cdn.prod.website-files.com/681a1c8e5b6ebfc0f8529533/6b22b8179cac40ddd7aff4e2_pr-secure-card-icon.svg)
+- [Explore pricing](https://www.sysdig.com/pricing#pr-secure)
+- ![](https://cdn.prod.website-files.com/681a1c8e5b6ebfc0f8529533/6b22b818a2f8b4180a4b922b_pr-ai-card-icon.svg)
+- [Explore pricing](https://www.sysdig.com/pricing#pr-ai)
+- Get a free assessment, or explore Sysdig at your own pace.
+- [Get a demo](https://www.sysdig.com/request-a-demo) [Get AI Assessment](https://www.sysdig.com/ai-defense-trial) [Explore product tours](https://www.sysdig.com/tour)
