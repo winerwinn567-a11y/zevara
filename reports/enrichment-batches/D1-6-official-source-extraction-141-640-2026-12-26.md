@@ -8705,3 +8705,42 @@ Pricing-related links:
 - No pricing link detected
 Relevant homepage excerpts:
 - No pricing-related excerpt detected
+
+
+### id-632 — We Secure Humans, Data & AI. Work Protected. | Mimecast
+Homepage: https://www.mimecast.com/
+HTTP: 200 | Text chars: 12283
+Pricing-related links:
+- https://www.mimecast.com/products/mimecast-plans/
+Relevant homepage excerpts:
+- [Explore Platform](https://www.mimecast.com/platform/) [Discover Plans](https://www.mimecast.com/products/mimecast-plans/)
+
+### id-634 — Darktrace | The Essential AI Cybersecurity Platform
+Homepage: https://www.darktrace.com/
+HTTP: 200 | Text chars: 10372
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- No pricing-related excerpt detected
+
+### id-635 — Human Instinct Meets AI Speed | Arctic Wolf
+Homepage: https://arcticwolf.com/
+HTTP: 200 | Text chars: 11269
+Pricing-related links:
+- No pricing link detected
+Relevant homepage excerpts:
+- - IBM, Cost of a Data Breach Report 2026
+- Flat, predictable pricing with no additional token costs.
+- The Aurora Agentic SOC makes it fast and easy for security teams to get the benefits of agentic AI without the cost and complexity of building it themselves.Discover the Aurora SOC](https://arcticwolf.com/aurora-soc/)
+
+### id-639 — Orca Security | AI-Powered Cloud Security Platform & CNAPP
+Homepage: https://orca.security/
+HTTP: 200 | Text chars: 21999
+Pricing-related links:
+- https://orca.security/resources/blog/orca-integrates-with-claude-compliance-api/
+Relevant homepage excerpts:
+- ## [Orca Integrates with Claude’s Compliance API](https://orca.security/resources/blog/orca-integrates-with-claude-compliance-api/)
+- [Read the Blog](https://orca.security/resources/blog/orca-integrates-with-claude-compliance-api/)
+- Discover risks across code, cloud, runtime, and AI. Act on the issues that matter most to your business. Integrate seamlessly with how your team operates.
+- Achieve a full return on your platform investment by consolidating tools and reducing operational overhead. A representative enterprise realized substantial value through lower license and response costs.
+- Reduce budget set-asides for emergency incident response and contractor support. Organizations materially lower their exposure costs by improving their overall risk posture.
