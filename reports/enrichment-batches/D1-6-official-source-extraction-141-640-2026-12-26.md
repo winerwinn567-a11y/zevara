@@ -8144,3 +8144,330 @@ Chars: 15578
 - For organizations with additional integration, consulting, procurement, or support needs.
 - Need a bespoke metric or integration? We’ll build it for you. [Get in touch](https://www.geckoboard.com/about/contact-sales/)
 - Manage large numbers of users quickly and securely. [Learn more](https://support.geckoboard.com/en/articles/6055686-single-sign-on-sso-in-geckoboard)
+
+
+### id-518 — Klips Pricing & Plans | Klipfolio
+URL: https://www.klipfolio.com/pricing
+Chars: 6305
+- # Custom dashboards, affordable pricing.
+- $120USD
+- per month, billed annually
+- $140 billed monthly
+- [Get Started](https://app.klipfolio.com/apiAccount/trialRedirect?start_on_metrics=false&page_source=%2Fpricing)
+- - Unlimited users
+- - 130+ data integrations
+- - Klips API
+- $190USD
+- $220 billed monthly
+- $310USD
+- $350 billed monthly
+- $600USD
+- $690 billed monthly
+- Prices shown in USD/mo, based on an annual subscription and billed annually.
+- ## Full Feature List
+
+### id-519 — Power My Analytics Pricing - Your data. Working for you.
+URL: https://www.powermyanalytics.com/pricing/
+Chars: 5564
+- [Free Trial](https://hub.powermyanalytics.com/trial "Free Trial - No credit card required") [Log In](https://hub.powermyanalytics.com/)
+- PRICING
+- Every plan ships with all 85+ connectors and full data warehousing. Pick a plan by how much you need to move — not by which sources you're locked out of.
+- 2 months free, billed yearly
+- **85+ connectors, every plan.** No per-source add-ons. No asterisks.
+- $41.63
+- per month, billed annually
+- [Try it free](https://hub.powermyanalytics.com/organizations?signUpPlan=BIZ26-YRLY)
+- - Data Studio, Claude, ChatGPT, Power BI, Tableau
+- - 2 admins · 5 GBP locations
+- - 50 PMA-I credits
+- - API access included
+- Need more? Add accounts **+$0/mo**
+- $83.29
+- [Try it free](https://hub.powermyanalytics.com/organizations?signUpPlan=GROW26-YRLY)
+- - Unlimited sources
+
+### id-521 — Funnel Measure plans and pricing | Funnel 
+URL: https://funnel.io/pricing-funnel-measure
+Chars: 3010
+- # Funnel Measure plans and pricing
+- - Media planner and budget optimization
+- What's your average monthly ad spend?
+- Up to $500K
+- Your estimated monthly price:
+- Price by monthly ad spend
+- Per month
+- Up to $500K$1,500
+- $500K–$1M$2,250
+- $1M-$2M$2,750
+- $2M–$3M$3,250
+- $3M–$5M$4,500
+- Above $5MCustom
+- $1,500/month, billed annually
+- Custom pricing
+- Advanced Measurement pricing is based on your ad spend and setup.
+
+### id-522 — Pricing that fits your needs - Windsor.ai
+URL: https://windsor.ai/pricing/
+Chars: 21230
+- # Windsor.ai pricing
+- MonthlyAnnually
+- ### Free
+- $0
+- [Start for Free](https://onboard.windsor.ai/) [Start for Free](https://onboard.windsor.ai/)
+- - **30-day** free trial periodⓘ
+- - **Unlimited** BI syncsⓘ
+- - **30-day** history limitⓘ
+- Forever Free plan (after 30-day trial):
+- $23/month
+- $19/month
+- - **Unlimited** users
+- $118/month
+- $99/month
+- - **Unlimited** destination tasksⓘ
+- $299/month
+
+### id-523 — Pricing: Plans for Media Teams, No Seat Fees | Camphouse
+URL: https://camphouse.io/pricing
+Chars: 5879
+- Pricing
+- # Unlimited usage, unlimited value
+- Plans for teams managing $10M–$500M+ in media.
+- ### Choose a Plan that fits your need
+- We offer 3 Product Plans: Plus, Pro & Enterprise, for you to select the modules offering that best benefits you.
+- We offer 2 commercial models: One for Advertisers, one for Agencies. Both are based on the same foundation: maximizing Users based on your Scale.
+- We offer Pricing that are dynamic-by-design so you can scale with Camphouse, while benefiting from the most advances media operations platform on the market.
+- Plans
+- ## Simple pricing
+- Choose monthly or annual billing. Save 20% when you commit yearly.
+- Easily manage and plan your media. Build a solid foundation for a single media data source.
+- Camphouse Academy access
+- Unlimited users
+- Enable global media operations and scale collaborations. Manage complexity across regions and channels.
+- Custom integrations
+- Advanced security features
+
+### id-524 — Adverity Atlas and Adverity Connect pricing and plans
+URL: https://www.adverity.com/pricing
+Chars: 9586
+- Pricing
+- # Start free. Scale on your terms
+- Adverity Atlas starts free on your own data. After that, you pay for the workspaces and agents you run.
+- [Start with Discovery](https://www.adverity.com/pricing#quote) [See the plans![](https://www.adverity.com/marketing/redesign-images/61fe188987e36039a0a44f10f668d3802ff4cf54ac9006f99738e42746556f84.svg)](https://www.adverity.com/pricing#plan
+- - **Discovery** Free
+- - **Standard** Annual plan
+- - **Enterprise** Annual plan
+- ## Plans for every team
+- ## Adverity Atlas plans
+- One free start. Two paid plans. The only question is whether you fit inside the limits or need them gone.
+- Free
+- - Full scope of the plan you're heading for
+- - Everything you build carries straight into your paid plan
+- [Start with Discovery![](https://www.adverity.com/marketing/redesign-images/84527279b7910843e1aed862ecd1361b6316909004ca9de30e5099d43b8debaa.svg)](https://www.adverity.com/pricing#quote)
+- Let's talkLet's talkLet's talkAnnual plan
+- - Up to 25 agents and users, people and AI
+
+### id-525 — Improvado Pricing: Plans for the AI Marketing Agent
+URL: https://improvado.io/pricing
+Chars: 7922
+- Pricing
+- # Tell us your Scale _We will recommend best plan_
+- [Talk through your data needs](https://improvado.io/register/talk-to-an-expert?src=pricing-hero-plan-help)
+- $100/mo
+- MCP, knowledge graph, connections and modeling, inside your AI agent (Claude Cowork, Codex, ChatGPT, etc.), with your existing LLM setup.
+- From$20,000/ yr
+- [Get your demo](https://improvado.io/register/talk-to-an-expert?src=pricing-card-starter)
+- From$41,700/ yr
+- [Get your demo](https://improvado.io/register/talk-to-an-expert?src=pricing-card-growth)
+- [Get your demo](https://improvado.io/register/talk-to-an-expert?src=pricing-card-enterprise)
+- WorkspacesUnlimited
+- [Get your demo](https://improvado.io/register/talk-to-an-expert?src=pricing-addons)
+- ## Find your best-fit plan
+- Move the sliders: ad spend, revenue, audience, sources. We’ll match you to the right plan
+- Ad spend per year$25M
+- Total media budget your team manages annually
+
+### id-526 — Projectplace Pricing - Planview
+URL: https://www.planview.com/products-solutions/products/projectplace/projectplace-pricing/
+Chars: 5870
+- # 1 pricing plan. 100% functionality.
+- Say goodbye to confusing pricing plans and hello to simplicity. Now you can get all the powerful ProjectPlace functionality at one surprisingly affordable per-user price.
+- ### Why settle for limited functionality when you can have it all?
+- Sign up for a free trial for you and your team
+- [Try ProjectPlace FreeFully-functional 30-days trial](https://www.planview.com/products-solutions/products/projectplace/enterprise-trial/) [Contact us for pricing](https://www.planview.com/contact-us/ "Contact us for pricing")
+- ### Unlimited projects, Kanban boards, Gantt charts and roadmaps
+- - Link roadmaps to Kanban boards to view, manage, and execute against high-level plans
+- - Free online training and customer success center
+- ### Easy integrations
+- - Non-technical users can use Zapier to integrate with over 750 online services
+- - Developers can use the ProjectPlace API to develop integrations, add-ons and applications based on the ProjectPlace service
+- ### Worry-free, cloud-based solution
+- - Automatically get new features and updates every few weeks
+- [See • more features](https://www.planview.com/products-solutions/products/projectplace/projectplace-pricing/#more-features)
+- ### Worry-free, cloud-based project management application
+- ![ISO-27001 certified service](https://media.planview.com/images/ISO_27001_2013-1.png)
+
+### id-527 — Plans & Pricing | Scoro
+URL: https://www.scoro.com/pricing/
+Chars: 18435
+- Plans & Pricing
+- ## Create the Scoro plan you need
+- Combinations start from**£13** user / month
+- Free 14-day trial · No credit card required · Minimum 5 users
+- ResourceResource & Capacity Planning
+- InvoiceClient Billing
+- ... plus **over 35 extras and integrations** to choose from
+- ### Time-billing
+- **£13**user / month
+- [Create free trial](https://www.scoro.com/pricing/#) [Customize further](https://www.scoro.com/pricing-configurator/?selected=track_core_app,invoice_core_app&currency=gbp)
+- Plan projects, assign resources, and see what time means in revenue.
+- **£22**user / month
+- [Create free trial](https://www.scoro.com/pricing/#) [Customize further](https://www.scoro.com/pricing-configurator/?selected=work_core_app,deliver_core_app,track_core_app,resource_core_app&currency=gbp)
+- [Create free trial](https://www.scoro.com/pricing/#) [Customize further](https://www.scoro.com/pricing-configurator/?selected=estimate_core_app,deliver_core_app,track_core_app,invoice_core_app&currency=gbp)
+- **£43**user / month
+- [Create free trial](https://www.scoro.com/pricing/#) [Customize further](https://www.scoro.com/pricing-configurator/?selected=sell_core_app,estimate_core_app,work_core_app,deliver_core_app,track_core_app,resource_core_app,spend_core_app,inv
+
+### id-528 — Professional Services Resource Planning Tool | Productive
+URL: https://productive.io/resource-planning/
+Chars: 15029
+- [AI](https://productive.io/resource-planning/#)
+- [Pricing](https://productive.io/pricing/)
+- [Industries](https://productive.io/resource-planning/#)
+- [Resources](https://productive.io/resource-planning/#)
+- [Book a Demo](https://productive.io/book-a-demo/) [Try Productive](https://productive.io/resource-planning/#) [Go to App](https://app.productive.io/)
+- [EN](https://productive.io/resource-planning/#) [DE](https://productive.io/de/)
+- for free
+- Free 14-day trial. No credit card required.
+- ### **RESOURCE PLANNING**
+- [Start free trial](https://productive.io/resource-planning/#)
+- ## `Plan Resources On Data,`Not Gut Feeling
+- ## Plan Every Project With `People and Budgets` in View
+- ![](https://website-assets.productive.io/wf/69273e1d1bd1fcfcff2fe0d4/6abcb4ce37129ba6f4b2045f_resource_planning_desktop_1_col_rp_productive_overbooked_d.webp)
+- ![](https://website-assets.productive.io/wf/69273e1d1bd1fcfcff2fe0d4/6abcb4f9c8b60eb21550c033_resource_planning_desktop_1_col_rp_productive_overbooked_d%20(1).webp)
+- Manage requests and approvals in Productive. Approved time off updates availability, so your resource plans and utilization reflect who's actually there. Already using an HR system? Sync time off with Integrations.
+- ![](https://website-assets.productive.io/wf/69273e1d1bd1fcfcff2fe0d4/6abcb50f904ba64931c58b59_resource_planning_desktop_1_col_rp_productive_overbooked_d%20(2).webp)
+
+### id-528 — Billing & Invoicing tool for Professional Services - Productive
+URL: https://productive.io/billing/
+Chars: 16589
+- [AI](https://productive.io/billing/#)
+- [Pricing](https://productive.io/pricing/)
+- [Industries](https://productive.io/billing/#)
+- [Resources](https://productive.io/billing/#)
+- [Book a Demo](https://productive.io/book-a-demo/) [Try Productive](https://productive.io/billing/#) [Go to App](https://app.productive.io/)
+- [EN](https://productive.io/billing/#) [DE](https://productive.io/de/)
+- for free
+- Free 14-day trial. No credit card required.
+- [Start free trial](https://productive.io/billing/#)
+- Invoicing in a specialized accounting platform? Productive includes built-in integrations with leading tools.
+- [See integrations](https://productive.io/integrations)
+- [See e-Invoicing](https://productive.io/billing/e-invoicing)
+- [Learn more about Agents](https://productive.io/billing/#)
+- Explore AdditionalInvoicing Features
+- Fix billing errors without starting over. Issue a full or partial credit note and keep your numbers straight.
+- ![](https://website-assets.productive.io/wf/69273e1d1bd1fcfcff2fe0d4/6b0ebdb3d31766b34e56fd6f_invoicing_desktop_bento_narrow_inv_productive_multi_currency_support_d.webp)
+
+### id-529 — Accelo Pricing | Professional Services Automation
+URL: https://www.accelo.com/how-to-buy
+Chars: 37965
+- # Straightforward pricing, tailored to your business.
+- Accelo’s pricing is based on your team size and growth goals, and is designed to deliver a clear and quick return on your investment.
+- ### Plan proactively.
+- - Maximize utilization and delivery efficiency with AI-guided resource capacity planning.
+- - Improve financial planning with AI-powered revenue projections.
+- ## Questions about pricing? We’ve got answers.
+- **How is Accelo priced?** Accelo pricing is based on your team size and growth goals. Every plan is tailored to ensure you’re set up for success from day one.
+- **What’s included in the starting price?** Accelo plans include implementation guidance, onboarding support, and access to our full platform, so you can start seeing value quickly.
+- [Book a Demo](https://www.accelo.com/demo) [Why Accelo](https://www.accelo.com/why-accelo) [Pricing](https://www.accelo.com/how-to-buy)
+
+### id-530 — Request Pricing | Kantata
+URL: https://www.kantata.com/pricing
+Chars: 4286
+- Every services business is unique, so your pricing should be too. We tailor plans based on your company size, goals, and the way your team works. Fill out the form and one of our PSA Advisors will get back to you to discuss a pricing plan b
+- ## Integrations & MCP Connectivity
+- Work seamlessly across the tools your teams already use. Unify your business data, automate workflows, and get trusted, real-time context with over 1,200 prebuilt connectors, secure APIs, and built-in MCP support.
+- ![Integrations & MCP Connectivity](https://www.kantata.com/images/integrations/integrations-3.webp)
+
+### id-531 — TeamGantt Pricing & Plans | Start a 14-Day Free Trial
+URL: https://www.teamgantt.com/pricing
+Chars: 7764
+- # TeamGantt pricing and plans
+- Build a visual, easy-to-use plan the whole team trusts. TeamGantt is a level up from typical Gantt chart software—without the complexity or per-seat bill.
+- $59$569/mo
+- - One flat monthly price
+- - 5 project limit
+- [Try free for 14 days](https://www.teamgantt.com/signup)
+- [Compare included features](https://www.teamgantt.com/pricing#compare-plans)
+- $120$1,140/mo
+- Scalable pricing for busy teams that need powerful features to stay on schedule.
+- \+ $24$228per additional project per monthper additional project per year
+- - Unlimited managers
+- - Unlimited collaborators
+- - 20 project limit
+- $199$1,908/mo
+- Predictable pricing for builders of all kinds that need industry-specific tools.
+- [Need to scale? Add more projects anytime](https://meetings.hubspot.com/manny-smirnov/teamgantt-book-a-demo-universal-link?utm_source=pricing_page_additional_projects)
+
+### id-532 — Online Gantt Chart Software Pricing Plans | GanttPRO
+URL: https://ganttpro.com/pricing/
+Chars: 6915
+- # Online Gantt Chart Software Pricing Plans \| GanttPRO
+- ## Choose your plan
+- Free 14-day trial to premium featuresNo credit card requiredCancel anytime
+- New: MCP server included in all plans
+- For smaller teams looking for clear task visualization and basic project management features.
+- $7USD
+- per user per month / billed annually
+- [Try for free](https://ganttpro.com/pricing/#signup)
+- Key project management features:
+- For teams who want to streamline teamwork and automate project planning.
+- $10USD
+- $17USD
+- - Budget Planning
+- Limited offer
+- $35
+- 25USD
+
+### id-533 — Pricing & Signup · Paymo
+URL: https://www.paymoapp.com/pricing/
+Chars: 7971
+- [Pricing](https://www.paymoapp.com/pricing/) [Login](https://app.paymoapp.com/)
+- # Pricing & Signup
+- 15-day free trial. Get a big discount when you pay annually.
+- MonthlyAnnually
+- #### Free
+- $0
+- Start for Free
+- Free includes:
+- - Unlimited Time Tracking
+- - Unlimited Invoices
+- (limited to 1)
+- (limited to 2)
+- - Unlimited Tasks
+- - 1GB Storage
+- The Free plan is limited to 1 user
+- $5.9
+
+### id-534 — https://plaky.com/pricing
+URL: https://plaky.com/pricing
+Chars: 0
+- No pricing-related lines extracted; manual inspection required.
+
+### id-535 — Pricing - Pumble™
+URL: https://pumble.com/pricing
+Chars: 29042
+- We use your general location to display prices in the most relevant currency for your region. This information is processed in real-time, is not used to identify or track you, and is not stored. You can switch currencies manually at any tim
+- [United States](https://pumble.com/pricing#US)
+- [Afghanistan](https://pumble.com/pricing#AF)
+- [Albania](https://pumble.com/pricing#AL)
+- [Algeria](https://pumble.com/pricing#DZ)
+- [Andorra](https://pumble.com/pricing#AD)
+- [Angola](https://pumble.com/pricing#AO)
+- [Antigua and Barbuda](https://pumble.com/pricing#AG)
+- [Argentina](https://pumble.com/pricing#AR)
+- [Armenia](https://pumble.com/pricing#AM)
+- [Australia](https://pumble.com/pricing#AU)
+- [Austria](https://pumble.com/pricing#AT)
+- [Azerbaijan](https://pumble.com/pricing#AZ)
+- [Bahamas](https://pumble.com/pricing#BS)
+- [Bahrain](https://pumble.com/pricing#BH)
+- [Bangladesh](https://pumble.com/pricing#BD)
