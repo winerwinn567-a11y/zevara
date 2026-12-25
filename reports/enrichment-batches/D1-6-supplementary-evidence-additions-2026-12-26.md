@@ -34,3 +34,7 @@ Added 16 vendor-owned source records to existing profile evidence arrays. These 
 - Evidence IDs retain the local capture-date suffix `2026-12-26`; `checkedAt` is `2026-12-25` (UTC, the runner's date at capture time) so the repository's future-date validator accepts it. `reviewer` remains null.
 - The profile `reviewState` remains in_progress/needs_independent_check.
 - PR #208 remains Draft and unmerged; Main and Production untouched.
+
+
+## Subsequent field-level reconciliation
+The source-capture-only phase was followed by structured updates for selected claims. See `D1-6-field-level-reconciliation-selected-claims-2026-12-26.md` for trial/free-plan/limit fields, plan tiers, region-specific notes and the revised audit baseline.
