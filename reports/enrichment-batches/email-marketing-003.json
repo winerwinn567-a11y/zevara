@@ -814,7 +814,8 @@
             }
           ],
           "freeTrialEvidenceRefs": [
-            "mo-price-review-20261213"
+            "mo-price-review-20261213",
+            "conflict-source-226-2026-12-26"
           ],
           "trialDetails": {
             "durationDays": 30,
@@ -822,12 +823,39 @@
             "trialType": "limited",
             "notes": "Official pricing page currently confirms 30-day trial with no card; trial includes up to 1,000 contacts and unlimited email sends. It is not a permanent free plan.",
             "evidenceRefs": [
-              "mo-price-review-20261213"
+              "mo-price-review-20261213",
+              "conflict-source-226-2026-12-26"
             ]
           },
-          "pricingNotes": "Pro pricing is dynamically based on contact count and billing cadence: monthly, biannual (15% saving) or annual (20% saving). Current page's calculator is contact-count driven and a stable numeric amount was not captured, so keep normalized startingPrice null. Moosend+ is a customizable plan with optional Enterprise add-ons; Enterprise is custom. Email-credit packs are separate prepaid usage options.",
+          "pricingNotes": "Pro pricing is dynamically based on contact count and billing cadence: monthly, biannual (15% saving) or annual (20% saving). Current page's calculator is contact-count driven and a stable numeric amount was not captured, so keep normalized startingPrice null. Moosend+ is a customizable plan with optional Enterprise add-ons; Enterprise is custom. Email-credit packs are separate prepaid usage options. Current rendered page confirms 30-day no-card trial, 1,000 contacts and unlimited email sends; Pro supports monthly, biannual 15%-off and annual 20%-off billing.",
           "freePlanEvidenceRefs": [
             "mo-price"
+          ],
+          "limits": [
+            {
+              "metric": "Contacts",
+              "planName": "Free trial",
+              "value": 1000,
+              "unit": "contacts",
+              "period": null,
+              "appliesTo": "free_trial",
+              "status": "available",
+              "evidenceRefs": [
+                "conflict-source-226-2026-12-26"
+              ]
+            },
+            {
+              "metric": "Email sends",
+              "planName": "Free trial",
+              "value": "unlimited",
+              "unit": "sends",
+              "period": null,
+              "appliesTo": "free_trial",
+              "status": "available",
+              "evidenceRefs": [
+                "conflict-source-226-2026-12-26"
+              ]
+            }
           ]
         },
         "trust": {
@@ -906,6 +934,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official pricing page checked 2026-12-13; exact calculator price remains unnormalized until contact count and billing cadence are selected."
+          },
+          {
+            "id": "conflict-source-226-2026-12-26",
+            "url": "https://moosend.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-25",
+            "supports": [
+              "Moosend offers a 30-day free trial with no credit card required.",
+              "The trial includes up to 1,000 contacts and unlimited email sends.",
+              "Pro pricing depends on contact count and supports monthly, biannual (15% discount) and annual (20% discount) billing; Moosend+ and Enterprise are custom."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current official page rechecked from conflict queue; profile remains in_progress pending independent review."
           }
         ],
         "review": {
