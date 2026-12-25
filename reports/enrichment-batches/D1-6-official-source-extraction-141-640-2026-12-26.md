@@ -8744,3 +8744,814 @@ Relevant homepage excerpts:
 - Discover risks across code, cloud, runtime, and AI. Act on the issues that matter most to your business. Integrate seamlessly with how your team operates.
 - Achieve a full return on your platform investment by consolidating tools and reducing operational overhead. A representative enterprise realized substantial value through lower license and response costs.
 - Reduce budget set-asides for emergency incident response and contractor support. Organizations materially lower their exposure costs by improving their overall risk posture.
+
+
+## Discovered pricing-page evidence excerpts
+
+### id-148 — Plans & Pricing - IFTTT
+URL: https://ifttt.ai/plans?source=homepage-upsell
+HTTP: 200 | Text chars: 7991
+- All core features, on every plan.
+- Upgrade for more credits, speed, and accounts.
+- MonthlyYearlySave 30%
+- - ## Free
+- $0.00/ month
+- 1,000 credits / month
+- - All features unlocked
+- - Unlimited Applets
+- - All services & integrations
+- [Get started free](https://ifttt.ai/join?source=plans-free-card)
+- $4.99/ month
+- $41.88 billed annually
+- 5,000 credits / month
+- - Everything in Free
+- $7.99/ month
+- $65.88 billed annually
+- 20,000 credits / month
+- $19.99/ month
+- $167.88 billed annually
+- Monthly credit amount
+- Select an amount to fit your usage.
+- For businesses that run on IFTTT. One account for your whole team, with credits sized to your volume.
+- Credits for your whole team, 200K to 20M+ a month
+- Pricing by volume.
+- Need a plan tailored to your needs? Let's talk.
+- [Contact us](https://ifttt.ai/login?return_to=%2Fplans)
+- ## Compare all features
+- | Feature | Free$0.00 / month | Starter$4.99 / month | Pro$7.99 / month | Pro+$19.99 / month |
+- | Credits | 1,000 | 5,000 | 20,000 | 100,000 |
+- | AI Features |
+- | Feature requests | | Standard review | Prioritized review | Prioritized review |
+- - ### Unlimited Applets
+- ![](https://web-assets.ifttt.com/builds/assets/unlimited-applets-desktop-CAXmAWCF.webp)
+- Connect the tools you use every day, from Webhooks and X to AI and smart home devices, on every plan.
+- Refine the timing and conditions of your Applets using queries and filters. Completely customize your automation workflow yourself or use our filter generators to do it for you.
+- - ### Fast and friendly customer support
+- ![](https://web-assets.ifttt.com/builds/assets/customer-support-desktop-BYjFiiWX.webp)
+- [![Download on the App Store](https://web-assets.ifttt.com/builds/assets/ios_download-DubgLu_H.svg)](https://itunes.apple.com/app/apple-store/id660944635?pt=1752682&ct=plans-mobile&mt=8 "Download on the App Store")[![GET IT ON Google Play](https://web-assets.ifttt.com/builds/asse
+- ## Plans & billing FAQs
+- ### Is IFTTT free?
+- Yes. Free includes unlimited Applets, all core features and 1,000 credits a month. Paid plans add more credits and speed.
+- ### Is there a limit on how many Applets I can have?
+- No. Since October 28, 2026, every plan, including Free, has unlimited Applets. The old 2-, 3- and 5-Applet limits no longer apply.
+- Your subscription renews automatically on the same day each month or year, depending on your billing cycle.
+- ### Can I switch plans?
+
+### id-162 — Pricing Plans | ProtoPie
+URL: https://www.protopie.io/plans#features
+HTTP: 200 | Text chars: 75155
+- # Pricing
+- Yearly
+- Monthly
+- Free
+- ### $0
+- 50MB Cloud storage
+- ### $25
+- /mo 1 seat only
+- AI Credits
+- 500MB Cloud storage
+- $
+- ### $47
+- /editor/mo
+- All Basic features, plus:
+- Unlimited prototypes
+- Unlimited handoff recordings
+- 5GB cloud storage per team
+- User Testing (Annual-only)
+- ### Custom
+- min. 3 seats
+- All Pro features, plus:
+- Custom hardware integrations
+- Custom fonts
+- [Contact Sales](https://www.protopie.io/form/request-demo)
+- Interested in our Pro plan tailored for enterprise needs? [**Contact sales**](https://www.protopie.io/form/request-demo) for further details.
+- ### Compare all features
+- Basic AI Credits
+- Pro AI Credits
+- Enterprise AI Credits
+- Unlimited
+- Studio Scene Limit
+- Default Cloud storage
+- Seat limit
+- Studio device limit
+- API Plugin
+- Free trial
+- [Connect Core](https://www.protopie.io/plans#connect-addons)
+- Arduino integration
+- Native hardware integrations
+- $500/mo
+- Add Cloud storage
+- $200/100 GB
+- **Connect Free**
+- $20 /mo/user
+- Custom Plugins and Bridge apps
+
+### id-162 — Pricing Plans | ProtoPie
+URL: https://www.protopie.io/plans#compare-plans
+HTTP: 200 | Text chars: 75155
+- # Pricing
+- Yearly
+- Monthly
+- Free
+- ### $0
+- 50MB Cloud storage
+- ### $25
+- /mo 1 seat only
+- AI Credits
+- 500MB Cloud storage
+- $
+- ### $47
+- /editor/mo
+- All Basic features, plus:
+- Unlimited prototypes
+- Unlimited handoff recordings
+- 5GB cloud storage per team
+- User Testing (Annual-only)
+- ### Custom
+- min. 3 seats
+- All Pro features, plus:
+- Custom hardware integrations
+- Custom fonts
+- [Contact Sales](https://www.protopie.io/form/request-demo)
+- Interested in our Pro plan tailored for enterprise needs? [**Contact sales**](https://www.protopie.io/form/request-demo) for further details.
+- ### Compare all features
+- Basic AI Credits
+- Pro AI Credits
+- Enterprise AI Credits
+- Unlimited
+- Studio Scene Limit
+- Default Cloud storage
+- Seat limit
+- Studio device limit
+- API Plugin
+- Free trial
+- [Connect Core](https://www.protopie.io/plans#connect-addons)
+- Arduino integration
+- Native hardware integrations
+- $500/mo
+- Add Cloud storage
+- $200/100 GB
+- **Connect Free**
+- $20 /mo/user
+- Custom Plugins and Bridge apps
+
+### id-171 — https://www.synthesia.io/pricing
+URL: https://www.synthesia.io/pricing
+HTTP: unknown | Text chars: 0
+- No relevant terms extracted; inspect page manually.
+
+### id-189 — Service Collection Pricing: Free and Paid Plans | Atlassian
+URL: https://www.atlassian.com/collections/service/pricing
+HTTP: 200 | Text chars: 12616
+- Usage-based billing started December 3, 2026. Review your included allowance, current usage, and forecast in Atlassian Administration.[View your usage](https://admin.atlassian.com/meters)
+- ![Customer Service Management](https://dam-cdn.atl.orangelogic.com/AssetLink/466ke7l5j3i276s3p7k5660c525ru38d.svg)
+- Monthly
+- Annually
+- ## Free
+- Free forever for 3 agents
+- $0
+- [Get it now](https://www.atlassian.com/try/cloud/signup?bundle=service-collection&edition=free&signupSource=pricing)
+- $21.50
+- [Try it free](https://www.atlassian.com/try/cloud/signup?bundle=service-collection&edition=standard&signupSource=pricing)
+- ### Everything from Free plus:
+- $55.28
+- [Try it free](https://www.atlassian.com/try/cloud/signup?bundle=service-collection&edition=premium&signupSource=pricing)
+- Switch to Annual billing above to view Enterprise pricing.
+- [Contact sales](https://www.atlassian.com/collections/service#contact)
+- ## Compare features
+- | | Free | Standard | Premium | Enterprise |
+- | Collection features |
+- | Apps | Free<br>Jira Service Management Free, Customer Service Management | Standard<br>Jira Service Management Standard, Customer Service Management, Rovo Agents, Assets | Premium<br>Jira Service Management Premium, Customer Service Management, Rovo Agents, Assets | Enterprise<
+- | | Free<br>3 agents, unlimited customers | Standard<br>100,000 agents, unlimited customers | Premium<br>100,000 agents, unlimited customers | Enterprise<br>100,000 agents, unlimited customers |
+- | | Free<br>One | Standard<br>One | Premium<br>One | Enterprise<br>Multiple, up to 150 |
+- | | Free<br>2 GB file storage | Standard<br>250 GB file storage | Premium<br>Unlimited file storage | Enterprise<br>Unlimited file storage |
+- | | Free<br>100 emails per day | Standard<br>Unlimited | Premium<br>Unlimited | Enterprise<br>Unlimited |
+- | | Free<br>1,250 automation steps per subscription per month | Standard<br>3,000 automation steps per user per month | Premium<br>6,500 automation steps per user per month | Enterprise<br>9,500 automation steps per user per month |
+- | | Free<br>Unlimited service portals | Standard<br>Unlimited service portals, Custom branding with your company URL | Premium<br>Unlimited service portals, Custom branding with your company URL, multiple help centers | Enterprise<br>Unlimited service portals, Custom branding wit
+- | | Free | Standard | Premium | Enterprise<br>Advanced data management & governance |
+- | | Free<br>Atlassian Community | Standard<br>9/5 regional support | Premium<br>24/7 support for critical issues | Enterprise<br>24/7 dedicated senior support for all issues |
+- | | Free | Standard<br>250 [Rovo credits](https://support.atlassian.com/rovo/docs/rovo-usage-limits) \+ 1,000 [indexed objects](https://support.atlassian.com/rovo/docs/rovo-usage-limits) per user/month. | Premium<br>700 [Rovo credits](https://support.atlassian.com/rovo/docs/rovo-
+- | | Free<br>Not included | Standard<br>Not included | Premium<br>Includes 1,000 assisted conversations per month or 12,000 assisted conversations per year, with the option to purchase more via add-on at [volume discounts](https://www.atlassian.com/licensing/future-pricing/cloud-p
+- | | Free<br>Not included | Standard<br>Related resources, similar alerts, incident suggestions panel | Premium<br>Related resources, similar alerts, incident suggestions panel, alert grouping, AI incident creation, PIR generation, Slack incident summary and timeline generation | 
+- | | Free<br>Unlimited alerts, unlimited alert email notifications, and 200 SMS per month | Standard<br>Unlimited alerts, unlimited alert email notifications, SMS, and voice | Premium<br>Unlimited alerts, unlimited alert email notifications, SMS, and voice | Enterprise<br>Unlimite
+- | | Free<br>Schedules, escalation policy | Standard<br>Schedules, advanced escalation and routing | Premium<br>Schedules, advanced escalation and routing | Enterprise<br>Schedules, advanced escalation and routing |
+- | | Free<br>1 month | Standard<br>1 year | Premium<br>3 years | Enterprise<br>5 years |
+- | | Free<br>Not included | Standard<br>Manual and API | Premium<br>Manual, automatic, and API | Enterprise<br>Manual, automatic, and API |
+- | | Free<br>ChatOps tools for alerts, monitoring, and basic alert integrations | Standard<br>ChatOps tools for alerts and incidents, monitoring, advanced alert integrations, global integrations | Premium<br>ChatOps tools for alerts and incidents, monitoring, advanced alert integr
+- | | Free<br>Not included | Standard<br>Not included | Premium<br>Invite, update, and email internal and external stakeholders, and create stakeholder groups. | Enterprise<br>Invite, update, and email internal and external stakeholders, and create stakeholder groups. |
+- | Post-incident reviews | Free | Standard | Premium | Enterprise |
+- | | Free<br>Not included | Standard<br>Includes 5,000 Assets objects with the option to purchase more at [volume discounts](https://www.atlassian.com/licensing/future-pricing/cloud-pricing/pricing-tables#jsm-consumption-based-pricing-volume-discounts) | Premium<br>Includes 50,000
+- | Customer Service Management |
+- | | Free | Standard<br>Included. $1 per resolution. | Premium<br>Included. $1 per resolution. | Enterprise<br>Included. $1 per resolution. |
+- | Uptime SLA | Free<br>Not included | Standard<br>Not included | Premium<br>99.9% | Enterprise<br>99.95% |
+- | | Free<br>Requires Atlassian Guard Standard subscription | Standard<br>Requires Atlassian Guard Standard subscription | Premium<br>Requires Atlassian Guard Standard subscription | Enterprise<br>Included |
+- | | Free<br>Requires Atlassian Guard Premium subscription | Standard<br>Requires Atlassian Guard Premium subscription | Premium<br>Requires Atlassian Guard Premium subscription | Enterprise<br>Requires Atlassian Guard Premium subscription |
+- - ### Free trial period, refunds, & subscription plan details
+- - ### Definitions of agent and customer
+
+### id-197 — RingCentral AI Communications Platform Plans & Pricing
+URL: https://www.ringcentral.com/pricing/business-phone
+HTTP: 200 | Text chars: 26708
+- Save up to 33% by paying annually
+- Number of users
+- $20
+- Price when paid monthly: ~~$30~~
+- /user/month[\*](https://www.ringcentral.com/pricing/business-phone#disclaimer-130-2votexiilo0ss) paid annually
+- [Contact sales](https://www.ringcentral.com/contact/sales) [Buy now](https://signup.ringcentral.com/signup-v8.3/?offerType=0&plan=202&paidPackage=1231005.2&notf=3&addons%5B%5D=air)
+- [Try free](https://signup.ringcentral.com/signup-v8.3/?offerType=1&plan=202&paidPackage=1231005.2&trialPackage=1246005.1&notf=1&addons%5B%5D=air)
+- AI Features
+- - Unlimited domestic calling
+- - 100 toll-free minutes
+- - 25 SMS user/month
+- Connect teams across locations and improve customer engagement.
+- $25
+- Price when paid monthly: ~~$35~~
+- [Contact sales](https://www.ringcentral.com/contact/sales) [Buy now](https://signup.ringcentral.com/signup-v8.3/?offerType=0&plan=204&paidPackage=1232005.2&notf=3&addons%5B%5D=air)
+- [Try free](https://signup.ringcentral.com/signup-v8.3/?offerType=1&plan=204&paidPackage=1232005.2&trialPackage=1247005.1&notf=1&addons%5B%5D=air)
+- - CRM integrations
+- - 1,000 toll-free minutes
+- - 100 SMS user/month
+- Engage audiences at scale, backed by deep business insights.
+- $35
+- Price when paid monthly: ~~$45~~
+- /user/month\* paid annually
+- [Contact sales](https://www.ringcentral.com/contact/sales) [Buy now](https://signup.ringcentral.com/signup-v8.3/?offerType=0&plan=206&paidPackage=1233005.2&notf=3&addons%5B%5D=air)
+- [Try free](https://signup.ringcentral.com/signup-v8.3/?offerType=1&plan=206&paidPackage=1233005.2&trialPackage=1236005.1&notf=1&addons%5B%5D=air)
+- - 10,000 toll-free minutes
+- - 200 SMS user/month
+- - Unlimited storage
+- ### AI Customer Engagement Bundle
+- Power faster service with voice, SMS, AI Receptionist, and AI Conversation Expert for every customer interaction.
+- Contact us for pricing
+- [Contact sales](https://www.ringcentral.com/contact/sales)
+- - CRM and productivity integrations
+- ## Compare plan features
+- | Compare plan features<br>Have a question? [Call (800) 574 5290](tel:8005745290) | Core<br>Annually: $20 \| Monthly: $30 | Advanced<br>Annually: $25 \| Monthly: $35 | Ultra<br>Annually: $35 \| Monthly: $45 | AI CE Bundle<br>Contact us for pricing |
+- | Business phone or toll-free numbers | Included in plan | Included in plan | Included in plan | Included in plan |
+- | Toll-free number and minutes | 100 | 1,000 | 10,000 | 10,000 |
+- | Domestic calling in US/Canada | Unlimited | Unlimited | Unlimited | Unlimited |
+- | Enhanced Business SMS | 25/user/mo | 100/user/mo | 200/user/mo | 200/user/mo |
+- | Visual voicemail – voicemail transcriptions, voicemail to email | Included in plan | Included in plan | Included in plan | Included in plan |
+- | Multi-level auto attendant and IVR | Included in plan | Included in plan | Included in plan | Included in plan |
+- | Shared lines | Included in plan | Included in plan | Included in plan | Included in plan |
+- | High-definition (HD) voice; AI-noise cancellation | Included in plan | Included in plan | Included in plan | Included in plan |
+- | End-to-end encryption for calls (beta) | Included in plan | Included in plan | Included in plan | Included in plan |
+- | Emergency calling (E911) | Included in plan | Included in plan | Included in plan | Included in plan |
+
+### id-220 — Drip Ecommerce Marketing Software Pricing | Get Started with Drip
+URL: https://www.drip.com/pricing
+HTTP: 200 | Text chars: 15304
+- [Start of main content](https://www.drip.com/pricing#content)
+- Pay for your list size. Not for features you never use.
+- #### Price per month:
+- ## $39
+- | Email plan | $39 |
+- | SMS plan | $39 |
+- | Total | $39/month |
+- [Start for free](https://www.drip.com/signup) [Book a demo](https://www.drip.com/book-a-demo)
+- 14-day free trial. No credit card required.
+- SMS is for US brands and billed separately from your email plan. You can explore SMS during your trial and start sending once your account is approved.
+- - Unlimited email sends
+- - Unlimited sub-accounts
+- - Open API access
+- - Free migration
+- ## Add SMS to your Drip plan.
+- From **$39/month**, billed separately from your email plan.
+- **Personalize**texts with the data you already have. The same customer data and segments as your emails.
+- ![sms-toll-free](https://www.drip.com/hs-fs/hubfs/sms-toll-free.png?width=100&height=100&name=sms-toll-free.png)
+- **Your own toll-free number**, set up for you when SMS is activated.
+- – Drip Customer
+- Join our growing community of brands that have used Drip to generate more than $1.5 billion in attributed revenue.
+- “The integrations make it really easy to see how each email performed from a financial perspective, so I can replicate the types of emails that generate the most revenue.”
+- “You can connect multiple services just like Shopify and set up pretty much anything you want to retarget your customers and send them emails. Greatest service ever! ”
+- Is the trial really free?
+- Yes. Drip doesn’t require your credit card info in order to start a trial. You won’t be charged until you upgrade by providing your payment information.
+- Do you restrict features while on the free trial?
+- Unlimited emails are not available during your free trial. Other than that, you have free rein to use all of Drip’s features. Here are a few we think you’ll like:
+- - Automated workflows based on customer activity
+- - 90+ integrations (including to Shopify, BigCommerce, and WooCommerce)
+- What happens when my free trial expires?
+- After 14 days you will be prompted to upgrade to a paid plan and enter your credit card information.
+- No. It’s not a requirement to have an ecommerce store to use Drip, however, we are built specifically for ecommerce and you will get the most out of our platform and features if you’re an online store.
+- How does pricing work?
+- Yes. Cancel your subscription anytime in your Billing Settings.
+- Can I upgrade before my trial is over?
+- You sure can! Upgrade at any time under **Settings > Billing**. After you enter your CC info you will have access to unlimited email sends.
+- Can I connect Drip to ChatGPT or Claude?
+- Yes. Drip has an MCP connector, so you can connect your Drip account to Claude, ChatGPT, or any other MCP-compatible AI client in about five clicks. Once it's connected, you can ask about your subscribers, campaigns, and revenue in plain language and get answers from your live Dr
+- Can I integrate with other apps during my free trial?
+- Of course — in fact, we encourage it! Connect your order management system / ecommerce store to Drip during your free trial period so you can take full advantage of our features: revenue dashboards, ecommerce automations, dynamic content blocks, and more.
+- When will I get charged for my trial?
+- Because we don’t ask for your credit card info in order to take a trial, your card won’t get charged unless you choose to upgrade your account. However, if you don’t upgrade your account and your trial expires, then your account will become inactive and any active forms and campa
+- Absolutely. Sign up for a [free trial](https://www.drip.com/signup) to see Drip in action.
+- Every Drip customer, including free trials, gets email and live chat support, Monday through Friday. The median chat reply comes in under 2 minutes.
+- Connect your store, set up your first flows, and see what Drip does before you pay anything. 14-day free trial, no credit card required.
+
+### id-223 — Marketing Pricing Plans | Constant Contact
+URL: https://www.constantcontact.com/pricing
+HTTP: 200 | Text chars: 18238
+- # Pricing
+- Monthly
+- Annual Save 15%
+- $12
+- $1020/mo billed annually\*/mo billed annually\*
+- $35
+- $2975/mo billed annually\*/mo billed annually\*
+- $80
+- $68/mo billed annually\*/mo billed annually\*
+- \*Plan price is based on number of contacts and email sends. [Overage fees](https://knowledgebase.constantcontact.com/email-digital-marketing/articles/KnowledgeBase/46046-Constant-Contact-s-email-send-limit-and-overage-fee?lang=en_US "View more details - KB") may apply. See prici
+- $10.20/mo billed annually\*
+- $29.75/mo billed annually\*
+- $68/mo billed annually\*
+- ### Plans
+- Automatic posts on Facebook, Instagram, LinkedIn, and others to find new customers
+- Same as Standard, plus unlimited templates, custom automations, ecommerce templates, auto-send welcome emails
+- Easy contact management, web signup forms, and 1 custom segment
+- Same as Lite with 10 custom segments
+- Same as Lite with unlimited custom segments
+- Import your data using 300 integrations, including Google, Microsoft, Facebook, Canva, LinkedIn, Vimeo, Zapier, Shopify, Eventbrite and more!
+- See All Features
+- 3 users
+- Unlimited
+- $10/month add-on
+- $5 USD / mo
+- ### SMS Marketing (US Customers Only)
+- Starting at $10 USD/mo.
+- First 500 messages/mo. included
+- ### Additional Features
+- ### Real Customers, Real Impact
+- [Read their story](https://www.constantcontact.com/blog/customer-spotlight-the-taste-of-black-st-louis/ "Taste of Black St. Louis - CTA")
+- [Read their story](https://www.constantcontact.com/blog/aia-seattle-customer-story/ "AIA-Seattle-CTA")
+- [Read their story](https://www.constantcontact.com/blog/customer-spotlight-pet-wants-newton/ "Pet Wants Newton - CTA")
+- Need to back out? We’ll miss you, but you can cancel your plan and get a full refund within 30 days of signing up. [See terms and conditions](https://go.constantcontact.com/legal/terms/money-back-guarantee).
+- ![SMS Marketing](https://images.ctfassets.net/t21gix3kzulv/5ml7zn8khwKljQsHGBaSm1/29796d97e8c364d3ec733a83bee98b37/sms-marketing-v2-pricing.svg)
+- Premium plans include 500 messages. Lite and Standard plan customers can add messages, starting at $10/month USD for 1-500 messages.
+- Your price is based on the plan you choose (Lite, Standard, Premium), and how many contacts you have.
+- Every plan also includes a monthly email send limit tied to your contact count (10x your contacts on Lite, 12x on Standard, 24x on Premium). What happens if you go over your limit? Nothing stops — your emails still go out. Additional sends are billed at $0.002 for every send over
+- Add-ons like SMS and Inbox Preview also change your monthly price.
+- ### What are Constant Contact’s pricing plans?
+- Constant Contact offers three plans that grow with your business:
+- - **Lite** (starting at $12/month)
+- - **Standard** (starting at $35/month)
+- - **Premium** (starting at $80/month)
+- Every plan includes email marketing, social media tools, live phone and chat support, and 300+ integrations. The difference between plans is how much automation, scheduling, segmentation, and reporting power you get. Your exact price is based on the number of contacts on your lis
+
+### id-235 — Explore Personio's Software Pricing Plans
+URL: https://www.personio.com/pricing/
+HTTP: 200 | Text chars: 9674
+- # Plans that scale with you
+- - Documents and eSignatures (with limits)
+- Powerful core features with advanced settings.
+- - Unlimited Documents and eSignatures
+- - Unlimited Legal Entity Management
+- - API access for custom integrations
+- - Unlimited Access and Permissions
+- - Workforce Planning
+- - Inclusive AI credits
+- ## Compare Plans
+- Unlimited
+- Workforce Planning
+- Inclusive Personio AI credits
+- Custom Integrations
+- Okta & Microsoft Entra ID Integration
+- #### Credit Cards
+- #### Xero Integration
+- [Take a look](https://www.marketplace.personio.com/integrations/xero/)
+- ## Choose from our 200+ integrations and connect your existing systems to your workflow
+- OUR CUSTOMERS
+- > "Personio’s Customer Service was brilliant! Our Customer Success Manager understood HR, was really responsive and I really had the feeling we would get good customer service."
+- PRODUCT AND BILLING
+- Our pricing depends on several factors, including the number of employees at your company and whether you choose to add any extra features (or "Apps") to your package.
+- We're confident you'll see a quick return on your investment — in fact, the majority of customers see that return within one year.
+- To get a custom quote, [book a demo](https://www.personio.com/webdemo/) with one of our product experts who can help tailor your package to your needs.
+- Apps are what we call Personio’s extra features, available to complement our Core offering. We do also have a mobile app for using Personio on the go.
+- Yes, Personio offers over 200 integrations with popular apps such as Slack, Microsoft Teams, Google Calendar, Zapier, Google SSO and more. [Check out our full list of integrations here](https://www.marketplace.personio.com/).
+- #### How long will my plan run?
+- For the yearly subscription, there is a minimum run-time of 12 months. Renewal is based on section 7 of our General Terms and Conditions [here](https://www.personio.com/terms/).
+- #### Are there any additional monthly costs on top of the monthly fee?
+- No, there are no other monthly costs on top of the basic fee. When you initially set up your account, there will be a one-time fee dependent on your company size. If you use job advertisement portals where a fee is charged, you can pay that fee directly through Personio and benef
+
+### id-251 — Thinkific Pricing | Thinkific
+URL: https://www.thinkific.com/pricing/
+HTTP: 200 | Text chars: 25890
+- $82/mo
+- Billed annually
+- Save $330
+- by billing annually
+- [Start your free trial](https://courses.thinkific.com/signup?plan=low_22&interval=annual)
+- **Unlimited courses**
+- Unlimited Zoom sessions, bookable calendars, and attendance tracking
+- **Bundles, upsells, and payment plans**
+- Charge monthly for ongoing access to a course library
+- **Custom domain**
+- Host your school or academy on your own domain
+- $164/mo
+- Save $660
+- [Start your free trial](https://courses.thinkific.com/signup?plan=medium_22&interval=annual)
+- Separate your audiences based on topic, level, or free vs paid
+- Sell bulk seats to companies and collect payment by invoice
+- **API access and webhooks**
+- Connect Thinkific to your tools, or build something custom
+- Built for established teams that need a fully branded platform, greater admin control, and room to grow their audience
+- $374/mo
+- Save $1,500
+- [Start your free trial](https://courses.thinkific.com/signup?plan=high_22&interval=annual)
+- Give every program, cohort, and audience its own space
+- **1000 GB/mo video bandwidth**
+- Stream to bigger audiences with 2.5× the bandwidth of Grow
+- **Unlimited group sizes**
+- Enroll whole teams and client organizations with no limit per group
+- **Email white-labeling and custom SSL**
+- Premium services designed for high-growth businesses that need a custom-built solution and dedicated support
+- [Talk to sales](https://www.thinkific.com/plus/plus-customer-enquiries/)
+- Give learners instant answers and free up your time without adding headcount
+- Set attempt limits and passing scores in a distraction-free exam environment
+- **CRM Integrations**
+- **Custom roles and additional administrators**
+- **Custom analytics dashboards**
+- Launch your own branded iOS and Android app where learners can access courses, stay engaged, and keep coming back, all under your brand. No custom development required.
+- $199/mo
+- [Learn about mobile app features](https://www.thinkific.com/features/branded-mobile/)
+- **Keep customers connected** beyond the browser with seamless mobile access
+- **Launch mobile learning without the cost** or complexity of custom app development
+- $199
+- _per month_
+- \* _Included on select Plus plans_
+- ## All plan features
+- The essentials across every plan
+
+### id-318 — Grafana Pricing | Free, Pro, Enterprise | Grafana Labs
+URL: https://grafana.com/pricing/?pg=prod-cloud&plcmt=pricing-card&cta=details
+HTTP: 200 | Text chars: 35327
+- free
+- Always free
+- $0
+- [Start free](https://grafana.com/auth/sign-up/create-user/?pg=pricing&plcmt=pricing-card&cta=free)
+- - All Grafana Cloud services, with usage limits
+- $19/ month + usage
+- Ready for scaling with more retention, basic support, and usage-based pricing.
+- [Sign up](https://grafana.com/auth/sign-up/create-user/?pg=pricing&plcmt=pricing-card&cta=pro)
+- Everything in Free plus:
+- - Unlimited access to all Grafana Cloud services; simply pay as you go above the free tier
+- $25,000/ year spend commit
+- [Contact us](https://grafana.com/contact/enterprise/?value=volume+based+pricing+inquiry&topic=volume-pricing&pg=pricing&plcmt=pricing-card&cta=enterprise)
+- - Custom retention
+- ## [Link to section: Pricing philosophy](https://grafana.com/pricing/?pg=prod-cloud&plcmt=pricing-card&cta=details\#pricing-philosophy) Pricing philosophy
+- ### [Link to section: Adaptive](https://grafana.com/pricing/?pg=prod-cloud&plcmt=pricing-card&cta=details\#adaptive) Adaptive
+- ### [Link to section: Scalable pricing](https://grafana.com/pricing/?pg=prod-cloud&plcmt=pricing-card&cta=details\#scalable-pricing) Scalable pricing
+- ### [Link to section: Composable](https://grafana.com/pricing/?pg=prod-cloud&plcmt=pricing-card&cta=details\#composable) Composable
+- ## [Link to section: Estimate your Grafana Cloud cost](https://grafana.com/pricing/?pg=prod-cloud&plcmt=pricing-card&cta=details\#estimate-your-grafana-cloud-cost) Estimate your Grafana Cloud cost
+- Use the interactive calculator to see what you'll pay at your scale. Pricing is volume-based and tiered, so your effective rate drops automatically as you grow.
+- Estimated monthly cost$195.00
+- Blended rate$6.50 / 1k series
+- Adaptive savings$65.00
+- | Included | 1 – 10,000 | — | Free | $0.00 |
+- | Tier 1 | 10,001 – 100,000 | 30,000 | $6.50 | $195.00 |
+- | Tier 2 | 100,001 – 200,000 | 0 | $5.90 | $0.00 |
+- | Tier 3 | 200,001 – 500,000 | 0 | $5.50 | $0.00 |
+- | Tier 4 | 500,001 – 1,000,000 | 0 | $5.15 | $0.00 |
+- | Tier 5 | 1,000,001 – 2,500,000 | 0 | $4.80 | $0.00 |
+- | Tier 6 | 2,500,001+ | 0 | $4.45 | $0.00 |
+- | Total monthly cost for 50,000 Active Series | 30,000 | | $195.00 |
+- Included1k-10kTier 110k-100kTier 2100k-200kTier 3200k-500kTier 4500k-1MTier 51M-2.5MTier 62.5M+$4.00$4.50$5.00$5.50$6.00$6.501k10k100k200k500k1M2.5M5MMonthly billable Active SeriesContact us for bigger discounts →before adaptive$6.50
+- ## [Link to section: Product pricing](https://grafana.com/pricing/?pg=prod-cloud&plcmt=pricing-card&cta=details\#product-pricing) Product pricing
+- All the details you need to know about pricing and plans.
+- ![grafana metrics icon](https://a-us.storyblok.com/f/1022730/32x32/70287c3054/grafana-pricing-icon-metrics.svg)
+- Fully-managed, highly-scalable metrics service in Grafana Cloud with built-in features to optimize cost.
+- No credit card required
+- [Start free](https://grafana.com/auth/sign-up/create-user/?pg=pricing&plcmt=metrics-details&cta=free)
+- Actually useful free tier with access to everything that Grafana Cloud has to offer.
+- - Limited to 10k active series per month
+- $6.50/ 1k series
+- Automatic volume discounts. Pricing at scale. [**View calculator**](https://grafana.com/pricing/?pg=pricing#calculator)
+- [Sign up](https://grafana.com/auth/sign-up/create-user/?pg=pricing&plcmt=metrics-details&cta=pro)
+- Platform fee of $19 per month includes:
+- - 10k active series per month then pay as you go
+- As low as $3/ 1k series
+
+### id-318 — Grafana Pricing | Free, Pro, Enterprise | Grafana Labs
+URL: https://grafana.com/pricing/?pg=prod-cloud&plcmt=footer-btn-2&cta=plans
+HTTP: 200 | Text chars: 35313
+- free
+- Always free
+- $0
+- [Start free](https://grafana.com/auth/sign-up/create-user/?pg=pricing&plcmt=pricing-card&cta=free)
+- - All Grafana Cloud services, with usage limits
+- $19/ month + usage
+- Ready for scaling with more retention, basic support, and usage-based pricing.
+- [Sign up](https://grafana.com/auth/sign-up/create-user/?pg=pricing&plcmt=pricing-card&cta=pro)
+- Everything in Free plus:
+- - Unlimited access to all Grafana Cloud services; simply pay as you go above the free tier
+- $25,000/ year spend commit
+- [Contact us](https://grafana.com/contact/enterprise/?value=volume+based+pricing+inquiry&topic=volume-pricing&pg=pricing&plcmt=pricing-card&cta=enterprise)
+- - Custom retention
+- ## [Link to section: Pricing philosophy](https://grafana.com/pricing/?pg=prod-cloud&plcmt=footer-btn-2&cta=plans\#pricing-philosophy) Pricing philosophy
+- ### [Link to section: Adaptive](https://grafana.com/pricing/?pg=prod-cloud&plcmt=footer-btn-2&cta=plans\#adaptive) Adaptive
+- ### [Link to section: Scalable pricing](https://grafana.com/pricing/?pg=prod-cloud&plcmt=footer-btn-2&cta=plans\#scalable-pricing) Scalable pricing
+- ### [Link to section: Composable](https://grafana.com/pricing/?pg=prod-cloud&plcmt=footer-btn-2&cta=plans\#composable) Composable
+- ## [Link to section: Estimate your Grafana Cloud cost](https://grafana.com/pricing/?pg=prod-cloud&plcmt=footer-btn-2&cta=plans\#estimate-your-grafana-cloud-cost) Estimate your Grafana Cloud cost
+- Use the interactive calculator to see what you'll pay at your scale. Pricing is volume-based and tiered, so your effective rate drops automatically as you grow.
+- Estimated monthly cost$195.00
+- Blended rate$6.50 / 1k series
+- Adaptive savings$65.00
+- | Included | 1 – 10,000 | — | Free | $0.00 |
+- | Tier 1 | 10,001 – 100,000 | 30,000 | $6.50 | $195.00 |
+- | Tier 2 | 100,001 – 200,000 | 0 | $5.90 | $0.00 |
+- | Tier 3 | 200,001 – 500,000 | 0 | $5.50 | $0.00 |
+- | Tier 4 | 500,001 – 1,000,000 | 0 | $5.15 | $0.00 |
+- | Tier 5 | 1,000,001 – 2,500,000 | 0 | $4.80 | $0.00 |
+- | Tier 6 | 2,500,001+ | 0 | $4.45 | $0.00 |
+- | Total monthly cost for 50,000 Active Series | 30,000 | | $195.00 |
+- Included1k-10kTier 110k-100kTier 2100k-200kTier 3200k-500kTier 4500k-1MTier 51M-2.5MTier 62.5M+$4.00$4.50$5.00$5.50$6.00$6.501k10k100k200k500k1M2.5M5MMonthly billable Active SeriesContact us for bigger discounts →before adaptive$6.50
+- ## [Link to section: Product pricing](https://grafana.com/pricing/?pg=prod-cloud&plcmt=footer-btn-2&cta=plans\#product-pricing) Product pricing
+- All the details you need to know about pricing and plans.
+- ![grafana metrics icon](https://a-us.storyblok.com/f/1022730/32x32/70287c3054/grafana-pricing-icon-metrics.svg)
+- Fully-managed, highly-scalable metrics service in Grafana Cloud with built-in features to optimize cost.
+- No credit card required
+- [Start free](https://grafana.com/auth/sign-up/create-user/?pg=pricing&plcmt=metrics-details&cta=free)
+- Actually useful free tier with access to everything that Grafana Cloud has to offer.
+- - Limited to 10k active series per month
+- $6.50/ 1k series
+- Automatic volume discounts. Pricing at scale. [**View calculator**](https://grafana.com/pricing/?pg=pricing#calculator)
+- [Sign up](https://grafana.com/auth/sign-up/create-user/?pg=pricing&plcmt=metrics-details&cta=pro)
+- Platform fee of $19 per month includes:
+- - 10k active series per month then pay as you go
+- As low as $3/ 1k series
+
+### id-333 — Prisma Pricing | Usage-Based Plans for Postgres and Compute
+URL: https://www.prisma.io/pricing
+HTTP: 200 | Text chars: 30719
+- | | Free$0/mo.Free forever for production apps within its limits. No credit card. | StarterMost popular$10/mo.For apps that need daily backups or outgrow Free. | Pro$49/mo.For apps with real traffic. | Business$129/mo.For teams with compliance needs. |
+- | Usage rates for paid plans | 360 GB-hours · 4 vCPU-hours · 10 GBincluded, no usage billing | The same on Starter, Pro and Business: Extra requests$1 per millionMemory$0.006 per GB-hourActive CPU$0.064 per vCPU-hourOutbound bandwidth$0.025 per GB |
+- | Extra operations | No usage billing | $8 per million | $2 per million | $1 per million |
+- | Storage included | 2 GB | 10 GB | 50 GB | 100 GB |
+- | Extra storage | No usage billing | $2.00 per GB | $1.50 per GB | $1.00 per GB |
+- | Spend limits | Fixed at $0 | Included | Included | Included |
+- | | [Start for free](https://console.prisma.io/sign-up) | [Start on Starter](https://console.prisma.io/sign-up) | [Start on Pro](https://console.prisma.io/sign-up) | [Start on Business](https://console.prisma.io/sign-up) |
+- Plans, with Prisma Compute and Prisma Postgres pricing
+- - Free
+- $0/mo.
+- Free forever for production apps within its limits. No credit card.
+- [Start for free](https://console.prisma.io/sign-up)
+- $10/mo.
+- For apps that need daily backups or outgrow Free.
+- $49/mo.
+- $129/mo.
+- Prisma ComputeUsage costs the same on every paid plan.
+- | Plan | Requests included |
+- | Free | 1M |
+- Prisma Compute requests included per plan
+- Usage rates, the same on Starter, Pro and Business
+- Extra requests$1 per million
+- Memory$0.006 per GB-hour
+- Active CPU$0.064 per vCPU-hour
+- Outbound bandwidth$0.025 per GB
+- Free: 360 GB-hours, 4 vCPU-hours and 10 GB included. No usage billing.
+- Prisma PostgresExtra usage costs less on higher plans.
+- | Plan | Operations | Storage |
+- | Free | 200kNo usage billing | 2 GBNo usage billing |
+- | Starter | 1Mthen $8 per million | 10 GBthen $2.00 per GB |
+- | Pro | 10Mthen $2 per million | 50 GBthen $1.50 per GB |
+- | Business | 50Mthen $1 per million | 100 GBthen $1.00 per GB |
+- Prisma Postgres operations and storage per plan
+- | Plan | Databases | Daily backups |
+- | Free | 50 | None (12-hour point-in-time recovery) |
+- Prisma Postgres databases and daily backups per plan
+- | Plan | Point-in-time recovery |
+- | Free | 12 hours |
+- Prisma Postgres point-in-time recovery per plan
+- PlatformSpend limits on every paid plan. Business adds HIPAA, SOC 2 and ISO 27001.
+- | Plan | Spend limits | Compliance |
+- | Free | Fixed at $0 | GDPR |
+- Spend limits and compliance per plan
+- Need more? Custom pricing is available for high-volume teams. [Contact us](https://www.prisma.io/contact)
+- [How Compute is billed](https://www.prisma.io/docs/compute/pricing)
+
+### id-354 — Pricing plans | Magnific (formerly Freepik)
+URL: https://www.magnific.com/pricing?view=business#from_element=home_team_plans
+HTTP: 200 | Text chars: 6378
+- ![](https://media.magnific.com/pricing/campaigns/klingimage4bg.webp)
+- ## Kling Image 4.0 without spending credits
+- monthlyAnnual
+- $69$55/seat/monthBilled annually
+- 1.08M credits per year (total for the team)
+- users
+- Type a custom number - from 2 to 100 users
+- ##### Credits & capacity
+- 1-year credit rollover, no monthly resets
+- Top up credits anytime
+- ##### Creative tools & integrations
+- Access to image, video, and audio models
+- API access with credit-based usage
+- SSO (SAML 2.0) & usage reporting
+- Free generations on
+- AI-powered creativity at scale: unlimited users, advanced controls, and full support.
+- Custom credits per year
+- Unlimited seats, one contract for all your teams
+- [Talk to the team](https://www.magnific.com/enterprise#contact) [Learn more](https://www.magnific.com/enterprise#from_element=pricing)
+- #### All Business features, plus:
+- One shared credit pool sized to your contract, with no seat limit
+- Credit limits per member and group
+- ##### Tools & integrations
+- Unlimited API keys, with credit limits per key
+- Custom SSO and dedicated security reviews
+- Advanced usage reporting by user, group, and project
+- Audit logs, metadata export & lineage
+- How many credits do you need per year?
+- 1M27M credits/yr for Business teams with 50 seats+120M
+- ## Compare plans, find yours
+- $55/user/monthBilled annually
+- 1,080,000/year
+- Magnific MCP, plugins & API access
+- ### Credits
+- Credits valid
+- Extra credits valid
+- Custom
+- Users
+- Usage reports
+- Customer security questionnaires & evidence
+- Up to $50K
+- Up to $3M
+- [See all pricing & credits FAQs](https://www.magnific.com/ai/docs/plans-and-pricing)
+- API access
+- Integrate Magnific's AI into your tools and workflows across teams, with credit-based usage.
+
+### id-355 — Krea Pricing | AI Creative Tools for Everyone
+URL: https://www.krea.ai/pricing
+HTTP: 200 | Text chars: 17635
+- 70% OFF &UNLIMITEDNANO BANANA 314 HOURS35 MINS06 SECS LEFT
+- # Pick your plan
+- [Monthly 25% off](https://www.krea.ai/pricing?period=monthly) [Yearly 70% off](https://www.krea.ai/pricing?period=yearly)
+- [Model Licensing](https://www.krea.ai/open-source-pricing) [Looking for API?](https://www.krea.ai/app/api/pricing)
+- ## Free
+- $0123456789/month
+- No difference compared to monthly
+- Free GenerationsKling 4.5 PreviewSeedance 2.6
+- Included in plan
+- Limited concurrency
+- Access to selected models & features
+- Limited model training
+- Unlimited relaxed generations
+- Early access to new features
+- $0123456789
+- Save $48 compared to monthly
+- $01234567890123456789
+- $01234567890123456789/month
+- Save $168 compared to monthly
+- Free GenerationsKling 4.5 Preview5 freeSeedance 2.65 free
+- Unlimited concurrency
+- $012345678901234567890123456789
+- Save $756 compared to monthly
+- Free GenerationsKling 4.5 Preview10 freeSeedance 2.610 free
+- Unlimited model training
+- 80k units /month
+- Image concurrencyUnlimited
+- Video concurrencyUnlimited
+- Custom pricing
+- Images per LoRACustom
+- Enterprise-grade security with dedicated support, access to Krea's educational services and admin features for scale
+- ## Find the best plan for you
+- Tell us what you make and how much, and we'll match you to the plan that fits.
+- Add features to match your workflow
+- Save $504 compared to monthly
+- Unlimited LoRA training (2,000 images)
+- Expanded concurrency and queueing
+- Expected monthly usage
+- Price**$01234567890123456789.01234567890123456789** Full price $24.9520% off
+- ## Compare Plans in Detail
+- ## Compare plans
+- Select plans to compare
+- 3 plans max
+- $5.25/mo
+- $21/mo
+
+### id-359 — Plans and pricing | Gamma
+URL: https://gamma.app/pricing
+HTTP: 200 | Text chars: 3793
+- [About](https://gamma.app/about) [Pricing](https://gamma.app/pricing)
+- [Login](https://gamma.app/signin) [Start for free](https://gamma.app/signup)
+- # Choose the plan that’s right for you
+- No credit card required
+- ## Free
+- $0
+- [Start for free](https://gamma.app/signup)
+- Free includes:
+- - 400 credits at signup
+- $9
+- USD / month
+- $108 billed annually
+- Everything in Free, and:
+- - 1,500 monthly credits
+- For premium AI models and more customization
+- $18
+- $216 billed annually
+- - 4,000 monthly credits
+- - Custom branding
+- - Publish up to 10 custom domains
+- For 20× more AI usage and unlocking access to the most advanced models
+- $90
+- $1,080 billed annually
+- - 20,000 monthly credits
+- - Publish up to 100 custom domains
+- - Early access to new features
+- [Learn more about paid plans](https://help.gamma.app/en/articles/8077107-about-upgrading-your-workspace-to-gamma-s-paid-plans)
+- - [Pricing](https://gamma.app/pricing)
+- - [Integrations](https://gamma.app/integrations)
+
+### id-362 — Pricing | Pitch
+URL: https://pitch.com/pricing
+HTTP: 200 | Text chars: 7934
+- PRICING
+- ## Find the plan that works for you
+- How many seats do you need?
+- FREE1-5
+- $0
+- - 500 AI credits
+- - Unlimited presentations
+- - Custom templates
+- [Get started](https://app.pitch.com/?signup=&app_cta=pricing_hero_free)
+- $13
+- month(paying yearly)
+- Everything in Free, and:
+- - 750 AI credits per month
+- - Custom fonts
+- [Choose Plus](https://app.pitch.com/?signup=&app_cta=pricing_hero_plus)
+- $19
+- [Choose Team](https://app.pitch.com/?signup=&app_cta=pricing_hero_team)
+- $25
+- - Create at scale via MCP & API
+- - Unlimited advanced links
+- - Unlimited teamspaces
+- - Unlimited shared pitch rooms
+- [Choose Business](https://app.pitch.com/?signup=&app_cta=pricing_hero_business)
+- ### For larger organizations with custom requirements
+- - Invoiced billing
+- ## Compare all features
+- FREE
+- Member limit
+- 113Unlimited
+- 2525Unlimited
+- UnlimitedUnlimitedUnlimitedUnlimited
+- Custom templates
+- Custom font support
+- –UnlimitedUnlimitedUnlimited
+- I’m a very happy customer and love the fact that Pitch continuously gets better. It’s really hard to imagine going back to Keynote or Google Slides!”
+- Other tools were too bulky and slow, with limited video capabilities. We wanted a high-performing tool that let us share decks via URLs to create a seamless experience for our clients. Pitch has been a godsend.”
+- [See customer stories](https://pitch.com/customer-stories)
+- Is Pitch free to use?
+- Yes, Pitch’s [Free plan](https://pitch.com/pricing) lets you create unlimited presentations forever.
+- You can learn more about our Plus, Team, and Business plans on [our pricing page](https://pitch.com/pricing). Each plan’s price depends on the amount of seats you need and is billed on a monthly or annual subscription.
+- We don’t offer custom design services, but you’re in good hands. Use Pitch Agent to generate a presentation in seconds, or choose from over 150 templates in [our gallery](https://pitch.com/templates) for a head start. We can also recommend great creative agencies familiar with Pi
+- Does Pitch offer a free trial?
+- Free trials are available to some customers depending on their needs. Please [contact support](mailto:support@pitch.com) if you would like more information about this option.
+- What happens if I use up my AI credits?
+- Additional credits can be purchased from your workspace settings at a cost of $0.004 per extra credit. You can see how many credits you’ve used and even set a credits budget, giving you control to ensure your team doesn’t use more than you’d like.
+
+### id-379 — Pricing — fal, Creative infrastructure for Generative Media
+URL: https://fal.ai/pricing
+HTTP: 200 | Text chars: 24483
+- Pricing
+- fal adapts to your usage, ensuring you only pay for the computing power you consume. It's cost-effective scalability at its best.
+- ## Serverless & Compute Pricing
+- ### Competitive pricing for custom deployments.
+- Deploy your own app on our competitively priced GPU fleet, as low as $2.49/hr for H100.
+- $12.99/h
+- $5.99/h
+- $9.99/h
+- $5.89/h
+- $7.99/h
+- $5.49/h
+- $6.00/h
+- $2.99/h
+- $4.50/h
+- $2.49/h
+- $4.00/h
+- $1.99/h
+- [Start Building](https://fal.ai/dashboard) [Contact Sales](https://fal.ai/contact-sales)
+- ## Model APIs Pricing
+- Video models are billed by output unit — per second or per video — depending on the model. The values shown represent output-based pricing.
+- $0.17/ second
+- $0.85 · 5 seconds · 720p
+- Per $1
+- $0.08/ second
+- $0.40 · 5 seconds · 768p
+- $0.04/ second
+- $0.20 · 5 seconds · 768p
+- $0.07/ second
+- $0.35 · 5 seconds
+- $2.02 · 12 seconds · audio
+- $0.84 · 5 seconds · audio
+- $0.13/ second
+- $1.51 · 12 seconds · audio
+- $0.63 · 5 seconds · audio
+- $0.42 · 6 seconds · 720p
+- $0.05/ second
+- $0.40 · 8 seconds · 480p
+- $0.24/ second
+- $1.22 · 5 seconds · 720p
+- $0.11/ second
+- $1.12 · 10 seconds · no audio
+- $0.84 · 5 seconds · no audio · input video
+- 5.95 seconds · no audio · input video
+- $0.90 · 8 seconds · no audio
+- $0.049/ second
