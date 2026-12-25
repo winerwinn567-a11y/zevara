@@ -39,3 +39,7 @@ Compared all newly discovered pages against the existing profile records in thei
 
 ## Safety
 No pricing values, plan terms, free/trial fields, limits, features, pricing statuses or review states were changed. Supplementary source evidence records were added for 16 profiles only. A different URL is not automatically a better pricing source; some are support, trial, legal, product, homepage, or marketplace pages. Keep current pricing values unchanged until each source is assessed claim-by-claim.
+
+
+## Subsequent updates
+The cross-check itself did not modify pricing fields. Later claim-level reconciliation added supported plan, trial and limit values for selected profiles; see `D1-6-field-level-reconciliation-selected-claims-2026-12-26.md`. The 27 materially different URLs still require broader independent review.
