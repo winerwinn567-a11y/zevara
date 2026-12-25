@@ -1,14 +1,16 @@
 # D1.6 official source-to-profile reconciliation — missing-URL cohort (2026-12-26)
 
-Compared the 93 pages discovered by the 94-profile search batch against the existing profile records in their original JSON batch files.
+Compared all newly discovered pages against the existing profile records in their original JSON batch files.
 
-- Profiles compared: 77/93.
-- Discovered URLs already present in profile pricing URL or evidence: 46.
-- URLs differing only by case, trailing slash or query normalization: 6.
-- URLs materially different from current profile pricing URL: 25.
-- Among materially different URLs, paths that look like help/docs/blog/legal/signup/homepage rather than a dedicated pricing page: 13 (manual claim review required).
+- Profiles compared: 93/93.
+- Discovered URLs already present in the profile pricing URL or evidence: 59.
+- URLs differing only by case, trailing slash or query normalization: 7.
+- Materially different URLs from current profile pricing URLs: 27.
+- Materially different URLs that appear to be help/docs/blog/legal/signup/homepage/product pages rather than a dedicated pricing page: 13; these need claim-level review before being added as pricing evidence.
 
 ## Material URL differences
+- ID 193 Atera: discovered https://www.atera.com/msp-pricing/; existing https://www.atera.com/it-department-pricing/; evidence refs 2; pricing status requires_confirmation
+- ID 194 Microsoft Teams: discovered https://www.microsoft.com/en-us/microsoft-teams/teams-trials; existing https://www.microsoft.com/en-us/microsoft-teams/small-medium-business; evidence refs 1; pricing status requires_confirmation
 - ID 210 Clari: discovered https://prod.clari.com/products/forecast/; existing https://aws.amazon.com/marketplace/pp/prodview-vdg3htlrsg24y; evidence refs 1; pricing status requires_confirmation
 - ID 218 Iterable: discovered https://iterable.com/; existing https://iterable.com/request-a-demo/; evidence refs 1; pricing status requires_confirmation
 - ID 228 RudderStack: discovered https://www.rudderstack.com/docs/dashboard-guides/billings-plans/; existing https://www.rudderstack.com/pricing/; evidence refs 1; pricing status requires_confirmation
@@ -36,4 +38,4 @@ Compared the 93 pages discovered by the 94-profile search batch against the exis
 - ID 639 Orca Security: discovered https://orca.security/resources/blog/orca-security-free-trial-aws-marketplace/; existing none; evidence refs 1; pricing status custom_quote
 
 ## Safety
-No profile fields were changed by this comparison. A different URL is not automatically a better pricing source; some are support, trial, legal, product, homepage, or marketplace pages. Keep current pricing values unchanged until the source is assessed claim-by-claim.
+No profile fields were changed by this comparison. A different URL is not automatically a better pricing source; some are support, trial, legal, product, homepage, or marketplace pages. Keep current pricing values unchanged until each source is assessed claim-by-claim.
