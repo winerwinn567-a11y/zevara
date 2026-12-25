@@ -5836,3 +5836,337 @@ Chars: 8344
 - Fireworks also offers dedicated deployments for workloads that need reserved capacity, sustained high throughput, or greater control over serving configuration. See the [Specialized Model Inference guide](https://docs.fireworks.ai/serverles
 - Paper Instruments’ five-person team built [Ultramarine 1 Flash](https://fireworks.ai/customers/paper-instruments-trains-a-frontier-level-model-for-knowledge-work-at-98-percent-lower-cost) for professional analysis, writing, and presentation
 - Other developers can use Ultramarine through a Fireworks account and API key. Fireworks handles the serving infrastructure, so Paper Instruments can keep its model available to customers while its team develops the next version.
+
+
+### id-374 — Pricing – Replicate
+URL: https://replicate.com/pricing
+Chars: 10395
+- # Pricing
+- #### [Public models](https://replicate.com/pricing\#public-models)
+- Most models are billed by the time they take to run. The [price-per-second](https://replicate.com/pricing#hardware) varies according to the hardware in use. When running or training one of these public models, you only pay for the time it t
+- [![black-forest-labs/flux-1.1-pro](https://tjzk.replicate.delivery/models_models_featured_image/bd872eff-363a-4e10-8cc1-84057afa9f57/flux-1.1-cover.webp)\
+- $0.04/ output image](https://replicate.com/black-forest-labs/flux-1.1-pro) [![black-forest-labs/flux-dev](https://tjzk.replicate.delivery/models_models_featured_image/cb4203e5-9ece-42e7-b326-98ff3fa35c3a/Replicate_Prediction_15.webp)\
+- $0.025/ output image](https://replicate.com/black-forest-labs/flux-dev) [![black-forest-labs/flux-schnell](https://tjzk.replicate.delivery/models_models_featured_image/67c990ba-bb67-4355-822f-2bd8c42b2f0d/flux-schnell.webp)\
+- $3.00/ thousand output images](https://replicate.com/black-forest-labs/flux-schnell) [![deepseek-ai/deepseek-r1](https://tjzk.replicate.delivery/models_models_featured_image/302182ab-af74-4963-97f2-6121a80c61d7/deepseek-r1-cover.webp)\
+- $0.01/ thousand output tokens\
+- $3.75/ million input tokens](https://replicate.com/deepseek-ai/deepseek-r1) [![ideogram-ai/ideogram-v3-quality](https://tjzk.replicate.delivery/models_models_featured_image/f285d3d6-40bb-4f15-aa82-c163e33c6000/tmpx4azqibw.webp)\
+- $0.09/ output image](https://replicate.com/ideogram-ai/ideogram-v3-quality) [![recraft-ai/recraft-v3](https://tjzk.replicate.delivery/models_models_featured_image/a2b66c42-4633-443d-997f-cc987bca07c7/V3.webp)\
+- $0.04/ output image](https://replicate.com/recraft-ai/recraft-v3) [![wavespeedai/wan-2.1-i2v-480p](https://tjzk.replicate.delivery/models_models_featured_image/75f0346d-ec4c-4078-bb40-6705578c0d21/replicate-prediction-br080xq9.webp)\
+- $0.09/ second of output video](https://replicate.com/wavespeedai/wan-2.1-i2v-480p) [![wavespeedai/wan-2.1-i2v-720p](https://tjzk.replicate.delivery/models_models_featured_image/cd768779-a7bf-41cd-ac59-6ab1531c1697/replicate-prediction-ce1zy
+- $0.25/ second of output video](https://replicate.com/wavespeedai/wan-2.1-i2v-720p)
+- #### [Private models](https://replicate.com/pricing\#private-models)
+- You aren't limited to the public models on Replicate: you can deploy your own custom models using [Cog](https://github.com/replicate/cog), our open-source tool for packaging machine learning models.
+- Unlike public models, most private models (with the exception of [fast booting fine-tunes](https://replicate.com/docs/topics/billing#fast-booting-fine-tunes)) run on dedicated hardware so you don't have to share a queue with anyone else. Th
+
+### id-375 — Pricing - Hugging Face
+URL: https://huggingface.co/pricing
+Chars: 9667
+- $9/month
+- $20/month per user
+- [Get Team (via credit card)](https://huggingface.co/enterprise)
+- Custom onboarding and enterprise features
+- $500/month per user
+- Storage
+- ## Transparent, volume-based pricing
+- Store your AI models, datasets, Spaces, and Buckets with simple per-TB pricing. Egress and CDN included
+- $23
+- $15
+- $8–12
+- Need more than 500TB? [Contact sales](https://huggingface.co/contact/sales) for custom pricing.
+- $12/TB/mo
+- $18/TB/mo
+- $10/TB/mo
+- $16/TB/mo
+
+### id-376 — https://modal.com/pricing
+URL: https://modal.com/pricing
+Chars: 0
+- No pricing-related lines extracted; manual inspection required.
+
+### id-377 — The platform for inference, training, and execution | Baseten
+URL: https://www.baseten.co/pricing/
+Chars: 4465
+- # Pricing that scales with you.From your first token to your trillionth.
+- Pay for what you use, or work with us to secure capacity and pricing for production workloads.
+- No contracts or capacity planning. Use Model APIs, Dedicated Inference, Training, and Sandboxes with transparent usage-based pricing.
+- - Usage-based pricing
+- [View pricing](https://www.baseten.co/pricing/#pricing-table)
+- Running at scale? Work with us on capacity, custom pricing, regions, and support for your workloads.
+- - Capacity planning and custom terms
+- ![](https://www.datocms-assets.com/104802/1792551642-modelapis-vector.svg)Model APIs
+- ### Token pricing ($ per 1M tokens)
+- $0.10
+- $0.035
+- $0.01
+- $0.40
+- $0.04
+- $1.20
+- $1.25
+
+### id-378 — GPU Cloud Pricing | Per-Second H100, A100, RTX | Runpod
+URL: https://www.runpod.io/pricing
+Chars: 4914
+- GPU Pricing
+- # GPU Cloud Pricing
+- Runpod pricing depends on the GPU workload you run: Pods for dedicated GPU instances, Serverless for API inference, and Clusters for multi-node jobs.
+- For reserved capacity and contract pricing,
+- [Talk to Sales](https://www.runpod.io/pricing#)
+- Thousands of GPUs across 30+ regions. Simple pricing plans for teams of all sizes, designed to scale with you.
+- Launch multi-GPU clusters in minutes with no commitments. Scale up to 64 GPUs, attach shared storage, and pay only for what you use.
+- ## Storage
+- Flexible and persistent storage options starting at $0.09/GB/mo with standard and high-performance tiers.
+- [Get started](https://console.runpod.io/user/storage)
+- ## Model APIs
+- Instant access to pre-deployed AI models via API. No infrastructure setup required.
+- Speak with our team about Serverless reservations and contract pricing.
+- ## How Runpod pricing works
+- Runpod pricing is based on the type of GPU workload you run. [Pods](https://www.runpod.io/product/cloud-gpus) are dedicated GPU instances for development and long-running jobs, [Serverless](https://www.runpod.io/product/serverless) bills in
+- Storage and deployment choices affect total cost, so teams should choose the model that matches workload duration, traffic pattern, and control needs.
+
+### id-380 — Deepgram pricing | Scalable speech-to-text, text-to-speech & Voice Agent APIs | Deepgram
+URL: https://deepgram.com/pricing
+Chars: 9647
+- Pricing
+- # Free to start. Priced to scale.
+- Speech-to-text, text-to-speech, voice agents, and audio intelligence. Start free, pay for usage, and unlock better rates as you scale.
+- No minimums, no expiration, and no credit card required.
+- Free $200 creditthen pay-as-you-go
+- [Sign up free](https://console.deepgram.com/signup)
+- Pre-paid credits for the year, redeemed against actual usage.
+- $4,000+/ year
+- Custom pricing
+- Usage-based rates across every product, billed per second of audio, per 1,000 characters, or per minute of connection time. No minimums.
+- Promo pricing
+- Power your applications with world-class speech recognition APIs. Nova models support 60+ languages, with capabilities including speaker diarization, Smart Formatting, and Keyterm Prompting. Nova multilingual models support multiple languag
+- | API | Pay as you go | Growth | Enterprise |
+- | Flux STT English | $0.0065 ~~was $0.0077~~/ min | $0.0057 ~~was $0.0065~~/ min | - |
+- | Flux STT Multilingual | $0.0078/ min | $0.0068/ min | - |
+- | Nova-3 Monolingual | $0.0048 ~~was $0.0077~~/ min | $0.0042 ~~was $0.0065~~/ min | - |
+
+### id-381 — AssemblyAI | Pricing | Production-grade AI Models
+URL: https://www.assemblyai.com/pricing
+Chars: 34687
+- # Pricing built for innovation
+- [Try our API for free](https://www.assemblyai.com/dashboard/signup) [Contact sales](https://www.assemblyai.com/contact/sales)
+- Start free, pay-as-you-go after that – no commitments required.
+- ### Pre-recorded Speech-to-Text API
+- | AssemblyAI-STT-3.7 New <br>The most accurate model for recorded audio, across 32 languages with automatic language detection and native code switching, plus a new speaker diarization model that holds up on short clips. | **$0.21**/hr | Ge
+- | Universal-2<br>Our highly accurate speech-to-text model trained on over 12.5 million hours of audio data. Supports 99 languages. Exceptional accuracy at a lower price. | **$0.15**/hr |
+- The most accurate model for recorded audio, across 32 languages with automatic language detection and native code switching, plus a new speaker diarization model that holds up on short clips.
+- $0.21 /hr
+- Our highly accurate speech-to-text model trained on over 12.5 million hours of audio data. Supports 99 languages. Exceptional accuracy at a lower price.
+- $0.15 /hr
+- Get custom rate limits, enhanced concurrency, and enterprise-grade flexibility tailored to your AI workloads.
+- | Add-on features | AssemblyAI-STT-3.7 | Universal-2 |
+- | Keyterms Prompting<br>Provide up to 1000 words or phrases (maximum 6 words per phrase) to improve transcription accuracy. | **$0.05**/hr | Included |
+- | Prompting<br>Describe your audio in plain language to improve transcription accuracy — cover the domain, scenario, or full conversation details. | **$0.05**/hr | Not supported |
+- | Speaker Diarization<br>Detect multiple speakers in audio files and segment the transcript into utterances, showing what each speaker said. | **$0.02**/hr | **$0.02**/hr |
+- | Medical Mode New <br>Optimize transcription for medical terminology and healthcare conversations with significantly improved accuracy. | **$0.15**/hr | **$0.15**/hr |
+
+### id-382 — Pricing: free plan, TTS, STT, and voice agents | Cartesia
+URL: https://www.cartesia.ai/pricing
+Chars: 8665
+- # Pricing for every stage.
+- Start free, scale as you ship. Pay for the credits and agent minutes you use.
+- Free
+- $0
+- /mo
+- [Start free](https://play.cartesia.ai/sign-up)
+- 20K credits / month
+- $1 prepaid agents / month
+- $5
+- 100K credits / month
+- $5 prepaid agents / month
+- Everything in Free, plus
+- $49
+- 1.25M credits / month
+- $49 prepaid agents / month
+- $299
+
+### id-383 — Speechmatics pricing: Speech to Text from $0.16/hr (with model-training opt-in)
+URL: https://www.speechmatics.com/pricing
+Chars: 32983
+- # Speech to text API Pricing
+- [Start free • $100 in credits](https://portal.speechmatics.com/signup) [Contact sales](https://www.speechmatics.com/speak-to-sales)
+- ![](https://www.speechmatics.com/static/assets/pricing-experiment/microphone.svg)
+- **$0.16**/ hr
+- Feature-rich
+- **$0.50**/ hr
+- ![](https://www.speechmatics.com/static/assets/pricing-experiment/medical.svg)
+- **$0.20**/ hr
+- For transcription of clinical language: drug names, dosages, abbreviations and procedure terms, with the full multilingual feature set behind it.
+- ![](https://www.speechmatics.com/static/assets/pricing-experiment/voice-agents.svg)
+- ### More models![](https://www.speechmatics.com/static/assets/pricing-experiment/chevron-down.svg)
+- **$0.30**/ hr
+- Cost-efficient and feature-rich: the same features as Enhanced at a lower rate, with lower accuracy.
+- **$0.27**/ hr
+- **$0.54**/ hr
+- **$0.31**/ hr
+
+### id-384 — LangSmith Plans and Pricing
+URL: https://www.langchain.com/pricing
+Chars: 37821
+- Pricing
+- # Plans for teams of any size
+- For solo users getting started.
+- $0 / seat per month
+- [Start for free](https://smith.langchain.com/)
+- Free for new users until 12/31
+- $39 / seat per month
+- - Add unlimited seats
+- Custom pricing
+- - Custom seats and workspaces
+- We offer discounted rates and credits for VC-backed startups. Get up to $10,000 in credits.
+- LangSmith Usage Calculator
+- ## Estimate your monthly usage
+- LangChain Standard Units. **$1.00 / LSU**
+- Traces per month5,000
+- Seats
+
+### id-386 — LlamaParse Pricing: Compare Plans & Credits | LlamaIndex
+URL: https://www.llamaindex.ai/pricing
+Chars: 7239
+- Startfreewith10,000creditsamonth.Payperpageforparsingandextraction.
+- $0/month
+- [Get started](https://cloud.llamaindex.ai/?src_page=%2Fpricing&src_cta=pricing-payg)
+- - 10,000freecreditseverymonth
+- - Then$1.25per1,000purchasedorauto-reloadedcredits
+- - 100users
+- Jointhousandsofusers
+- $500/month
+- [Join the pros](https://cloud.llamaindex.ai/?src_page=%2Fpricing&src_cta=pricing-pro)
+- - Limited-timebonus:800Kincludedcredits,one-time\*
+- - 500,000creditseverymonth;$1per1,000purchasedorauto-reloadedcredits
+- \*Businessemaildomainsonly.Unusedbonuscreditsexpireimmediatelyifyoudowngrade.
+- - Volumediscountoncredits
+- Are you a startup? Get free credits, dedicated support, community spotlights and more.
+- Credits
+- Every page you parse costs credits, from 1 to 25 depending on the tier. Enter your monthly volume to see an estimate.
+
+### id-387 — Dify Pricing - There’s Always a Plan for You
+URL: https://dify.ai/pricing
+Chars: 6343
+- Pricing
+- # There's Always a Plan for You
+- Bill Annually Save 17%
+- $590per workspace / year
+- [Start Building](https://cloud.dify.ai/?pricing=open)
+- - No monthly app run limit
+- - 5,000 AI credits / month (basic and selected advanced models)Use your monthly AI credits to run supported basic models and selected advanced models. Credit usage varies by model. You can also use your own API key at your provider’s rates,
+- - App log retention and archivingConversation logs are retained while your paid subscription is active. Older workflow run logs are archived monthly. Workspace owners and admins can download archives under Settings → Archived logs. Only wor
+- - 5 GB knowledge base vector storageHigh Quality indexing stores vectors so your knowledge base can find content by meaning. This quota measures the space those vectors use, not the size of the files you upload.
+- - 20,000 trigger events / monthEvents that automatically start workflows through schedule, webhook, or plugin triggers. Includes 20,000 trigger events per month.
+- - LLM API key load balancingBalance model requests across multiple provider API keys to reduce the impact of per-key LLM API rate limits.
+- $1590per workspace / year
+- [Get Started](https://cloud.dify.ai/?pricing=open)
+- - 10,000 AI credits / month (basic and selected advanced models)Use your monthly AI credits to run supported basic models and selected advanced models. Credit usage varies by model. You can also use your own API key at your provider’s rates
+- - 20 GB knowledge base vector storageHigh Quality indexing stores vectors so your knowledge base can find content by meaning. This quota measures the space those vectors use, not the size of the files you upload.
+- - Unlimited trigger eventsNo trigger event limit. Events that automatically start workflows through schedule, webhook, or plugin triggers.
+
+### id-389 — Pricing - Relevance AI Documentation
+URL: https://relevanceai.net/docs/get-started/pricing
+Chars: 12266
+- # Pricing
+- Plan tiers, Actions, Vendor Credits, and feature comparison for Relevance AI
+- From **$19** / month
+- From **$234** / month
+- The Free plan is retired for new signups and existing accounts. If your Organization was on Free, upgrade to Pro or Team to keep using it.
+- ## [Plan details](https://relevanceai.net/docs/get-started/pricing\#plan-details)
+- Pro — $19 / month annual, $29 / month monthly
+- For GTM operators and engineers looking to start building agents and delegating them work. Annual billing saves 33% over the monthly rate.
+- - $240 Vendor Credits / year (or $20 / month)
+- - Bring Your Own API Keys (BYOK)
+- - Unlimited Agents & Tools
+- - Unlimited Workforces
+- - 2 Build Users · 1 Project
+- Team — $234 / month annual, $349 / month monthly
+- For teams building agents to handle large workloads or for many users. Annual billing saves 33% over the monthly rate.
+- - $840 Vendor Credits / year (or $70 / month)
+
+### id-390 — Pricing | Gumloop
+URL: https://www.gumloop.com/pricing
+Chars: 2132
+- # Pricing that scales with you
+- | | EnterpriseCustom Pricing<br>[Book a demo](https://www.gumloop.com/contact) |
+- | | Unlimited |
+- ### \#\#\#\# Can I bring my own API key(s)?
+
+### id-391 — Pricing - Lindy
+URL: https://www.lindy.ai/pricing
+Chars: 10206
+- Start with $50 in free credits.
+- ![](https://www.lindy.ai/_sherpa/assets/static/lindy/pricing-face.svg)
+- ### Free
+- $0
+- **$50 in credits** for free
+- [Try for free](https://chat.lindy.ai/signup)
+- - ![](https://www.lindy.ai/_sherpa/assets/static/lindy/pricing-check.svg)Everything you need to get started
+- - ![](https://www.lindy.ai/_sherpa/assets/static/lindy/pricing-check.svg)Setup in 2 minutes
+- - ![](https://www.lindy.ai/_sherpa/assets/static/lindy/pricing-check.svg)Free credits last 7 days
+- ![](https://www.lindy.ai/_sherpa/assets/static/lindy/pricing-face-glasses.svg)
+- Buy the credits you need.
+- $49.99/mo
+- - 5,000 credits$49.99
+- - 6,000 credits$59.99
+- - 7,000 credits$69.99
+- - 8,000 credits$79.99
+
+### id-392 — Pricing | OpenAI API
+URL: https://developers.openai.com/api/docs/pricing
+Chars: 12944
+- # Pricing
+- | gpt-6.3-astra | Short $8.00 Long $16.00 | Short $40.00 Long $60.00 | Short $0.40 Long $0.80 | Short $10.00 Long $20.00 | Short $20.00 Long $40.00 |
+- | gpt-6.2-sol | Short $2.00 Long $4.00 | Short $10.00 Long $15.00 | Short $0.10 Long $0.20 | Short $2.50 Long $5.00 | Short $5.00 Long $10.00 |
+- | gpt-6.1-terra | Short $1.00 Long $2.00 | Short $5.00 Long $7.50 | Short $0.05 Long $0.10 | Short $1.25 Long $2.50 | Short $2.50 Long $5.00 |
+- | gpt-6-luna | Short $0.10 Long $0.20 | Short $0.50 Long $0.75 | Short $0.01 Long $0.02 | Short $0.125 Long $0.25 | Short $0.25 Long $0.50 |
+- For GPT‑6.3 Astra, GPT‑6.2 Astra, GPT‑6.2 Sol, GPT‑6.1 Terra, and GPT‑6 Luna, model token rates for [eligible background requests](https://developers.openai.com/api/docs/guides/background#use-discounted-completion-windows) are 30% below Sta
+- | gpt-6.3-astra | Short $16.00 Long $32.00 | Short $80.00 Long $120.00 | Short $0.80 Long $1.60 | Short $20.00 Long $40.00 | Short $40.00 Long $80.00 |
+- | gpt-6.2-sol | Short $4.00 Long $8.00 | Short $20.00 Long $30.00 | Short $0.20 Long $0.40 | Short $5.00 Long $10.00 | Short $10.00 Long $20.00 |
+- | gpt-6.1-terra | Short $2.00 Long $4.00 | Short $10.00 Long $15.00 | Short $0.10 Long $0.20 | Short $2.50 Long $5.00 | Short $5.00 Long $10.00 |
+- | gpt-6-luna | Short $0.20 Long $0.40 | Short $1.00 Long $1.50 | Short $0.02 Long $0.04 | Short $0.25 Long $0.50 | Short $0.50 Long $1.00 |
+- | gpt-6.2-astra | Short $24.00 Long $48.00 | Short $120.00 Long $180.00 | Short $1.20 Long $2.40 | Short $30.00 Long $60.00 | Short $60.00 Long $120.00 |
+- | gpt-6.2-sol | Short $6.00 Long $12.00 | Short $30.00 Long $45.00 | Short $0.30 Long $0.60 | Short $7.50 Long $15.00 | Short $15.00 Long $30.00 |
+- Promotional Ultrafast pricing for GPT-6.2 Astra and Sol ends February 28, 2027 (Pacific time). Starting March 1, Ultrafast costs 6× the Standard rate for these models.
+- For GPT‑6.3 Astra, GPT‑6.2 Astra, and GPT‑6.2 Sol, these rates apply only to the Batch API. These models don’t support Flex processing.
+- | gpt-6.3-astra | Short $4.00 Long $8.00 | Short $20.00 Long $30.00 | Short $0.20 Long $0.40 | Short $5.00 Long $10.00 | Short $10.00 Long $20.00 |
+- | gpt-6.2-sol | Short $1.00 Long $2.00 | Short $5.00 Long $7.50 | Short $0.05 Long $0.10 | Short $1.25 Long $2.50 | Short $2.50 Long $5.00 |
+
+### id-395 — Harga Azure DevOps | Microsoft Azure
+URL: https://azure.microsoft.com/id-id/pricing/details/devops/azure-devops-services/
+Chars: 16257
+- [Layanan Azure DevOps](https://azure.microsoft.com/id-id/pricing/details/devops/azure-devops-services/)
+- [Azure DevOps Server](https://azure.microsoft.com/id-id/pricing/details/devops/server/)
+- Harga hanya perkiraan dan tidak dimaksudkan sebagai penawaran harga aktual. Harga sebenarnya dapat bervariasi tergantung jenis perjanjian yang dibuat dengan Microsoft, tanggal pembelian, dan nilai tukar mata uang. Harga dihitung berdasarkan
+- Penting— Harga dalam R$ hanyalah referensi. Ini adalah transaksi internasional dan harga akhir tunduk pada nilai tukar dan termasuk pajak IOF dan eNF tidak akan diterbitkan.
+- [Mulai dengan Azure](https://azure.microsoft.com/id-id/pricing/purchase-options/azure-account/?icid=devops)
+- ![](https://azure.microsoft.com/cdn-classic/cvt-cb9930a4b3e21a1f73d88f25d204a39d4837ba26d076ead7ad4e15cc54568fea/images/page/pricing/details/devops/github-copilot-icon.svg)
+- Peninjauan kode GitHub Copilot ditagih melalui Kredit AI GitHub untuk Azure DevOps ($0,01/kredit)
+- ![](https://azure.microsoft.com/cdn-classic/cvt-cb9930a4b3e21a1f73d88f25d204a39d4837ba26d076ead7ad4e15cc54568fea/images/page/pricing/details/devops/pipelines.svg)
+- - $40 per pekerjaan CI/CD paralel tambahan yang di-hosting Microsoft dan $15 per pekerjaan CI/CD paralel tambahan yang di-hosting sendiri dengan menit tak terbatas
+- -Mac OS Standar – $0,062/mnt
+- -Mac OS XL – $0,102/mnt
+- -Linux 8-core - $0,022/mnt
+- -Linux 16-core - $0,042/mnt
+- -Windows 8-core - $0,042/mnt
+- -Windows 16-core - $0,082/mnt
+- $40 per tugas paralel tambahan dengan menit tak terbatas
+
+### id-396 — Pricing — Shortcut
+URL: https://www.shortcut.com/pricing/
+Chars: 8389
+- # Try for free, upgrade for **growth**
+- From small teams to enterprise scale, we've got a plan for you.
+- Free 14 day full access. No credit card required.
+- Free Plan
+- $ 0
+- [Sign up for FREE](https://www.shortcut.com/signup/)
+- - Plan work with Kanban views
+- - Plan sprints using Iterations
+- - GitHub, Slack & Figma integrations
+- Team Plan
+- $ 8.50
+- [Start 14-day free trial](https://www.shortcut.com/signup/)
+- - Everything in Free +
+- - Set Work In Progress limits
+- - Access all integrations
+- Business Plan
