@@ -7119,3 +7119,322 @@ Chars: 3641
 - Yes, Jobvite integration capabilities play nice with your HRIS, payroll, background checks, assessments, and pretty much everything else in your HR tech stack. Data flows smoothly between systems, accuracy stays intact, and your team isn't 
 - Users consistently praise Jobvite for improving recruitment efficiency and reducing time spent on administrative tasks. They appreciate that Jobvite ATS adapts to existing processes while delivering substantial ROI returns and improving emp
 - Your hiring isn’t one-size-fits-all. Your pricing shouldn’t be either. Tell us what you’re solving for, and we’ll build a plan that fits.
+
+
+### id-457 — Patriot Software Pricing | Accounting & Payroll Price Chart
+URL: https://www.patriotsoftware.com/pricing/
+Chars: 25051
+- # Patriot Software Pricing
+- ## 30 days free + 50% off for 3 months
+- 30 days free + 50% off for 3 months
+- $20$10 /mo
+- - Unlimited customers & invoices
+- - Unlimited vendors, contractors, & payments
+- - Accept credit card payments
+- $30$15 /mo
+- - Users-based permissions
+- [Bookkeeping Service](https://www.patriotsoftware.com/accounting/bookkeeping-service/) Starting at $100/month, plus a one-time onboarding fee(discounts above do not apply).
+- [Compare Accounting Products](https://www.patriotsoftware.com/pricing/#compare-accounting)
+- $17$8.50 /mo
+- plus $4 $2 per worker paid
+- - Free direct deposit
+- - Free employee portal
+- - Unlimited payrolls
+
+### id-458 — Pricing
+URL: https://zipbooks.com/pricing/
+Chars: 4156
+- # Pricing
+- From accepting your first transaction to operating a high-revenue operation, we have a plan that covers you (yes, it starts at free)!
+- **Free**
+- - Send unlimited invoices
+- - Manage unlimited vendors & customers
+- [Sign up now](https://app.zipbooks.com/register?plan=starter)
+- [Start free trial](https://app.zipbooks.com/register?plan=smarter)
+- - Invite unlimited users
+- [Start free trial](https://app.zipbooks.com/register?plan=sophisticated)
+- - Edit transactions in bulk
+- [ZipBooks on Chrome Web Store](https://chrome.google.com/webstore/detail/free-accounting-software/dcbcpddhnnaigbleipcoaiglbfchagmb)
+- [1](https://zipbooks.com/pricing)
+- [2](https://zipbooks.com/pricing)
+- [3](https://zipbooks.com/pricing)
+- [4](https://zipbooks.com/pricing)
+- [5](https://zipbooks.com/pricing)
+
+### id-459 — Bench Pricing — Bookkeeping & Tax Plans
+URL: https://www.bench.co/pricing
+Chars: 6538
+- # Simple, transparent pricing.
+- Pick the service you need to see its pricing.
+- [Bench Bookkeeping](https://www.bench.co/pricing#w-tabs-0-data-w-pane-0) [QBO Bookkeeping](https://www.bench.co/pricing#w-tabs-0-data-w-pane-1) [Catch-up bookkeeping](https://www.bench.co/pricing#w-tabs-0-data-w-pane-2) [Taxes](https://www.
+- $399/mo
+- ✓Unlimited access to your bookkeeper by phone, message, and video call
+- $649/mo
+- ✓Up to four tax advisory calls annually
+- \*For businesses doing $250K a year or less in revenue.
+- $199/mo
+- $4,788$3,830/yr
+- 20% off a 12-month plan
+- $7,788$6,230/yr
+- $2,388$1,910/yr
+- ✓Up to 500 transactions a month
+- ✓Monthly 1:1 financial review
+- $699/mo
+
+### id-460 — Pilot Pricing: Transparent Bookkeeping, Tax, and CFO plans for businesses
+URL: https://pilot.com/pricing
+Chars: 13690
+- Sign up by December 31 and get free onboarding plus a 2026 bookkeeping cleanup.
+- # Simple, transparent pricing plans for Bookkeeping, Tax, CFO, and Operations services
+- [View Professional Services Pricing\
+- ![right purple arrow](https://cdn.prod.website-files.com/60a5136f2c6c8e4fb3a130d9/64d55d1b28dbd592956b5943_arrow-link-right-purple.svg)](https://pilot.com/archive/pricing-proserv)
+- [Bookkeeping](https://pilot.com/pricing#w-tabs-2-data-w-pane-0) [Tax](https://pilot.com/pricing#w-tabs-2-data-w-pane-1) [CFO](https://pilot.com/pricing#w-tabs-2-data-w-pane-2) [Operations](https://pilot.com/pricing#w-tabs-2-data-w-pane-3)
+- Monthly
+- Annually
+- $99/month
+- Up to $100,000in monthly expenses
+- Best for: Small businesses that just want clean books. AI categorizes transactions, reconciles accounts, and closes books monthly.
+- Cash-basis bookkeeping using data from your bank and credit cards
+- Instant AI answers about past transactions and current cash flow, plus run scenarios to plan ahead
+- $299$299/month
+- billed annually
+- $9,000in monthly expenses
+- Cash or accrual-basis bookkeeping that pulls from your bank, credit cards, payroll, AP, inventory, and payment platforms
+
+### id-461 — Puzzle Pricing - Accounting Software & Services for Startups
+URL: https://puzzle.io/pricing
+Chars: 15717
+- [Get up to **$360** when you sign up for Full Service or Catch-Up. →\
+- Get up to **$360** with Full Service or Catch-Up.](https://puzzle.cal.com/puzzle-team/onboarding-services-december-promo)
+- [Book a demo](https://puzzle.cal.com/puzzle-team/puzzle-introduction) [Try for free](https://app.puzzle.io/signup)
+- [Do it yourself](https://puzzle.io/pricing#w-tabs-0-data-w-pane-0) [We do it for you](https://puzzle.io/pricing#w-tabs-0-data-w-pane-1) [Add-ons](https://puzzle.io/pricing#w-tabs-0-data-w-pane-2)
+- Monthly
+- Yearly · (12 months for the price of 10)
+- $30
+- /mo
+- [Try for free](https://app.puzzle.io/signup)
+- **25** lifetime AI credits
+- Seats
+- 85–90% of transactions auto-categorized
+- Connect Claude, ChatGPT & more via MCP
+- Unlimited connections
+- $72
+- Multi-entity (via Integration)
+
+### id-462 — Fivetran Pricing: Calculating MAR, Plans & Cost Examples 2026
+URL: https://www.fivetran.com/pricing
+Chars: 21948
+- Fivetran pricing
+- Get started now on our Free Plan. Upgrade to unlock unlimited usage, access premium features, and [save up to 22%](https://fivetran.com/docs/usage-based-pricing/billing-and-plans#discountswithannualcontracts) with an annual contract.
+- Launch pricing estimator](https://fivetran.com/pricing-estimator)
+- ## Free
+- Access Standard Plan features, free up to the following:
+- - 500,000 [monthly active rows (MAR)](https://fivetran.com/docs/getting-started/consumption-based-pricing) for connections
+- - 3,500 [monthly active rows (MAR)](https://fivetran.com/docs/getting-started/consumption-based-pricing) for activations
+- - 5,000 [monthly model runs (MMR)](https://fivetran.com/docs/getting-started/glossary#monthlymodelruns) for transformations
+- - Unlimited users
+- - Integration for dbt CoreTM
+- - Access to Fivetran REST API
+- All Standard features, plus:
+- - Fivetran Activations' Audience Hub
+- - VPN tunnels (annual contract only)
+- All Enterprise features, plus:
+- [Compare all plan features](https://www.fivetran.com/pricing/features)
+
+### id-463 — Airbyte Pricing | Open-Source Data Integration & AI Context
+URL: https://airbyte.com/pricing
+Chars: 11288
+- # Airbyte Pricing
+- Start free for 14 days with 400 credits, about 100 GB of syncs. No credit card.
+- $20
+- 5 credits included, about 1 GB of syncs.
+- [Start 14-day trial](https://cloud.airbyte.com/signup?plan=standard)
+- No credit card required
+- $189
+- [Start 14-day trial](https://cloud.airbyte.com/signup?plan=plus&credits=40)
+- Best for production volume and a flat annual price.
+- [Get a capacity quote](https://airbyte.com/company/talk-to-sales?plan=pro)
+- Capacity pricing that stays flat when volume spikes
+- Your VPC, on-prem, or multi-region.
+- [Get a deployment quote](https://airbyte.com/company/talk-to-sales?plan=enterprise-flex)
+- On-prem, multi-cloud, and multi-region
+- [Compare all features](https://airbyte.com/pricing#plans)
+- Airbyte Core is free to self-host. The plans above include hosting, upgrades, and support.
+
+### id-465 — Pricing | Maia
+URL: https://www.maia.ai/pricing
+Chars: 8650
+- # Flexible and transparent pricing that matches your usage.
+- No matter your plan, you only pay for the work that gets done through our consumption-based credit system—designed to scale effortlessly with your pipeline execution, team size, and project complexity.
+- Your agentic data team. Clear the data backlog with AI teammates that deliver production-ready pipelines. Your engineers review every plan and approve every change.
+- ![Abstract yellow and orange background with curved lines and hexagonal shapes.](https://cdn.prod.website-files.com/696fa0d9f6edc18f352bbb01/69809e56e79c7182e4132723_Pricing-Bacgkround.webp)
+- Maia Foundation is the enterprise AI & data management layer that powers Maia Team. Choose between three plans that give Maia different tools to work with in your account.
+- Start building pipelines with essential features – ideal for light workloads and early exploration.
+- [Try free](https://app.matillion.com/hub/register)
+- Unlimited projects
+- Accelerate your team's data projects with collaborative features and expanded capacity.
+- [Try free](https://app.matillion.com/hub/register) [Talk to sales](https://www.maia.ai/contact-us)
+- All the features in Developer
+- 5 developer users
+- Audit log
+- All the features in Teams
+- Bring-your-own Git integration
+- ## Compare plans
+
+### id-466 — Intelligent Data Management Cloud consumption-based pricing | Informatica from Salesforce
+URL: https://www.informatica.com/pricing.html
+Chars: 2329
+- # Flexible, consumption- based pricing
+- Informatica consumption pricing enables you to pay for what you need now and scale for the future.
+- Volume-based pricing
+- > “The IPU (Informatica Pricing Units) pricing model has given us room to grow and be more flexible in the future, allowing us to test new applications and address different use cases with ease. The fact that we can take advantage of so man
+- ###### Volume-based pricing
+- Only pay for the services you require now, swap for new services as needed and track usage to maximize ROI (FinOps).
+- # $1.08M
+- # $1.25B
+- ### How does Informatica pricing work?
+- ### How can a customer effectively manage usage?
+- ### How are the scalers’ usage/ IPUs tracked?
+
+### id-467 — Alation Pricing: A Flexible Pool of Credits | Alation
+URL: https://www.alation.com/acu-pricing/
+Chars: 1754
+- PRICING
+- # One pool of credits. Every AI capability.
+- _**One credit pool · Pay for what you need · New capabilities included · Usage you can track**_
+- [Get an ACU estimate](https://www.alation.com/acu-pricing/#get-an-acu-estimate)
+- ## How Alation pricing works
+- ![Diagram showing Alation Consumption Units powering AI Governance, Data Quality, Agent Studio, and Data Product Marketplace capabilities.](https://www.alation.com/_next/image/?url=https%3A%2F%2Fimages.ctfassets.net%2F7p3vnbbznfiw%2F5D9Ug0l
+- Size a pool to the work you’re planning first, then scale it as adoption grows. You’re funding outcomes, not shelf space.
+- New AI capabilities draw from the pool you already have. Pointing credits at something new is a decision, not a procurement cycle.
+- - ### Control where your credits go
+- You control how credits are allocated across products and teams, with usage visible capability by capability. That detail is what makes chargeback and internal budgeting possible instead of guesswork.
+- Tell us what you’re planning and we’ll size a pool with you.
+
+### id-468 — https://www.collibra.com/products/collibra-platform
+URL: https://www.collibra.com/products/collibra-platform
+Chars: 0
+- No pricing-related lines extracted; manual inspection required.
+
+### id-469 — How Atlan pricing works | Atlan Documentation
+URL: https://docs.atlan.com/get-started/concepts/how-atlan-pricing-works
+Chars: 5397
+- # How Atlan pricing works
+- How Atlan is priced: a platform subscription set by edition, cataloged assets, and seats, plus Flexi Credits for the work Atlan AI does, and optional paid add-ons.
+- Atlan pricing has two main parts. A **platform subscription** covers what you catalog in Atlan and who works in it. **Flexi Credits** cover the work Atlan AI does on top, such as writing descriptions or answering questions. Some capabilitie
+- | Platform subscription | Access to Atlan: cataloging, discovery, lineage, governance | Edition, cataloged assets, and paid seats | [Platform subscription](https://docs.atlan.com/get-started/concepts/how-atlan-pricing-works#platform-subscri
+- | Flexi Credits | Atlan AI: AI enrichment, conversational AI, and advanced MCP tools | Flexi Credit packs, used at published rates | [How Flexi Credits work](https://docs.atlan.com/get-started/concepts/how-credits-work), [Flexi Credits rate
+- | Paid add-ons | Capabilities that run extra infrastructure, connectors, or services | Each add-on, on your order form | [Paid add-ons](https://docs.atlan.com/get-started/concepts/how-atlan-pricing-works#paid-add-ons) |
+- - **Edition**: Every edition includes Atlan's core capabilities. Higher editions add security and compliance features, and the option to buy paid add-ons.
+- - **Seats**: Admins and Members are paid seats. Guests are free. See [roles](https://docs.atlan.com/product/capabilities/governance/access-control/add-and-manage-users#roles) for what each can do.
+- Everyday work in Atlan, such as cataloging, browsing, searching, and viewing lineage, is covered by the subscription and never uses Flexi Credits.
+- ## Flexi Credits
+- Flexi Credits are the one unit currency for Atlan AI. Your organization shares one pool, and spends it when Atlan AI does the work:
+- Each action has a fixed rate, published on the [Flexi Credits rate card](https://docs.atlan.com/get-started/references/credits-rate-card) with worked examples. Flexi Credits come from onboarding credits and the packs on your order form, and
+- Flexi Credits are separate from your asset entitlement. Cataloging an asset is part of the subscription. Enriching it with AI uses Flexi Credits on top. Free Guest seats also draw from the pool when a Guest asks conversational AI a question
+- - Advanced support plans
+- Pages for paid add-ons carry a **Paid add-on** badge. Lakehouse compute is coming soon to the rate card.
+- Features in preview are generally not charged. Pricing is agreed when a capability is ready for broader rollout. See [pricing for preview functionality](https://docs.atlan.com/faq/product-development-strategy-and-design-partnerships#how-doe
+
+### id-470 — Monte Carlo Pricing | Data + AI Observability Platform
+URL: https://montecarlo.ai/request-for-pricing
+Chars: 4940
+- [Request pricing](https://montecarlo.ai/request-for-pricing#request-form)
+- ## How pricing works
+- One pool of credits covers monitors and Bayes jobs alike. Spend it where it matters most, with no separate SKUs.
+- You pay for the work you run, not seats. Users are unlimited from Scale up, so nobody waits for a license.
+- ### Adopt new features on day one
+- New monitors and new Bayes jobs run on the credits you already have. No new PO, no approval cycle.
+- Credits are sized up front from your footprint, and you choose what runs. It works like Snowflake and Databricks pricing.
+- - Up to 10 users
+- - Unlimited users, unmetered integrations
+- - SSO, SCIM, PII filtering, audit logging
+- Yes. Many teams start by monitoring the data that will feed their agents. When you add agents, you keep the same credits and the same contract. You just create new monitors and hand Bayes new jobs.
+- We size credits up front from what you want covered, check the estimate against companies like yours, and tune it as you roll out.
+- You choose what to monitor and how much Bayes takes on. Role-based access, daily consumption reporting, spike alerts and chargebacks keep it visible. If credits run out, usage bills on demand with no interruption to service.
+- Tell us about your agents and data, and we'll size a plan for you.
+
+### id-472 — Get started | Datafold
+URL: https://www.datafold.com/quote/
+Chars: 908
+- No pricing-related lines extracted; manual inspection required.
+
+### id-473 — Bigeye by Bigeye | AWS Marketplace
+URL: https://aws.amazon.com/marketplace/pp/prodview-wqfmud4y7gruu
+Chars: 16756
+- ## Pricing
+- Pricing is based on the duration and terms of your contract with the vendor. This entitles you to a specified quantity of use for the contract duration. If you choose not to renew or replace your contract before it ends, access to these ent
+- Additional AWS infrastructure costs may apply. Use the [AWS Pricing Calculator](https://calculator.aws/) to estimate your infrastructure costs.
+- | Data Observability / Data Quality Enterprise Starter Package | Includes: Data observability monitoring, data quality, data source connectors and a browser extension.<br>Please contact Bigeye sales (sales@bigeye.com) prior to purchase to d
+- | Data Classification Enterprise Starter Package | Includes: Data scanning allocation (structured and unstructured), data source connectors and a browser extension.<br>Please contact Bigeye sales (sales@bigeye.com) prior to purchase to disc
+- | Lineage Enterprise Starter Package | Includes: Data source connectors and a browser extension.<br>Please contact Bigeye sales (sales@bigeye.com) prior to purchase to discuss your specific scope and available options. All custom pricing is
+- | Agent Trust Hub Enterprise Starter Package | Includes: Agent registry and discovery, session insights, agent to data access insights, policy engine and run-time enforcement, AI cost insights, indexed agent session allocation, all currentl
+- You choose from four independent Enterprise Starter Packages, each priced by units and sold as a separate capability. The Data Observability / Data Quality package covers monitoring and data quality. The Data Classification package covers s
+- The Data Classification package includes a data scanning allocation covering structured and unstructured data. Incremental scanning analyzes only new or modified data, so full rescans are not required each cycle. This means your allocation 
+- Each Enterprise Starter Package is sold as a separate, unit-priced capability. You can buy one on its own or combine several. Because all pricing is custom and set through a private offer, you contact Bigeye sales to scope the units and pac
+- Vendors are responsible for their product descriptions and other product content. AWS does not warrant that vendors' product descriptions or other product content are accurate, complete, reliable, current, or error-free.
+- ## Usage information
+- SaaS delivers cloud-based software applications directly to customers over the internet. You can access these applications through a subscription model. You will pay recurring monthly usage fees through your AWS bill, while AWS handles depl
+- In addition Bigeye can also provide 24x7 live support for an additional annual fee. Please contact us for details:
+- AWS Support is a one-on-one, fast-response support channel that is staffed 24x7x365 with experienced and technical support engineers. The service helps customers of all sizes and technical abilities to successfully utilize the products and 
+- ICEYE operates the world’s largest constellation of synthetic aperture radar (SAR) satellites, delivering unmatched access to persistent, high-resolution Earth observation data regardless of time of day or weather conditions. The ICEYE Open
+
+### id-475 — Pricing | Mage AI
+URL: https://www.mage.ai/pricing
+Chars: 9412
+- Choose the plan that fits your team. Start with a 7-day free trial, no credit card required. Switch between monthly flexibility and annual savings.
+- Billed monthly
+- $29
+- \+ $0.0167 per execution minute
+- Cancel or switch plans anytime
+- [Start free](https://cloud.mage.ai/sign-up)
+- - 50 AI credits each month
+- $100
+- Start without an annual contract
+- - Up to 10 developer seats
+- - 250 shared AI credits each month
+- ## Plan details, at a glance.
+- Compare seats, environments, [deployment options](https://www.mage.ai/pricing/deployments), and operating controls across plans.
+- | Plan detail | Starter | Team | Enterprise |
+- | Developer seats | 1 | Up to 10 | Unlimited by contract |
+- | AI credits | 50 per month | 250 shared per month | Custom prepaid |
+
+### id-476 — Pricing - Prefect Cloud
+URL: https://www.prefect.io/pricing
+Chars: 5631
+- # Prefect Pricing
+- Plans that scale with your team and stay predictable as you grow. Start on the free Hobby tier, and add governance and scale when you're ready.
+- [Looking for FastMCP Gateway, our managed MCP platform?](https://www.prefect.io/pricing?product=horizon)
+- · [llms.txt](https://www.prefect.io/pricing/llms.txt)
+- ## Choose the right plan
+- Freeforever
+- 2 users
+- $100/mo
+- All Hobby features, plus:
+- 3 users
+- 1,250 API requests/min
+- $100/user/mo
+- Team collaboration with service accounts and audit logs.
+- All Starter features, plus:
+- 4-8 users
+- 24 hour audit log
+
+### id-477 — Dagster Pricing | Flexible Plans for Every Data Team
+URL: https://dagster.io/pricing
+Chars: 6056
+- ![](https://dagster.io/pricing/circles.svg)
+- Pricing
+- # Flexible pricing for modern data platforms
+- Dagster supports workloads from ELT and dbt to AI and LLMs, with pricing designed for teams from individual builders to production-scale data platforms.
+- ## Plans
+- ### Solo Plan
+- **$10** per month
+- [Start free](https://dagster.plus/signup)
+- - Pay-as-you-go $0.040/credit
+- - Serverless compute $0.010/minute
+- - 30-day free trial
+- ### Starter Plan
+- **$100** per month
+- - Pay-as-you-go $0.035/credit
+- - Up to 3 Users
+- ### Pro Plan
