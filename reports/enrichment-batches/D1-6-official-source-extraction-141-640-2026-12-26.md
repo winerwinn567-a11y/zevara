@@ -6501,3 +6501,358 @@ Chars: 26262
 - - Up to 250k test executions per month
 - ### Pro Plan
 - [Start an all-access trial](https://buildkite.com/signup?iaid=pricing-pro)
+
+
+### id-418 — Pricing - Mintlify
+URL: https://www.mintlify.com/pricing
+Chars: 15829
+- # Pricing on your terms
+- Start for free and scale as you grow.
+- Free
+- $0/mo
+- $150/mo
+- Starter is $150/month billed annually or $180/month billed monthly.
+- - Everything in Free
+- [Try for free](https://app.mintlify.com/signup)
+- $450/mo
+- Pro is $450/month billed annually or $540/month billed monthly.
+- - Unlimited editors
+- - Admin APIs
+- Pages read10,759,862Search requests129,951API requests21,190Feedback provided2,802Content updates21,548
+- ### Features
+- Start with a web editor, Git sync, search, an API playground, and an MCP server on every plan. Free includes five editor seats and Starter includes ten; Pro and Enterprise include unlimited seats.
+- Feature
+
+### id-419 — Document360 Pricing | Get a custom plan tailored to your needs
+URL: https://document360.com/pricing/
+Chars: 9189
+- PRICING TAILORED TO YOUR SETUP
+- # Customized pricing built around your needs.
+- ## Every feature you need to ship great docs
+- Review remindersSchedule automatic reminders so reviewers don't miss content audits.
+- SOC 2 complianceAll plans are SOC 2 Type II compliant.
+- Datacenter locationPick your datacenter region for performance and data-residency compliance.
+- Article status indicatorSee article status at a glance. Streamlines content management and audit cycles.
+- AI capabilities included with your plan.
+- ### Integrations & Extensions
+- Zapier
+- [Talk to us](https://document360.com/pricing/#quote-form)
+- Document360 prices around your specific configuration. The number of workspaces, languages, team accounts, and AI usage all affect the right plan for you. A flat tier would either overcharge small teams or undercharge enterprises. We quote 
+- Six things. Team accounts (editors and reviewers), workspaces, languages, SSO and security needs, knowledge base privacy model (public, private, or mixed), and AI Premium Suite usage. We calibrate the quote to your setup.
+- A project is a complete knowledge base, public or private. Each project can have its own users, custom domain, branding, and readers (for private projects). You can run multiple projects in Document360, for example one or more public produc
+- Yes. Our team migrates your existing content from Google Docs, Confluence, SharePoint, PDFs, or other knowledge base platforms. Migration is not included by default in Document360's pricing structure. It's a separate service, priced on how 
+
+### id-420 — Helpjuice Pricing – Knowledge Base Software Plans
+URL: https://helpjuice.com/pricing
+Chars: 24856
+- ###### 249 /mo
+- - 30 Users
+- - 12GB of File Storage
+- Storage for your essential documents.
+- - Helpjuice Essential features
+- Find anything instantly—no digging required.
+- ###### 449 /mo
+- - 100 Users
+- - 24GB of File Storage
+- CustomizedAI-Powered& Unlimited Users
+- ### Unlimited AI-Knowledge Base
+- ###### 799 /mo
+- - Unlimited Users
+- Invite your entire team and viewers, no limits.
+- - 38GB of File Storage
+- - Unlimited Customization Credits
+
+### id-421 — Slite - Pricing
+URL: https://slite.com/pricing
+Chars: 33495
+- # Plans for every stage of your company
+- $10 per user/month
+- Billed yearly
+- - ![check](https://cdn.sanity.io/images/dnsgqii5/production/91ab0da8fad96eef5a7b5913b51f0c7d52aee15f-121x121.webp?auto=format&q=75&dpr=1&h=12&w=12)Unlimited docs
+- - ![check](https://cdn.sanity.io/images/dnsgqii5/production/91ab0da8fad96eef5a7b5913b51f0c7d52aee15f-121x121.webp?auto=format&q=75&dpr=1&h=12&w=12)MCP and API access
+- $20 per user/month
+- ![](https://storage.googleapis.com/slite-cdn/logos/colored/slack_channel_mark.svg)![](https://storage.googleapis.com/slite-cdn/logos/colored/hubspot_mark.svg)![](https://storage.googleapis.com/slite-cdn/logos/colored/linear_mark.svg)![](htt
+- - ![check](https://cdn.sanity.io/images/dnsgqii5/production/91ab0da8fad96eef5a7b5913b51f0c7d52aee15f-121x121.webp?auto=format&q=75&dpr=1&h=12&w=12)50 monthly credits per seat
+- Custom pricing
+- - ![check](https://cdn.sanity.io/images/dnsgqii5/production/91ab0da8fad96eef5a7b5913b51f0c7d52aee15f-121x121.webp?auto=format&q=75&dpr=1&h=12&w=12)Reader-only seats
+- - ![check](https://cdn.sanity.io/images/dnsgqii5/production/91ab0da8fad96eef5a7b5913b51f0c7d52aee15f-121x121.webp?auto=format&q=75&dpr=1&h=12&w=12)Audit logs
+- $10 per member/month
+- $20 per member/month
+- Unlimited docs
+- Unlimited
+- Storage per user
+
+### id-422 — Pricing - Slab
+URL: https://slab.com/pricing/
+Chars: 8597
+- - [Pricing](https://slab.com/pricing/)
+- # Plans that scale with your team
+- Use Slab free forever. No credit card required.
+- | | Free | Startup | Business | Enterprise |
+- | Annually<br>Monthly | $<br>0<br>user / month | $<br>6.67<br>user / month<br>billed annually | $<br>12.50<br>user / month<br>billed annually | Custom<br>[sales@slab.com](mailto:sales@slab.com) |
+- | Usage | | | | |
+- | Users | Up to 10 | Unlimited | Unlimited | At least 100 |
+- | Guests | | 3 per user | 5 per user | Unlimited |
+- | Version History | 90 days | 365 days | Unlimited | Unlimited |
+- | Posts and Topics | Unlimited | Unlimited | Unlimited | Unlimited |
+- | Usage Analytics | 30 days | 90 days | 365 days | Unlimited |
+- | Audit Logs | | | | |
+- | Integrations | | | | |
+- | Standard | 10 | Unlimited | Unlimited | Unlimited |
+- | Premium | | | 3 | Unlimited |
+- | API | | | GraphQL | GraphQL |
+
+### id-423 — Pricing for our AI-Powered Knowledge Management Platform | Guru
+URL: https://www.getguru.com/pricing
+Chars: 11844
+- - ![Sonos](https://www.getguru.com/images/pricing/logo-sonos.svg)
+- - [![Shopify customer story](https://www.getguru.com/images/pricing/logo-shopify.svg)![](https://www.getguru.com/images/pricing/info.svg)](https://www.getguru.com/customers/shopify-remote-support-revenue)
+- - [![SeatGeek customer story](https://www.getguru.com/images/pricing/logo-seatgeek.svg)![](https://www.getguru.com/images/pricing/info.svg)](https://www.getguru.com/customers/seatgeek-faster-support)
+- - ![Brooklinen](https://www.getguru.com/images/pricing/logo-brooklinen.svg)
+- - [![Branch customer story](https://www.getguru.com/images/pricing/logo-branch.svg)![](https://www.getguru.com/images/pricing/info.svg)](https://www.getguru.com/customers/branch-reduces-slack-questions)
+- - ![Generac](https://www.getguru.com/images/pricing/logo-generac.svg)
+- - ![Brex](https://www.getguru.com/images/pricing/logo-brex.svg)
+- - [![Lemonade customer story](https://www.getguru.com/images/pricing/logo-lemonade.svg)![](https://www.getguru.com/images/pricing/info.svg)](https://www.getguru.com/customers/lemonade-trusted-knowledge-scale)
+- - ![DHL](https://www.getguru.com/images/pricing/logo-dhl.svg)
+- - ![Riot Games](https://www.getguru.com/images/pricing/logo-riot-games.svg)
+- - [![TravelPerk customer story](https://www.getguru.com/images/pricing/logo-travelperk.svg)![](https://www.getguru.com/images/pricing/info.svg)](https://www.getguru.com/customers/perk-global-customer-care)
+- ![Guru](https://www.getguru.com/images/pricing/guru-package-logo.svg)
+- - ![](https://www.getguru.com/images/pricing/check.svg)Automated knowledge quality & maintenance
+- - ![](https://www.getguru.com/images/pricing/check.svg)Knowledge Agents for cited, permission-aware answers
+- - ![](https://www.getguru.com/images/pricing/check.svg)AI search grounded in governed knowledge
+- - ![](https://www.getguru.com/images/pricing/check.svg)100+ integrations and MCP delivery
+
+### id-424 — Pricing | Nuclino
+URL: https://www.nuclino.com/pricing
+Chars: 3741
+- # Simple, transparent pricing
+- Choose a plan that’s right for your team.
+- Billed monthly
+- Billed yearly (up to 25% off)
+- (Yearly billing saves up to 25%)
+- ## Free
+- $0/user/month
+- - 2GB total storage
+- $6/user/month
+- [START 14-DAY FREE TRIAL](https://app.nuclino.com/upgrade-plan?plan=starter)
+- No credit card required
+- - _Everything in Free, plus:_
+- - Unlimited items
+- - Unlimited canvases
+- - 10GB storage per user
+- $10/user/month
+
+### id-425 — Pricing for Free, Standard, Pro and Enterprise — Fibery
+URL: https://fibery.com/pricing
+Chars: 15933
+- Free for small teams. As complex as you need. Introvert-friendly.
+- MonthlyYearly Save 20%
+- #### Free
+- $0
+- up to 10 users
+- Includes10 databasesUnlimited entitiesCollaborative docsFormulas, automations, integrations
+- We resisted the temptation to turn this into a typical camouflaged trial.
+- $12
+- billed annually
+- Observers and guests are free
+- [Start free trial](https://fibery.com/sign-up)
+- Everything in Free, plusUnlimited databasesAIChartsWhiteboardsHuman support
+- $20
+- Everything in Standard, plusAI, plenty of itCustom appsAdvanced permissionsJS automationsUnlimited version history
+- $40
+- Everything in Pro, plusUnlimited automationsUnlimited integrationsSAML SSOSCIM provisioningUS, EU, UK, or APAC data residencyCustomer success manager
+
+### id-426 — Tettra Pricing | Top Knowledge Management Software
+URL: https://tettra.com/pricing/
+Chars: 14078
+- Billed Monthly
+- Billed Yearly (20% off)
+- # $8
+- [Try free for 30 days](https://app.tettra.co/create-team/?planId=scaling-2023-yr)
+- AI features
+- Google Workspace integration
+- Usage Analytics
+- API access
+- Custom pricing
+- # Compare plans and features
+- | AI Features | Scaling | Enterprise |
+- | [AI page tagging](https://support.tettra.com/tettras-ai-features/ai-tags-on-tettra-pages) | ![checkmark](https://tettra.com/wp-content/themes/tettra-2016/images/2023/icon-check.svg) | ![checkmark](https://tettra.com/wp-content/themes/tett
+- | [AI FAQ generation](https://support.tettra.com/tettras-ai-features/ai-insights-on-tettra-pages) | ![checkmark](https://tettra.com/wp-content/themes/tettra-2016/images/2023/icon-check.svg) | ![checkmark](https://tettra.com/wp-content/theme
+- | [Train with Google Docs](https://support.tettra.com/google-workspace-integration/search-google-drive-files-and-docs-in-tettra) | ![checkmark](https://tettra.com/wp-content/themes/tettra-2016/images/2023/icon-check.svg) | ![checkmark](http
+- | Slack Features | Scaling | Enterprise |
+- | [Slack notifications](https://support.tettra.com/slack-integration/how-slack-channel-notifications-work) | ![checkmark](https://tettra.com/wp-content/themes/tettra-2016/images/2023/icon-check.svg) | ![checkmark](https://tettra.com/wp-cont
+
+### id-427 — Archbee Pricing: Documentation Sites for Teams of Every Size
+URL: https://www.archbee.com/pricing
+Chars: 27482
+- Plans for teams & documentation of all sizes. Without breaking the bank and without buying what you don't need.
+- 14-day free trial
+- No credit card required
+- Unlimited readers
+- ## Plans
+- $0per month
+- - OpenAPI/Swagger docs
+- - Embed integrations
+- [Start for Free](https://app.archbee.com/signup?utm_source=website&utm_medium=pricing-tiers)
+- $49per month
+- - Unlimited readers
+- - Unlimited project spaces
+- - GitHub integration
+- - API Documentation
+- [Start Free Trial](https://app.archbee.com/signup?utm_source=website&utm_medium=pricing-tiers)
+- $199per month
+
+### id-429 — Pricing: Pro, Scale and Enterprise plans | Redocly
+URL: https://redocly.com/pricing
+Chars: 15587
+- ## ![](https://redocly.com/content-assets/plan-pro-18fefe7a4201ee56.svg)Pro
+- For teams shipping an API and its docs.
+- $249per month
+- billed annually as $2,988
+- - Unlimited seats, readers and contributors
+- - **Unlimited pages**
+- - Interactive API docs
+- No credit card required
+- ## ![](https://redocly.com/content-assets/plan-scale-8cbea616e2df37a5.svg)Scale
+- $729per month
+- billed annually as $8,748
+- - API catalog and scorecards
+- - API functions
+- Start the trial on Pro, switch to Scale any time
+- ## ![](https://redocly.com/content-assets/plan-enterprise-ae0d5c2dd1645495.svg)Enterprise
+- annual contract, priced for your organization
+
+### id-430 — API Design Plans and Pricing | Stoplight
+URL: https://stoplight.io/pricing
+Chars: 9785
+- # Pricing plans for every API program.
+- Explore which features are right for your team.
+- Annually
+- Monthly
+- Design an API as an individual.
+- **$44** / month
+- **$56** / month
+- $11 per additional user
+- $14 per additional user
+- First 3 users free
+- OpenAPI/JSON schema visual designer
+- 14-day free trial included
+- [Get Started with Basic](https://stoplight.io/welcome?plan=basic&interval=12) [Get Started with Basic](https://stoplight.io/welcome?plan=basic&interval=1)
+- Build an API program for small teams.
+- **$113** / month
+- **$147** / month
+
+### id-431 — Swagger Pricing | Flexible Plans for Every Team
+URL: https://swagger.io/product/pricing/
+Chars: 11515
+- Billed Monthly
+- Billed Yearly (20% off)
+- For individual developers needing powerful tools for API design, testing, and documentation.
+- $19 per user per month
+- [Try Free](https://try.platform.smartbear.com/?product=ApiHub)
+- 10 contracts, 10 AI credits
+- 50 test executions, Test automation, CI/CD integration, Assertions, Reporting, Sequential testing
+- $29 per user per month
+- 20 contracts, 10 AI credits (per user), 1 System Account, 2 Webhooks
+- For larger teams needing advanced features for complex API management.
+- $49 per user per month
+- Standardization, unlimited domains (component libraries)
+- 50 contracts, 10 AI credits (per user), 1 System Account, 50 Webhooks, RBAC
+- 100 test executions, Test automation, CI/CD integration, Assertions, Reporting, Sequential testing
+- Standardization, unlimited domains (component libraries), custom API templates
+- Unlimited public and private products with full customization
+
+### id-432 — Pricing - Insomnia
+URL: https://insomnia.rest/pricing
+Chars: 5150
+- # Pricing
+- Predictable pricing, no surprises, from individual developers to large organizations
+- Everything your team needs to get started$0Per user / month
+- [Get Started](https://app.insomnia.rest/app/subscribe?plan=free)
+- Included for free
+- - Unlimited [Git Sync](https://developer.konghq.com/insomnia/storage/#git-sync) projects for up to 3 users
+- - Unlimited Cloud/Local projects for all users
+- - Unlimited [collection runs](https://developer.konghq.com/how-to/use-the-collection-runner/)
+- - Unlimited [environments](https://developer.konghq.com/insomnia/environments/)
+- - 1,000 [mock server](https://developer.konghq.com/insomnia/mock-servers/) requests per month
+- - Unlimited access to [plugins](https://developer.konghq.com/insomnia/plugins/) or build your own
+- - AI-powered quality-of-life features
+- - 1,000 free mock requests, then $10/25,000 reqs
+- More control for scaling teams$12Per user / month
+- [Buy Now](https://app.insomnia.rest/app/subscribe?plan=team&pay_schedule=year&source=public_pricing)
+- - Unlimited users
+
+### id-433 — Plane Pricing | Simple per-seat plans for teams that ship
+URL: https://plane.so/pricing
+Chars: 15470
+- # Start free, upgrade comfortably
+- Packaged for modern project management teams, each of our plans
+- unlocks way more than available alternatives. [See for yourself](https://plane.so/pricing#features)
+- Monthly
+- Yearly
+- Free
+- ##### $01234567890
+- per seat per month
+- [Get started free](https://app.plane.so/sign-up)
+- Get started free with
+- Deliver projects fast with feature-rich and easy work items.
+- Five layouts, unlimited views, flexibility for everyone
+- [12 users](https://docs.plane.so/workspaces-and-users/billing-and-plans#how-the-per-seat-model-and-billing-work)
+- ##### $01234567896
+- [Get Pro at this price](https://app.plane.so/upgrade/pro/)
+- [Start two-week free trial](https://app.plane.so/sign-up)
+
+### id-434 — https://www.openproject.org/pricing/
+URL: https://www.openproject.org/pricing/
+Chars: 0
+- No pricing-related lines extracted; manual inspection required.
+
+### id-435 — 
+    
+    
+      Deployment & pricing options
+    
+    
+    
+        
+        
+    
+    
+URL: https://taiga.io/deployment-pricing-options/
+Chars: 2352
+- # Deployment & pricing options
+- **5€**
+- per month
+- (50€ when billed annually)
+- - Up to **100MB** storage
+- - **Unlimited** number of users
+- **20€**
+- (200€ when billed annually)
+- [Get the Basic plan](https://tree.taiga.io/user-settings/contrib/subscriptions)
+- - **Unlimited** number of projects
+- - Up to **500MB** storage
+- **60€**
+- (600€ when billed annually)
+- - Up to **3GB** storage
+- - **8GB** RAM, **2** vCPU, **100GB** SSD storage
+- - **Unlimited** projects and users
+
+### id-438 — Akiflow Pricing | Plans, Free Trial & Teams
+URL: https://akiflow.com/pricing
+Chars: 12971
+- # Start your 7-day free trial today
+- Choose a plan that fits your needs and boost your productivity today
+- - ## Pro Monthly
+- ~~~~$34Per month, billed monthly
+- - Tasks, subtasks, meetings & integrations
+- - All power features
+- [Try for 7 days free](https://web.akiflow.com/auth/register)
+- ## Pro Yearly
+- ~~$19~~$16Per month, billed yearly
+- - Save 44% yearly
+- | Features | |
+- | [Daily planning ritual](https://akiflow.com/features/rituals) | Yes |
+- | Priorities & planning | Yes |
+- | [Labels & tags](https://akiflow.com/features/projects-folders) | Yes |
+- | [Availability sharing](https://akiflow.com/features/meeting-link) | Yes |
+- | [Keyboard shortcuts](https://akiflow.com/features/shortcuts) | Yes |
