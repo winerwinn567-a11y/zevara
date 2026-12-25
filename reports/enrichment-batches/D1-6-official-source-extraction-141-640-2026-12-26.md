@@ -6170,3 +6170,334 @@ Chars: 8389
 - - Set Work In Progress limits
 - - Access all integrations
 - Business Plan
+
+
+### id-397 — Buy YouTrack: Pricing and Licensing, More Users
+URL: https://www.jetbrains.com/youtrack/buy/
+Chars: 17249
+- [Try free](https://www.jetbrains.com/youtrack/download/)
+- [What's new](https://www.jetbrains.com/youtrack/whatsnew/) Features [Server](https://www.jetbrains.com/youtrack/server/) Comparisons Teams [Features](https://www.jetbrains.com/youtrack/features/) [Support](https://www.jetbrains.com/youtrack
+- [Book demo](https://www.jetbrains.com/youtrack/request-a-demo/) [Try free](https://www.jetbrains.com/youtrack/download/)
+- Annual billing Save 2 monthsMonthly billing
+- 1–10 Users
+- Full-featured edition for small teams
+- Free
+- 11+ Users
+- Discount grows with number of users
+- $4.50
+- $4.49
+- $4.33
+- $4.16
+- $3.74
+- $3.33
+- $2.81
+
+### id-398 — BrowserStack Test Management: Plan, Track, & Release with Confidence
+URL: https://www.browserstack.com/test-management
+Chars: 15972
+- [Get started free](https://test-management.browserstack.com/)
+- ![Join the largest QA conference shaping AI-first testing](<Base64-Image-Removed>)
+- ### Join the largest QA conference shaping AI-first testing
+- Integrations
+- - Agent for each job: planning, authoring, execution, maintenance, insights
+- ![](https://bstackprod.kinsta.cloud/wp-content/uploads/2026/01/TM_Card3.png)
+- [View all Features](https://www.browserstack.com/test-management/features)
+- Integrate BrowserStack's Test Management directly into your AI tools and development environments, such as Claude and Cursor.
+- ##### Lower token usage
+- [Get started free](https://www.browserstack.com/docs/browserstack-mcp-server/tools/test-management)
+- > By using the BrowserStack AI features, we have seen test cases increase fourfold. We are seeing a fourfold increase in test coverage.
+- > If you are looking for a modern test management solution, I can recommend test management by BrowserStack. The UI looks clean and friendly to get started with. Import features are easy to understand. Dashboard charts are useful.
+- A comprehensive cloud testing solution. With BrowserStack’s Cypress integration, they could directly start testing with the suite as part of the daily deployment build and did targeted regressions during releases.
+- LeanIX’s modern Microservices architecture required test coverage of numerous individual services during final acceptance testing of the user interface.
+- Make release days stress-free for the largest consumer marketplace for APAC users, Carousell. They need to keep up with a highly dynamic—and fragmented—mobile landscape. Infrastructure upkeep took up a lot of time of the engineers.
+- ![Luis Ball](https://bstackprod.kinsta.cloud/wp-content/uploads/2022/07/Luis-Ball.png)Luis H. Ball Jr.@luqven@browserstack Local appreciation tweet 🥰 Browser’s refusal to ship meaninful JS feature flags makes it necessary to be able to tes
+
+### id-399 — AI Test Planner for Software Testing | TestMu AI
+URL: https://www.testmuai.com/test-planner/
+Chars: 10757
+- AI Test PlannerUpdated December 2026
+- # AI test planner that turns a releaseinto a risk-ranked test plan.
+- TestMu AI's AI test planner is a test planning tool that starts from a plain-English description of the release. It scopes what to test, maps coverage to every requirement, ranks scenarios by risk and turns the plan into tests you can run m
+- [Start free](https://www.testmuai.com/register/?redirectTo=https://test-manager.lambdatest.com) [Book a demo](https://www.testmuai.com/demo/?type=Enterprise)
+- Free Forever plan at $0.
+- ![AI Test Planner](https://assets.testmuai.com/resources/images/kaneai/kaneGrid.svg)
+- planner · release 9.4sample run
+- Plan ready for reviewcoverage map, risk notes, test list
+- Trusted by 3M+ users globally at
+- ![Estée Lauder](https://assets.testmuai.com/resources/images/testmu-ai/trusted-user/estee-lauder.svg)
+- ## What the AI planner needs and returns
+- Free Forever plan · Test Manager Premium from $49/month, billed annually
+- What it isAn AI agent that writes and maintains test plans
+- PricingFree Forever plan; Test Manager Premium from $49 per user/month, billed annually
+- ## From a requirement to a reviewed test plan
+- The planner proposes scope, coverage and risk ranking for you to edit.
+
+### id-400 — https://saucelabs.com/pricing
+URL: https://saucelabs.com/pricing
+Chars: 0
+- No pricing-related lines extracted; manual inspection required.
+
+### id-401 — TestRail Pricing and Licensing
+URL: https://www.testrail.com/pricing/
+Chars: 22097
+- ## Plans for every team, AI included.
+- # Start free, no credit card needed.
+- $22
+- Per user/month, billed annually
+- $270 for 12 months, for 1 user
+- - All AI features included
+- - Unlimited projects, test cases, plans & runs
+- - REST API (100 req/min) & webhooks
+- [Start Free Trial](https://secure.testrail.com/customers/testrail/trial/?type=signup)
+- $39
+- $468 for 12 months, for 1 user
+- - Project-level integrations for requirements & defect management
+- - REST API (180 req/min)
+- $78
+- $935 for 12 months, for 1 user
+- - Audit logs & project-level admin
+
+### id-402 — Pricing - Test Management Plans | Qase
+URL: https://www.qase.io/pricing/
+Chars: 18190
+- Pay for testers, not spectators. Save when you go yearly, and bring release followers along for less.
+- ## Free
+- $0/user
+- Per user/month, free forever
+- [Get started](https://app.qase.io/signup?plan=teams&utm_initial_intent=free&cta_source=pricing_free)
+- - 512 MB storage
+- - 5k/mo API results
+- $35/user
+- Per user/month, billed yearly
+- Teams costs $35 per user per month billed yearly, or $42 per user per month billed monthly. Yearly billing saves 17%, $84 per user per year.
+- Powerful test orchestration and advanced features.
+- [Try free for 14 Days](https://app.qase.io/signup?plan=teams&utm_initial_intent=teams&cta_source=pricing_teams_yearly)
+- Everything in Free, plus:
+- - Unlimited projects, test runs and storage
+- - Audit logs
+- - 2,000 AI credits a month
+
+### id-403 — mabl pricing: how plans and credits work | mabl
+URL: https://www.mabl.com/pricing
+Chars: 8206
+- # mabl pricing
+- mabl is sold as one annual, credit-based plan that covers web, mobile web, API, accessibility, and performance testing. Credits are for tests that run in the mabl cloud. Local runs, CI runs, and cloud concurrency are unlimited.
+- [Request a quote](https://www.mabl.com/mabl-demo-request-pricing) [Start a 14-day free trial](https://www.mabl.com/trial-registration)
+- ## How mabl pricing works
+- Local mabl runs, CI runs, and creating tests with the mabl agent don't use credits, and local Playwright runs use them only for visual assertions. Cloud runs use credits, and mobile app runs use more than browser or API runs. [See how usage
+- - Plan
+- ### One platform plan
+- One annual plan gives your team the full mabl platform for web, mobile web, API, accessibility, and performance testing. Share it across every team, app, environment, and workspace.
+- - Credits
+- ### Credits for cloud runs
+- Your plan includes an annual allocation of credits for tests that run in the mabl cloud. Run more during a big release and less in a quiet month, and add credits as your testing grows.
+- Developers, QA, and managers can all build, run, and review tests, and users are unlimited. Your coding agents can work with mabl too, through the mabl MCP server and CLI.
+- ## What's included in every plan
+- | Web, mobile web, API, accessibility, and performance testing | Included |
+- | Unlimited local and CI test runs | Included |
+- | Unlimited cloud concurrency | Included |
+
+### id-404 — Automated Functional Testing - Software Testing Tool - Testim.io
+URL: https://www.testim.io/pricing/
+Chars: 7535
+- # Pricing
+- ![](https://www.testim.io/wp-content/uploads/2024/08/testim_salesforce_pricing-617x385.png)
+- Advanced features for modern Agile teams testing web apps
+- - Activity audit logs
+- - Free Community plan after your trial
+- - [Do you offer a free plan?](https://www.testim.io/pricing/#!)
+- Yes, we do! For anyone who signs up for any Testim trial, when the trial is complete, it will revert to the Community free plan. The Community plan features are subject to change. There is also a limit of one Community plan per organization
+- - [What are parallel tests?](https://www.testim.io/pricing/#!)
+- - [Which cross-platform mobile frameworks do you support?](https://www.testim.io/pricing/#!)
+- - [What is a test grid?](https://www.testim.io/pricing/#!)
+- - [Is native mobile testing included with Testim?](https://www.testim.io/pricing/#!)
+- Yes, Testim web testing (including the Community plan) includes unlimited local mobile runs using one parallel test on a connected virtual or physical device.
+- - [How is Testim Mobile priced?](https://www.testim.io/pricing/#!)
+- - [How do you deliver your service?](https://www.testim.io/pricing/#!)
+- - [What forms of payment do you accept?](https://www.testim.io/pricing/#!)
+- - [What happens if I exceed my plan’s limits?](https://www.testim.io/pricing/#!)
+
+### id-405 — Platform - Pricing - Deterministic AI End-to-End Testing | Applitools
+URL: https://applitools.com/platform-pricing/
+Chars: 7359
+- Applitools Pricing
+- # Applitools Platform Plans
+- Flexible but predictable pricing for teams and projects of all sizes to scale your coverage while actually reducing your LLM token spend.
+- [Start a free trial](https://auth.applitools.com/users/register)
+- ## $667
+- / mo, paid annually
+- Unlimited users
+- - Figma design integration
+- - CI/CD pipeline integrations
+- Test hundreds of pages and thousands of components with unlimited frequency.
+- Unlimited Users
+- Unlimited executions
+- - Unlimited browsers and devices per Visual AI check
+- - Codeless API testing
+- - Unlimited onboarding training sessions
+- Concurrency determines how many test executions or visual checks your team can execute simultaneously in parallel. Higher concurrency allows large development teams to run massive test suites in CI/CD pipelines in parallel, keeping build ti
+
+### id-406 — Snyk Plans and Pricing | Try for Free or from $25/month | Get a Custom Quote | Snyk
+URL: https://snyk.io/plans/
+Chars: 10221
+- Simple flat-rate access for small teams. Flexible credit-based platform for enterprise: buy credits, access any capability.
+- ## Snyk Free & Team subscription
+- ### Free
+- Join for free
+- $0 / month
+- billed monthly
+- [Start free](https://app.snyk.io/login)
+- - Integrations with IDE, CLI, and source code managers
+- $25 / month
+- Free plan, plus:
+- - Increased test limits per product
+- - Jira integration
+- ## Compare Free vs. Team plan
+- | | Free$0 / month [Start free](https://app.snyk.io/login) | Team$25 / month [Buy now](https://snyk.io/start/team/) |
+- Compare Free vs. Team plan
+- Currently, Snyk Evo capabilities are not available via the Free or Team plan. Access to these capabilities, such as AI Pentesting or Coding Agent security, requires an Enterprise Platform Subscription - [book a demo here](https://snyk.io/sc
+
+### id-408 — Pricing and Plans | AppSec Platform SAST, SCA, and Secrets | Semgrep
+URL: https://semgrep.dev/pricing/
+Chars: 24420
+- Semgrep Guardian is live. Scan AI-generated code the moment it’s written. Free for 30 days. [Learn More](https://semgrep.dev/guardian/?utm_source=website_banner&utm_medium=product)
+- Empower agents with tools and context required to automate threat detection, triage, and remediation.
+- - ![](https://semgrep.dev/assets/card_icon-code.svg)
+- See why users love Semgrep
+- - [Pricing](https://semgrep.dev/pricing/)
+- - [Book demo](https://semgrep.dev/contact/demo) [Try for free](https://semgrep.dev/login)
+- Pricing
+- # Feel secure about our pricing
+- Free Edition
+- Get started for free with the most popular code scanning engine. Connect your code and start securing your code with just a few clicks.
+- - 60 AI credits included
+- - Code ($0/month/contributor)
+- - Supply Chain ($0/month/contributor)
+- - AI credits: 20 per developer per month
+- - Code ($30/month/contributor)
+- - Supply Chain ($30/month/contributor)
+
+### id-409 — MSA
+URL: https://www.aikido.dev/legal/msa
+Chars: 273
+- No pricing-related lines extracted; manual inspection required.
+
+### id-410 — CodeRabbit Pricing | Essential, Advanced, Enterprise
+URL: https://www.coderabbit.ai/pricing
+Chars: 46814
+- # CodeRabbit Pricing
+- ![](https://www.coderabbit.ai/images/pricing/carrot-credit.svg?dpl=dpl_8y3Mx3gehtL59gMvCVb8xKasiC3m)1 Carrot = $1
+- ![](https://www.coderabbit.ai/images/pricing/carrot-credit.svg?dpl=dpl_8y3Mx3gehtL59gMvCVb8xKasiC3m)1Carrot / review
+- [Start Your 14-Day Trial Essentials](https://app.coderabbit.ai/login?free-trial=)
+- The core features a team needs to merge fast while ensuring code quality and standards.
+- - ![](https://www.coderabbit.ai/images/pricing/plan-check.svg?dpl=dpl_8y3Mx3gehtL59gMvCVb8xKasiC3m)
+- ### Secure![](https://www.coderabbit.ai/images/pricing/plan-locked.svg?dpl=dpl_8y3Mx3gehtL59gMvCVb8xKasiC3m)Not included
+- ### Enterprise Controls![](https://www.coderabbit.ai/images/pricing/plan-locked.svg?dpl=dpl_8y3Mx3gehtL59gMvCVb8xKasiC3m)Not included
+- ![](https://www.coderabbit.ai/images/pricing/carrot-credit.svg?dpl=dpl_8y3Mx3gehtL59gMvCVb8xKasiC3m)3Carrots / review
+- [Start Your 14-Day Trial Advanced](https://app.coderabbit.ai/login?free-trial=)
+- Supply Chain Protection: surfaces vulnerable dependencies and confirmed malicious packages with usage-based Deep Scan
+- Custom roles and permissions, SSO, and audit logs
+- - ![](https://www.coderabbit.ai/images/pricing/plan-check.svg?dpl=dpl_8y3Mx3gehtL59gMvCVb8xKasiC3m)On-demand or scheduled
+- - ![](https://www.coderabbit.ai/images/pricing/plan-check.svg?dpl=dpl_8y3Mx3gehtL59gMvCVb8xKasiC3m)Verifies elimination of issues
+- Deep Scan runs on demand and uses variable pricing based on the scan.
+- General purpose agent for coding tasks, questions, investigations, and automations. Each credit is $1. Credits used vary by task.
+
+### id-411 — Graphite Pricing
+URL: https://staging-graphite-splash.vercel.app/pricing
+Chars: 3682
+- Pricing plans
+- Annual billing (20% off)
+- Free
+- - Limited access to Graphite Chat
+- - Limited AI Reviews
+- $20
+- Per user/month, billed annually
+- For growing teams looking to accelerate their review cycles and improve code quality with unlimited AI.
+- $40
+- [Start free trial](https://app.graphite.com/signup)
+- - Unlimited access to Graphite Chat
+- - Unlimited AI Reviews
+- - Audit log (SIEM)
+- Compare plans
+- ## Find the right plan for your team
+- Integrations
+
+### id-412 — Agentic Cloud-Native AppSec Platform Pricing & Plans | Checkmarx One Cost
+URL: https://checkmarx.com/pricing/
+Chars: 14000
+- # Checkmarx One Pricing & Packages
+- Find the right plan for your team, no matter where you are on your AppSec journey.
+- - API Security
+- [Get A Custom Quote](https://checkmarx.com/pricing/#popup)
+- [Compare packages](https://checkmarx.com/pricing/#pricing-compare)
+- Tell us a little about your organization and your application security priorities. A Checkmarx expert will help you identify the right solution and packaging for your environment. No product configuration required. We will work with you to 
+- [Create a Custom Package](https://checkmarx.com/packaging/) [Get Expert Help](https://checkmarx.com/pricing/#popup)
+- Bring Fusion SAST, Triage Assist, and Remediation Assist together with Checkmarx Credits.
+- [Calculate Credits](https://checkmarx.com/pricing/#fusion-credits-calculator)
+- [Calculate Credits](https://checkmarx.com/pricing/#triage-remediation-credits-calculator)
+- Use your Checkmarx Credits across detection, prioritization, and remediation – wherever your team needs them most.
+- See how Fusion scanning, triage and remediation convert to Checkmarx credits.
+- Enter your usage to see your estimated credits.
+- The calculator shows the credits, with each step.
+- The calculator, and any scoping or sizing figures it produces, are for reference and illustration only. They are estimates based on the rates shown in this calculator at the time of use; they are not a quote or an offer and are not binding 
+- **Talk to your account team about sizing the credits for your project.** If you do not know who your account team is, raise a ticket on the support portal or contact Checkmarx at [https://checkmarx.com/contact/](https://checkmarx.com/contac
+
+### id-413 — Chainguard Pricing
+URL: https://www.chainguard.dev/pricing
+Chars: 11538
+- $0/mo
+- Access to Chainguard for small projects, no credit card required.
+- Limited access to:
+- - 5 users
+- - 100 GB private artifact storage
+- [Start for free](https://console.chainguard.dev/signup)
+- $500/mo
+- Higher usage limits and functionality for teams, paid via credit card.
+- - Unlimited users
+- - 500 GB private artifact storage
+- - Custom usage
+- - Audit logs
+- Starter$0/mo
+- Team$500/mo
+- Unlimited
+- Image swaps per monthExchange one of your selected images for a different one. Swaps reset on a rolling 30-day window.
+
+### id-414 — Harness Pricing | Free & Enterprise Plans for Autonomous SDLC Platform
+URL: https://www.harness.io/pricing
+Chars: 8636
+- Harness Pricing
+- [Overview](https://www.harness.io/pricing#)
+- # Pricing for Harness
+- Don’t pay per seat. Start for free. Pay for the work you complete.
+- Free
+- $0
+- [Start for free](https://app.harness.io/auth/#/signup)
+- No credit card needed
+- - Up to 25 users
+- - Unlimited users
+- Any overage during the term is billed at the pay as you go rate for your plan at the end of the month.
+- Prepaid units are valid through the end of your annual contract term; unused units expire at term end. Free tier units (1,000 per month) reset monthly and do not carry over.
+- Yes. Units are fully fungible. If your build usage drops while deployment usage grows, your units apply wherever you need them.
+- AI is built into the product throughout. Access to Harness AI, the Software Delivery Knowledge Graph, and Model Context Protocol is included on every plan at no additional cost.
+- ### Free plan capabilities and units
+- [View rate card ↗](https://www.harness.io/pricing/rate-card-free)
+
+### id-415 — Buildkite Pricing | Buildkite
+URL: https://buildkite.com/pricing/
+Chars: 26262
+- # Pricing
+- ## Plans
+- Start Free or Pro with 30 days of the all-access trial. No credit card or commitment.
+- ### Free Plan
+- $
+- [Start an all-access trial](https://buildkite.com/signup?iaid=pricing-free)
+- No credit card required
+- Your 30-day all-access trial includes:
+- - No credit card needed to start
+- - The option to choose the plan that fits your needs after 30 days, or walk away without any commitment.
+- #### Plan details
+- - Up to 5 users
+- - Up to 2,000 Linux vCPU minutes per month
+- - Up to 250k test executions per month
+- ### Pro Plan
+- [Start an all-access trial](https://buildkite.com/signup?iaid=pricing-pro)
