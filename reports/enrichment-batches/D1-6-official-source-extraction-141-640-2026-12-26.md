@@ -8789,3 +8789,356 @@ Chars: 6936
 - [See pricing](https://www.microsoft.com/en/dynamics-365/products/commerce/pricing)
 - Explore product features and capabilities
 - Learn more about our products, discuss use cases, or get pricing information.
+
+
+### id-556 — SAP GROW | Packages and Pricing
+URL: https://www.sap.com/products/erp/grow/pricing.html
+Chars: 20363
+- [![SAP United Kingdom](https://www.sap.com/dam/application/shared/images/country-flags/gb.png)SAP United Kingdom](https://www.sap.com/uk/products/erp/grow/pricing.html)
+- # SAP Cloud ERP packages and pricing
+- Get transparent pricing for SAP AI powered cloud ERP and find application packages that meet your business requirements today.
+- [Request a quote](https://www.sap.com/registration/request-quote.html?product=0e8b67a5-7368-4677-ba96-0d3be3f2fb03&productName=Enterprise+Resource+Planning&intent=f3b0948e-6b3b-4615-b28c-db6f5ea27fcc&pageTitle=Packages+and+pricing&countryOf
+- ## Simplified packages and pricing
+- Select a package to jump directly to its pricing section on this page.
+- ##### Finance packages and pricing
+- Drive revenue growth, optimize working capital, and reduce risk with modular financial management solution packages.
+- [View pricing ↓](https://www.sap.com/products/erp/grow/pricing.html#finance)
+- ##### Supply chain packages and pricing
+- [View pricing ↓](https://www.sap.com/products/erp/grow/pricing.html#scm)
+- ##### HR packages and pricing
+- [View pricing ↓](https://www.sap.com/products/erp/grow/pricing.html#hr)
+- ## Finance packages and pricing
+- ### All plans include
+- Joule Base foundational AI capabilities without limits or additional costs.
+
+### id-557 — Acumatica Pricing | ERP Software Cost & Subscription Plans
+URL: https://www.acumatica.com/pricing/
+Chars: 2834
+- # Unlimited Users. One Transparent Price. Tailored to Your Business.
+- Always know your costs with pricing tailored to your business. Pay only for the functionality you need— **not for user seats.**
+- Acumatica pricing is tailored using **three factors**: the applications you need, your expected usage and resource requirements, and your deployment preferences.
+- ![Business Usage and Resources](https://www.acumatica.com/media/2025/08/finance_80dp_FF9326_FILL0_wght400_GRAD0_opsz48.png?format=auto)
+- **2.** Business Usage and Resources
+- Start with what you need now to handle the transaction volumes you expect. Adjust resource levels and data storage as you add users and increase transactions.
+- **Avoid overpaying for unused seats or unnecessary functionality!**
+- Schedule a no-obligation custom pricing review with an Acumatica expert in **less than 2 minutes!**
+- [Get my price estimate](https://www.acumatica.com/pricing/fixed-price-bundles/)
+- Pricing, configuration, and eligibility vary by business profile.
+- [![Acumatica fixed price calculator showing software options and a calculated monthly price, with implementation, training, and support included.](https://www.acumatica.com/media/2026/11/pricing-calculator-3.png?format=auto)](https://www.ac
+
+### id-558 — Cin7 Pricing | Inventory Software Price for Core & Omni Plans
+URL: https://www.cin7.com/pricing/
+Chars: 13452
+- Cin7 Pricing
+- # Find the Perfect Plan for You
+- Choose the Cin7 plan that best fits your business needs, whether you’re starting small, scaling fast or cementing your position as the market leader, we have flexible features to support your growth.
+- $349
+- \*Prices are in USD and exclude taxes. Pricing shown is for new customers.
+- Features
+- Access for 5 users
+- 2 e-commerce and app integrations (more available for purchase)
+- Unlimited inventory locations
+- Gives businesses the planning tools they need to support growing order volumes.
+- $599
+- Access for 10 users
+- 4 e-commerce and app integrations (more available for purchase)
+- Material requirements planning
+- $1,199
+- Access for 15 users
+
+### id-559 — Inventory Management Software Pricing | Unleashed
+URL: https://www.unleashedsoftware.com/en-us/pricing/
+Chars: 21072
+- # **Pricing that works for you**
+- Your business is unique – so Unleashed delivers packages that match your needs, with the features and flexibility you want. Start a no-obligation free trial with all features enabled, then build a bundle that suits you – or talk to a consul
+- **$99USD**
+- **Paid monthly. Excludes applicable taxes**
+- [Start 14-day free trial](https://au.unleashedsoftware.com/v2/Account/RegisterTrial?plan_select=lite)
+- **$399USD**
+- [Start 14-day free trial](https://au.unleashedsoftware.com/v2/Account/RegisterTrial?plan_select=core)
+- The ultimate platform for fast-growing firms. Leverage advanced Business Intelligence and demand forecasting to release working capital and tackle new markets with data-driven confidence.
+- **$729USD**
+- [Start 14-day free trial](https://au.unleashedsoftware.com/v2/Account/RegisterTrial?plan_select=pro)
+- ## Compare plans
+- Can't decide which Unleashed bundle is right for you? Compare features below or follow our [bundle comparison guide](https://www.unleashedsoftware.com/pricing/which-unleashed-bundle-is-right-for-me/ "Which Unleashed bundle is right for me")
+- Plan Type
+- Features:
+- $ 99USD
+- $ 399USD
+
+### id-560 — Katana Pricing: Advantage Plan for Multi-Channel Inventory
+URL: https://katanamrp.com/pricing/
+Chars: 11521
+- Pricing
+- # Pricing that fits the way you work
+- ![](https://katanamrp.com/wp-content/uploads/2026/10/icon-free-1.svg)
+- ## **Free**
+- **$0, no card required**
+- [Try it free](https://katanamrp.com/talk-to-sales/?ref=pricing_free)
+- - Unlimited users, integrations and multiple locations
+- - Basic Katana features
+- - API access
+- **Custom pricing**
+- [Talk to our team](https://katanamrp.com/talk-to-sales/?ref=pricing_adv)
+- - Unlimited SKUs, users, integrations and multiple locations
+- - A team that guides your setup and builds your custom integrations, reports and automations
+- ![Katana is one of the best supply chain & logistics product in G2](https://katanamrp.com/wp-content/uploads/2026/10/g2-best-software.svg)![Katana is High performer in G2](https://katanamrp.com/wp-content/uploads/2026/10/G2-High-Performer.s
+- Pricing that starts with your business
+- ## How does Katana’s pricing work?
+
+### id-561 — Inventory Software Pricing, Plans and Costs | Fishbowl
+URL: https://www.fishbowl.ai/pricing
+Chars: 16381
+- # Inventory & manufacturing software pricing and plans
+- ## Fishbowl pricing, out in the open
+- All prices billed annually. Fishbowl Advanced is quoted to your users and deployment.
+- [Fishbowl Advanced](https://www.fishbowl.ai/pricing#advanced) [Find my plan](https://www.fishbowl.ai/pricing#find-your-plan)
+- $
+- USD/mo
+- 2 users
+- [Request a Demo](https://www.fishbowl.ai/demo?plan=essentials) [View all features](https://www.fishbowl.ai/pricing#compare) [Request a Demo](https://www.fishbowl.ai/demo?plan=essentials) [View all features](https://www.fishbowl.ai/pricing#c
+- 5 users
+- [Request a Demo](https://www.fishbowl.ai/demo?plan=growth) [View all features](https://www.fishbowl.ai/pricing#compare) [Request a Demo](https://www.fishbowl.ai/demo?plan=growth) [View all features](https://www.fishbowl.ai/pricing#compare)
+- - Unlimited warehouses
+- 10 users
+- For lot-tracked, audit-ready operations; food & beverage, chemicals, and other regulated categories.
+- [Request a Demo](https://www.fishbowl.ai/demo?plan=scale) [View all features](https://www.fishbowl.ai/pricing#compare) [Request a Demo](https://www.fishbowl.ai/demo?plan=scale) [View all features](https://www.fishbowl.ai/pricing#compare)
+- - Demand forecasting & planning
+- - Audit trails & advanced permissions
+
+### id-563 — Pricing Plans - Sortly | Free 14 Day Trials Available!
+URL: https://www.sortly.com/pricing/
+Chars: 10062
+- # Start Your 14-Day Free Trial Today.
+- ##### Transform how your business does inventory with our powerful, easy-to-use solution. Find the right Sortly plan for you.
+- Save 50% with a yearly plan
+- YearlyMonthly
+- ![Sortly free plan logo](https://media.sortly.com/wp-content/uploads/2023/08/08165055/free.svg)
+- ## Free
+- $0 USD/mo.
+- ![Sortly advanced plan logo](https://media.sortly.com/wp-content/uploads/2023/08/08165111/advanced.svg)
+- $49$24 USD/mo.\*
+- Switch to yearly toYou'll save $300!
+- Billed at $288/yr.
+- [Start Free Trial](https://app.sortly.com/registration?plan=advanced&trial=true&interval=year) [Start Free Trial](https://app.sortly.com/registration?plan=advanced&trial=true&interval=month) [Buy Now](https://app.sortly.com/registration?pla
+- - Unlimited QR Code Label Creation
+- \\* 50% discount applies only to first year of new customer subscriptions. After the first year, a 20% discount applies to all yearly plans.
+- ![Sortly ultra plan logo](https://media.sortly.com/wp-content/uploads/2023/08/08165423/ultra.svg)
+- $149$74 USD/mo.\*
+
+### id-564 — Pricing | Descartes Finale
+URL: https://www.finaleinventory.com/pricing/
+Chars: 10067
+- [Home](https://www.finaleinventory.com/)5Pricing
+- # Pricing that scales with your operations
+- $499 /month
+- Best for 1–2 warehouses, early operational complexity; Quickest way to ditch spreadsheets and to get your business in order for growth. [More details.](https://www.finaleinventory.com/pricing/?plan=essentials#pricing-details)
+- [Request a Demo](https://www.finaleinventory.com/pricing/?plan=essentials#request-a-demo)
+- $799 /month
+- Most common starting point for growing businesses. Built for daily operational reliability across channels and warehouses, with room to scale. [More details.](https://www.finaleinventory.com/pricing/?plan=growth#pricing-details)
+- [Request a Demo](https://www.finaleinventory.com/pricing/?plan=growth#request-a-demo)
+- Custom pricing
+- Built for high-volume, complex operations requiring advanced workflows, dedicated support, and guaranteed uptime. [More details.](https://www.finaleinventory.com/pricing/?plan=enterprise#pricing-details)
+- [Request a Demo](https://www.finaleinventory.com/pricing/?plan=enterprise#request-a-demo)
+- ![G2 Users Love Us](https://www.finaleinventory.com/wp-content/uploads/2026/02/finale_g2_badge_users_love_us.svg)
+- ![Shopify Integration](https://www.finaleinventory.com/wp-content/uploads/integrations/color-logo_shopify.svg)
+- ![Amazon Integration](https://www.finaleinventory.com/wp-content/uploads/integrations/color-logo_amazon.svg)
+- ![Walmart Marketplace Integration](https://www.finaleinventory.com/wp-content/uploads/integrations/color-logo_walmart-marketplace.svg)
+- ![QuickBooks Integration](https://www.finaleinventory.com/wp-content/uploads/integrations/color-logo_quickbooks.svg)
+
+### id-565 — Pricing | Ordoro
+URL: https://www.ordoro.com/pricing
+Chars: 8627
+- **FREE**
+- [See Shipping Plans](https://www.ordoro.com/pricing#shipping_plans) →
+- $ **349**/mo
+- [See Inventory Plans](https://www.ordoro.com/pricing#inventory_plans) →
+- $ **299**/mo
+- [See Dropshipping Plans](https://www.ordoro.com/pricing#dropshipping_plans) →
+- 15-day free trial. No credit card required.
+- Need more than one Ordoro app? Ask our team about bundled pricing.
+- ### Ordoro Shipping Plans
+- Find the Shipping plan that fits how you manage orders, carriers, automation, and fulfillment.
+- | **FREE** | $ **59**/mo | $ **149**/mo |
+- | **Features** |
+- | **Monthly Label Count** | 100\* | 3,000\*\* | UNLIMITED |
+- | **Sales Channels** | 1 | 5 | UNLIMITED |
+- | **Ship-From Locations** | 1 | 5 | UNLIMITED |
+- | **Users** | 1 | UNLIMITED | UNLIMITED |
+
+### id-566 — Ecommerce Software Pricing | Linnworks
+URL: https://www.linnworks.com/pricing/
+Chars: 11659
+- PRICING
+- # Tailored pricing for easier ecommerce operations.
+- Plans are priced on order volume, not revenue. **No percentage fees, ever**.
+- Every package includes a **guided onboarding plan**.
+- Build automated workflows with the Rules Engine to sort, organize, and action orders with unlimited routing rules.
+- #### Unlimited shipping label printing
+- #### Native shipping integrations
+- Use platform insights to decide which stock needs to be moved from storage to the picking area to fulfill orders.
+- ![Logo Directplants Gray](https://www.linnworks.com/wp-content/uploads/2026/08/logo-directplants-gray.webp)
+- “The ability to **quickly update SKUs and sync inventory levels** means I don’t have to worry about overselling or underselling, freeing up my time to focus on the business.”
+- **Shaun,** Direct Plants
+- ## Integrations and apps
+- Access a wide network of ecommerce tools that complement your operations, from marketplaces like Amazon and TikTok Shop to D2C platforms and shipping providers. Integrations are unlimited, easy to add, and usually free.
+- #### Channel integrations
+- Connect to the latest and greatest selling channels to expand your customer base with 600+ channel integrations.
+- #### Accounting integrations
+
+### id-567 — How Much Does Extensiv Integration Manager Cost - Extensiv
+URL: https://help.extensiv.com/en_US/365762-faq/1619860-how-much-does-extensiv-integration-manager-cost
+Chars: 5566
+- # How Much Does Extensiv Integration Manager Cost
+- This article provides details on the plans and pricing for Extensiv Integration Manager. It also includes information on the type of support you can expect in addition to the plan you select.
+- ### Free Trial
+- Start an Integration Manager Free Trial by clicking [here](https://app.cartrover.com/signup.php?__hstc=120716247.df5c49b033bb3e68cc661dbcdb6ff6aa.1742833375977.1747407529771.1748875408698.6&__hssc=120716247.3.1748875408698&__hsfp=2110825676
+- ## Plans and pricing
+- Merchant Plan (Integrations Only)
+- EDI Merchant Plan
+- 3PL Plan (Integrations Only)
+- Master Account Plan
+- - $39/month
+- - First month is free
+- - Base Fee Includes One Standard Integration
+- - No Order Volume or User Limits
+- - Additional Standard Order Sources $15/mo
+- - Additional Premium Order Sources $30/mo
+- #### Onboarding (optional) - $99
+
+### id-568 — WMS Pricing | Plans Start at $15,000/Year | ShipHero
+URL: https://www.shiphero.com/pricing
+Chars: 31884
+- PRICING
+- # WMS pricing that grows with your volume, not your headcount
+- ShipHero plans start at $15,000 a year. Your price is set by your annual shipment and order volume, store connections, the features you need, and any hardware or support add-ons. Users, SKUs, warehouses, and 3PL clients are never metered.
+- [Get your custom quote](https://www.shiphero.com/speak-with-us) [Ballpark your cost](https://www.shiphero.com/pricing#estimate)
+- Unused shipments roll over on multi-year plans
+- AI Toolkit with MCP included free
+- PLANS
+- Typical starting rates to help you plan. Every operation is different, and your final pricing comes from a conversation with our team.
+- | Compare plans | Core<br>Starts at<br>$15,000/year<br>For brands and 3PLs moving up to a real WMS.<br> [Get a quote](https://www.shiphero.com/speak-with-us) | Growth<br>Built for scale<br>Custom<br>For high-volume DTC and wholesale operati
+- | DTC shipments included per year | 15,000 | Custom allotment | Custom allotment |
+- | Wholesale orders included per year | None | Custom allotment | Custom allotment |
+- | DTC shipments over your allotment | Prepay from $0.30 per shipment, lower as you add more. Pay-as-you-go is 20% higher, from $0.36.<br>See volume tiers<br>Per extra shipment<br>Extra shipmentsPrepaidPay-as-you-go1 to 10,000$0.30$0.3610,00
+- | Wholesale orders over your allotment | $2.10 per order pay-as-you-go. Prepay from $2.00 per order, lower as you add more.<br>See volume tiers<br>Prepaid, per wholesale order<br>Orders 1 to 2,000$2.002,001 to 4,000$1.944,001 to 5,000$1.882
+- | API capacity | Standard | Standard | Increased |
+- | Onboarding | Guided, with live training | Guided, with live training | Custom onboarding plan |
+- | [Single sign-on (SSO)](https://www.shiphero.com/single-sign-on) | Included free on every plan |
+
+### id-569 — ShipBob Pricing: ShipBob's Outsourced Fulfillment Service Costs
+URL: https://www.shipbob.com/au/pricing/
+Chars: 12406
+- # **Clear outsourced** **order fulfilment pricing**
+- ShipBob’s pricing is reflective of a total fulfilment cost for direct-to-consumer order fulfilment, so you’ll know exactly what your costs will be. Standard fees for ShipBob include:
+- ### **Request Fulfilment Pricing**
+- - Saudi Arabia (+966)
+- ###### FEATURED CLIENT
+- > With ShipBob, billing is straightforward and transparent. And expanding from 2 to 4 warehouses has translated into $1.5 million in freight cost savings.
+- > I think the first thing that really came through with ShipBob was that the pricing structure was very easy to understand. The pricing was competitive, but most importantly, the services were excellent.
+- > With ShipBob’s Inventory Placement Program, not only has transit time dropped, but we reduced fulfilment costs by over $2/order compared with our old 3PL. This combination has been key to profitable growth this year.
+- ShipBob’s software is completely free for all customers, as well as connecting all turnkey integrations. As a ShipBob customer, you will use the dashboard to connect your ecommerce store(s) and manage your inventory, orders, shipments, and 
+- #### Does ShipBob offer any boxes and packing supplies for free?
+- We have negotiated bulk discounts from major multinational couriers like UPS, USPS, FedEx, DHL, for both domestic and international rates and many other regional couriers across different service levels, and pass those savings on to you.
+- Yes, ShipBob’s WMS is available for merchants with US-based warehouse(s). Learn more about ShipBob WMS [here](https://www.shipbob.com/au/product/wms/), or request WMS pricing [here](https://www.shipbob.com/au/wms-pricing/).
+- > ShipBob’s simplified pricing model has always been very important for us. In addition to the cost structure, it’s been good financially on the sales as well; over time, offering bundles through ShipBob has actually increased our overall o
+
+### id-571 — Plans & Pricing | Copy.ai
+URL: https://www.copy.ai/prices
+Chars: 5029
+- # Copy.ai pricing
+- - Unlimited Words in Chat
+- - Unlimited Chat Projects
+- **Monthly**
+- Annually
+- $29/mo
+- Billed monthly
+- Get started](https://app.copy.ai/checkout?plan=monthly&tier=1)
+- - 75 Seats
+- - 20K Workflow Credits/Mo
+- $1,000/mo
+- Billed $12,000/yr
+- Get started](https://app.copy.ai/checkout?plan=annual&tier=3)
+- - 150 Seats
+- - 45K Workflow Credits/Mo
+- **$2,000/mo**
+
+### id-572 — WRITER plans
+URL: https://writer.com/plans/
+Chars: 10324
+- # Plans & Pricing
+- [Try for free](https://app.writer.com/register)
+- **14-day free trial.** No credit card required.
+- - Up to 5 users
+- [Contact sales](https://writer.com/plans/#contact-sales)
+- - As many users, teams, and free collaborators as needed
+- - Granular agent governance, observability, and auditability
+- ## Compare plans and features
+- | | [Try for free](https://app.writer.com/register) | [Contact sales](https://writer.com/plans/#contact-sales) |
+- | Control Center | Limited Access | Full Access |
+- | Users included | Up to 5 users | As many as needed |
+- | Build access | Required for all users | As many as needed |
+- | Playbooks | 5 | Unlimited |
+- | Scheduled routines | Up to 3 | Unlimited |
+- | Storage | No | 50 GB in a single graph |
+- | Active connectors | Up to 3 | Unlimited |
+
+### id-573 — Anyword | Pricing & Plans
+URL: https://www.anyword.com/pricing
+Chars: 32467
+- - [Why Anyword?](https://www.anyword.com/pricing#)
+- - [Pricing](https://www.anyword.com/pricing)
+- [Sign in](https://go.anyword.com/login) [Request demo](https://www.anyword.com/enterprise-demo) [Try it now](https://www.anyword.com/pricing#)
+- # Plans & Pricing Designed to Grow With Your Business
+- [Monthly](https://www.anyword.com/pricing#w-tabs-0-data-w-pane-0) [Yearly](https://www.anyword.com/pricing#w-tabs-0-data-w-pane-1)
+- For solo marketers & freelancers who want on-brand content backed by Anyword’s performance data.
+- $ **49**
+- your 7-day free trial\
+- for free](https://www.anyword.com/pricing#) [Buy Now\
+- for free](https://go.anyword.com/upgrade/checkout?plan=pp_starter&billing_cycle=monthly)
+- # Starter plan includes:
+- Unlimited copy generation
+- $ **99**
+- for free](https://go.anyword.com/upgrade/checkout?plan=pp_data_driven&billing_cycle=monthly)
+- Includes 3 seats
+- Custom pricing
+
+### id-574 — Pricing | Writesonic AI Search Visibility Platform
+URL: https://writesonic.com/pricing
+Chars: 40244
+- [ForBrands](https://writesonic.com/pricing) [ForAgencies](https://writesonic.com/pricing/agencies)
+- # Plans & Pricing
+- ### Find which prompts recommend your competitors instead of you. Fix what matters most first. Prove the ROI. Try it free for 7 days.
+- Monthly
+- AnnualSave 20%
+- ### $79
+- Save $240/year
+- per month, billed annually
+- [Startfreetrial](https://platform.writesonic.com/login?plan=essentials&billing=yearly)
+- - 5 SEO technical audits
+- - Unlimited team members
+- [See all features](https://writesonic.com/pricing#compare-plans)
+- ### $199
+- Save $600/year
+- [Startfreetrial](https://platform.writesonic.com/login?plan=pro&billing=yearly)
+- - 10 SEO technical audits
+
+### id-575 — Simple pricing for the work you do — Rytr
+URL: https://rytr.me/pricing
+Chars: 1736
+- # Simple pricing for the work you do
+- Choose Free, Personal, or Pro. Save 20% with yearly billing.
+- ### Free
+- Free forever
+- **Free**
+- - 25 Engage actions per month
+- [Get Free](https://app.rytr.me/signup)
+- **$19**/mo
+- - 250 Engage actions per month
+- - 10 person research runs per month
+- For communication power users
+- **$49**/mo
+- - 2,000 Engage actions per month
+- - 50 person research runs per month
+- ## Pricing questions, answered
+- Everything you need to know about plans, billing, and what's included.
