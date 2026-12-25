@@ -5119,3 +5119,364 @@ Chars: 9217
 - - All features from the Pro Plan
 - - Query Data API
 - - SLO Reporting API
+
+
+### id-324 — Pricing | Splunk
+URL: https://www.splunk.com/en_us/products/pricing.html
+Chars: 21259
+- - [Deutsch](https://www.splunk.com/de_de/products/pricing.html)
+- - [Francais](https://www.splunk.com/fr_fr/products/pricing.html)
+- - [日本語](https://www.splunk.com/ja_jp/products/pricing.html)
+- - [한국어](https://www.splunk.com/ko_kr/products/pricing.html)
+- - [中文](https://www.splunk.com/zh_cn/products/pricing.html)
+- - [繁體中文](https://www.splunk.com/zh_tw/products/pricing.html)
+- [Pricing](https://www.splunk.com/en_us/products/pricing.html)
+- Pricing
+- - [Pricing Models](https://www.splunk.com/en_us/products/pricing/pricing-models.html)
+- - [FAQ](https://www.splunk.com/en_us/products/pricing.html#faq)
+- # Splunk pricing
+- See new Splunk pricing and ways to save. Get a quote now.
+- - Choose from activity-based, workload, or ingest pricing
+- - Unlimited users and ability to scale to petabytes of data
+- - Built-in data filtering and cost controls to eliminate billing surprises
+- Use the Splunk-managed SaaS version of Splunk. Choose from activity-based, ingest, or workload pricing for unlimited users.
+
+### id-325 — Pricing and Plans | Replit
+URL: https://replit.com/pricing
+Chars: 2236
+- # Pricing
+- Choose the best plan for you.
+- Monthly
+- Yearly
+- $20 $18 / month, billed annually
+- Up to 30 hours of chat on Free Mode
+- Up to 60 projects on Free Mode
+- $20 towards more powerful models
+- Unlimited workspaces
+- AI integrations
+- [Try now](https://replit.com/signup?goto=%2F%7E%3Fupgrade%3Ddirect_pricing%26plan%3Dhacker_pro%26period%3Dyearly)
+- $100 $90 / month, billed annually
+- Even more Free Mode usage
+- $100 towards most powerful models
+- [Upgrade to Pro](https://replit.com/signup?goto=%2F%7E%3Fupgrade%3Ddirect_pricing%26plan%3Dpro%26period%3Dyearly%26tier%3D100)
+- SSO, SCIM & audit logs
+
+### id-326 — https://codesandbox.stream/pricing
+URL: https://codesandbox.stream/pricing
+Chars: 4190
+- ## Free to learn and experiment. Pay as you grow.
+- $0
+- [Get started for free](https://codesandbox.stream/new?utm_source=pricing)
+- Usage
+- - checkUnlimited Browser & VM Sandboxes
+- VM Sandboxes run on virtual machines and require VM credits.
+- Features
+- Programmatically create and manage Sandboxes at scale, but limited to 10 concurrent VM Sandboxes.
+- ScalePay as you go with a monthly subscription
+- $170
+- per month per workspace
+- [Start your Scale plan](https://codesandbox.stream/upgrade?workspace=53955a38-536a-46bf-a7b3-836b7ffb3963&plan=builder&interval=browser&utm_source=pricing)
+- - check160 hours of monthly VM credits
+- Credits measure VM runtime and apply to VM Sandboxes.
+- - checkAccess to on-demand VM credits
+- priced at $0.15 per hour
+
+### id-327 — StackBlitz | Pricing | Instant Dev Environments | Click. Code. Done.
+URL: https://stackblitz.com/pricing
+Chars: 4598
+- ## Simple, transparent pricing
+- Start with a free account to speed up your workflow on public projects or boost your entire team with instantly-opening production environments.
+- - Unlimited public projects
+- - Plus all the features of **[Bolt Personal](https://bolt.new/?showPricing=true)**
+- billed annually or $25 billed monthly [Get started](https://stackblitz.com/settings/billing?plan=pro)
+- - Unlimited file uploads
+- - Securely connect with backends and APIs running on localhost
+- - Access CORS-protected APIs
+- - Plus all the features of **[Bolt Pro](https://bolt.new/?showPricing=true)**
+- TeamsFor teams of up to 10 users looking to collaborate more easily on web development.
+- billed annually or $60 billed monthly [Get started](https://stackblitz.com/settings/billing?plan=teams)
+- - Team management and billing console
+- - Plus all the features of **[Bolt Teams](https://bolt.new/?showPricing=true)**
+- Enterprise & Self-hostedFor teams of more than 10 users looking for increased security & customization.
+- - WebContainer API
+- - Custom SSO integration
+
+### id-328 — Plans & pricing: Bolt’s AI powered website and app builder
+URL: https://bolt.new/pricing
+Chars: 5370
+- # Explore plans
+- Start for free. Upgrade as you grow.
+- Free
+- $0/ month
+- Build for free with usage and hosting limits.
+- - 300K daily token limit (~3 prompts)
+- - Unlimited databases
+- - Not included: Limited hosting capacity
+- $25/ month
+- - No daily token limit
+- - Unlimited collaborators
+- - Secure data storage with SOC 2 Type II
+- - [Connectors and MCPs](https://support.bolt.new/integrations/mcp)
+- $30/ month / paid seat
+- - Simplified billing
+- Custom pricing
+
+### id-330 — Pricing · Appwrite
+URL: https://appwrite.io/pricing
+Chars: 20892
+- [Ask ChatGPT](https://chatgpt.com/?hints=search&q=Read%20https%3A%2F%2Fappwrite.io%2Fpricing.md%20so%20I%20can%20ask%20questions%20about%20Appwrite%20pricing%20and%20which%20plan%20fits%20my%20project.) [Ask Claude](https://claude.ai/new?q=
+- ## Free
+- $0
+- - Unlimited API requests
+- - Unlimited hosted sites
+- - 75K monthly active users
+- - 2GB storage
+- Usage limits are shared across your projects. Projects pause after 1 week of inactivity.
+- $25/month
+- $10 of compute credits for database usage included every month.
+- - Unlimited databases, buckets, and functions
+- - Unlimited members and roles
+- - 200K monthly active users
+- - 150GB storage
+- Included usage is per project. SSO and HIPAA BAA are available as add-ons.
+- For enterprises that need more power, premium support, and advanced security features.
+
+### id-331 — Choose Your Plan
+URL: https://www.convex.dev/pricing
+Chars: 13496
+- # Choose Your Plan
+- [Machine-readable pricing (JSON)](https://www.convex.dev/pricing/pricing.json)
+- ## Plans
+- [Start for Free](https://www.convex.dev/start)
+- ### Free & Starter
+- Freeor $0/month and pay as you go
+- - File storage
+- - Selectable data region
+- $25per developer/month
+- - Everything in **Free & Starter**, plus…
+- [See Plans](https://www.convex.dev/enterprise/pricing)
+- For teams scaling rapidly and established products requiring custom solutions
+- $2,500monthly minimum
+- - All **Professional** features, plus…
+- - Volume pricing
+- ## Feature Comparison
+
+### id-332 — Plans and Pricing | Hasura GraphQL Docs
+URL: https://hasura.io/docs/2.0/hasura-cloud/plans/
+Chars: 6914
+- # Plans and Pricing
+- Available on: [Cloud Free](https://hasura.io/docs/2.0/hasura-cloud/overview/#cloud-free), [Cloud Professional](https://hasura.io/docs/2.0/hasura-cloud/overview/#cloud-professional), [Cloud Enterprise](https://hasura.io/docs/2.0/hasura-cloud
+- [Hasura Cloud](https://cloud.hasura.io/) offers three plans: Hasura Cloud Free, Hasura Cloud Professional, and Hasura
+- Hasura Cloud billing is based on the consumption of resources. For paid plans, you can either pay as you go monthly in
+- arrears with the Cloud Professional Plan, or make an annual commitment with an upfront payment for the usage with the
+- Cloud Enterprise Plan.
+- Below, you'll find a guide to help you choose the right plan for your use case, an overview of each plan, and details on
+- how we calculate billing. Check out our [pricing FAQ](https://hasura.io/pricing#faq) for common questions.
+- ## Choose the right plan
+- To help you choose the right plan for your use case, this section describes the application types and use cases that are
+- best suited for each plan. For a full feature comparison list, see the [pricing page](https://hasura.io/pricing). To
+- better understand how we calculate billing, see the [billing calculation](https://hasura.io/docs/2.0/hasura-cloud/plans/#billing-calculations) section.
+- | Application type | Plan | Features |
+- | - Testing, starter, and hobby projects | **Cloud Free**: If you're interested in trying out Hasura Cloud, you can start with the Cloud Free plan. It's completely free to use, requires no credit card, and gives you a fully-managed GraphQL 
+- | - Low-scale production APIs | **Cloud Professional**: If you're building a low-scale production API, you can start with the Cloud Professional plan. It's a pay-as-you-go monthly subscription plan. You only pay for your consumption every m
+- | - High-scale production APIs<br>- Mission-critical APIs<br>- APIs with security and compliance needs | **Cloud Enterprise**: For APIs that are mission-critical, require high-scale, and have security and compliance needs, we have the Cloud
+
+### id-334 — AWS Amplify Pricing | Front-End Web & Mobile | Amazon Web Services 
+URL: https://aws.amazon.com/amplify/pricing/
+Chars: 14494
+- - [Features](https://aws.amazon.com/amplify/features/?nc=sn&loc=2)
+- - [Pricing](https://aws.amazon.com/amplify/pricing/?nc=sn&loc=3)
+- # AWS Amplify pricing
+- One pricing plan for your entire account and team
+- [Start building free](https://console.aws.amazon.com/amplifygen3/plan/manage)
+- ## Amplify pricing plans
+- Get hosting, a serverless PostgreSQL database, authentication, and a data API, all in a single plan. Invite teammates to your plan at no extra cost.
+- $0 /mo
+- - 1 GB database storage per backend
+- [Try Amplify for free](https://console.aws.amazon.com/amplifygen3/plan/manage)
+- $20 /mo
+- - 10 GB database storage, pooled
+- [Start building](https://console.aws.amazon.com/amplifygen3/plan/manage)
+- $45 /mo
+- - 20 GB database storage, pooled
+- | Compute memory | GB-hour | $0.016 |
+
+### id-335 — Xano | Pricing: Start Free, Scale as You Grow
+URL: https://www.xano.com/pricing/
+Chars: 12858
+- # Scalable plans that grow with you
+- Adjust your plans instantly as you grow.
+- Transparent, flexible pricing - no surprises.
+- ## Free
+- $0
+- [Get started](https://app.xano.com/signup?plan=build&origin=marketing&freq=annual)
+- Unlimited serverless Lambda functions
+- API builder
+- Unlimited REST APIs (rate limited)
+- 1 GB image storage (watermarked)
+- \*Rate limits
+- The Free plan is limited to 10 API requests per 20 seconds
+- $85
+- Billed annually ($99/month billed monthly)
+- [Get started](https://app.xano.com/signup?plan=essential2&origin=marketing&freq=annual)
+- Everything in Free plus:
+
+### id-337 — Bubble Pricing — Start Free, Scale as You Grow
+URL: https://bubble.io/pricing
+Chars: 14703
+- # BUBBLE PRICING
+- ## Start building for free
+- Bubble now comes with everything you need to build web, iOS, and Android apps. Build any app for free, and upgrade to Starter when you’re ready to launch.
+- ![Illustration of Bubble's native mobile product offering](https://49291ba917ced6f25ff01e5cc5b9a691.cdn.bubble.io/cdn-cgi/image/f=auto,w=512,h=399,fit=contain,dpr=1/f1748458763277x884371259729470600/Pricing-Hero.webp)
+- Save up to 20% annually
+- ### Free
+- $
+- 500 AI credits/mo
+- Free features:
+- 50K workload units/mo
+- API connector
+- Billed annually
+- 1,000 AI credits/mo
+- Starter features:
+- All Free features
+- 175K workload units/mo
+
+### id-338 — Pricing · FlutterFlow
+URL: https://www.flutterflow.io/pricing
+Chars: 11902
+- # Pricing
+- Save 25% when billed yearly
+- Monthly equivalents rounded; exact yearly totals shown below.
+- - ## Free
+- Free in Studio
+- **$0** a month
+- Try it, with a free AI allowance.
+- [Start free](https://build.flutterflow.io/signin?returnTo=%2Faccount%2Fusage&ff_referrer=https%3A%2F%2Fwww.google.com%2F)
+- - A free AI allowance
+- - ## BasicSave 25% yearly
+- **$39** a month
+- **$29** a month$351 billed yearly
+- Usage for a simple app.
+- [Get Basic](https://build.flutterflow.io/signin?returnTo=%2Faccount%2Fusage&ff_referrer=https%3A%2F%2Fwww.google.com%2F)
+- - AI usage for a simple app
+- - Unlimited projects
+
+### id-339 — Adalo Plans & Pricing — Build Free, AI Included | Adalo
+URL: https://www.adalo.com/pricing/
+Chars: 9682
+- No usage-based charges. No surprise fees. Just flat, predictable pricing.
+- ## Free
+- $0
+- free forever
+- [Start Building Free](https://app.adalo.com/signup)
+- - One free app build
+- - Unlimited test apps
+- ~~Full price $65~~ $30
+- for your first month, then $65 per monthper month, billed quarterly ($175.50)per month, billed yearly ($624)
+- (regional discount)
+- Everything in Free, plus:
+- - No prompt limit
+- - Extra AI credits
+- ~~Full price $200~~ $200
+- per monthper month, billed quarterly ($540)per month, billed yearly ($1,920)
+- - Unlimited instant updates
+
+### id-340 — Pricing and plans | Draftbit
+URL: https://draftbit.com/pricing/
+Chars: 16635
+- # Start for free. Upgrade to go live.
+- No long-term commitment. Switch plans at any time when you need more publishing, more power,
+- Start free, ship sooner, and upgrade when you need more.
+- ## Free
+- $0
+- Free Forever
+- - Build with Claude Code & OpenAI Codex
+- - All Visual Editing features
+- - Use your own AI subscription or API key (20 agent runs a week)
+- - 5,000 credits to get started
+- $12
+- /month, billed yearly
+- Add editor seats for $8/seat/mo
+- Works with your Claude or ChatGPT subscription, or your own API key.
+- Everything in Free, plus:
+- - Unlimited Projects
+
+### id-341 — Plans and pricing - Softr
+URL: https://www.softr.io/pricing
+Chars: 23270
+- # Powerful apps. Simple pricing.
+- ![NBA](https://assets.softr-files.com/pricing/social-proof/logo-nba.svg)![Google](https://assets.softr-files.com/pricing/social-proof/logo-google.png)![Clay](https://assets.softr-files.com/pricing/social-proof/logo-clay.png)![UPS](https://a
+- ### Free
+- [Get started](https://studio.softr.io/workspace/billing?planId=free&billingCycle=year)
+- AI credits add-on packs, on top of the credits included in the plan: 100 credits $10/month, 200 credits $20/month, 500 credits $50/month, 1,000 credits $100/month, 2,000 credits $200/month, 5,000 credits $500/month
+- - Unlimited Apps, Databases, Workflows, and Agents
+- ![Airtable](https://assets.softr-files.com/pricing/integrations/icons/airtable.svg)![Notion](https://assets.softr-files.com/pricing/integrations/icons/notion.svg)![Google Sheets](https://assets.softr-files.com/pricing/integrations/icons/goo
+- - App users5
+- - Workflow actions500/mo
+- $19$25/monthBasic: $25/month billed monthly, or $19/month billed annually ($228/year)
+- [Try free](https://studio.softr.io/workspace/billing?planId=basic&billingCycle=year)
+- Everything in Free, plus
+- - Additional$5/mo$6/moBasic: extra builders $6/month billed monthly, or $5/month billed annually
+- - App usersTeam: 5 + Client: 55 + 5
+- - Workflow actions2.5K/mo
+- $99$119/monthPro: $119/month billed monthly, or $99/month billed annually ($1,188/year)
+
+### id-342 — Glide Classic: Pricing & Plans
+URL: https://www.glideapps.com/classic/pricing
+Chars: 11661
+- # Plans and Pricing
+- ## Flexible plans and solutions for businesses of all sizes.
+- - Free
+- Free
+- ### Usage
+- - [![Glide Tables](https://www.glideapps.com/_next/image?url=%2Fimages%2Fpricing%2F2024%2Fdata-sources%2Fglide.png&w=48&q=75)](https://www.glideapps.com/data-sources)
+- ### Key Features
+- $
+- per month
+- billedyearly
+- $5/additional user
+- - [![Google Sheets](https://www.glideapps.com/_next/image?url=%2Fimages%2Fpricing%2F2024%2Fdata-sources%2Fgsheet.png&w=48&q=75)](https://www.glideapps.com/data-sources/google-sheets)
+- - [![Airtable](https://www.glideapps.com/_next/image?url=%2Fimages%2Fpricing%2F2024%2Fdata-sources%2Fairtable.png&w=48&q=75)](https://www.glideapps.com/data-sources/airtable)
+- - [![Excel](https://www.glideapps.com/_next/image?url=%2Fimages%2Fpricing%2F2024%2Fdata-sources%2Fexcel.png&w=48&q=75)](https://www.glideapps.com/data-sources/excel)
+- ### All Free features, plus
+- Call API
+
+### id-343 — Pricing | Retool
+URL: https://retool.com/pricing
+Chars: 9845
+- # Find the plan that works for you
+- ## Plans
+- ### Free
+- Free for everyone
+- £0/ mo
+- [Get started for free](https://login.retool.com/auth/signup?plan=free&source=en-GB-pricing)
+- - Included:Up to 5 users
+- - Not included:External users + embedded apps
+- - Not included:Audit logs
+- £8/ mo
+- £4/ mo
+- [Start free trial](https://login.retool.com/auth/signup?plan=team&source=en-GB-pricing)
+- - Included:Unlimited users
+- £40/ mo
+- £12/ mo
+- [Start free trial](https://login.retool.com/auth/signup?plan=business&source=en-GB-pricing)
+
+### id-344 — Appsmith pricing - simple, user-based pricing
+URL: https://www.appsmith.com/pricing
+Chars: 7440
+- # Simple, user-based pricing
+- No extra costs for developers, no complicated classes of users, just predictable pricing that aligns platform costs with value. From hobbyists to enterprises, Appsmith has a plan that fits your needs.
+- ## Free
+- $0
+- - Up to 5 users
+- $15
+- Everything in Free, plus
+- - Up to 99 users
+- - Multiple environments; unlimited Git repos and workspaces
+- - Premium integrations
+- - Audit logs
+- $2,500
+- For 100 users
+- [Contact us](https://www.appsmith.com/enterprise?lead_source=pricing%20page)
+- - Custom integrations
+- [See how our plans compare](https://www.appsmith.com/pricing#plan-comparison)
