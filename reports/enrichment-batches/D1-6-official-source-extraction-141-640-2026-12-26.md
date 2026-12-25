@@ -4774,3 +4774,348 @@ Chars: 3413
 - ## [Resource pricing](https://docs.railway.com/pricing\#resource-pricing)
 - | **RAM** | $10 / GB / month |
 - | **CPU** | $20 / vCPU / month |
+
+
+### id-304 — Pricing · Fly
+URL: https://fly.io/pricing/
+Chars: 9605
+- # Start for free, pay as you grow.
+- Compute bills by the second, storage on what you provision.
+- ## Pick a plan
+- Every plan runs the same platform, from a weekend project to production. Switch whenever you like.
+- [View usage pricing](https://fly.io/pricing/#usage)
+- ### Free
+- $0/ mo
+- includes $5 of
+- [usage](https://fly.io/pricing/#usage)
+- - A Developer Managed Postgres database, paid from the $5
+- - When your $5 and any purchased credit run out, you move to Developer
+- Card required for the monthly $5.
+- [Start for free](https://fly.io/app/sign-up/?plan=free)
+- - Everything in Free, with no cap on spend
+- - Up to 3 users
+- Usage is billed monthly. Cancel anytime.
+
+### id-305 — Cloud Application Platform Pricing & Plans | Heroku
+URL: https://www.heroku.com/pricing/
+Chars: 6615
+- # Heroku Product Pricing for Every Stage of Your App’s Journey
+- From [dynos](https://www.heroku.com/pricing/#dynos) to [data](https://www.heroku.com/pricing/#managed-data-services) to [AI](https://www.heroku.com/pricing/#ai), Heroku’s cloud application platform helps developers ship faster with less ops
+- [Dyno Pricing](https://www.heroku.com/pricing/#dynos) [Data Services Pricing](https://www.heroku.com/pricing/#managed-data-services) [Heroku AI Pricing](https://www.heroku.com/pricing/#ai)
+- Dynos are the heart of every Heroku app—lightweight, isolated containers that handle your code, dependencies, and scaling. They are the building blocks that power any Heroku app, from simple to sophisticated. Heroku’s dyno management makes 
+- Choose from our trusted Cedar foundation for full platform integration and broad service access, or the Kubernetes-powered Fir for enhanced observability and fine-tuned control. Both offer the simplicity and performance Heroku is known for.
+- ![Dyno Icon](https://www.heroku.com/wp-content/uploads/2025/06/dyno-pricing-image.webp?w=800)
+- - [**Heroku Postgres**](https://www.heroku.com/postgres/): Delivers the world’s most advanced open-source database as a trusted, secure, and scalable service optimized for developers, ensuring data integrity and performance. We make it easy
+- - [**Apache Kafka on Heroku**](https://www.heroku.com/kafka/): Connects the leading open-source solution for handling streaming data with a fully managed service, enabling real-time data processing and robust event-driven architectures. Lea
+- ![Data icon](https://www.heroku.com/wp-content/uploads/2025/07/data-pricing-image.webp?w=800)
+- [Heroku Managed Inference and Agents](https://www.heroku.com/ai/managed-inference-and-agents/) empowers developers to rapidly integrate cutting-edge AI capabilities into their applications without the complexities of managing underlying AI 
+- ![Heroku AI](https://www.heroku.com/wp-content/uploads/2025/07/ai-pricing-image.webp?w=800)
+- Seamlessly sync data between Heroku Postgres and Salesforce with [Heroku Connect](https://www.heroku.com/connect/). Start free with the Demo Edition. Upgrade to Enterprise or Shield Editions—available exclusively to Heroku Enterprise custom
+- Basic Support is free for all Heroku customers and includes access to [documentation](https://devcenter.heroku.com/), [Trailhead](https://trailhead.salesforce.com/), [Trailblazer communities](https://trailblazercommunitygroups.com/), and ou
+- Heroku Add-on services are purchased through the [Heroku Elements Marketplace](https://elements.heroku.com/). The Marketplace offers easily-integrated solutions for app development and operation, including complex services, workflow tools, 
+- ![Heroku Elements Marketplace](https://www.heroku.com/wp-content/uploads/2025/07/addon-pricing-image.webp?w=800)
+
+### id-306 — Pricing and Plans | Netlify
+URL: https://www.netlify.com/pricing/
+Chars: 22401
+- # Start free. Pay for what your app actually uses.
+- [Calculate your cost](https://www.netlify.com/pricing/#calculator) [Full comparison](https://www.netlify.com/pricing/#pricing-table) [FAQ](https://www.netlify.com/pricing/#faq)
+- ## Plans
+- ### Free
+- Free forever.
+- Build and deploy free forever.
+- $0 forever
+- - Unlimited deploy previews
+- - Built-in database, storage, and AI
+- [Select plan](https://app.netlify.com/signup)
+- Billed monthly.
+- Top up your credits as needed.
+- $9 [See pricing in your dashboard](https://app.netlify.com/teams/~/billing/general#plan-details) month
+- Everything in Free, plus:
+- [Select plan](https://app.netlify.com/?upgrade=personal)
+- Pick your level of credits.
+
+### id-307 — Upsun PaaS predictable pricing | Upsun
+URL: https://upsun.com/pricing/
+Chars: 10497
+- # Predictable and transparent pricing that scales with you
+- Choose the resources your application needs and pay only for what you provision. No plans. No bundles.
+- Try Upsun with a free trial and ongoing credits that cover your first project. After that, you only pay for the resources you provision.
+- #### Start for free
+- $0 to begin
+- - 15-day free trial
+- - Monthly credit covering **1 project fee + 1 user license**
+- - Full access to all enterprise-grade features
+- - No credit card required
+- [Project resources](https://upsun.com/pricing/#project-resources) [User management](https://upsun.com/pricing/#user-licenses) [All features](https://upsun.com/pricing/#all-features) [All services](https://upsun.com/pricing/#all-services)
+- Select a currency
+- Receive a **3% sustainability credit** when you deploy to one of six eligible greener regions. The credit is applied to your monthly bill for provisioned resources. [Learn how](https://upsun.com/blog/greener-region-discount/)
+- Monthly
+- $0.034\*
+- $0.102\*
+- $0.014\*
+
+### id-308 — Pricing and plans — PlanetScale
+URL: https://planetscale.com/pricing
+Chars: 5531
+- # Pricing
+- You and your agent can query Vitess, Neki, and Postgres cluster pricing using SQL. Instructions and an agent-friendly version of the available catalog are in [pricing.md](https://planetscale.com/pricing.md).
+- Connect to pricing database
+- Role: `SELECT` only on `public.planetscale_prices`. SSL is required.
+- postgresql://pscale_api_hhdcchpiodja.dzken160d27q:pscale_pw_wa09rWwuQZQEWGS2eL0v7BlSGriZ6xgv@aws-us-east-1-3.pg.psdb.cloud:6432/postgres?sslmode=verify-full&sslrootcert=system
+- Example queries and the available catalog are in [pricing.md](https://planetscale.com/pricing.md).
+- Estimated monthly total:
+- $15
+- [Get started](https://auth.planetscale.com/sign-up)
+- ### Custom pricing
+- ### Additional regions
+- Deploy in any AWS or GCP region with at least 3 availability zones
+- ## Base Plan
+- The Base plan is what you get when you [sign up at PlanetScale](https://app.planetscale.com/new). No contract or sales interaction required. Pricing is resource-based, so you can upsize and downsize your instances as needed.
+- MySQL-compatible databases with horizontal sharding. Starting at $39/month. Pricing based on cluster size, VTGate configuration, and storage. Metal also available.
+- Postgres databases with horizontal sharding. Pricing is based on shard size and count, router configuration, replicas, storage, backup storage, and network usage. Metal also available.
+
+### id-309 — CockroachDB pricing: pay for what you use | Cockroach Labs
+URL: https://www.cockroachlabs.com/pricing/
+Chars: 21767
+- # Pay for what you run.Start free.
+- New organizations get $400 in free trial credits for their first 30 days.[Try for free](https://cockroachlabs.cloud/signup?referralId=pricing-nav)
+- Running CockroachDB yourself is free for businesses under $10M in annual revenue.[Download free](https://www.cockroachlabs.com/download/?loc=pricing-header)
+- [Compare editions](https://www.cockroachlabs.com/pricing/#compare) Prices for
+- Same Cockroach Labs pricing wherever you deploy.
+- Changing the cloud or region updates the fully managed prices on the page.Bring your own cloud: we run Mission Critical in your own AWS, GCP, or Azure account.
+- $0.092per vCPU-hour
+- = $67.16 per vCPU-month
+- [Try for free](https://cockroachlabs.cloud/signup?referralId=pricing-standard)
+- CloudsAWS and GCP, single or multi-region
+- StorageUsage-based, billed on the data you store
+- $0.162per vCPU-hour
+- = $118.26 per vCPU-month
+- [Try for free](https://cockroachlabs.cloud/signup?referralId=pricing-mission-critical)
+- Uptime SLA99.99% single-region, **99.999% multi-region**
+- CloudsAWS, GCP, and **Azure**, single or multi-region
+
+### id-310 — Pricing 2026: Plans, Usage Rates, and Billing | Pinecone
+URL: https://www.pinecone.io/pricing/
+Chars: 24681
+- Pricing
+- # Start free, scale effortlessly
+- Pinecone runs on fully managed infrastructure that scales with you. Start building today with product and support plans tailored to your needs.
+- | Feature | Starter | Builder | Standard | Enterprise |
+- | ## Starter<br>For trying out and for small applications.<br>[Start for free](https://app.pinecone.io/organizations/-/settings/billing)<br>Free<br>[View included usage](https://www.pinecone.io/pricing/#plan-comparison-table)<br>Pinecone Da
+- | ## Builder<br>NEW<br>For solo developers and small teams.<br>[Get started](https://app.pinecone.io/organizations/-/settings/billing)<br>$20/month flat<br>Everything in Starter<br>Increased usage limits<br>Choose your cloud and region<br>M
+- | ## Standard<br>POPULAR<br>For production applications at any scale.<br>[Start free trial](https://app.pinecone.io/organizations/-/settings/billing)<br>$50/monthmin. usageYou'll be charged a minimum of $50/month. Once your usage exceeds th
+- | ## Enterprise<br>For mission-critical production applications.<br>[Get started](https://app.pinecone.io/organizations/-/settings/billing) [Request trial](https://www.pinecone.io/contact/?contact_form_inquiry_type=Enterprise+Trial#contact-
+- | Estimate your costs with our [pricing calculator](https://www.pinecone.io/pricing/estimate/) |
+- [Get Started](https://github.com/pinecone-io/pulumi-pinecone-byoc) [Contact Us for Pricing](https://www.pinecone.io/contact/?contact_form_inquiry_type=Enterprise%20Pricing)
+- Zero-access operations – no SSH, VPN, or inbound access required
+- Outbound-only operations with an auditable trail
+- [Pro support](https://www.pinecone.io/pricing/?plans=support&scrollTo=product-pricing-modal-section) included
+- ## What you can build on the Starter plan
+- Starter plan gives you:
+- Disclaimer: Examples are illustrative only, not quotes or binding offers. Database usage only; excludes Integrated Embedding, Integrated Reranking, and Assistant usage, as well as initial data import. Subject to change.
+
+### id-311 — Vector Database Pricing | Weaviate
+URL: https://weaviate.io/pricing
+Chars: 7929
+- ## Self-managed pricing
+- ✦ Always free
+- ### Free
+- Forever$0/mo
+- No credit card required
+- A fully managed AI Database to explore Weaviate features. Easiest way to get started, always free.
+- [Start free](https://weaviate.io/go/console)
+- - ✓Always free — 1 database per user, upgrade to paid anytime.
+- - ✓Embeddings (2,000 req/day) + Query Agent (1,000 req/mo).
+- Starts at$45/mo
+- - ✓Pay-as-you-go, monthly, no commitment.
+- - ✓Query Agent free tier + usage-based; Embeddings usage-based.
+- For teams scaling AI in production who need predictable pricing and enhanced reliability.
+- [Contact Sales](https://weaviate.io/pricing#contact-sales)
+- # Estimate costs with Pricing Calculator
+- Plans
+
+### id-312 — Pricing for Cloud and Vector Search Solutions | Qdrant
+URL: https://qdrant.tech/pricing/
+Chars: 12514
+- # Qdrant Cloud Pricing
+- Start free. Scale to production with fully managed vector search. Meet all enterprise security and compliance requirements.
+- [Start Free (opens in a new tab)](https://cloud.qdrant.io/signup) [Talk to Our Team](https://qdrant.tech/contact-us/)
+- [Try our Pricing Calculator (opens in a new tab)](https://cloud.qdrant.io/calculator)
+- - ### Free Tier
+- Free forever
+- [Start Free (opens in a new tab)](https://cloud.qdrant.io/signup)
+- - Free Cloud Inference on Selected Qdrant-Hosted Models
+- Usage-based pricing
+- Everything in Free, plus:
+- - Free Cloud Inference on All Qdrant-Hosted Models
+- Minimum spend required
+- Run managed Qdrant clusters on your own infrastructure using your compute, network and storage.
+- [How Marketplace Billing Works](https://qdrant.tech/documentation/cloud-pricing-payments/)
+- ## Features by Tier
+- [Compare All Features](https://qdrant.tech/pricing/comparison/)
+
+### id-313 — Chroma Cloud wind-down timeline | Chroma
+URL: https://www.trychroma.com/cloud-wind-down
+Chars: 2495
+- No pricing-related lines extracted; manual inspection required.
+
+### id-314 — Zilliz Cloud Pricing - Fully Managed Vector Database for AI & Machine Learning
+URL: https://zilliz.com/pricing
+Chars: 17529
+- # Zilliz Cloud Pricing
+- Built to scale with your usage, meet your security and compliance needs, and remain cost-effective for any budget. [Estimate Cost](https://zilliz.com/pricing#calculator)
+- [![](https://zilliz.com/images/pricing/aws.svg)AWS](https://aws.amazon.com/marketplace/pp/prodview-iqbidum7feuio?trk=3cb03459-ec7e-4863-8cfa-9d04dd26709a&sc_channel=el&source=zilliz) [![](https://zilliz.com/images/pricing/gcp.svg)GCP](https
+- #### Free
+- $0
+- [Start for Free](https://cloud.zilliz.com/signup?utm_page=pricing&utm_button=top_left)
+- - 5 GB storage
+- per month included
+- From $0 /month (Serverless)
+- From $126/month (Dedicated)
+- [Start 30-day Free Trial](https://cloud.zilliz.com/signup?utm_page=pricing&utm_button=top_left_middle)
+- - Fully managed vector databases with core APIs
+- From $197 /month (Dedicated)
+- [Start 30-day Free Trial](https://cloud.zilliz.com/signup?utm_page=pricing&utm_button=top_right_middle "")
+- - Audit logs, SSO (SAML 2.0 based), granular RBAC
+- - HIPAA-eligible with enhanced data privacy features
+
+### id-315 — Pricing
+URL: https://www.algolia.com/pricing
+Chars: 8771
+- - [Product (202)](https://www.algolia.com/pricing#)
+- - [Ecommerce (163)](https://www.algolia.com/pricing#)
+- - [Engineering (156)](https://www.algolia.com/pricing#)
+- - [AI (136)](https://www.algolia.com/pricing#)
+- - [UX (81)](https://www.algolia.com/pricing#)
+- - [Ebooks (77)](https://www.algolia.com/pricing#)
+- - [Algolia (66)](https://www.algolia.com/pricing#)
+- - [Webinars (53)](https://www.algolia.com/pricing#)
+- - [Infographics (46)](https://www.algolia.com/pricing#)
+- - [Videos (39)](https://www.algolia.com/pricing#)
+- - [eCommerce (241)](https://www.algolia.com/pricing#)
+- - [Dev Tools (123)](https://www.algolia.com/pricing#)
+- - [Technology (114)](https://www.algolia.com/pricing#)
+- - [Media (28)](https://www.algolia.com/pricing#)
+- - [Merchandising (23)](https://www.algolia.com/pricing#)
+- - [B2B (16)](https://www.algolia.com/pricing#)
+
+### id-316 — Billing - Billing Process | Typesense Cloud Help Center
+URL: https://cloud-help.typesense.org/article/billing-process
+Chars: 5118
+- # Billing Process
+- Typesense Cloud has a pay-as-you-go billing model, without any long-term contracts.
+- There are 5 pricing components:
+- 1. A **fixed** per-hour cluster fee, for the particular cluster configuration ( [RAM, CPU, etc](https://typesense.org/docs/guide/system-requirements.html "https://typesense.org/docs/guide/system-requirements.html")) you've picked on the [co
+- 2. Per-GB [bandwidth costs](https://cloud-help-center.typesense.org/article/12-how-is-bandwidth-usage-calculated "https://cloud-help-center.typesense.org/article/12-how-is-bandwidth-usage-calculated"), that depend on the amount of data / tr
+- 3. _\[Optional\]_ Per-GB-month storage for [backups](https://cloud-help.typesense.org/article/backups "https://cloud-help.typesense.org/article/backups"), if you turn on Backups for a cluster. The Backups page shows the estimated monthly co
+- 4. _\[Optional\]_ Extra disk, if you pick more than the included disk under "Disk per Node" when you modify a cluster. This is charged per extra GB per month, on each node.
+- 5. _\[Optional\]_ Monthly Prioritized [Support](https://cloud.typesense.org/support-plans "https://cloud.typesense.org/support-plans") Plans. Critical Production support is included in the price above.
+- We provision dedicated hardware for each cluster you provision, so the fixed hourly fee you see on the [pricing page](https://cloud.typesense.org/pricing "https://cloud.typesense.org/pricing") is incurred regardless of whether your cluster 
+- Cluster bandwidth costs are usually about 9c-12c per GB depending on region, and are not the largest cost component, compared to the cluster runtime fees. [Here's](https://cloud-help-center.typesense.org/article/12-how-is-bandwidth-usage-ca
+- ### Billing Frequency
+- We understand that sometimes this might incur one too many charges / invoices for your accounting team to reconcile. So once you've had 2 months of successful payments with no failed payments, you can switch to monthly billing yourself: go 
+- If your charges within a billing cycle reach $500, we'll issue that invoice early. When you switch to monthly billing, we raise this limit based on your recent spend.
+- You can download a PDF of each invoice from the "Past Invoices" section of your account page. You can also view a breakdown of your spend by cluster, from the Billing Insights section on your account page.
+- You can also fetch invoices and line items programmatically, using our [Typesense Cloud Invoices API](https://typesense.org/docs/cloud-management-api/v1/invoices.html "https://typesense.org/docs/cloud-management-api/v1/invoices.html").
+- **Credit/Debit Card:** Once you create an account, you want to add a credit/debit card on file from your account page. We'll charge this card for all accrued charges at the end of each billing cycle (weekly by default).
+
+### id-317 — Official Elastic Cloud pricing — compare serverless and hosted offerings | Elastic
+URL: https://www.elastic.co/pricing
+Chars: 8092
+- # Elastic pricing
+- Elastic Cloud makes it easy to launch and scale Search, Observability, and Security with flexible hosted and serverless options. Compare solutions and deployment to find the [right fit](https://www.elastic.co/pricing#elastic-cloud-hosted-vs
+- [Serverless](https://www.elastic.co/pricing/serverless-search) [Hosted](https://www.elastic.co/pricing/cloud-hosted?cta=es) [Self-managed](https://www.elastic.co/pricing/self-managed)
+- [Serverless](https://cloud.elastic.co/pricing/serverless?s=vectordb)
+- [Serverless](https://www.elastic.co/pricing/serverless-observability) [Hosted](https://www.elastic.co/pricing/cloud-hosted?cta=obs) [Self-managed](https://www.elastic.co/subscriptions)
+- [Serverless](https://www.elastic.co/pricing/serverless-security) [Hosted](https://www.elastic.co/pricing/cloud-hosted?cta=sec) [Self-managed](https://www.elastic.co/subscriptions)
+- Custom control over cluster capacity, storage-based autoscaling available in ECE and ECK
+- Pricing
+- Resource based [pricing](https://www.elastic.co/pricing/cloud-hosted)
+- Pay as you go (monthly) or prepaid
+- Usage based [pricing](https://www.elastic.co/pricing/serverless-search)
+- License-based pricing Licensing based on number of nodes and used RAM
+- Cloud and regions
+- AWS, GCP, Azure, Alibaba, FedRamp 60 regions across AWS, Azure, and GCP
+- Currently generally available in AWS, GCP, and Azure (see a list of supported [regions](https://www.elastic.co/docs/deploy-manage/deploy/elastic-cloud/regions))
+- Notable upcoming features: traffic filtering, cross-project search, and bring your own key
+
+### id-319 — Datadog Pricing Comparison | Datadog
+URL: https://www.datadoghq.com/pricing/list/
+Chars: 16668
+- | Product | Billing Unit | Billed Annually | Billed Month-to-month | Billed On-demand |
+- | Infrastructure Basic<br>Per infra host, per month | Per infra host, per month | Contact Sales | Contact Sales | Contact Sales |
+- | Infrastructure Pro<br>Per infra host, per month | Per infra host, per month | $15 | $18 | $18 |
+- | Infrastructure Enterprise<br>Per infra host, per month | Per infra host, per month | $23 | $27 | $27 |
+- | Infrastructure DevSecOps Pro<br>Per infra host, per month | Per infra host, per month | $22 | $27 | $27 |
+- | Infrastructure DevSecOps Enterprise<br>Per infra host, per month | Per infra host, per month | $34 | $41 | $41 |
+- | Container Monitoring\*<br>Per container, per month | Per container, per month | $1 | $1 | |
+- | Container Monitoring\*<br>Per container hour, per hour | Per container hour, per hour | | | $0.002 |
+- | Custom Metrics\*<br>Per 100 custom metrics, per month | Per 100 custom metrics, per month | $5 | $5 | $5 |
+- | Ingested Custom Metrics\*<br>Per 100 ingested custom metrics, per month | Per 100 ingested custom metrics, per month | $0.10 | $0.10 | $0.10 |
+- | Custom Events\*<br>Per 100K custom events, per month | Per 100K custom events, per month | $2 | $2.40 | $3 |
+- | Network Path<br>Per 1K tests, per month | Per 1K tests, per month | $5 | $6 | $7.20 |
+- | Cloud Network Monitoring<br>Per network host, per month | Per network host, per month | $5 | $6 | $7.20 |
+- | Network Device Monitoring<br>Per network device, per month | Per network device, per month | $7 | $8.50 | $10.20 |
+- | Wireless Access Point Monitoring<br>Per device, per month | Per device, per month | $4 | $4.80 | $5.76 |
+- | NetFlow Monitoring<br>Per million aggregated NetFlow records (15-day retention), per month | Per million aggregated NetFlow records (15-day retention), per month | $0.60 | $0.72 | $0.86 |
+
+### id-320 — New Relic Pricing: Free Tier, 100GB Monthly Data Ingest
+URL: https://newrelic.com/info/pricing
+Chars: 10381
+- New Relic pricing
+- # New Relic pricing
+- [New Relic](https://newrelic.com/?utm_source=promptingcompany.com&utm_medium=referral&utm_campaign=prompting_company&utm_content=pricing) pricing is usage-based across four editions: Free, Standard, Pro, and Enterprise. Every account includ
+- ## What does the free tier include?
+- The New Relic free tier is a perpetual free tier. No credit card is required. It includes per month:
+- - Unlimited basic users with access to data ingest, querying, dashboards, and alerts
+- - Default logs obfuscation (automatically masks known credit card and Social Security number patterns in logs)
+- When an account reaches 85% of its free 100 GB monthly data ingest, New Relic sends an email alert and shows an in-platform notification. Data ingest stops when the 100 GB free limit is exceeded until the account upgrades to a paid edition 
+- [New Relic pricing](https://newrelic.com/pricing?utm_source=promptingcompany.com&utm_medium=referral&utm_campaign=prompting_company&utm_content=pricing) is simple and transparent, so you can start for free and only pay for what you use.
+- | Edition | Best for | Full platform users | Key features |
+- | Free | Getting started | One free user | 100 GB/month, 50+ capabilities, no credit card required |
+- | Pro | Scaling teams | Unlimited | 2-hour critical support SLA, commitment options, Data Plus eligibility |
+- | Enterprise | Mission-critical orgs | Unlimited | FedRAMP Moderate and HIPAA eligibility, priority ticket routing, 1-hour critical support SLA |
+- - **Original data:** $0.40/GB beyond the free 100 GB per month
+- - **Data Plus:** $0.60/GB beyond the free 100 GB per month
+- EU data center storage is available for an additional $0.05/GB per month on either data option.
+
+### id-321 — Dynatrace Pricing
+URL: https://www.dynatrace.com/pricing/
+Chars: 18146
+- Scale confidently with commitment-based pricing on the Dynatrace platform.
+- [Pricing by capability](https://www.dynatrace.com/pricing/?utm_campaign_id=236796727#pricing-by-capability "Pricing by capability") [Manage your costs](https://www.dynatrace.com/pricing/?utm_campaign_id=236796727#manage-your-costs "Manage y
+- ## How pricing works
+- Commit once at the platform level. Usage draws down your commitment at the rates on your rate card.
+- **One annual commitment**
+- Make an annual commitment at the platform level—not per capability or per month. The more you commit, the more you save.
+- Everything draws down from your commitment at transparent rate card pricing.
+- Get real-time visibility, automated forecasting, and alerts on sudden usage changes. All built in, no setup required.
+- ## Pricing by capability
+- CapabilityList price (USD)
+- Observability for traditional and cloud-native workloads. For data ingested via OpenTelemetry, Prometheus, and APIs, see [Telemetry pricing](https://www.dynatrace.com/pricing/?utm_campaign_id=236796727#telemetry).
+- Basic infrastructure monitoring and IT inventory.$7 / moPer host
+- **$0.01** per hour for any size host
+- Infrastructure observability for cloud, hyperscaler, and data center.$29 / moPer host
+- **$0.04** per hour for any size host
+- End-to-end observability across application, infrastructure, and code.$58 / moPer 8 GiB host
+
+### id-322 — Honeycomb Pricing & Feature Comparison: Free, Pro & Enterprise
+URL: https://www.honeycomb.io/pricing
+Chars: 9217
+- # Unlimited exploration. Unrivaled value.
+- ### Free
+- Event Volume: Up to 20M per month
+- Metrics Data Points: Up to 100M per month
+- [Start for free](https://ui.honeycomb.io/signup)
+- Our introductory plan, free forever.
+- Event Volume: Up to 750M per month
+- Metrics Data Points: Up to 3.75B per month
+- Starting at $150 per month
+- - All features from the Free Plan
+- - Monthly or Annual Subscription
+- [Request a trial](https://www.honeycomb.io/try-honeycomb-enterprise-for-free)
+- Custom plans to fit your needs
+- - All features from the Pro Plan
+- - Query Data API
+- - SLO Reporting API
