@@ -5480,3 +5480,359 @@ Chars: 7440
 - [Contact us](https://www.appsmith.com/enterprise?lead_source=pricing%20page)
 - - Custom integrations
 - [See how our plans compare](https://www.appsmith.com/pricing#plan-comparison)
+
+
+### id-345 — Pricing Plans | Budibase
+URL: https://budibase.com/pricing/
+Chars: 15157
+- # Pricing
+- [Self-managed](https://budibase.com/pricing/) [Budibase Cloud](https://budibase.com/pricing/?deployment=cloud) [Dedicated](https://budibase.com/pricing/?deployment=dedicated)
+- $0
+- - Unlimited users
+- - Unlimited apps, agents, automations, requests
+- - Unlimited users, creators, groups and workspaces
+- - Extended activity, audit logs and backups
+- ## Compare self-managed plans
+- | Features | Community | Enterprise | Sovereign |
+- | | 1 | unlimited | unlimited |
+- | Automations limit | unlimited | unlimited | unlimited |
+- | | 1 day | unlimited | unlimited |
+- | Agent log retention | unlimited | unlimited | unlimited |
+- | | unlimited | unlimited | unlimited |
+- | Users |
+- | | unlimited | custom | custom |
+
+### id-346 — ToolJet Pricing | Compare Cloud and Self-Hosted Plans
+URL: https://tooljet.com/pricing
+Chars: 18021
+- # Flexible Pricing, Built to Scale
+- Plans for teams of every size, with the security, governance, and deployment control enterprises need.
+- Cloud plans
+- MonthlyAnnual _Save 20%_
+- ## Free
+- $0per builder / month
+- $23per builder / month
+- [Start free trial](https://tooljet.com/create-account)
+- $79per builder / month
+- $199per builder / month
+- $0
+- Get started free
+- - Up to 10 end users
+- - 100 AI credits / month
+- - Not included: Add-on AI credits
+- [Compare all features](https://tooljet.com/pricing?tab=cloud#plan-comparison)
+
+### id-347 — Pricing | Windmill
+URL: https://www.windmill.dev/pricing
+Chars: 37222
+- # Pricing
+- Open source. Open pricing. No lock-in.
+- Monthly
+- Annually
+- ### Free and Open-source
+- from$0/mo
+- Unlimited executions.
+- - Max 10 users with SSO
+- - 100 free [app guests](https://www.windmill.dev/docs/apps/guest_apps) per 30 days: they sign in through your identity provider, hold no account and take no seat
+- from$120/mo
+- [Try it for a month](https://portal.windmill.dev/trial)
+- - Windmill **Enterprise** Edition features (see table below), including:
+- - Audit logs
+- - Uncapped SSO (requires seats)
+- $170/mo
+- $20/mo/builder
+
+### id-348 — Pricing · NocoDB
+URL: https://nocodb.com/pricing
+Chars: 7584
+- Pricing
+- - ### Free
+- $0per user / month
+- Free for up to 3 editorsNo credit card required.
+- [Choose Free](https://app.nocodb.com/)
+- - 3 editor seats
+- - 10 commenter seats
+- - 1 GB storage
+- - 1,000 APIs/month
+- $12per seat / month
+- billed yearly
+- $108/ monthFor Unlimited SeatsBilled annually
+- Everything in Free and
+- - Unlimited seats at just $108
+- - Free commenter seats
+- - 20 GB storage
+
+### id-349 — Pricing
+URL: https://baserow.io/pricing
+Chars: 9245
+- # **Free forever.** Pay as you grow.
+- The right plan for everyone.
+- Billed yearly
+- ![](data:image/svg+xml,%3csvg%20width='32'%20height='32'%20viewBox='0%200%2032%2032'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Illustration'%3e%3cpath%20id='Vector'%20d='M26.7816%208H13.2184C10.3364%208%208%2010.3364%2
+- ### Free
+- **$0**
+- Plan includes:
+- - 2GB of storage per workspace
+- - 2,000 usage credits per month
+- ![](data:image/svg+xml,%3csvg%20width='32'%20height='32'%20viewBox='0%200%2032%2032'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Illustration'%3e%3cpath%20id='Vector'%20d='M18.7816%208H5.21844C2.33638%208%200%2010.3364%2
+- **$10** per user/month
+- billed yearly
+- **$12** billed monthly
+- - 20GB of storage per workspace
+- - 100,000 usage credits per month
+- Free trial
+
+### id-352 — Plans and Credits | Ideogram Docs
+URL: https://docs.ideogram.ai/plans-and-billing/available-plans
+Chars: 13155
+- # Plans and Credits
+- Compare pay-as-you-go credits with Ideogram Plus, Pro, Max and Team subscriptions, and learn what happens when credits run out.
+- [View as Markdown](https://docs.ideogram.ai/plans-and-billing/available-plans.md)
+- A new account starts with browsing access. To generate, buy pay-as-you-go credits or choose a subscription. Some existing accounts and creator badge holders qualify for weekly free credits; see [weekly credit eligibility](https://docs.ideog
+- | Option | Monthly billing | Yearly billing | Credits each month |
+- | Pay as you go | Buy credits as needed | — | No monthly allowance |
+- | Plus | $20/month | $16/month ($192 a year) | 2,400 |
+- | Pro | $60/month | $48/month ($576 a year) | 7,500 |
+- | Max | $125/month | $99/month ($1,188 a year) | 16,000 |
+- | Team | $30 per user/month | $24 per user/month ($288 per user a year) | 3,600 per user |
+- Prices are in US dollars, before tax. Yearly plans still get their credits each month, not all at once. Team plans need at least 2 users. See [Subscription Teams](https://docs.ideogram.ai/plans-and-billing/team-plan).
+- To compare plan features, or to subscribe, open **Wallet & Billing** and click **View plans**, or go to [ideogram.ai/pricing](https://ideogram.ai/pricing).
+- The **Credit packs** tab on the plans page also lets personal accounts buy credits without a subscription, called **Pay as you go**, and offers a shared balance for teams. Pay-as-you-go teams buy credits without a monthly seat allowance. Se
+- **Basic plan:** Basic isn't sold on the website. The Ideogram iPhone app offers it again, next to Plus and Pro, once your app version supports it. If you already have it, you keep it and get 960 credits each month.
+- Plus includes private generation and quality export. Pro and Max add a larger generation queue. [Batch Generation](https://docs.ideogram.ai/create/batch) and [custom model training](https://docs.ideogram.ai/create/custom-models) are open to
+- Open the plan comparison with **View plans** under **Settings** → **Wallet & Billing** to review the features before choosing. Buying more credits funds usage; it doesn't change your subscription tier.
+
+### id-356 — Pika Pricing: Free, Starter, Creator & Fancy Plans
+URL: https://pika.art/pricing
+Chars: 11898
+- # Pricing
+- MonthlyYearlySave 20%
+- ## Plans
+- ### Free
+- Free
+- [Start free](https://pika.art/signup?redirect=%2Fonboarding%3Fnext%3D%252Fsubscription)
+- - Included: 2 video · 2 image + audio in parallel
+- - [Learn more about Free](https://pika.art/pricing#compare-plans)
+- 600credits / month
+- $10/mo
+- Billed monthly
+- 60 credits / $1
+- [Subscribe to Starter](https://pika.art/signup?redirect=%2Fsubscription%3Fplan%3Dstarter%26period%3Dmonthly)
+- Freeuntil Dec 31
+- - Fish Audio S3 Pro
+- - Included: 2 video · 8 image + audio in parallel
+
+### id-357 — Suno | Pricing
+URL: https://suno.com/pricing
+Chars: 9797
+- Get more credits and use your songs commercially on any paid plan.
+- - ## Free
+- $0/ month
+- Free forever
+- - IncludedAccess to our free models
+- - Included50 song credits per day
+- - IncludedStandard features only
+- - IncludedUpload up to 8 min of audio
+- - Not includedNo monthly song downloads
+- $10$8/ month
+- Billed $96/year
+- - Included2,500 song credits per month
+- - Included20 song downloads per month
+- - IncludedStandard + Pro features
+- - IncludedEarly access to new features
+- - IncludedAbility to purchase additional credits and downloads
+
+### id-358 — Changing or canceling your subscription | Udio Help Center
+URL: https://help.udio.com/en/articles/10739199-changing-or-canceling-your-subscription
+Chars: 3033
+- ## To activate your Standard subscription immediately during a trial
+- If you're on a free 7-day trial and you'd like to have an increased credit limit and be able to use your credits to make an unlimited number of two-minute songs, you can upgrade to the full subscription experience immediately. Here's how:
+- 1. Go to [udio.com/pricing](https://udio.com/pricing)
+- 2. Optionally choose between Monthly and Annual pricing
+- 3. Select "Upgrade Trial"
+- - Your U.S.-based monthly subscription renews every 1st of the month.
+- - On the June 15th, you upgrade from Standard ($10USD/month) to Pro ($30USD/month)
+- - You'll get credited $5 for the half-month of Standard you didn't use, and charged $15 for your half-month of Pro, meaning your net charge on June 15 will be $10.
+- - On July 1, you'll be charged a full $30 for Pro.
+- - **Downgrades** are less complicated :). Regardless of when you initiate it, your downgrade will happen at the beginning of the _next_ monthly or yearly cycle and you'll be charged the rate of your new tier.
+- - Your U.S.-based monthly subscription renews the 1st of every month.
+- - On June 15th, you initiate a downgrade from Pro ($30USD/month) to Standard ($10USD/month).
+- - When your next cycle starts (on July 1), your account will be moved to the Standard tier and you'll be charged $10.
+- Your cancellation will be effective at the end of your monthly or yearly cycle, depending on whether you signed up for a monthly or annual subscription. You'll have full use of your subscription until that time.
+- - [Credits and credit limits](https://help.udio.com/en/articles/10739134-credits-and-credit-limits)
+- - [Do credits roll over?](https://help.udio.com/en/articles/10739180-do-credits-roll-over)
+
+### id-360 — Pricing
+URL: https://www.beautiful.ai/pricing-plans
+Chars: 9091
+- # Try free for 14 days
+- $12
+- /mo
+- Billed annually
+- [Try it free](https://www.beautiful.ai/checkout?displayName=Pro&billingTerm=year)
+- Features for AI generated presentations
+- Unlimited AI content generation
+- Smart Slide auto-design features
+- Embed videos & audio
+- 2-20 Seats
+- $50 $40
+- /MO/User
+- [Try it free](https://www.beautiful.ai/checkout?plan=team&displayName=Team&billingTerm=month)
+- [Try it free](https://www.beautiful.ai/checkout?plan=team&displayName=Team&billingTerm=year)
+- Contact sales for pricing
+- [Contact Sales](https://www.beautiful.ai/demorequest?prev_page=pricing-plans)
+
+### id-361 — Pricing - Napkin AI
+URL: https://www.napkin.ai/pricing/
+Chars: 5558
+- ## Free
+- $0
+- [Sign up](https://app.napkin.ai/signin?step=signup&selected_plan=free)
+- - 500 AI credits per week
+- - Unlimited visuals editing
+- - Unlimited file import (PPT, DOC, PDF, HTML, MD)
+- - Unlimited PNG & PDF export
+- $9per person / month
+- [Get Started](https://app.napkin.ai/signin?step=signup&selected_plan=plus)
+- Everything in Free +
+- - 10,000 AI credits per month
+- - Unlimited PPT & SVG export
+- - Team management and billing
+- $22per person / month
+- [Get Started](https://app.napkin.ai/signin?step=signup&selected_plan=pro)
+- - 30,000 AI credits per month
+
+### id-363 — Start your 14-day FREE trial today
+URL: https://prezi.com/pricing/
+Chars: 1818
+- # Start your 14-day FREE trial today
+- Create and share beautiful, dynamic videos, presentations, and infographics with advanced privacy options, unlimited projects and [more...](https://prezi.com/pricing/#feature-matrices)
+- $9/mo
+- Billed annually
+- Create unlimited projects with privacy control, use Prezi AI without limits, import your existing PowerPoint slides, get premium images, PDF export, presentation recording, and [more...](https://prezi.com/pricing/#feature-matrices)
+- $24/mo
+- Everything you get with Plus, in addition to powerful analytics, advanced online training, and [more...](https://prezi.com/pricing/#feature-matrices)
+- $37/mo
+- | WHAT YOU GET<br>The best ways to engage | Standard<br>$9/mo | Plus<br>$24/mo | Premium<br>$37/mo |
+- | Prezi AI | 500 credits | Unlimited | Unlimited |
+- | Unlimited visual content | | | |
+
+### id-365 — Pricing | Slido - Audience Interaction Made Easy
+URL: https://www.slido.com/pricing
+Chars: 6913
+- # Use Slido for unlimited meetings a year
+- $
+- Free forever
+- No credit card required
+- - Basic Audience Q&A
+- Billed $ 210 annually
+- - Unlimited polls and quizzes
+- [Why choose Engage?](https://www.slido.com/engage-plan)
+- Billed $ 900 annually
+- [Why choose Professional?](https://www.slido.com/professional-plan)
+- Billed $ 2,400 annually
+- [Why choose Enterprise?](https://www.slido.com/enterprise-plan)
+- | | **Basic** <br>$<br>US<br>0<br>Free forever<br>Single member | **Engage** <br>$<br>US<br>17.5<br>Per month billed annually<br>1 member | **Professional** <br>$<br>US<br>75<br>Per month billed annually<br>2 members | **Enterprise** <br>$<
+- | Plan description | Basic interaction features to get started with Slido. | Unlimited engagement for virtual meetings and training sessions. | Advanced settings and controls for professional meetings. | Extra security and support for large
+- | Slidos | unlimited | unlimited | unlimited | unlimited |
+- | Audience Q&A | |
+
+### id-366 — Jotform Features and Pricing | Jotform
+URL: https://www.jotform.com/pricing/
+Chars: 7189
+- # Jotform Features and Pricing
+- Trusted by over 40 million users
+- END OF YEAR SALE **HUGE SAVINGS** ON ANNUAL PLANS\*
+- Payment PeriodsMonthlyYearlySave up to 20%
+- **FREE**\\* All Features Included
+- - **100** Monthly Submissions
+- - **1 User** Individual Plan
+- - **10,000** Monthly Form Views
+- - **500** Total Submission Storage
+- - **10** Monthly Payment Submissions
+- - **10** Monthly Signed Documents
+- - HIPAA Compliance Features Unavailable
+- $ **34**
+- Billed annually
+- [Get Started](https://www.jotform.com/pricing/bronze)
+- - **1,000** Monthly Submissions
+
+### id-368 — Buy Qualtrics Online Today
+URL: https://www.qualtrics.com/buy-online/
+Chars: 8958
+- a self-serve basis for $420/month ($5,040 billed annually) for 1,000
+- responses shared across all users.
+- Free account
+- ### **Free account**
+- No credit card required
+- - Limited styling options (fonts, color, templates)
+- [Create free account](https://www.qualtrics.com/free-account/)
+- Special Online Pricing: $420/month
+- Special Online Pricing
+- ### **$420/month**
+- $5,040 billed annually for 1,000 responses shared across all users
+- Best for small teams, individuals, and academics that need access to qualitative and quantitative research capabilities, and don’t need a high volume of responses
+- - Unlimited users, surveys and questions per survey
+- - 1,000 responses total across all users
+- - 23 question types (including video/audio responses)
+- [Buy now](https://www.qualtrics.com/buy-online/#free-account-form)
+
+### id-370 — Pricing | Secure and Scalable Enterprise AI | Cohere
+URL: https://cohere.com/pricing
+Chars: 8959
+- Pricing
+- [Contact sales](https://cohere.com/pricing#pricing-form)
+- Get in touch for custom enterprise pricing.
+- Pricing is based on the GPUs your model runs on and the number of replicas.
+- - Seamless integration with Cohere North
+- - Fixed or Flex pricing plans available
+- #### Model Vault Pricing
+- ~~$3.00~~
+- $1.00
+- ~~$3.25~~
+- $2.25
+- ~~$3.50~~
+- ~~$6.00~~
+- $4.00
+- ~~$6.25~~
+- $4.25
+
+### id-371 — Supported Models - GroqDocs
+URL: https://console.groq.com/docs/models
+Chars: 7109
+- ## [Featured Models](https://console.groq.com/docs/models\#featured-models)
+- | MODEL ID | SPEED<br>(T/SEC) | PRICE PER<br>1M TOKENS | RATE LIMITS<br>(DEVELOPER PLAN) | CONTEXT WINDOW<br>(TOKENS) | MAX<br>COMPLETION TOKENS | MAX FILE<br>SIZE |
+- | [![OpenAI](https://console.groq.com/_next/static/media/openailogo.523c87a0.svg)GPT OSS 120B](https://console.groq.com/docs/model/openai/gpt-oss-120b)<br>openai/gpt-oss-120b | 500 | $0.33input$0.71output | 250KTPM1KRPM | 131,072 | 65,536 |
+- | [![OpenAI](https://console.groq.com/_next/static/media/openailogo.523c87a0.svg)GPT OSS 20B](https://console.groq.com/docs/model/openai/gpt-oss-20b)<br>openai/gpt-oss-20b | 1000 | $0.17input$0.36output | 250KTPM1KRPM | 131,072 | 65,536 | -
+- | [![OpenAI](https://console.groq.com/_next/static/media/openailogo.523c87a0.svg)Whisper](https://console.groq.com/docs/model/whisper-large-v3)<br>whisper-large-v3 | - | $0.111per hour | 200KASH300RPM | - | - | 100 MB |
+- | [![OpenAI](https://console.groq.com/_next/static/media/openailogo.523c87a0.svg)Whisper Large V3 Turbo](https://console.groq.com/docs/model/whisper-large-v3-turbo)<br>whisper-large-v3-turbo | - | $0.04per hour | 400KASH400RPM | - | - | 100
+- | [![Canopy Labs](https://console.groq.com/_next/image?url=%2Fcanopylabs.png&w=48&q=75)Canopy Labs Orpheus Arabic Saudi](https://console.groq.com/docs/model/canopylabs/orpheus-arabic-saudi)<br>canopylabs/orpheus-arabic-saudi | - | $40.00per
+- | [![Canopy Labs](https://console.groq.com/_next/image?url=%2Fcanopylabs.png&w=48&q=75)Canopy Labs Orpheus V1 English](https://console.groq.com/docs/model/canopylabs/orpheus-v1-english)<br>canopylabs/orpheus-v1-english | - | $22.00per 1M ch
+- | [![Meta](https://console.groq.com/_next/image?url=%2FMeta_logo.png&w=48&q=75)Llama Prompt Guard 2 22M](https://console.groq.com/docs/model/meta-llama/llama-prompt-guard-2-22m)<br>meta-llama/llama-prompt-guard-2-22m | - | $0.03input$0.03ou
+- | [![Meta](https://console.groq.com/_next/image?url=%2FMeta_logo.png&w=48&q=75)Prompt Guard 2 86M](https://console.groq.com/docs/model/meta-llama/llama-prompt-guard-2-86m)<br>meta-llama/llama-prompt-guard-2-86m | - | $0.04input$0.04output |
+- | [![OpenAI](https://console.groq.com/_next/static/media/openailogo.523c87a0.svg)Safety GPT OSS 20B](https://console.groq.com/docs/model/openai/gpt-oss-safeguard-20b)<br>openai/gpt-oss-safeguard-20b | 1000 | $0.17input$0.36output | 150KTPM1
+- | [![Alibaba Cloud](https://console.groq.com/_next/image?url=%2Fqwen_logo.png&w=48&q=75)Qwen/Qwen3.8-27B](https://console.groq.com/docs/model/qwen/qwen3.8-27b)<br>qwen/qwen3.8-27b | 450 | $0.80input$4.00output | 250KTPM1KRPM | 131,072 | 16,
+- Hosted models are directly accessible through the GroqCloud Models API endpoint using the model IDs mentioned above. You can use the `https://api.groq.com/openai/v1/models` endpoint to return a JSON list of all active models:
+- curl -X GET "https://api.groq.com/openai/v1/models" \
+- -H "Authorization: Bearer $GROQ_API_KEY" \
+- const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
+
+### id-373 — No-GPU: Train and serve your own models, pay per token
+URL: https://fireworks.ai/blog/no-gpu-train-and-serve-your-own-models
+Chars: 8344
+- You train your own model because you see a way to make your product better. You want to spend your time and budget testing those ideas and bringing the improvements to users. But getting a promising checkpoint into your application can mean
+- **Today, we’re making that path simpler with Specialized Model Inference, now generally available on Fireworks.** Together with the Serverless Training API, it lets you train, evaluate, and serve your models in production without managing G
+- ![Three-step workflow: train a LoRA adapter on GLM 5.3 Flash with frozen base weights, load and serve it on Specialized Model Inference through the Fireworks Serverless API, then evaluate held-out accuracy and ship it with a chat completion
+- Specialized Model Inference supports LoRA adapters for **Muse Glimmer 30B, GLM-5.3-Flash, and Kimi K3** whether trained on Fireworks or elsewhere. Move from testing your model in your application to serving users without a separate deployme
+- To help you get started, training on Inkling 2 Small and GLM-5.3-Flash is free through January 7.
+- [**Train for free →**](https://app.fireworks.ai/dashboard/fine-tuning/create)
+- The [Serverless Training API](https://docs.fireworks.ai/fine-tuning/training-api/serverless) lets you bring your data, define your loss or reward, and control your training loop. Adapt your approach as results come in, without wasting time 
+- Faster iteration only helps if you can trust the results. Numerical differences between training and rollout inference can distort the learning signal, making infrastructure issues look like problems with your data or reward. Fireworks [ali
+- With Specialized Model Inference, you can test your trained model against your application’s quality, latency, and cost targets, then serve it to users through the same Fireworks API. There’s no need to choose GPU types, size a deployment, 
+- Each adapter has its own model ID, so you can keep your current model serving users while you train and test the next version. Switch when you’ve validated the improvement, then use what you learn in production to guide your next training r
+- ![Test and serve through the same API](https://cdn.sanity.io/files/pv37i0yn/horizon/88956f03a70b629c71dacc7baf232052a3f4aa0d.gif)
+- Your adapters stay private to your account, and inference requests have the same Zero Data Retention protections as Fireworks Serverless APIs.
+- > “Specialized Model Inference lets us load our adapters and start evaluating without having to work out deployment sizing. Experiments that used to cost over a hundred dollars now cost about $15 each. With lower costs and less infrastructu
+- Fireworks also offers dedicated deployments for workloads that need reserved capacity, sustained high throughput, or greater control over serving configuration. See the [Specialized Model Inference guide](https://docs.fireworks.ai/serverles
+- Paper Instruments’ five-person team built [Ultramarine 1 Flash](https://fireworks.ai/customers/paper-instruments-trains-a-frontier-level-model-for-knowledge-work-at-98-percent-lower-cost) for professional analysis, writing, and presentation
+- Other developers can use Ultramarine through a Fireworks account and API key. Fireworks handles the serving infrastructure, so Paper Instruments can keep its model available to customers while its team develops the next version.
