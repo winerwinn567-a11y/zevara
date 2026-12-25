@@ -2,25 +2,35 @@
 
 ## ID 171 Synthesia
 Signals:
-
+- No candidate signals recorded.
 Sources:
 - No source content returned.
 
 ## ID 172 HeyGen
 Signals:
-
+- No candidate signals recorded.
 Sources:
 - URL: https://app.heygen.com/ (chars 401)
 
 
 ## ID 173 ElevenLabs
 Signals:
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- usage_limit: undefined [unknown]
+- price: $1 — levenLabs Pricing For Creators & Businesses Of All Sizes &)]:tw-overflow-x-hidden"> First month for $1 Get your first month for only $1 Subscribe First month for $1 Get your first month for only $1 Ends January 12 Subscrib
+- price: $0 /mo — Agents ElevenAPI API ElevenCreative Creative ElevenAgents Agents ElevenAPI API Monthly billing Free $0 /mo Build for free Text to Speech Speech to Text Sound Effects Voice Design Music Productions Image 3 Projects in Studio 11
+- price: $6 per month — jects in Studio 11 Workspace Seats 10k credits per month Starter Billed monthly $1 first month Then $6 per month Billed yearly, $60 a year regular price $6 , now $5 /mo 2 months free Choose Starter Everything in free, plus Commercia
+- price: $60 — Seats 10k credits per month Starter Billed monthly $1 first month Then $6 per month Billed yearly, $60 a year regular price $6 , now $5 /mo 2 months free Choose Starter Everything in free, plus Commercial License Instant V
+- price: $6 — nth Starter Billed monthly $1 first month Then $6 per month Billed yearly, $60 a year regular price $6 , now $5 /mo 2 months free Choose Starter Everything in free, plus Commercial License Instant Voice Cloning 20 Projects
+- usage_limit: 3 Projects — /mo Build for free Text to Speech Speech to Text Sound Effects Voice Design Music Productions Image 3 Projects in Studio 11 Workspace Seats 10k credits per month Starter Billed monthly $1 first month Then $6 per month Billed yearl
+- usage_limit: 11 Workspace — xt to Speech Speech to Text Sound Effects Voice Design Music Productions Image 3 Projects in Studio 11 Workspace Seats 10k credits per month Starter Billed monthly $1 first month Then $6 per month Billed yearly, $60 a year regular p
+- usage_limit: 20 Projects — /mo 2 months free Choose Starter Everything in free, plus Commercial License Instant Voice Cloning 20 Projects in Studio Music commercial use Dubbing Studio Image & Video 30k credits per month Creator Popular Billed monthly $11 fi
+- usage_limit: 10,000 credits — w much does each ElevenCreative plan cost and what is included? On ElevenCreative , Free is $0 with 10,000 credits. Starter is $6 per month with 30,000 credits, Creator $22 with 121,000, Pro $99 with 600,000, Scale $299 with 1,800,000
+- usage_limit: 30,000 credits — what is included? On ElevenCreative , Free is $0 with 10,000 credits. Starter is $6 per month with 30,000 credits, Creator $22 with 121,000, Pro $99 with 600,000, Scale $299 with 1,800,000 credits, and Business $990 with 6,000,000 cr
+- billing_interval: Monthly — reative ElevenAgents Agents ElevenAPI API ElevenCreative Creative ElevenAgents Agents ElevenAPI API Monthly billing Free $0 /mo Build for free Text to Speech Speech to Text Sound Effects Voice Design Music Productions Image 3 P
+- billing_interval: per month — nd Effects Voice Design Music Productions Image 3 Projects in Studio 11 Workspace Seats 10k credits per month Starter Billed monthly $1 first month Then $6 per month Billed yearly, $60 a year regular price $6 , now $5 /mo 2 month
+- billing_interval: Billed monthly — esign Music Productions Image 3 Projects in Studio 11 Workspace Seats 10k credits per month Starter Billed monthly $1 first month Then $6 per month Billed yearly, $60 a year regular price $6 , now $5 /mo 2 months free Choose Starter E
+- billing_interval: Billed yearly — io 11 Workspace Seats 10k credits per month Starter Billed monthly $1 first month Then $6 per month Billed yearly, $60 a year regular price $6 , now $5 /mo 2 months free Choose Starter Everything in free, plus Commercial License Inst
+- custom_quote: Contact sales — Enterprise Pricing Products Solutions Developers Research Company Enterprise Pricing Log in Sign up Contact sales Sign up Contact sales Log in Sign up Flexible pricing for your needs ElevenCreative Creative ElevenAgents Agents Eleven
+- custom_quote: Custom pricing — us Low-latency TTS as low as 5c/minute 10 Professional Voice Clones 6M credits per month Enterprise Custom pricing Contact us Everything in Business, plus Custom terms & assurance around DPA/SLAs BAAs for HIPAA customers Custom SSO Mo
 Sources:
 - URL: https://elevenlabs.io/pricing (chars 8742)
   - First month for $1Get your first month for only $1Ends January 12
@@ -51,12 +61,21 @@ Sources:
 
 ## ID 174 Murf AI
 Signals:
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- free_trial: undefined [unknown]
+- price: $0 — illed Yearly Saved 33% Save 33% Try for Free Studio plans Free Get started. No Credit Card required $0 / month $0 Billed Annually Get Started 10 Projects 10 minutes of Voice Generation 1 Editor Try Business Plan for free 1
+- price: $19 — loads) No Commercial Rights Creator Starter plan to create voiceovers for Individuals & Freelancers $19 / month $228 Billed Annually Buy Plan 100 Projects 24 hrs/Year of Voice Generation 1 Editor Get started with essentials
+- price: $228 — mmercial Rights Creator Starter plan to create voiceovers for Individuals & Freelancers $19 / month $228 Billed Annually Buy Plan 100 Projects 24 hrs/Year of Voice Generation 1 Editor Get started with essentials All 200+ Voi
+- price: $66 — mmercial Rights Business Best Value Advanced Plan with Rich Features for High-Usage Business Needs. $66 / month $792 Billed Annually Buy Plan 500 Projects 96 hrs/Year of Voice Generation 1 Editor Everything in Creator, Plus
+- price: $792 — hts Business Best Value Advanced Plan with Rich Features for High-Usage Business Needs. $66 / month $792 Billed Annually Buy Plan 500 Projects 96 hrs/Year of Voice Generation 1 Editor Everything in Creator, Plus Business Lic
+- free_trial: Free Trial — varying needs, starting as low as $ 0.25 / Credit Buy Plan Calculate Your Requirement Everything in Free Trial, plus No watermarks 5 projects at a time Enterprise Personalise your plan as per your tailored requirements Let&#x27;s
+- usage_limit: 10 Projects — ee Studio plans Free Get started. No Credit Card required $0 / month $0 Billed Annually Get Started 10 Projects 10 minutes of Voice Generation 1 Editor Try Business Plan for free 10 mins of Voice Generation Everything in Business P
+- usage_limit: 10 minutes — ans Free Get started. No Credit Card required $0 / month $0 Billed Annually Get Started 10 Projects 10 minutes of Voice Generation 1 Editor Try Business Plan for free 10 mins of Voice Generation Everything in Business Plan (No Dow
+- usage_limit: 100 Projects — r plan to create voiceovers for Individuals & Freelancers $19 / month $228 Billed Annually Buy Plan 100 Projects 24 hrs/Year of Voice Generation 1 Editor Get started with essentials All 200+ Voices, Styles & Tonalities Multi-Native
+- usage_limit: 500 Projects — ed Plan with Rich Features for High-Usage Business Needs. $66 / month $792 Billed Annually Buy Plan 500 Projects 96 hrs/Year of Voice Generation 1 Editor Everything in Creator, Plus Business License Emphasis Variability Say It My Wa
+- usage_limit: 100 Credits — ager Compare All Features Dub plans Free Explore all capabilities for free, No Credit card required 100 Credits Get Started Automated dubbing 2 credits per minute per dub Standard support 2 projects at a time Pay as you go Flexible
+- billing_interval: Billed Monthly — voiceovers on Murf Studio. Pick the plan that fits you or your team. API Dub Studio API Dub Studio Billed Monthly Billed Yearly Saved 33% Save 33% Try for Free Studio plans Free Get started. No Credit Card required $0 / month $0 Bill
+- billing_interval: Billed Yearly — Murf Studio. Pick the plan that fits you or your team. API Dub Studio API Dub Studio Billed Monthly Billed Yearly Saved 33% Save 33% Try for Free Studio plans Free Get started. No Credit Card required $0 / month $0 Billed Annually Ge
+- billing_interval: Billed Annually — aved 33% Save 33% Try for Free Studio plans Free Get started. No Credit Card required $0 / month $0 Billed Annually Get Started 10 Projects 10 minutes of Voice Generation 1 Editor Try Business Plan for free 10 mins of Voice Generation
+- custom_quote: Contact Sales — urf voices for windows apps Enterprise Unlimited Access, Enterprise-grade Security & Support Custom Contact Sales Custom Projects Unlimited Voice Generation Custom Editors Everything in Business, Plus Sharing & Collaboration Enterpri
 Sources:
 - URL: https://murf.ai/pricing (chars 25435)
   - # Choose a Pricing Plan
@@ -87,12 +106,22 @@ Sources:
 
 ## ID 176 Otter
 Signals:
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- free_plan: undefined [unknown]
+- price: $16 — oid apps 300 monthly transcription minutes New Otter MCP server Pro For individuals and small teams $16 .99 /user/month $16 .99 $8 .49* /user/month save 50% Buy now 1200 in-app recording minutes Advanced AI workflows 10 mon
+- price: $8 — iption minutes New Otter MCP server Pro For individuals and small teams $16 .99 /user/month $16 .99 $8 .49* /user/month save 50% Buy now 1200 in-app recording minutes Advanced AI workflows 10 monthly audio/video file impor
+- price: $30 — tions New AI Chat with Gmail, Google Drive, Notion, Jira Business Best Value For medium-sized teams $30 $24 /user/month 20% off for 3 months + Buy now Unlimited meetings + in-app recordings Custom AI workflows Unlimited aud
+- price: $24 /user — s New AI Chat with Gmail, Google Drive, Notion, Jira Business Best Value For medium-sized teams $30 $24 /user/month 20% off for 3 months + Buy now Unlimited meetings + in-app recordings Custom AI workflows Unlimited audio/video f
+- price: $4 — minutes New Otter MCP server Pro For individuals and small teams $8 .33 /user/month save 51% $8 .33 $4 .17* /user/month save 50% Buy now 1200 in-app recording minutes Advanced AI workflows 10 monthly audio/video file impor
+- free_plan: Free forever — bSpot integrations subject to user limits *Offer valid only with an India-issued credit card. Basic Free forever Get started Download Download Pro $8.33 user/month Buy now Business $19.99 user/month Buy now Enterprise Schedule a dem
+- free_trial: try Free — at&#x27;s right for you Monthly Annual save 51% Prices in USD Basic For those who want to give it a try Free Get started Download for Mac Download for Windows Zoom, MS Teams, and Google Meet AI Chat within and across meetings Ne
+- usage_limit: 8.33 user — valid only with an India-issued credit card. Basic Free forever Get started Download Download Pro $8.33 user/month Buy now Business $19.99 user/month Buy now Enterprise Schedule a demo Workspace Size Max workspace members Up to
+- usage_limit: 19.99 user — redit card. Basic Free forever Get started Download Download Pro $8.33 user/month Buy now Business $19.99 user/month Buy now Enterprise Schedule a demo Workspace Size Max workspace members Up to 5 members Up to 5 members Up to 25
+- usage_limit: 300 minutes — tion via RTMP (additional fees apply) Meeting & recording transcription monthly limit (no rollover) 300 minutes per user * 1,200 minutes per user * Unlimited Unlimited Imported file transcription monthly limit (no rollover) 300 min
+- usage_limit: 1,200 minutes — al fees apply) Meeting & recording transcription monthly limit (no rollover) 300 minutes per user * 1,200 minutes per user * Unlimited Unlimited Imported file transcription monthly limit (no rollover) 300 minutes per user * 1,200 min
+- usage_limit: 6,000 minutes — rted file transcription monthly limit (no rollover) 300 minutes per user * 1,200 minutes per user * 6,000 minutes per user 6,000 minutes per user Max transcription time per conversation 30 minutes 90 minutes 4 hours 4 hours Max numbe
+- billing_interval: annual — Pricing | Otter.ai 2027 Head Start Sale: 40% off Pro annual and Business annual. Claim Pro | Claim Business . Subject to Otter.ai General Promotional Offer Terms Use Cases Somethi
+- billing_interval: Monthly — ing Schedule demo Log in Start for free Log in Menu Close Choose the plan that&#x27;s right for you Monthly Annual save 51% Prices in USD Basic For those who want to give it a try Free Get started Download for Mac Download for
+- billing_interval: /month — monthly transcription minutes New Otter MCP server Pro For individuals and small teams $16 .99 /user/month $16 .99 $8 .49* /user/month save 50% Buy now 1200 in-app recording minutes Advanced AI workflows 10 monthly audio/video
+- custom_quote: Custom pricing — s, and more Join 3 concurrent meetings Prioritized support Enterprise For large teams and companies Custom pricing Schedule a demo Unlimited custom AI workflows Otter Sales Notetaker Custom integrations (CRM, dialers) Everything in Bu
 Sources:
 - URL: https://otter.ai/pricing (chars 18164)
   - # Choose the plan that's right for you
@@ -123,18 +152,26 @@ Sources:
 
 ## ID 177 Fireflies.ai
 Signals:
-
+- No candidate signals recorded.
 Sources:
 - No source content returned.
 
 ## ID 178 Fathom
 Signals:
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- price: undefined [unknown]
-- free_plan: undefined [unknown]
+- price: $15/mo — Fathom Pricing 2026: Free Plan or Plans from $15/mo Sign up for free Book a demo Product overview Product Product MEETING INTELLIGENCE Product overview Fathom at a glance.
+- price: $ 19 — ngs, instant call summaries, integrations with LLMs & more. Sign up. Free forever. → FOR TEAMS Team $ 19 $15 $19 /month / per user (2 user min) start free trial 90 day guarantee Unlimited meetings captured & instant AI summa
+- price: $15 — instant call summaries, integrations with LLMs & more. Sign up. Free forever. → FOR TEAMS Team $ 19 $15 $19 /month / per user (2 user min) start free trial 90 day guarantee Unlimited meetings captured & instant AI summaries
+- price: $19 /month — ant call summaries, integrations with LLMs & more. Sign up. Free forever. → FOR TEAMS Team $ 19 $15 $19 /month / per user (2 user min) start free trial 90 day guarantee Unlimited meetings captured & instant AI summaries Shared wor
+- price: $34 — ty controls & HIPAA compliance with a standard BAA Unlimited MCP connected users FOR TEAMS Business $34 $25 $34 /month / per user (2 user min) start free trial 90 day guarantee Everything from Team Unlimited CRM connected u
+- free_plan: Free Plan — Fathom Pricing 2026: Free Plan or Plans from $15/mo Sign up for free Book a demo Product overview Product Product MEETING INTELLIGENCE Product overvie
+- free_plan: Free forever — %+) Free plan Unlimited recordings, instant call summaries, integrations with LLMs & more. Sign up. Free forever. → FOR TEAMS Team $ 19 $15 $19 /month / per user (2 user min) start free trial 90 day guarantee Unlimited meetings capt
+- free_trial: free trial — s & more. Sign up. Free forever. → FOR TEAMS Team $ 19 $15 $19 /month / per user (2 user min) start free trial 90 day guarantee Unlimited meetings captured & instant AI summaries Shared workspace: folders, comments, mentions & pla
+- usage_limit: 2 user — egrations with LLMs & more. Sign up. Free forever. → FOR TEAMS Team $ 19 $15 $19 /month / per user (2 user min) start free trial 90 day guarantee Unlimited meetings captured & instant AI summaries Shared workspace: folders, co
+- billing_interval: Monthly — gn up free Download iOS app SIGN UP for FREE Pricing to supercharge every meeting Individuals Teams Monthly Annually (save 25%+) Free plan Unlimited recordings, instant call summaries, integrations with LLMs & more. Sign up. Fr
+- billing_interval: Annually — ee Download iOS app SIGN UP for FREE Pricing to supercharge every meeting Individuals Teams Monthly Annually (save 25%+) Free plan Unlimited recordings, instant call summaries, integrations with LLMs & more. Sign up. Free foreve
+- billing_interval: Annual — ate team&#x27;s calls against defined criteria FOR TEAMS Enterprise $34 $35 $35* /month / per user *Annual only BOOK A MEETING 90 day guarantee Everything from Business Hands-on implementation via &quot;Launch Assist&quot; Cus
+- custom_quote: Talk to sales — alls Team security controls & HIPAA compliance with a standard BAA Get the best plan for your team. Talk to sales → More ways to get started with Fathom Qualified Portfolio Program Affilliated startups of select VCs & accelerators ge
+- custom_quote: Contact sales — ree Get started Premium Start free trial Team Start free trial Business Start free trial Enterprise Contact sales CAPTURING & MANAGING CONTENT NEW! Choice of bot-free* and bot capture-types (*Beta feature for Mac) Recordings & call s
 Sources:
 - URL: https://www.fathom.ai/pricing (chars 9816)
   - # Pricing to **supercharge every meeting**
@@ -165,17 +202,17 @@ Sources:
 
 ## ID 179 Genesys Cloud CX
 Signals:
-
+- No candidate signals recorded.
 Sources:
 - URL: https://www.genesys.com/subscribe (chars 397)
 
 
 ## ID 180 Five9
 Signals:
-- price: undefined [unknown]
-- price: undefined [unknown]
-- billing_interval: undefined [unknown]
-- custom_quote: undefined [unknown]
+- price: $ 119 — e shared. Not ? Click Here . Tailor Your CX. Accelerate Your Success. Digital Digital channels only $ 119 Monthly/Seat USD Get a Quote Channels Voice¹ Chat Email SMS/MMS¹ Social Messaging¹ Artificial Intelligence² AI Summarie
+- price: $ 159 — mation* Full Platform Support 24/7 World-Class Support See More Core All channels with AI essential $ 159 Monthly/Seat USD Get a Quote Channels Voice¹ Chat Email SMS/MMS¹ Social Messaging¹ Artificial Intelligence² AI Summarie
+- billing_interval: Monthly — ed. Not ? Click Here . Tailor Your CX. Accelerate Your Success. Digital Digital channels only $ 119 Monthly/Seat USD Get a Quote Channels Voice¹ Chat Email SMS/MMS¹ Social Messaging¹ Artificial Intelligence² AI Summaries Live T
+- custom_quote: Contact Sales — omation* Full Platform Support 24/7 World-Class Support See More Plus All channels with advanced AI Contact Sales for flexible pricing Get a Quote Channels Voice¹ Chat Email SMS/MMS¹ Social Messaging¹ Artificial Intelligence² AI Summ
 Sources:
 - URL: https://www.five9.com/pricing (chars 16777)
   - # Five9 Solution Bundles & Pricing
@@ -206,6 +243,6 @@ Sources:
 
 ## ID 189 Jira Service Management
 Signals:
-
+- No candidate signals recorded.
 Sources:
 - No source content returned.
