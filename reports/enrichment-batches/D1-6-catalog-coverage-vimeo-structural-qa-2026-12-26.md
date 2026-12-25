@@ -54,3 +54,10 @@ Commit sebelumnya `4273720`: BENITEZH regression tests dan Catalog foundation te
 - Attempted to obtain an executable local checkout; the runtime could not resolve github.com, and no workflow-dispatch action is available through the connected GitHub tools in this session. Therefore no new schema-test pass is claimed for commit `496477a`; prior CI evidence must not be treated as validation of this new commit.
 - Batch-file inspection confirms the expected files for 1066–1075, 1076–1085, 1106–1115 and 1126–1135 exist, but omit IDs 1069, 1071, 1111 and 1130 respectively. ID 926 was not found in the checked 826–985 range files. Catalog records exist for all five, but their D1.6 profile coverage remains unconfirmed outside the files actually inspected.
 - No new profile data was added and no reviewState was promoted. Keep the five IDs on the reconciliation list until the full batch inventory can be scanned or source-backed enrichment is completed.
+
+## Reconciliation correction — 2026-12-26
+
+- TidyCal (catalog ID 1111) is confirmed in `pricing-2026-12-official-source-008.json`; do not create a duplicate.
+- Uploadcare (catalog ID 1130) was removed from the newer 1106–1250 research batch because an earlier historical profile is already canonical, as documented in `D1-6-1106-1250-validation-notes-2026-12-19.md`. The older record's exact filename was not located in this pass, so do not create a duplicate pending inventory reconciliation.
+- This reduces the unresolved inventory from five to three IDs: WebinarJam (926), Invoice Ninja (1069), and Saleor (1071). They are present in the 1,250-entry catalog, but were not found in the relevant range files inspected; their existence elsewhere in the 276-file batch directory has not yet been exhaustively ruled out.
+- CI for prior head `35a742f2d8b90d950c88c3ec5b30545a14e6a4aa` completed successfully: Catalog foundation tests and BENITEZH regression tests both concluded `success`. The catalog workflow executes `node --test tests/*.test.js`, including `catalog-profile-validator.test.js`; this is evidence for that exact head, not this documentation-only follow-up commit.
