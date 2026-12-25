@@ -9461,3 +9461,345 @@ Chars: 4047
 - Learn more in [Managing access and feature controls](https://www.canva.com/help/admin-controls-for-enterprise/).
 - [Copy link to heading](https://www.affinity.studio/help/free-affinity-access/#trouble-signing-in-to-affinity-)
 - [Copy link to heading](https://www.affinity.studio/help/free-affinity-access/#which-terms-apply-when-i-log-in-to-affinity-with-my-canva-account-)
+
+
+### id-600 — Buy Capture One: Professional Photo Editing Software
+URL: https://www.captureone.com/en/pricing/capture-one-pro
+Chars: 5485
+- # Plans and pricing
+- #### Find the plan that fits your workflow.
+- $18.00/ month
+- Complete workflow flexibility, allowing you to deliver and create freely.
+- $24.67/ month
+- - Free styles included
+- $48.50/ month
+- $349.00
+- | | ## Mobile<br>[**App store**](https://www.captureone.com/en/pricing/capture-one-pro#plans) | ## Pro<br>[**Buy now**](https://www.captureone.com/en/pricing/capture-one-pro#plans) | ###### Best value<br>## All in One<br>[**Buy now**](https
+- #### Can I pay monthly?
+- #### When will you release the new features?
+
+### id-602 — CRM Pricing for Small Business | Simple, Transparent Plans for Small Teams
+URL: https://www.nimble.com/pricing/
+Chars: 24517
+- # Clear & Simple CRM Pricing
+- MONTHLY
+- YEARLY
+- Save up to 17% with annual pricing
+- $29
+- PER SEAT/MONTH,BILLED ANNUALLY
+- $35
+- PER SEAT/MONTH,BILLED MONTHLY
+- - **Nimble MCP:** use Nimble in Claude & ChatGPTNEW
+- - **Microsoft 365 & Google Workspace** integration
+- Immediate access. No credit card required.
+- Learn More About Our Features
+- See All Features
+- **$15/month company-wide upgrade**. Learn more about recurring and one-time [email package upgrades](https://support.nimble.com/en/articles/10270981-getting-started-with-nimble-email-marketing).
+- **Find missing information** in seconds while in Nimble, on any social site, website, or cloud application to **find important details** such as **email, phone, company name, job title, and location**. Credits can be added in increments of 
+- **1,000 messages per license per month**. Find detailed information about recurring and one-time upgrades
+
+### id-604 — Creatio Composable Pricing | Creatio
+URL: https://www.creatio.com/products/pricing
+Chars: 7823
+- # Creatio pricing
+- Creatio offers flexible pricing options: per-seat pricing based on user count, or an Unlimited plan for organization-wide adoption. Choose what fits your business today and scale as you grow.
+- [Compare the platform plans](https://www.creatio.com/products/pricing)
+- Enterprise$75 per user a monthBuilt for enterprises to run automation at scale across teams and workflowsBusiness StudioAI StudioAI Twin10,000 AI Credits per user per year
+- Platform users
+- UnlimitedCustom priceAccess the full platform, all CRM products, and AI — with no per-user limitsAll CRM productsBusiness StudioAI StudioAI Twin
+- Platform usersUnlimited
+- $15per user a month
+- ### Additional AI Credits
+- Additional AI Credits
+- Extra AI Credits on top of the 10,000 per user a year included in your plan, billed in blocks of 500,000 a year.
+- $5,000a year
+- [Compare the support plans](https://www.creatio.com/products/pricing)
+- AI SupportFreeBusiness Support10% of the subscriptionPremium Support20% of the subscription
+- ## Compare the support plans
+- | Access to the Creatio Academy | Included | Included | Included |
+
+### id-606 — Pricing | Less Annoying CRM
+URL: https://www.lessannoyingcrm.com/pricing
+Chars: 2073
+- Pricing
+- No tiers. No contracts. No features locked behind upgrades. Just one price that includes everything.
+- $15
+- per month
+- [Try it risk-free for 30 days](https://account.lessannoyingcrm.com/signup)
+- No credit card required · Cancel anytime
+- ✓Unlimited contacts and companies
+- ✓25GB file storage per user
+- ✓Unlimited pipelines
+- ✓All features & free upgrades
+- ✓Unlimited custom fields
+- ✓Free support, always
+- With the free trial, you can use the software for 30 days for free — no questions asked, no hassles, no limitations. No credit card required to start.
+- We don’t place any strict limits on the number of contacts and companies you can enter, but a good rule of thumb is to stay below 50,000 total.
+- Free email and phone support for everyone — even if you’re not a paying customer yet. Our coaches are real people who’ve been with us for years and know the product inside out.
+- Less Annoying CRM is cloud-based. Use it in any web browser, or download our app for iPhone and Android. There's nothing to install on your computer, and no IT department required.
+
+### id-607 — Apptivo Signup - ULTIMATE
+URL: https://app.apptivo.com/app/signup.jsp?planCode=PLAN_50&itm_source=global&itm_medium=top-header&itm_campaign=direct&itm_term=ultimate-signup
+Chars: 1514
+- #### Get started with a free 14-days trial account
+- [Sign up with Google](https://app.apptivo.com/app/oauth2?oa2s=google&appcode=homeMain&isRedirectNewSignup=Y&saction=Y "Sign up with Google")[Sign up with Office 365](https://login.microsoftonline.com/common/oauth2/authorize?api-version=1.0&
+
+### id-608 — Bigin Pricing and Editions | The Most Affordable CRM
+URL: https://www.bigin.com/pricing.html
+Chars: 23993
+- [Start Free Trial](https://www.bigin.com/signup.html?source_from=biginpricing)
+- MonthlyYearly
+- # The CRM you need. Pricing you'll love.
+- - 15-day free trial
+- - Free onboarding
+- USD
+- Go Yearly and
+- FreeUS$0Single user
+- [Get Free CRM](https://www.bigin.com/signup.html?plan=freebigin&source_from=biginpricing)
+- Show FeaturesHide Features
+- Key Features
+- - Third-party Phone IntegrationConnect with 100+ third-party telephony providers from our marketplace
+- - Developer APIsHighly secure developer APIs that help you connect Bigin to any third-party app of your choice.
+- - Zapier, Zoho Desk, Zoho Campaigns, Zoho Invoice and Zoho Forms IntegrationConnect Bigin with Zoho apps, and with popular third-party apps through Zapier.
+- - Business Card ScannerScan a business card and the app will populate the details into the appropriate fields in the 'Add Contact' form.
+- - MCP (Model Context Protocol) supportBigin now supports MCP, letting businesses securely connect their CRM data with AI tools and external integrations without compromising access control.
+
+### id-609 — Nutshell CRM Pricing | Affordable CRM Software
+URL: https://www.nutshell.com/pricing
+Chars: 15517
+- - Try free for 14 days, no credit card required
+- - Free live support on every plan
+- MonthlyAnnualSave 15%
+- - ![Foundation plan](https://www.nutshell.com/_astro/sales-foundation-pill.C5SKdAkX_2uKrmr.svg)
+- $13$19
+- Per user, per month
+- [Try for free](https://app.nutshell.com/signup)
+- Included in all plans:
+- 2 hrs saved/mo
+- - Unlimited contacts & storage
+- - ![Growth plan](https://www.nutshell.com/_astro/sales-growth-pill.s2ba7iE8_2mSkKc.svg)
+- $25$32
+- 4 hrs saved/mo
+- - Most popular![Pro plan](https://www.nutshell.com/_astro/sales-pro-pill.CYdZQlH3_7r5xp.svg)
+- $42$49
+- 8 hrs saved/mo
+
+### id-610 — What is included in the Pro plan? | Salesflare Help
+URL: https://howto.salesflare.com/en/articles/4665458-what-is-included-in-the-pro-plan
+Chars: 4839
+- # What is included in the Pro plan?
+- Which plan is right for my team?
+- [Read as Markdown](https://howto.salesflare.com/en/articles/4665458-what-is-included-in-the-pro-plan.md) Ask AI about this
+- - [ChatGPT](https://chatgpt.com/?q=Read%20this%20first%3A%20https%3A%2F%2Fhowto.salesflare.com%2Fen%2Farticles%2F4665458-what-is-included-in-the-pro-plan%0AHelp%20me%20apply%20this%20to%20my%20situation%20and%20guide%20me%20through%20any%20
+- - [Claude](https://claude.ai/new?q=Read%20this%20first%3A%20https%3A%2F%2Fhowto.salesflare.com%2Fen%2Farticles%2F4665458-what-is-included-in-the-pro-plan%0AHelp%20me%20apply%20this%20to%20my%20situation%20and%20guide%20me%20through%20any%20
+- - [Gemini](https://www.google.com/search?q=Read%20this%20first%3A%20https%3A%2F%2Fhowto.salesflare.com%2Fen%2Farticles%2F4665458-what-is-included-in-the-pro-plan%0AHelp%20me%20apply%20this%20to%20my%20situation%20and%20guide%20me%20through%
+- - [Perplexity](https://www.perplexity.ai/search/new?q=Read%20this%20first%3A%20https%3A%2F%2Fhowto.salesflare.com%2Fen%2Farticles%2F4665458-what-is-included-in-the-pro-plan%0AHelp%20me%20apply%20this%20to%20my%20situation%20and%20guide%20me
+- Salesflare currently offers three plans: Growth, Pro, and Enterprise.
+- You can select your plan and payment frequency when signing up, or change it at any time in [Settings > Billing & Usage > Overview](https://app.salesflare.com/#/settings/billing/overview) by selecting ‘update plan’.
+- The Growth plan includes all the features you’d expect of a CRM as well as the ability to:
+- - 5 [lead credits](https://howto.salesflare.com/en/articles/5797397-can-i-find-email-addresses-for-contacts-in-salesflare) per month
+- Pricing for the Growth plan is $29/user/month billed annually or $39/user/month billed monthly.
+- This plan works best for single users or smaller teams who are looking for an easy and automated way to keep track of their sales, don’t want to send multi-step email workflows, do not require [privacy settings](https://howto.salesflare.com
+- You can [purchase more lead credits](https://howto.salesflare.com/en/articles/6104352-can-i-buy-more-lead-credits) if need be.
+- The Pro plan is the most popular choice due to its range of features and customization options. The Pro plan includes:
+- - **ALL** the features included on the Growth plan and listed above.
+
+### id-611 — Affordable CRM for Small Business | Low-Cost CRM Pricing
+URL: https://www.onepagecrm.com/crm-pricing/
+Chars: 4572
+- Unlimited contacts, deals, fields, and tags on every plan.
+- $9.95per user / month
+- [Try Free](https://secure.onepagecrm.com/register)
+- - ✓ Unlimited contacts
+- $19.95per user / month
+- $29.95per user / month
+- - ✓ Unlimited pipelines
+- Every plan includes full email sync, automation, and AI — with the same support, no matter what you pay.
+- 21-day free trial. No credit card.
+- | Features | Professional | Business | Max |
+- | Unlimited contacts | ✓ | ✓ | ✓ |
+- | Unlimited tags & statuses | ✓ | ✓ | ✓ |
+- | Unlimited custom fields | ✓ | ✓ | ✓ |
+- | Unlimited filtersi | ✓ | ✓ | ✓ |
+- | File storage per user | ✓10 GB | ✓20 GB | ✓30 GB |
+- | Click-to-call integrations | ✓ | ✓ | ✓ |
+
+### id-612 — Pricing | Streak CRM for Gmail
+URL: https://www.streak.com/pricing
+Chars: 39179
+- Unlimited data usage. No surprises. No addons. No required fees. No consultants.
+- Monthly
+- Annually
+- $49 per user/month
+- For teams who want a full CRM in Gmail, with unlimited pipelines and records.
+- [Get started](https://www.streak.com/pricing#)
+- [20 AI credits / user / month](https://www.streak.com/pricing#ai)
+- $69 per user/month
+- For teams who need automations, integrations, and advanced reporting.
+- Try FREE for 14 days
+- Integrations & automations
+- Archived users
+- [150 AI credits / user / month](https://www.streak.com/pricing#ai)
+- $129 per user/month
+- [Contact us](https://www.streak.com/pricing#)
+- [500 AI credits / user / month](https://www.streak.com/pricing#ai)
+
+### id-613 — Compare Salesmate Pricing Plans by Features
+URL: https://www.salesmate.io/compare/
+Chars: 8483
+- # Select your ideal pricing plan
+- Learn the specific features that each plan includes.
+- | Features | **Basic**<br>Designed for startups and SMBs needing effective pipeline management across channels.<br>**$ 23** per user/month<br>[Try for Free](https://accounts.salesmate.io/registration-step1.html?analyticsLabel=Select_your_id
+- | Deal card customization | | | | |
+- | Custom fields | 50 | 100 | 500 | Unlimited |
+- | Multi currency | | | | |
+- | Integration via IMAP | | | | |
+- | Local, mobile & toll-free numbers | | | | |
+- | Calling app integrations | | | | |
+- | File Storage | 1 GB | 5 GB | 10 GB | 20 GB |
+- | Additional Storage | $5 = 5 GB | $5 = 5 GB | $5 = 5 GB | $5 = 5 GB |
+- | Smart flow Free Credits | 5K /user/month | 10K /user/month | 15K /user/month | 20K /user/month |
+- | Ticket Card Customization | | | | |
+- | Facebook Ads (Audience, Lead Forms) | | | | |
+- | Google Ads (Audience, Lead Forms) | Upcoming | Upcoming | Upcoming | Upcoming |
+- | LinkedIn Ads (Audience, Lead Forms) | Upcoming | Upcoming | Upcoming | Upcoming |
+
+### id-614 — Agile CRM Pricing – Try it for free!
+URL: https://www.agilecrm.com/pricing
+Chars: 9937
+- # Agile CRM Pricing
+- - [![](https://www.agilecrm.com/icons/price/free.svg)FREEFor 10 users](https://www.agilecrm.com/pricing#free "free")
+- - [![](https://www.agilecrm.com/icons/price/startup.svg)STARTER$8.99](https://www.agilecrm.com/pricing#startup "startup")
+- - [![Agile CRM pricing icon](https://www.agilecrm.com/icons/price/burger-r.svg)REGULAR$29.99](https://www.agilecrm.com/pricing#regular "regular")
+- - [![](https://www.agilecrm.com/icons/price/pizza.svg)ENTERPRISE$47.99](https://www.agilecrm.com/pricing#enterprise "enterprise")
+- - Unlimited Deals, Tasks & Documents
+- [Compare Plans](https://www.agilecrm.com/pricing#comparePlans)
+- FREE for 10 Users. No credit card required.
+- - 2-Way Email Integration
+- - 50+ Plugins/Integrations
+- - Unlimited Contacts & Companies
+- - SES/Mandrill/Sendgrid Integration
+- ## Choose the plan that fits your needs
+- Check out the Agile CRM pricing grid below. Switch between plans at any time.
+- | | ## FREE<br>For 10 Users<br>$0 | ## STARTER<br>as low as<br>$8.99 | POPULAR<br>## REGULAR<br>as low as<br>$29.99 | ## ENTERPRISE<br>as low as<br>$47.99 |
+- | Contacts & Companies | 1,000 | 10,000 | 50,000 | Unlimited |
+
+### id-615 — Vtiger CRM Pricing - Try it for free!
+URL: https://www.vtiger.com/pricing/
+Chars: 15131
+- # Take advantage of mixed pricingto reduce your CRM subscription cost
+- needed and assign Single App licenses to role-specific users to optimize spend.
+- Free trial without credit card
+- No hidden fees, clear pricing
+- | Standard<br> UserFull access to all apps and features included in your<br> edition. | $12/ user / month | $30/ user / month | $42/ user / month | $50/ user / month |
+- | Single<br> App UserFull access to one app (Sales, Marketing, Help Desk, Projects,<br> or Inventory) + view-only access to the others. | – | $20/ user / month | $30/ user / month | $38/ user / month |
+- | | [START FREE TRIAL](https://crmaccess.vtiger.com/begin-free-trial?plan=onegrowth_annual) | [START FREE TRIAL](https://crmaccess.vtiger.com/begin-free-trial?plan=oneprofessional_annual) | [START FREE TRIAL](https://crmaccess.vtiger.com/be
+- | | Your go-to essentials<br>- Contact, Account<br> & Lead Management<br>- Marketing<br> Campaigns<br>- Help Desk &<br> Customer Portal<br>- Inventory &<br> Invoicing<br>- Reports &<br> Dashboards<br>- AI<br> Capabilities | Everything in On
+- Calculator](https://www.vtiger.com/pricing/#pricecalculate) [Key Features](https://www.vtiger.com/pricing/#editionfeatures)
+- Select your plan and adjust users to see your exact cost
+- ##### Standard Users
+- ##### Single App Users
+- ##### BILLED ANNUALLY
+- US$ 30/ user / month
+- [START FREE TRIAL](https://crmaccess.vtiger.com/begin-free-trial?plan=oneprofessional_annual)
+- NO CREDIT CARD REQUIRED
+
+### id-616 — Free task manager + online project management tools from Bitrix24
+URL: https://www.bitrix24.com/tools/tasks_and_projects/project-management.php
+Chars: 13113
+- Free AI Assistant
+- [Register free](https://www.bitrix24.com/create.php?b24_type=tasks)
+- [Planning](https://www.bitrix24.com/tools/tasks_and_projects/project-management.php#planning)
+- Free project management app
+- ![Bitrix24](https://www.bitrix24.com/upload/optimizer/converted/images/content_en/tools/tasks_and_projects/project-management/projects-card-1.620w.png.webp)
+- Every project you create features its own chat, calendar, file storage, knowledge base, and a videoconferencing tool.
+- ![Bitrix24](https://www.bitrix24.com/upload/optimizer/converted/images/content_en/tools/tasks_and_projects/project-management/projects-card-2.620w.png.webp)
+- Set custom access permissions to decide which users can perform certain actions (e.g., assign, view, and edit tasks, view files on the project drive, etc.). Invite external users to collaborate with you on a project inside Bitrix24.
+- ![Bitrix24](https://www.bitrix24.com/upload/optimizer/converted/images/content_en/tools/tasks_and_projects/project-management/projects-card-3.620w.png.webp)
+- [Start for free](https://www.bitrix24.com/create.php?b24_type=tasks)
+- External users
+- ![Bitrix24](https://www.bitrix24.com/upload/optimizer/converted/images/content_en/tools/tasks_and_projects/project-management/workgroups-card-1.620w.png.webp)
+- A workgroup can feature tasks, drive, chat, feed, calendar, knowledge base, and other tools, depending on your choice.
+- ![Bitrix24](https://www.bitrix24.com/upload/optimizer/converted/images/content_en/tools/tasks_and_projects/project-management/workgroups-card-2.620w.png.webp)
+- Set custom access permissions to decide which users can perform certain actions (e.g., assign, view, and edit tasks, view files on the workgroup drive, etc.). Invite external users to join a workgroup inside Bitrix24.
+- ![Bitrix24](https://www.bitrix24.com/upload/optimizer/converted/images/content_en/tools/tasks_and_projects/project-management/workgroups-card-3.620w.png.webp)
+
+### id-616 — Free shared calendars from Bitrix24
+URL: https://www.bitrix24.com/tools/communications/shared-calendars.php
+Chars: 8757
+- Free AI Assistant
+- # Free shared calendars from Bitrix24
+- Get a free online calendar for your business to plan meetings, manage tasks, and set appointments – all part of a single online calendar collaboration platform called Bitrix24.
+- [Register free](https://www.bitrix24.com/create.php?b24_type=social_calendar)
+- Organize meetings and events, invite your team members and external users, set appointments and plan your day – all with Bitrix24 calendar collaboration tools.
+- ![Bitrix24](https://www.bitrix24.com/upload/optimizer/converted/images/content_en/tools/communications/shared-calendars/calendar-card-1.620w.png.webp)
+- You can set any event in your Bitrix24 calendar to repeat on a daily, weekly, monthly, or any other basis. Works great for daily planning meetings and similar events.
+- ![Bitrix24](https://www.bitrix24.com/upload/optimizer/converted/images/content_en/tools/communications/shared-calendars/calendar-card-2.620w.png.webp)
+- ![Bitrix24](https://www.bitrix24.com/upload/optimizer/converted/images/content_en/tools/communications/shared-calendars/calendar-card-3.620w.png.webp)
+- [Start for free](https://www.bitrix24.com/create.php?b24_type=social_calendar)
+- External users
+- ![Bitrix24](https://www.bitrix24.com/upload/optimizer/converted/images/content_en/tools/communications/shared-calendars/open-slots-card-1.620w.png.webp)
+- ![Bitrix24](https://www.bitrix24.com/upload/optimizer/converted/images/content_en/tools/communications/shared-calendars/open-slots-card-2.620w.png.webp)
+- ![Bitrix24](https://www.bitrix24.com/upload/optimizer/converted/images/content_en/tools/communications/shared-calendars/open-slots-card-3.620w.png.webp)
+- - Free forever for unlimited users
+- - **100% flat fee:** predictable costs, no per-user pricing
+
+### id-617 —   Cloud CRM solution
+URL: https://www.espocrm.com/cloud/
+Chars: 17913
+- $15.00
+- minimum 3 users
+- 3GB file storage per user
+- Full feature set
+- External access API
+- 2000+ [integrations](https://www.espocrm.com/cloud/#integrations) \*
+- [Sign Up](https://www.espocrm.com/cloud-registration/?plan=basic) [Free Trial](https://www.espocrm.com/cloud-registration/)
+- Free Trial is provided for 30
+- $25.00
+- minimum 5 users
+- 10GB file storage per user
+- [Sign Up](https://www.espocrm.com/cloud-registration/?plan=enterprise) [Free Trial](https://www.espocrm.com/cloud-registration/)
+- $69.00
+- minimum 10 users
+- 400GB file storage
+- Unlimited number of records
+
+### id-618 — Pricing - SuiteCRM
+URL: https://suitecrm.com/pricing/
+Chars: 7877
+- Pricing[SuiteCRM Admin](https://suitecrm.com/author/sa_admin/)2026-05-27T14:09:38+00:00
+- ![](https://suitecrm.com/wp-content/uploads/2026/04/icon_pricing.png)
+- # SuiteCRM Pricing
+- A full-featured open-source CRM. Pay only for the hosting, setup, and support you actually need. The software is yours at no additional cost.
+- Choose your hosting model — Required
+- Free to download
+- - No technical expertise required
+- Monthly or Annual subscription
+- From £50 / month
+- Application support is required (please see Step 3)
+- [Explore hosting plans](https://suitecrm.com/suitecrmhosted)
+- Free
+- From £2,520
+- For complex needs or integrations — bespoke solutions where code changes are required.
+- - Tailored features for unique needs
+- - Long-term growth planning
+
+### id-619 — SAP Sales Cloud | Plans and Pricing | SAP
+URL: https://www.sap.com/products/crm/sales-cloud/pricing.html
+Chars: 12189
+- # SAP Sales Cloud solution pricing
+- [Request a demo](https://www.sap.com/registration/request-demo.html?product=73554900100700002221&productName=SAP+Sales+Cloud&intent=cbe20492-b7ac-11ec-bb6e-bc091bf1a049&pageTitle=Pricing&countryOfOrigin=en_us&refererPagePath=https%3A%2F%2Fw
+- [Request a quote](https://www.sap.com/registration/request-quote.html?product=73554900100700002221&productName=SAP+Sales+Cloud&intent=cbe20492-b7ac-11ec-bb6e-bc091bf1a049&pageTitle=Pricing&countryOfOrigin=en_us&refererPagePath=https%3A%2F%2
+- The yearly price and quantity are pro-rated per month for contract durations that are less than a year.
+- Pricing structure and contract duration details are available on request.
+- monthly price
+- USD 136.00
+- - In blocks of 1 Users
+- [See all pricing details SAP Sales Cloud](https://www.sap.com/products/crm/sales-cloud/pricing.html#) See all pricing details
+- [Terms and conditions SAP Sales Cloud](https://www.sap.com/products/crm/sales-cloud/pricing.html#) Terms and conditions
+- ### Add-ons to enhance your plan
+- [See all pricing details SAP Sales Cloud, service add-on](https://www.sap.com/products/crm/sales-cloud/pricing.html#) See all pricing details
+- USD 22.00
+- [Terms and conditions SAP Sales Cloud, service add-on](https://www.sap.com/products/crm/sales-cloud/pricing.html#) Terms and conditions
+- [See all pricing details SAP Sales Cloud, field sales add-on](https://www.sap.com/products/crm/sales-cloud/pricing.html#) See all pricing details
+- USD 53.00
