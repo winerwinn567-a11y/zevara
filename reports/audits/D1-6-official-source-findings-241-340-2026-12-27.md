@@ -27,4 +27,10 @@
 
 ## Validation notes
 
-Pricing fields, trial notes, usage credits and evidence references were updated in the original profile batch files. Automated validation is pending for the latest data commit. The test baselines were adjusted only for measured structural changes: +1 plan (Convex Enterprise), +1 custom-quote plan, +6 price options (Teachable monthly/annual pairs), and +7 limit records (Netlify credits and Sprout Social Trellis credits). No test assertions were removed or weakened.
+Pricing fields, trial notes, usage credits and evidence references were updated in the original profile batch files. Automated validation passed on profile-data commit `170d3fa5d999bd78ceb73ed595e788c9601bb022`:
+- Catalog foundation tests: run `51999194472` passed.
+- BENITEZH regression (push): run `51999194329` passed.
+- Zevara source regression (push): run `51999194421` passed.
+- BENITEZH regression (PR): run `51999197449` passed.
+
+Test baselines were adjusted only for measured structural changes: +1 plan (Convex Enterprise), +1 custom-quote plan, +6 price options (Teachable monthly/annual pairs), and +7 limit records (Netlify credits and Sprout Social Trellis credits). No test assertions were removed or weakened. Vercel Preview remains READY on older commit `4fb570474c343893144a4290cd21a8f86490a9cd`; no Preview deployment was returned for `170d3fa5...`. Production/Main unchanged.
