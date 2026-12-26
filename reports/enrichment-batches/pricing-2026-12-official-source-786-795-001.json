@@ -55,7 +55,7 @@
         },
         "pricing": {
           "pricingModel": "subscription",
-          "freePlan": "no",
+          "freePlan": "unknown",
           "freePlanEvidenceRefs": [
             "resdiary-pricing-20261217"
           ],
@@ -70,7 +70,7 @@
           "billingUnit": "Core ResDiary subscription is described as a low monthly fee with commission-free bookings; exact base rate requires a quote. Add-ons: Order & Pay, Gift Vouchers, ResPhone and Event Manager £35/month each; SMS, Group Bookings, POS/PMS integrations and CRM/Marketing £10/month each. 20% VAT applies; payment/voucher surcharges may apply.",
           "minimumSeats": null,
           "pricingPageUrl": "https://resdiary.com/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-23",
           "status": "current",
           "plans": [
             {
@@ -116,26 +116,40 @@
             "id": "resdiary-pricing-20261217",
             "url": "https://resdiary.com/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-17",
+            "checkedAt": "2026-12-23",
             "supports": [
-              "Official ResDiary pricing page describes a low monthly fee and commission-free bookings.",
-              "Order & Pay, Gift Vouchers, ResPhone and Event Manager are each £35/month.",
-              "SMS, Group Bookings, POS integration, PMS integration and CRM/Marketing are each £10/month.",
-              "Prices are subject to 20% VAT and paid in advance for the following month or year.",
-              "A 1% surcharge applies to deposits/payments and 3% to gift vouchers; Stripe fees may apply.",
-              "The page uses pound symbols without explicitly stating ISO currency code."
+              "Core ResDiary pricing is tailored to venue size and expected monthly booking volume; the page describes a low monthly fee and commission-free bookings.",
+              "The current page directs venues to complete a form to receive a package and quote.",
+              "UK add-on rates captured in the prior official pricing source are £35/month for Order & Pay, Gift Vouchers, ResPhone and Event Manager, and £10/month for SMS, Group Bookings, POS/PMS integration and CRM/Marketing; these remain regional rates and were not independently re-confirmed on the current page.",
+              "The pricing page does not publish a numeric core subscription price."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official ResDiary pricing page. Add-on prices and VAT are explicit; core monthly base fee is not published. Pound amounts remain text-only without ISO currency."
+            "notes": "Official ResDiary pricing page rechecked 2026-12-23; core quote model confirmed. Historical UK add-on rates are retained separately from APAC USD add-ons."
+          },
+          {
+            "id": "resdiary-apac-addons-20261223",
+            "url": "https://resdiary.com/pricing?region=APAC",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-23",
+            "supports": [
+              "APAC ResDiary pricing page displays USD $45/month for Pre-orders and Gift Vouchers.",
+              "ResPhone is USD $50/month.",
+              "Event Manager is USD $45/month.",
+              "SMS, Group Central Reservations, POS integration, PMS integration and CRM/Marketing are each USD $15/month.",
+              "APAC add-on pricing is region-specific and must not be applied to UK pricing."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official ResDiary APAC pricing variant rechecked 2026-12-23; kept separate from UK regional add-on prices."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official ResDiary pricing page rechecked 2026-12-23. Core remains quote-based; UK and APAC add-on rates are kept region-separated. Profile remains in_progress."
         }
       }
     },
@@ -195,10 +209,10 @@
           "region": "USD explicitly stated",
           "startingPrice": 0,
           "billingInterval": "monthly",
-          "billingUnit": "Free USD 0; Standard USD 25/recruiter/month billed annually (USD 30 monthly); Enterprise USD 50/recruiter/month billed annually (USD 60 monthly). 15-day free trial and 45-day money-back guarantee. Prices include local taxes where applicable; local tax may be added.",
+          "billingUnit": "Free USD $0; Standard $25/recruiter/month annual or $30 monthly; Professional $50 annual or $60 monthly; Enterprise $75 annual or $90 monthly. 15-day free trial and 45-day money-back guarantee. Local taxes may apply.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://www.zoho.com/recruit/pricing.html",
-          "checkedAt": "2026-12-17",
+          "pricingPageUrl": "https://www.zoho.com/recruit/plan-comparison.html?autoCC=US",
+          "checkedAt": "2026-12-23",
           "status": "current",
           "plans": [
             {
@@ -226,7 +240,7 @@
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             },
             {
-              "name": "Enterprise",
+              "name": "Professional",
               "status": "available",
               "price": 50,
               "currency": "USD",
@@ -234,36 +248,58 @@
               "evidenceRefs": [
                 "zoho-recruit-pricing-20261217"
               ],
-              "billingUnit": "USD 50/recruiter/month billed annually or USD 60 billed monthly; 20 active jobs per recruiter license and advanced automation/analytics.",
+              "billingUnit": "USD $50/recruiter/month billed annually or $60 monthly; 250 active jobs per recruiter license.",
+              "priceNotes": "Official US plan comparison explicitly identifies USD."
+            },
+            {
+              "name": "Enterprise",
+              "status": "available",
+              "price": 75,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "evidenceRefs": [
+                "zoho-recruit-pricing-20261217"
+              ],
+              "billingUnit": "USD $75/recruiter/month billed annually or $90 monthly; 750 active jobs per recruiter license.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             }
-          ]
+          ],
+          "pricingNotes": "Official Zoho Recruit US plan comparison rechecked 2026-12-23. Corporate edition: Free USD $0 (1 active job/license), Standard $25/recruiter/month annual or $30 monthly (100 active jobs), Professional $50 annual or $60 monthly (250 jobs), Enterprise $75 annual or $90 monthly (750 jobs). 15-day free trial with Enterprise features and a 45-day money-back guarantee. Staffing Agency edition uses the same price levels but different job limits; this profile's structured plans use Corporate edition limits. Local taxes may be added.",
+          "trialDetails": {
+            "durationDays": 15,
+            "creditCardRequired": "unknown",
+            "trialType": "unknown",
+            "notes": "15-day free trial with Enterprise features; after trial the account can continue on Free if no paid plan is selected. A 45-day money-back guarantee applies to paid editions.",
+            "evidenceRefs": [
+              "zoho-recruit-pricing-20261217"
+            ]
+          }
         },
         "evidence": [
           {
             "id": "zoho-recruit-pricing-20261217",
-            "url": "https://www.zoho.com/recruit/pricing.html",
+            "url": "https://www.zoho.com/recruit/plan-comparison.html?autoCC=US",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-17",
+            "checkedAt": "2026-12-23",
             "supports": [
-              "Official Zoho Recruit pricing page explicitly displays USD.",
-              "Free plan is US$0 forever and allows one active job per recruiter license.",
-              "Standard is US$25/recruiter/month billed annually or US$30 monthly.",
-              "Enterprise is US$50/recruiter/month billed annually or US$60 monthly.",
-              "A 15-day free trial provides full Enterprise features; after trial users move to Free if they do not upgrade.",
-              "A 45-day money-back guarantee applies to paid editions."
+              "Official Zoho Recruit US plan comparison explicitly displays USD.",
+              "Free is USD $0 forever with one active job per recruiter license.",
+              "Standard is USD $25/recruiter/month annually or $30 monthly; 100 active jobs.",
+              "Professional is USD $50/recruiter/month annually or $60 monthly; 250 active jobs.",
+              "Enterprise is USD $75/recruiter/month annually or $90 monthly; 750 active jobs.",
+              "15-day Enterprise-feature trial and 45-day money-back guarantee; local taxes may apply."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official Zoho Recruit pricing page explicitly identifies USD and 15-day trial; local tax treatment is noted separately."
+            "notes": "Official Zoho Recruit US plan comparison rechecked 2026-12-23; four Corporate edition tiers and staffing edition distinction recorded."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official Zoho Recruit US plan comparison rechecked 2026-12-23. Four Corporate edition tiers, active-job limits, 15-day trial and 45-day money-back guarantee reconciled. Profile remains in_progress."
         }
       }
     },
@@ -315,7 +351,7 @@
           "freePlanEvidenceRefs": [
             "zoho-people-pricing-20261217"
           ],
-          "freeTrial": "unknown",
+          "freeTrial": "yes",
           "freeTrialEvidenceRefs": [
             "zoho-people-pricing-20261217"
           ],
@@ -323,10 +359,10 @@
           "region": "USD explicitly stated on US pricing table",
           "startingPrice": 0,
           "billingInterval": "monthly",
-          "billingUnit": "Free plan for up to 5 users. Essential HR USD 1.25/user/month annual or USD 1.50 monthly; Professional USD 2/$2.50; Premium USD 3/$3.50; Enterprise USD 4.50/$5.00. Prices explicitly shown as US$ on the US comparison table.",
+          "billingUnit": "Free edition is forever free; user cap differs across page sections (up to 5 in the overview vs 3 in the embedded comparison). Essential HR USD $1.25/user/month annual or $1.50 monthly; Professional $2/$2.50; Premium $3/$3.50; Workforce $5 annual; Talent $5 annual; Enterprise $8 annual. 30-day free trial on paid editions.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://www.zoho.com/people/pricing-comparison.html",
-          "checkedAt": "2026-12-17",
+          "pricingPageUrl": "https://www.zoho.com/people/zohopeople-pricing.html",
+          "checkedAt": "2026-12-23",
           "status": "current",
           "plans": [
             {
@@ -380,42 +416,76 @@
             {
               "name": "Enterprise",
               "status": "available",
-              "price": 4.5,
+              "price": 8,
               "currency": "USD",
               "billingInterval": "annually",
               "evidenceRefs": [
                 "zoho-people-pricing-20261217"
               ],
-              "billingUnit": "USD 4.50/user/month billed annually or USD 5.00 monthly.",
+              "billingUnit": "USD $8/user/month billed annually; full People feature suite including HR help desk, learning management and sandbox.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+            },
+            {
+              "name": "Workforce",
+              "status": "available",
+              "price": 5,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "evidenceRefs": [
+                "zoho-people-pricing-20261217"
+              ],
+              "billingUnit": "USD $5/user/month billed annually; workforce management and benefits/compensation features.",
+              "priceNotes": "US pricing page explicitly identifies USD."
+            },
+            {
+              "name": "Talent",
+              "status": "available",
+              "price": 5,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "evidenceRefs": [
+                "zoho-people-pricing-20261217"
+              ],
+              "billingUnit": "USD $5/user/month billed annually; OKR, performance evaluation and LMS features.",
+              "priceNotes": "US pricing page explicitly identifies USD."
             }
-          ]
+          ],
+          "pricingNotes": "Official Zoho People US pricing page rechecked 2026-12-23. Standalone Zoho People editions: Free; Essential HR USD $1.25/user/month annual or $1.50 monthly; Professional $2/$2.50; Premium $3/$3.50; Workforce $5 annual; Talent $5 annual; Enterprise $8 annual. The page overview describes Free for up to 5 users, while an embedded comparison shows 3 users; the free-plan user cap is flagged for confirmation. 30-day free trial is available on paid editions. USD is explicit; local taxes may apply.",
+          "trialDetails": {
+            "durationDays": 30,
+            "creditCardRequired": "unknown",
+            "trialType": "unknown",
+            "notes": "Zoho People pricing page offers a 30-day free trial for paid editions; card requirement is not specified in the captured page.",
+            "evidenceRefs": [
+              "zoho-people-pricing-20261217"
+            ]
+          }
         },
         "evidence": [
           {
             "id": "zoho-people-pricing-20261217",
-            "url": "https://www.zoho.com/people/pricing-comparison.html",
+            "url": "https://www.zoho.com/people/zohopeople-pricing.html",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-17",
+            "checkedAt": "2026-12-23",
             "supports": [
-              "Official Zoho People pricing comparison shows Free for up to five users.",
-              "Essential HR is US$1.25/user/month billed annually or US$1.50 monthly.",
-              "Professional is US$2/user/month billed annually or US$2.50 monthly.",
-              "Premium is US$3/user/month billed annually or US$3.50 monthly.",
-              "Enterprise is US$4.50/user/month billed annually or US$5.00 monthly.",
-              "The pricing comparison identifies USD and states local taxes are charged in addition."
+              "Official Zoho People US pricing page explicitly displays USD.",
+              "Essential HR is USD $1.25/user/month billed annually or $1.50 monthly.",
+              "Professional is USD $2/user/month annually or $2.50 monthly; Premium is $3/$3.50.",
+              "Workforce and Talent are each USD $5/user/month billed annually; Enterprise is USD $8/user/month annually.",
+              "Free edition user cap is inconsistent across page sections: overview says up to 5 users, embedded comparison says 3 users.",
+              "Paid editions offer a 30-day free trial; local taxes may apply."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official Zoho People pricing comparison page. US$ amounts and billing frequencies are explicit; free tier is limited to five users."
+            "notes": "Official Zoho People US pricing page rechecked 2026-12-23; standalone editions distinguished from People Plus suite and free-tier cap conflict flagged."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official Zoho People US pricing page rechecked 2026-12-23. Seven standalone editions and 30-day paid-plan trial captured; free user cap conflict (3 vs 5) remains flagged. Profile remains in_progress."
         }
       }
     },
@@ -463,7 +533,7 @@
         },
         "pricing": {
           "pricingModel": "per_unit",
-          "freePlan": "no",
+          "freePlan": "unknown",
           "freePlanEvidenceRefs": [
             "zoho-payroll-pricing-20261217"
           ],
@@ -475,10 +545,10 @@
           "region": "US page; currency ISO not explicit",
           "startingPrice": null,
           "billingInterval": "monthly",
-          "billingUnit": "Standard $29/organization/month billed annually plus $5/month per employee; Professional $49/organization/month billed annually plus $7/month per employee. 14-day free trial. Dollar symbols only; ISO currency not explicit.",
+          "billingUnit": "Standard $39/org/month monthly or $29 annual, plus $6/$5 per employee/month. Professional $59 monthly or $49 annual, plus $8.50/$7 per employee/month. 14-day free trial, no credit card. Additional payroll services and exception fees are separate.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.zoho.com/us/payroll/pricing/",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-23",
           "status": "current",
           "plans": [
             {
@@ -505,33 +575,42 @@
               "billingUnit": "$49/organization/month billed annually plus $7/month per employee; adds multi-state payroll and advanced controls.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             }
-          ]
+          ],
+          "pricingNotes": "Official Zoho Payroll US pricing page and FAQ rechecked 2026-12-23. Standard: $39/org/month monthly or $29 annual, plus $6/employee/month monthly or $5 annual. Professional: $59/org/month monthly or $49 annual, plus $8.50/employee/month monthly or $7 annual. 14-day free trial without a credit card. Additional services: next-day processing $3/employee, W-2 postal delivery $3/employee, wire transfer $10, amended/delayed tax returns $150, failed transfers $100 and failed employee payment $8. Prices exclude local taxes; dollar symbols are retained as text because the page does not explicitly identify an ISO currency code.",
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "no",
+            "trialType": "unknown",
+            "notes": "Official Zoho Payroll US page and FAQ state a 14-day free trial without a credit card.",
+            "evidenceRefs": [
+              "zoho-payroll-pricing-20261217"
+            ]
+          }
         },
         "evidence": [
           {
             "id": "zoho-payroll-pricing-20261217",
             "url": "https://www.zoho.com/us/payroll/pricing/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-17",
+            "checkedAt": "2026-12-23",
             "supports": [
-              "Official Zoho Payroll US pricing page lists Standard at $29 per organization/month billed annually plus $5/month per employee.",
-              "Professional is $49 per organization/month billed annually plus $7/month per employee.",
-              "Standard supports single-state payroll; Professional adds multi-state payroll and advanced pay-run controls.",
-              "A 14-day free trial is available with unrestricted access and no credit card required.",
-              "Prices are exclusive of local taxes.",
-              "The page uses dollar symbols without explicitly identifying an ISO currency code."
+              "Official Zoho Payroll US pricing page lists Standard at $39 per organization/month monthly or $29 annually, plus $6/$5 per employee/month.",
+              "Professional is $59 per organization/month monthly or $49 annually, plus $8.50/$7 per employee/month.",
+              "A 14-day free trial is available with no credit card required.",
+              "Add-ons include next-day processing $3/employee, W-2 postal delivery $3/employee, wire $10/transfer, amended/delayed tax filing $150, failed transfer $100 and failed employee payment $8.",
+              "Prices exclude local taxes; the page uses dollar symbols without explicitly identifying an ISO currency code."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official Zoho Payroll US pricing page and Help Center. Amounts remain text-only because ISO currency is not explicitly stated; per-organization and per-employee fees are separated."
+            "notes": "Official Zoho Payroll US pricing page rechecked 2026-12-23; organization and employee fees, trial and exception charges captured."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official Zoho Payroll US pricing page and FAQ rechecked 2026-12-23. Monthly/annual organization and per-employee fees, 14-day no-card trial and exception charges reconciled. ISO currency remains unconfirmed. Profile remains in_progress."
         }
       }
     },
@@ -591,10 +670,10 @@
           "region": "USD explicitly stated",
           "startingPrice": 0,
           "billingInterval": "monthly",
-          "billingUnit": "Free USD 0 with 100 tasks/month; Standard USD 25/month billed annually for 5,000 tasks; Professional USD 41/month billed annually for 10,000 tasks. Monthly billing starts at USD 29 and USD 47 respectively. 15-day free trial.",
+          "billingUnit": "Free USD $0 for 100 tasks/month; Standard starts USD $25/month billed annually for 5,000 tasks; Professional USD $41/month annual for 10,000 tasks. Higher task volumes scale by tier; annual billing saves over 15%. 15-day free trial.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.zoho.com/flow/pricing.html",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-23",
           "status": "current",
           "plans": [
             {
@@ -633,33 +712,34 @@
               "billingUnit": "USD 41/month billed annually for 10,000 tasks/month; monthly billing USD 47; adds premium apps and on-prem integrations.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             }
-          ]
+          ],
+          "pricingNotes": "Official Zoho Flow US pricing page rechecked 2026-12-23. Free is USD $0 for 100 tasks/month. Standard starts at USD $25/month billed annually for 5,000 tasks/month; Professional starts at USD $41/month billed annually for 10,000 tasks/month. Higher task-volume tiers are available up to 5 million tasks/month with rates scaling by volume. Annual billing saves over 15%. 15-day free trial. Exact monthly-billing rates for the 5k/10k task tiers are not asserted from the current page capture."
         },
         "evidence": [
           {
             "id": "zoho-flow-pricing-20261217",
             "url": "https://www.zoho.com/flow/pricing.html",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-17",
+            "checkedAt": "2026-12-23",
             "supports": [
               "Official Zoho Flow pricing page explicitly displays USD.",
               "Free plan is US$0 for 100 tasks/month.",
-              "Standard is US$25/month billed annually for 5,000 tasks/month; monthly billing is US$29.",
-              "Professional is US$41/month billed annually for 10,000 tasks/month; monthly billing is US$47.",
-              "Annual billing saves over 15%; a 15-day free trial is available.",
-              "Prices mentioned are inclusive of local taxes where applicable; local taxes may be charged in addition."
+              "Standard starts at US$25/month billed annually for 5,000 tasks/month; higher task-volume tiers scale up to 5 million tasks/month.",
+              "Professional starts at US$41/month billed annually for 10,000 tasks/month; higher task-volume tiers are available.",
+              "Annual billing saves over 15%; 15-day free trial is available.",
+              "Exact monthly-billing rates for the 5k/10k task tiers are not confirmed in the current page capture."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official Zoho Flow pricing page explicitly identifies USD, plan task limits, annual and monthly billing, and 15-day trial."
+            "notes": "Official Zoho Flow US pricing page rechecked 2026-12-23; task-volume pricing and trial reconfirmed; monthly prices not guessed."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official Zoho Flow US pricing page rechecked 2026-12-23. Free tier, task-volume tiers, annual starting rates and 15-day trial reconfirmed. Monthly billing rates remain unconfirmed. Profile remains in_progress."
         }
       }
     },
@@ -722,7 +802,7 @@
           "billingUnit": "Free USD 0; Basic USD 10/month billed annually or USD 12 monthly; Standard USD 25/$30; Professional USD 50/$60; Premium USD 90/$110. Paid annual/monthly rates are explicitly shown as US$. Plan limits vary by submissions, users and storage.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.zoho.com/forms/plan-comparison.html",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-23",
           "status": "current",
           "plans": [
             {
@@ -792,27 +872,25 @@
             "id": "zoho-forms-pricing-20261217",
             "url": "https://www.zoho.com/forms/plan-comparison.html",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-17",
+            "checkedAt": "2026-12-23",
             "supports": [
               "Official Zoho Forms plan comparison explicitly selects USD.",
-              "Free plan includes 3 forms, 500 submissions/month, 1 user and 200 MB storage.",
-              "Basic is US$10/month billed annually or US$12 monthly.",
-              "Standard is US$25/month billed annually or US$30 monthly.",
-              "Professional is US$50/month billed annually or US$60 monthly.",
-              "Premium is US$90/month billed annually or US$110 monthly.",
-              "The page shows different user, submission and storage limits for each tier."
+              "Free is USD $0 for 3 forms, 500 submissions/month, 1 user and 200 MB storage.",
+              "Basic is US$10/month billed annually or US$12 monthly; Standard US$25/$30; Professional US$50/$60; Premium US$90/$110.",
+              "Plans have different user, submission and storage limits; local taxes may apply.",
+              "Paid plans have Try Now trial calls to action; trial duration is not stated in the captured page."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official Zoho Forms plan comparison page explicitly identifies USD and monthly/annual rates."
+            "notes": "Official Zoho Forms plan comparison rechecked 2026-12-23; all five USD tiers and paid trial entry points reconfirmed."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official Zoho Forms plan comparison rechecked 2026-12-23. Free and four paid USD tiers reconfirmed; trial duration remains unspecified. Profile remains in_progress."
         }
       }
     },
@@ -875,7 +953,7 @@
           "billingUnit": "Free USD 0; Standard USD 0.90/user/month billed annually; Professional USD 4.50/user/month; Enterprise USD 7.20/user/month; Flex custom quote. 15-day free trial; annual billing saves 10%.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.zoho.com/vault/pricing.html",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-23",
           "status": "current",
           "plans": [
             {
@@ -938,34 +1016,42 @@
               "billingUnit": "Custom volume-based pricing for large organizations, tailored onboarding and extended trials.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             }
-          ]
+          ],
+          "trialDetails": {
+            "durationDays": 15,
+            "creditCardRequired": "no",
+            "trialType": "unknown",
+            "notes": "Official Zoho Vault pricing page offers a 15-day free trial and explicitly says no credit card is required.",
+            "evidenceRefs": [
+              "zoho-vault-pricing-20261217"
+            ]
+          }
         },
         "evidence": [
           {
             "id": "zoho-vault-pricing-20261217",
             "url": "https://www.zoho.com/vault/pricing.html",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-17",
+            "checkedAt": "2026-12-23",
             "supports": [
-              "Official Zoho Vault pricing page explicitly displays USD and a 15-day free trial.",
+              "Official Zoho Vault pricing page explicitly displays USD and a 15-day free trial with no credit card required.",
               "Free plan is US$0 forever.",
               "Standard is US$0.90/user/month billed annually.",
               "Professional is US$4.50/user/month billed annually with a five-user minimum.",
               "Enterprise is US$7.20/user/month billed annually with a five-user minimum.",
-              "Flex plan uses custom volume-based pricing.",
-              "Annual subscription saves 10%."
+              "Flex plan uses custom volume-based pricing; annual subscription saves 10%."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official Zoho Vault pricing page explicitly identifies USD, 15-day trial and annual savings; Flex plan remains quote-based."
+            "notes": "Official Zoho Vault pricing page rechecked 2026-12-23; USD prices, five-user minimums and 15-day no-card trial reconfirmed."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official Zoho Vault pricing page rechecked 2026-12-23. Free/Standard/Professional/Enterprise/Flex tiers and 15-day no-card trial reconfirmed. Profile remains in_progress."
         }
       }
     },
@@ -1028,7 +1114,7 @@
           "billingUnit": "Default USD list: Mail Lite 5GB USD 1/user/month annual; Mail Lite 10GB USD 1.25; Workplace Standard USD 3 annual or USD 4 monthly; Mail Premium USD 4 annual; Workplace Professional USD 6 annual or USD 7 monthly. Free Forever is available only in select data centers; availability must be checked for region. 15-day trial.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.zoho.com/mail/zohomail-pricing.html",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-23",
           "status": "current",
           "plans": [
             {
@@ -1098,27 +1184,25 @@
             "id": "zoho-mail-pricing-20261217",
             "url": "https://www.zoho.com/mail/zohomail-pricing.html",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-17",
+            "checkedAt": "2026-12-23",
             "supports": [
-              "Official Zoho Mail pricing page explicitly identifies USD default pricing and states prices vary by country, available currency and billing frequency.",
-              "Mail Lite 5GB is USD 1/user/month billed annually.",
-              "Mail Lite 10GB is USD 1.25/user/month billed annually.",
-              "Workplace Standard is USD 3/user/month billed annually or USD 4 monthly.",
-              "Mail Premium is USD 4/user/month billed annually.",
-              "Workplace Professional is USD 6/user/month billed annually or USD 7 monthly.",
-              "Free Forever plan is available only in select data centers; supported-country availability must be confirmed."
+              "Official Zoho Mail pricing page states prices vary by country, available currency and billing frequency.",
+              "Default USD list: Mail Lite 5GB US$1/user/month annual only; Mail Lite 10GB US$1.25 annual only; Workplace Standard US$3 annual or US$4 monthly; Mail Premium US$4 annual only; Workplace Professional US$6 annual or US$7 monthly.",
+              "Free Forever is available only in select data centers; availability must be checked for the user's region.",
+              "Local taxes vary by country; AU and BR tax treatment differs.",
+              "The page does not present one universal price across all target countries."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official Zoho Mail pricing page. Default USD list is used; regional prices and select-data-center free tier are explicitly noted."
+            "notes": "Official Zoho Mail pricing page rechecked 2026-12-23; regional pricing and default USD list reconfirmed."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official Zoho Mail pricing page rechecked 2026-12-23. Default USD plan prices and regional variations reconfirmed; free plan remains limited to select data centers. Profile remains in_progress."
         }
       }
     },
@@ -1180,8 +1264,8 @@
           "billingInterval": "monthly",
           "billingUnit": "Free plan available; Standard and Professional paid editions are offered with free-trial CTAs. The official comparison page identifies USD but does not expose numeric subscription rates in accessible page content.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://www.zoho.com/meeting/plan-comparison.html",
-          "checkedAt": "2026-12-17",
+          "pricingPageUrl": "https://www.zoho.com/meeting/pricing.html",
+          "checkedAt": "2026-12-23",
           "status": "current",
           "plans": [
             {
@@ -1220,33 +1304,42 @@
               "billingUnit": "Paid plan with up to 250 meeting attendees, breakout rooms, advanced reports, transcripts, 5 GB/host storage and advanced controls; numeric rate not visible.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             }
-          ]
+          ],
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "no",
+            "trialType": "unknown",
+            "notes": "Official Zoho Meeting pricing page states a 14-day free trial with no credit card required.",
+            "evidenceRefs": [
+              "zoho-meeting-pricing-20261217"
+            ]
+          }
         },
         "evidence": [
           {
             "id": "zoho-meeting-pricing-20261217",
-            "url": "https://www.zoho.com/meeting/plan-comparison.html",
+            "url": "https://www.zoho.com/meeting/pricing.html",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-17",
+            "checkedAt": "2026-12-23",
             "supports": [
-              "Official Zoho Meeting plan comparison shows Free, Standard and Professional editions and USD currency context.",
-              "Free edition supports up to 100 attendees and meeting/webinar sessions up to 60 minutes.",
-              "Standard supports up to 250 attendees, 24-hour sessions, recording and 5 GB per host storage.",
+              "Official Zoho Meeting pricing page explicitly displays USD and a 14-day free trial without a credit card.",
+              "Free Meeting plan supports up to 100 participants and meetings up to 60 minutes.",
+              "Meeting Standard paid tier offers host-based pricing; extracted page shows several USD per-host rates by host-count tier, but exact tier-to-price mapping is not fully captured.",
+              "Standard supports up to 250 participants, recording and 5 GB per host storage.",
               "Professional adds breakout rooms, advanced reports, transcripts, departments, custom domains and advanced security.",
-              "Standard and Professional use Start Free Trial calls to action.",
-              "The accessible official comparison page does not display numeric subscription rates."
+              "Annual billing saves more than 15%; volume discounts are available."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official Zoho Meeting plan comparison. USD context is visible, but paid rates are not accessible in the extracted page; no amount is inferred."
+            "notes": "Official Zoho Meeting pricing page rechecked 2026-12-23; free tier, trial and host-based price model reconfirmed; unmapped numeric rates are not guessed."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official Zoho Meeting pricing page rechecked 2026-12-23. Free tier, 14-day no-card trial and host-based paid pricing confirmed; exact tier-to-rate mapping remains unverified. Profile remains in_progress."
         }
       }
     }

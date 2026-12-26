@@ -1,0 +1,146 @@
+{
+  "batchId": "trello-pricing-001",
+  "createdAt": "2026-12-20",
+  "scope": "D1.6 pricing evidence for existing catalog record ID 75, Trello. Internal review artifact; do not replace public catalog record.",
+  "targetMarket": "USD displayed on official Trello pricing page.",
+  "rules": [
+    "Official Trello pricing page only.",
+    "Distinguish monthly from annual per-user pricing.",
+    "Workspace billing unit and billable guest rules are explicit.",
+    "Do not infer trial duration or payment-card requirement.",
+    "Profile remains in_progress pending independent review and schema validation."
+  ],
+  "records": [
+    {
+      "catalogId": 75,
+      "name": "Trello",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Atlassian",
+          "productName": "Trello",
+          "productUrl": "https://trello.com/",
+          "officialHomepageUrl": "https://trello.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "yes",
+          "currency": "USD",
+          "region": "United States (official pricing page USD list prices)",
+          "startingPrice": 5,
+          "billingInterval": "annually",
+          "billingUnit": "Per billable Workspace member/month; annual billing. Standard and Premium also offer monthly billing.",
+          "minimumSeats": 1,
+          "pricingPageUrl": "https://trello.com/pricing",
+          "checkedAt": "2026-12-20",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Per Workspace; up to 10 collaborators, 10 boards, 250 Workspace command runs/month, unlimited cards and Power-Ups.",
+              "minimumQuantity": 1,
+              "region": "Global",
+              "evidenceRefs": [
+                "trello-pricing-2026"
+              ]
+            },
+            {
+              "name": "Standard",
+              "status": "available",
+              "price": 5,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "Per billable Workspace member/month; monthly billing $6/user/month. Unlimited boards, advanced checklists, custom fields, 1,000 command runs/month.",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "trello-pricing-2026"
+              ]
+            },
+            {
+              "name": "Premium",
+              "status": "available",
+              "price": 10,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "Per billable Workspace member/month; monthly billing $12.50/user/month. Includes multiple views, unlimited command runs, admin/security features. Workspace Premium free trial offered; duration not stated on pricing page.",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "trello-pricing-2026"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "available",
+              "price": 17.5,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "Per user/month, billed annually; $210 annual price per user. Includes Atlassian Guard Standard and enterprise controls.",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "trello-pricing-2026"
+              ]
+            },
+            {
+              "name": "Atlassian Guard Standard (separate add-on)",
+              "status": "available",
+              "price": 4,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Starts at $4/user/month; separate Atlassian subscription, except where included with Trello Enterprise.",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "trello-pricing-2026"
+              ]
+            }
+          ],
+          "pricingNotes": "Pricing page shows USD. Standard $5/user/month annual or $6 monthly; Premium $10 annual or $12.50 monthly; Enterprise $17.50/user/month billed annually ($210/user/year). Free plan capped at 10 collaborators and 10 boards per Workspace. Billing counts Workspace members/admins; multi-board guests are billable at member rates. Premium free trial exists, but duration and card requirement were not stated in the pricing-page FAQ. Atlassian Guard is a separate subscription from Trello except included Enterprise offer."
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "evidence": [
+          {
+            "id": "trello-pricing-2026",
+            "url": "https://trello.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Free plan: up to 10 collaborators per Workspace, 10 boards and 250 command runs/month",
+              "Standard: USD 5/user/month billed annually or USD 6 billed monthly",
+              "Premium: USD 10/user/month billed annually or USD 12.50 billed monthly",
+              "Enterprise: USD 17.50/user/month billed annually, USD 210 annual price per user",
+              "Premium Workspace free trial is offered; duration not stated on pricing page",
+              "Workspace members/admins and multi-board guests count as billable members",
+              "Atlassian Guard Standard starts at USD 4/user/month and is separate except included Enterprise offer"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Trello pricing page. Pricing and billing units are per billable Workspace member for paid plans. Trial duration and card requirement not inferred."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-20",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "New D1.6 pricing evidence record created because no prior enrichment batch file existed for catalog ID 75. Independent review and schema validation remain required; do not publish until approved."
+        }
+      }
+    }
+  ]
+}

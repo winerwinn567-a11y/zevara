@@ -4,321 +4,6 @@
   "description": "Official-source profile and pricing enrichment for catalog IDs 461–465: Puzzle, Fivetran, Airbyte, dbt and Maia. Captures published subscription rates, free tiers, usage meters, plan limits and consumption-credit models. Variable and contract-specific prices are left unpriced rather than inferred. All profiles remain in_progress pending independent review.",
   "records": [
     {
-      "catalogId": 461,
-      "name": "Puzzle",
-      "profile": {
-        "schemaVersion": "1.0",
-        "reviewState": "in_progress",
-        "identity": {
-          "vendorName": "Puzzle",
-          "productName": "Puzzle AI Accounting",
-          "productUrl": "https://puzzle.io/pricing",
-          "officialHomepageUrl": "https://puzzle.io/",
-          "lifecycleStatus": "active",
-          "formerlyKnownAs": []
-        },
-        "overview": {
-          "shortDescription": "AI-powered accounting and financial management platform for startups and accounting firms, with optional human bookkeeping services.",
-          "primaryJobToBeDone": "Automate accounting workflows and deliver current cash/accrual books, reporting and month-end close.",
-          "useCases": [
-            "AI-assisted bookkeeping and categorization",
-            "Cash and accrual accounting",
-            "Financial statements and reporting",
-            "Bookkeeper-reviewed monthly close",
-            "Accounting migrations and tax preparation"
-          ],
-          "customerSegments": [
-            "startup",
-            "small_business",
-            "mid_market"
-          ],
-          "industries": [
-            "Accounting",
-            "Bookkeeping",
-            "Finance"
-          ]
-        },
-        "capabilities": {
-          "features": [
-            {
-              "name": "AI accounting suite",
-              "description": "All software plans include the AI Suite, cash and accrual books and automated categorization.",
-              "evidenceRefs": [
-                "461-pricing"
-              ]
-            },
-            {
-              "name": "Financial reporting and multi-entity support",
-              "description": "Core adds insights, spend/revenue tracking, variance analysis and advanced reporting.",
-              "evidenceRefs": [
-                "461-pricing"
-              ]
-            },
-            {
-              "name": "AI accuracy review and reconciliations",
-              "description": "Complete adds AI-powered accuracy review, reconciliations and revenue recognition.",
-              "evidenceRefs": [
-                "461-pricing"
-              ]
-            },
-            {
-              "name": "Bookkeeping services",
-              "description": "Expert Reviewed service adds monthly bookkeeper review and close; Full Service adds a dedicated bookkeeper.",
-              "evidenceRefs": [
-                "461-pricing"
-              ]
-            }
-          ],
-          "integrations": [],
-          "platforms": [
-            "web"
-          ],
-          "deploymentModels": [
-            "cloud_saas"
-          ],
-          "apiAvailability": "unknown"
-        },
-        "pricing": {
-          "pricingModel": "mixed",
-          "freePlan": "no",
-          "freeTrial": "yes",
-          "currency": "USD",
-          "region": "USD monthly software subscriptions, with annual Starter option and separate service/add-on pricing.",
-          "startingPrice": 30,
-          "billingInterval": "monthly",
-          "billingUnit": "Starter $30/month or $300/year; Core $72/month; Complete $120/month; Scale $360/month.",
-          "plans": [
-            {
-              "name": "Starter",
-              "status": "available",
-              "price": 30,
-              "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "$30/month or $300/year billed yearly; one seat and 25 lifetime AI credits.",
-              "evidenceRefs": [
-                "461-pricing"
-              ],
-              "priceOptions": [
-                {
-                  "price": 300,
-                  "currency": "USD",
-                  "billingInterval": "annually",
-                  "status": "current",
-                  "checkedAt": "2026-12-15",
-                  "evidenceRefs": [
-                    "461-pricing"
-                  ]
-                }
-              ]
-            },
-            {
-              "name": "Core",
-              "status": "available",
-              "price": 72,
-              "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "$72/month; up to five seats, cash and accrual books, financial insights and advanced reporting.",
-              "evidenceRefs": [
-                "461-pricing"
-              ]
-            },
-            {
-              "name": "Complete",
-              "status": "available",
-              "price": 120,
-              "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "$120/month; unlimited seats, AI accuracy review, reconciliations, enhanced categorization and revenue recognition.",
-              "evidenceRefs": [
-                "461-pricing"
-              ]
-            },
-            {
-              "name": "Scale",
-              "status": "available",
-              "price": 360,
-              "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "$360/month; high-volume accounting, subledgers, no transaction or integration limits, backup and restore, 300 monthly AI credits.",
-              "evidenceRefs": [
-                "461-pricing"
-              ]
-            },
-            {
-              "name": "Core + Expert Reviewed",
-              "status": "available",
-              "price": 171,
-              "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "$171/month for businesses with up to $10,000 monthly expenses; includes Core software and monthly bookkeeper review/close.",
-              "evidenceRefs": [
-                "461-pricing"
-              ]
-            },
-            {
-              "name": "Full Service Accounting",
-              "status": "custom_quote",
-              "price": null,
-              "currency": null,
-              "billingInterval": "custom",
-              "billingUnit": "Dedicated bookkeeper runs the full monthly close; price depends on plan and monthly expenses.",
-              "evidenceRefs": [
-                "461-pricing"
-              ]
-            },
-            {
-              "name": "Migration add-on",
-              "status": "available",
-              "price": 149,
-              "currency": "USD",
-              "billingInterval": "one_time",
-              "billingUnit": "$149 one-time fee for migrating books from QuickBooks, Xero or another system.",
-              "evidenceRefs": [
-                "461-pricing"
-              ]
-            },
-            {
-              "name": "Catch-up Bookkeeping add-on",
-              "status": "available",
-              "price": 300,
-              "currency": "USD",
-              "billingInterval": "usage_based",
-              "billingUnit": "From $300 per month of historical books to catch up.",
-              "evidenceRefs": [
-                "461-pricing"
-              ],
-              "priceFormula": "From $300 per month of books behind."
-            },
-            {
-              "name": "R&D Study add-on",
-              "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "usage_based",
-              "billingUnit": "1.5% of qualifying research and development spend.",
-              "evidenceRefs": [
-                "461-pricing"
-              ],
-              "priceFormula": "1.5% of qualifying spend."
-            },
-            {
-              "name": "Tax Filing add-on",
-              "status": "available",
-              "price": 1250,
-              "currency": "USD",
-              "billingInterval": "annually",
-              "billingUnit": "From $1,250/year plus $250 for each state filed in.",
-              "evidenceRefs": [
-                "461-pricing"
-              ],
-              "priceFormula": "From $1,250/year + $250 per state."
-            }
-          ],
-          "freeTrialEvidenceRefs": [
-            "461-faq"
-          ],
-          "trialDetails": {
-            "durationDays": null,
-            "creditCardRequired": "unknown",
-            "trialType": "unknown",
-            "notes": "The official FAQ confirms a free period; it does not state the duration or card requirement in the captured answer.",
-            "evidenceRefs": [
-              "461-faq"
-            ]
-          },
-          "limits": [
-            {
-              "metric": "Developer seats",
-              "planName": "Starter",
-              "value": 1,
-              "unit": "seat",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "461-faq"
-              ]
-            },
-            {
-              "metric": "Developer seats",
-              "planName": "Core",
-              "value": 5,
-              "unit": "seats",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "461-faq"
-              ]
-            },
-            {
-              "metric": "Developer seats",
-              "planName": "Complete",
-              "value": "unlimited",
-              "unit": "seats",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "461-faq"
-              ]
-            },
-            {
-              "metric": "Monthly expenses eligibility",
-              "planName": "Core + Expert Reviewed",
-              "value": 10000,
-              "unit": "USD/month",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "461-pricing"
-              ]
-            }
-          ],
-          "pricingNotes": "Software subscription and accounting services are separate choices. Expert Reviewed includes Core software; Full Service is variable and requires a demo/quote. Add-ons require an active subscription. No unlisted Full Service amount is inferred.",
-          "pricingPageUrl": "https://puzzle.io/pricing",
-          "checkedAt": "2026-12-15",
-          "status": "current"
-        },
-        "evidence": [
-          {
-            "id": "461-pricing",
-            "url": "https://puzzle.io/pricing",
-            "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
-            "supports": [
-              "Core is $72/month; Complete is $120/month; Scale is $360/month.",
-              "Core + Expert Reviewed is $171/month for businesses with up to $10,000 monthly expenses.",
-              "Migration costs $149 one time; catch-up bookkeeping starts at $300 per month of books behind; R&D Study is 1.5% of qualifying spend; tax filing starts at $1,250/year plus $250 per state.",
-              "Full Service accounting price depends on software plan and monthly expenses.",
-              "Starter software plan is $30/month or $300/year; the pricing page lists Starter, Core, Complete and Scale."
-            ],
-            "evidenceLevel": "primary",
-            "reviewer": null,
-            "notes": "Official Puzzle pricing page; service and add-on amounts are kept distinct from software plans."
-          },
-          {
-            "id": "461-faq",
-            "url": "https://help.puzzle.io/en/articles/8891734-faq-pricing",
-            "sourceType": "official_documentation",
-            "checkedAt": "2026-12-15",
-            "supports": [
-              "Starter is $30/month or $300/year; Core $72/month; Complete $120/month; Scale $360/month.",
-              "All plans include AI Suite, cash and accrual books, and up to 98% auto-categorization.",
-              "A free period is offered; the subscription begins automatically after the free period unless cancelled.",
-              "Accounting services are priced by monthly expenses and require an active Puzzle software plan."
-            ],
-            "evidenceLevel": "primary",
-            "reviewer": null,
-            "notes": "Official Puzzle Help Center pricing FAQ, updated October 22, 2026."
-          }
-        ],
-        "review": {
-          "reviewedAt": "2026-12-15",
-          "reviewer": null,
-          "method": "official_source_review",
-          "notes": "Official-source draft only; verify free-trial length and Full Service pricing before public verified claims."
-        }
-      }
-    },
-    {
       "catalogId": 462,
       "name": "Fivetran",
       "profile": {
@@ -625,10 +310,10 @@
           "freeTrialEvidenceRefs": [
             "463-pricing"
           ],
-          "currency": null,
+          "currency": "USD",
           "region": "Airbyte Core is free to self-host; Airbyte Cloud pricing depends on usage credits or capacity and no universal fixed dollar rate is published on the page.",
-          "startingPrice": null,
-          "billingInterval": "usage_based",
+          "startingPrice": 20,
+          "billingInterval": "monthly",
           "billingUnit": "Cloud Standard is volume-based, Plus uses credit packages, and Pro/Enterprise Flex use capacity-based Data Workers.",
           "plans": [
             {
@@ -645,10 +330,10 @@
             {
               "name": "Standard",
               "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "usage_based",
-              "billingUnit": "Managed cloud plan billed by usage/volume credits.",
+              "price": 20,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Starts at USD 20/month; 5 credits included (~1 GB of syncs); pay for data synced.",
               "evidenceRefs": [
                 "463-pricing"
               ],
@@ -657,10 +342,10 @@
             {
               "name": "Plus",
               "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "usage_based",
-              "billingUnit": "Cloud plan with credit packages, SSO, field renaming, 15-minute syncs and additional workspaces.",
+              "price": 189,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Starts at USD 189/month with selectable credit package; SSO, 15-minute syncs, up to 2 workspaces and 24-hour support SLA.",
               "evidenceRefs": [
                 "463-pricing"
               ],
@@ -699,9 +384,9 @@
               "463-pricing"
             ]
           },
-          "pricingNotes": "Airbyte Core free self-hosted and Airbyte Cloud paid offerings are distinct. No public dollar amount is shown for cloud plans; do not infer costs from credits without workload and source-specific consumption details.",
+          "pricingNotes": "Airbyte Core is free self-hosted. Managed Cloud: Standard starts USD 20/month with 5 credits (~1GB sync); Plus starts USD 189/month with selectable credit packages; Pro and Enterprise Flex are custom capacity-based Data Worker quotes. 14-day Cloud trial with 400 credits (~100GB), no card.",
           "pricingPageUrl": "https://airbyte.com/pricing",
-          "checkedAt": "2026-12-15",
+          "checkedAt": "2026-12-26",
           "status": "current"
         },
         "evidence": [
@@ -709,13 +394,13 @@
             "id": "463-pricing",
             "url": "https://airbyte.com/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
+            "checkedAt": "2026-12-26",
             "supports": [
-              "Airbyte Core is free to self-host under Elastic License 2.0.",
-              "Airbyte Cloud starts with a 14-day trial that includes 400 credits (about 100 GB of syncs) and does not require a credit card.",
-              "Standard is volume-based; Plus uses credit packages; Pro and Enterprise Flex use capacity-based Data Workers.",
-              "Enterprise Flex offers in-boundary and hybrid deployment options.",
-              "No universal fixed dollar rate is published for the cloud plans."
+              "Airbyte Core is free to self-host under Elastic License 2.0; customer operates and maintains infrastructure.",
+              "Standard managed Cloud starts USD 20/month and includes 5 credits (about 1 GB of syncs); usage is volume/credit-based.",
+              "Plus managed Cloud starts USD 189/month; selectable credit package, SSO, 15-minute syncs and up to two workspaces.",
+              "Pro is custom capacity pricing based on Data Workers; Enterprise Flex is custom for VPC/on-prem/multi-region and in-boundary deployment.",
+              "Airbyte Cloud offers a 14-day trial with 400 credits (about 100 GB of syncs), no card required."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,

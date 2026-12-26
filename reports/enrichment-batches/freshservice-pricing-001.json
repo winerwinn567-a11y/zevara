@@ -1,0 +1,194 @@
+{
+  "batchId": "freshservice-pricing-001",
+  "createdAt": "2026-12-20",
+  "scope": "D1.6 official pricing evidence for catalog ID 188, Freshservice; internal artifact, not public catalog overwrite.",
+  "targetMarket": "USD official vendor pricing display.",
+  "rules": [
+    "Official vendor source only.",
+    "Keep annual/monthly billing distinction and units explicit.",
+    "Do not infer dynamic, regional or unpublished prices.",
+    "Distinguish minimum seats/licenses and usage-based charges.",
+    "Remain in_progress pending independent review and schema validation."
+  ],
+  "records": [
+    {
+      "catalogId": 188,
+      "name": "Freshservice",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Freshservice",
+          "productName": "Freshservice",
+          "productUrl": "https://www.freshworks.com/freshservice/pricing/",
+          "officialHomepageUrl": "https://www.freshworks.com",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "per_seat",
+          "freePlan": "no",
+          "freeTrial": "yes",
+          "currency": "USD",
+          "region": "USD vendor display; regional taxes/currency and local checkout may vary",
+          "startingPrice": 19,
+          "billingInterval": "annually",
+          "billingUnit": "See plan-level unit; per seat, agent, organizer, license, endpoint, message or contract as applicable.",
+          "minimumSeats": null,
+          "pricingPageUrl": "https://www.freshworks.com/freshservice/pricing/",
+          "checkedAt": "2026-12-26",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Starter",
+              "status": "available",
+              "price": 19,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "$19/agent/month billed annually.",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "freshservice-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Growth",
+              "status": "available",
+              "price": 49,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "$49/agent/month billed annually.",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "freshservice-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": 99,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "$99/agent/month billed annually.",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "freshservice-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "unknown",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "custom quote; AI capabilities included",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "freshservice-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Freddy AI Copilot add-on",
+              "status": "available",
+              "price": 29,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$29/agent/month billed annually; $35 monthly for existing monthly subscriptions.",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "freshservice-pricing-001-official"
+              ]
+            }
+          ],
+          "pricingNotes": "Freshservice ITSM: Starter USD $19/agent/month, Growth $49, Pro $99, all billed annually; Enterprise custom. Freddy AI Copilot add-on $29/agent/month billed annually (or $35 on monthly subscriptions). Official page advertises free trial for plans; trial duration and card requirements not shown in captured pricing content. Keep AI add-on separate from core ITSM plan.",
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "unknown",
+            "trialType": "full_featured",
+            "notes": "Official Freshservice IT teams pricing page confirms unrestricted access to all available Freshservice features for 14 days. The current page capture does not establish whether a card is required.",
+            "evidenceRefs": [
+              "freshservice-pricing-001-official"
+            ]
+          }
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "evidence": [
+          {
+            "id": "freshservice-pricing-001-official",
+            "url": "https://www.freshworks.com/freshservice/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-25",
+            "supports": [
+              "Freshservice for IT teams annual-billed USD prices: Starter $19/agent/month, Growth $49/agent/month and Pro $99/agent/month; Enterprise custom quote.",
+              "Freddy AI Copilot add-on is $29/agent/month with annual billing; $35/month for existing monthly subscriptions.",
+              "The official pricing page states that signup provides unrestricted access to all available Freshservice features for 14 days; the captured page does not state card requirement."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official vendor page checked; unpublished or region-dependent values remain null."
+          },
+          {
+            "id": "freshservice-copilot-pricing-2026",
+            "url": "https://support.freshservice.com/support/solutions/articles/50000009477-understanding-freddy-copilot-pricing",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-21",
+            "supports": [
+              "Copilot add-on for Pro and Enterprise",
+              "USD annual $29/agent/month; monthly $35 for existing monthly subscriptions",
+              "Regional EUR, GBP, AUD and INR prices"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official support article modified December 2026."
+          },
+          {
+            "id": "freshservice-trial-2026-12-25",
+            "url": "https://www.freshworks.com/freshservice/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-25",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official Freshservice IT teams pricing page FAQ says users receive free unrestricted access to all features available in Freshservice for 14 days, after which they may upgrade."
+            ],
+            "reviewer": null,
+            "notes": "Trial duration confirmed on official product pricing page; card requirement not established."
+          },
+          {
+            "id": "freshservice-pricing-current-2026-12-26",
+            "url": "https://www.freshworks.com/freshservice/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Starter USD 19/agent/month, Growth USD 49 and Pro USD 99, all billed annually; Enterprise custom quote.",
+              "Freddy AI Copilot is a separate add-on at USD 29/agent/month with annual billing; monthly rate is USD 35 for existing monthly subscriptions.",
+              "Official page offers 14 days of unrestricted access to available features; card requirement is not stated.",
+              "Starter $19/agent/month billed annually; Growth $49; Pro $99; Enterprise custom.",
+              "Freddy AI Copilot is an add-on at $29/agent/month billed annually.",
+              "Official pricing page offers free-trial CTAs for paid tiers; duration and card requirement are not stated in captured content."
+            ],
+            "reviewer": null,
+            "notes": ""
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-25",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "Official Freshservice IT teams pricing page rechecked 2026-12-25. Confirmed 14-day unrestricted trial; card requirement remains unknown. Independent review and full profile QA pending."
+        }
+      }
+    }
+  ]
+}

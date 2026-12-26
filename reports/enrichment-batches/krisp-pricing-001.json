@@ -1,0 +1,134 @@
+{
+  "batchId": "krisp-pricing-001",
+  "createdAt": "2026-12-20",
+  "scope": "D1.6 official pricing evidence for catalog ID 175, Krisp; internal artifact, not public catalog overwrite.",
+  "targetMarket": "USD official vendor pricing display.",
+  "rules": [
+    "Official vendor source only.",
+    "Keep annual/monthly billing distinction and units explicit.",
+    "Do not infer dynamic, regional or unpublished prices.",
+    "Distinguish minimum seats/licenses and usage-based charges.",
+    "Remain in_progress pending independent review and schema validation."
+  ],
+  "records": [
+    {
+      "catalogId": 175,
+      "name": "Krisp",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Krisp",
+          "productName": "Krisp",
+          "productUrl": "https://krisp.ai/pricing/",
+          "officialHomepageUrl": "https://krisp.ai",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "per_seat",
+          "freePlan": "no",
+          "freeTrial": "yes",
+          "currency": null,
+          "region": "Krisp pricing page displays dollar amounts but does not explicitly name the currency; confirm checkout currency for each market.",
+          "startingPrice": null,
+          "billingInterval": "annually",
+          "billingUnit": "Dollar amounts displayed by vendor; ISO currency code not explicitly identified.",
+          "minimumSeats": null,
+          "pricingPageUrl": "https://krisp.ai/pricing/",
+          "checkedAt": "2026-12-26",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Core",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$8/user/month billed annually or $16/user/month billed monthly; 10 GB storage; 1 hour/day accent conversion. Currency code not explicitly stated.",
+              "evidenceRefs": [
+                "krisp-pricing-current-2026-12-26"
+              ]
+            },
+            {
+              "name": "Advanced",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$15/user/month billed annually or $30/user/month billed monthly; 60 GB storage; SSO/SCIM and advanced admin controls. Currency code not explicitly stated.",
+              "evidenceRefs": [
+                "krisp-pricing-current-2026-12-26"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "organization",
+              "evidenceRefs": [
+                "krisp-pricing-current-2026-12-26"
+              ]
+            }
+          ],
+          "pricingNotes": "Krisp Meeting AI currently has no ongoing free plan: 7-day $0 trial, no credit card, then Core shown at $8/user/month billed annually or $16 monthly; Advanced shown at $15 annual equivalent or $30 monthly; Enterprise custom. The vendor page displays '$' without an explicit ISO currency code, so numeric structured prices and currency are withheld until the checkout currency is confirmed. Krisp Call Center AI and developer API/SDK pricing are separate products.",
+          "freeTrialEvidenceRefs": [
+            "krisp-pricing-current-2026-12-26"
+          ],
+          "trialDetails": {
+            "durationDays": 7,
+            "creditCardRequired": "no",
+            "trialType": "limited",
+            "notes": "7-day trial includes premium features; accent conversion remains limited. No ongoing free plan is listed.",
+            "evidenceRefs": [
+              "krisp-pricing-current-2026-12-26"
+            ]
+          }
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "evidence": [
+          {
+            "id": "krisp-pricing-001-official",
+            "url": "https://krisp.ai/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "7-day free trial, no card required. Core is $8/user/month billed annually or $16 monthly. Core includes unlimited AI note-taker, transcription, noise cancellation and recording. Premium feature access during trial; detailed team/enterprise tiers not reliably exposed in page capture. Do not infer further tier pricing."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official vendor page checked; unpublished or region-dependent values remain null."
+          },
+          {
+            "id": "krisp-pricing-current-2026-12-26",
+            "url": "https://krisp.ai/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Meeting AI offers a 7-day $0 Free Trial with no credit card; no ongoing free plan is listed.",
+              "Core is $8/user/month billed annually or $16 monthly; Advanced is $15/user/month billed annually or $30 monthly; Enterprise custom.",
+              "Core includes 10 GB storage and one hour/day accent conversion; Advanced includes 60 GB storage, SSO/SCIM and advanced controls; dollar currency code not stated on page."
+            ],
+            "reviewer": null,
+            "notes": null
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-20",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "Batch capture from official pricing page. Independent review and schema validation required; null values intentionally preserve unknown pricing. Schema enum normalization applied; independent review still required."
+        }
+      }
+    }
+  ]
+}

@@ -590,7 +590,7 @@
           "billingUnit": "Standard $14/user/month billed annually; $20/user/month billed monthly. Local taxes may apply.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://www.zoho.com/crm/comparison.html",
-          "checkedAt": "2026-12-05",
+          "checkedAt": "2026-12-20",
           "status": "current",
           "plans": [
             {
@@ -703,6 +703,23 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "USD pricing selector was selected in retrieved page."
+          },
+          {
+            "id": "zo-price-2026",
+            "url": "https://www.zoho.com/crm/comparison.html",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Free edition up to 3 users",
+              "Standard $14/user/month annual or $20 monthly",
+              "Professional $23 annual or $35 monthly",
+              "Enterprise $40 annual or $50 monthly",
+              "Ultimate $52 annual or $65 monthly",
+              "Currency selector includes USD, GBP, AUD and CAD"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "USD selector content verified. Presence of regional currency selectors is not evidence of a specific localized amount; GBP/AUD/CAD prices remain unrecorded pending direct capture."
           }
         ],
         "review": {
@@ -809,11 +826,11 @@
           "region": "United States",
           "startingPrice": 10,
           "billingInterval": "monthly",
-          "billingUnit": "Plus starts at $10 per seat/month; annual billing saves up to 20%; plan availability varies by workspace.",
+          "billingUnit": "Free $0/seat/month; Plus $10/seat/month; Business $20/seat/month; Enterprise custom. Annual billing saves up to 20%. Plus/Free have limited trial AI capabilities; this is not a general plan trial.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://www.notion.com/pricing",
-          "checkedAt": "2026-12-05",
-          "status": "current",
+          "checkedAt": "2026-12-20",
+          "status": "requires_confirmation",
           "plans": [
             {
               "name": "Free",
@@ -821,11 +838,11 @@
               "price": 0,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "$0 per seat/month; file uploads up to 5 MB each",
+              "billingUnit": "$0/seat/month; 5 MB max per uploaded file; limited trial AI capabilities",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "notion-price"
+                "notion-price-2026"
               ]
             },
             {
@@ -834,11 +851,11 @@
               "price": 10,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "$10 per seat/month; annual billing discount available",
+              "billingUnit": "$10/seat/month; yearly billing saves up to 20%; limited trial AI capabilities",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "notion-price"
+                "notion-price-2026"
               ]
             },
             {
@@ -847,11 +864,11 @@
               "price": 20,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "$20 per seat/month; AI workspace features and higher collaboration controls",
+              "billingUnit": "$20/seat/month; includes 1,500 Standard AI credits and 500 Select AI credits per seat/month",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "notion-price"
+                "notion-price-2026"
               ]
             },
             {
@@ -860,11 +877,11 @@
               "price": null,
               "currency": "USD",
               "billingInterval": "custom",
-              "billingUnit": "Custom pricing",
+              "billingUnit": "Custom pricing; additional AI credit amounts configurable",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "notion-price"
+                "notion-price-2026"
               ]
             }
           ]
@@ -912,6 +929,24 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Notion pricing page was rendered in USD; plan availability may vary by workspace."
+          },
+          {
+            "id": "notion-price-2026",
+            "url": "https://www.notion.com/en-gb/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Free US$0 per seat/month",
+              "Plus US$10 per seat/month",
+              "Business US$20 per seat/month",
+              "Enterprise custom pricing",
+              "Yearly billing saves up to 20%",
+              "Free and Plus limited AI trial; Business 1,500 Standard and 500 Select AI credits per seat/month",
+              "Free file upload maximum 5 MB"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Notion pricing page was explicitly displaying USD values despite en-gb URL. Do not infer GBP from locale. The limited AI trial is not evidence of a general subscription trial; freeTrial remains unknown."
           }
         ],
         "review": {
@@ -1019,7 +1054,7 @@
           "startingPrice": 9,
           "billingInterval": "annually",
           "billingUnit": "Basic starts at $9/seat/month in a 10-seat annual example; minimum seat packs and team size affect total.",
-          "minimumSeats": 2,
+          "minimumSeats": 3,
           "pricingPageUrl": "https://monday.com/pricing",
           "checkedAt": "2026-12-12",
           "status": "requires_confirmation",
@@ -1044,7 +1079,7 @@
               "currency": "USD",
               "billingInterval": "annually",
               "billingUnit": "Annual example at 10 seats; 250 automation and integration actions/month",
-              "minimumQuantity": 1,
+              "minimumQuantity": 3,
               "region": "United States",
               "evidenceRefs": [
                 "monday-price"
@@ -1057,7 +1092,7 @@
               "currency": "USD",
               "billingInterval": "annually",
               "billingUnit": "$12 per seat/month on annual billing; 10-seat example is $120/month before optional AI credits; final total depends on seat pack and credits.",
-              "minimumQuantity": 1,
+              "minimumQuantity": 3,
               "region": "United States",
               "evidenceRefs": [
                 "monday-price"
@@ -1088,7 +1123,7 @@
               "currency": "USD",
               "billingInterval": "annually",
               "billingUnit": "Displayed annual per-seat amount in retrieved page; verify seat selector and promotion",
-              "minimumQuantity": 1,
+              "minimumQuantity": 3,
               "region": "United States",
               "evidenceRefs": [
                 "monday-price"
@@ -1148,6 +1183,18 @@
               "evidenceRefs": [
                 "monday-price"
               ]
+            },
+            {
+              "metric": "Minimum paid seats",
+              "planName": "Basic, Standard, Pro",
+              "value": 3,
+              "unit": "seats",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "monday-price-2026"
+              ]
             }
           ]
         },
@@ -1192,14 +1239,28 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Pricing page dynamically uses seat selector; displayed amounts may include promotions and minimum seat packs."
+          },
+          {
+            "id": "monday-price-2026",
+            "url": "https://monday.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-21",
+            "supports": [
+              "AI Workspace Free supports up to 2 seats; Basic $9, Standard $12 and Pro $19 per seat/month billed annually.",
+              "Paid AI Workspace plans require minimum seat packs, starting at 3 seats.",
+              "For customers who joined on or after May 6, 2026, paid plans also include a minimum monthly AI credit bucket purchased alongside seats; Basic 1,000, Standard 2,000 and Pro 3,000 minimum monthly credits."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Independent factual QA cross-check using the current official pricing page and vendor pricing explainer updated Dec 11, 2026. Seat-pack selection and minimum AI credit purchase affect total cost; the published per-seat rate alone is not the complete monthly bill."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-05",
+          "reviewedAt": "2026-12-21",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Pricing page is interactive and displayed a 10-seat configuration; do not compare total monthly cost without normalizing seats and billing period."
+          "notes": "Independent factual QA on 2026-12-21 confirmed annual per-seat rates and corrected paid-plan minimum seat count from an ambiguous value to 3. Minimum monthly AI credit buckets also apply to eligible customers who joined on/after May 6, 2026. Keep in_progress pending checkout normalization and remaining independent checks."
         }
       }
     },
@@ -1301,7 +1362,7 @@
           "billingUnit": "Starter $10.99/user/month billed annually or $13.49 monthly.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://asana.com/pricing?locale=en",
-          "checkedAt": "2026-12-05",
+          "checkedAt": "2026-12-20",
           "status": "current",
           "plans": [
             {
@@ -1413,6 +1474,22 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "USD pricing page; taxes may vary."
+          },
+          {
+            "id": "asana-price-2026",
+            "url": "https://asana.com/pricing?locale=en",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Personal free forever for up to 2 users",
+              "Starter $10.99/user/month billed annually or $13.49 monthly",
+              "Advanced $24.99/user/month billed annually or $30.49 monthly",
+              "Enterprise and Enterprise+ custom pricing",
+              "Current page describes Asana AI inclusion and plan-specific AI credits"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Asana pricing page rendered in USD. Annual and monthly commitments are kept distinct; no GBP/CAD/AUD amounts inferred."
           }
         ],
         "review": {
@@ -1517,12 +1594,12 @@
           "freeTrial": "unknown",
           "currency": "USD",
           "region": "United States",
-          "startingPrice": 7,
+          "startingPrice": 9,
           "billingInterval": "annually",
-          "billingUnit": "Unlimited starts at $7/user/month billed annually ($10 monthly); Business $12 annual ($19 monthly). Core workspace price excludes separately priced AI add-ons.",
+          "billingUnit": "Core $9/user/month billed yearly (regular $12); Business $17/user/month billed yearly (regular $25); MAX $100/user/month billed yearly (regular $120); monthly checkout rates not captured.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://clickup.com/pricing",
-          "checkedAt": "2026-12-05",
+          "checkedAt": "2026-12-20",
           "status": "current",
           "plans": [
             {
@@ -1531,37 +1608,37 @@
               "price": 0,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "60 MB storage; unlimited tasks and free plan members",
+              "billingUnit": "60 MB storage; unlimited tasks and free members; no credit card required",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "clickup-price"
+                "clickup-price-2026"
               ]
             },
             {
-              "name": "Unlimited",
+              "name": "Core",
               "status": "available",
-              "price": 7,
+              "price": 9,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "$7/user/month annual; $10 monthly",
+              "billingUnit": "$9/user/month billed yearly; page shows regular $12",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "clickup-price"
+                "clickup-price-2026"
               ]
             },
             {
               "name": "Business",
               "status": "available",
-              "price": 12,
+              "price": 17,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "$12/user/month annual; $19 monthly",
+              "billingUnit": "$17/user/month billed yearly; page shows regular $25",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "clickup-price"
+                "clickup-price-2026"
               ]
             },
             {
@@ -1570,11 +1647,24 @@
               "price": null,
               "currency": "USD",
               "billingInterval": "custom",
-              "billingUnit": "Custom quote",
+              "billingUnit": "Contact sales",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "clickup-price"
+                "clickup-price-2026"
+              ]
+            },
+            {
+              "name": "MAX",
+              "status": "available",
+              "price": 100,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "$100/user/month billed yearly; page shows regular $120; AI-heavy top tier",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "clickup-price-2026"
               ]
             }
           ]
@@ -1621,6 +1711,23 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "AI add-on and AI plans are presented separately from core workspace pricing."
+          },
+          {
+            "id": "clickup-price-2026",
+            "url": "https://clickup.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Free Forever $0",
+              "Core $9/user/month billed yearly",
+              "Business $17/user/month billed yearly",
+              "Enterprise custom",
+              "MAX $100/user/month billed yearly",
+              "Free plan 60 MB storage, unlimited tasks and free members"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current page uses Core/Business/MAX names and displayed annual-billing monthly equivalents. AI credits and add-ons are plan-specific; monthly checkout rates not recorded."
           }
         ],
         "review": {

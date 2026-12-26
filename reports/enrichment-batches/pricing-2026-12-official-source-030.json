@@ -35,7 +35,7 @@
           "billingInterval": "unknown",
           "billingUnit": "Official pricing page distinguishes Cloud and On-Premises deployments. Standard is free for up to five technicians; paid pricing varies by deployment, technician count and (for Professional/Enterprise) IT asset count. On-premises starting rates are displayed as US$13/technician/month (Standard), US$27/technician/month (Professional), and US$67/technician/month (Enterprise); cloud examples are annual totals by technician and asset tier. Exact configuration and billing basis require selection on the official page.",
           "pricingPageUrl": "https://www.manageengine.com/products/service-desk/pricing.html",
-          "checkedAt": "2026-12-12",
+          "checkedAt": "2026-12-26",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -46,7 +46,22 @@
               "billingInterval": "unknown",
               "billingUnit": "Free up to five technicians; paid pricing varies by deployment and technician count.",
               "evidenceRefs": [
-                "managedengine-pricing"
+                "managedengine-pricing",
+                "conflict-source-191-2026-12-26"
+              ],
+              "priceOptions": [
+                {
+                  "price": 13,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per technician/month, On-Premises starting price",
+                  "region": "United States",
+                  "status": "current",
+                  "checkedAt": "2026-12-25",
+                  "evidenceRefs": [
+                    "conflict-source-191-2026-12-26"
+                  ]
+                }
               ]
             },
             {
@@ -57,7 +72,22 @@
               "billingInterval": "unknown",
               "billingUnit": "IT service desk plus asset management; pricing depends on deployment, technician count and IT assets.",
               "evidenceRefs": [
-                "managedengine-pricing"
+                "managedengine-pricing",
+                "conflict-source-191-2026-12-26"
+              ],
+              "priceOptions": [
+                {
+                  "price": 27,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per technician/month, On-Premises starting price",
+                  "region": "United States",
+                  "status": "current",
+                  "checkedAt": "2026-12-25",
+                  "evidenceRefs": [
+                    "conflict-source-191-2026-12-26"
+                  ]
+                }
               ]
             },
             {
@@ -68,12 +98,28 @@
               "billingInterval": "unknown",
               "billingUnit": "IT service desk, asset management, change and project capabilities; pricing depends on deployment, technician count and IT assets.",
               "evidenceRefs": [
-                "managedengine-pricing"
+                "managedengine-pricing",
+                "conflict-source-191-2026-12-26"
+              ],
+              "priceOptions": [
+                {
+                  "price": 67,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per technician/month, On-Premises starting price",
+                  "region": "United States",
+                  "status": "current",
+                  "checkedAt": "2026-12-25",
+                  "evidenceRefs": [
+                    "conflict-source-191-2026-12-26"
+                  ]
+                }
               ]
             }
           ],
           "freePlanEvidenceRefs": [
-            "managedengine-pricing"
+            "managedengine-pricing",
+            "conflict-source-191-2026-12-26"
           ],
           "trialDetails": {
             "durationDays": 30,
@@ -81,10 +127,28 @@
             "trialType": "full_featured",
             "notes": "Official pricing page states a 30-day free trial for Cloud and On-Premises deployments; card requirement not stated.",
             "evidenceRefs": [
-              "managedengine-pricing"
+              "managedengine-pricing",
+              "conflict-source-191-2026-12-26"
             ]
           },
-          "pricingNotes": "The page exposes separate Cloud and On-Premises selectors and multiple technician/asset configurations. Numeric values are retained in source notes but not normalized into one starting price because the configuration selector and deployment basis must be confirmed."
+          "pricingNotes": "Cloud and on-premises are distinct. Cloud Standard free up to 5 technicians; paid Standard starts $1,545/year for 10 technicians; Professional from $645/year for 2 technicians + 250 assets; Enterprise from $1,595/year for 2 technicians + 250 assets. On-premises Standard free up to 5 technicians; paid Standard from $1,195/year for 10 technicians; Professional from $495/year for 2 technicians + 250 assets; Enterprise from $1,195/year for 2 technicians + 250 assets. Official page also displays starting rates of $13/$27/$67 per technician/month for on-premises editions. 30-day trial for cloud and on-prem. Values vary by technician/asset count; maintain no single normalized starting price. Current official page rechecked 2026-12-26; retain separate Cloud vs On-Premises price tables and per-technician starting rates. A 30-day trial is available for both deployment types; card requirement not stated. No single universal price should be published without deployment and asset/technician context.",
+          "freeTrialEvidenceRefs": [
+            "conflict-source-191-2026-12-26"
+          ],
+          "limits": [
+            {
+              "metric": "Technicians",
+              "planName": "Standard",
+              "value": 5,
+              "unit": "technicians",
+              "period": null,
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "conflict-source-191-2026-12-26"
+              ]
+            }
+          ]
         },
         "evidence": [
           {
@@ -101,6 +165,36 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Vendor-owned pricing page. Search capture also displays US$ starting rates for on-premises; exact selected configuration and current checkout basis require manual confirmation."
+          },
+          {
+            "id": "conflict-source-191-2026-12-26",
+            "url": "https://www.manageengine.com/products/service-desk/pricing.html",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-25",
+            "supports": [
+              "ManageEngine ServiceDesk Plus offers a 30-day free trial for Cloud and On-Premises deployments.",
+              "Standard is free for up to 5 technicians.",
+              "On-Premises starting prices are $13/technician/month Standard, $27/technician/month Professional and $67/technician/month Enterprise; Cloud pricing varies by deployment, technician count and asset count."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current official pricing source rechecked from conflict queue; claim-level evidence attached. Profile remains in_progress pending independent review."
+          },
+          {
+            "id": "manageengine-pricing-current-2026-12-26",
+            "url": "https://www.manageengine.com/products/service-desk/pricing.html",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Cloud and On-Premises are separate deployment products with different pricing tables.",
+              "Cloud Standard is free up to 5 technicians; paid Standard starts USD 1,545/year for 10 technicians; Professional from USD 645/year for 2 technicians plus 250 assets; Enterprise from USD 1,595/year for 2 technicians plus 250 assets.",
+              "On-Premises Standard is free up to 5 technicians; paid Standard starts USD 1,195/year for 10 technicians; Professional from USD 495/year for 2 technicians plus 250 assets; Enterprise from USD 1,195/year for 2 technicians plus 250 assets.",
+              "On-Premises displayed starting rates are USD 13/$27/$67 per technician/month for Standard/Professional/Enterprise; 30-day trial for Cloud and On-Premises.",
+              "Final price varies with technician and asset counts; do not normalize a single universal starting price."
+            ],
+            "reviewer": null,
+            "notes": ""
           }
         ],
         "monetization": {
@@ -114,99 +208,6 @@
           "reviewer": null,
           "method": "official_source_review",
           "notes": "Deployment-specific price configuration and currency/billing basis require manual confirmation before any numeric price is published."
-        }
-      }
-    },
-    {
-      "catalogId": 192,
-      "name": "NinjaOne",
-      "profile": {
-        "schemaVersion": "1.0",
-        "reviewState": "in_progress",
-        "identity": {
-          "vendorName": "NinjaOne",
-          "productName": "NinjaOne",
-          "productUrl": "https://www.ninjaone.com/",
-          "officialHomepageUrl": "https://www.ninjaone.com/",
-          "lifecycleStatus": "active",
-          "formerlyKnownAs": []
-        },
-        "pricing": {
-          "pricingModel": "custom_quote",
-          "freePlan": "no",
-          "freeTrial": "yes",
-          "currency": null,
-          "region": null,
-          "startingPrice": null,
-          "billingInterval": "custom",
-          "billingUnit": "NinjaOne states that pricing is customized according to the number of agents deployed and required functionality. Full public list pricing is not published; request a personalized quote. Official pricing page states a 14-day free trial.",
-          "pricingPageUrl": "https://www.ninjaone.com/pricing/",
-          "checkedAt": "2026-12-12",
-          "status": "custom_quote",
-          "plans": [
-            {
-              "name": "NinjaOne subscription",
-              "status": "custom_quote",
-              "price": null,
-              "currency": null,
-              "billingInterval": "custom",
-              "billingUnit": "Personalized quote based on agent count and selected functionality; public list price not disclosed.",
-              "evidenceRefs": [
-                "ninjaone-pricing",
-                "ninjaone-faq"
-              ]
-            }
-          ],
-          "trialDetails": {
-            "durationDays": 14,
-            "creditCardRequired": "unknown",
-            "trialType": "full_featured",
-            "notes": "Official pricing page states a 14-day free trial; card requirement not confirmed in the captured source.",
-            "evidenceRefs": [
-              "ninjaone-pricing"
-            ]
-          },
-          "pricingNotes": "Do not substitute third-party price estimates. Official FAQ explicitly says price is customized by agent count and functionality."
-        },
-        "evidence": [
-          {
-            "id": "ninjaone-pricing",
-            "url": "https://www.ninjaone.com/pricing/",
-            "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-12",
-            "supports": [
-              "NinjaOne offers a 14-day free trial",
-              "Public pricing is not fully listed and a quote is required"
-            ],
-            "evidenceLevel": "primary",
-            "reviewer": null,
-            "notes": "Official vendor pricing page."
-          },
-          {
-            "id": "ninjaone-faq",
-            "url": "https://www.ninjaone.com/faq/",
-            "sourceType": "official_documentation",
-            "checkedAt": "2026-12-12",
-            "supports": [
-              "Pricing is customized based on number of agents and functionality",
-              "NinjaOne does not share full public pricing"
-            ],
-            "evidenceLevel": "primary",
-            "reviewer": null,
-            "notes": "Official vendor FAQ explains quote-based pricing."
-          }
-        ],
-        "monetization": {
-          "affiliateStatus": "not_checked",
-          "approvedTrackingUrl": null,
-          "approvalCheckedAt": null,
-          "disclosureRequired": true
-        },
-        "review": {
-          "reviewedAt": "2026-12-12",
-          "reviewer": null,
-          "method": "official_source_review",
-          "notes": "Quote-led pricing; no numeric price inferred from third-party sources."
         }
       }
     },
@@ -228,46 +229,118 @@
           "pricingModel": "subscription",
           "freePlan": "no",
           "freeTrial": "yes",
-          "currency": null,
+          "currency": "USD",
           "region": null,
-          "startingPrice": null,
-          "billingInterval": "monthly",
+          "startingPrice": 149,
+          "billingInterval": "annually",
           "billingUnit": "IT Department plans are priced per technician. Professional: $149/mo per technician billed annually or $169/mo billed monthly; Expert: $189/mo annually or $229/mo monthly; Master: $219/mo annually or $269/mo monthly. Enterprise is custom. The official page uses a dollar symbol without an explicit ISO currency code.",
           "pricingPageUrl": "https://www.atera.com/it-department-pricing/",
-          "checkedAt": "2026-12-12",
+          "checkedAt": "2026-12-26",
           "status": "requires_confirmation",
           "plans": [
             {
               "name": "Professional",
               "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "monthly",
-              "billingUnit": "$149/mo per technician billed annually or $169/mo billed monthly.",
+              "price": 149,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "USD 149/month per technician billed annually, or USD 169/month per technician billed monthly.",
               "evidenceRefs": [
                 "atera-itd-pricing"
+              ],
+              "priceOptions": [
+                {
+                  "price": 149,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "per technician/month, billed annually",
+                  "status": "current",
+                  "checkedAt": "2026-12-27",
+                  "evidenceRefs": [
+                    "atera-itd-pricing-current-2026-12-26"
+                  ]
+                },
+                {
+                  "price": 169,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per technician/month, billed monthly",
+                  "status": "current",
+                  "checkedAt": "2026-12-27",
+                  "evidenceRefs": [
+                    "atera-itd-pricing-current-2026-12-26"
+                  ]
+                }
               ]
             },
             {
               "name": "Expert",
               "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "monthly",
-              "billingUnit": "$189/mo per technician billed annually or $229/mo billed monthly.",
+              "price": 189,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "USD 189/month per technician billed annually, or USD 229/month per technician billed monthly.",
               "evidenceRefs": [
                 "atera-itd-pricing"
+              ],
+              "priceOptions": [
+                {
+                  "price": 189,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "per technician/month, billed annually",
+                  "status": "current",
+                  "checkedAt": "2026-12-27",
+                  "evidenceRefs": [
+                    "atera-itd-pricing-current-2026-12-26"
+                  ]
+                },
+                {
+                  "price": 229,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per technician/month, billed monthly",
+                  "status": "current",
+                  "checkedAt": "2026-12-27",
+                  "evidenceRefs": [
+                    "atera-itd-pricing-current-2026-12-26"
+                  ]
+                }
               ]
             },
             {
               "name": "Master",
               "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "monthly",
-              "billingUnit": "$219/mo per technician billed annually or $269/mo billed monthly.",
+              "price": 219,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "USD 219/month per technician billed annually, or USD 269/month per technician billed monthly.",
               "evidenceRefs": [
                 "atera-itd-pricing"
+              ],
+              "priceOptions": [
+                {
+                  "price": 219,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "per technician/month, billed annually",
+                  "status": "current",
+                  "checkedAt": "2026-12-27",
+                  "evidenceRefs": [
+                    "atera-itd-pricing-current-2026-12-26"
+                  ]
+                },
+                {
+                  "price": 269,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per technician/month, billed monthly",
+                  "status": "current",
+                  "checkedAt": "2026-12-27",
+                  "evidenceRefs": [
+                    "atera-itd-pricing-current-2026-12-26"
+                  ]
+                }
               ]
             },
             {
@@ -291,7 +364,7 @@
               "atera-itd-pricing"
             ]
           },
-          "pricingNotes": "Per-technician model. A technician can manage unlimited endpoints under the stated pricing model. Currency ISO code is not explicitly stated in the page capture."
+          "pricingNotes": "Per-technician model. A technician can manage unlimited endpoints under the stated pricing model. Currency ISO code is not explicitly stated in the page capture. Current official IT Department pricing page with currency=usd rechecked 2026-12-26; annual/monthly rates are explicitly separated. MSP plan family remains excluded from this profile."
         },
         "evidence": [
           {
@@ -323,6 +396,49 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Atera support article explains the pricing unit."
+          },
+          {
+            "id": "source-capture-193-2026-12-26",
+            "url": "https://www.atera.com/msp-pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-25",
+            "supports": [
+              "Atera MSP plan page shows $129/month per technician billed annually or $139/month billed monthly.",
+              "The page states a 30-day free trial and no credit card required."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Supplementary source capture only; profile pricing fields and reviewState unchanged pending independent claim-level review. MSP-specific pricing page; keep distinct from Atera IT Department pricing. Dollar ISO currency not inferred."
+          },
+          {
+            "id": "atera-msp-pricing-current-2026-12-26",
+            "url": "https://www.atera.com/msp-pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Atera MSP plans are per technician with unlimited endpoints: Pro USD 129/month annual or USD 139 monthly; Growth USD 159 annual or USD 189 monthly; Power USD 209 annual or USD 249 monthly; Superpower custom.",
+              "Atera MSP offers a 30-day trial with no card required.",
+              "This is the MSP pricing family and must not be merged into the separate IT Department pricing profile, whose tiers and rates differ."
+            ],
+            "reviewer": null,
+            "notes": null
+          },
+          {
+            "id": "atera-itd-pricing-current-2026-12-26",
+            "url": "https://www.atera.com/it-department-pricing/?currency=usd",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "IT Department Professional USD 149/month per technician billed annually or USD 169 billed monthly.",
+              "IT Department Expert USD 189/month billed annually or USD 229 billed monthly.",
+              "IT Department Master USD 219/month billed annually or USD 269 billed monthly.",
+              "30-day free trial; no credit card required.",
+              "IT Department pricing is distinct from MSP plans."
+            ],
+            "reviewer": null,
+            "notes": "Currency explicitly selected as USD in official pricing URL. Rechecked 2026-12-27."
           }
         ],
         "monetization": {
@@ -355,24 +471,24 @@
         },
         "pricing": {
           "pricingModel": "subscription",
-          "freePlan": "unknown",
+          "freePlan": "no",
           "freeTrial": "yes",
-          "currency": null,
+          "currency": "USD",
           "region": "United States pricing page",
-          "startingPrice": null,
+          "startingPrice": 4,
           "billingInterval": "annually",
           "billingUnit": "Microsoft Teams Essentials is shown at $4.00/user/month paid yearly; Microsoft 365 Business Basic is $7.00/user/month paid yearly and includes Teams; Teams Premium is shown as a $10.00/user/month annual add-on. The US page uses a dollar symbol without an explicit ISO currency code. A one-month free trial is offered for eligible plans; terms and eligibility vary.",
           "pricingPageUrl": "https://www.microsoft.com/en-us/microsoft-teams/small-medium-business",
-          "checkedAt": "2026-12-12",
+          "checkedAt": "2026-12-26",
           "status": "requires_confirmation",
           "plans": [
             {
               "name": "Teams Essentials",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 4,
+              "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "$4.00 per user/month, paid yearly; annual subscription auto-renews.",
+              "billingUnit": "Standalone Teams Essentials; USD 4/user/month paid yearly.",
               "evidenceRefs": [
                 "microsoft-teams-pricing"
               ]
@@ -380,10 +496,10 @@
             {
               "name": "Microsoft 365 Business Basic (includes Teams)",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 7,
+              "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "$7.00 per user/month, paid yearly; includes Microsoft Teams alongside other Microsoft 365 services.",
+              "billingUnit": "Microsoft 365 bundle including Teams; USD 7/user/month paid yearly.",
               "evidenceRefs": [
                 "microsoft-teams-pricing"
               ]
@@ -391,25 +507,52 @@
             {
               "name": "Teams Premium",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 10,
+              "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "$10.00 per user/month, paid yearly; add-on for additional Teams features.",
+              "billingUnit": "Teams Premium add-on; USD 10/user/month paid yearly; requires an eligible Teams license.",
               "evidenceRefs": [
                 "microsoft-teams-pricing"
               ]
             }
           ],
           "trialDetails": {
-            "durationDays": null,
-            "creditCardRequired": "unknown",
-            "trialType": "unknown",
-            "notes": "Official Microsoft page offers a one-month free trial for eligible business plans; exact eligibility, trial product scope and payment requirements need review.",
+            "durationDays": 30,
+            "creditCardRequired": "yes",
+            "trialType": "full_featured",
+            "notes": "Microsoft US page offers a one-month trial for eligible plans. Microsoft trial terms state a credit card is required and the subscription converts to paid unless canceled. Eligibility/product coverage varies by offer.",
             "evidenceRefs": [
-              "microsoft-teams-pricing"
+              "microsoft-teams-pricing",
+              "source-capture-194-2026-12-26"
             ]
           },
-          "pricingNotes": "Prices are specific to the United States pricing page and are not global or Indonesian regional quotes. The product catalog entry is Microsoft Teams; Business Basic is included as a bundle that contains Teams, not a standalone Teams-only license."
+          "pricingNotes": "Prices are specific to the United States pricing page and are not global or Indonesian regional quotes. The product catalog entry is Microsoft Teams; Business Basic is included as a bundle that contains Teams, not a standalone Teams-only license. Current US business pricing pages rechecked 2026-12-26: Teams Essentials USD 4/user/month paid yearly; Microsoft 365 Business Basic with Teams USD 7/user/month paid yearly; Teams Premium USD 10/user/month paid yearly as an add-on. US pricing only; do not apply to Indonesia or other regions. Business use does not have a free Teams plan; free Teams is for home/personal use.",
+          "limits": [
+            {
+              "metric": "Users",
+              "planName": null,
+              "value": 300,
+              "unit": "users",
+              "period": null,
+              "appliesTo": "free_trial",
+              "status": "available",
+              "evidenceRefs": [
+                "source-capture-194-2026-12-26"
+              ]
+            },
+            {
+              "metric": "storage_per_user",
+              "planName": null,
+              "value": 10,
+              "unit": "GB",
+              "period": null,
+              "appliesTo": "free_trial",
+              "status": "available",
+              "evidenceRefs": [
+                "source-capture-194-2026-12-26"
+              ]
+            }
+          ]
         },
         "evidence": [
           {
@@ -426,6 +569,72 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Microsoft-owned US business pricing page. Dollar symbol does not explicitly identify ISO currency; do not apply these prices globally."
+          },
+          {
+            "id": "source-capture-194-2026-12-26",
+            "url": "https://www.microsoft.com/en-us/microsoft-teams/teams-trials",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-25",
+            "supports": [
+              "Microsoft Teams official trials page offers trial access.",
+              "The page states trial availability for up to 300 users; duration and card requirement not established in captured excerpt."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Supplementary source capture only; profile pricing fields and reviewState unchanged pending independent claim-level review. Trial evidence only; not a paid pricing page."
+          },
+          {
+            "id": "microsoft-teams-trials-current-2026-12-26",
+            "url": "https://www.microsoft.com/en-us/microsoft-teams/teams-trials",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Microsoft official Teams trials page offers trial access for eligible plans and up to 300 users.",
+              "Trial availability, duration, included services and payment-card requirement depend on the selected Microsoft 365/Teams offer; this page does not establish one universal Teams trial.",
+              "Teams Essentials, Microsoft 365 Business Basic and Teams Premium are distinct billing products; do not merge their entitlements."
+            ],
+            "reviewer": null,
+            "notes": null
+          },
+          {
+            "id": "microsoft-teams-pricing-current-2026-12-26",
+            "url": "https://www.microsoft.com/en-us/microsoft-teams/small-medium-business",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Teams Essentials USD 4/user/month paid yearly.",
+              "Microsoft 365 Business Basic with Teams USD 7/user/month paid yearly.",
+              "Free Teams version is for home and personal use, not business."
+            ],
+            "reviewer": null,
+            "notes": "Official US business pricing page checked 2026-12-27; regional prices differ."
+          },
+          {
+            "id": "microsoft-teams-premium-pricing-current-2026-12-26",
+            "url": "https://www.microsoft.com/en-us/microsoft-teams/premium",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Teams Premium is USD 10/user/month paid yearly and is an add-on."
+            ],
+            "reviewer": null,
+            "notes": "Official US Teams Premium page checked 2026-12-27."
+          },
+          {
+            "id": "microsoft-teams-trial-terms-current-2026-12-26",
+            "url": "https://www.microsoft.com/en-us/microsoft-teams/teams-trials",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Eligible one-month Microsoft 365/Teams trials require a credit card; trial converts to paid unless canceled.",
+              "Trial availability and scope depend on the selected offer."
+            ],
+            "reviewer": null,
+            "notes": "Microsoft trial terms checked 2026-12-27."
           }
         ],
         "monetization": {
@@ -460,13 +669,13 @@
           "pricingModel": "freemium",
           "freePlan": "yes",
           "freeTrial": "unknown",
-          "currency": null,
+          "currency": "USD",
           "region": "United States pricing page",
-          "startingPrice": null,
+          "startingPrice": 12,
           "billingInterval": "annually",
           "billingUnit": "Webex Free is available at $0. Webex Meet is $12/user/month or $144/user/year; Webex Suite is $22.50/user/month or $270/user/year. Enterprise is quote-based. The official US pricing page shows dollar symbols but does not explicitly state an ISO currency code.",
           "pricingPageUrl": "https://pricing.webex.com/us/en/",
-          "checkedAt": "2026-12-12",
+          "checkedAt": "2026-12-26",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -483,23 +692,25 @@
             {
               "name": "Webex Meet",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 12,
+              "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "$12/user/month or $144/user/year, billed annually.",
+              "billingUnit": "per user/month billed annually ($144/user/year)",
               "evidenceRefs": [
-                "webex-pricing"
+                "webex-pricing",
+                "conflict-source-195-2026-12-26"
               ]
             },
             {
               "name": "Webex Suite",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 22.5,
+              "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "$22.50/user/month or $270/user/year, billed annually.",
+              "billingUnit": "per user/month billed annually ($270/user/year)",
               "evidenceRefs": [
-                "webex-pricing"
+                "webex-pricing",
+                "conflict-source-195-2026-12-26"
               ]
             },
             {
@@ -515,9 +726,36 @@
             }
           ],
           "freePlanEvidenceRefs": [
-            "webex-pricing"
+            "webex-pricing",
+            "conflict-source-195-2026-12-26"
           ],
-          "pricingNotes": "Captured prices are from the US English pricing page and should not be presented as global prices. A 15-day free trial appears for the Real-Time Translation add-on, not as a general Webex paid-plan trial, so freeTrial remains unknown."
+          "pricingNotes": "Captured prices are from the US English pricing page and should not be presented as global prices. A 15-day free trial appears for the Real-Time Translation add-on, not as a general Webex paid-plan trial, so freeTrial remains unknown. US pricing page confirms Webex Meet $12/user/month ($144/year) and Suite $22.50/user/month ($270/year), billed annually. The 15-day offer is for Real-Time Translation add-on, not a general paid-plan trial.",
+          "limits": [
+            {
+              "metric": "Meeting duration",
+              "planName": "Webex Free",
+              "value": 40,
+              "unit": "minutes",
+              "period": "per meeting",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "conflict-source-195-2026-12-26"
+              ]
+            },
+            {
+              "metric": "Attendees",
+              "planName": "Webex Free",
+              "value": 100,
+              "unit": "attendees",
+              "period": "per meeting",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "conflict-source-195-2026-12-26"
+              ]
+            }
+          ]
         },
         "evidence": [
           {
@@ -535,6 +773,35 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Cisco/Webex-owned US pricing page. Currency ISO code not explicit; add-on trial excluded from general product trial status."
+          },
+          {
+            "id": "conflict-source-195-2026-12-26",
+            "url": "https://pricing.webex.com/us/en/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-25",
+            "supports": [
+              "Webex Free is $0/user/year and includes unlimited meetings up to 40 minutes and 100 attendees.",
+              "Webex Meet is $12/user/month or $144/user/year billed annually on the US pricing page.",
+              "Webex Suite is $22.50/user/month or $270/user/year billed annually on the US pricing page.",
+              "A 15-day trial mentioned elsewhere applies to the Real-Time Translation add-on, not a general Webex paid-plan trial."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current official source rechecked from the conflict queue; profile remains in_progress pending independent review."
+          },
+          {
+            "id": "webex-us-pricing-current-2026-12-26",
+            "url": "https://pricing.webex.com/us/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "US Webex pricing page lists Free at USD 0/user/year and paid Meetings plans with annual and monthly billing options.",
+              "Webex Starter is USD 144/user/year (USD 12/user/month annual equivalent); Webex Suite is USD 270/user/year (USD 22.50/user/month annual equivalent).",
+              "A 15-day trial referenced on the site applies to Real-Time Translation add-on, not a general Webex paid-plan trial; do not treat it as such."
+            ],
+            "reviewer": null,
+            "notes": null
           }
         ],
         "monetization": {

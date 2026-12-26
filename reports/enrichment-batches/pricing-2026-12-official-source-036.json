@@ -58,31 +58,68 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "custom_quote",
-          "freePlan": "unknown",
-          "freeTrial": "unknown",
-          "currency": null,
+          "pricingModel": "usage_based",
+          "freePlan": "yes",
+          "freeTrial": "yes",
+          "currency": "USD",
           "region": "Twilio US pricing page; Segment CDP pricing is customized by customer needs.",
-          "startingPrice": null,
-          "billingInterval": "custom",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
           "billingUnit": "Twilio Segment CDP pricing is customized based on customer requirements; no public numeric price disclosed.",
-          "pricingPageUrl": "https://www.twilio.com/en-us/pricing",
-          "checkedAt": "2026-12-13",
-          "status": "custom_quote",
+          "pricingPageUrl": "https://www.twilio.com/en-us/products/connections/pricing",
+          "checkedAt": "2026-12-26",
+          "status": "current",
           "plans": [
             {
-              "name": "Twilio Segment CDP",
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Up to 1,000 monthly tracked users (MTUs); 2 sources and one warehouse destination; up to 10 seats.",
+              "evidenceRefs": [
+                "twilio-segment-connections-pricing-current-2026-12-26"
+              ]
+            },
+            {
+              "name": "Team",
+              "status": "available",
+              "price": 120,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Starts at USD 120/month; base includes 10,000 MTUs and 10 seats; overage is tiered at USD 12/1,000 MTUs (10,001–25,000), USD 11 (25,001–100,000), USD 10 (100,000+).",
+              "evidenceRefs": [
+                "twilio-segment-connections-pricing-current-2026-12-26"
+              ]
+            },
+            {
+              "name": "Business",
               "status": "custom_quote",
               "price": null,
-              "currency": null,
+              "currency": "USD",
               "billingInterval": "custom",
-              "billingUnit": "Customized based on customer needs, product scope, event volume and contract terms; contact sales.",
+              "billingUnit": "Custom MTU volume and contract; contact sales.",
               "evidenceRefs": [
-                "twilio-segment-pricing"
+                "twilio-segment-connections-pricing-current-2026-12-26"
               ]
             }
           ],
-          "pricingNotes": "Twilio's official pricing page identifies Segment CDP as custom pricing and directs buyers to contact sales. Do not infer event-volume bands, free tier or free-trial entitlement from general Twilio pay-as-you-go offerings; those are separate Twilio products."
+          "pricingNotes": "Twilio Segment Connections is billed by monthly tracked users (MTUs): Free up to 1,000 MTUs; Team starts at USD 120/month including 10,000 MTUs, with tiered overages; Business custom. Keep this Segment CDP pricing separate from generic Twilio communications/API products and other Twilio usage charges.",
+          "freePlanEvidenceRefs": [
+            "twilio-segment-connections-pricing-current-2026-12-26"
+          ],
+          "freeTrialEvidenceRefs": [
+            "twilio-segment-connections-pricing-current-2026-12-26"
+          ],
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "Team plan offers a 14-day free trial. Card requirement not stated in the captured official page.",
+            "evidenceRefs": [
+              "twilio-segment-connections-pricing-current-2026-12-26"
+            ]
+          }
         },
         "evidence": [
           {
@@ -98,6 +135,34 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Do not transfer generic Twilio trial or usage rates to Segment CDP."
+          },
+          {
+            "id": "rendered-source-227-2026-12-26",
+            "url": "https://www.twilio.com/en-us/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-25",
+            "supports": [
+              "Twilio pricing page states start with a free trial and no credit card required.",
+              "Twilio states pay-as-you-go usage pricing and dates its pricing current as of November 2026.",
+              "The page includes separate usage-priced sections for Conversations, Communications, Authentication, Customer Data and builder tools; Segment-specific scope must be confirmed."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "JavaScript-rendered official page capture; added as current source evidence. Claim-level independent review remains pending; profile reviewState unchanged."
+          },
+          {
+            "id": "twilio-segment-connections-pricing-current-2026-12-26",
+            "url": "https://www.twilio.com/en-us/products/connections/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Free covers up to 1,000 MTUs at USD 0; Team starts at USD 120/month including 10,000 MTUs; Business is custom volume.",
+              "Team overage is USD 12 per 1,000 MTUs for 10,001–25,000, USD 11 for 25,001–100,000 and USD 10 above 100,000 MTUs.",
+              "Team plan includes a 14-day trial; free tier has 10 seats, Team has 10 seats, Business unlimited seats."
+            ],
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
@@ -167,8 +232,8 @@
           "billingInterval": "monthly",
           "billingUnit": "Separate Core data infrastructure and Lookout audience activation products; usage is measured independently by events and activated records.",
           "pricingPageUrl": "https://www.rudderstack.com/pricing/",
-          "checkedAt": "2026-12-13",
-          "status": "requires_confirmation",
+          "checkedAt": "2026-12-26",
+          "status": "current",
           "plans": [
             {
               "name": "Core Free",
@@ -232,8 +297,8 @@
               "status": "available",
               "price": 0,
               "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "Free forever; 3 activations/year included with up to 5,000 records per sync.",
+              "billingInterval": "unknown",
+              "billingUnit": "Free forever; 1 live activation and 5,000 activated records per year included.",
               "evidenceRefs": [
                 "rudderstack-pricing"
               ]
@@ -244,7 +309,7 @@
               "price": 1000,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "Starts at $1,000/month billed annually; 40,000 activated records/year included; usage overages are billed separately.",
+              "billingUnit": "Starts at USD 1,000/month, billed annually; 125,000 activated records/year included; additional records billed on usage.",
               "evidenceRefs": [
                 "rudderstack-pricing"
               ]
@@ -259,19 +324,75 @@
               "evidenceRefs": [
                 "rudderstack-pricing"
               ]
+            },
+            {
+              "name": "Core Growth 3M events/month",
+              "status": "available",
+              "price": 735,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "735/month for 3M events/month; annual billing 625/month (7,500/year, 15% discount).",
+              "evidenceRefs": [
+                "source-capture-228-2026-12-26"
+              ]
+            },
+            {
+              "name": "Core Growth 5M events/month",
+              "status": "available",
+              "price": 995,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "995/month for 5M events/month; annual billing 845/month (10,140/year, 15% discount).",
+              "evidenceRefs": [
+                "source-capture-228-2026-12-26"
+              ]
+            },
+            {
+              "name": "Core Growth 7M events/month",
+              "status": "available",
+              "price": 1195,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "1,195/month for 7M events/month; annual billing 1,015/month (12,180/year, 15% discount).",
+              "evidenceRefs": [
+                "source-capture-228-2026-12-26"
+              ]
+            },
+            {
+              "name": "Core Growth 10M events/month",
+              "status": "available",
+              "price": 1675,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "1,675/month for 10M events/month; annual billing 1,420/month (17,040/year, 15% discount).",
+              "evidenceRefs": [
+                "source-capture-228-2026-12-26"
+              ]
+            },
+            {
+              "name": "Core Growth 25M events/month",
+              "status": "available",
+              "price": 2750,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "2,750/month for 25M events/month; annual billing 2,335/month (28,020/year, 15% discount).",
+              "evidenceRefs": [
+                "source-capture-228-2026-12-26"
+              ]
             }
           ],
           "freePlanEvidenceRefs": [
             "rudderstack-pricing"
           ],
           "freeTrialEvidenceRefs": [
-            "rudderstack-pricing"
+            "rudderstack-pricing",
+            "source-capture-228-2026-12-26"
           ],
           "trialDetails": {
             "durationDays": 30,
             "creditCardRequired": "unknown",
             "trialType": "limited",
-            "notes": "Core Growth displays a 30-day free trial. Trial scope and card requirement were not confirmed for all product modules.",
+            "notes": "Core Growth displays a 30-day free trial. Trial scope and card requirement were not confirmed for all product modules. Official billing documentation confirms new business-email signups start a 30-day Growth trial with a cumulative 25M-event cap; trial card requirement is not established.",
             "evidenceRefs": [
               "rudderstack-pricing"
             ]
@@ -304,41 +425,53 @@
             {
               "metric": "Audience activations",
               "planName": "Lookout Free",
-              "value": 3,
-              "unit": "activations",
+              "value": 1,
+              "unit": "live activation",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "rudderstack-lookout-pricing-current-2026-12-26"
+              ]
+            },
+            {
+              "metric": "Activated records",
+              "planName": "Lookout Free",
+              "value": 5000,
+              "unit": "records",
               "period": "year",
               "appliesTo": "free_plan",
               "status": "available",
               "evidenceRefs": [
-                "rudderstack-pricing"
-              ]
-            },
-            {
-              "metric": "Records per sync",
-              "planName": "Lookout Free",
-              "value": 5000,
-              "unit": "records",
-              "period": "sync",
-              "appliesTo": "free_plan",
-              "status": "available",
-              "evidenceRefs": [
-                "rudderstack-pricing"
+                "rudderstack-lookout-pricing-current-2026-12-26"
               ]
             },
             {
               "metric": "Activated records",
               "planName": "Lookout Growth",
-              "value": 40000,
+              "value": 125000,
               "unit": "records",
               "period": "year",
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "rudderstack-pricing"
+                "rudderstack-lookout-pricing-current-2026-12-26"
+              ]
+            },
+            {
+              "metric": "Events",
+              "planName": "Growth Trial",
+              "value": 25000000,
+              "unit": "events",
+              "period": "trial_period",
+              "appliesTo": "free_trial",
+              "status": "available",
+              "evidenceRefs": [
+                "source-capture-228-2026-12-26"
               ]
             }
           ],
-          "pricingNotes": "RudderStack pricing page separates Core and Lookout. Core Growth is event-volume based; Lookout Growth is activated-record based and charges usage beyond included records. Do not merge the two product meters into one price ladder."
+          "pricingNotes": "RudderStack Core and Lookout are separate products with different usage meters. Current page lists Core Free 250K events/month, Growth $265/month (or $225 annual equivalent) for 1M events, Enterprise custom; Lookout Free and Growth use activated-record counts, with Growth starting at $1,000/month billed annually. The current page capture and prior docs differ on Lookout Free included activation limits (1 live activation vs 3 activations/year); keep Lookout limits requires_confirmation pending reconciliation. Current official Lookout pricing page rechecked 2026-12-26: Free includes 1 live activation and 5,000 activated records/year; Growth starts at USD 1,000/month billed annually and includes 125,000 activated records/year. Older captured evidence values (3 activations, 5,000 records per sync, 40,000 records/year) are superseded for current public pricing by the current pricing page. Core and Lookout are distinct products and usage meters. Overall profile remains in_progress pending independent review."
         },
         "evidence": [
           {
@@ -359,6 +492,48 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official pricing page; Core and Lookout are distinct product lines with separate usage meters."
+          },
+          {
+            "id": "source-capture-228-2026-12-26",
+            "url": "https://www.rudderstack.com/docs/dashboard-guides/billings-plans/",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-25",
+            "supports": [
+              "RudderStack documentation lists Free, Growth and Enterprise plans.",
+              "Free and Growth plans are self-serve; plan and billing details can be managed in the dashboard."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Supplementary source capture only; profile pricing fields and reviewState unchanged pending independent claim-level review. Official billing documentation; numerical limits/prices require separate plan-comparison review."
+          },
+          {
+            "id": "rudderstack-pricing-current-2026-12-26",
+            "url": "https://www.rudderstack.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Core Free USD 0 forever, 250,000 events/month; Core Growth USD 265/month or USD 225/month billed annually for 1M events; Enterprise custom.",
+              "Lookout Free is USD 0; current pricing page states 1 live activation and 5,000 activated records/year; Lookout Growth starts at USD 1,000/month billed annually with 125,000 activated records/year; Enterprise custom.",
+              "RudderStack docs previously stated 3 activations/year with 5,000 records/sync; conflicting Lookout Free allowance remains unresolved.",
+              "Core Growth has a 30-day free trial; Core and Lookout are separate products."
+            ],
+            "reviewer": null,
+            "notes": null
+          },
+          {
+            "id": "rudderstack-lookout-pricing-current-2026-12-26",
+            "url": "https://www.rudderstack.com/pricing/?product=lookout",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Lookout Free includes 1 live activation and 5,000 activated records per year.",
+              "Lookout Growth starts at USD 1,000/month billed annually and includes 125,000 activated records per year.",
+              "Lookout pricing is based on activated records; Core is separately priced by events."
+            ],
+            "reviewer": null,
+            "notes": "Current official pricing page; supersedes stale Lookout allowances in prior source capture. Checked 2026-12-26."
           }
         ],
         "review": {
@@ -366,149 +541,6 @@
           "reviewer": null,
           "method": "official_source_review",
           "notes": "Verify current currency/tax treatment and trial terms; preserve event volume and activated-record units separately."
-        }
-      }
-    },
-    {
-      "catalogId": 229,
-      "name": "Hightouch",
-      "profile": {
-        "schemaVersion": "1.0",
-        "reviewState": "in_progress",
-        "identity": {
-          "vendorName": "Hightouch",
-          "productName": "Hightouch",
-          "productUrl": "https://hightouch.com/",
-          "officialHomepageUrl": "https://hightouch.com/",
-          "lifecycleStatus": "active",
-          "formerlyKnownAs": []
-        },
-        "overview": {
-          "shortDescription": "Warehouse-native customer data platform and activation tool with Reverse ETL, composable CDP and AI marketing products.",
-          "primaryJobToBeDone": "Activate warehouse data across business tools and orchestrate customer journeys and AI decisions.",
-          "useCases": [
-            "Reverse ETL",
-            "Customer data activation",
-            "Audience building",
-            "Real-time personalization",
-            "AI marketing workflows"
-          ],
-          "customerSegments": [
-            "startup",
-            "small_business",
-            "mid_market",
-            "enterprise"
-          ],
-          "industries": [
-            "Technology",
-            "Marketing",
-            "E-commerce",
-            "Data engineering"
-          ]
-        },
-        "capabilities": {
-          "features": [],
-          "integrations": [],
-          "platforms": [
-            "web",
-            "api"
-          ],
-          "deploymentModels": [
-            "cloud_saas"
-          ],
-          "apiAvailability": "unknown"
-        },
-        "pricing": {
-          "pricingModel": "mixed",
-          "freePlan": "limited",
-          "freeTrial": "unknown",
-          "currency": null,
-          "region": null,
-          "startingPrice": null,
-          "billingInterval": "usage_based",
-          "billingUnit": "Basic Reverse ETL free tier includes up to 2 active syncs and unlimited destinations/seats. Paid Composable CDP and Agentic Marketing Platform pricing is usage-based and quote/demo-led.",
-          "pricingPageUrl": "https://hightouch.com/pricing",
-          "checkedAt": "2026-12-13",
-          "status": "requires_confirmation",
-          "plans": [
-            {
-              "name": "Basic Reverse ETL",
-              "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "monthly",
-              "billingUnit": "Free tier; up to 2 active syncs, unlimited destination count and unlimited user seats.",
-              "evidenceRefs": [
-                "hightouch-pricing"
-              ],
-              "priceNotes": "Official page labels this as a free tier but does not state a currency-denominated $0 price; keep numeric price null."
-            },
-            {
-              "name": "Composable CDP",
-              "status": "custom_quote",
-              "price": null,
-              "currency": null,
-              "billingInterval": "usage_based",
-              "billingUnit": "Composable, usage-based pricing; select Reverse ETL, Events, Customer Studio, Real-time Personalization, Identity Resolution and other modules as needed.",
-              "evidenceRefs": [
-                "hightouch-pricing"
-              ]
-            },
-            {
-              "name": "Agentic Marketing Platform",
-              "status": "custom_quote",
-              "price": null,
-              "currency": null,
-              "billingInterval": "usage_based",
-              "billingUnit": "Flexible usage-based pricing with a preset monthly amount of personalized actions; demo required.",
-              "evidenceRefs": [
-                "hightouch-pricing"
-              ]
-            }
-          ],
-          "freePlanEvidenceRefs": [
-            "hightouch-pricing"
-          ],
-          "limits": [
-            {
-              "metric": "Active syncs",
-              "planName": "Basic Reverse ETL",
-              "value": 2,
-              "unit": "active syncs",
-              "period": "plan",
-              "appliesTo": "free_plan",
-              "status": "available",
-              "evidenceRefs": [
-                "hightouch-pricing"
-              ]
-            }
-          ],
-          "pricingNotes": "Official page describes Basic Reverse ETL as free and usage-based pricing for paid products. It explicitly states no MTU limits and no caps on sources, destinations or user seats for Composable CDP plans; charges depend on actual usage. Do not infer a numeric starting price or seat price."
-        },
-        "evidence": [
-          {
-            "id": "hightouch-pricing",
-            "url": "https://hightouch.com/pricing",
-            "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-13",
-            "supports": [
-              "Basic Reverse ETL free tier includes up to 2 active syncs",
-              "Free tier has unlimited destination count and unlimited user seats",
-              "Composable CDP is usage-based and modular",
-              "Agentic Marketing Platform uses flexible usage-based pricing and preset monthly personalized actions",
-              "Paid plans require a demo/quote",
-              "Pricing does not use MTU limits and has no caps on sources, destinations or seats"
-            ],
-            "evidenceLevel": "primary",
-            "reviewer": null,
-            "notes": "Official Hightouch pricing page; paid plan amounts and usage unit prices are not publicly disclosed."
-          }
-        ],
-        "review": {
-          "reviewedAt": "2026-12-13",
-          "reviewer": null,
-          "method": "official_source_review",
-          "notes": "Quote needed for monthly active syncs, events, AI actions, product module fees, overages and committed usage tiers."
         }
       }
     },
@@ -563,14 +595,14 @@
         "pricing": {
           "pricingModel": "custom_quote",
           "freePlan": "unknown",
-          "freeTrial": "unknown",
+          "freeTrial": "yes",
           "currency": null,
           "region": null,
           "startingPrice": null,
           "billingInterval": "custom",
           "billingUnit": "Enterprise solution packages are scoped and priced through Workday sales; no public numeric list price disclosed.",
           "pricingPageUrl": "https://www.workday.com/en-us/company/contact-us.html",
-          "checkedAt": "2026-12-13",
+          "checkedAt": "2026-12-26",
           "status": "custom_quote",
           "plans": [
             {
@@ -585,7 +617,19 @@
               ]
             }
           ],
-          "pricingNotes": "Official Workday pages direct prospective customers to Contact Sales or Request a Demo. Workday describes solution packages for midsize businesses with fewer than 3,500 employees, but no public pricing table or numeric price is shown. Do not infer per-employee or per-seat rates."
+          "pricingNotes": "Official Workday pages direct prospective customers to Contact Sales or Request a Demo. Workday describes solution packages for midsize businesses with fewer than 3,500 employees, but no public pricing table or numeric price is shown. Do not infer per-employee or per-seat rates. Official Workday Adaptive Planning page labels paid pricing as 'Pricing varies'; no public numeric subscription price is displayed. The page offers a 30-day free trial with guided walkthrough.",
+          "freeTrialEvidenceRefs": [
+            "source-capture-230-2026-12-26"
+          ],
+          "trialDetails": {
+            "durationDays": 30,
+            "creditCardRequired": "unknown",
+            "trialType": "unknown",
+            "notes": "Official Workday Adaptive Planning pricing page states a free 30-day trial. Card requirement and exact trial feature scope are not stated in the captured page.",
+            "evidenceRefs": [
+              "source-capture-230-2026-12-26"
+            ]
+          }
         },
         "evidence": [
           {
@@ -601,6 +645,33 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Workday homepage; pricing is sales-scoped and not published."
+          },
+          {
+            "id": "source-capture-230-2026-12-26",
+            "url": "https://www.workday.com/en-us/products/adaptive-planning/pricing.html",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-25",
+            "supports": [
+              "Workday Adaptive Planning official pricing page advertises a 30-day free trial.",
+              "The page describes 30-day access to Workday Adaptive Planning with no obligation."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Supplementary source capture only; profile pricing fields and reviewState unchanged pending independent claim-level review. Trial evidence for Workday Adaptive Planning; not evidence of numeric subscription price."
+          },
+          {
+            "id": "workday-adaptive-pricing-current-2026-12-26",
+            "url": "https://www.workday.com/en-us/products/adaptive-planning/pricing.html",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Workday Adaptive Planning offers a 30-day free trial with no obligation and guided access to core planning/reporting capabilities.",
+              "Adaptive Planning subscription prices vary and require a custom quote; Close & Consolidation is a separate package with quote-based pricing.",
+              "Do not generalize the Adaptive Planning trial to all Workday HCM/Finance products."
+            ],
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {

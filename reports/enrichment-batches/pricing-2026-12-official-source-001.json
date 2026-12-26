@@ -31,12 +31,12 @@
           "freeTrial": "unknown",
           "currency": "USD",
           "region": "United States",
-          "startingPrice": 20,
-          "billingInterval": "monthly",
-          "billingUnit": "per individual subscription; monthly billing",
+          "startingPrice": 17,
+          "billingInterval": "annually",
+          "billingUnit": "Pro $17/month equivalent with $200 billed upfront annually; $20 monthly. Team Standard $20/seat/month annual or $25 monthly; Premium $100 annual or $125 monthly. Enterprise seat price $20/seat/month annual plus API usage, 20-seat minimum.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://claude.com/pricing",
-          "checkedAt": "2026-12-12",
+          "checkedAt": "2026-12-21",
           "status": "current",
           "plans": [
             {
@@ -45,24 +45,24 @@
               "price": 0,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "free tier; usage limits apply",
+              "billingUnit": "Free tier; usage limits apply",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "claude-price"
+                "claude-price-2026"
               ]
             },
             {
               "name": "Pro",
               "status": "available",
-              "price": 20,
+              "price": 17,
               "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "per individual subscription; annual option is USD 200 billed upfront (equivalent to USD 17/month)",
+              "billingInterval": "annually",
+              "billingUnit": "$200 billed annually ($17/month equivalent); $20 monthly; tax excluded.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "claude-price"
+                "claude-price-2026"
               ]
             },
             {
@@ -71,11 +71,50 @@
               "price": 100,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "per individual subscription",
+              "billingUnit": "$100/month; 5x Pro usage every 5 hours and weekly; includes $100/month API credits; usage limits apply.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "claude-price"
+                "claude-price-2026"
+              ]
+            },
+            {
+              "name": "Team Standard",
+              "status": "available",
+              "price": 20,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "$20/seat/month billed annually; $25/seat/month billed monthly; 2–150 seats",
+              "minimumQuantity": 2,
+              "region": "United States",
+              "evidenceRefs": [
+                "claude-price-2026"
+              ]
+            },
+            {
+              "name": "Team Premium",
+              "status": "available",
+              "price": 100,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "$100/seat/month billed annually; $125 monthly; 5x Standard seat usage; 2–150 seats",
+              "minimumQuantity": 2,
+              "region": "United States",
+              "evidenceRefs": [
+                "claude-price-2026"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "Seat price $20/seat/month billed annually plus API usage; 20-seat minimum; quote and usage costs vary",
+              "minimumQuantity": 20,
+              "region": "United States",
+              "evidenceRefs": [
+                "claude-price-2026"
               ]
             },
             {
@@ -84,11 +123,11 @@
               "price": 200,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "per individual subscription",
+              "billingUnit": "$200/month; 10x Pro weekly usage; no 5-hour limit for verified accounts; includes $200/month API credits",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "claude-price"
+                "claude-price-2026-12-21"
               ]
             }
           ],
@@ -125,14 +164,46 @@
               "Free plan and paid plans have usage limits"
             ],
             "evidenceLevel": "primary"
+          },
+          {
+            "id": "claude-price-2026",
+            "url": "https://claude.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Free plan available",
+              "Pro $20 monthly or $200 billed annually ($17/month equivalent)",
+              "Team Standard $20/seat/month annual or $25 monthly",
+              "Team Premium $100/seat/month annual or $125 monthly",
+              "Team supports 2 to 150 seats",
+              "Enterprise $20/seat/month billed annually plus API usage, 20-seat minimum",
+              "Prices exclude tax and usage limits apply"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current official pricing page extraction. Max individual tier was listed but exact amount not captured in the page extract; existing $100 value retained but explicitly marked for checkout verification rather than treated as freshly verified. Ultra tier omitted pending visible price capture."
+          },
+          {
+            "id": "claude-price-2026-12-21",
+            "url": "https://claude.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-21",
+            "supports": [
+              "Individual plans Free, Pro, Max and Ultra; Pro $17/month equivalent on annual billing ($200 upfront) or $20 monthly; Max $100/month; Ultra $200/month.",
+              "Team Standard $20/seat/month annual or $25 monthly; Premium $100 annual or $125 monthly; teams 2–150 seats.",
+              "Max includes 5x Pro usage and $100/month API credits; Ultra includes 10x Pro weekly usage and $200/month API credits."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current official pricing page. Prices exclude applicable taxes; usage allowances are subject to rolling session/weekly limits and model/feature use. Enterprise pricing not listed on this page."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-12",
+          "reviewedAt": "2026-12-21",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Initial pricing evidence capture from official vendor pricing page; requires independent review and schema validation before publication."
+          "notes": "Independent QA update: official current pricing page explicitly lists Ultra $200/month, which was missing from the earlier captured individual tiers. Team Standard/Premium are separately scoped. Enterprise pricing not established by this public page; do not infer from Team pricing."
         }
       }
     },
@@ -158,10 +229,10 @@
           "region": "United States",
           "startingPrice": 8,
           "billingInterval": "annually",
-          "billingUnit": "per member per month, billed yearly",
+          "billingUnit": "Starter $8/member/month billed yearly; Business $20/member/month billed yearly; annual billing saves 20%. Business plan 14-day trial.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://miro.com/pricing/",
-          "checkedAt": "2026-12-12",
+          "checkedAt": "2026-12-21",
           "status": "current",
           "plans": [
             {
@@ -170,11 +241,11 @@
               "price": 0,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "free tier; 3 editable boards",
+              "billingUnit": "3 editable boards; unlimited boards can be created, but only the 3 most recent remain editable.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "miro-price"
+                "miro-price-2026"
               ]
             },
             {
@@ -183,11 +254,11 @@
               "price": 8,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "per member per month, billed yearly",
+              "billingUnit": "$8/member/month billed yearly; 25 AI credits/member/month; 500 MCP calls/day",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "miro-price"
+                "miro-price-2026"
               ]
             },
             {
@@ -196,11 +267,24 @@
               "price": 20,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "per member per month, billed yearly",
+              "billingUnit": "$20/member/month billed yearly; 50 AI credits/member/month; 2,000 MCP calls/day; 14-day Business trial",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "miro-price"
+                "miro-price-2026"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing from 30 members; starts at 2,500 AI credits/month pooled organization-wide; 10,000 MCP calls/day",
+              "minimumQuantity": 30,
+              "region": "United States",
+              "evidenceRefs": [
+                "miro-price-2026"
               ]
             }
           ],
@@ -214,9 +298,9 @@
             "durationDays": 14,
             "creditCardRequired": "unknown",
             "trialType": "full_featured",
-            "notes": "Business plan free trial; card requirement not stated in the retrieved pricing page text.",
+            "notes": "14-day Business plan trial; current page extraction does not state card requirement.",
             "evidenceRefs": [
-              "miro-price"
+              "miro-price-2026"
             ]
           },
           "limits": [
@@ -273,14 +357,47 @@
               "Starter includes 25 AI credits per member per month and Business 50"
             ],
             "evidenceLevel": "primary"
+          },
+          {
+            "id": "miro-price-2026",
+            "url": "https://miro.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Free $0, 3 editable boards and 10 AI credits/month",
+              "Starter $8/member/month billed yearly; 25 AI credits/member/month",
+              "Business $20/member/month billed yearly; 50 AI credits/member/month",
+              "Enterprise custom from 30 members; 2,500 AI credits/month starting allowance",
+              "Annual billing saves 20%",
+              "Business 14-day free trial",
+              "MCP calls/day: Free 100, Starter 500, Business 2,000, Enterprise 10,000"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Miro pricing page. Starter and Business prices are annual-billing monthly equivalents; monthly billing prices are not captured. Business trial is not proof of a generic subscription trial for Starter."
+          },
+          {
+            "id": "miro-price-2026-12-21",
+            "url": "https://miro.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-21",
+            "supports": [
+              "Free $0 with 3 editable boards; only the 3 most recent boards remain editable.",
+              "Starter $8/member/month billed yearly; includes 25 AI credits/member/month and 500 MCP calls/day.",
+              "Business $20/member/month billed yearly; includes 50 AI credits/member/month and 2,000 MCP calls/day.",
+              "Enterprise custom pricing from 30 members; starts from 2,500 pooled AI credits/month and 10,000 MCP calls/day."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current official pricing page. Removed unsupported free-plan AI credit count from the prior record; current page does not specify a Free monthly credit quota. Business trial duration/card requirement not visible in captured current page; keep those terms pending confirmation."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-12",
+          "reviewedAt": "2026-12-21",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Initial pricing evidence capture from official vendor pricing page; requires independent review and schema validation before publication."
+          "notes": "Independent QA update: confirmed current Starter, Business and Enterprise pricing/limits from live official pricing page. Removed the unsupported Free AI credit quota; official page lists Explore AI but no specific Free monthly credit count. Business trial card requirement remains unconfirmed."
         }
       }
     },
@@ -387,11 +504,11 @@
           "region": "United States",
           "startingPrice": 8,
           "billingInterval": "monthly",
-          "billingUnit": "per subscription per month",
+          "billingUnit": "The X Subscription bundles Grok, Cursor and X benefits. Prices exclude applicable taxes; usage is shared across eligible Grok/Cursor features.",
           "minimumSeats": 1,
-          "pricingPageUrl": "https://grok.com/pricing",
-          "checkedAt": "2026-12-12",
-          "status": "current",
+          "pricingPageUrl": "https://x.ai/pricing",
+          "checkedAt": "2026-12-20",
+          "status": "requires_confirmation",
           "plans": [
             {
               "name": "Free",
@@ -399,11 +516,11 @@
               "price": 0,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "limited usage",
+              "billingUnit": "Limited usage; standard X access.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "grok-price"
+                "xai-subscription-pricing-2026"
               ]
             },
             {
@@ -412,11 +529,24 @@
               "price": 8,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "per subscription",
+              "billingUnit": "Individual subscription; base shared usage pool; Grok Bot not included.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "grok-price"
+                "xai-subscription-pricing-2026"
+              ]
+            },
+            {
+              "name": "Plus (annual)",
+              "status": "available",
+              "price": 80,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "Individual subscription; annual total, equivalent to USD 6.67/month.",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "xai-subscription-pricing-2026"
               ]
             },
             {
@@ -425,11 +555,24 @@
               "price": 30,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "per subscription",
+              "billingUnit": "Individual subscription; 4x Plus usage; Grok Bot included.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "grok-price"
+                "xai-subscription-pricing-2026"
+              ]
+            },
+            {
+              "name": "Premium (annual)",
+              "status": "available",
+              "price": 300,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "Individual subscription; annual total, equivalent to USD 25/month.",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "xai-subscription-pricing-2026"
               ]
             },
             {
@@ -438,11 +581,24 @@
               "price": 100,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "per subscription",
+              "billingUnit": "Individual subscription; 15x Plus usage; priority access.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "grok-price"
+                "xai-subscription-pricing-2026"
+              ]
+            },
+            {
+              "name": "Super (annual)",
+              "status": "available",
+              "price": 1000,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "Individual subscription; annual total, equivalent to USD 83.33/month.",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "xai-subscription-pricing-2026"
               ]
             },
             {
@@ -451,16 +607,81 @@
               "price": 200,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "per subscription",
+              "billingUnit": "Individual subscription; 50x Plus usage; highest usage tier.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "grok-price"
+                "xai-subscription-pricing-2026"
+              ]
+            },
+            {
+              "name": "Ultra (annual)",
+              "status": "available",
+              "price": 2000,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "Individual subscription; annual total, equivalent to USD 166.67/month.",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "xai-subscription-pricing-2026"
+              ]
+            },
+            {
+              "name": "Teams Premium",
+              "status": "available",
+              "price": 30,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Per seat; team administration and consolidated billing.",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "xai-subscription-pricing-2026"
+              ]
+            },
+            {
+              "name": "Teams Super",
+              "status": "available",
+              "price": 100,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Per seat; team administration and consolidated billing.",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "xai-subscription-pricing-2026"
+              ]
+            },
+            {
+              "name": "Teams Ultra",
+              "status": "available",
+              "price": 200,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Per seat; team administration and consolidated billing.",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "xai-subscription-pricing-2026"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "Custom rate limits, dedicated infrastructure, SSO/SCIM, compliance, data residency and volume pricing.",
+              "minimumQuantity": 1,
+              "region": "Global",
+              "evidenceRefs": [
+                "xai-subscription-pricing-2026"
               ]
             }
           ],
           "freePlanEvidenceRefs": [
-            "grok-price"
+            "xai-subscription-pricing-2026"
           ],
           "limits": [
             {
@@ -472,34 +693,74 @@
               "appliesTo": "free_plan",
               "status": "available",
               "evidenceRefs": [
-                "grok-price"
+                "xai-subscription-pricing-2026"
+              ]
+            },
+            {
+              "metric": "usage_multiplier",
+              "planName": "Premium",
+              "value": 4,
+              "unit": "times Plus shared pool",
+              "period": "weekly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "xai-subscription-pricing-2026"
+              ]
+            },
+            {
+              "metric": "usage_multiplier",
+              "planName": "Super",
+              "value": 15,
+              "unit": "times Plus shared pool",
+              "period": "weekly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "xai-subscription-pricing-2026"
+              ]
+            },
+            {
+              "metric": "usage_multiplier",
+              "planName": "Ultra",
+              "value": 50,
+              "unit": "times Plus shared pool",
+              "period": "weekly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "xai-subscription-pricing-2026"
               ]
             }
           ],
-          "pricingNotes": "Prices exclude tax. Enterprise is custom; annual prices are available for Plus, Premium, Super and Ultra and should be captured in a later pricing-options pass."
+          "pricingNotes": "Official xAI/X Subscription documentation supersedes the older standalone SuperGrok lineup for new self-serve customers. Individual prices: Plus USD 8/month or USD 80/year; Premium USD 30/month or USD 300/year; Super USD 100/month or USD 1,000/year; Ultra USD 200/month or USD 2,000/year. Shared usage pool covers Grok Bot and Grok models across Grok/Cursor; Premium includes Grok Bot, Plus does not. Team seats: Premium USD 30, Super USD 100, Ultra USD 200 per seat/month. Enterprise custom. Existing standalone SuperGrok/Cursor/X Premium subscriptions continue unless switched. Prices exclude tax."
         },
         "evidence": [
           {
-            "id": "grok-price",
-            "url": "https://grok.com/pricing",
-            "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-12",
+            "id": "xai-subscription-pricing-2026",
+            "url": "https://docs.x.ai/x-subscription/pricing",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-20",
             "supports": [
-              "Free USD 0 with limited usage",
-              "Plus USD 8 per month",
-              "Premium USD 30 per month",
-              "Super USD 100 per month",
-              "Ultra USD 200 per month"
+              "New self-serve X Subscription tiers: Free, Plus, Premium, Super and Ultra",
+              "Plus USD 8/month or USD 80/year; Premium USD 30/month or USD 300/year; Super USD 100/month or USD 1,000/year; Ultra USD 200/month or USD 2,000/year",
+              "Premium usage is 4x Plus; Super 15x; Ultra 50x",
+              "Grok Bot included on Premium, Super and Ultra, not Plus",
+              "Team seats: Premium USD 30, Super USD 100, Ultra USD 200 per seat/month",
+              "Enterprise offers custom rate limits, dedicated infrastructure, SSO/SCIM, data residency and volume pricing",
+              "Prices exclude applicable sales tax"
             ],
-            "evidenceLevel": "primary"
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official xAI subscription pricing documentation last updated 2026-10-11; pricing page links to this documentation. Existing SuperGrok/Cursor/X Premium subscriptions continue; do not map legacy tiers as new-customer plans."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-12",
+          "reviewedAt": "2026-12-20",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Initial pricing evidence capture from official vendor pricing page; requires independent review and schema validation before publication."
+          "notes": "Official xAI subscription docs checked; new X Subscription tiers, annual totals, usage multipliers, team seat prices and Enterprise custom terms captured. Legacy SuperGrok plans are distinguished from new-customer tiers. Independent review and schema validation remain required; profile remains in_progress."
         }
       }
     },

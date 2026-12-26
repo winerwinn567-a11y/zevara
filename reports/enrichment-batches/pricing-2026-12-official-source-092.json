@@ -661,70 +661,111 @@
           "pricingModel": "usage_based",
           "freePlan": "no",
           "freeTrial": "yes",
-          "currency": "EUR",
+          "currency": "USD",
           "region": "Official vendor pricing page; currency and billing period are recorded as displayed.",
-          "startingPrice": 69,
-          "billingInterval": "annually",
+          "startingPrice": 29,
+          "billingInterval": "monthly",
           "billingUnit": "Base fee plus per-data-source usage rates.",
           "plans": [
             {
-              "name": "Base (first 10 data sources)",
+              "name": "Connect",
+              "status": "available",
+              "price": 29,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "10 data sources included; unlimited clients and users; $2 per additional active source/month",
+              "evidenceRefs": [
+                "515-price"
+              ]
+            },
+            {
+              "name": "Pro",
               "status": "available",
               "price": 69,
-              "currency": "EUR",
-              "billingInterval": "annually",
-              "billingUnit": "€69 per month billed annually; first 10 data sources included. Monthly toggle offers a higher rate.",
-              "evidenceRefs": [
-                "515-price"
-              ]
-            },
-            {
-              "name": "Additional sources 11–100",
-              "status": "available",
-              "price": 4.5,
-              "currency": "EUR",
+              "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "€4.50 per additional active data source/month.",
-              "evidenceRefs": [
-                "515-price"
-              ]
-            },
-            {
-              "name": "Additional sources 101–500",
-              "status": "available",
-              "price": 3,
-              "currency": "EUR",
-              "billingInterval": "monthly",
-              "billingUnit": "€3.00 per additional active data source/month.",
-              "evidenceRefs": [
-                "515-price"
-              ]
-            },
-            {
-              "name": "Additional sources 501+",
-              "status": "available",
-              "price": 2,
-              "currency": "EUR",
-              "billingInterval": "monthly",
-              "billingUnit": "€2.00 per additional active data source/month.",
+              "billingUnit": "10 data sources included; unlimited clients and users; AI report builder and summaries; source fees tiered",
               "evidenceRefs": [
                 "515-price"
               ]
             }
           ],
           "pricingPageUrl": "https://www.swydo.com/pricing/",
-          "checkedAt": "2026-12-15",
-          "status": "current"
+          "checkedAt": "2026-12-26",
+          "status": "current",
+          "limits": [
+            {
+              "metric": "additional_data_source_fee",
+              "planName": "Connect",
+              "value": 2,
+              "unit": "USD/source/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "515-price"
+              ]
+            },
+            {
+              "metric": "additional_data_source_fee_11_100",
+              "planName": "Pro",
+              "value": 4.5,
+              "unit": "USD/source/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "515-price"
+              ]
+            },
+            {
+              "metric": "additional_data_source_fee_101_500",
+              "planName": "Pro",
+              "value": 3,
+              "unit": "USD/source/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "515-price"
+              ]
+            },
+            {
+              "metric": "additional_data_source_fee_501_plus",
+              "planName": "Pro",
+              "value": 2,
+              "unit": "USD/source/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "515-price"
+              ]
+            }
+          ],
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "no",
+            "trialType": "full_featured",
+            "notes": "14-day free trial; no credit card required.",
+            "evidenceRefs": [
+              "515-price"
+            ]
+          },
+          "pricingNotes": "Current Swydo pricing page rechecked 2026-12-26: Connect $29/month, Pro $69/month; 10 data sources included on each, unlimited clients/users; annual billing saves 10%. Connect additional sources $2 each; Pro source tiers $4.50 (11–100), $3 (101–500), $2 (501+). EUR for EU countries, USD elsewhere; VAT excluded. 14-day no-card trial."
         },
         "evidence": [
           {
             "id": "515-price",
             "url": "https://www.swydo.com/pricing/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
+            "checkedAt": "2026-12-26",
             "supports": [
-              "One plan with all features; €69/month billed annually for first 10 data sources.",
-              "Additional source rates: €4.50 (11–100), €3 (101–500), €2 (501+); 14-day trial, no card."
+              "Connect starts USD 29/month; includes 10 data sources, unlimited clients/users; each additional active data source costs USD 2/month.",
+              "Pro starts USD 69/month; includes 10 data sources and unlimited clients/users; additional source fee is $4.50 for sources 11–100, $3 for 101–500 and $2 for 501+.",
+              "Annual billing saves 10% on both plans; EUR is used in EU countries and USD elsewhere; VAT excluded.",
+              "14-day free trial, no credit card required; cancel any time. No permanent free plan.",
+              "Connect includes client/report data for external AI tools; Pro adds AI report builder, AI summaries, goals, alerts, KPI boards and Slack integration."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,

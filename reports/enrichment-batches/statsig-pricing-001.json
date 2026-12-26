@@ -1,0 +1,114 @@
+{
+  "batchId": "statsig-pricing-001",
+  "createdAt": "2026-12-20",
+  "scope": "D1.6 official pricing evidence for catalog ID 116, Statsig. Internal artifact; does not overwrite public catalog data.",
+  "targetMarket": "USD official vendor pricing pages.",
+  "rules": [
+    "Official vendor sources only.",
+    "Distinguish monthly equivalent from monthly billing and annual prepaid totals.",
+    "Distinguish SaaS license, hosting, usage, seats, projects, MAU, capacity and transaction fees.",
+    "Do not infer unpublished prices, trial duration or card requirements.",
+    "Profile remains in_progress pending independent review and schema validation."
+  ],
+  "records": [
+    {
+      "catalogId": 116,
+      "name": "Statsig",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Statsig",
+          "productName": "Statsig",
+          "productUrl": "https://www.statsig.com/pricing",
+          "officialHomepageUrl": "https://www.statsig.com",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "yes",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "USD official vendor pricing display; regional currency/taxes may vary",
+          "startingPrice": 0,
+          "billingInterval": "unknown",
+          "billingUnit": "See plan-level billingUnit; may be per user, project, tenant, MAU, capacity, usage or transaction.",
+          "minimumSeats": null,
+          "pricingPageUrl": "https://www.statsig.com/pricing",
+          "checkedAt": "2026-12-20",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Developer",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "free; 2m events and 50k session replays/month",
+              "minimumQuantity": null,
+              "region": "USD vendor display",
+              "evidenceRefs": [
+                "statsig-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": 150,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "per project; 5m events included, then $0.05/1k events",
+              "minimumQuantity": null,
+              "region": "USD vendor display",
+              "evidenceRefs": [
+                "statsig-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "event or experiment-based contract",
+              "minimumQuantity": null,
+              "region": "USD vendor display",
+              "evidenceRefs": [
+                "statsig-pricing-001-official"
+              ]
+            }
+          ],
+          "pricingNotes": "Developer free/no card: 2m events/month, unlimited flag/config checks, 50k session replays/month, unlimited seats, 1-year analytics retention. Pro $150/month per project includes 5m events; overage $0.05/1k events; 100k session replays/month. Enterprise custom. Pro base charged at start of billing period; overages billed following period."
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "evidence": [
+          {
+            "id": "statsig-pricing-001-official",
+            "url": "https://www.statsig.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Developer free/no card: 2m events/month, unlimited flag/config checks, 50k session replays/month, unlimited seats, 1-year analytics retention. Pro $150/month per project includes 5m events; overage $0.05/1k events; 100k session replays/month. Enterprise custom. Pro base charged at start of billing period; overages billed following period."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official vendor source; billing unit and unknown terms called out."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-20",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "Bulk pass; independent review and schema validation remain required. Unknown details not inferred."
+        }
+      }
+    }
+  ]
+}

@@ -93,16 +93,16 @@
         "pricing": {
           "pricingModel": "freemium",
           "freePlan": "yes",
-          "freeTrial": "unknown",
+          "freeTrial": "yes",
           "currency": "USD",
           "region": "United States",
           "startingPrice": 20,
           "billingInterval": "annually",
-          "billingUnit": "Team $20/user/month billed annually; Business $45/user/month billed annually; billed seats are editors, not read-only collaborators.",
+          "billingUnit": "Team $20/billable collaborator/month annually ($24 monthly); Business $45 annually ($54 monthly); all Airtable plans billed in USD globally. First workspace receives 14-day Team trial; later free workspaces do not.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://airtable.com/pricing",
-          "checkedAt": "2026-12-05",
-          "status": "current",
+          "checkedAt": "2026-12-20",
+          "status": "requires_confirmation",
           "plans": [
             {
               "name": "Free",
@@ -110,11 +110,12 @@
               "price": 0,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Free plan; all users free; record/attachment and automation limits apply",
+              "billingUnit": "1,000 records/base; 1 GB attachments/base; 1,000 API calls/workspace/month; 100 automation runs/workspace/month; first workspace gets 14-day Team trial",
               "minimumQuantity": 1,
-              "region": "United States",
+              "region": "Global (USD billing)",
               "evidenceRefs": [
-                "airtable-price"
+                "airtable-pricing-2026",
+                "airtable-trial-2026"
               ]
             },
             {
@@ -123,11 +124,11 @@
               "price": 20,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "$20/user/month billed annually",
+              "billingUnit": "$20/billable collaborator/month annual; $24 monthly; 50,000 records/base; 100,000 API calls/workspace/month; 20 GB attachments/base",
               "minimumQuantity": 1,
-              "region": "United States",
+              "region": "Global (USD billing)",
               "evidenceRefs": [
-                "airtable-price"
+                "airtable-pricing-2026"
               ]
             },
             {
@@ -136,11 +137,11 @@
               "price": 45,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "$45/user/month billed annually",
+              "billingUnit": "$45/billable collaborator/month annual; $54 monthly; private email domain required",
               "minimumQuantity": 1,
-              "region": "United States",
+              "region": "Global (USD billing)",
               "evidenceRefs": [
-                "airtable-price"
+                "airtable-pricing-2026"
               ]
             },
             {
@@ -149,11 +150,11 @@
               "price": null,
               "currency": "USD",
               "billingInterval": "custom",
-              "billingUnit": "Custom pricing by organization scale",
+              "billingUnit": "Custom pricing; sales-led; organization-level configuration",
               "minimumQuantity": 1,
-              "region": "United States",
+              "region": "Global (USD billing)",
               "evidenceRefs": [
-                "airtable-price"
+                "airtable-pricing-2026"
               ]
             }
           ]
@@ -201,6 +202,49 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Airtable prices per seat; record editor permissions and billing cycle for comparable total cost."
+          },
+          {
+            "id": "airtable-pricing-2026",
+            "url": "https://support.airtable.com/articles/2277136852-airtable-plans-overview",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Team $24 monthly or $20 annually per billable collaborator",
+              "Business $54 monthly or $45 annually per billable collaborator",
+              "Free 1,000 records/base, 1,000 API calls/workspace/month, 1 GB attachments/base, 100 automation runs/workspace/month",
+              "Team 50,000 records/base, 100,000 API calls/workspace/month, 20 GB attachments/base",
+              "Free workspace has 5 editor/creator collaborators and unlimited read-only collaborators"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Airtable support documentation last updated Oct 19 2026."
+          },
+          {
+            "id": "airtable-trial-2026",
+            "url": "https://support.airtable.com/articles/2277136852-airtable-plans-overview",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "New account's first workspace automatically receives 14-day complimentary Team trial",
+              "After trial user can remain on Free or upgrade",
+              "Future Free workspaces under same account do not receive another complimentary trial"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Trial applies to first workspace only, not an ongoing general Free-plan feature."
+          },
+          {
+            "id": "airtable-global-currency-2026",
+            "url": "https://support.airtable.com/articles/6347253266-airtable-billing-overview",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Airtable plans billed in USD regardless of customer location",
+              "Bank/card provider performs conversion and may add fees"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "No GBP/CAD/AUD localized Airtable plan amounts; international customer billing remains USD."
           }
         ],
         "review": {
@@ -557,10 +601,10 @@
           "region": "United States",
           "startingPrice": null,
           "billingInterval": "usage_based",
-          "billingUnit": "No standard monthly subscription required for basic payments; US domestic online cards 2.9% + $0.30 per successful transaction. Additional fees depend on card type, geography and products.",
+          "billingUnit": "US standard domestic online cards: 2.9% + $0.30 per successful transaction; no monthly subscription required for basic payments. Custom pricing available for high-volume or unique businesses.",
           "minimumSeats": 1,
-          "pricingPageUrl": "https://stripe.com/pricing",
-          "checkedAt": "2026-12-12",
+          "pricingPageUrl": "https://stripe.com/payments/pricing",
+          "checkedAt": "2026-12-20",
           "status": "current",
           "plans": [
             {
@@ -569,14 +613,27 @@
               "price": null,
               "currency": "USD",
               "billingInterval": "usage_based",
-              "billingUnit": "per successful transaction",
+              "billingUnit": "2.9% + $0.30 per successful domestic online card transaction in the US",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "stripe-price"
+                "stripe-price-2026"
               ],
-              "priceFormula": "2.9% + $0.30 per successful US domestic online card transaction; international cards add 1.5%, currency conversion adds 1%, and manually entered cards add 0.5%.",
-              "priceNotes": "US pricing page; fees vary by payment method, geography and product."
+              "priceFormula": "2.9% + $0.30 per successful domestic online card transaction",
+              "priceNotes": "Other card types, international cards, currency conversion, in-person and alternative payment methods have separate fees."
+            },
+            {
+              "name": "Custom pricing",
+              "status": "custom_quote",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "Custom package for large payment volumes or unique business models",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "stripe-price-2026"
+              ]
             }
           ],
           "pricingNotes": "US domestic online card processing is usage-based, not a flat subscription. Other card types, in-person payments, international cards, currency conversion and Stripe products have separate rates.",
@@ -626,6 +683,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Rates shown are US standard pricing; fees vary by product, card type, country, currency conversion and negotiated contract."
+          },
+          {
+            "id": "stripe-price-2026",
+            "url": "https://stripe.com/payments/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "US domestic online cards 2.9% + $0.30 per successful transaction",
+              "Custom pricing for large volumes or unique business models",
+              "Managed Payments at 3.5% per successful transaction"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "This record covers Stripe Payments standard US online card processing only; other Stripe products and payment methods have separate rates. No free subscription plan or trial is claimed."
           }
         ],
         "review": {
@@ -733,10 +804,10 @@
           "region": "United States",
           "startingPrice": 59,
           "billingInterval": "annually",
-          "billingUnit": "Pro $59/seat/month billed annually or $69 monthly; 7-day free trial. Business custom pricing.",
+          "billingUnit": "Pro $59/seat/month billed yearly or $69 monthly; 7-day free Pro trial. Business custom pricing with a 12-month starting commitment.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://www.jasper.ai/pricing",
-          "checkedAt": "2026-12-05",
+          "checkedAt": "2026-12-20",
           "status": "current",
           "plans": [
             {
@@ -745,11 +816,11 @@
               "price": 59,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "$59/seat/month billed yearly; $69 monthly; 1 seat included",
+              "billingUnit": "$59/seat/month billed yearly; $69 monthly; includes 1 seat; 7-day trial",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "jasper-price"
+                "jasper-price-2026"
               ]
             },
             {
@@ -758,11 +829,11 @@
               "price": null,
               "currency": "USD",
               "billingInterval": "custom",
-              "billingUnit": "Custom pricing; starts with 12-month commitment according to FAQ",
+              "billingUnit": "Custom pricing; begins with 12-month commitment",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "jasper-price"
+                "jasper-price-2026"
               ]
             }
           ]
@@ -808,6 +879,22 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Prices and annual commitment details stated in official FAQ; annual Pro plan is approximately 20% less than monthly."
+          },
+          {
+            "id": "jasper-price-2026",
+            "url": "https://www.jasper.ai/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Pro $59/seat/month billed yearly or $69 monthly",
+              "Business custom pricing",
+              "7-day Pro free trial",
+              "Business begins with 12-month commitment",
+              "Prices are in USD; checkout applies exchange rate for payment currency"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Jasper pricing FAQ and page. The structured $59 value is annual billing monthly equivalent; monthly plan is $69. Business pricing is quote-based."
           }
         ],
         "review": {

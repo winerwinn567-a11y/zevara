@@ -1,0 +1,174 @@
+{
+  "batchId": "gorgias-pricing-001",
+  "createdAt": "2026-12-20",
+  "scope": "D1.6 pricing evidence for catalog ID 83, Gorgias. Internal artifact only.",
+  "targetMarket": "USD list pricing from official vendor pages.",
+  "rules": [
+    "Official vendor sources prioritized.",
+    "Monthly allowances and billing units distinguished.",
+    "Unknown trial details are not inferred.",
+    "Profile remains in_progress pending independent review and schema validation."
+  ],
+  "records": [
+    {
+      "catalogId": 83,
+      "name": "Gorgias",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Gorgias",
+          "productName": "Gorgias Helpdesk + AI Agent",
+          "productUrl": "https://www.gorgias.com/",
+          "officialHomepageUrl": "https://www.gorgias.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "no",
+          "freeTrial": "yes",
+          "currency": "USD",
+          "region": "USD prices in vendor-authored pricing breakdown; confirm account-region checkout",
+          "startingPrice": 10,
+          "billingInterval": "monthly",
+          "billingUnit": "Helpdesk subscription based on monthly billable ticket allowance, not per agent; AI Agent outcomes and Voice/SMS separately usage-billed.",
+          "minimumSeats": 1,
+          "pricingPageUrl": "https://www.gorgias.com/pricing",
+          "checkedAt": "2026-12-20",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Starter",
+              "status": "available",
+              "price": 10,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "50 tickets/month; 3 agent seats. Official Gorgias pricing breakdown.",
+              "minimumQuantity": 1,
+              "region": "USD",
+              "evidenceRefs": [
+                "gorgias-plan-breakdown-2026"
+              ]
+            },
+            {
+              "name": "Basic",
+              "status": "available",
+              "price": 60,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "300 tickets/month; 3 agent seats. Annual billing discounts may apply; exact current annual price not confirmed on pricing page.",
+              "minimumQuantity": 1,
+              "region": "USD",
+              "evidenceRefs": [
+                "gorgias-plan-breakdown-2026"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": 360,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "2,000 tickets/month; unlimited agents. Annual billing discounts may apply.",
+              "minimumQuantity": 1,
+              "region": "USD",
+              "evidenceRefs": [
+                "gorgias-plan-breakdown-2026"
+              ]
+            },
+            {
+              "name": "Advanced",
+              "status": "available",
+              "price": 900,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "5,000 tickets/month; unlimited agents. Annual billing discounts may apply.",
+              "minimumQuantity": 1,
+              "region": "USD",
+              "evidenceRefs": [
+                "gorgias-plan-breakdown-2026"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "Custom ticket volume and commercial terms.",
+              "minimumQuantity": 1,
+              "region": "Global",
+              "evidenceRefs": [
+                "gorgias-plan-breakdown-2026"
+              ]
+            }
+          ],
+          "pricingNotes": "Gorgias official current pricing landing page describes Helpdesk + AI Agent, 50–5,000 tickets/month, not priced per agent, and outcome-based AI Agent billing. Exact USD plan amounts and included ticket allowances are listed in a vendor-authored May 2026 pricing breakdown, not visible in the dynamic pricing page's extracted text; treat amounts as source-checked but re-confirm at checkout. Vendor Help Center updated Dec 14, 2026 confirms a billable ticket fee plus additional outcome-based automation fee when AI Agent resolves without human handoff. Overage rates vary by subscription tier; example in help article is $60/month for 300 tickets + $0.40 per extra ticket. Voice and SMS are separate add-ons, priced by usage. Vendor-authored pricing breakdown reports 7-day trial, no card required; trial limits include maximum 10 email ticket messages. Do not treat AI Agent as included without usage charges."
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "evidence": [
+          {
+            "id": "gorgias-pricing-page-2026",
+            "url": "https://www.gorgias.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Helpdesk scales from 50 to 5,000 tickets/month",
+              "Not priced per agent",
+              "AI Agent outcome-based billing",
+              "Voice and SMS add-ons priced by call/text volume"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current official pricing page content extraction did not expose plan dollar values."
+          },
+          {
+            "id": "gorgias-plan-breakdown-2026",
+            "url": "https://www.gorgias.com/blog/gorgias-plan",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Starter $10/month, 50 tickets, 3 seats",
+              "Basic $60/month, 300 tickets, 3 seats",
+              "Pro $360/month, 2,000 tickets, unlimited agents",
+              "Advanced $900/month, 5,000 tickets, unlimited agents",
+              "Enterprise custom quote",
+              "7-day free trial; no card required; trial capped at 10 email ticket messages"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Vendor-authored blog updated May 14, 2026; pricing figures should be rechecked against account checkout because dynamic pricing page does not expose prices in parsed page."
+          },
+          {
+            "id": "gorgias-billable-tickets-2026",
+            "url": "https://helpcenter.gorgias.com/en-US/billable-tickets-199385",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Ticket fee applies when at least one helpdesk message is sent",
+              "AI Agent resolved interactions may incur additional outcome-based automation fee",
+              "Overage fees depend on tier",
+              "Voice and SMS add-ons billed separately"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Help Center updated December 14, 2026."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-20",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "New D1.6 pricing evidence; no prior enrichment batch file for catalog ID 83. Independent review and schema validation remain required."
+        }
+      }
+    }
+  ]
+}

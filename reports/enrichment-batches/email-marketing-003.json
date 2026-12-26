@@ -71,7 +71,7 @@
         },
         "pricing": {
           "pricingModel": "freemium",
-          "freePlan": "yes",
+          "freePlan": "unknown",
           "freeTrial": "yes",
           "currency": "USD",
           "region": "United States",
@@ -80,12 +80,12 @@
           "billingUnit": "Lite starts at $12.49/month and Plus at $19.99/month billed annually for the selected subscriber tier; monthly rates vary by subscriber count.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://www.aweber.com/pricing.htm",
-          "checkedAt": "2026-12-13",
+          "checkedAt": "2026-12-26",
           "status": "requires_confirmation",
           "plans": [
             {
               "name": "Free",
-              "status": "available",
+              "status": "unknown",
               "price": 0,
               "currency": "USD",
               "billingInterval": "monthly",
@@ -179,15 +179,45 @@
           "trialDetails": {
             "durationDays": 14,
             "creditCardRequired": "unknown",
-            "trialType": "full_featured",
-            "notes": "Official pricing page offers a 14-day trial for Lite and Plus; card requirement is not explicit in captured evidence.",
+            "trialType": "limited",
+            "notes": "14-day trial offered for Lite and Plus; current public pricing page does not specify card requirement. Current public page omits permanent Free plan while official documentation still references it.",
             "evidenceRefs": [
-              "aweber-pricing-review-20261213"
+              "aweber-pricing-current-2026-12-26"
             ]
           },
           "freeTrialEvidenceRefs": [
-            "aweber-pricing-review-20261213"
-          ]
+            "aweber-pricing-current-2026-12-26"
+          ],
+          "freePlanEvidenceRefs": [
+            "conflict-source-224-2026-12-26"
+          ],
+          "limits": [
+            {
+              "metric": "Subscribers",
+              "planName": "Free",
+              "value": 500,
+              "unit": "subscribers",
+              "period": null,
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "conflict-source-224-2026-12-26"
+              ]
+            },
+            {
+              "metric": "Email sends",
+              "planName": "Free",
+              "value": 3000,
+              "unit": "sends",
+              "period": "month",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "conflict-source-224-2026-12-26"
+              ]
+            }
+          ],
+          "pricingNotes": "Current rendered page shows Plus at $20.00/month billed annually versus the existing $19.99 profile value for the selected subscriber tier; retain $19.99 pending exact tier/rounding reconciliation. Page also advertises up to 4 months free as a promotion. Current official page rechecked 2026-12-26: Lite $12.49/month annual; Plus $19.99/month annual; Done For You $20/month annual plus promotional $79 setup fee (regular $599). Trial 14 days, card requirement unknown. Free plan remains unresolved because public pricing page omits it while docs still reference it."
         },
         "trust": {
           "securityClaims": [],
@@ -250,6 +280,36 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official AWeber pricing page plus official pricing documentation. Subscriber tier changes price; annual amounts are billed in advance."
+          },
+          {
+            "id": "conflict-source-224-2026-12-26",
+            "url": "https://www.aweber.com/pricing.htm",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-25",
+            "supports": [
+              "AWeber Free plan is for up to 500 subscribers and 3,000 monthly email sends.",
+              "AWeber offers a 14-day trial for Lite and Plus plans.",
+              "Plus is displayed at $20.00/month billed annually for the selected subscriber tier; current profile's $19.99 value is retained pending tier/rounding reconciliation."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current official pricing source rechecked from conflict queue; claim-level evidence attached. Profile remains in_progress pending independent review."
+          },
+          {
+            "id": "aweber-pricing-current-2026-12-26",
+            "url": "https://www.aweber.com/pricing.htm",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current public pricing page presents Lite USD 12.49/month billed annually, Plus USD 19.99/month billed annually and Done For You USD 20/month billed annually plus a currently promoted USD 79 setup fee (regular USD 599).",
+              "Lite supports 1 list, 3 landing pages, 3 automations, 3 users; sends up to 10x subscriber volume monthly.",
+              "Plus supports unlimited lists, landing pages, automations and users; sends up to 12x subscriber volume monthly.",
+              "14-day free trial is offered for Lite and Plus; public page does not specify card requirement.",
+              "Current public page omits a permanent Free plan, while official docs still reference a Free tier; permanent free-plan availability is unresolved. Promotional 'up to 4 months free' and setup fee offers are not standard subscription prices."
+            ],
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
@@ -362,7 +422,7 @@
           "billingUnit": "Starter at 1,000 contacts list tier; annual equivalent starts at $15.58/month, net of local taxes",
           "minimumSeats": 1,
           "pricingPageUrl": "https://www.getresponse.com/pricing",
-          "checkedAt": "2026-12-13",
+          "checkedAt": "2026-12-26",
           "status": "current",
           "plans": [
             {
@@ -605,6 +665,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official GetResponse pricing page; displayed prices are USD net of local taxes."
+          },
+          {
+            "id": "getresponse-pricing-current-2026-12-26",
+            "url": "https://www.getresponse.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Free plan up to 500 contacts; 2,500 newsletters/month and one landing page.",
+              "Starter USD 19/month or USD 15.58/month billed annually; Marketer USD 59/month or USD 48.38 annual equivalent; Creator USD 69/month or USD 56.58 annual equivalent; Enterprise custom.",
+              "Annual billing saves 18%; new Free accounts receive a 14-day premium-feature trial; prices vary by list-size tier."
+            ],
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
@@ -703,7 +777,7 @@
           "billingUnit": "Pro pricing starts around $9/month in retrieved pricing view; price depends on selected contact count; promotional discounts excluded.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://moosend.com/pricing/",
-          "checkedAt": "2026-12-13",
+          "checkedAt": "2026-12-26",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -768,20 +842,47 @@
             }
           ],
           "freeTrialEvidenceRefs": [
-            "mo-price-review-20261213"
+            "mo-price-review-20261213",
+            "conflict-source-226-2026-12-26"
           ],
           "trialDetails": {
             "durationDays": 30,
             "creditCardRequired": "no",
             "trialType": "limited",
-            "notes": "Official pricing page currently confirms 30-day trial with no card; trial includes up to 1,000 contacts and unlimited email sends. It is not a permanent free plan.",
+            "notes": "Official page confirms 30-day trial with no card, 1,000 contacts and unlimited email sends. Not a permanent Free plan.",
             "evidenceRefs": [
-              "mo-price-review-20261213"
+              "moosend-pricing-current-2026-12-26"
             ]
           },
-          "pricingNotes": "Pro pricing is dynamically based on contact count and billing cadence: monthly, biannual (15% saving) or annual (20% saving). Current page's calculator is contact-count driven and a stable numeric amount was not captured, so keep normalized startingPrice null. Moosend+ is a customizable plan with optional Enterprise add-ons; Enterprise is custom. Email-credit packs are separate prepaid usage options.",
+          "pricingNotes": "Pro pricing is dynamically based on contact count and billing cadence: monthly, biannual (15% saving) or annual (20% saving). Current page's calculator is contact-count driven and a stable numeric amount was not captured, so keep normalized startingPrice null. Moosend+ is a customizable plan with optional Enterprise add-ons; Enterprise is custom. Email-credit packs are separate prepaid usage options. Current rendered page confirms 30-day no-card trial, 1,000 contacts and unlimited email sends; Pro supports monthly, biannual 15%-off and annual 20%-off billing. Current official page rechecked 2026-12-26: 30-day no-card trial, up to 1,000 contacts/unlimited sends. Pro is contact-count dynamic with monthly, biannual 15%-off and annual 20%-off billing; no stable numeric amount was captured from the calculator. Moosend+ is custom; Enterprise is custom; email credits are separate.",
           "freePlanEvidenceRefs": [
             "mo-price"
+          ],
+          "limits": [
+            {
+              "metric": "Contacts",
+              "planName": "Free trial",
+              "value": 1000,
+              "unit": "contacts",
+              "period": null,
+              "appliesTo": "free_trial",
+              "status": "available",
+              "evidenceRefs": [
+                "conflict-source-226-2026-12-26"
+              ]
+            },
+            {
+              "metric": "Email sends",
+              "planName": "Free trial",
+              "value": "unlimited",
+              "unit": "sends",
+              "period": null,
+              "appliesTo": "free_trial",
+              "status": "available",
+              "evidenceRefs": [
+                "conflict-source-226-2026-12-26"
+              ]
+            }
           ]
         },
         "trust": {
@@ -860,6 +961,35 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official pricing page checked 2026-12-13; exact calculator price remains unnormalized until contact count and billing cadence are selected."
+          },
+          {
+            "id": "conflict-source-226-2026-12-26",
+            "url": "https://moosend.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-25",
+            "supports": [
+              "Moosend offers a 30-day free trial with no credit card required.",
+              "The trial includes up to 1,000 contacts and unlimited email sends.",
+              "Pro pricing depends on contact count and supports monthly, biannual (15% discount) and annual (20% discount) billing; Moosend+ and Enterprise are custom."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current official page rechecked from conflict queue; profile remains in_progress pending independent review."
+          },
+          {
+            "id": "moosend-pricing-current-2026-12-26",
+            "url": "https://moosend.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "30-day free trial, no credit card; trial includes core features and no paid subscription; contact list limit is 1,000 contacts and email sends unlimited.",
+              "After trial, choose Pro (contact-count-based subscription), Moosend+ (custom plan with selected enterprise add-ons) or Enterprise (all advanced features/custom).",
+              "Pro supports monthly billing, biannual billing with 15% savings, or annual billing with 20% savings; exact price is selected dynamically by contact count.",
+              "Prepaid email credits are separate; example credit packs are $350 for 350K, $500 for 500K, $750 for 750K, $1,000 for 1M."
+            ],
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {

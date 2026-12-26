@@ -1,0 +1,145 @@
+{
+  "batchId": "docker-pricing-001",
+  "createdAt": "2026-12-20",
+  "scope": "D1.6 pricing evidence for catalog ID 94, Docker. Internal artifact only.",
+  "targetMarket": "USD official vendor pricing.",
+  "rules": [
+    "Official sources only.",
+    "Annual and monthly billing must be distinguished.",
+    "Usage and license eligibility caveats must be retained.",
+    "Source conflicts are flagged, not silently reconciled.",
+    "Profile remains in_progress pending independent review and schema validation."
+  ],
+  "records": [
+    {
+      "catalogId": 94,
+      "name": "Docker",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Docker",
+          "productName": "Docker",
+          "productUrl": "https://www.docker.com/",
+          "officialHomepageUrl": "https://www.docker.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "yes",
+          "currency": "USD",
+          "region": "USD official pricing page",
+          "startingPrice": 9,
+          "billingInterval": "annually",
+          "billingUnit": "Pro and Team priced per user/month with monthly or annual billing. Business annual price shown per user/month; monthly purchase not offered in comparison table.",
+          "minimumSeats": 1,
+          "pricingPageUrl": "https://www.docker.com/pricing/",
+          "checkedAt": "2026-12-21",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Personal",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "One user; 1 private repository; Docker Hub authenticated Personal users are limited to 200 pulls per 6-hour window; unauthenticated users 100 per 6 hours per IPv4 address or IPv6 /64 subnet.",
+              "minimumQuantity": 1,
+              "region": "Global",
+              "evidenceRefs": [
+                "docker-pricing-2026"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": 9,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "Per user/month billed annually; $11 per user/month when billed monthly; individual account only.",
+              "minimumQuantity": 1,
+              "region": "USD",
+              "evidenceRefs": [
+                "docker-pricing-2026"
+              ]
+            },
+            {
+              "name": "Team",
+              "status": "available",
+              "price": 15,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "Per user/month billed annually; $16 per user/month monthly; starts at 2 users, maximum 100 users.",
+              "minimumQuantity": 2,
+              "region": "USD",
+              "evidenceRefs": [
+                "docker-pricing-2026"
+              ]
+            },
+            {
+              "name": "Business",
+              "status": "available",
+              "price": 24,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "Per user/month annual plan; unlimited users; contact sales/self-service eligibility may vary.",
+              "minimumQuantity": 1,
+              "region": "USD",
+              "evidenceRefs": [
+                "docker-pricing-2026"
+              ]
+            }
+          ],
+          "pricingNotes": "Personal $0 for one user. Pro $9/user/month annual or $11 monthly, one user. Team $15 annual or $16 monthly, starts at 2 users and max 100. Business $24/user/month annual; unlimited users; monthly plan not shown. Personal has 1 private repo. Docker Hub's dedicated usage-limit documentation specifies 200 authenticated pulls per 6 hours for Personal and 100 unauthenticated pulls per 6 hours per IPv4 address or IPv6 /64 subnet. This supersedes conflicting pull descriptions on marketing pages; limits apply to Docker Hub pulls, not all Docker Desktop functionality. Docker Pro includes 200 Build Cloud build minutes/month and 100 Testcontainers Cloud runtime minutes/month; Team includes 500 runtime minutes/month. Trial of Docker Build Cloud and Testcontainers Cloud is mentioned for Personal, but duration not verified. Commercial licensing restrictions apply: Docker Desktop commercial use at companies over 250 employees OR over $10M annual revenue requires paid subscription."
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "evidence": [
+          {
+            "id": "docker-pricing-2026",
+            "url": "https://www.docker.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-21",
+            "supports": [
+              "Personal free; Pro $9 annual or $11 monthly",
+              "Team $15 annual or $16 monthly; 2–100 users",
+              "Business $24 per user/month annual; unlimited users",
+              "Pro and Team included Testcontainers Cloud runtime minutes",
+              "Personal one user and one private repository",
+              "Docker Desktop feature differences across tiers"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current official pricing page. Other Docker Personal marketing page states 200 image pulls/day; keep conflict visible pending scope reconciliation."
+          },
+          {
+            "id": "docker-personal-licensing-2026",
+            "url": "https://docs.docker.com/docker-hub/usage/pulls/",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-21",
+            "supports": [
+              "Docker Hub authenticated Personal users: 200 pulls per 6-hour window",
+              "Unauthenticated users: 100 pulls per 6-hour window per IPv4 address or IPv6 /64 subnet"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Dedicated Docker Hub usage-limits documentation; replaces inconsistent marketing-page daily/hourly pull claims. Docker Desktop commercial licensing is separately covered by https://www.docker.com/pricing/."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-20",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "Selected-claim QA corrected Docker Hub Personal pull limits using the dedicated official usage-limits documentation. Full profile QA remains pending."
+        }
+      }
+    }
+  ]
+}

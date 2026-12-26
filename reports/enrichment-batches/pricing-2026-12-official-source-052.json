@@ -4,182 +4,6 @@
   "description": "Official-source pricing enrichment for catalog IDs 306–310: Netlify, Upsun, PlanetScale, CockroachDB and Pinecone. Separates subscriptions, usage credits, provisioned resource rates, database usage meters, minimum monthly commitments and regional/legacy pricing distinctions.",
   "records": [
     {
-      "catalogId": 306,
-      "name": "Netlify",
-      "profile": {
-        "schemaVersion": "1.0",
-        "reviewState": "in_progress",
-        "identity": {
-          "vendorName": "Netlify",
-          "productName": "Netlify",
-          "productUrl": "https://www.netlify.com/",
-          "officialHomepageUrl": "https://www.netlify.com",
-          "lifecycleStatus": "active",
-          "formerlyKnownAs": []
-        },
-        "overview": {
-          "shortDescription": "Cloud platform for deploying web applications with usage-credit billing across deploys, compute, bandwidth and requests.",
-          "primaryJobToBeDone": "Build, deploy and operate websites and web applications on a global edge platform.",
-          "useCases": [
-            "Web hosting",
-            "Continuous deployment",
-            "Preview deployments",
-            "Serverless functions and edge applications"
-          ],
-          "customerSegments": [
-            "individual",
-            "startup",
-            "small_business",
-            "mid_market",
-            "enterprise"
-          ],
-          "industries": [
-            "Web development",
-            "Cloud hosting",
-            "Developer tools"
-          ]
-        },
-        "capabilities": {
-          "features": [],
-          "integrations": [],
-          "platforms": [
-            "web",
-            "api"
-          ],
-          "deploymentModels": [
-            "cloud_saas"
-          ],
-          "apiAvailability": "unknown"
-        },
-        "pricing": {
-          "pricingModel": "mixed",
-          "freePlan": "yes",
-          "freePlanEvidenceRefs": [
-            "netlify-pricing"
-          ],
-          "freeTrial": "unknown",
-          "currency": "USD",
-          "region": "USD pricing on Netlify's public plans page.",
-          "startingPrice": 0,
-          "billingInterval": "monthly",
-          "billingUnit": "Free $0; Personal $9/month; Pro $20/month; usage credits cover deploys, compute, bandwidth and web requests.",
-          "status": "current",
-          "plans": [
-            {
-              "name": "Free",
-              "status": "available",
-              "price": 0,
-              "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "300 usage credits/month; hard credit limit; one free member; public-repository contributors are unlimited.",
-              "priceFormula": null,
-              "evidenceRefs": [
-                "netlify-pricing"
-              ]
-            },
-            {
-              "name": "Personal",
-              "status": "available",
-              "price": 9,
-              "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "1,000 usage credits/month; $5 per additional 500 credits via auto recharge; base member price shown for one member.",
-              "priceFormula": null,
-              "evidenceRefs": [
-                "netlify-pricing"
-              ]
-            },
-            {
-              "name": "Pro",
-              "status": "available",
-              "price": 20,
-              "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "Starts at $20/month; 3,000 included credits/month and unlimited members; higher credit tiers available.",
-              "priceFormula": null,
-              "evidenceRefs": [
-                "netlify-pricing"
-              ]
-            },
-            {
-              "name": "Enterprise",
-              "status": "custom_quote",
-              "price": null,
-              "currency": null,
-              "billingInterval": "custom",
-              "billingUnit": "Annual customized pricing for organization-wide controls, uptime and support.",
-              "priceFormula": null,
-              "evidenceRefs": [
-                "netlify-pricing"
-              ]
-            }
-          ],
-          "limits": [
-            {
-              "metric": "monthly_usage_credits",
-              "planName": "Free",
-              "value": 300,
-              "unit": "credits",
-              "period": "monthly",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "netlify-pricing"
-              ]
-            },
-            {
-              "metric": "monthly_usage_credits",
-              "planName": "Personal",
-              "value": 1000,
-              "unit": "credits",
-              "period": "monthly",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "netlify-pricing"
-              ]
-            },
-            {
-              "metric": "monthly_usage_credits",
-              "planName": "Pro",
-              "value": 3000,
-              "unit": "credits",
-              "period": "monthly",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "netlify-pricing"
-              ]
-            }
-          ],
-          "regionalPricing": [],
-          "pricingNotes": "Netlify's current credit-based plans: Free $0 with 300 monthly credits and a hard limit; Personal $9/month with 1,000 credits; Pro starts at $20/month with 3,000 credits and unlimited members; Enterprise custom. Add-on credit packs and auto-recharge differ by plan ($5/500 credits on Personal; $10/1,500 credits on Pro). Pro higher credit tiers can be selected. Costs depend on resource consumption; do not treat plan price as unlimited hosting.",
-          "pricingPageUrl": "https://www.netlify.com/pricing/",
-          "checkedAt": "2026-12-14"
-        },
-        "evidence": [
-          {
-            "id": "netlify-pricing",
-            "url": "https://www.netlify.com/pricing/",
-            "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-14",
-            "supports": [
-              "Free is $0 with 300 monthly credits and a hard limit; Personal is $9/month with 1,000 credits; Pro starts at $20/month with 3,000 credits and unlimited members; Enterprise custom. Credit packs: Personal $5/500 and Pro $10/1,500 credits."
-            ],
-            "evidenceLevel": "primary",
-            "reviewer": null,
-            "notes": "Official Netlify pricing page; credits meter production deploys, compute, bandwidth and requests."
-          }
-        ],
-        "review": {
-          "reviewedAt": "2026-12-14",
-          "reviewer": null,
-          "method": "official_source_review",
-          "notes": "Credit allowances and membership rules matter. The calculator's example consumption is not a fixed monthly price."
-        }
-      }
-    },
-    {
       "catalogId": 307,
       "name": "Upsun",
       "profile": {
@@ -366,7 +190,16 @@
           "regionalPricing": [],
           "pricingNotes": "Upsun Cloud has no fixed bundled plans: €9/project/month project fee plus resource usage. Application shared CPU €0.033/hour, guaranteed CPU €0.100/hour, memory €0.013/GB/hour, disk €0.49/GB/month, backups €0.10/GB/month, egress €0.03/GB after 10 GB included, and user licenses €10/user/month. 15-day free trial, no card, with monthly credit covering first project fee + one user license. Resource prices billed per second; hourly prices are estimates using 732 hours.",
           "pricingPageUrl": "https://upsun.com/pricing/",
-          "checkedAt": "2026-12-14"
+          "checkedAt": "2026-12-26",
+          "trialDetails": {
+            "durationDays": 15,
+            "creditCardRequired": "no",
+            "trialType": "limited",
+            "notes": "Official pricing page states a 15-day free trial with monthly credit covering one project fee and one user license; no credit card required. Resource usage beyond credits is chargeable.",
+            "evidenceRefs": [
+              "upsun-pricing-current-2026-12-26"
+            ]
+          }
         },
         "evidence": [
           {
@@ -380,6 +213,21 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Upsun states there are no plans or bundles; resource allocation is billed per second."
+          },
+          {
+            "id": "upsun-pricing-current-2026-12-26",
+            "url": "https://upsun.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Upsun has no bundled plans: pay-as-you-go monthly; project fee EUR 9/project/month plus provisioned resource usage.",
+              "15-day free trial starts at EUR 0; monthly credit covers one project fee and one user license; no credit card required.",
+              "Application shared CPU EUR 0.033/hour, guaranteed CPU EUR 0.100/hour, memory EUR 0.013/GB/hour; resource time is billed per second.",
+              "Disk EUR 0.49/GB/month; backups EUR 0.10/GB/month; egress EUR 0.10/GB with 10 GB included; user licenses EUR 10/user/month. Resource prices vary by selected currency and region."
+            ],
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
@@ -562,7 +410,7 @@
           "regionalPricing": [],
           "pricingNotes": "Base plan uses resource-based monthly billing. PlanetScale Postgres Single Node starts at $5/month, High Availability (1 primary + 2 replicas) at $15/month, Metal at $50/month; Vitess starts at $39/month. Neki pricing depends on shard size/count, routers, replicas, storage, backups and network. Additional costs can include backup storage, egress, branch hours, SSO and upgraded support. Enterprise has custom terms.",
           "pricingPageUrl": "https://planetscale.com/pricing",
-          "checkedAt": "2026-12-14"
+          "checkedAt": "2026-12-26"
         },
         "evidence": [
           {
@@ -576,6 +424,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official PlanetScale pricing page. Neki does not display a fixed starting price in the captured page."
+          },
+          {
+            "id": "planetscale-pricing-current-2026-12-26",
+            "url": "https://planetscale.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "PlanetScale Postgres Single Node starts USD 5/month, High Availability USD 15/month and Metal USD 50/month; Vitess starts USD 39/month.",
+              "Pricing is resource-based and depends on compute, topology, storage, backup storage and network; Enterprise has custom terms.",
+              "No universal free tier or trial duration is established by the current pricing page."
+            ],
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
@@ -637,41 +499,50 @@
           "pricingModel": "usage_based",
           "freePlan": "yes",
           "freePlanEvidenceRefs": [
-            "cockroach-continuum-pricing"
+            "cockroachdb-continuum-pricing-current-2026-12-26"
           ],
           "freeTrial": "yes",
           "freeTrialEvidenceRefs": [
-            "cockroach-continuum-pricing"
+            "cockroachdb-continuum-pricing-current-2026-12-26"
           ],
           "currency": "USD",
           "region": "New Cockroach Continuum pricing applies to new Cloud organizations created on or after 2026-09-15; listed example rates are AWS us-east-1 and vary by cloud/region.",
           "startingPrice": 0,
           "billingInterval": "monthly",
-          "billingUnit": "Standard shared infrastructure from $0.092/vCPU-hour; Mission Critical dedicated infrastructure from $0.162/vCPU-hour. New organizations receive 30-day $400 trial credit.",
+          "billingUnit": "Basic free; Standard starts USD 0.18/vCPU-hour (2 vCPU); Advanced starts USD 0.60/vCPU-hour (4 vCPU); new Cloud orgs receive USD 400 trial credits for 30 days.",
           "status": "current",
           "plans": [
             {
-              "name": "Cockroach Continuum Standard",
+              "name": "Basic",
               "status": "available",
-              "price": 0.092,
+              "price": 0,
               "currency": "USD",
-              "billingInterval": "usage_based",
-              "billingUnit": "Shared infrastructure; $0.092 per vCPU-hour example rate in AWS us-east-1; storage, backups, data transfer and add-ons billed separately.",
-              "priceFormula": null,
+              "billingInterval": "monthly",
+              "billingUnit": "USD 0/month; first 50 million request units (RUs) and 10 GiB storage free per month; scales to zero.",
               "evidenceRefs": [
-                "cockroach-continuum-pricing"
+                "cockroachdb-continuum-pricing-current-2026-12-26"
               ]
             },
             {
-              "name": "Cockroach Continuum Mission Critical",
+              "name": "Standard",
               "status": "available",
-              "price": 0.162,
+              "price": 0.18,
               "currency": "USD",
               "billingInterval": "usage_based",
-              "billingUnit": "Dedicated infrastructure; $0.162 per vCPU-hour example rate in AWS us-east-1; storage, backups, data transfer and add-ons billed separately.",
-              "priceFormula": null,
+              "billingUnit": "Starts at USD 0.18 per vCPU-hour for 2 vCPU; on-demand compute and storage; up to 200 vCPUs.",
               "evidenceRefs": [
-                "cockroach-continuum-pricing"
+                "cockroachdb-continuum-pricing-current-2026-12-26"
+              ]
+            },
+            {
+              "name": "Advanced",
+              "status": "available",
+              "price": 0.6,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "Starts at USD 0.60 per vCPU-hour for 4 vCPU; provisioned compute and storage with unlimited scaling.",
+              "evidenceRefs": [
+                "cockroachdb-continuum-pricing-current-2026-12-26"
               ]
             },
             {
@@ -680,38 +551,13 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Annual and committed-use contracts with negotiated credits and volume discounts.",
-              "priceFormula": null,
+              "billingUnit": "Annual/multi-year contracts with negotiated credits and volume discounts.",
               "evidenceRefs": [
-                "cockroach-continuum-pricing"
+                "cockroachdb-continuum-pricing-current-2026-12-26"
               ]
             }
           ],
           "limits": [
-            {
-              "metric": "compute_rate",
-              "planName": "Cockroach Continuum Standard",
-              "value": 0.092,
-              "unit": "USD/vCPU-hour",
-              "period": "hourly",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "cockroach-continuum-pricing"
-              ]
-            },
-            {
-              "metric": "compute_rate",
-              "planName": "Cockroach Continuum Mission Critical",
-              "value": 0.162,
-              "unit": "USD/vCPU-hour",
-              "period": "hourly",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "cockroach-continuum-pricing"
-              ]
-            },
             {
               "metric": "trial_credit",
               "planName": "Cockroach Continuum Standard",
@@ -735,12 +581,45 @@
               "evidenceRefs": [
                 "cockroach-continuum-pricing"
               ]
+            },
+            {
+              "metric": "compute_rate",
+              "planName": "Standard",
+              "value": 0.18,
+              "unit": "USD/vCPU-hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "cockroachdb-continuum-pricing-current-2026-12-26"
+              ]
+            },
+            {
+              "metric": "compute_rate",
+              "planName": "Advanced",
+              "value": 0.6,
+              "unit": "USD/vCPU-hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "cockroachdb-continuum-pricing-current-2026-12-26"
+              ]
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "For new Cloud organizations created on/after 2026-09-15, Cockroach Continuum Standard uses shared infrastructure at $0.092/vCPU-hour (AWS us-east-1 example); Mission Critical uses dedicated infrastructure at $0.162/vCPU-hour. New organizations receive 30-day trial with $400 credit; no card required for Standard, card required for Mission Critical. Compute, storage, backups, data transfer and add-ons billed by usage and rates vary by cloud/region. Existing Cloud customers may remain on legacy pricing until renewal or opt-in.",
-          "pricingPageUrl": "https://www.cockroachlabs.com/pricing/",
-          "checkedAt": "2026-12-14"
+          "pricingNotes": "Current CockroachDB Continuum pricing for new deployments: Basic free up to 50M RUs and 10 GiB storage/month; Standard from $0.18/vCPU-hour (2 vCPU); Advanced from $0.60/vCPU-hour (4 vCPU); Enterprise/committed use custom. New Cloud organizations receive $400 credits for 30 days with no card required on Basic/Standard. Legacy Standard $0.092 and Mission Critical $0.162 pricing is retired for new clusters created after 2026-09-15.",
+          "pricingPageUrl": "https://www.cockroachlabs.com/cockroachdb/pricing/",
+          "checkedAt": "2026-12-26",
+          "trialDetails": {
+            "durationDays": 30,
+            "creditCardRequired": "no",
+            "trialType": "limited",
+            "notes": "New Cloud organizations receive USD 400 in trial credits for 30 days; no credit card required for Basic and Standard. Pricing applies to new clusters after September 15, 2026; legacy plans are no longer sold.",
+            "evidenceRefs": [
+              "cockroachdb-continuum-pricing-current-2026-12-26"
+            ]
+          }
         },
         "evidence": [
           {
@@ -754,6 +633,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "New Continuum pricing applies to new Cloud organizations from 2026-09-15. Existing Cloud organizations may have legacy pricing."
+          },
+          {
+            "id": "cockroachdb-continuum-pricing-current-2026-12-26",
+            "url": "https://www.cockroachlabs.com/cockroachdb/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Basic USD 0/month with 50 million RUs and 10 GiB storage free per month; Standard starts at USD 0.18/vCPU-hour for 2 vCPU; Advanced starts at USD 0.60/vCPU-hour for 4 vCPU.",
+              "New Cloud organizations receive USD 400 credits for 30 days; no credit card required for Basic and Standard.",
+              "Legacy pricing for clusters created before September 15, 2026 is no longer available for purchase; current pricing is CockroachDB Continuum."
+            ],
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
@@ -965,9 +858,18 @@
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Starter free; Builder $20/month flat; Standard $50/month minimum usage; Enterprise $500/month minimum usage. On Standard and Enterprise, usage counts toward the minimum, then excess is pay-as-you-go. Standard trial is three weeks with $300 credits. Starter and Builder have monthly read/write/egress allowances and storage caps; over-limit usage is blocked rather than billed until reset or upgrade. Database meters include storage, reads, writes and egress. BYOC is custom priced.",
+          "pricingNotes": "Starter free; Builder $20/month flat; Standard $50/month minimum usage; Enterprise $500/month minimum usage. On Standard and Enterprise, usage counts toward the minimum, then excess is pay-as-you-go. Standard trial is three weeks with $300 credits. Starter and Builder have monthly read/write/egress allowances and storage caps; over-limit usage is blocked rather than billed until reset or upgrade. Database meters include storage, reads, writes and egress. BYOC is custom priced. Standard includes a three-week trial with USD 300 credits; payment-card requirement is not stated in the official pricing capture.",
           "pricingPageUrl": "https://www.pinecone.io/pricing/",
-          "checkedAt": "2026-12-14"
+          "checkedAt": "2026-12-26",
+          "trialDetails": {
+            "durationDays": 21,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "Official Pinecone pricing/help content confirms a three-week Standard trial with USD 300 credits; card requirement is not stated.",
+            "evidenceRefs": [
+              "pinecone-pricing-current-2026-12-26"
+            ]
+          }
         },
         "evidence": [
           {
@@ -981,6 +883,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Pinecone pricing page updated November 2026; database billing is metered by storage, reads, writes and egress."
+          },
+          {
+            "id": "pinecone-pricing-current-2026-12-26",
+            "url": "https://www.pinecone.io/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Starter free; Builder USD 20/month flat; Standard USD 50/month minimum usage; Enterprise USD 500/month minimum usage.",
+              "Standard includes a 3-week trial with USD 300 credits; usage above the monthly minimum is pay-as-you-go; Enterprise includes 99.95% uptime SLA and annual commitment.",
+              "Database On-Demand, integrated embedding/reranking and Assistant usage are separately metered."
+            ],
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {

@@ -1,0 +1,294 @@
+{
+  "reportId": "D1-6-independent-qa-batch-001-041-060",
+  "createdAt": "2026-12-21",
+  "scope": "Selected-claim independent cross-check for the next 20 unreviewed profiles in D1-6 review batch 001-100. Not a full profile QA or completion approval.",
+  "targetCatalogIds": [
+    92,
+    94,
+    98,
+    102,
+    105,
+    112,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    125,
+    126,
+    129,
+    132
+  ],
+  "method": "Checked selected current pricing, billing basis, free-tier/trial and usage-limit claims against official vendor pricing pages, billing FAQs and product documentation. Recorded only claims visible in official sources; no regional checkout price inferred.",
+  "summary": {
+    "checkedProfiles": 20,
+    "selectedClaimsCrosschecked": 20,
+    "profileCorrections": 3,
+    "correctedCatalogIds": [
+      94,
+      115,
+      125
+    ],
+    "completedProfiles": 0,
+    "profilesRemainInProgress": 20,
+    "ciStatus": "not_verified_for_latest_commit"
+  },
+  "findings": [
+    {
+      "id": 92,
+      "name": "GitLab",
+      "url": "https://about.gitlab.com/pricing/",
+      "checked": [
+        "Free $0; Premium $29 per user/month billed annually; Ultimate custom.",
+        "Premium includes $8 GitLab Credits per user/month; Ultimate $16."
+      ],
+      "result": "Selected paid price and billing unit consistent. GitLab licensing FAQ states subscriptions are paid annually, not monthly. Trial duration/card requirement not established."
+    },
+    {
+      "id": 94,
+      "name": "Docker",
+      "url": "https://www.docker.com/pricing/",
+      "secondaryUrl": "https://docs.docker.com/docker-hub/usage/pulls/",
+      "checked": [
+        "Pro $9/user/month annual or $11 monthly; Team $15 annual or $16 monthly; Business $24 annual.",
+        "Team 2–100 users; Business unlimited users.",
+        "Docker Hub authenticated Personal users: 200 pulls per 6-hour window; unauthenticated users: 100 per 6 hours per IPv4 address or IPv6 /64 subnet."
+      ],
+      "result": "Corrected Personal pull limits; previous marketing-page interpretation of 100 pulls/hour and conflicting 200/day description is superseded by the dedicated Docker Hub usage-limits documentation. These are Docker Hub pull limits, not general Docker Desktop usage."
+    },
+    {
+      "id": 98,
+      "name": "Greenhouse",
+      "url": "https://www.greenhouse.com/pricing",
+      "checked": [
+        "Core, Plus and Pro are offered.",
+        "Pricing is customized to hiring needs, hiring volume, organizational complexity and selected capabilities.",
+        "Public pricing page uses demo/contact sales; no public list prices."
+      ],
+      "result": "Custom quote status consistent; no trial or free plan inferred."
+    },
+    {
+      "id": 102,
+      "name": "Qlik Cloud Analytics",
+      "url": "https://www.qlik.com/us/da/pricing",
+      "checked": [
+        "US capacity-based plans: Starter $300/month billed annually for 10 users and 10GB; Standard $825/month billed annually for 25GB; Premium $2,750/month billed annually for 50GB.",
+        "Standard and Premium support unlimited users; data capacity is the pricing basis."
+      ],
+      "result": "Selected prices and capacity-based billing consistent. Regional USD selector used; taxes/currency may differ."
+    },
+    {
+      "id": 105,
+      "name": "Looker",
+      "url": "https://cloud.google.com/looker/pricing",
+      "checked": [
+        "Standard, Enterprise and Embed editions use sales-led pricing.",
+        "Annual commitment; platform fee plus named-user licensing; published plan comparison does not provide a public list price."
+      ],
+      "result": "Custom quote representation consistent; detailed included-user/API allowances remain outside this selected-claim verification."
+    },
+    {
+      "id": 112,
+      "name": "Crazy Egg",
+      "url": "https://www.crazyegg.com/pricing",
+      "secondaryUrl": "https://www.crazyegg.com/faq",
+      "checked": [
+        "Starter $29/month, Plus $99, Pro $249, Enterprise $599; all billed annually.",
+        "30-day free trial on paid plans; credit card required and charge begins after trial if not cancelled.",
+        "Starter 5k pageviews/50 recordings; Plus 150k/1k; Pro 500k/5k; Enterprise 1m/10k."
+      ],
+      "result": "Selected prices and trial length consistent; card requirement confirmed in official FAQ. No overage charges; additional capacity is sales/add-on dependent."
+    },
+    {
+      "id": 114,
+      "name": "Optimizely",
+      "url": "https://www.optimizely.com/plans",
+      "secondaryUrl": "https://docs.optimizely.com/experimentation-strategy/docs/learn-about-plan-options-and-costs",
+      "checked": [
+        "Experimentation pricing is customized by traffic volume, selected products and implementation complexity.",
+        "No public list price; product-family plans differ."
+      ],
+      "result": "Custom quote and unknown free/trial status remain appropriate."
+    },
+    {
+      "id": 115,
+      "name": "LaunchDarkly",
+      "url": "https://launchdarkly.com/pricing/",
+      "checked": [
+        "Developer is free every month, with unlimited seats/flags, 5 service connections, 1,000 client-side MAU, 5k AI runs, 5k session replays, 5k errors, 10m trace spans and 10m log lines.",
+        "Foundation is publicly usage-priced: $10/service connection + $8.33/1k client-side MAU monthly billed yearly, or $12 + $10/1k MAU monthly.",
+        "Enterprise custom."
+      ],
+      "result": "Corrected Foundation classification from custom_quote to available usage-based pricing; pricing formula is public."
+    },
+    {
+      "id": 116,
+      "name": "Statsig",
+      "url": "https://www.statsig.com/pricing",
+      "secondaryUrl": "https://www.statsig.com/pricing",
+      "checked": [
+        "Developer free/no card: 2m events/month, unlimited flag/config checks, 50k session replays/month, unlimited seats and 1-year analytics retention.",
+        "Pro $150/month per project includes 5m events; overage $0.05 per 1k events; 100k session replays/month.",
+        "Enterprise custom event/experiment-based contracts."
+      ],
+      "result": "Selected price and event overage claims consistent; subscription applies per project."
+    },
+    {
+      "id": 117,
+      "name": "GrowthBook",
+      "url": "https://www.growthbook.io/pricing",
+      "checked": [
+        "Cloud Starter free, no card, up to 3 users and 1 project.",
+        "Cloud Pro $40/seat/month, up to 30 users and 3 projects.",
+        "Enterprise custom; self-hosting is a separate deployment option."
+      ],
+      "result": "Selected free and paid limits consistent; trial duration not stated."
+    },
+    {
+      "id": 118,
+      "name": "Flagsmith",
+      "url": "https://www.flagsmith.com/pricing",
+      "checked": [
+        "Free: 50k requests/month, 100k experiment users, one team member.",
+        "Start-Up $40/month annual-pay equivalent or $45 monthly; Scale-Up $250 annual-pay equivalent or $300 monthly; both offer 14-day trials.",
+        "Start-Up 1m requests/500k experiment users/3 members; Scale-Up 5m+ requests/2m+ experiment users/5 included members."
+      ],
+      "result": "Selected pricing, usage and trial claims consistent; overage API calls start at $50 per million."
+    },
+    {
+      "id": 119,
+      "name": "Clerk",
+      "url": "https://clerk.com/pricing",
+      "secondaryUrl": "https://clerk.com/articles/clerk-pricing-explained",
+      "checked": [
+        "Hobby free, no card, unlimited apps, 3 dashboard seats and 50k MRU per app.",
+        "Pro $20/month billed annually, 50k MRU included per app; extra MRU $0.02/month; one SSO and one Directory Sync connection included.",
+        "Additional SSO connections $75/month; Directory Sync additional connections $75/month from Jan 1, 2027."
+      ],
+      "result": "Selected claims consistent. Monthly Pro list price is not included in this check; keep billing toggle distinction explicit."
+    },
+    {
+      "id": 120,
+      "name": "Auth0",
+      "url": "https://auth0.com/pricing",
+      "secondaryUrl": "https://auth0.com/faq",
+      "checked": [
+        "Free up to 25k MAU, $0/month, no card; custom domain requires card verification.",
+        "At 500 MAU: Essentials $35/month B2C or $150/month B2B; Professional $240/month B2C or $800/month B2B.",
+        "Higher MAU requires sales; prices depend on use case and MAU."
+      ],
+      "result": "Selected B2C/B2B starting-price claims consistent with official pricing FAQ. B2B is distinct from B2C; do not collapse into one plan price."
+    },
+    {
+      "id": 121,
+      "name": "Okta",
+      "url": "https://www.okta.com/pricing/",
+      "checked": [
+        "Workforce Identity Starter $6/user/month; Core Essentials $14; Essentials $17.",
+        "Workforce Identity subscriptions are sold per user/month and billed annually.",
+        "Professional and Enterprise quote-based; free-trial CTA appears for Starter."
+      ],
+      "result": "Selected prices and annual billing consistent. These are Okta Workforce Identity prices, not Auth0 Customer Identity pricing."
+    },
+    {
+      "id": 122,
+      "name": "WorkOS",
+      "url": "https://workos.com/pricing",
+      "secondaryUrl": "https://workos.com/authkit",
+      "checked": [
+        "AuthKit first 1 million active users free; each additional 1 million $2,500/month.",
+        "SSO and Directory Sync each $125 per connection for first 1–15; volume discounts thereafter: $100, $80 and $65 by tier.",
+        "Log streaming $125/month per SIEM connection; event retention $99/month per million events."
+      ],
+      "result": "Selected AuthKit and connection prices consistent. AuthKit user management is free to 1m MAU; SSO/Directory Sync are separate paid products."
+    },
+    {
+      "id": 123,
+      "name": "Supabase",
+      "url": "https://supabase.com/pricing",
+      "checked": [
+        "Free $0: 50k MAU, 500MB database, 5GB egress, 5GB cached egress, 1GB file storage, 2 active projects; pauses after 1 week inactivity.",
+        "Pro from $25/month; first project included, additional projects from $10/month; 100k MAU then $0.00325/MAU.",
+        "Team from $599/month; Enterprise custom."
+      ],
+      "result": "Selected prices and limits consistent; usage overages and additional-project fees must be represented separately from base subscription."
+    },
+    {
+      "id": 125,
+      "name": "MongoDB Atlas",
+      "url": "https://www.mongodb.com/pricing",
+      "secondaryUrl": "https://www.mongodb.com/docs/atlas/billing/atlas-flex-costs/",
+      "checked": [
+        "Free $0/hour; 512MB shared resources.",
+        "Flex $0.011/hour base tier, $8–$30 per 30 days and capped at $30/month; 5GB storage and 100 operations/second.",
+        "Dedicated $0.08/hour and starts at $56.94/month; Atlas Infinite preview $0.09/hour and starts $65/month for eligible M10+ clusters."
+      ],
+      "result": "Clarified Flex minimum base cost and monthly cap. Previous per-hour representation alone omitted the $8–$30/30-day range."
+    },
+    {
+      "id": 126,
+      "name": "Redis Cloud",
+      "url": "https://redis.io/pricing/",
+      "checked": [
+        "Free up to 30MB, single shared database, best-effort SLA.",
+        "Essentials from $0.007/hour, minimum $5/month.",
+        "Pro from $0.014/hour, minimum $200/month; page advertises first $200 free."
+      ],
+      "result": "Selected prices and minimums consistent; first-$200 promotion eligibility and conditions remain unverified, so do not treat as universal recurring credit."
+    },
+    {
+      "id": 129,
+      "name": "Ghost(Pro)",
+      "url": "https://ghost.org/pricing/",
+      "checked": [
+        "Starter $18/month equivalent billed yearly; Publisher $29; Business $199; Custom quote.",
+        "Self-service plans include 1,000 members; staff-user allowances vary by tier (Publisher 3, Business 15); Custom unlimited members/staff.",
+        "No payment fees; monthly-billing amounts not included in this check."
+      ],
+      "result": "Selected annual-equivalent prices consistent. Managed Ghost(Pro) hosting is distinct from free self-hosted Ghost software."
+    },
+    {
+      "id": 132,
+      "name": "Strapi",
+      "url": "https://strapi.io/pricing-cms",
+      "secondaryUrl": "https://strapi.io/pricing-cloud",
+      "checked": [
+        "Community CMS free MIT self-hosted.",
+        "Growth CMS $45/month includes 3 users, extra users $15/month; 30-day self-hosted feature trial without card; SSO add-on $150/month plus $50/month/user.",
+        "Cloud Starter $35/project/month, Pro $90, Business $450; resource allowances differ by tier."
+      ],
+      "result": "Selected prices consistent. Keep paid self-hosted CMS license separate from separately billed Strapi Cloud hosting."
+    }
+  ],
+  "corrections": [
+    {
+      "catalogId": 94,
+      "name": "Docker",
+      "file": "reports/enrichment-batches/docker-pricing-001.json",
+      "change": "Corrected Docker Hub Personal pull limit to 200 authenticated pulls per 6 hours; unauthenticated 100 per 6 hours per IPv4 or IPv6 /64."
+    },
+    {
+      "catalogId": 115,
+      "name": "LaunchDarkly",
+      "file": "reports/enrichment-batches/launchdarkly-pricing-001.json",
+      "change": "Reclassified Foundation as available usage-based pricing, not custom quote; preserved published service-connection and MAU rate formula."
+    },
+    {
+      "catalogId": 125,
+      "name": "MongoDB Atlas",
+      "file": "reports/enrichment-batches/mongodb-atlas-pricing-001.json",
+      "change": "Added Atlas Flex $8–$30 per 30 days and $30 monthly cap to the $0.011/hour base-tier price."
+    }
+  ],
+  "limitations": [
+    "This is selected-claim verification, not full feature/security/support/regional-price/add-on/contract review.",
+    "Pricing pages and product family differences may change; current checkout, regional tax and negotiated contract terms were not tested.",
+    "All 20 profiles remain in_progress; no profile is marked completed.",
+    "No CI run for the latest commit has been verified."
+  ]
+}

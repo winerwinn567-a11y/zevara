@@ -1,0 +1,24 @@
+# Existing-profile comparison — new URL discovery group 6
+
+- ID 520 Supermetrics: discovered=https://supermetrics.com/pricing; existing=https://supermetrics.com/pricing; same=true; evidence=1; status=current
+- ID 553 ERPNext: discovered=https://erpnext.com/pricing; existing=https://frappe.io/erpnext/pricing; same=false; evidence=2; status=current
+- ID 554 NetSuite: discovered=https://www.netsuite.com/portal/products/erp/order-management/pricing.shtml; existing=https://www.netsuite.com/portal/products/erp.shtml; same=false; evidence=2; status=custom_quote
+- ID 562 inFlow Inventory: discovered=https://www.inflowinventory.com/software-pricing-inflow; existing=https://www.inflowinventory.com/software-pricing-inflow; same=true; evidence=1; status=current
+- ID 570 ShipMonk: discovered=https://www.shipmonk.com/pricing; existing=https://www.shipmonk.com/pricing; same=true; evidence=1; status=current
+- ID 580 LanguageTool: discovered=https://languagetool.org/premium; existing=https://help.languagetool.org/hc/en-us/articles/39254510973335-What-subscriptions-does-LanguageTool-offer; same=false; evidence=1; status=current
+- ID 578 QuillBot: discovered=https://quillbot.com/premium; existing=https://quillbot.com/premium; same=true; evidence=1; status=current
+- ID 581 DeepL Write: discovered=https://support.deepl.com/hc/en-us/articles/360019924499-About-DeepL-plans; existing=https://www.deepl.com/en/pro; same=false; evidence=1; status=current
+- ID 605 Capsule CRM: discovered=https://capsulecrm.com/signup/; existing=https://capsulecrm.com/pricing; same=false; evidence=1; status=current
+- ID 621 SentinelOne: discovered=https://www.sentinelone.com/platform-packages/; existing=https://sentinelone.com/pricing; same=false; evidence=1; status=current
+- ID 582 MarketMuse: discovered=https://www.marketmuse.com/; existing=none; same=false; evidence=1; status=requires_confirmation
+- ID 630 Netskope: discovered=https://www.netskope.com/subscription-terms; existing=none; same=false; evidence=1; status=custom_quote
+- ID 634 Darktrace: discovered=https://www.darktrace.com/; existing=none; same=false; evidence=1; status=custom_quote
+- ID 635 Arctic Wolf: discovered=https://arcticwolf.com/solutions/security-awareness-and-training/; existing=none; same=false; evidence=1; status=custom_quote
+- ID 639 Orca Security: discovered=https://orca.security/resources/blog/orca-security-free-trial-aws-marketplace/; existing=none; same=false; evidence=1; status=custom_quote
+- ID 596 remove.bg: discovered=https://www.remove.bg/pricing; existing=https://www.remove.bg/pricing/; same=false; evidence=1; status=current
+- ID 620 Oracle CX: discovered=https://www.oracle.com/cx/sales/; existing=https://www.oracle.com/cx/sales/; same=true; evidence=1; status=current
+- ID 601 Insightly: discovered=https://www.insightly.com/pricing-plans/; existing=https://www.insightly.com/pricing-plans?plan=crm; same=false; evidence=1; status=current
+- ID 603 SugarCRM: discovered=https://www.sugarcrm.com/pricing/?noredirect=en-US; existing=https://www.sugarcrm.com/pricing/?_sm_nck=1&noredirect=en-US; same=false; evidence=1; status=current
+- ID 626 Malwarebytes: discovered=https://www.malwarebytes.com/pricing; existing=https://www.malwarebytes.com/pricing; same=true; evidence=1; status=current
+- ID 631 Proofpoint: discovered=https://www.proofpoint.com/us/products/how-to-buy; existing=https://www.proofpoint.com/us/products/how-to-buy; same=true; evidence=1; status=current
+- ID 632 Mimecast: discovered=https://www.mimecast.com/products/mimecast-plans/; existing=https://www.mimecast.com/products/mimecast-plans/; same=true; evidence=1; status=current

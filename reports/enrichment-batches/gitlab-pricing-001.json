@@ -1,0 +1,135 @@
+{
+  "batchId": "gitlab-pricing-001",
+  "createdAt": "2026-12-20",
+  "scope": "D1.6 pricing evidence for catalog ID 92, GitLab. Internal artifact only.",
+  "targetMarket": "USD official vendor pricing.",
+  "rules": [
+    "Official sources only.",
+    "Annual and monthly billing must be distinguished.",
+    "Usage and license eligibility caveats must be retained.",
+    "Source conflicts are flagged, not silently reconciled.",
+    "Profile remains in_progress pending independent review and schema validation."
+  ],
+  "records": [
+    {
+      "catalogId": 92,
+      "name": "GitLab",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "GitLab",
+          "productName": "GitLab",
+          "productUrl": "https://about.gitlab.com/",
+          "officialHomepageUrl": "https://about.gitlab.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "yes",
+          "currency": "USD",
+          "region": "GitLab.com USD list price; taxes and reseller pricing may vary",
+          "startingPrice": 29,
+          "billingInterval": "annually",
+          "billingUnit": "Per user/month, paid annually only; monthly payment is not available.",
+          "minimumSeats": 1,
+          "pricingPageUrl": "https://about.gitlab.com/pricing/",
+          "checkedAt": "2026-12-20",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Per user/month; 5 users per top-level group, 400 compute minutes/month per group, 10GiB storage per project; no credit card.",
+              "minimumQuantity": 1,
+              "region": "Global",
+              "evidenceRefs": [
+                "gitlab-pricing-2026",
+                "gitlab-billing-faq-2026"
+              ]
+            },
+            {
+              "name": "Premium",
+              "status": "available",
+              "price": 29,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "Per user/month, billed annually; $8 included GitLab Credits per user/month on GitLab.com.",
+              "minimumQuantity": 1,
+              "region": "GitLab.com",
+              "evidenceRefs": [
+                "gitlab-pricing-2026",
+                "gitlab-billing-faq-2026"
+              ]
+            },
+            {
+              "name": "Ultimate",
+              "status": "custom_quote",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "Contact sales for custom pricing; $16 included GitLab Credits per user/month on GitLab.com.",
+              "minimumQuantity": 1,
+              "region": "Global",
+              "evidenceRefs": [
+                "gitlab-pricing-2026"
+              ]
+            }
+          ],
+          "pricingNotes": "Free plan $0, no credit card. Premium $29/user/month billed annually; GitLab subscriptions paid annually, monthly payment not available. Ultimate custom quote. GitLab.com Premium includes $8 credits per user/month, Ultimate $16 credits. Free tier includes 5 users/top-level group, 400 compute minutes/group/month, 10GiB storage/project. Premium 10,000 compute minutes/group/month and 500GiB storage/project; Ultimate 50,000 compute minutes/group/month and 500GiB storage/project. Pricing page offers Try for free for Premium and Ultimate but trial duration and card requirement not established by extracted official source. Free Ultimate licenses for qualifying open-source projects, educational institutions and startups are eligibility-based, not standard free plan."
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "evidence": [
+          {
+            "id": "gitlab-pricing-2026",
+            "url": "https://about.gitlab.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Free $0, Premium $29/user/month billed annually, Ultimate custom",
+              "GitLab.com Free 5 users/group, 400 compute minutes/group/month, 10GiB/project",
+              "Premium 10,000 compute minutes/group/month, 500GiB/project",
+              "Ultimate 50,000 compute minutes/group/month, 500GiB/project",
+              "Included GitLab Credits $8 Premium and $16 Ultimate per user/month",
+              "Premium and Ultimate offer Try for free"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "GitLab.com pricing; self-managed and Dedicated have different offering/contract terms."
+          },
+          {
+            "id": "gitlab-billing-faq-2026",
+            "url": "https://about.gitlab.com/pricing/licensing-faq/",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Subscriptions paid in annual payments only; monthly payments unavailable",
+              "Prices may be subject to applicable local/withholding taxes",
+              "Partner/reseller prices may vary"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official licensing FAQ."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-20",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "New D1.6 pricing evidence; independent review and schema validation required."
+        }
+      }
+    }
+  ]
+}

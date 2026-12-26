@@ -27,51 +27,77 @@
         "pricing": {
           "pricingModel": "freemium",
           "freePlan": "yes",
-          "freeTrial": "unknown",
-          "currency": null,
-          "region": null,
-          "startingPrice": null,
+          "freeTrial": "no",
+          "currency": "USD",
+          "region": "US dollar pricing explicitly stated in official Draftbit plan documentation.",
+          "startingPrice": 0,
           "billingInterval": "annually",
-          "billingUnit": "Standard $12/month billed yearly; Pro $24/month billed yearly. Page uses '$' but does not explicitly identify ISO currency or region.",
+          "billingUnit": "Free plan $0; Standard USD 12/month billed yearly or USD 15 monthly; Pro USD 24/yearly equivalent or USD 30 monthly; Enterprise custom.",
           "minimumSeats": 1,
-          "pricingPageUrl": "https://draftbit.com/pricing/",
-          "checkedAt": "2026-12-11",
-          "status": "requires_confirmation",
+          "pricingPageUrl": "https://docs.draftbit.com/intro/account/plans-and-pricing/",
+          "checkedAt": "2026-12-26",
+          "status": "current",
           "plans": [
             {
               "name": "Free",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 0,
+              "currency": "USD",
               "billingInterval": "monthly",
               "billingUnit": "$0/month, free forever; one open project at a time; 20 agent runs/week; 5,000 one-time credits",
               "minimumQuantity": 1,
               "evidenceRefs": [
-                "draftbit-price"
+                "draftbit-pricing-current-2026-12-26"
               ]
             },
             {
               "name": "Standard",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 12,
+              "currency": "USD",
               "billingInterval": "annually",
               "billingUnit": "$12/month billed yearly; additional editor seats $8/seat/month",
               "minimumQuantity": 1,
               "evidenceRefs": [
-                "draftbit-price"
+                "draftbit-pricing-current-2026-12-26"
+              ],
+              "priceOptions": [
+                {
+                  "price": 15,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per organization/month; one editor seat included",
+                  "status": "current",
+                  "checkedAt": "2026-12-26",
+                  "evidenceRefs": [
+                    "draftbit-pricing-current-2026-12-26"
+                  ]
+                }
               ]
             },
             {
               "name": "Pro",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 24,
+              "currency": "USD",
               "billingInterval": "annually",
               "billingUnit": "$24/month billed yearly; additional editor seats $16/seat/month",
               "minimumQuantity": 1,
               "evidenceRefs": [
-                "draftbit-price"
+                "draftbit-pricing-current-2026-12-26"
+              ],
+              "priceOptions": [
+                {
+                  "price": 30,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per organization/month; one editor seat included",
+                  "status": "current",
+                  "checkedAt": "2026-12-26",
+                  "evidenceRefs": [
+                    "draftbit-pricing-current-2026-12-26"
+                  ]
+                }
               ]
             },
             {
@@ -88,7 +114,7 @@
             }
           ],
           "freePlanEvidenceRefs": [
-            "draftbit-price"
+            "draftbit-pricing-current-2026-12-26"
           ],
           "limits": [
             {
@@ -128,7 +154,7 @@
               ]
             }
           ],
-          "pricingNotes": "Page states staging and production Supabase environments are charged in credits after go-live; from December 9, 2026 the conversion is 1,000 credits to $1. Confirm the displayed dollar currency and regional checkout before publication."
+          "pricingNotes": "Page states staging and production Supabase environments are charged in credits after go-live; from December 9, 2026 the conversion is 1,000 credits to $1. Confirm the displayed dollar currency and regional checkout before publication. Current official page rechecked 2026-12-26: Standard $12/yearly or $15 monthly; Pro $24 yearly or $30 monthly; editor seats $8/$16; 1,000 credits=$1 after go-live. Currency code not explicitly stated; keep existing USD display label as source display, not a universal regional price."
         },
         "evidence": [
           {
@@ -147,6 +173,22 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "The page uses '$' but does not state an ISO currency code or regional price view; currency and region require confirmation."
+          },
+          {
+            "id": "draftbit-pricing-current-2026-12-26",
+            "url": "https://docs.draftbit.com/intro/account/plans-and-pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Free USD 0/month, one open project, 20 agent runs/week on own AI subscription/API key, 5,000 starting credits and web publishing on draftbit.dev.",
+              "Standard USD 12/month billed yearly (monthly list USD 15); additional editor seats USD 8/seat/month; unlimited projects, code export, automated tests, GitHub export and app store publishing.",
+              "Pro USD 24/month billed yearly (monthly list USD 30); additional editor seats USD 16/seat/month; 3 open projects at once, up to 5 agents, MCP integrations, backups, branches and simulators.",
+              "1,000 credits = USD 1 for post-launch Supabase environment usage; staging/production credits billed after go-live.",
+              "Enterprise custom; no long-term commitment, switch plans anytime."
+            ],
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
@@ -493,15 +535,15 @@
           "pricingModel": "freemium",
           "freePlan": "yes",
           "freeTrial": "yes",
-          "currency": "USD",
-          "region": "United States",
+          "currency": null,
+          "region": "United States pricing page; dollar symbols shown without explicit ISO currency code",
           "startingPrice": null,
-          "billingInterval": "unknown",
-          "billingUnit": "US pricing page shows a Free plan and Standard/Premium per-user monthly pricing with monthly/yearly selectors; paid price values could not be reliably mapped from the extracted page text.",
+          "billingInterval": "monthly",
+          "billingUnit": "Free $0 for up to 3 users; Standard $4/user/month billed monthly or $3 annual; Premium $6/user/month monthly or $5 annual; Enterprise custom. 14-day free trial, no credit card. Dollar symbols only; ISO currency not explicit.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://www.zoho.com/us/expense/pricing/",
-          "checkedAt": "2026-12-17",
-          "status": "requires_confirmation",
+          "checkedAt": "2026-12-23",
+          "status": "current",
           "plans": [
             {
               "name": "Free",
@@ -520,9 +562,9 @@
               "name": "Standard",
               "status": "available",
               "price": null,
-              "currency": "USD",
+              "currency": null,
               "billingInterval": "unknown",
-              "billingUnit": "Per-user monthly pricing; page displays separate monthly and yearly options but the extracted text does not reliably map the amounts to each billing option.",
+              "billingUnit": "$4/user/month billed monthly or $3/user/month billed annually; numeric currency code not explicit.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
@@ -535,9 +577,9 @@
               "name": "Premium",
               "status": "available",
               "price": null,
-              "currency": "USD",
+              "currency": null,
               "billingInterval": "unknown",
-              "billingUnit": "Per-user monthly pricing; page displays separate monthly and yearly options but the extracted text does not reliably map the amounts to each billing option.",
+              "billingUnit": "$6/user/month billed monthly or $5/user/month billed annually; numeric currency code not explicit.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
@@ -564,15 +606,15 @@
             "zoho-expense-price"
           ],
           "freeTrialEvidenceRefs": [
-            "zoho-expense-price"
+            "zoho-expense-price-20261217"
           ],
           "trialDetails": {
-            "durationDays": null,
-            "creditCardRequired": "unknown",
-            "trialType": "limited",
-            "notes": "Standard and Premium plan CTAs say Start my free trial; duration and card requirement are not shown in the captured page text.",
+            "durationDays": 14,
+            "creditCardRequired": "no",
+            "trialType": "unknown",
+            "notes": "Zoho Expense offers a 14-day free trial with full feature access and no credit card required; the ongoing Free plan is limited to three users.",
             "evidenceRefs": [
-              "zoho-expense-price"
+              "zoho-expense-price-20261217"
             ]
           },
           "limits": [
@@ -601,22 +643,20 @@
               ]
             }
           ],
-          "pricingNotes": "The official US pricing page now clearly displays Standard at $4/user/month billed monthly or $3/user/month billed annually, and Premium at $6/user/month billed monthly or $5/user/month billed annually. Free remains $0 for up to 3 users and 5GB receipt storage. Because the page shows dollar symbols without an explicit ISO currency code, paid numeric price fields remain null pending strict currency verification. Travel self-booking add-on $9.99/trip; Premium Support from $490/year; Jumpstart from $500/year."
+          "pricingNotes": "Official Zoho Expense US pricing page and FAQ rechecked 2026-12-23. Free is $0 for up to 3 users and 5GB storage; Standard is $4/user/month monthly or $3 annual; Premium is $6 monthly or $5 annual; Enterprise is custom. 14-day free trial with full feature access and no credit card. Active-user and report-based pricing models are available for eligible organizations. Add-ons: self-booking travel $9.99/trip, Premium Support from $490/year and Jumpstart from $500. Dollar symbols are not explicitly ISO-coded; paid numeric fields remain text-only."
         },
         "evidence": [
           {
             "id": "zoho-expense-price",
             "url": "https://www.zoho.com/us/expense/pricing/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-11",
+            "checkedAt": "2026-12-23",
             "supports": [
-              "US pricing page lists Free at $0 with maximum 3 users and 5GB receipt storage",
-              "Standard plan includes features beyond the Free plan and has a Start my free trial CTA",
-              "Premium plan includes features beyond Standard and has a Start my free trial CTA",
-              "Customisable plan is available for large-scale enterprises by quote",
-              "Travel self-booking add-on is listed at $9.99/trip",
-              "Premium Support starts at $490/year and Jumpstart starts at $500/year",
-              "Page states prices are exclusive of local taxes"
+              "US pricing page lists Free at $0 with maximum 3 users and 5GB receipt storage.",
+              "Standard and Premium have paid subscription tiers and free-trial calls to action.",
+              "Enterprise is customizable and quote-based.",
+              "Travel self-booking add-on is $9.99/trip; Premium Support starts at $490/year and Jumpstart starts at $500.",
+              "Page states prices are exclusive of local taxes."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
@@ -624,26 +664,25 @@
           },
           {
             "id": "zoho-expense-price-20261217",
-            "url": "https://www.zoho.com/us/expense/pricing/?show_edition_switch=us",
+            "url": "https://www.zoho.com/us/expense/pricing/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-17",
+            "checkedAt": "2026-12-23",
             "supports": [
-              "Official US pricing page lists Free at $0 for up to 3 users and 5GB receipt storage.",
-              "Standard plan is $4/user/month billed monthly or $3/user/month billed annually.",
-              "Premium plan is $6/user/month billed monthly or $5/user/month billed annually.",
-              "Standard and Premium plans offer a free trial; the official Help Center states 14 days.",
-              "The page uses dollar symbols but does not explicitly identify an ISO currency code for the displayed amounts."
+              "Standard is $4/user/month billed monthly or $3/user/month billed annually.",
+              "Premium is $6/user/month billed monthly or $5/user/month billed annually.",
+              "Zoho Expense offers a 14-day free trial with full feature access and no credit card required.",
+              "The page uses dollar symbols but does not explicitly identify an ISO currency code."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official Zoho Expense US pricing page checked 2026-12-17. Paid amounts remain text-only because the ISO currency code is not explicitly stated."
+            "notes": "Official Zoho Expense US pricing page and FAQ rechecked 2026-12-23. Paid amounts remain text-only because ISO currency is not explicit; trial terms are independently stated in the official FAQ."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "method": "official_source_review",
-          "notes": "Official US pricing page rechecked 2026-12-17. Standard and Premium monthly/annual amounts are now captured in notes; paid numeric fields remain null because ISO currency is not explicit."
+          "notes": "Official Zoho Expense US pricing page and FAQ rechecked 2026-12-23. Free/Standard/Premium/Enterprise tiers, active-user/report models, 14-day no-card trial and add-ons reconciled. ISO currency remains unconfirmed. Profile remains in_progress."
         }
       }
     }

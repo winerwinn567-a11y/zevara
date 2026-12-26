@@ -29,12 +29,12 @@
           "freePlan": "yes",
           "freeTrial": "unknown",
           "currency": null,
-          "region": null,
+          "region": "Official pricing page USD-style dollar display; ISO currency code and GBP/CAD/AUD checkout values not confirmed.",
           "startingPrice": null,
           "billingInterval": "unknown",
-          "billingUnit": "Free $0 forever; Individual Lifetime $29 one-time via AppSumo; Agency Lifetime $79 one-time via AppSumo; Pro $12/month or $8.25/month billed annually at $99/year. Currency code not explicit.",
+          "billingUnit": "Free $0 forever; Individual Lifetime $29 one-time; Agency Lifetime $79 one-time; Pro $12/month or $99/year ($8.25/month equivalent). Dollar symbol displayed; ISO currency not explicitly identified.",
           "pricingPageUrl": "https://tidycal.com/pricing",
-          "checkedAt": "2026-12-11",
+          "checkedAt": "2026-12-24",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -43,9 +43,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "unknown",
-              "billingUnit": "$0 forever; free plan",
+              "billingUnit": "$0 forever; one calendar connection; 1% platform fee on paid Stripe bookings",
               "evidenceRefs": [
-                "tidycal-price"
+                "tidycal-price",
+                "tidycal-price-current-2026-12-25"
               ]
             },
             {
@@ -54,9 +55,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "one_time",
-              "billingUnit": "$29 one-time payment via AppSumo; crossed-out reference price $144",
+              "billingUnit": "$29 one-time via AppSumo; 10 calendar connections",
               "evidenceRefs": [
-                "tidycal-price"
+                "tidycal-price",
+                "tidycal-price-current-2026-12-25"
               ]
             },
             {
@@ -65,25 +67,38 @@
               "price": null,
               "currency": null,
               "billingInterval": "one_time",
-              "billingUnit": "$79 one-time payment via AppSumo; crossed-out reference price $240",
+              "billingUnit": "$79 one-time via AppSumo; current licenses have 4 team members including owner, 10 calendar connections and 10 SMS segments/month for US/Canada",
               "evidenceRefs": [
-                "tidycal-price"
+                "tidycal-price",
+                "tidycal-price-current-2026-12-25"
               ]
             },
             {
-              "name": "Pro",
+              "name": "Pro — monthly",
               "status": "available",
               "price": null,
               "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "$12/month or $8.25/month billed annually at $99/year",
+              "billingInterval": "monthly",
+              "billingUnit": "$12/month; billed directly by TidyCal through Stripe",
               "evidenceRefs": [
-                "tidycal-price"
+                "tidycal-price-current-2026-12-25"
+              ]
+            },
+            {
+              "name": "Pro — annual",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$99/year ($8.25/month equivalent)",
+              "evidenceRefs": [
+                "tidycal-price-current-2026-12-25"
               ]
             }
           ],
           "freePlanEvidenceRefs": [
-            "tidycal-price"
+            "tidycal-price",
+            "tidycal-price-current-2026-12-25"
           ],
           "limits": [
             {
@@ -95,7 +110,7 @@
               "appliesTo": "free_plan",
               "status": "available",
               "evidenceRefs": [
-                "tidycal-price"
+                "tidycal-price-current-2026-12-25"
               ]
             },
             {
@@ -107,7 +122,7 @@
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "tidycal-price"
+                "tidycal-price-current-2026-12-25"
               ]
             },
             {
@@ -119,7 +134,7 @@
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "tidycal-price"
+                "tidycal-price-current-2026-12-25"
               ]
             },
             {
@@ -131,35 +146,47 @@
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "tidycal-price"
+                "tidycal-price-current-2026-12-25"
+              ]
+            },
+            {
+              "metric": "Team members",
+              "planName": "Agency Lifetime",
+              "value": 4,
+              "unit": "members including owner",
+              "period": "included for licenses purchased on/after 2026-09-01",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "tidycal-price-current-2026-12-25"
               ]
             },
             {
               "metric": "SMS reminders",
               "planName": "Agency Lifetime",
               "value": 10,
-              "unit": "messages",
-              "period": "per month; US and Canada",
+              "unit": "segments",
+              "period": "per month; US and Canada; licenses purchased on/after 2026-09-01",
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "tidycal-price"
+                "tidycal-price-current-2026-12-25"
               ]
             },
             {
-              "metric": "SMS reminders",
+              "metric": "Team members",
               "planName": "Pro",
               "value": "unlimited",
-              "unit": "messages",
+              "unit": "members",
               "period": "included",
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "tidycal-price"
+                "tidycal-price-current-2026-12-25"
               ]
             }
           ],
-          "pricingNotes": "Individual Lifetime and Agency Lifetime deals are sold through AppSumo, not directly through TidyCal checkout. Free, Individual Lifetime and Agency Lifetime plans charge a 1% platform fee on paid bookings in addition to Stripe fees; Pro has no platform fee. Currency code is not explicit."
+          "pricingNotes": "Current official pricing page and FAQ distinguish Free, two AppSumo lifetime purchases and a direct recurring Pro subscription. Free, Individual Lifetime and Agency Lifetime apply a 1% platform fee on paid Stripe bookings; Pro has no platform fee. Current Agency licenses purchased on/after 2026-09-01 have four team members including owner and 10 SMS segments/month; earlier licenses may retain grandfathered limits. Dollar symbol is visible but ISO currency is not explicitly identified; numeric currency fields remain null."
         },
         "evidence": [
           {
@@ -179,13 +206,31 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Currency code is not explicit; lifetime offers are sold through AppSumo and are not direct TidyCal checkout prices."
+          },
+          {
+            "id": "tidycal-price-current-2026-12-25",
+            "url": "https://tidycal.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-24",
+            "supports": [
+              "Free plan $0 forever",
+              "Individual Lifetime $29 one-time via AppSumo",
+              "Agency Lifetime $79 one-time via AppSumo",
+              "Pro $12/month or $99/year ($8.25/month equivalent)",
+              "Free has one calendar connection; Individual and current Agency have 10; Pro unlimited",
+              "Current Agency licenses have four team members including owner and 10 SMS segments per month for US and Canadian numbers; earlier licenses retain legacy entitlements",
+              "Free and lifetime plans charge a 1% platform fee on paid Stripe bookings; Pro has no platform fee"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official pricing page and linked TidyCal FAQ rechecked 2026-12-25. Currency code is not explicitly stated; prices remain unnormalized. Lifetime plans are sold via AppSumo, Pro directly through TidyCal/Stripe."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-11",
+          "reviewedAt": "2026-12-24",
           "reviewer": null,
           "method": "official_source_review",
-          "notes": "Initial capture from official pricing page; only explicit currency and billing terms are structured numerically."
+          "notes": "Official pricing page and FAQ rechecked 2026-12-25 WIB (2026-12-24 UTC); plan types, billing cadence and current entitlements structured. Currency code remains unconfirmed; independent full-profile QA pending."
         }
       }
     },
@@ -213,7 +258,7 @@
           "billingInterval": "annually",
           "billingUnit": "Starter $16/month billed annually or $20 monthly; Standard $27/month billed annually or $34 monthly; Premium $55/month billed annually or $69 monthly.",
           "pricingPageUrl": "https://www.acuityscheduling.com/pricing?entry_point=acuity&btn=nav",
-          "checkedAt": "2026-12-11",
+          "checkedAt": "2026-12-26",
           "status": "current",
           "plans": [
             {
@@ -391,6 +436,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "USD is explicit; trial and calendar limits are clear."
+          },
+          {
+            "id": "acuity-pricing-current-2026-12-26",
+            "url": "https://www.acuityscheduling.com/pricing?entry_point=acuity&btn=nav",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "All prices explicitly in USD and exclude applicable taxes.",
+              "Starter USD 16/month billed annually or USD 20 monthly; Standard USD 27 annually or USD 34 monthly; Premium USD 55 annually or USD 69 monthly.",
+              "All paid plans include a 7-day free trial with no credit card; annual billing saves 20%."
+            ],
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
@@ -419,11 +478,11 @@
           "pricingModel": "subscription",
           "freePlan": "no",
           "freePlanEvidenceRefs": [
-            "thinkific-pricing"
+            "thinkific-pricing-current-2026-12-26"
           ],
           "freeTrial": "yes",
           "freeTrialEvidenceRefs": [
-            "thinkific-pricing"
+            "thinkific-pricing-current-2026-12-26"
           ],
           "currency": "USD",
           "region": "United States pricing reference; USD confirmed by Thinkific's official 2026 pricing update.",
@@ -431,7 +490,7 @@
           "billingInterval": "annually",
           "billingUnit": "Start begins at $82/month billed annually or $109/month billed monthly; Grow $164/$219; Expand $374/$499. Annual billing is advertised as 25% savings. Plus is custom quote.",
           "pricingPageUrl": "https://www.thinkific.com/pricing/",
-          "checkedAt": "2026-12-14",
+          "checkedAt": "2026-12-26",
           "status": "current",
           "plans": [
             {
@@ -447,10 +506,11 @@
                   "currency": "USD",
                   "billingInterval": "monthly",
                   "status": "current",
-                  "checkedAt": "2026-12-14",
+                  "checkedAt": "2026-12-26",
                   "evidenceRefs": [
                     "thinkific-pricing",
-                    "thinkific-usd"
+                    "thinkific-usd",
+                    "thinkific-pricing-current-2026-12-26"
                   ]
                 },
                 {
@@ -458,16 +518,18 @@
                   "currency": "USD",
                   "billingInterval": "annually",
                   "status": "current",
-                  "checkedAt": "2026-12-14",
+                  "checkedAt": "2026-12-26",
                   "evidenceRefs": [
                     "thinkific-pricing",
-                    "thinkific-usd"
+                    "thinkific-usd",
+                    "thinkific-pricing-current-2026-12-26"
                   ]
                 }
               ],
               "evidenceRefs": [
                 "thinkific-pricing",
-                "thinkific-usd"
+                "thinkific-usd",
+                "thinkific-pricing-current-2026-12-26"
               ]
             },
             {
@@ -483,10 +545,11 @@
                   "currency": "USD",
                   "billingInterval": "monthly",
                   "status": "current",
-                  "checkedAt": "2026-12-14",
+                  "checkedAt": "2026-12-26",
                   "evidenceRefs": [
                     "thinkific-pricing",
-                    "thinkific-usd"
+                    "thinkific-usd",
+                    "thinkific-pricing-current-2026-12-26"
                   ]
                 },
                 {
@@ -494,16 +557,18 @@
                   "currency": "USD",
                   "billingInterval": "annually",
                   "status": "current",
-                  "checkedAt": "2026-12-14",
+                  "checkedAt": "2026-12-26",
                   "evidenceRefs": [
                     "thinkific-pricing",
-                    "thinkific-usd"
+                    "thinkific-usd",
+                    "thinkific-pricing-current-2026-12-26"
                   ]
                 }
               ],
               "evidenceRefs": [
                 "thinkific-pricing",
-                "thinkific-usd"
+                "thinkific-usd",
+                "thinkific-pricing-current-2026-12-26"
               ]
             },
             {
@@ -519,10 +584,11 @@
                   "currency": "USD",
                   "billingInterval": "monthly",
                   "status": "current",
-                  "checkedAt": "2026-12-14",
+                  "checkedAt": "2026-12-26",
                   "evidenceRefs": [
                     "thinkific-pricing",
-                    "thinkific-usd"
+                    "thinkific-usd",
+                    "thinkific-pricing-current-2026-12-26"
                   ]
                 },
                 {
@@ -530,16 +596,18 @@
                   "currency": "USD",
                   "billingInterval": "annually",
                   "status": "current",
-                  "checkedAt": "2026-12-14",
+                  "checkedAt": "2026-12-26",
                   "evidenceRefs": [
                     "thinkific-pricing",
-                    "thinkific-usd"
+                    "thinkific-usd",
+                    "thinkific-pricing-current-2026-12-26"
                   ]
                 }
               ],
               "evidenceRefs": [
                 "thinkific-pricing",
-                "thinkific-usd"
+                "thinkific-usd",
+                "thinkific-pricing-current-2026-12-26"
               ]
             },
             {
@@ -550,7 +618,8 @@
               "billingInterval": "custom",
               "billingUnit": "Premium enterprise offering; contact sales.",
               "evidenceRefs": [
-                "thinkific-pricing"
+                "thinkific-pricing",
+                "thinkific-pricing-current-2026-12-26"
               ]
             }
           ],
@@ -560,7 +629,7 @@
             "trialType": "unknown",
             "notes": "Official FAQ says there is no free plan and every account starts with a 30-day free trial. Card requirement is not stated in the captured page.",
             "evidenceRefs": [
-              "thinkific-pricing"
+              "thinkific-pricing-current-2026-12-26"
             ]
           },
           "pricingNotes": "Thinkific's official 2026 pricing update confirms the current USD amounts. Branded mobile app is a separate $199/month add-on unless included on select Plus plans; it is not included in the base plan starting price.",
@@ -686,6 +755,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Thinkific support article explicitly identifies USD and confirms the current pricing update."
+          },
+          {
+            "id": "thinkific-pricing-current-2026-12-26",
+            "url": "https://www.thinkific.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current plans are Start USD 109/month or USD 82 annual equivalent; Grow USD 219 monthly or USD 164 annual equivalent; Expand USD 499 monthly or USD 374 annual equivalent; Thinkific Plus custom.",
+              "No permanent free plan; every self-serve plan begins with a 30-day free trial.",
+              "Annual billing saves 25%; Start/Grow/Expand support up to 10,000 current students, with distinct community and admin limits."
+            ],
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {

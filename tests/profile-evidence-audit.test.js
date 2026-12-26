@@ -81,7 +81,7 @@ test("does not convert in-progress profiles into verified records", () => {
   assert.equal(JSON.stringify(input), before);
 });
 
-test("audits all 1229 source-backed profiles without mutating catalog or batches", () => {
+test("audits all 1250 source-backed profiles without mutating catalog or batches", () => {
   const fs = require("node:fs");
   const path = require("node:path");
   const root = path.join(__dirname, "..");
@@ -92,10 +92,10 @@ test("audits all 1229 source-backed profiles without mutating catalog or batches
   }));
   const beforeCatalog = JSON.stringify(catalog);
   const beforeBatches = JSON.stringify(batches);
-  const report = auditProfileEvidence({ catalog, batches, today: "2026-12-18" });
-  assert.equal(report.metrics.profileCount, 1229);
+  const report = auditProfileEvidence({ catalog, batches, today: new Date().toISOString().slice(0, 10) });
+  assert.equal(report.metrics.profileCount, 1250);
   assert.equal(report.metrics.evidenceCoverage, 100);
-  assert.equal(report.reviewStates.in_progress, 1226);
+  assert.equal(report.reviewStates.in_progress, 1247);
   assert.equal(report.metrics.verifiedProfiles, 0);
   assert.equal(report.metrics.currentPricingEvidenceMatched, report.metrics.currentPricingProfiles);
   assert.equal(report.errors.length, 0, JSON.stringify(report.errors.slice(0, 20), null, 2));
@@ -113,15 +113,15 @@ test("evidence audit reports coverage and missing profiles across the full 1,250
   const batches = fs.readdirSync(batchDir).filter(name => name.endsWith(".json")).sort().map(file => ({
     file, data: JSON.parse(fs.readFileSync(path.join(batchDir, file), "utf8"))
   }));
-  const report = auditProfileEvidence({ catalog, batches, today: "2026-12-18" });
+  const report = auditProfileEvidence({ catalog, batches, today: "2026-12-19" });
   assert.equal(report.metrics.catalogCount, 1250);
   assert.equal(report.metrics.uniqueCatalogCount, 1250);
-  assert.equal(report.metrics.coveredCatalogProfiles, 1229);
-  assert.equal(report.metrics.missingCatalogProfiles, 21);
-  assert.equal(report.metrics.catalogCoverage, 98.32);
+  assert.equal(report.metrics.coveredCatalogProfiles, 1250);
+  assert.equal(report.metrics.missingCatalogProfiles, 0);
+  assert.equal(report.metrics.catalogCoverage, 100);
   assert.equal(report.metrics.evidenceCoverage, 100);
-  assert.equal(report.missingProfileCatalogIds.length, 21);
-  assert.equal(report.isCatalogEvidenceComplete, false);
+  assert.equal(report.missingProfileCatalogIds.length, 0);
+  assert.equal(report.isCatalogEvidenceComplete, true);
 });
 
 test("evidence audit strict mode can require every catalog item to have a profile", () => {
@@ -146,11 +146,11 @@ test("CLI runs the complete evidence audit and emits machine-readable JSON", () 
   const root = require("node:path").join(__dirname, "..");
   const result = spawnSync(process.execPath, [
     require("node:path").join(root, "scripts/audit-profile-evidence.js"),
-    "--today=2026-12-18"
+    "--today=" + new Date().toISOString().slice(0, 10)
   ], { encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr || result.stdout);
   const report = JSON.parse(result.stdout);
-  assert.equal(report.metrics.profileCount, 1229);
+  assert.equal(report.metrics.profileCount, 1250);
   assert.equal(report.metrics.evidenceCoverage, 100);
   assert.equal(report.metrics.currentPricingEvidenceCoverage, 100);
   assert.equal(report.errors.length, 0);

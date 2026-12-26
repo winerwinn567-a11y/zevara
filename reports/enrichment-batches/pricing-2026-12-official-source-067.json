@@ -4,187 +4,6 @@
   "description": "Official-source pricing enrichment for catalog IDs 380–382, 384 and 385: Deepgram, AssemblyAI, Cartesia, LangChain framework and LangSmith. Separates speech API usage meters and credits, managed voice-agent costs, open-source framework licensing, and LangSmith commercial seat/LSU pricing.",
   "records": [
     {
-      "catalogId": 380,
-      "name": "Deepgram",
-      "profile": {
-        "schemaVersion": "1.0",
-        "reviewState": "in_progress",
-        "identity": {
-          "vendorName": "Deepgram",
-          "productName": "Deepgram Voice AI APIs",
-          "productUrl": "https://deepgram.com/pricing",
-          "officialHomepageUrl": "https://deepgram.com/",
-          "lifecycleStatus": "active",
-          "formerlyKnownAs": []
-        },
-        "overview": {
-          "shortDescription": "Speech-to-text, text-to-speech, voice-agent and audio-intelligence APIs billed by audio duration, characters or tokens.",
-          "primaryJobToBeDone": "Build speech recognition, speech synthesis and real-time voice applications.",
-          "useCases": [
-            "Speech-to-text transcription",
-            "Text-to-speech generation",
-            "Real-time voice agents",
-            "Audio intelligence"
-          ],
-          "customerSegments": [
-            "individual",
-            "startup",
-            "small_business",
-            "mid_market",
-            "enterprise"
-          ],
-          "industries": [
-            "AI infrastructure",
-            "Developer tools",
-            "Voice technology"
-          ]
-        },
-        "capabilities": {
-          "platforms": [
-            "web",
-            "api"
-          ],
-          "deploymentModels": [
-            "cloud_saas"
-          ],
-          "apiAvailability": "public_api"
-        },
-        "pricing": {
-          "pricingModel": "mixed",
-          "freePlan": "limited",
-          "freePlanEvidenceRefs": [
-            "deepgram-price"
-          ],
-          "freeTrial": "no",
-          "currency": "USD",
-          "region": "Public USD rates; usage varies by model and product; Growth requires annual prepaid credits.",
-          "startingPrice": 0,
-          "billingInterval": "usage_based",
-          "billingUnit": "$200 introductory credits, then pay-as-you-go usage; Growth requires $4,000+ annual prepaid credits; Enterprise custom.",
-          "status": "current",
-          "pricingPageUrl": "https://deepgram.com/pricing",
-          "checkedAt": "2026-12-14",
-          "plans": [
-            {
-              "name": "Pay as you go",
-              "status": "available",
-              "price": 0,
-              "currency": "USD",
-              "billingInterval": "usage_based",
-              "billingUnit": "$200 introductory credits; after credits are used, usage is billed by product and model.",
-              "evidenceRefs": [
-                "deepgram-price"
-              ]
-            },
-            {
-              "name": "Growth",
-              "status": "available",
-              "price": 4000,
-              "currency": "USD",
-              "billingInterval": "annually",
-              "billingUnit": "$4,000+ annual prepaid credits redeemed against actual usage; advertised savings up to 20%.",
-              "evidenceRefs": [
-                "deepgram-price"
-              ]
-            },
-            {
-              "name": "Enterprise",
-              "status": "custom_quote",
-              "price": null,
-              "currency": null,
-              "billingInterval": "custom",
-              "billingUnit": "Custom pricing for large volume, data, deployment or support requirements.",
-              "evidenceRefs": [
-                "deepgram-price"
-              ]
-            }
-          ],
-          "limits": [
-            {
-              "metric": "introductory_credits",
-              "planName": "Pay as you go",
-              "value": 200,
-              "unit": "USD credits",
-              "period": "one_time",
-              "appliesTo": "free_plan",
-              "status": "available",
-              "evidenceRefs": [
-                "deepgram-price"
-              ]
-            },
-            {
-              "metric": "nova3_monolingual_stt",
-              "planName": "Pay as you go",
-              "value": 0.0048,
-              "unit": "USD/minute",
-              "period": "usage_based",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "deepgram-price"
-              ]
-            },
-            {
-              "metric": "nova3_multilingual_stt",
-              "planName": "Pay as you go",
-              "value": 0.0058,
-              "unit": "USD/minute",
-              "period": "usage_based",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "deepgram-price"
-              ]
-            },
-            {
-              "metric": "aura2_tts",
-              "planName": "Pay as you go",
-              "value": 0.03,
-              "unit": "USD/1000 characters",
-              "period": "usage_based",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "deepgram-price"
-              ]
-            },
-            {
-              "metric": "voice_agent_standard",
-              "planName": "Pay as you go",
-              "value": 0.075,
-              "unit": "USD/minute",
-              "period": "usage_based",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "deepgram-price"
-              ]
-            }
-          ],
-          "regionalPricing": [],
-          "pricingNotes": "Pay-as-you-go has no minimum and no card required; the page advertises $200 in introductory credits, not an unlimited permanent free tier. Growth is an annual prepaid credit commitment from $4,000+, redeemed against actual usage. Speech-to-text, TTS, Voice Agent and Audio Intelligence have distinct meters. Current examples: Nova-3 monolingual $0.0048/min, multilingual $0.0058/min; Aura-2 TTS $0.030/1,000 characters; Standard Voice Agent $0.075/min. Model/add-on prices and promotional rates can change; verify exact product meter before estimating total cost."
-        },
-        "evidence": [
-          {
-            "id": "deepgram-price",
-            "url": "https://deepgram.com/pricing",
-            "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-14",
-            "evidenceLevel": "primary",
-            "supports": [
-              "$200 introductory credits; Growth from $4,000+ annually; Enterprise custom; Nova-3 STT, Aura-2 TTS and Voice Agent usage rates."
-            ]
-          }
-        ],
-        "review": {
-          "reviewedAt": "2026-12-14",
-          "reviewer": null,
-          "method": "official_source_review",
-          "notes": "$200 credit is not a recurring free plan; all prices remain in progress pending independent review."
-        }
-      }
-    },
-    {
       "catalogId": 381,
       "name": "AssemblyAI",
       "profile": {
@@ -234,17 +53,39 @@
         },
         "pricing": {
           "pricingModel": "usage_based",
-          "freePlan": "no",
-          "freeTrial": "unknown",
+          "freePlan": "limited",
+          "freeTrial": "yes",
           "currency": "USD",
           "region": "Published self-serve rates in USD per audio hour; custom rates and limits available by sales agreement.",
-          "startingPrice": 0.01,
+          "startingPrice": 0.15,
           "billingInterval": "usage_based",
           "billingUnit": "Pay-as-you-go per audio hour; custom pricing for rate limits, concurrency and enterprise workloads.",
           "status": "current",
           "pricingPageUrl": "https://www.assemblyai.com/pricing/",
-          "checkedAt": "2026-12-14",
+          "checkedAt": "2026-12-26",
           "plans": [
+            {
+              "name": "Pre-recorded STT 3.7",
+              "status": "available",
+              "price": 0.21,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "USD 0.21 per audio hour; pay as you go.",
+              "evidenceRefs": [
+                "assemblyai-pricing-current-2026-12-26"
+              ]
+            },
+            {
+              "name": "Pre-recorded Universal-2",
+              "status": "available",
+              "price": 0.15,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "USD 0.15 per audio hour; pay as you go.",
+              "evidenceRefs": [
+                "assemblyai-pricing-current-2026-12-26"
+              ]
+            },
             {
               "name": "Sync Speech-to-Text API",
               "status": "available",
@@ -253,7 +94,8 @@
               "billingInterval": "usage_based",
               "billingUnit": "$0.30 per audio hour; up to 20 minutes per request.",
               "evidenceRefs": [
-                "assemblyai-price"
+                "assemblyai-price",
+                "assemblyai-pricing-current-2026-12-26"
               ]
             },
             {
@@ -264,7 +106,8 @@
               "billingInterval": "usage_based",
               "billingUnit": "$0.30 per audio hour.",
               "evidenceRefs": [
-                "assemblyai-price"
+                "assemblyai-price",
+                "assemblyai-pricing-current-2026-12-26"
               ]
             },
             {
@@ -275,7 +118,8 @@
               "billingInterval": "usage_based",
               "billingUnit": "$0.45 per audio hour; voice-agent transcription model.",
               "evidenceRefs": [
-                "assemblyai-price"
+                "assemblyai-price",
+                "assemblyai-pricing-current-2026-12-26"
               ]
             },
             {
@@ -286,7 +130,8 @@
               "billingInterval": "usage_based",
               "billingUnit": "$0.62 per audio hour; includes transcript rewriting.",
               "evidenceRefs": [
-                "assemblyai-price"
+                "assemblyai-price",
+                "assemblyai-pricing-current-2026-12-26"
               ]
             },
             {
@@ -297,7 +142,8 @@
               "billingInterval": "custom",
               "billingUnit": "Custom rate limits, enhanced concurrency and enterprise flexibility.",
               "evidenceRefs": [
-                "assemblyai-price"
+                "assemblyai-price",
+                "assemblyai-pricing-current-2026-12-26"
               ]
             }
           ],
@@ -364,7 +210,22 @@
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Pricing is usage-based, not a monthly subscription. Sync and Realtime STT 3.7 are $0.30/audio hour; Realtime Agent $0.45/hour; Dictation API $0.62/hour. Add-ons have separate rates, e.g. speaker diarization $0.12/hour, prompting $0.05/hour, medical mode $0.15/hour. Custom pricing covers enhanced concurrency and custom rate limits. The public pricing page does not establish a permanent free plan; trial/credit availability remains unknown."
+          "pricingNotes": "Pricing is usage-based, not a monthly subscription. Sync and Realtime STT 3.7 are $0.30/audio hour; Realtime Agent $0.45/hour; Dictation API $0.62/hour. Add-ons have separate rates, e.g. speaker diarization $0.12/hour, prompting $0.05/hour, medical mode $0.15/hour. Custom pricing covers enhanced concurrency and custom rate limits. The public pricing page does not establish a permanent free plan; trial/credit availability remains unknown.",
+          "freePlanEvidenceRefs": [
+            "assemblyai-pricing-current-2026-12-26"
+          ],
+          "freeTrialEvidenceRefs": [
+            "assemblyai-pricing-current-2026-12-26"
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "no",
+            "trialType": "limited",
+            "notes": "Free tier provides $50 in transcription credits (up to 185 hours pre-recorded and 333 hours streaming); no credit card required. This is a limited credit allowance, not a permanent unlimited plan.",
+            "evidenceRefs": [
+              "assemblyai-pricing-current-2026-12-26"
+            ]
+          }
         },
         "evidence": [
           {
@@ -376,6 +237,20 @@
             "supports": [
               "Sync STT $0.30/hour, Realtime STT $0.30/hour, Realtime Agent $0.45/hour, Dictation $0.62/hour, add-on and custom pricing."
             ]
+          },
+          {
+            "id": "assemblyai-pricing-current-2026-12-26",
+            "url": "https://www.assemblyai.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Pre-recorded STT 3.7 USD 0.21/audio hour; Universal-2 USD 0.15/hour; Realtime STT 3.7 USD 0.30/hour; Realtime Agent USD 0.45/hour; Dictation USD 0.62/hour.",
+              "Add-ons are separately metered: async diarization USD 0.02/hr, streaming diarization USD 0.12/hr, Medical Mode USD 0.15/hr, Vet Mode USD 0.15/hr, Voice Focus USD 0.10/hr.",
+              "Free tier provides $50 in transcription credits (up to 185 hours pre-recorded and 333 hours streaming), no card; usage is billed per second, no minimums."
+            ],
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
@@ -448,7 +323,7 @@
           "billingUnit": "Free $0; Pro $5/month; Startup $49/month; Scale $299/month; Enterprise custom.",
           "status": "current",
           "pricingPageUrl": "https://www.cartesia.ai/pricing",
-          "checkedAt": "2026-12-14",
+          "checkedAt": "2026-12-26",
           "plans": [
             {
               "name": "Free",
@@ -593,7 +468,7 @@
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Free includes 20,000 monthly speech credits and $1 for voice agents; commercial use requires a paid plan. Pro $5/month, Startup $49/month, Scale $299/month. Managed Agents cost $0.03/minute; Cartesia-provided phone numbers add $0.014/minute. LLM usage is billed separately. TTS/STT credits and voice-agent prepaid dollars are separate balances. Published minute equivalents are estimates and depend on model/usage."
+          "pricingNotes": "Free includes 20,000 monthly speech credits and $1 for voice agents; commercial use requires a paid plan. Pro $5/month, Startup $49/month, Scale $299/month. Managed Agents cost $0.03/minute; Cartesia-provided phone numbers add $0.014/minute. LLM usage is billed separately. TTS/STT credits and voice-agent prepaid dollars are separate balances. Published minute equivalents are estimates and depend on model/usage. Current official page confirms speech credits and prepaid Managed Agent dollars are separate balances; Free $1, Pro $5, Startup $49, Scale $299 agent balances. Managed Agent minutes USD 0.03/minute; US Cartesia phone numbers add USD 0.014/minute; LLM billed separately."
         },
         "evidence": [
           {
@@ -605,6 +480,22 @@
             "supports": [
               "Free 20,000 monthly credits and $1 agent balance; Pro $5/month; Startup $49/month; Scale $299/month; managed agents $0.03/minute and telephony $0.014/minute."
             ]
+          },
+          {
+            "id": "cartesia-pricing-current-2026-12-26",
+            "url": "https://www.cartesia.ai/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Free USD 0/month: 20,000 speech credits/month for TTS/STT and USD 1 prepaid Managed Agent balance; no commercial-use license.",
+              "Pro USD 5/month: 100,000 speech credits and USD 5 agent balance; commercial use license and instant voice cloning.",
+              "Startup USD 49/month: 1.25M credits and USD 49 agent balance; professional voice cloning and organizations.",
+              "Scale USD 299/month: 8M credits and USD 299 agent balance; priority support and high concurrency.",
+              "Enterprise custom credits and agent usage. Managed Agents USD 0.03/minute; Cartesia-provided US phone numbers add USD 0.014/minute; LLM usage billed separately. Speech credits and agent dollars are separate balances."
+            ],
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
@@ -702,6 +593,19 @@
             "supports": [
               "LangChain is an open-source framework for building LLM-powered applications and agents."
             ]
+          },
+          {
+            "id": "langchain-open-source-pricing-status-2026-12-26",
+            "url": "https://www.langchain.com/langchain",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "LangChain framework is open source and free to use under its published license; no separate paid subscription is required to install/use the framework.",
+              "LangSmith is a separate observability/deployment product with its own Developer, Plus and Enterprise pricing; do not merge LangSmith subscription prices into the LangChain framework profile."
+            ],
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
@@ -775,7 +679,7 @@
           "billingUnit": "Developer $0/seat; Plus $39/seat/month; Enterprise custom; additional usage billed by service.",
           "status": "current",
           "pricingPageUrl": "https://www.langchain.com/pricing",
-          "checkedAt": "2026-12-14",
+          "checkedAt": "2026-12-26",
           "plans": [
             {
               "name": "Developer",
@@ -898,6 +802,20 @@
             "supports": [
               "LangSmith Developer $0/seat with 5,000 base traces/month; Plus $39/seat/month with 10,000 base traces/month; Enterprise custom; Developer and Plus include 7 and 37 monthly LSUs respectively; Engine LSU rate $1."
             ]
+          },
+          {
+            "id": "langsmith-pricing-current-2026-12-26",
+            "url": "https://www.langchain.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Developer USD 0/seat/month includes up to 5,000 base traces/month; Plus USD 39/seat/month includes 10,000 base traces/month; Enterprise custom.",
+              "Developer has one seat; Plus supports unlimited seats at USD 39/seat/month; usage beyond included trace allowances is pay-as-you-go.",
+              "Plus includes one small serverless Agent Server; additional Agent Server, Fleet, Engine, Sandboxes and Gateway usage are separately metered in LangChain Standard Units (LSUs)."
+            ],
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
