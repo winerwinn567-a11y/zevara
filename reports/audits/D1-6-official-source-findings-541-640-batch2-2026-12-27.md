@@ -28,4 +28,9 @@
 
 ## Validation
 
-Automated validation is pending on profile-data commit `76688169022f4c6540dd763fcbdb80f9b4a9db43`. Test baselines reflect +36 price options (30 Zoho Creator regional options, 6 Sortly billing options) and +7 usage-limit records (Zoho Projects workflow actions, Fishbowl shipments, ShipHero shipments/store connections). No test assertions were removed or weakened.
+Automated validation passed on profile-data commit `76688169022f4c6540dd763fcbdb80f9b4a9db43`:
+- Catalog foundation: run `52000847465` passed.
+- BENITEZH regression: run `52000847483` passed.
+- Zevara source regression: run `52000847488` passed.
+
+Test baselines reflect +36 price options (30 Zoho Creator regional options, 6 Sortly billing options) and +7 usage-limit records (Zoho Projects workflow actions, Fishbowl shipments, ShipHero shipments/store connections). No test assertions were removed or weakened. Vercel Preview is READY on older commit `34f8ea6a6438f51314d27adcf0b7be0ece040739`; no Preview deployment was returned for `76688169...`. Production/Main unchanged.
