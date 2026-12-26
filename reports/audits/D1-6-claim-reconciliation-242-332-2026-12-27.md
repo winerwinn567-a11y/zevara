@@ -25,4 +25,10 @@
 
 ## Validation
 
-Profile-data commit `e95eb4c6e131057ae30b79bf13956bd092071654` contains an evidence-timestamp-only refresh. No plan prices, limits or test baselines changed. Production/Main unchanged.
+Automated validation passed on profile-data commit `e95eb4c6e131057ae30b79bf13956bd092071654`:
+- BENITEZH push regression run `52003001485` passed.
+- Catalog foundation run `52003001516` passed.
+- BENITEZH PR regression run `52003008803` passed.
+- Zevara PR source regression run `52003008801` passed.
+
+This commit contains an evidence-timestamp-only refresh. No plan prices, limits or test baselines changed. Production/Main unchanged.
