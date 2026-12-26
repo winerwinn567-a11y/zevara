@@ -26,60 +26,92 @@
           "formerlyKnownAs": []
         },
         "pricing": {
-          "pricingModel": "freemium",
-          "freePlan": "yes",
+          "pricingModel": "per_seat",
+          "freePlan": "no",
           "freeTrial": "yes",
-          "currency": "USD",
-          "region": "USD vendor display; regional taxes/currency and local checkout may vary",
+          "currency": null,
+          "region": "Krisp pricing page displays dollar amounts but does not explicitly name the currency; confirm checkout currency for each market.",
           "startingPrice": 8,
-          "billingInterval": "unknown",
-          "billingUnit": "See plan-level unit; per seat, agent, organizer, license, endpoint, message or contract as applicable.",
+          "billingInterval": "annually",
+          "billingUnit": "USD-like dollar display per user/month billed annually; currency code unconfirmed.",
           "minimumSeats": null,
           "pricingPageUrl": "https://krisp.ai/pricing/",
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-26",
           "status": "current",
           "plans": [
-            {
-              "name": "Free trial",
-              "status": "available",
-              "price": 0,
-              "currency": "USD",
-              "billingInterval": "unknown",
-              "billingUnit": "7 days; no card; full premium feature access",
-              "minimumQuantity": null,
-              "region": "USD official vendor display; verify localized checkout",
-              "evidenceRefs": [
-                "krisp-pricing-001-official"
-              ]
-            },
             {
               "name": "Core",
               "status": "available",
               "price": 8,
-              "currency": "USD",
+              "currency": null,
               "billingInterval": "annually",
-              "billingUnit": "per user/month billed annually; $16/user/month monthly",
-              "minimumQuantity": null,
-              "region": "USD official vendor display; verify localized checkout",
+              "billingUnit": "per user/month billed annually; $16 per user/month monthly; 10 GB storage; 1 hour/day accent conversion.",
               "evidenceRefs": [
-                "krisp-pricing-001-official"
+                "krisp-pricing-current-2026-12-26"
+              ],
+              "priceOptions": [
+                {
+                  "price": 16,
+                  "currency": null,
+                  "billingInterval": "monthly",
+                  "billingUnit": "per user/month",
+                  "status": "current",
+                  "checkedAt": "2026-12-26",
+                  "evidenceRefs": [
+                    "krisp-pricing-current-2026-12-26"
+                  ]
+                }
               ]
             },
             {
-              "name": "Other team tiers",
-              "status": "unknown",
-              "price": null,
-              "currency": "USD",
-              "billingInterval": "unknown",
-              "billingUnit": "public pricing not confirmed",
-              "minimumQuantity": null,
-              "region": "USD official vendor display; verify localized checkout",
+              "name": "Advanced",
+              "status": "available",
+              "price": 15,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "per user/month billed annually; $30 per user/month monthly; 60 GB storage; SSO/SCIM and advanced admin controls.",
               "evidenceRefs": [
-                "krisp-pricing-001-official"
+                "krisp-pricing-current-2026-12-26"
+              ],
+              "priceOptions": [
+                {
+                  "price": 30,
+                  "currency": null,
+                  "billingInterval": "monthly",
+                  "billingUnit": "per user/month",
+                  "status": "current",
+                  "checkedAt": "2026-12-26",
+                  "evidenceRefs": [
+                    "krisp-pricing-current-2026-12-26"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "organization",
+              "evidenceRefs": [
+                "krisp-pricing-current-2026-12-26"
               ]
             }
           ],
-          "pricingNotes": "7-day free trial, no card required. Core is $8/user/month billed annually or $16 monthly. Core includes unlimited AI note-taker, transcription, noise cancellation and recording. Premium feature access during trial; detailed team/enterprise tiers not reliably exposed in page capture. Do not infer further tier pricing."
+          "pricingNotes": "Krisp Meeting AI currently has no ongoing free plan: 7-day $0 trial, no credit card, then Core $8/user/month billed annually or $16 monthly; Advanced $15 annual equivalent or $30 monthly; Enterprise custom. The page uses $ without explicit ISO currency code, so currency remains unconfirmed. Krisp Call Center AI and developer API/SDK pricing are separate products and are not merged.",
+          "freeTrialEvidenceRefs": [
+            "krisp-pricing-current-2026-12-26"
+          ],
+          "trialDetails": {
+            "durationDays": 7,
+            "creditCardRequired": "no",
+            "trialType": "limited",
+            "notes": "7-day trial includes premium features; accent conversion remains limited. No ongoing free plan is listed.",
+            "evidenceRefs": [
+              "krisp-pricing-current-2026-12-26"
+            ]
+          }
         },
         "monetization": {
           "affiliateStatus": "not_checked",
@@ -99,6 +131,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor page checked; unpublished or region-dependent values remain null."
+          },
+          {
+            "id": "krisp-pricing-current-2026-12-26",
+            "url": "https://krisp.ai/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Meeting AI offers a 7-day $0 Free Trial with no credit card; no ongoing free plan is listed.",
+              "Core is $8/user/month billed annually or $16 monthly; Advanced is $15/user/month billed annually or $30 monthly; Enterprise custom.",
+              "Core includes 10 GB storage and one hour/day accent conversion; Advanced includes 60 GB storage, SSO/SCIM and advanced controls; dollar currency code not stated on page."
+            ],
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
