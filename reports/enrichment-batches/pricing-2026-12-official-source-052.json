@@ -190,7 +190,7 @@
           "regionalPricing": [],
           "pricingNotes": "Upsun Cloud has no fixed bundled plans: €9/project/month project fee plus resource usage. Application shared CPU €0.033/hour, guaranteed CPU €0.100/hour, memory €0.013/GB/hour, disk €0.49/GB/month, backups €0.10/GB/month, egress €0.03/GB after 10 GB included, and user licenses €10/user/month. 15-day free trial, no card, with monthly credit covering first project fee + one user license. Resource prices billed per second; hourly prices are estimates using 732 hours.",
           "pricingPageUrl": "https://upsun.com/pricing/",
-          "checkedAt": "2026-12-14"
+          "checkedAt": "2026-12-26"
         },
         "evidence": [
           {
@@ -204,6 +204,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Upsun states there are no plans or bundles; resource allocation is billed per second."
+          },
+          {
+            "id": "upsun-pricing-current-2026-12-26",
+            "url": "https://upsun.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Upsun Cloud has no bundles: USD/EUR-equivalent project fee of EUR 9/project/month plus metered provisioned resources and user licenses.",
+              "Shared CPU EUR 0.033/hour, guaranteed CPU EUR 0.100/hour, memory EUR 0.013/GB/hour, disk EUR 0.49/GB-month, backups EUR 0.10/GB-month, egress EUR 0.03/GB after 10 GB included, user license EUR 10/month.",
+              "15-day free trial with no card; monthly credit covers one project fee and one user license; resources billed by second."
+            ],
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
@@ -386,7 +400,7 @@
           "regionalPricing": [],
           "pricingNotes": "Base plan uses resource-based monthly billing. PlanetScale Postgres Single Node starts at $5/month, High Availability (1 primary + 2 replicas) at $15/month, Metal at $50/month; Vitess starts at $39/month. Neki pricing depends on shard size/count, routers, replicas, storage, backups and network. Additional costs can include backup storage, egress, branch hours, SSO and upgraded support. Enterprise has custom terms.",
           "pricingPageUrl": "https://planetscale.com/pricing",
-          "checkedAt": "2026-12-14"
+          "checkedAt": "2026-12-26"
         },
         "evidence": [
           {
@@ -400,6 +414,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official PlanetScale pricing page. Neki does not display a fixed starting price in the captured page."
+          },
+          {
+            "id": "planetscale-pricing-current-2026-12-26",
+            "url": "https://planetscale.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "PlanetScale Postgres Single Node starts USD 5/month, High Availability USD 15/month and Metal USD 50/month; Vitess starts USD 39/month.",
+              "Pricing is resource-based and depends on compute, topology, storage, backup storage and network; Enterprise has custom terms.",
+              "No universal free tier or trial duration is established by the current pricing page."
+            ],
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
@@ -461,11 +489,11 @@
           "pricingModel": "usage_based",
           "freePlan": "yes",
           "freePlanEvidenceRefs": [
-            "cockroach-continuum-pricing"
+            "cockroachdb-continuum-pricing-current-2026-12-26"
           ],
           "freeTrial": "yes",
           "freeTrialEvidenceRefs": [
-            "cockroach-continuum-pricing"
+            "cockroachdb-continuum-pricing-current-2026-12-26"
           ],
           "currency": "USD",
           "region": "New Cockroach Continuum pricing applies to new Cloud organizations created on or after 2026-09-15; listed example rates are AWS us-east-1 and vary by cloud/region.",
@@ -475,27 +503,36 @@
           "status": "current",
           "plans": [
             {
-              "name": "Cockroach Continuum Standard",
+              "name": "Basic",
               "status": "available",
-              "price": 0.092,
+              "price": 0,
               "currency": "USD",
-              "billingInterval": "usage_based",
-              "billingUnit": "Shared infrastructure; $0.092 per vCPU-hour example rate in AWS us-east-1; storage, backups, data transfer and add-ons billed separately.",
-              "priceFormula": null,
+              "billingInterval": "monthly",
+              "billingUnit": "USD 0/month; first 50 million request units (RUs) and 10 GiB storage free per month; scales to zero.",
               "evidenceRefs": [
-                "cockroach-continuum-pricing"
+                "cockroachdb-continuum-pricing-current-2026-12-26"
               ]
             },
             {
-              "name": "Cockroach Continuum Mission Critical",
+              "name": "Standard",
               "status": "available",
-              "price": 0.162,
+              "price": 0.18,
               "currency": "USD",
               "billingInterval": "usage_based",
-              "billingUnit": "Dedicated infrastructure; $0.162 per vCPU-hour example rate in AWS us-east-1; storage, backups, data transfer and add-ons billed separately.",
-              "priceFormula": null,
+              "billingUnit": "Starts at USD 0.18 per vCPU-hour for 2 vCPU; on-demand compute and storage; up to 200 vCPUs.",
               "evidenceRefs": [
-                "cockroach-continuum-pricing"
+                "cockroachdb-continuum-pricing-current-2026-12-26"
+              ]
+            },
+            {
+              "name": "Advanced",
+              "status": "available",
+              "price": 0.6,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "Starts at USD 0.60 per vCPU-hour for 4 vCPU; provisioned compute and storage with unlimited scaling.",
+              "evidenceRefs": [
+                "cockroachdb-continuum-pricing-current-2026-12-26"
               ]
             },
             {
@@ -504,10 +541,9 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Annual and committed-use contracts with negotiated credits and volume discounts.",
-              "priceFormula": null,
+              "billingUnit": "Annual/multi-year contracts with negotiated credits and volume discounts.",
               "evidenceRefs": [
-                "cockroach-continuum-pricing"
+                "cockroachdb-continuum-pricing-current-2026-12-26"
               ]
             }
           ],
@@ -562,9 +598,18 @@
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "For new Cloud organizations created on/after 2026-09-15, Cockroach Continuum Standard uses shared infrastructure at $0.092/vCPU-hour (AWS us-east-1 example); Mission Critical uses dedicated infrastructure at $0.162/vCPU-hour. New organizations receive 30-day trial with $400 credit; no card required for Standard, card required for Mission Critical. Compute, storage, backups, data transfer and add-ons billed by usage and rates vary by cloud/region. Existing Cloud customers may remain on legacy pricing until renewal or opt-in.",
-          "pricingPageUrl": "https://www.cockroachlabs.com/pricing/",
-          "checkedAt": "2026-12-14"
+          "pricingNotes": "Current CockroachDB Continuum pricing for new deployments: Basic free up to 50M RUs and 10 GiB storage/month; Standard from USD 0.18/vCPU-hour (2 vCPU); Advanced from USD 0.60/vCPU-hour (4 vCPU); Enterprise/committed use custom. New Cloud organizations receive USD 400 credits for 30 days with no card required on Basic/Standard. Legacy Cloud pricing for clusters created before Sep 15, 2026 is no longer available for purchase.",
+          "pricingPageUrl": "https://www.cockroachlabs.com/cockroachdb/pricing/",
+          "checkedAt": "2026-12-26",
+          "trialDetails": {
+            "durationDays": 30,
+            "creditCardRequired": "no",
+            "trialType": "limited",
+            "notes": "New Cloud organizations receive USD 400 in trial credits for 30 days; no credit card required for Basic and Standard. Pricing applies to new clusters after September 15, 2026; legacy plans are no longer sold.",
+            "evidenceRefs": [
+              "cockroachdb-continuum-pricing-current-2026-12-26"
+            ]
+          }
         },
         "evidence": [
           {
@@ -578,6 +623,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "New Continuum pricing applies to new Cloud organizations from 2026-09-15. Existing Cloud organizations may have legacy pricing."
+          },
+          {
+            "id": "cockroachdb-continuum-pricing-current-2026-12-26",
+            "url": "https://www.cockroachlabs.com/cockroachdb/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Basic USD 0/month with 50 million RUs and 10 GiB storage free per month; Standard starts at USD 0.18/vCPU-hour for 2 vCPU; Advanced starts at USD 0.60/vCPU-hour for 4 vCPU.",
+              "New Cloud organizations receive USD 400 credits for 30 days; no credit card required for Basic and Standard.",
+              "Legacy pricing for clusters created before September 15, 2026 is no longer available for purchase; current pricing is CockroachDB Continuum."
+            ],
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
@@ -791,7 +850,7 @@
           "regionalPricing": [],
           "pricingNotes": "Starter free; Builder $20/month flat; Standard $50/month minimum usage; Enterprise $500/month minimum usage. On Standard and Enterprise, usage counts toward the minimum, then excess is pay-as-you-go. Standard trial is three weeks with $300 credits. Starter and Builder have monthly read/write/egress allowances and storage caps; over-limit usage is blocked rather than billed until reset or upgrade. Database meters include storage, reads, writes and egress. BYOC is custom priced.",
           "pricingPageUrl": "https://www.pinecone.io/pricing/",
-          "checkedAt": "2026-12-14"
+          "checkedAt": "2026-12-26"
         },
         "evidence": [
           {
@@ -805,6 +864,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Pinecone pricing page updated November 2026; database billing is metered by storage, reads, writes and egress."
+          },
+          {
+            "id": "pinecone-pricing-current-2026-12-26",
+            "url": "https://www.pinecone.io/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Starter free; Builder USD 20/month flat; Standard USD 50/month minimum usage; Enterprise USD 500/month minimum usage.",
+              "Standard includes a 3-week trial with USD 300 credits; usage above the monthly minimum is pay-as-you-go; Enterprise includes 99.95% uptime SLA and annual commitment.",
+              "Database On-Demand, integrated embedding/reranking and Assistant usage are separately metered."
+            ],
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
