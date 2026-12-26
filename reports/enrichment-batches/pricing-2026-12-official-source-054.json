@@ -53,25 +53,35 @@
         },
         "pricing": {
           "pricingModel": "usage_based",
-          "freePlan": "unknown",
-          "freeTrial": "unknown",
+          "freePlan": "limited",
+          "freeTrial": "no",
           "currency": "USD",
           "region": "USD public cloud billing; cluster rates depend on selected configuration and region.",
-          "startingPrice": null,
+          "startingPrice": 0.03,
           "billingInterval": "usage_based",
           "billingUnit": "Managed cloud clusters incur a fixed hourly fee while running, plus bandwidth, optional backups, extra disk and support.",
           "status": "current",
           "plans": [
             {
-              "name": "Typesense Cloud Pay-as-you-go",
+              "name": "Free Tier",
               "status": "available",
-              "price": null,
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "one_time",
+              "billingUnit": "First 720 cluster hours and 10 GB bandwidth free once per account lifetime; not a recurring free allowance.",
+              "evidenceRefs": [
+                "typesense-cloud-pricing-current-2026-12-26"
+              ]
+            },
+            {
+              "name": "Typesense Cloud Cluster",
+              "status": "available",
+              "price": 0.03,
               "currency": "USD",
               "billingInterval": "usage_based",
-              "billingUnit": "Hourly cluster fee depends on selected RAM/CPU configuration; additional bandwidth, backups, extra disk and optional prioritized support.",
-              "priceFormula": "Hourly cluster configuration fee + bandwidth per GB + optional backup storage per GB-month + extra disk per GB-month + optional support",
+              "billingUnit": "Starts at USD 0.03/cluster-hour (USD 21.60/month at 720 hours); fixed hourly fee continues while cluster is running; bandwidth about USD 0.09–0.12/GB.",
               "evidenceRefs": [
-                "typesense-billing"
+                "typesense-cloud-pricing-current-2026-12-26"
               ]
             }
           ],
@@ -126,9 +136,12 @@
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Typesense Cloud is pay-as-you-go without long-term contracts. The cluster fee is fixed per hour for the selected RAM/CPU configuration and continues while the cluster is running, even with no traffic. Bandwidth is approximately $0.09–$0.12/GB depending on region. Optional backups and extra disk are billed per GB-month; prioritized support is optional. Exact cluster price is shown in the live configuration calculator, not a universal flat plan price.",
-          "pricingPageUrl": "https://cloud-help.typesense.org/article/billing-process",
-          "checkedAt": "2026-12-14"
+          "pricingNotes": "Typesense Cloud is pay-as-you-go with no long-term contract. Cluster compute starts at USD 0.03/hour; bandwidth is approximately USD 0.09–0.12/GB by region; backups and extra disk are separately billed. First 720 hours and 10 GB bandwidth are free once for the lifetime of the account, not a recurring monthly free plan.",
+          "pricingPageUrl": "https://cloud.typesense.org/pricing/calculator",
+          "checkedAt": "2026-12-26",
+          "freePlanEvidenceRefs": [
+            "typesense-cloud-pricing-current-2026-12-26"
+          ]
         },
         "evidence": [
           {
@@ -142,6 +155,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Typesense Cloud billing documentation updated 2026-11-02; the fixed hourly cluster charge continues while provisioned."
+          },
+          {
+            "id": "typesense-cloud-pricing-current-2026-12-26",
+            "url": "https://cloud.typesense.org/pricing/calculator",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Dedicated Typesense Cloud cluster starts at USD 0.03/hour (USD 21.60/month at 720 hours); compute fee continues for every hour the cluster is running.",
+              "First 720 hours and 10 GB bandwidth are free once for the lifetime of the account; not a recurring free plan.",
+              "Bandwidth costs approximately USD 0.09–0.12/GB depending on region; backups and extra disk are billed separately; no long-term contracts."
+            ],
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
@@ -206,25 +233,25 @@
           "freePlan": "unknown",
           "freeTrial": "yes",
           "freeTrialEvidenceRefs": [
-            "elastic-cloud-pricing"
+            "elastic-cloud-pricing-current-2026-12-26"
           ],
           "currency": "USD",
           "region": "Pricing varies by cloud provider, region, deployment model and selected resources.",
-          "startingPrice": null,
-          "billingInterval": "usage_based",
+          "startingPrice": 99,
+          "billingInterval": "monthly",
           "billingUnit": "Elastic Cloud Hosted is resource-based; Serverless is usage-based; pay-as-you-go monthly or prepaid. Self-managed licensing is separate.",
           "status": "current",
           "plans": [
             {
               "name": "Elastic Cloud Hosted",
               "status": "available",
-              "price": null,
+              "price": 99,
               "currency": "USD",
-              "billingInterval": "usage_based",
-              "billingUnit": "Resource-based billing according to cluster capacity and configuration; pay monthly or prepaid.",
+              "billingInterval": "monthly",
+              "billingUnit": "Starts at USD 99/month; resource-based by cloud provider, region, hardware profile and cluster configuration.",
               "priceFormula": null,
               "evidenceRefs": [
-                "elastic-cloud-pricing"
+                "elastic-cloud-pricing-current-2026-12-26"
               ]
             },
             {
@@ -254,9 +281,18 @@
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Elastic Cloud offers Hosted (resource-based), Serverless (usage-based) and Self-managed (license-based) deployment models. Hosted and Serverless support monthly pay-as-you-go or prepaid. Exact prices depend on cloud provider, region, solution and selected resources; the official page directs users to trial or contact sales rather than publishing one universal base price.",
-          "pricingPageUrl": "https://www.elastic.co/pricing/",
-          "checkedAt": "2026-12-14"
+          "pricingNotes": "Elastic Cloud Hosted starts at USD 99/month, but actual cost is resource/configuration based. Elastic Cloud offers a 14-day trial with one hosted deployment and three Serverless projects. Monthly pay-as-you-go or prepaid annual contracts; Self-managed licensing remains separate.",
+          "pricingPageUrl": "https://www.elastic.co/pricing/cloud-hosted",
+          "checkedAt": "2026-12-26",
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "Elastic Cloud offers a 14-day trial with one hosted deployment and three Serverless projects; hosted trial includes up to 8 GB total data-node RAM across two availability zones. Card requirement not stated in official FAQ.",
+            "evidenceRefs": [
+              "elastic-cloud-pricing-current-2026-12-26"
+            ]
+          }
         },
         "evidence": [
           {
@@ -270,6 +306,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Elastic pricing comparison page; no universal numeric starting price is published in the captured page."
+          },
+          {
+            "id": "elastic-cloud-pricing-current-2026-12-26",
+            "url": "https://www.elastic.co/pricing/cloud-hosted",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Elastic Cloud Hosted Standard starts as low as USD 99/month; actual price depends on provider, region, solution, hardware profile and usage.",
+              "Elastic Cloud Serverless is usage-based; Self-managed is license-based; monthly or prepaid billing available.",
+              "Official Elastic Cloud trial lasts 14 days and includes one hosted deployment and three Serverless projects; hosted trial is limited to 8 GB total RAM across two zones."
+            ],
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
@@ -470,7 +520,7 @@
           "regionalPricing": [],
           "pricingNotes": "Grafana Cloud Free is $0 with usage limits and 14-day retention. Pro starts at $19/month platform fee plus usage; metrics Pro starts at $6.50 per 1,000 active series, and Logs Pro starts at $0.05/GB processed, $0.40/GB written and $0.10/GB retained. Enterprise starts at a $25,000 annual spend commitment. Product-specific prices differ across Metrics, Logs, AI, visualization and testing; these examples are not a full bill estimate.",
           "pricingPageUrl": "https://grafana.com/pricing/",
-          "checkedAt": "2026-12-14"
+          "checkedAt": "2026-12-26"
         },
         "evidence": [
           {
@@ -484,6 +534,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Grafana pricing page; prices and allowances vary by product and usage tier."
+          },
+          {
+            "id": "grafana-cloud-pricing-current-2026-12-26",
+            "url": "https://grafana.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Grafana Cloud Free is always free with usage limits and 14-day retention; Pro starts at USD 19/month platform fee plus usage; Enterprise starts at USD 25,000/year spend commitment.",
+              "Metrics Free includes 10K active series; Metrics Pro starts at USD 6.50 per 1K series; product meters differ across metrics, logs, traces and host hours.",
+              "Grafana Cloud pricing is usage-based by product; there is no single platform-wide meter."
+            ],
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
@@ -680,7 +744,7 @@
           "regionalPricing": [],
           "pricingNotes": "Datadog is priced by product and billing unit, not one universal platform subscription. Infrastructure Monitoring Pro is $15/host/month annually or $18 month-to-month/on-demand; Enterprise is $23 annually or $27 monthly/on-demand. APM host is $31/host/month annually or $36 monthly/on-demand; APM ingestion is $0.10/GB. Additional container, custom metrics, logs, spans, network and security products carry separate charges. Infrastructure Basic is contact-sales priced.",
           "pricingPageUrl": "https://www.datadoghq.com/pricing/list/",
-          "checkedAt": "2026-12-14"
+          "checkedAt": "2026-12-26"
         },
         "evidence": [
           {
@@ -694,6 +758,21 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Datadog pricing list; the catalog lists many independent products and billing units."
+          },
+          {
+            "id": "datadog-pricing-current-2026-12-26",
+            "url": "https://www.datadoghq.com/pricing/list/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Infrastructure Pro USD 15/host/month billed annually or USD 18 monthly/on-demand; Enterprise USD 23 annual or USD 27 monthly/on-demand.",
+              "DevSecOps Pro USD 22/host/month annual or USD 27 monthly; DevSecOps Enterprise USD 34 annual or USD 41 monthly.",
+              "Container monitoring USD 1/container/month or USD 0.002/container-hour; custom metrics USD 5/100 per month; Basic requires sales quote.",
+              "Datadog catalog contains many distinct products and billing units; these rates must not be generalized to all modules."
+            ],
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
@@ -895,7 +974,7 @@
           "regionalPricing": [],
           "pricingNotes": "Free is perpetual and includes 100 GB/month ingest, one full platform user, unlimited basic users, 500 synthetic checks and at least 8 days default retention. Standard: first full platform user $10/month, additional full users $99/month (maximum five), core users $49/month. Pro: $349/full platform user/month annual or $418.80 monthly pay-as-you-go. Enterprise custom. Data ingest beyond 100 GB: $0.40/GB Original or $0.60/GB Data Plus; EU data center adds $0.05/GB/month; extra synthetic checks $0.005 each. No per-host or per-agent charges.",
           "pricingPageUrl": "https://newrelic.com/info/pricing",
-          "checkedAt": "2026-12-14"
+          "checkedAt": "2026-12-26"
         },
         "evidence": [
           {
@@ -909,6 +988,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official New Relic pricing page last updated 2026-08-20. No per-host, per-agent or per-container charges."
+          },
+          {
+            "id": "newrelic-pricing-current-2026-12-26",
+            "url": "https://newrelic.com/info/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Free tier is perpetual with 100 GB/month ingest, one full platform user, unlimited basic users and 500 synthetic checks; no card required.",
+              "Standard full platform users: USD 10/month first user, USD 99/month additional users up to five; Pro USD 349/user/month annual commitment or USD 418.80 monthly pay-as-you-go; Core users USD 49.",
+              "Original ingest beyond 100 GB is USD 0.40/GB; Data Plus USD 0.60/GB; EU data-center storage adds USD 0.05/GB/month; no per-host/per-agent charge."
+            ],
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
