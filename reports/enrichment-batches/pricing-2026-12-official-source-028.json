@@ -368,23 +368,47 @@
         "pricing": {
           "pricingModel": "freemium",
           "freePlan": "yes",
-          "freeTrial": "unknown",
-          "currency": null,
+          "freeTrial": "no",
+          "currency": "USD",
           "region": null,
-          "startingPrice": null,
+          "startingPrice": 0,
           "billingInterval": "annually",
           "billingUnit": "Free $0 forever; Pro displays $2.99/month or $35.88 billed annually; Pro+ displays $8.99/month or $107.88 billed annually. ISO currency code not explicit in captured classic IFTTT page.",
-          "pricingPageUrl": "https://ifttt.com/plans",
-          "checkedAt": "2026-12-12",
-          "status": "requires_confirmation",
+          "pricingPageUrl": "https://ifttt.ai/plans",
+          "checkedAt": "2026-12-26",
+          "status": "current",
           "plans": [
             {
               "name": "Free",
               "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "$0 forever; 2 Applets, standard speeds and unlimited Applet runs.",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "1,000 credits/month; unlimited Applets",
+              "evidenceRefs": [
+                "ifttt-plans"
+              ]
+            },
+            {
+              "name": "Starter",
+              "status": "available",
+              "price": 4.99,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "5,000 credits/month",
+              "priceOptions": [
+                {
+                  "price": 41.88,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "annual total",
+                  "status": "current",
+                  "checkedAt": "2026-12-26",
+                  "evidenceRefs": [
+                    "ifttt-plans"
+                  ]
+                }
+              ],
               "evidenceRefs": [
                 "ifttt-plans"
               ]
@@ -392,23 +416,49 @@
             {
               "name": "Pro",
               "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "annually",
-              "billingUnit": "$2.99/month or $35.88 billed annually; up to 20 Applets, faster speeds and multi-action Applets.",
+              "price": 7.99,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "20,000 credits/month; unlimited Applets",
               "evidenceRefs": [
                 "ifttt-plans"
+              ],
+              "priceOptions": [
+                {
+                  "price": 65.88,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "annual total",
+                  "status": "current",
+                  "checkedAt": "2026-12-26",
+                  "evidenceRefs": [
+                    "ifttt-plans"
+                  ]
+                }
               ]
             },
             {
               "name": "Pro+",
               "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "annually",
-              "billingUnit": "$8.99/month or $107.88 billed annually; unlimited Applets, AI services and multiple accounts.",
+              "price": 19.99,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "100,000 credits/month default; configurable monthly credit amount",
               "evidenceRefs": [
                 "ifttt-plans"
+              ],
+              "priceOptions": [
+                {
+                  "price": 167.88,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "annual total",
+                  "status": "current",
+                  "checkedAt": "2026-12-26",
+                  "evidenceRefs": [
+                    "ifttt-plans"
+                  ]
+                }
               ]
             }
           ],
@@ -451,20 +501,69 @@
               "evidenceRefs": [
                 "ifttt-plans"
               ]
+            },
+            {
+              "metric": "credits",
+              "planName": "Free",
+              "value": 1000,
+              "unit": "credits",
+              "period": "month",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "ifttt-plans"
+              ]
+            },
+            {
+              "metric": "credits",
+              "planName": "Starter",
+              "value": 5000,
+              "unit": "credits",
+              "period": "month",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "ifttt-plans"
+              ]
+            },
+            {
+              "metric": "credits",
+              "planName": "Pro",
+              "value": 20000,
+              "unit": "credits",
+              "period": "month",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "ifttt-plans"
+              ]
+            },
+            {
+              "metric": "credits",
+              "planName": "Pro+",
+              "value": 100000,
+              "unit": "credits",
+              "period": "month",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "ifttt-plans"
+              ]
             }
           ],
-          "pricingNotes": "Used classic IFTTT.com pricing, not separate ifttt.ai plans. Prices remain raw text because captured page does not explicitly state ISO currency."
+          "pricingNotes": "IFTTT current plan page migrated to ifttt.ai. Free $0/1K credits; Starter $4.99/month or $41.88/year/5K credits; Pro $7.99/month or $65.88/year/20K credits; Pro+ $19.99/month or $167.88/year/100K default credits, configurable. All plans now have unlimited Applets; old 2/20 Applet caps are obsolete. USD explicitly stated; Team is coming soon and not available."
         },
         "evidence": [
           {
             "id": "ifttt-plans",
-            "url": "https://ifttt.com/plans",
+            "url": "https://ifttt.ai/plans",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-12",
+            "checkedAt": "2026-12-26",
             "supports": [
-              "Free is $0 forever with 2 Applets and unlimited Applet runs",
-              "Pro displays $2.99/month or $35.88 billed annually",
-              "Pro+ displays $8.99/month or $107.88 billed annually"
+              "Current IFTTT.ai plans: Free USD 0/month with 1,000 credits/month; Starter USD 4.99/month or USD 41.88/year with 5,000 credits/month; Pro USD 7.99/month or USD 65.88/year with 20,000 credits/month; Pro+ USD 19.99/month or USD 167.88/year with configurable credits (default 100K).",
+              "All plans include unlimited Applets and all core features; the former 2/20 Applet caps are obsolete since October 28, 2026.",
+              "Prices on ifttt.ai are explicitly US dollars; App Store/Google Play may bill local currency.",
+              "Team plan is listed as coming soon and is not available for purchase."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
