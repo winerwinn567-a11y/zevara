@@ -53,17 +53,41 @@
         },
         "pricing": {
           "pricingModel": "usage_based",
-          "freePlan": "no",
-          "freeTrial": "unknown",
+          "freePlan": "limited",
+          "freeTrial": "yes",
           "currency": "USD",
           "region": "Published self-serve rates in USD per audio hour; custom rates and limits available by sales agreement.",
-          "startingPrice": 0.01,
+          "startingPrice": 0.15,
           "billingInterval": "usage_based",
           "billingUnit": "Pay-as-you-go per audio hour; custom pricing for rate limits, concurrency and enterprise workloads.",
           "status": "current",
           "pricingPageUrl": "https://www.assemblyai.com/pricing/",
-          "checkedAt": "2026-12-14",
+          "checkedAt": "2026-12-26",
           "plans": [
+            {
+              "name": "Pre-recorded STT 3.7",
+              "status": "available",
+              "price": 0.21,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "USD 0.21 per audio hour; pay as you go.",
+              "evidenceRefs": [
+                "assemblyai-pricing-current-2026-12-26",
+                "assemblyai-pricing-current-2026-12-26"
+              ]
+            },
+            {
+              "name": "Pre-recorded Universal-2",
+              "status": "available",
+              "price": 0.15,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "USD 0.15 per audio hour; pay as you go.",
+              "evidenceRefs": [
+                "assemblyai-pricing-current-2026-12-26",
+                "assemblyai-pricing-current-2026-12-26"
+              ]
+            },
             {
               "name": "Sync Speech-to-Text API",
               "status": "available",
@@ -72,7 +96,8 @@
               "billingInterval": "usage_based",
               "billingUnit": "$0.30 per audio hour; up to 20 minutes per request.",
               "evidenceRefs": [
-                "assemblyai-price"
+                "assemblyai-price",
+                "assemblyai-pricing-current-2026-12-26"
               ]
             },
             {
@@ -83,7 +108,8 @@
               "billingInterval": "usage_based",
               "billingUnit": "$0.30 per audio hour.",
               "evidenceRefs": [
-                "assemblyai-price"
+                "assemblyai-price",
+                "assemblyai-pricing-current-2026-12-26"
               ]
             },
             {
@@ -94,7 +120,8 @@
               "billingInterval": "usage_based",
               "billingUnit": "$0.45 per audio hour; voice-agent transcription model.",
               "evidenceRefs": [
-                "assemblyai-price"
+                "assemblyai-price",
+                "assemblyai-pricing-current-2026-12-26"
               ]
             },
             {
@@ -105,7 +132,8 @@
               "billingInterval": "usage_based",
               "billingUnit": "$0.62 per audio hour; includes transcript rewriting.",
               "evidenceRefs": [
-                "assemblyai-price"
+                "assemblyai-price",
+                "assemblyai-pricing-current-2026-12-26"
               ]
             },
             {
@@ -116,7 +144,8 @@
               "billingInterval": "custom",
               "billingUnit": "Custom rate limits, enhanced concurrency and enterprise flexibility.",
               "evidenceRefs": [
-                "assemblyai-price"
+                "assemblyai-price",
+                "assemblyai-pricing-current-2026-12-26"
               ]
             }
           ],
@@ -183,7 +212,22 @@
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Pricing is usage-based, not a monthly subscription. Sync and Realtime STT 3.7 are $0.30/audio hour; Realtime Agent $0.45/hour; Dictation API $0.62/hour. Add-ons have separate rates, e.g. speaker diarization $0.12/hour, prompting $0.05/hour, medical mode $0.15/hour. Custom pricing covers enhanced concurrency and custom rate limits. The public pricing page does not establish a permanent free plan; trial/credit availability remains unknown."
+          "pricingNotes": "Pricing is usage-based, not a monthly subscription. Sync and Realtime STT 3.7 are $0.30/audio hour; Realtime Agent $0.45/hour; Dictation API $0.62/hour. Add-ons have separate rates, e.g. speaker diarization $0.12/hour, prompting $0.05/hour, medical mode $0.15/hour. Custom pricing covers enhanced concurrency and custom rate limits. The public pricing page does not establish a permanent free plan; trial/credit availability remains unknown.",
+          "freePlanEvidenceRefs": [
+            "assemblyai-pricing-current-2026-12-26"
+          ],
+          "freeTrialEvidenceRefs": [
+            "assemblyai-pricing-current-2026-12-26"
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "no",
+            "trialType": "limited",
+            "notes": "Free tier provides $50 in transcription credits (up to 185 hours pre-recorded and 333 hours streaming); no credit card required. This is a limited credit allowance, not a permanent unlimited plan.",
+            "evidenceRefs": [
+              "assemblyai-pricing-current-2026-12-26"
+            ]
+          }
         },
         "evidence": [
           {
@@ -195,6 +239,20 @@
             "supports": [
               "Sync STT $0.30/hour, Realtime STT $0.30/hour, Realtime Agent $0.45/hour, Dictation $0.62/hour, add-on and custom pricing."
             ]
+          },
+          {
+            "id": "assemblyai-pricing-current-2026-12-26",
+            "url": "https://www.assemblyai.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Pre-recorded STT 3.7 USD 0.21/audio hour; Universal-2 USD 0.15/hour; Realtime STT 3.7 USD 0.30/hour; Realtime Agent USD 0.45/hour; Dictation USD 0.62/hour.",
+              "Add-ons are separately metered: async diarization USD 0.02/hr, streaming diarization USD 0.12/hr, Medical Mode USD 0.15/hr, Vet Mode USD 0.15/hr, Voice Focus USD 0.10/hr.",
+              "Free tier provides $50 in transcription credits (up to 185 hours pre-recorded and 333 hours streaming), no card; usage is billed per second, no minimums."
+            ],
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
@@ -267,7 +325,7 @@
           "billingUnit": "Free $0; Pro $5/month; Startup $49/month; Scale $299/month; Enterprise custom.",
           "status": "current",
           "pricingPageUrl": "https://www.cartesia.ai/pricing",
-          "checkedAt": "2026-12-14",
+          "checkedAt": "2026-12-26",
           "plans": [
             {
               "name": "Free",
@@ -424,6 +482,20 @@
             "supports": [
               "Free 20,000 monthly credits and $1 agent balance; Pro $5/month; Startup $49/month; Scale $299/month; managed agents $0.03/minute and telephony $0.014/minute."
             ]
+          },
+          {
+            "id": "cartesia-pricing-current-2026-12-26",
+            "url": "https://www.cartesia.ai/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Free includes 20,000 monthly credits for TTS/STT and USD 1 in Managed Agent calls; commercial use starts on Pro USD 5/month.",
+              "Startup USD 49/month includes USD 49 agent-call credits; Scale USD 299/month includes USD 299 agent-call credits; Enterprise custom.",
+              "Managed Agents cost USD 0.03/minute; Cartesia US phone numbers add USD 0.014/minute and LLM/telephony usage may be separate; TTS/STT and agent credits are distinct."
+            ],
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
@@ -521,6 +593,19 @@
             "supports": [
               "LangChain is an open-source framework for building LLM-powered applications and agents."
             ]
+          },
+          {
+            "id": "langchain-open-source-pricing-status-2026-12-26",
+            "url": "https://www.langchain.com/langchain",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "LangChain framework is open source and free to use under its published license; no separate paid subscription is required to install/use the framework.",
+              "LangSmith is a separate observability/deployment product with its own Developer, Plus and Enterprise pricing; do not merge LangSmith subscription prices into the LangChain framework profile."
+            ],
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
@@ -594,7 +679,7 @@
           "billingUnit": "Developer $0/seat; Plus $39/seat/month; Enterprise custom; additional usage billed by service.",
           "status": "current",
           "pricingPageUrl": "https://www.langchain.com/pricing",
-          "checkedAt": "2026-12-14",
+          "checkedAt": "2026-12-26",
           "plans": [
             {
               "name": "Developer",
@@ -717,6 +802,20 @@
             "supports": [
               "LangSmith Developer $0/seat with 5,000 base traces/month; Plus $39/seat/month with 10,000 base traces/month; Enterprise custom; Developer and Plus include 7 and 37 monthly LSUs respectively; Engine LSU rate $1."
             ]
+          },
+          {
+            "id": "langsmith-pricing-current-2026-12-26",
+            "url": "https://www.langchain.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Developer USD 0/seat/month includes up to 5,000 base traces/month; Plus USD 39/seat/month includes 10,000 base traces/month; Enterprise custom.",
+              "Developer has one seat; Plus supports unlimited seats at USD 39/seat/month; usage beyond included trace allowances is pay-as-you-go.",
+              "Plus includes one small serverless Agent Server; additional Agent Server, Fleet, Engine, Sandboxes and Gateway usage are separately metered in LangChain Standard Units (LSUs)."
+            ],
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
