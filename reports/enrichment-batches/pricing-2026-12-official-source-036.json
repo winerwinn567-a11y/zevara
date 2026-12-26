@@ -58,31 +58,68 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "custom_quote",
-          "freePlan": "unknown",
-          "freeTrial": "unknown",
-          "currency": null,
+          "pricingModel": "usage_based",
+          "freePlan": "yes",
+          "freeTrial": "yes",
+          "currency": "USD",
           "region": "Twilio US pricing page; Segment CDP pricing is customized by customer needs.",
-          "startingPrice": null,
-          "billingInterval": "custom",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
           "billingUnit": "Twilio Segment CDP pricing is customized based on customer requirements; no public numeric price disclosed.",
-          "pricingPageUrl": "https://www.twilio.com/en-us/pricing",
-          "checkedAt": "2026-12-13",
-          "status": "custom_quote",
+          "pricingPageUrl": "https://www.twilio.com/en-us/products/connections/pricing",
+          "checkedAt": "2026-12-26",
+          "status": "current",
           "plans": [
             {
-              "name": "Twilio Segment CDP",
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Up to 1,000 monthly tracked users (MTUs); 2 sources and one warehouse destination; up to 10 seats.",
+              "evidenceRefs": [
+                "twilio-segment-connections-pricing-current-2026-12-26"
+              ]
+            },
+            {
+              "name": "Team",
+              "status": "available",
+              "price": 120,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Starts at USD 120/month; base includes 10,000 MTUs and 10 seats; overage is tiered at USD 12/1,000 MTUs (10,001–25,000), USD 11 (25,001–100,000), USD 10 (100,000+).",
+              "evidenceRefs": [
+                "twilio-segment-connections-pricing-current-2026-12-26"
+              ]
+            },
+            {
+              "name": "Business",
               "status": "custom_quote",
               "price": null,
-              "currency": null,
+              "currency": "USD",
               "billingInterval": "custom",
-              "billingUnit": "Customized based on customer needs, product scope, event volume and contract terms; contact sales.",
+              "billingUnit": "Custom MTU volume and contract; contact sales.",
               "evidenceRefs": [
-                "twilio-segment-pricing"
+                "twilio-segment-connections-pricing-current-2026-12-26"
               ]
             }
           ],
-          "pricingNotes": "Twilio's official pricing page identifies Segment CDP as custom pricing and directs buyers to contact sales. Do not infer event-volume bands, free tier or free-trial entitlement from general Twilio pay-as-you-go offerings; those are separate Twilio products. Twilio's November 2026 pricing page states free trial/no card and pay-as-you-go rates across API products, including Customer Data. This is broader Twilio platform evidence; Segment-specific plan scope remains quote-based until mapped."
+          "pricingNotes": "Twilio Segment Connections is billed by monthly tracked users (MTUs): Free up to 1,000 MTUs; Team starts at USD 120/month including 10,000 MTUs, with tiered overages; Business custom. Keep this Segment CDP pricing separate from generic Twilio communications/API products and other Twilio usage charges.",
+          "freePlanEvidenceRefs": [
+            "twilio-segment-connections-pricing-current-2026-12-26"
+          ],
+          "freeTrialEvidenceRefs": [
+            "twilio-segment-connections-pricing-current-2026-12-26"
+          ],
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "Team plan offers a 14-day free trial. Card requirement not stated in the captured official page.",
+            "evidenceRefs": [
+              "twilio-segment-connections-pricing-current-2026-12-26"
+            ]
+          }
         },
         "evidence": [
           {
@@ -112,6 +149,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "JavaScript-rendered official page capture; added as current source evidence. Claim-level independent review remains pending; profile reviewState unchanged."
+          },
+          {
+            "id": "twilio-segment-connections-pricing-current-2026-12-26",
+            "url": "https://www.twilio.com/en-us/products/connections/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Free covers up to 1,000 MTUs at USD 0; Team starts at USD 120/month including 10,000 MTUs; Business is custom volume.",
+              "Team overage is USD 12 per 1,000 MTUs for 10,001–25,000, USD 11 for 25,001–100,000 and USD 10 above 100,000 MTUs.",
+              "Team plan includes a 14-day trial; free tier has 10 seats, Team has 10 seats, Business unlimited seats."
+            ],
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
@@ -181,7 +232,7 @@
           "billingInterval": "monthly",
           "billingUnit": "Separate Core data infrastructure and Lookout audience activation products; usage is measured independently by events and activated records.",
           "pricingPageUrl": "https://www.rudderstack.com/pricing/",
-          "checkedAt": "2026-12-13",
+          "checkedAt": "2026-12-26",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -420,7 +471,7 @@
               ]
             }
           ],
-          "pricingNotes": "RudderStack pricing page separates Core and Lookout. Core Growth is event-volume based; Lookout Growth is activated-record based and charges usage beyond included records. Do not merge the two product meters into one price ladder. Official billing docs list additional Core Growth tiers: 3M events/month $735 monthly or $625/month billed annually ($7,500/year); 5M $995 or $845 ($10,140/year); 7M $1,195 or $1,015 ($12,180/year); 10M $1,675 or $1,420 ($17,040/year); 25M $2,750 or $2,335 ($28,020/year). Annual rates reflect 15% discount. Official billing documentation also confirms a 30-day Growth trial capped at 25M cumulative events. Card information authorizes future payments; the page does not establish that a card is required to start the trial."
+          "pricingNotes": "RudderStack Core and Lookout are separate products with different usage meters. Current page lists Core Free 250K events/month, Growth $265/month (or $225 annual equivalent) for 1M events, Enterprise custom; Lookout Free and Growth use activated-record counts, with Growth starting at $1,000/month billed annually. The current page capture and prior docs differ on Lookout Free included activation limits (1 live activation vs 3 activations/year); keep Lookout limits requires_confirmation pending reconciliation."
         },
         "evidence": [
           {
@@ -454,6 +505,21 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Supplementary source capture only; profile pricing fields and reviewState unchanged pending independent claim-level review. Official billing documentation; numerical limits/prices require separate plan-comparison review."
+          },
+          {
+            "id": "rudderstack-pricing-current-2026-12-26",
+            "url": "https://www.rudderstack.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Core Free USD 0 forever, 250,000 events/month; Core Growth USD 265/month or USD 225/month billed annually for 1M events; Enterprise custom.",
+              "Lookout Free is USD 0; current pricing page states 1 live activation and 5,000 activated records/year; Lookout Growth starts at USD 1,000/month billed annually with 125,000 activated records/year; Enterprise custom.",
+              "RudderStack docs previously stated 3 activations/year with 5,000 records/sync; conflicting Lookout Free allowance remains unresolved.",
+              "Core Growth has a 30-day free trial; Core and Lookout are separate products."
+            ],
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
@@ -522,7 +588,7 @@
           "billingInterval": "custom",
           "billingUnit": "Enterprise solution packages are scoped and priced through Workday sales; no public numeric list price disclosed.",
           "pricingPageUrl": "https://www.workday.com/en-us/company/contact-us.html",
-          "checkedAt": "2026-12-13",
+          "checkedAt": "2026-12-26",
           "status": "custom_quote",
           "plans": [
             {
@@ -578,6 +644,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Supplementary source capture only; profile pricing fields and reviewState unchanged pending independent claim-level review. Trial evidence for Workday Adaptive Planning; not evidence of numeric subscription price."
+          },
+          {
+            "id": "workday-adaptive-pricing-current-2026-12-26",
+            "url": "https://www.workday.com/en-us/products/adaptive-planning/pricing.html",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Workday Adaptive Planning offers a 30-day free trial with no obligation and guided access to core planning/reporting capabilities.",
+              "Adaptive Planning subscription prices vary and require a custom quote; Close & Consolidation is a separate package with quote-based pricing.",
+              "Do not generalize the Adaptive Planning trial to all Workday HCM/Finance products."
+            ],
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
