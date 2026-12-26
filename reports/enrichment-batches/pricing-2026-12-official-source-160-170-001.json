@@ -395,7 +395,7 @@
           "billingUnit": "user",
           "minimumSeats": null,
           "pricingPageUrl": "https://penpot.app/pricing",
-          "checkedAt": "2026-12-25",
+          "checkedAt": "2026-12-26",
           "status": "current",
           "plans": [
             {
@@ -537,6 +537,19 @@
             ],
             "reviewer": null,
             "notes": "Current official pricing page checked 2026-12-24; USD selector is explicitly visible. Trial card requirement is not stated."
+          },
+          {
+            "id": "penpot-pricing-current-2026-12-26",
+            "url": "https://penpot.app/pricing",
+            "checkedAt": "2026-12-26",
+            "supports": [
+              "Professional is USD 0/user/month and fully featured.",
+              "Unlimited is USD 7/editor/month, capped at USD 175/month; 14-day trial displayed.",
+              "Enterprise is USD 25/member/month with a 14-day trial.",
+              "Private Server is USD 50,000/year; pricing page explicitly states all prices are USD."
+            ],
+            "reviewer": null,
+            "notes": "Official pricing page rechecked 2026-12-26."
           }
         ],
         "trust": {
@@ -661,7 +674,7 @@
           "billingUnit": "seat",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.protopie.io/plans",
-          "checkedAt": "2026-12-25",
+          "checkedAt": "2026-12-26",
           "status": "current",
           "plans": [
             {
@@ -1033,6 +1046,18 @@
             ],
             "reviewer": null,
             "notes": "Official ProtoPie announcement dated 2026-11-03."
+          },
+          {
+            "id": "protopie-pricing-current-2026-12-26",
+            "url": "https://www.protopie.io/plans",
+            "checkedAt": "2026-12-26",
+            "supports": [
+              "Yearly selector shows Basic USD 25/month for one seat and Pro USD 47/editor/month; Enterprise custom with minimum three seats.",
+              "Free plan includes two prototypes, eight scenes per prototype and 50 MB cloud storage.",
+              "Pricing page distinguishes monthly and yearly billing; the visible prices are under Yearly selector."
+            ],
+            "reviewer": null,
+            "notes": "Official pricing page rechecked 2026-12-26; retain the billing-cadence ambiguity and no-trial finding for Basic."
           }
         ],
         "trust": {
@@ -1156,7 +1181,7 @@
           "billingUnit": "project",
           "minimumSeats": null,
           "pricingPageUrl": "https://zeplin.io/pricing/",
-          "checkedAt": "2026-12-24",
+          "checkedAt": "2026-12-26",
           "status": "current",
           "plans": [
             {
@@ -1576,6 +1601,18 @@
             ],
             "reviewer": null,
             "notes": "Official Zeplin Basic plans Help Center article checked 2026-12-25; currency symbol displayed as '$' without ISO declaration."
+          },
+          {
+            "id": "zeplin-pricing-current-2026-12-26",
+            "url": "https://zeplin.io/pricing/",
+            "checkedAt": "2026-12-26",
+            "supports": [
+              "Free plan includes one project and 100 screens.",
+              "Basic offers project-pack pricing for 1, 3, 6, 9 or 12 projects, with displayed monthly and annual billing options.",
+              "Advanced is USD 12/seat/month billed annually; 50 projects; Enterprise custom with unlimited projects and SSO/MFA/SCIM."
+            ],
+            "reviewer": null,
+            "notes": "Official pricing page rechecked 2026-12-26; project pack prices are displayed separately from per-seat Advanced."
           }
         ],
         "trust": {
@@ -1666,17 +1703,17 @@
         },
         "pricing": {
           "pricingModel": "subscription",
-          "freePlan": "yes",
+          "freePlan": "no",
           "freeTrial": "yes",
           "currency": "USD",
           "region": "USD pricing shown on official page; other target-market localized prices not confirmed.",
-          "startingPrice": 0,
-          "billingInterval": "monthly",
+          "startingPrice": 29,
+          "billingInterval": "annually",
           "billingUnit": "account",
           "minimumSeats": null,
           "pricingPageUrl": "https://riverside.com/pricing/switch",
-          "checkedAt": "2026-12-18",
-          "status": "current",
+          "checkedAt": "2026-12-26",
+          "status": "requires_confirmation",
           "plans": [
             {
               "name": "Free",
@@ -1784,7 +1821,7 @@
             }
           ],
           "freePlanEvidenceRefs": [
-            "riverside-current-pricing"
+            "riverside-free-plan-status-2026-12-26"
           ],
           "freeTrialEvidenceRefs": [
             "riverside-trial-help-2026-12-25"
@@ -1812,7 +1849,7 @@
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Updated from official /pricing/switch page checked 2026-12-19. It explicitly lists a Free plan, Standard, Pro, Live and Business. This conflicts with Riverside's official September 2026 blog article claiming no free plan and a Pro/Grow/Webinar lineup; current pricing page is used for plan data, while conflict remains documented. USD is explicitly stated by page. Do not infer UK/Canada/Australia localized prices. Standard annual USD 15/month (USD 180/year), monthly USD 19; Pro annual USD 24/month (USD 288/year), monthly USD 29; Live annual USD 34/month (USD 408/year), monthly USD 39. Additional crosscheck 2026-12-24: official /pricing page still displays an explicit staging-environment warning and a different Pro/Grow/Webinar lineup (annual equivalents $24/$34/$79 per month, with the displayed Webinar annual total inconsistent with the monthly amount). This is preserved as a source conflict only; current structured pricing continues to use /pricing/switch pending a clean canonical checkout confirmation. The structured /pricing/switch price values retain their original checked date (2026-12-18); the separate /pricing staging variant was rechecked 2026-12-24 only to document the conflict and is not used as the canonical pricing source. Rechecked 2026-12-25: official Help Center states any Riverside plan has a 14-day trial and requires a credit card; charge begins after trial unless canceled. This supports card requirement, but tier-specific trial CTA placement differs across pricing page variants. Pricing source conflict remains unresolved: /pricing/switch lists Free/Standard/Pro/Live/Business, while /pricing warns staging and lists Pro/Grow/Webinar/Business with a different lineup and a Webinar annual total mismatch. Keep the current /pricing/switch price table provisionally; do not merge incompatible tier names or prices. Additional official evidence captured 2026-12-26: Riverside's own article last updated 2026-09-10 says no permanent Free plan remains and identifies Pro/Grow/Webinar at USD 35/45/99 monthly (annual-equivalent USD 29/39/79), with 14-day trials converting to paid unless canceled. This directly conflicts with /pricing/switch, which still lists Free/Standard/Pro/Live/Business. /pricing staging variant aligns broadly with Pro/Grow/Webinar but explicitly warns it may not be current. Keep existing structured prices only as provisional page-variant data; freePlan and plan lineup require_confirmation until clean live checkout or official support resolves the conflict. Do not publish these competing lineups as one reconciled catalog."
+          "pricingNotes": "Official Riverside article last updated 2026-09-10 states no permanent free plan; Pro is USD 29/month annual equivalent or USD 35 monthly, Grow USD 39 annual equivalent or USD 45 monthly, Webinar USD 79 annual equivalent or USD 99 monthly, and Business custom. Official trial Help Center confirms 14-day trial on any plan and a card is required; card is charged only after trial unless canceled. The current /pricing/switch page variant still displays Free, Standard, Pro, Live and Business, while the blog article uses Pro/Grow/Webinar. Keep plan lineup requires_confirmation until vendor clarifies the conflicting official page variants; do not publish Free as a confirmed permanent tier."
         },
         "evidence": [
           {
@@ -1892,6 +1929,18 @@
             ],
             "reviewer": null,
             "notes": "This conflicts with the official /pricing/switch page, which still displays Free, Standard, Pro, Live and Business. Also conflicts with the /pricing page's staging warning but Pro/Grow/Webinar lineup. Do not silently treat this article as proof that the account-specific or checkout plan lineup is reconciled. Checked during the CI runner's UTC date 2026-12-25 (local Indonesia date had rolled over to 2026-12-26)."
+          },
+          {
+            "id": "riverside-current-pricing-conflict-2026-12-26",
+            "url": "https://riverside.com/blog/is-riverside-free",
+            "checkedAt": "2026-12-26",
+            "supports": [
+              "Official article says Riverside no longer offers a permanent free plan.",
+              "US monthly prices: Pro USD 35, Grow USD 45 and Webinar USD 99; annual monthly equivalents USD 29, USD 39 and USD 79.",
+              "Business requires custom quote; 14-day free trial replaces the former permanent free tier."
+            ],
+            "reviewer": null,
+            "notes": "Conflicts with /pricing/switch page variant that still renders Free/Standard/Pro/Live; profile intentionally remains requires_confirmation."
           }
         ],
         "trust": {
@@ -2023,7 +2072,7 @@
           "billingUnit": "account",
           "minimumSeats": null,
           "pricingPageUrl": "https://streamyard.com/pricing",
-          "checkedAt": "2026-12-25",
+          "checkedAt": "2026-12-26",
           "status": "current",
           "plans": [
             {
@@ -2440,6 +2489,19 @@
             ],
             "reviewer": null,
             "notes": "Official Help Center page rechecked during UTC 2026-12-25 runner date."
+          },
+          {
+            "id": "streamyard-pricing-current-2026-12-26",
+            "url": "https://streamyard.com/pricing",
+            "checkedAt": "2026-12-26",
+            "supports": [
+              "Free plan remains available.",
+              "Essential USD 18.99/month or USD 14.99/month equivalent billed yearly.",
+              "Core USD 44.99/month or USD 35.99/month equivalent billed yearly.",
+              "Advanced USD 88.99/month or USD 68.99/month equivalent billed yearly; paid individual plans display a 7-day trial."
+            ],
+            "reviewer": null,
+            "notes": "Official StreamYard pricing page rechecked 2026-12-26; individual plans remain separate from Business and Enterprise."
           }
         ],
         "trust": {
@@ -2826,7 +2888,7 @@
           "billingUnit": "Varies by plan: individual account subscriptions; Studio business plan includes 10 seats.",
           "minimumSeats": null,
           "pricingPageUrl": "https://vimeo.com/new-individual-plans",
-          "checkedAt": "2026-12-25",
+          "checkedAt": "2026-12-26",
           "status": "current",
           "plans": [
             {
@@ -4489,6 +4551,18 @@
             ],
             "reviewer": null,
             "notes": "Official Vimeo Help Center AI credits policy, rechecked 2026-12-26. Expiration differs by plan: paid plans other than Enterprise expire 30 days after grant and do not renew; Enterprise recurring allocations renew annually according to account terms. Unused Enterprise credits do not roll over unless contract terms say otherwise. The public Essentials page does not specify its allocation's exact renewal date or account-specific rollover terms."
+          },
+          {
+            "id": "vimeo-current-pricing-2026-12-26",
+            "url": "https://help.vimeo.com/hc/en-us/articles/52596250640785-About-changes-to-Vimeo-plans-in-2026",
+            "checkedAt": "2026-12-26",
+            "supports": [
+              "Current 2026 plan family: Free, Creator, Core, Professional and Studio.",
+              "Creator USD 9/month billed annually or USD 16 monthly; Core USD 24.50 annual equivalent or USD 40 monthly; Professional USD 71 annual equivalent or USD 120 monthly; Studio USD 400/month billed annually only.",
+              "Legacy Starter, Standard and Advanced plans are being phased out and are not offered to new customers."
+            ],
+            "reviewer": null,
+            "notes": "Official transition source rechecked 2026-12-26; legacy plan price cards should not be represented as available to new customers."
           }
         ],
         "trust": {
@@ -5043,6 +5117,18 @@
             ],
             "reviewer": null,
             "notes": "Fresh official webinar pricing page checked 2026-12-26; webinar plans remain separate from core platform tiers."
+          },
+          {
+            "id": "wistia-platform-and-webinar-pricing-2026-12-26",
+            "url": "https://wistia.com/pricing",
+            "checkedAt": "2026-12-26",
+            "supports": [
+              "Current platform tiers are Free, Business USD 79/month billed annually, Signals USD 329/month billed annually and Enterprise custom.",
+              "Business and Signals trials require no credit card; duration is not stated.",
+              "Separate webinar pricing: Webinars USD 429/month and Webinars Plus USD 829/month, both billed annually."
+            ],
+            "reviewer": null,
+            "notes": "Official Wistia pricing pages rechecked 2026-12-26; platform and webinar products are kept distinct."
           }
         ],
         "trust": {
