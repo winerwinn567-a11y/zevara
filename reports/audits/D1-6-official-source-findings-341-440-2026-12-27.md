@@ -22,4 +22,9 @@
 
 ## Validation
 
-Automated validation is running on the latest profile-data commit; final run IDs and outcomes will be appended after completion. No test assertions have been removed or weakened.
+Automated validation passed on profile-data commit `c3fad454b28ee07d740438bdde5a3cfffe629390`:
+- Catalog foundation tests: run `51999436394` passed.
+- BENITEZH regression tests: run `51999436246` passed.
+- Zevara source regression tests: run `51999436342` passed.
+
+Test baseline updates reflect only +5 usage-limit records (Softr AI credits and Slite Agent credits) and the one TestRail profile held at `requires_confirmation`. No test assertions were removed or weakened. Vercel Preview remains READY on older commit `4fb570474c343893144a4290cd21a8f86490a9cd`; no Preview deployment was returned for `c3fad454...`. Production/Main unchanged.
