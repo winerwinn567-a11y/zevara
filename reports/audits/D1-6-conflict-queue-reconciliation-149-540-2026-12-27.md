@@ -26,4 +26,9 @@
 
 ## Validation
 
-Automated validation is pending on the latest profile-data commit `4b77652c648fa076e2f04006510e392495892624`. Dropbox Sign added two annual price options; no assertions were removed or weakened.
+Automated validation passed on profile-data commit `4b77652c648fa076e2f04006510e392495892624`:
+- Catalog foundation: run `52001258141` passed.
+- BENITEZH regression: run `52001258144` passed.
+- Zevara source regression: run `52001258158` passed.
+
+Dropbox Sign added two annual price options; no assertions were removed or weakened. Vercel Preview is READY on older commit `34f8ea6a6438f51314d27adcf0b7be0ece040739`; no Preview deployment was returned for `4b77652...`. Production/Main unchanged.
