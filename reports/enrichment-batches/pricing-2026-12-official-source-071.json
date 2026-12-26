@@ -71,9 +71,9 @@
           "startingPrice": 22,
           "billingInterval": "annually",
           "billingUnit": "Essentials $22/user/month, Professional $38/user/month and Enterprise $78/user/month, billed annually.",
-          "status": "current",
+          "status": "requires_confirmation",
           "pricingPageUrl": "https://www.testrail.com/pricing/",
-          "checkedAt": "2026-12-14",
+          "checkedAt": "2026-12-26",
           "plans": [
             {
               "name": "Essentials",
@@ -172,17 +172,20 @@
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Essentials is $22/user/month billed annually (Cloud only, up to 5 users); Professional $38/user/month annually (Cloud or On-Premise); Enterprise $78/user/month annually. Essentials and Professional offer monthly billing, but the captured pricing page does not expose the exact monthly rates in the text. Every plan includes AI capabilities and a 30-day trial without a credit card. Enterprise adds SSO, MFA, audit logs, versioning, approvals, 500 GB storage and higher API rate limits."
+          "pricingNotes": "Essentials is $22/user/month billed annually (Cloud only, up to 5 users); Professional $38/user/month annually (Cloud or On-Premise); Enterprise $78/user/month annually. Essentials and Professional offer monthly billing, but the captured pricing page does not expose the exact monthly rates in the text. Every plan includes AI capabilities and a 30-day trial without a credit card. Enterprise adds SSO, MFA, audit logs, versioning, approvals, 500 GB storage and higher API rate limits. IMPORTANT: Current official pricing page has an internal conflict for Professional: main plan table shows USD 38/user/month billed annually, while FAQ says USD 39. Keep Professional numeric price suppressed pending vendor confirmation; overall pricing status requires_confirmation. Essentials USD 22 and Enterprise USD 78 are consistent. 30-day full-featured trial, no card."
         },
         "evidence": [
           {
             "id": "testrail-price",
             "url": "https://www.testrail.com/pricing/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-14",
+            "checkedAt": "2026-12-26",
             "evidenceLevel": "primary",
             "supports": [
-              "Essentials $22/user/month annual; Professional $38/user/month annual; Enterprise $78/user/month annual; 30-day full-featured trial without credit card; plan user and API limits."
+              "Main pricing table displays Essentials USD 22/user/month, Professional USD 38/user/month and Enterprise USD 78/user/month, billed annually.",
+              "FAQ on the same official pricing page says Essentials USD 22, Professional USD 39 and Enterprise USD 78 per user/month on annual billing; Professional price is internally inconsistent ($38 vs $39).",
+              "Essentials supports up to 5 users; Professional and Enterprise have unlimited users. API rate limits: 100/180/300 requests per minute.",
+              "Every plan includes a 30-day full-featured trial; no credit card required."
             ]
           }
         ],
