@@ -26,4 +26,9 @@
 
 ## Validation
 
-Automated validation is pending on the latest profile-data commit. Test baselines were adjusted only for measured structural changes: +1 Power My Analytics Free plan, +6 price options, +4 free-plan usage limits, and two Airbyte cloud plans with newly published starting prices. No test assertions were removed or weakened.
+Automated validation passed on profile-data commit `36cbc4e0802cd0e7127d69a9ba317e89a1e4b479`:
+- Catalog foundation tests: run `52000184524` passed.
+- BENITEZH regression tests: run `52000184537` passed.
+- Zevara source regression tests: run `52000184587` passed.
+
+Test baselines were adjusted only for measured structural changes: +1 Power My Analytics Free plan, +6 price options, +4 free-plan usage limits, and two Airbyte cloud plans with newly published starting prices. No test assertions were removed or weakened. Vercel Preview remains READY on older commit `4fb570474c343893144a4290cd21a8f86490a9cd`; no Preview deployment was returned for `36cbc4e...`. Production/Main unchanged.
