@@ -310,10 +310,10 @@
           "freeTrialEvidenceRefs": [
             "463-pricing"
           ],
-          "currency": null,
+          "currency": "USD",
           "region": "Airbyte Core is free to self-host; Airbyte Cloud pricing depends on usage credits or capacity and no universal fixed dollar rate is published on the page.",
-          "startingPrice": null,
-          "billingInterval": "usage_based",
+          "startingPrice": 20,
+          "billingInterval": "monthly",
           "billingUnit": "Cloud Standard is volume-based, Plus uses credit packages, and Pro/Enterprise Flex use capacity-based Data Workers.",
           "plans": [
             {
@@ -330,10 +330,10 @@
             {
               "name": "Standard",
               "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "usage_based",
-              "billingUnit": "Managed cloud plan billed by usage/volume credits.",
+              "price": 20,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Starts at USD 20/month; 5 credits included (~1 GB of syncs); pay for data synced.",
               "evidenceRefs": [
                 "463-pricing"
               ],
@@ -342,10 +342,10 @@
             {
               "name": "Plus",
               "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "usage_based",
-              "billingUnit": "Cloud plan with credit packages, SSO, field renaming, 15-minute syncs and additional workspaces.",
+              "price": 189,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Starts at USD 189/month with selectable credit package; SSO, 15-minute syncs, up to 2 workspaces and 24-hour support SLA.",
               "evidenceRefs": [
                 "463-pricing"
               ],
@@ -384,9 +384,9 @@
               "463-pricing"
             ]
           },
-          "pricingNotes": "Airbyte Core free self-hosted and Airbyte Cloud paid offerings are distinct. No public dollar amount is shown for cloud plans; do not infer costs from credits without workload and source-specific consumption details.",
+          "pricingNotes": "Airbyte Core is free self-hosted. Managed Cloud: Standard starts USD 20/month with 5 credits (~1GB sync); Plus starts USD 189/month with selectable credit packages; Pro and Enterprise Flex are custom capacity-based Data Worker quotes. 14-day Cloud trial with 400 credits (~100GB), no card.",
           "pricingPageUrl": "https://airbyte.com/pricing",
-          "checkedAt": "2026-12-15",
+          "checkedAt": "2026-12-26",
           "status": "current"
         },
         "evidence": [
@@ -394,13 +394,13 @@
             "id": "463-pricing",
             "url": "https://airbyte.com/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
+            "checkedAt": "2026-12-26",
             "supports": [
-              "Airbyte Core is free to self-host under Elastic License 2.0.",
-              "Airbyte Cloud starts with a 14-day trial that includes 400 credits (about 100 GB of syncs) and does not require a credit card.",
-              "Standard is volume-based; Plus uses credit packages; Pro and Enterprise Flex use capacity-based Data Workers.",
-              "Enterprise Flex offers in-boundary and hybrid deployment options.",
-              "No universal fixed dollar rate is published for the cloud plans."
+              "Airbyte Core is free to self-host under Elastic License 2.0; customer operates and maintains infrastructure.",
+              "Standard managed Cloud starts USD 20/month and includes 5 credits (about 1 GB of syncs); usage is volume/credit-based.",
+              "Plus managed Cloud starts USD 189/month; selectable credit package, SSO, 15-minute syncs and up to two workspaces.",
+              "Pro is custom capacity pricing based on Data Workers; Enterprise Flex is custom for VPC/on-prem/multi-region and in-boundary deployment.",
+              "Airbyte Cloud offers a 14-day trial with 400 credits (about 100 GB of syncs), no card required."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
