@@ -92,15 +92,28 @@
               ]
             },
             {
-              "name": "Business & Enterprise",
+              "name": "Business",
               "status": "available",
               "price": 2500,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "$2,500 monthly minimum; 50+ developers, SAML/SSO, SLAs, dedicated deployments and volume pricing.",
+              "billingUnit": "USD 2,500 monthly minimum; 1–50 developers, no per-developer fee; custom deployments/workflows, SAML/SSO, dedicated databases and SLAs.",
               "priceFormula": null,
               "evidenceRefs": [
-                "convex-pricing"
+                "convex-pricing-current-2026-12-26",
+                "convex-enterprise-pricing-current-2026-12-26"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom contract; unlimited developers, custom MSA, annual commit discounts, bring-your-own-cloud and SIEM integration.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "convex-enterprise-pricing-current-2026-12-26"
               ]
             }
           ],
@@ -167,7 +180,7 @@
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Free & Starter is $0/month with usage allowances and pay-as-you-go overages; supports 1–6 developers. Professional is $25/developer/month. Business & Enterprise starts at a $2,500 monthly minimum. Usage meters include query/action compute, database storage, file storage, search storage, database I/O, search queries and data egress. Free & Starter example overage rates include $0.33/GB-hour action compute, $0.22/GB database storage, $0.033/GB file storage, $0.55/GB search storage and $0.132/GB egress; Professional has larger included resources and lower overage rates.",
+          "pricingNotes": "Free & Starter USD 0/month with included resources and usage-based overages; Free hard caps, Starter pay-as-you-go beyond included resources. Professional USD 25/developer/month (1–20 developers). Business USD 2,500 monthly minimum for 1–50 developers, no per-developer fee. Enterprise custom for unlimited developers and custom contract. Usage rates are region-dependent; current price page defaults to US East (N. Virginia).",
           "pricingPageUrl": "https://www.convex.dev/pricing",
           "checkedAt": "2026-12-26"
         },
@@ -191,12 +204,27 @@
             "checkedAt": "2026-12-26",
             "evidenceLevel": "primary",
             "supports": [
-              "Free & Starter is USD 0/month with included resources and pay-as-you-go overages; Professional is USD 25/developer/month; Business & Enterprise has a USD 2,500 monthly minimum.",
-              "Free/Starter allowances include 20 GB-hours action compute, 0.5 GB database storage, 1 GB file storage, 0.5 GB search storage and 1 GB egress.",
-              "Usage allowances are shared across regions; paid plan compute and storage overages are separately metered."
+              "Free & Starter USD 0/month with included usage; Free has hard caps and Starter pays usage-based overages.",
+              "Professional USD 25/developer/month; 1–20 developers.",
+              "Business USD 2,500 monthly minimum, 1–50 developers, no per-developer fee; Enterprise is custom with unlimited developers and annual commitment discounts.",
+              "Free/Starter includes 1M function calls/month, 20 GB-hours action compute, 0.5 GB database storage, 1 GB file storage, 0.5 GB search storage, 1 GB database I/O and 1 GB egress; region affects rates."
             ],
             "reviewer": null,
-            "notes": null
+            "notes": null,
+            "date": "2026-12-26"
+          },
+          {
+            "id": "convex-enterprise-pricing-current-2026-12-26",
+            "url": "https://www.convex.dev/enterprise/pricing",
+            "sourceType": "official_pricing_page",
+            "date": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Business plan has USD 2,500 monthly minimum, 1–50 developers, no per-developer fee.",
+              "Enterprise plan is custom, supports unlimited developers, annual commit discounts, BYOC and SIEM integration."
+            ],
+            "reviewer": null,
+            "notes": "Current official Enterprise pricing page checked 2026-12-26; used to distinguish Business from Enterprise."
           }
         ],
         "review": {
