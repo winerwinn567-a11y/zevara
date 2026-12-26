@@ -27,51 +27,77 @@
         "pricing": {
           "pricingModel": "freemium",
           "freePlan": "yes",
-          "freeTrial": "unknown",
-          "currency": null,
-          "region": null,
-          "startingPrice": null,
+          "freeTrial": "no",
+          "currency": "USD",
+          "region": "US dollar pricing explicitly stated in official Draftbit plan documentation.",
+          "startingPrice": 0,
           "billingInterval": "annually",
-          "billingUnit": "Standard $12/month billed yearly; Pro $24/month billed yearly. Page uses '$' but does not explicitly identify ISO currency or region.",
+          "billingUnit": "Free plan $0; Standard USD 12/month billed yearly or USD 15 monthly; Pro USD 24/yearly equivalent or USD 30 monthly; Enterprise custom.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://draftbit.com/pricing/",
-          "checkedAt": "2026-12-11",
-          "status": "requires_confirmation",
+          "checkedAt": "2026-12-26",
+          "status": "current",
           "plans": [
             {
               "name": "Free",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 0,
+              "currency": "USD",
               "billingInterval": "monthly",
               "billingUnit": "$0/month, free forever; one open project at a time; 20 agent runs/week; 5,000 one-time credits",
               "minimumQuantity": 1,
               "evidenceRefs": [
-                "draftbit-price"
+                "draftbit-pricing-current-2026-12-26"
               ]
             },
             {
               "name": "Standard",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 12,
+              "currency": "USD",
               "billingInterval": "annually",
               "billingUnit": "$12/month billed yearly; additional editor seats $8/seat/month",
               "minimumQuantity": 1,
               "evidenceRefs": [
-                "draftbit-price"
+                "draftbit-pricing-current-2026-12-26"
+              ],
+              "priceOptions": [
+                {
+                  "price": 15,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per organization/month; one editor seat included",
+                  "status": "current",
+                  "checkedAt": "2026-12-26",
+                  "evidenceRefs": [
+                    "draftbit-pricing-current-2026-12-26"
+                  ]
+                }
               ]
             },
             {
               "name": "Pro",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 24,
+              "currency": "USD",
               "billingInterval": "annually",
               "billingUnit": "$24/month billed yearly; additional editor seats $16/seat/month",
               "minimumQuantity": 1,
               "evidenceRefs": [
-                "draftbit-price"
+                "draftbit-pricing-current-2026-12-26"
+              ],
+              "priceOptions": [
+                {
+                  "price": 30,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per organization/month; one editor seat included",
+                  "status": "current",
+                  "checkedAt": "2026-12-26",
+                  "evidenceRefs": [
+                    "draftbit-pricing-current-2026-12-26"
+                  ]
+                }
               ]
             },
             {
@@ -88,7 +114,7 @@
             }
           ],
           "freePlanEvidenceRefs": [
-            "draftbit-price"
+            "draftbit-pricing-current-2026-12-26"
           ],
           "limits": [
             {
@@ -147,6 +173,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "The page uses '$' but does not state an ISO currency code or regional price view; currency and region require confirmation."
+          },
+          {
+            "id": "draftbit-pricing-current-2026-12-26",
+            "url": "https://docs.draftbit.com/intro/account/plans-and-pricing/",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Prices are explicitly US dollars: Free USD 0; Standard USD 15/month or USD 144/year (USD 12/month equivalent); Pro USD 30/month or USD 288/year (USD 24/month equivalent); Enterprise custom.",
+              "Annual billing is 20% less; additional seats cost USD 10/month Standard or USD 20/month Pro (annual additional seats USD 8/$16).",
+              "Free plan includes one editor, one open project, 20 agent runs/week on own AI and 5,000 one-time credits; Standard/Pro do not include AI credits."
+            ],
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
