@@ -232,8 +232,8 @@
           "billingInterval": "monthly",
           "billingUnit": "Separate Core data infrastructure and Lookout audience activation products; usage is measured independently by events and activated records.",
           "pricingPageUrl": "https://www.rudderstack.com/pricing/",
-          "checkedAt": "2026-12-26",
-          "status": "requires_confirmation",
+          "checkedAt": "2026-12-27",
+          "status": "current",
           "plans": [
             {
               "name": "Core Free",
@@ -297,8 +297,8 @@
               "status": "available",
               "price": 0,
               "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "Free forever; 3 activations/year included with up to 5,000 records per sync.",
+              "billingInterval": "unknown",
+              "billingUnit": "Free forever; 1 live activation and 5,000 activated records per year included.",
               "evidenceRefs": [
                 "rudderstack-pricing"
               ]
@@ -309,7 +309,7 @@
               "price": 1000,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "Starts at $1,000/month billed annually; 40,000 activated records/year included; usage overages are billed separately.",
+              "billingUnit": "Starts at USD 1,000/month, billed annually; 125,000 activated records/year included; additional records billed on usage.",
               "evidenceRefs": [
                 "rudderstack-pricing"
               ]
@@ -425,37 +425,37 @@
             {
               "metric": "Audience activations",
               "planName": "Lookout Free",
-              "value": 3,
-              "unit": "activations",
+              "value": 1,
+              "unit": "live activation",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "rudderstack-lookout-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "metric": "Activated records",
+              "planName": "Lookout Free",
+              "value": 5000,
+              "unit": "records",
               "period": "year",
               "appliesTo": "free_plan",
               "status": "available",
               "evidenceRefs": [
-                "rudderstack-pricing"
-              ]
-            },
-            {
-              "metric": "Records per sync",
-              "planName": "Lookout Free",
-              "value": 5000,
-              "unit": "records",
-              "period": "sync",
-              "appliesTo": "free_plan",
-              "status": "available",
-              "evidenceRefs": [
-                "rudderstack-pricing"
+                "rudderstack-lookout-pricing-current-2026-12-27"
               ]
             },
             {
               "metric": "Activated records",
               "planName": "Lookout Growth",
-              "value": 40000,
+              "value": 125000,
               "unit": "records",
               "period": "year",
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "rudderstack-pricing"
+                "rudderstack-lookout-pricing-current-2026-12-27"
               ]
             },
             {
@@ -471,7 +471,7 @@
               ]
             }
           ],
-          "pricingNotes": "RudderStack Core and Lookout are separate products with different usage meters. Current page lists Core Free 250K events/month, Growth $265/month (or $225 annual equivalent) for 1M events, Enterprise custom; Lookout Free and Growth use activated-record counts, with Growth starting at $1,000/month billed annually. The current page capture and prior docs differ on Lookout Free included activation limits (1 live activation vs 3 activations/year); keep Lookout limits requires_confirmation pending reconciliation."
+          "pricingNotes": "RudderStack Core and Lookout are separate products with different usage meters. Current page lists Core Free 250K events/month, Growth $265/month (or $225 annual equivalent) for 1M events, Enterprise custom; Lookout Free and Growth use activated-record counts, with Growth starting at $1,000/month billed annually. The current page capture and prior docs differ on Lookout Free included activation limits (1 live activation vs 3 activations/year); keep Lookout limits requires_confirmation pending reconciliation. Current official Lookout pricing page rechecked 2026-12-27: Free includes 1 live activation and 5,000 activated records/year; Growth starts at USD 1,000/month billed annually and includes 125,000 activated records/year. Older captured evidence values (3 activations, 5,000 records per sync, 40,000 records/year) are superseded for current public pricing by the current pricing page. Core and Lookout are distinct products and usage meters. Overall profile remains in_progress pending independent review."
         },
         "evidence": [
           {
@@ -520,6 +520,20 @@
             ],
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "rudderstack-lookout-pricing-current-2026-12-27",
+            "url": "https://www.rudderstack.com/pricing/?product=lookout",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-27",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Lookout Free includes 1 live activation and 5,000 activated records per year.",
+              "Lookout Growth starts at USD 1,000/month billed annually and includes 125,000 activated records per year.",
+              "Lookout pricing is based on activated records; Core is separately priced by events."
+            ],
+            "reviewer": null,
+            "notes": "Current official pricing page; supersedes stale Lookout allowances in prior source capture. Checked 2026-12-27."
           }
         ],
         "review": {
