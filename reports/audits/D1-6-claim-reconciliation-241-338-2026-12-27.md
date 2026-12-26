@@ -25,4 +25,10 @@
 
 ## Validation
 
-Automated validation is pending on profile-data commit `6126fcee0d3064a40a1d147a28bd3494a7a16080`. Changes in this batch are evidence-date-only; no prices, plan names, limits or test assertions changed.
+Automated validation passed on profile-data commit `6126fcee0d3064a40a1d147a28bd3494a7a16080`:
+- BENITEZH push regression run `52003183970` passed.
+- Catalog foundation run `52003183978` passed.
+- Zevara PR source regression run `52003185957` passed.
+- BENITEZH PR regression run `52003185947` passed.
+
+Changes in this batch are evidence-date-only; no prices, plan names, limits or test assertions changed.
