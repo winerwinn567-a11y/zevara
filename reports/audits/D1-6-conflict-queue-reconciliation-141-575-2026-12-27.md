@@ -31,4 +31,9 @@
 
 ## Validation
 
-Automated validation is pending on profile-data commit `bc4630b77cb69be3fd75627512d5fb15b29ecb7f`. Surfer added three first-year price options; Rytr added nine usage-limit records. No test assertions were removed or weakened.
+Automated validation passed on profile-data commit `bc4630b77cb69be3fd75627512d5fb15b29ecb7f`:
+- Catalog foundation: run `52001664620` passed.
+- BENITEZH regression: run `52001664534` passed.
+- Zevara source regression: run `52001664607` passed.
+
+Surfer added three first-year price options; Rytr added nine usage-limit records. No test assertions were removed or weakened. Vercel Preview is READY on older commit `34f8ea6a6438f51314d27adcf0b7be0ece040739`; no Preview deployment was returned for `bc4630b...`. Production/Main unchanged.
