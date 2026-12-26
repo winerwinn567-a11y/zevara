@@ -705,7 +705,7 @@
           "billingUnit": "Free plan $0; Pro $30 per active user/month; Enterprise custom. Hosted agents are metered separately by vCPU-minute.",
           "status": "current",
           "pricingPageUrl": "https://www.buildkite.com/pricing/",
-          "checkedAt": "2026-12-14",
+          "checkedAt": "2026-12-26",
           "plans": [
             {
               "name": "Free",
@@ -828,17 +828,30 @@
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Buildkite Pro is $30 per active user/month. Hosted agent compute is additional usage billing by vCPU-minute and operating system; the pricing page lists separate Linux, Mac and Windows rates. The 30-day all-access trial requires no credit card; the Free plan is ongoing, not merely a trial."
+          "pricingNotes": "Buildkite Pro is $30 per active user/month. Hosted agent compute is additional usage billing by vCPU-minute and operating system; the pricing page lists separate Linux, Mac and Windows rates. The 30-day all-access trial requires no credit card; the Free plan is ongoing, not merely a trial. Current official page rechecked 2026-12-26: Free up to 5 users/10 concurrent jobs/2K vCPU minutes/250K test executions; Pro $30/active user/month with 30-day no-card trial; Enterprise custom. Hosted agent compute is separate.",
+          "trialDetails": {
+            "durationDays": 30,
+            "creditCardRequired": "no",
+            "trialType": "full_featured",
+            "notes": "Official page confirms 30-day Pro trial with no credit card; workspace returns to Free after trial unless upgraded.",
+            "evidenceRefs": [
+              "415-price"
+            ]
+          }
         },
         "evidence": [
           {
             "id": "415-price",
             "url": "https://www.buildkite.com/pricing/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-14",
+            "checkedAt": "2026-12-26",
             "evidenceLevel": "primary",
             "supports": [
-              "Free plan $0 with limits; Pro $30/active user/month; Enterprise custom; hosted agents charged separately by vCPU-minute."
+              "Free $0: up to 5 users, 10 concurrent jobs, 2,000 Linux vCPU minutes/month, 250K test executions/month and 100GB OpenTelemetry traces/month.",
+              "Pro USD 30 per active user/month; includes 10 users, 100 concurrent jobs, 30K vCPU minutes, 1M test executions, 500GB traces and 30-day trace retention.",
+              "Enterprise custom with higher limits, dedicated support and compliance.",
+              "30-day Pro trial, no credit card required; after trial workspace returns to Free unless upgraded.",
+              "Hosted agent compute billed separately by vCPU-minute and operating system."
             ]
           }
         ],
