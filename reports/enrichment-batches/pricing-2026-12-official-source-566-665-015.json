@@ -47,27 +47,27 @@
         },
         "pricing": {
           "pricingModel": "subscription",
-          "freePlan": "yes",
+          "freePlan": "limited",
           "freePlanEvidenceRefs": [
             "rytr-pricing-20261217"
           ],
-          "freeTrial": "unknown",
+          "freeTrial": "no",
           "freeTrialEvidenceRefs": [
             "rytr-pricing-20261217"
           ],
           "currency": null,
           "region": "Not conclusively identified by official source",
-          "startingPrice": null,
+          "startingPrice": 0,
           "billingInterval": "monthly",
           "billingUnit": "Current pricing page lists Free forever, Personal $19/month and Pro $49/month; the page also states 20% annual billing savings. Dollar symbol only, no ISO currency code. These prices are not mapped to the legacy AI writing product until identity is confirmed.",
           "minimumSeats": null,
           "pricingPageUrl": "https://rytr.me/pricing",
-          "checkedAt": "2026-12-22",
-          "status": "requires_confirmation",
+          "checkedAt": "2026-12-26",
+          "status": "current",
           "plans": [
             {
               "name": "Free",
-              "status": "unknown",
+              "status": "available",
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
@@ -79,7 +79,7 @@
             },
             {
               "name": "Personal",
-              "status": "unknown",
+              "status": "available",
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
@@ -91,7 +91,7 @@
             },
             {
               "name": "Pro",
-              "status": "unknown",
+              "status": "available",
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
@@ -101,20 +101,140 @@
               "billingUnit": "Current Rytr site: $49/month; all connected sources, 1,000 active relationships and 2,000 Engage actions/month.",
               "priceNotes": "No numeric price is recorded because the official source does not publish an explicit ISO-currency amount."
             }
-          ]
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "no",
+            "trialType": "unknown",
+            "notes": "Free forever plan is available; no separate paid-plan trial is described on the current pricing page.",
+            "evidenceRefs": [
+              "rytr-pricing-20261217"
+            ]
+          },
+          "limits": [
+            {
+              "metric": "active_relationships",
+              "planName": "Free",
+              "value": 25,
+              "unit": "relationships",
+              "period": "active",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "rytr-pricing-20261217"
+              ]
+            },
+            {
+              "metric": "engage_actions",
+              "planName": "Free",
+              "value": 25,
+              "unit": "actions",
+              "period": "month",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "rytr-pricing-20261217"
+              ]
+            },
+            {
+              "metric": "person_research_runs",
+              "planName": "Free",
+              "value": 3,
+              "unit": "runs",
+              "period": "month",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "rytr-pricing-20261217"
+              ]
+            },
+            {
+              "metric": "active_relationships",
+              "planName": "Personal",
+              "value": 250,
+              "unit": "relationships",
+              "period": "active",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "rytr-pricing-20261217"
+              ]
+            },
+            {
+              "metric": "engage_actions",
+              "planName": "Personal",
+              "value": 250,
+              "unit": "actions",
+              "period": "month",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "rytr-pricing-20261217"
+              ]
+            },
+            {
+              "metric": "person_research_runs",
+              "planName": "Personal",
+              "value": 10,
+              "unit": "runs",
+              "period": "month",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "rytr-pricing-20261217"
+              ]
+            },
+            {
+              "metric": "active_relationships",
+              "planName": "Pro",
+              "value": 1000,
+              "unit": "relationships",
+              "period": "active",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "rytr-pricing-20261217"
+              ]
+            },
+            {
+              "metric": "engage_actions",
+              "planName": "Pro",
+              "value": 2000,
+              "unit": "actions",
+              "period": "month",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "rytr-pricing-20261217"
+              ]
+            },
+            {
+              "metric": "person_research_runs",
+              "planName": "Pro",
+              "value": 50,
+              "unit": "runs",
+              "period": "month",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "rytr-pricing-20261217"
+              ]
+            }
+          ],
+          "pricingNotes": "Rytr has pivoted from AI writing to Engage/relationship management. Free $0 forever (1 connected source, 25 relationships, 25 Engage actions/month, 3 person research runs/month); Personal $19/month (2 sources, 250 relationships, 250 actions, 10 runs); Pro $49/month (all sources, 1,000 relationships, 2,000 actions, 50 runs). Annual billing saves 20%. Currency code not explicit, so numeric price/currency fields remain null. No separate paid trial."
         },
         "evidence": [
           {
             "id": "rytr-pricing-20261217",
             "url": "https://rytr.me/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-22",
+            "checkedAt": "2026-12-26",
             "supports": [
-              "Current official Rytr pricing page describes Free, Personal and Pro plans.",
-              "Free includes one connected source, 25 active relationships, 25 Engage actions/month and three person research runs.",
-              "Personal displays $19/month and Pro displays $49/month; annual billing saves 20%.",
-              "The current product features relationships, Engage actions and person research, which do not match the catalog's legacy AI writing product identity.",
-              "Dollar symbols are shown without an explicit ISO currency code."
+              "Rytr is now an Engage/relationship-management tool, not the former AI-writing subscription product.",
+              "Free USD-display $0 forever: 1 connected source, 25 active relationships, 25 Engage actions/month, 3 person research runs/month and daily briefing; no card required.",
+              "Personal USD-display $19/month: 2 connected sources, 250 active relationships, 250 Engage actions/month, 10 person research runs/month and daily briefing.",
+              "Pro USD-display $49/month: all connected sources, 1,000 active relationships, 2,000 Engage actions/month, 50 person research runs/month, morning/evening briefings.",
+              "Annual billing saves 20%; plans can be upgraded/downgraded anytime and canceled; keep currency code null until explicit ISO display is confirmed."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
