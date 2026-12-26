@@ -355,14 +355,25 @@
         },
         "pricing": {
           "pricingModel": "mixed",
-          "freePlan": "yes",
+          "freePlan": "limited",
           "freeTrial": "yes",
           "currency": "USD",
           "region": "Official vendor pricing page; USD prices as displayed for standard published plans.",
-          "startingPrice": 41.63,
+          "startingPrice": 0,
           "billingInterval": "annually",
           "billingUnit": "Monthly subscription tiers with included data sources, accounts and admin seats.",
           "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Sample Data only; one admin; 15 API/MCP requests/minute, 100 requests and 1,000 rows per billing cycle; no real customer data sources.",
+              "evidenceRefs": [
+                "pma-billing-current-2026-12-26"
+              ]
+            },
             {
               "name": "Business",
               "status": "available",
@@ -372,6 +383,30 @@
               "billingUnit": "From $41.63/month billed annually; five sources, five total accounts and two admins.",
               "evidenceRefs": [
                 "519-price"
+              ],
+              "priceOptions": [
+                {
+                  "price": 49.95,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "monthly subscription",
+                  "status": "current",
+                  "checkedAt": "2026-12-26",
+                  "evidenceRefs": [
+                    "pma-billing-current-2026-12-26"
+                  ]
+                },
+                {
+                  "price": 499.5,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "annual prepaid total; 16% discount",
+                  "status": "current",
+                  "checkedAt": "2026-12-26",
+                  "evidenceRefs": [
+                    "pma-billing-current-2026-12-26"
+                  ]
+                }
               ]
             },
             {
@@ -383,6 +418,30 @@
               "billingUnit": "From $83.29/month billed annually; unlimited sources, seven accounts per source and three admins.",
               "evidenceRefs": [
                 "519-price"
+              ],
+              "priceOptions": [
+                {
+                  "price": 99.95,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "monthly subscription",
+                  "status": "current",
+                  "checkedAt": "2026-12-26",
+                  "evidenceRefs": [
+                    "pma-billing-current-2026-12-26"
+                  ]
+                },
+                {
+                  "price": 999.5,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "annual prepaid total; 16% discount",
+                  "status": "current",
+                  "checkedAt": "2026-12-26",
+                  "evidenceRefs": [
+                    "pma-billing-current-2026-12-26"
+                  ]
+                }
               ]
             },
             {
@@ -394,6 +453,30 @@
               "billingUnit": "From $166.63/month billed annually; unlimited sources, 20 accounts per source and unlimited admins.",
               "evidenceRefs": [
                 "519-price"
+              ],
+              "priceOptions": [
+                {
+                  "price": 199.95,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "monthly subscription",
+                  "status": "current",
+                  "checkedAt": "2026-12-26",
+                  "evidenceRefs": [
+                    "pma-billing-current-2026-12-26"
+                  ]
+                },
+                {
+                  "price": 1999.5,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "annual prepaid total; 16% discount",
+                  "status": "current",
+                  "checkedAt": "2026-12-26",
+                  "evidenceRefs": [
+                    "pma-billing-current-2026-12-26"
+                  ]
+                }
               ]
             },
             {
@@ -409,24 +492,106 @@
             }
           ],
           "pricingPageUrl": "https://www.powermyanalytics.com/pricing/",
-          "checkedAt": "2026-12-15",
+          "checkedAt": "2026-12-26",
           "status": "current",
-          "pricingNotes": "Sample Data is free forever with sample-only data, unlimited sources and full Data Builder access. Paid plans have a 14-day trial without card."
+          "pricingNotes": "Free Sample Data plan $0; sample data only, no real customer data sources, 1 admin, 15 API/MCP requests/min, 100 requests and 1,000 rows per billing cycle. Business $49.95/month or $499.50/year; Grow $99.95/month or $999.50/year; Pro $199.95/month or $1,999.50/year. Annual prepayment saves 16%. Custom plan. All paid plans include a 14-day no-card trial. Add-ons (exports/hourly refreshes/spreadsheets) priced separately.",
+          "freePlanEvidenceRefs": [
+            "pma-billing-current-2026-12-26"
+          ],
+          "freeTrialEvidenceRefs": [
+            "519-price"
+          ],
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "no",
+            "trialType": "full_featured",
+            "notes": "Every paid plan includes a 14-day free trial; no credit card required. Free Sample Data plan is ongoing and limited to sample data only.",
+            "evidenceRefs": [
+              "519-price"
+            ]
+          },
+          "limits": [
+            {
+              "metric": "admins",
+              "planName": "Free",
+              "value": 1,
+              "unit": "admin",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "pma-billing-current-2026-12-26"
+              ]
+            },
+            {
+              "metric": "api_requests",
+              "planName": "Free",
+              "value": 100,
+              "unit": "requests/billing cycle",
+              "period": "billing_cycle",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "pma-billing-current-2026-12-26"
+              ]
+            },
+            {
+              "metric": "rows",
+              "planName": "Free",
+              "value": 1000,
+              "unit": "rows/billing cycle",
+              "period": "billing_cycle",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "pma-billing-current-2026-12-26"
+              ]
+            },
+            {
+              "metric": "api_rate_limit",
+              "planName": "Free",
+              "value": 15,
+              "unit": "requests/minute",
+              "period": "rate_limit",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "pma-billing-current-2026-12-26"
+              ]
+            }
+          ]
         },
         "evidence": [
           {
             "id": "519-price",
             "url": "https://www.powermyanalytics.com/pricing/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
+            "checkedAt": "2026-12-26",
             "supports": [
-              "Business starts at $41.63/month billed annually; five sources and five total accounts.",
-              "Grow starts at $83.29/month billed annually; unlimited sources and seven accounts per source.",
-              "Pro starts at $166.63/month billed annually; unlimited sources and 20 accounts per source; Custom is quote-based."
+              "Free Sample Data USD 0/month: sample data only, one admin, 15 API/MCP requests per minute and 100 requests/1,000 rows per billing cycle; no customer data sources.",
+              "Business USD 49.95/month or USD 499.50/year; five sources, five total accounts, two admins, 50 AI credits/month.",
+              "Grow USD 99.95/month or USD 999.50/year; unlimited sources, seven accounts/source and three admins.",
+              "Pro USD 199.95/month or USD 1,999.50/year; unlimited sources, 20 accounts/source, unlimited admins and 100 AI credits/month.",
+              "Custom pricing. All plans are USD; annual prepayment gives 16% discount. Paid plans include 14-day trial, no card."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor pricing page checked 2026-12-15. Published prices, billing basis and custom quote status recorded as displayed."
+          },
+          {
+            "id": "pma-billing-current-2026-12-26",
+            "url": "https://knowledge.powermyanalytics.com/support/faq/billing-basics-and-best-practices/",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-26",
+            "supports": [
+              "Free Sample Data plan is USD 0/month and only reports synthetic sample data; one admin, 15 API/MCP requests/min, 100 requests and 1,000 rows per billing cycle.",
+              "Business USD 49.95/month or USD 499.50/year; Grow USD 99.95/month or USD 999.50/year; Pro USD 199.95/month or USD 1,999.50/year.",
+              "All prices are USD; annual prepayment gives 16% discount; Business/Grow/Pro include specified data-source, account, admin and AI credit limits.",
+              "Paid plans include a 14-day free trial with no credit card required."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Power My Analytics billing FAQ updated 2026-12-21; checked 2026-12-26."
           }
         ],
         "review": {
