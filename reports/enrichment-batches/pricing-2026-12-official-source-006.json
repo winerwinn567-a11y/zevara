@@ -743,22 +743,22 @@
         },
         "pricing": {
           "pricingModel": "mixed",
-          "freePlan": "yes",
+          "freePlan": "limited",
           "freeTrial": "no",
-          "currency": null,
+          "currency": "USD",
           "region": null,
-          "startingPrice": null,
+          "startingPrice": 0,
           "billingInterval": "unknown",
           "billingUnit": "Free: ₹0/month and 100 tasks/month, no credit card needed. Standard: 10,000 tasks/month, page displays ₹1,138/month. Unlimited: unlimited tasks/month, page displays ₹4,999/month. The vendor also describes yearly discounts up to 25% and a separate one-time lifetime payment option; exact selected term/checkout amount is not resolved in captured page text. Currency symbol is rupee, but ISO currency code is not stated.",
           "pricingPageUrl": "https://www.pabbly.com/connect/",
-          "checkedAt": "2026-12-12",
-          "status": "requires_confirmation",
+          "checkedAt": "2026-12-26",
+          "status": "current",
           "plans": [
             {
               "name": "Free",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 0,
+              "currency": "USD",
               "billingInterval": "monthly",
               "billingUnit": "₹0/month; 100 tasks/month; no credit card needed; unlimited workflows and unlimited operations are listed.",
               "evidenceRefs": [
@@ -768,23 +768,105 @@
             {
               "name": "Standard",
               "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "unknown",
+              "price": 19,
+              "currency": "USD",
+              "billingInterval": "monthly",
               "billingUnit": "10,000 tasks/month; page displays ₹1,138/month. The page also describes annual discounts up to 25%, but captured text does not resolve the selected checkout term.",
               "evidenceRefs": [
                 "pabbly-connect-pricing"
+              ],
+              "priceOptions": [
+                {
+                  "price": 14,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "region": "United States",
+                  "countryCode": "US",
+                  "billingUnit": "monthly equivalent on 3-year prepaid plan",
+                  "status": "current",
+                  "checkedAt": "2026-12-26",
+                  "evidenceRefs": [
+                    "pabbly-connect-pricing"
+                  ]
+                },
+                {
+                  "price": 1799,
+                  "currency": "INR",
+                  "billingInterval": "monthly",
+                  "region": "India",
+                  "countryCode": "IN",
+                  "billingUnit": "monthly billing",
+                  "status": "current",
+                  "checkedAt": "2026-12-26",
+                  "evidenceRefs": [
+                    "pabbly-connect-pricing"
+                  ]
+                },
+                {
+                  "price": 1138,
+                  "currency": "INR",
+                  "billingInterval": "annually",
+                  "region": "India",
+                  "countryCode": "IN",
+                  "billingUnit": "monthly equivalent on 3-year prepaid plan",
+                  "status": "current",
+                  "checkedAt": "2026-12-26",
+                  "evidenceRefs": [
+                    "pabbly-connect-pricing"
+                  ]
+                }
               ]
             },
             {
               "name": "Unlimited",
               "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "unknown",
+              "price": 79,
+              "currency": "USD",
+              "billingInterval": "monthly",
               "billingUnit": "Unlimited tasks/month; page displays ₹4,999/month. Annual discount options are described separately; selected checkout term requires confirmation.",
               "evidenceRefs": [
                 "pabbly-connect-pricing"
+              ],
+              "priceOptions": [
+                {
+                  "price": 59,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "region": "United States",
+                  "countryCode": "US",
+                  "billingUnit": "monthly equivalent on 3-year prepaid plan",
+                  "status": "current",
+                  "checkedAt": "2026-12-26",
+                  "evidenceRefs": [
+                    "pabbly-connect-pricing"
+                  ]
+                },
+                {
+                  "price": 7499,
+                  "currency": "INR",
+                  "billingInterval": "monthly",
+                  "region": "India",
+                  "countryCode": "IN",
+                  "billingUnit": "monthly billing",
+                  "status": "current",
+                  "checkedAt": "2026-12-26",
+                  "evidenceRefs": [
+                    "pabbly-connect-pricing"
+                  ]
+                },
+                {
+                  "price": 4999,
+                  "currency": "INR",
+                  "billingInterval": "annually",
+                  "region": "India",
+                  "countryCode": "IN",
+                  "billingUnit": "monthly equivalent on 3-year prepaid plan",
+                  "status": "current",
+                  "checkedAt": "2026-12-26",
+                  "evidenceRefs": [
+                    "pabbly-connect-pricing"
+                  ]
+                }
               ]
             },
             {
@@ -851,22 +933,20 @@
               ]
             }
           ],
-          "pricingNotes": "The official pricing page distinguishes monthly and yearly discounts (up to 25%), a free tier, and a separate one-time lifetime option. It displays rupee symbols for the free and paid plans but does not explicitly print an ISO currency code in the captured text. The monthly plan section notes team-member access is unavailable on monthly plans. Do not infer a selected annual price from the selector."
+          "pricingNotes": "Pabbly Connect current pricing (2026-12-26): Free 100 tasks/month, no card; Standard USD $19/month (10K tasks) or INR ₹1,799/month; 3-year equivalent USD $14 or INR ₹1,138/month. Unlimited USD $79/month or INR ₹7,499; 3-year equivalent USD $59 or INR ₹4,999. Custom above 7M tasks. Separate one-time lifetime offers; team members unavailable on monthly billing. Annual/three-year price options are region-specific."
         },
         "evidence": [
           {
             "id": "pabbly-connect-pricing",
             "url": "https://www.pabbly.com/connect/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-12",
+            "checkedAt": "2026-12-26",
             "supports": [
-              "Free plan is ₹0/month with 100 tasks/month and no credit card needed",
-              "Standard plan includes 10,000 tasks/month and the pricing page displays ₹1,138/month",
-              "Unlimited plan includes unlimited tasks/month and the pricing page displays ₹4,999/month",
-              "Yearly plan can save up to 25%",
-              "A one-time payment lifetime access option is separately advertised",
-              "Custom plans are available for requirements above 7 million tasks/month",
-              "Tasks are action steps; triggers and internal apps are not counted as tasks"
+              "Free USD 0/INR 0: 100 tasks/month, no card; unlimited workflows and unlimited operations.",
+              "Standard USD 19/month or INR 1,799/month; 10,000 tasks/month. Three-year discounted equivalent USD 14/month or INR 1,138/month.",
+              "Unlimited USD 79/month or INR 7,499/month; unlimited tasks under fair-use policy. Three-year discounted equivalent USD 59/month or INR 4,999/month.",
+              "Custom above 7 million tasks/month. Separate lifetime one-time plans are offered; checkout price and task allocation are dynamic.",
+              "Monthly plans do not include team-member access; three-year term provides the lowest displayed monthly equivalent."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
