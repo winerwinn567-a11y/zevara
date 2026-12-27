@@ -74,9 +74,9 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "mixed",
+          "pricingModel": "custom_quote",
           "freePlan": "unknown",
-          "freeTrial": "yes",
+          "freeTrial": "unknown",
           "freeTrialEvidenceRefs": [
             "431-price"
           ],
@@ -87,7 +87,7 @@
           "billingUnit": "Individual, Team, and Enterprise commercial plans; Enterprise Plus is quote-based. Numeric prices require confirmation from the live pricing selector.",
           "status": "requires_confirmation",
           "pricingPageUrl": "https://swagger.io/product/pricing/",
-          "checkedAt": "2026-12-15",
+          "checkedAt": "2026-12-27",
           "plans": [
             {
               "name": "Individual",
@@ -196,25 +196,22 @@
               ]
             }
           ],
-          "pricingNotes": "Do not conflate free open-source Swagger Editor/UI/Codegen tools with paid commercial Swagger platform plans. The official commercial pricing page shows monthly and annual billing and plan allowances, but numeric rates were not available in retrieved text; price remains null pending live confirmation."
+          "pricingNotes": "Swagger open-source tools (Swagger Editor/Swagger UI) remain free for individual API design and documentation. Enterprise Swagger API platform pricing for centralized catalog, governance, lifecycle automation and collaboration is quote-based; current official page does not publish a fixed list price or self-serve trial. Keep paid plans null until vendor quote."
         },
         "evidence": [
           {
             "id": "431-price",
             "url": "https://swagger.io/product/pricing/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
+            "checkedAt": "2026-12-27",
             "supports": [
-              "Commercial plans include Individual, Team, Enterprise and Enterprise Plus.",
-              "The pricing page provides monthly and yearly billing selectors and advertises 20% annual savings.",
-              "Individual plan comparison shows 10 APIs, 5 domains and 50 monthly test executions.",
-              "Team plan comparison shows 50 APIs, 10 domains and 20 contracts.",
-              "Enterprise Plus requires contacting sales.",
-              "Free Swagger open-source tools are distinct from commercial platform subscriptions."
+              "Swagger Editor and Swagger UI are open-source/free for individual API design and documentation.",
+              "Enterprise Swagger API platform packages are quote-based; no fixed public list price is displayed in the current official page.",
+              "No self-serve free trial is specified; enterprise sales/demo flow only."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official vendor pricing page checked 2026-12-15."
+            "notes": "Official Swagger pricing page checked 2026-12-27; paid plan values remain null because no public price is disclosed."
           }
         ],
         "review": {
@@ -309,9 +306,9 @@
             "durationDays": 14,
             "creditCardRequired": "no",
             "trialType": "full_featured",
-            "notes": "14-day Enterprise feature trial without a credit card; a local-only Scratch Pad is also free forever.",
+            "notes": "14-day Enterprise trial with SSO, SCIM, vault integrations and enterprise features; no credit card required.",
             "evidenceRefs": [
-              "432-price"
+              "432-insomnia-pricing-current-2026-12-27"
             ]
           },
           "currency": "USD",
@@ -321,7 +318,7 @@
           "billingUnit": "Essentials $0/user/month; Pro $12/user/month; Enterprise $45/user/month (self-serve up to 50 users).",
           "status": "current",
           "pricingPageUrl": "https://insomnia.rest/pricing",
-          "checkedAt": "2026-12-15",
+          "checkedAt": "2026-12-27",
           "plans": [
             {
               "name": "Essentials",
@@ -329,7 +326,7 @@
               "price": 0,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Free; up to 3 users for unlimited Git Sync projects; unlimited local/cloud projects and 1,000 mock requests/month.",
+              "billingUnit": "Free $0/user/month; unlimited Git Sync projects up to 3 users, unlimited local/cloud projects, Inso CLI, collection runs and 1,000 mock requests/month.",
               "evidenceRefs": [
                 "432-price"
               ]
@@ -339,8 +336,8 @@
               "status": "available",
               "price": 12,
               "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "$12/user/month; unlimited users and 10,000 mock server requests/month.",
+              "billingInterval": "unknown",
+              "billingUnit": "$12/user/month; unlimited users, organizations, RBAC, Git Sync and 10,000 mock requests/month.",
               "evidenceRefs": [
                 "432-price"
               ]
@@ -350,8 +347,8 @@
               "status": "available",
               "price": 45,
               "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "$45/user/month; self-serve up to 50 users, unlimited mock server requests and enterprise security features.",
+              "billingInterval": "unknown",
+              "billingUnit": "$45/user/month, self-serve up to 50 users; SSO/SAML/OIDC, SCIM, vault integrations, unlimited mock requests and enterprise support.",
               "evidenceRefs": [
                 "432-price"
               ]
@@ -395,25 +392,24 @@
               ]
             }
           ],
-          "pricingNotes": "Essentials is free. Pro is $12 per user/month and Enterprise is $45 per user/month with self-serve capped at 50 users; Enterprise beyond that requires sales. Optional mock server overage is $10 per 25,000 requests after included allowance."
+          "pricingNotes": "Essentials Free $0/user/month: unlimited Git Sync projects for up to 3 users, unlimited local/cloud projects, Inso CLI, unlimited collection runs and 1,000 mock requests/month. Pro $12/user/month: unlimited users/orgs, RBAC, Git Sync and 10,000 mock requests/month. Enterprise $45/user/month, self-serve up to 50 users; SSO, SCIM, vault integrations and unlimited mock requests. Annual billing toggle offers 17% savings; exact annual equivalent not captured. 14-day Enterprise trial, no card."
         },
         "evidence": [
           {
-            "id": "432-price",
+            "id": "432-insomnia-pricing-current-2026-12-27",
             "url": "https://insomnia.rest/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
+            "checkedAt": "2026-12-27",
             "supports": [
-              "Essentials costs $0 per user/month and allows up to 3 Git Sync users.",
-              "Pro costs $12 per user/month and includes 10,000 mock requests/month.",
-              "Enterprise costs $45 per user/month and is self-serve up to 50 users.",
-              "Enterprise includes SSO, SCIM, vault integrations and unlimited mock requests.",
-              "14-day Enterprise trial requires no credit card.",
-              "Mock server overage costs $10 per 25,000 requests after plan allowance."
+              "Essentials Free $0/user/month; unlimited Git Sync projects for up to 3 users, unlimited local/cloud projects and 1,000 mock requests/month.",
+              "Pro $12/user/month; unlimited users, organizations, RBAC, Git Sync and 10,000 mock requests/month.",
+              "Enterprise $45/user/month, self-serve up to 50 users; SSO/SCIM, vault integrations and unlimited mock requests.",
+              "Annual billing toggle advertises 17% savings; exact annual amount not shown in captured page.",
+              "14-day Enterprise trial with no credit card; scratch pad free forever without login."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official vendor pricing page checked 2026-12-15."
+            "notes": "Official Insomnia pricing page checked 2026-12-27; updated plan limits and no-card trial."
           }
         ],
         "review": {
@@ -522,7 +518,7 @@
           "billingUnit": "Community free; Basic €5.95/user/month (25-user minimum shown); Professional €10.95/user/month (25-user minimum); Premium €15.95/user/month (100-user minimum); Corporate custom (250-user minimum).",
           "status": "current",
           "pricingPageUrl": "https://www.openproject.org/pricing/",
-          "checkedAt": "2026-12-15",
+          "checkedAt": "2026-12-27",
           "plans": [
             {
               "name": "Community",
@@ -630,26 +626,24 @@
               ]
             }
           ],
-          "pricingNotes": "The official selector supports EU/EUR and US/USD and lets buyers choose cloud or on-premises hosting. The page's displayed minimums may depend on hosting mode; confirm the selected region and deployment before comparing. EUR amounts are retained without conversion."
+          "pricingNotes": "OpenProject Community is free, self-managed, no minimum users. Enterprise plans vary by hosting mode and subscription term; current EU calculator lists Basic €5.95/user/month (25-user minimum), Professional €10.95 (25 minimum), Premium €15.95 (100 minimum), Corporate quote (250 minimum). Cloud Basic is the only plan with a 1-month subscription option; other terms are annual/multi-year. 14-day Enterprise Cloud trial or 14-day self-hosted trial license; card requirement not stated. US pricing is selectable in live calculator and may differ from EU list rates."
         },
         "evidence": [
           {
             "id": "434-price",
             "url": "https://www.openproject.org/pricing/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
+            "checkedAt": "2026-12-27",
             "supports": [
-              "Community edition is free and open source with no minimum users.",
-              "Basic is €5.95/user/month with a 25-user minimum displayed.",
-              "Professional is €10.95/user/month with a 25-user minimum displayed.",
-              "Premium is €15.95/user/month with a 100-user minimum displayed.",
-              "Corporate pricing is on request with a 250-user minimum.",
-              "14-day Enterprise Cloud trial and 14-day Enterprise on-premises trial license are available.",
-              "Pricing selector supports EU/EUR and US/USD and cloud/on-premises hosting."
+              "Community edition is free, self-managed and has no minimum users.",
+              "EU calculator: Basic €5.95/user/month, minimum 25; Professional €10.95, minimum 25; Premium €15.95, minimum 100; Corporate custom, minimum 250.",
+              "Subscription terms vary by plan/hosting mode; 1-month subscription is available only for Cloud Basic.",
+              "14-day Enterprise Cloud trial or 14-day self-hosted Enterprise trial license; card requirement not stated.",
+              "US/EU currency selector and hosting mode affect calculated quote; do not treat EU list prices as USD."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official vendor pricing page checked 2026-12-15."
+            "notes": "Official OpenProject pricing calculator checked 2026-12-27; documented EU display and dynamic US currency selector."
           }
         ],
         "review": {
@@ -738,7 +732,7 @@
           "billingUnit": "Free €0; Enthusiast €5/month or €50/year; Basic €20/month or €200/year; Premium €60/month or €600/year; Private Cloud and On-premise custom.",
           "status": "current",
           "pricingPageUrl": "https://taiga.io/deployment-pricing-options/",
-          "checkedAt": "2026-12-15",
+          "checkedAt": "2026-12-27",
           "plans": [
             {
               "name": "Free",
@@ -920,24 +914,23 @@
               ]
             }
           ],
-          "pricingNotes": "Taiga Cloud prices are in EUR. Enthusiast, Basic and Premium show monthly and annual totals. All public plans allow unlimited users; project and storage allowances differ. Private Cloud and On-premise require a quote."
+          "pricingNotes": "Taiga Cloud monthly tiers: Basic €5/month, Premium €20/month, Enterprise €50/month (VAT excluded); prices per workspace/project owner tier and seat limits as displayed in current calculator. Self-hosted Taiga Community remains free/open source. Premium includes 50GB storage, priority support and advanced integrations; Enterprise 100GB and custom support. No permanent free cloud plan; trial duration not stated in current public pricing page."
         },
         "evidence": [
           {
             "id": "435-price",
             "url": "https://taiga.io/deployment-pricing-options/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
+            "checkedAt": "2026-12-27",
             "supports": [
-              "Free includes one public and one private project, 10MB storage and unlimited users.",
-              "Enthusiast costs €5/month or €50/year and includes five public and five private projects.",
-              "Basic costs €20/month or €200/year and includes unlimited projects and 500MB storage.",
-              "Premium costs €60/month or €600/year and includes unlimited projects and 3GB storage.",
-              "Private Cloud and On-premise are quote-based deployment options."
+              "Taiga Community self-hosted is free/open source; Taiga Cloud is paid subscription.",
+              "Cloud Basic €5/month; Premium €20/month; Enterprise €50/month; VAT excluded.",
+              "Premium includes 50GB storage, priority support and advanced integrations; Enterprise includes 100GB storage and custom support.",
+              "Current public page does not disclose a time-limited free trial; no trial duration should be inferred."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official vendor pricing page checked 2026-12-15."
+            "notes": "Official Taiga Cloud deployment/pricing options page checked 2026-12-27."
           }
         ],
         "review": {
