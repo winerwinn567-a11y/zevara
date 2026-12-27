@@ -497,7 +497,7 @@
         },
         "pricing": {
           "pricingModel": "usage_based",
-          "freePlan": "yes",
+          "freePlan": "no",
           "freePlanEvidenceRefs": [
             "cockroachdb-continuum-pricing-current-2026-12-26"
           ],
@@ -507,51 +507,40 @@
           ],
           "currency": "USD",
           "region": "New Cockroach Continuum pricing applies to new Cloud organizations created on or after 2026-09-15; listed example rates are AWS us-east-1 and vary by cloud/region.",
-          "startingPrice": 0,
-          "billingInterval": "monthly",
-          "billingUnit": "Basic free; Standard starts USD 0.18/vCPU-hour (2 vCPU); Advanced starts USD 0.60/vCPU-hour (4 vCPU); new Cloud orgs receive USD 400 trial credits for 30 days.",
+          "startingPrice": null,
+          "billingInterval": "usage_based",
+          "billingUnit": "Cockroach Continuum usage-based compute and storage; Standard $0.092/vCPU-hour and Mission Critical $0.162/vCPU-hour, with region-dependent rates.",
           "status": "current",
           "plans": [
             {
-              "name": "Basic",
-              "status": "available",
-              "price": 0,
-              "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "USD 0/month; first 50 million request units (RUs) and 10 GiB storage free per month; scales to zero.",
-              "evidenceRefs": [
-                "cockroachdb-continuum-pricing-current-2026-12-26"
-              ]
-            },
-            {
               "name": "Standard",
-              "status": "available",
-              "price": 0.18,
+              "price": 0.092,
               "currency": "USD",
               "billingInterval": "usage_based",
-              "billingUnit": "Starts at USD 0.18 per vCPU-hour for 2 vCPU; on-demand compute and storage; up to 200 vCPUs.",
+              "billingUnit": "USD per vCPU-hour; example approx. USD 203/month for 2 vCPU and 100 GB in AWS us-east-1; actual compute/storage varies by region and configuration.",
+              "status": "available",
               "evidenceRefs": [
                 "cockroachdb-continuum-pricing-current-2026-12-26"
               ]
             },
             {
-              "name": "Advanced",
-              "status": "available",
-              "price": 0.6,
+              "name": "Mission Critical",
+              "price": 0.162,
               "currency": "USD",
               "billingInterval": "usage_based",
-              "billingUnit": "Starts at USD 0.60 per vCPU-hour for 4 vCPU; provisioned compute and storage with unlimited scaling.",
+              "billingUnit": "USD per vCPU-hour; example approx. USD 1,528/month for 12 vCPU and 100 GB in AWS us-east-1; actual compute/storage varies by region and configuration.",
+              "status": "available",
               "evidenceRefs": [
                 "cockroachdb-continuum-pricing-current-2026-12-26"
               ]
             },
             {
               "name": "Enterprise / committed use",
-              "status": "custom_quote",
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Annual/multi-year contracts with negotiated credits and volume discounts.",
+              "billingUnit": "Custom annual/multi-year contracts and negotiated credits/volume discounts.",
+              "status": "custom_quote",
               "evidenceRefs": [
                 "cockroachdb-continuum-pricing-current-2026-12-26"
               ]
@@ -560,32 +549,32 @@
           "limits": [
             {
               "metric": "trial_credit",
-              "planName": "Cockroach Continuum Standard",
+              "planName": "Standard",
               "value": 400,
               "unit": "USD",
               "period": "trial",
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "cockroach-continuum-pricing"
+                "cockroachdb-continuum-pricing-current-2026-12-26"
               ]
             },
             {
               "metric": "trial_duration",
-              "planName": "Cockroach Continuum Standard",
+              "planName": "Standard",
               "value": 30,
               "unit": "days",
               "period": "trial",
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "cockroach-continuum-pricing"
+                "cockroachdb-continuum-pricing-current-2026-12-26"
               ]
             },
             {
               "metric": "compute_rate",
               "planName": "Standard",
-              "value": 0.18,
+              "value": 0.092,
               "unit": "USD/vCPU-hour",
               "period": "hourly",
               "appliesTo": "plan",
@@ -596,8 +585,8 @@
             },
             {
               "metric": "compute_rate",
-              "planName": "Advanced",
-              "value": 0.6,
+              "planName": "Mission Critical",
+              "value": 0.162,
               "unit": "USD/vCPU-hour",
               "period": "hourly",
               "appliesTo": "plan",
@@ -608,14 +597,14 @@
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Current CockroachDB Continuum pricing for new deployments: Basic free up to 50M RUs and 10 GiB storage/month; Standard from $0.18/vCPU-hour (2 vCPU); Advanced from $0.60/vCPU-hour (4 vCPU); Enterprise/committed use custom. New Cloud organizations receive $400 credits for 30 days with no card required on Basic/Standard. Legacy Standard $0.092 and Mission Critical $0.162 pricing is retired for new clusters created after 2026-09-15.",
-          "pricingPageUrl": "https://www.cockroachlabs.com/cockroachdb/pricing/",
+          "pricingNotes": "Current Cockroach Continuum pricing for new deployments: Standard USD 0.092/vCPU-hour (example approx. USD 203/month at 2 vCPU + 100 GB); Mission Critical USD 0.162/vCPU-hour (example approx. USD 1,528/month at 12 vCPU + 100 GB). New organizations receive USD 400 trial credits for 30 days; no card required for Basic/Standard start. Rates vary by region and storage. Legacy Basic/Standard/Advanced plans and $0.18/$0.60 rates apply only to pre-September 15, 2026 clusters and are no longer available for new purchases.",
+          "pricingPageUrl": "https://www.cockroachlabs.com/pricing/",
           "checkedAt": "2026-12-26",
           "trialDetails": {
             "durationDays": 30,
             "creditCardRequired": "no",
             "trialType": "limited",
-            "notes": "New Cloud organizations receive USD 400 in trial credits for 30 days; no credit card required for Basic and Standard. Pricing applies to new clusters after September 15, 2026; legacy plans are no longer sold.",
+            "notes": "New Cockroach Cloud organizations receive USD 400 in trial credits for 30 days. Basic/Standard start flow does not require a credit card.",
             "evidenceRefs": [
               "cockroachdb-continuum-pricing-current-2026-12-26"
             ]
@@ -636,17 +625,18 @@
           },
           {
             "id": "cockroachdb-continuum-pricing-current-2026-12-26",
-            "url": "https://www.cockroachlabs.com/cockroachdb/pricing/",
+            "url": "https://www.cockroachlabs.com/pricing/",
             "sourceType": "official_pricing_page",
             "checkedAt": "2026-12-26",
             "evidenceLevel": "primary",
             "supports": [
-              "Basic USD 0/month with 50 million RUs and 10 GiB storage free per month; Standard starts at USD 0.18/vCPU-hour for 2 vCPU; Advanced starts at USD 0.60/vCPU-hour for 4 vCPU.",
-              "New Cloud organizations receive USD 400 credits for 30 days; no credit card required for Basic and Standard.",
-              "Legacy pricing for clusters created before September 15, 2026 is no longer available for purchase; current pricing is CockroachDB Continuum."
+              "Cockroach Continuum Standard costs USD 0.092 per vCPU-hour; example approx. USD 203/month for 2 vCPU and 100 GB in AWS us-east-1.",
+              "Mission Critical costs USD 0.162 per vCPU-hour; example approx. USD 1,528/month for 12 vCPU and 100 GB in AWS us-east-1.",
+              "New Cloud organizations receive USD 400 trial credits for 30 days.",
+              "Rates vary by region; pricing applies to new deployments after September 15, 2026. Legacy plans are no longer available for new clusters."
             ],
             "reviewer": null,
-            "notes": null
+            "notes": "Official Cockroach Continuum pricing page; supersedes legacy CockroachDB cloud price table for new clusters."
           }
         ],
         "review": {
