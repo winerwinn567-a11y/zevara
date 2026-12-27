@@ -92,7 +92,7 @@
               "price": 0,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Free forever; 2 users, 5 deployments, 500 Prefect Serverless minutes/month, 7-day run retention.",
+              "billingUnit": "Free forever: 2 users, up to 5 deployments, 500 minutes Prefect Serverless compute/month, 7-day run retention.",
               "evidenceRefs": [
                 "476-pricing"
               ]
@@ -103,7 +103,7 @@
               "price": 100,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "3 users, up to 20 deployments, 75 hours Prefect Serverless/month; bring-your-own compute supported.",
+              "billingUnit": "$100/month; 3 users, up to 20 deployments, 75 hours Prefect Serverless/month, bring-your-own compute, webhooks, 1,250 API requests/minute.",
               "evidenceRefs": [
                 "476-pricing"
               ]
@@ -114,7 +114,7 @@
               "price": 100,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "$100 per user/month; 4–8 users, up to 100 deployments, 225 hours Prefect Serverless/month, service accounts and 24-hour audit log.",
+              "billingUnit": "$100/user/month; 4–8 users, up to 100 deployments, 225 hours Prefect Serverless/month, service accounts and 24-hour audit log.",
               "priceNotes": "Price is per user per month, not a flat workspace price.",
               "evidenceRefs": [
                 "476-pricing"
@@ -133,23 +133,25 @@
             }
           ],
           "pricingPageUrl": "https://www.prefect.io/pricing",
-          "checkedAt": "2026-12-15",
-          "status": "current"
+          "checkedAt": "2026-12-27",
+          "status": "current",
+          "pricingNotes": "Hobby free forever: 2 users, up to 5 deployments, 500 minutes Prefect Serverless compute/month, 7-day run retention. Starter $100/month: 3 users, up to 20 deployments, 75 hours Prefect Serverless/month, bring-your-own compute, webhooks and 1,250 API requests/minute. Team $100/user/month: 4–8 users, up to 100 deployments, 225 hours Prefect Serverless/month, service accounts and 24-hour audit log. Enterprise custom."
         },
         "evidence": [
           {
             "id": "476-pricing",
             "url": "https://www.prefect.io/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
+            "checkedAt": "2026-12-27",
             "supports": [
-              "Hobby is free forever and includes 2 users, up to 5 deployments and 500 minutes of Prefect Serverless.",
-              "Starter is listed at $100/month and Team at $100/user/month; their deployment and compute allowances differ.",
-              "Enterprise is custom and adds SSO, RBAC/ACLs, SCIM, IP allowlisting and PrivateLink."
+              "Hobby free forever: 2 users, up to 5 deployments, 500 minutes Prefect Serverless/month, 7-day run retention.",
+              "Starter $100/month: 3 users, up to 20 deployments, 75 hours Prefect Serverless/month, bring-your-own compute, webhooks, 1,250 API requests/minute.",
+              "Team $100/user/month: 4–8 users, up to 100 deployments, 225 hours Prefect Serverless/month, service accounts and 24-hour audit log.",
+              "Enterprise custom with governance, security and support for larger teams."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official Prefect Cloud pricing page; Serverless allowances are included usage, not a guarantee that all customer infrastructure costs are zero."
+            "notes": "Official Prefect Cloud pricing page checked 2026-12-27; current Hobby/Starter/Team limits and prices captured."
           }
         ],
         "review": {
@@ -231,7 +233,7 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "mixed",
+          "pricingModel": "usage_based",
           "freePlan": "no",
           "freeTrial": "yes",
           "freeTrialEvidenceRefs": [
@@ -248,7 +250,7 @@
           "currency": "USD",
           "region": "Official Dagster pricing page displays USD base subscriptions and usage rates.",
           "startingPrice": 10,
-          "billingInterval": "monthly",
+          "billingInterval": "usage_based",
           "billingUnit": "Solo $10/month plus $0.040/credit; Starter $100/month plus $0.035/credit; serverless compute $0.010/minute; Hybrid compute has no compute charge.",
           "plans": [
             {
@@ -257,7 +259,7 @@
               "price": 10,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "1 user, 1 code location, 1 deployment; pay-as-you-go $0.040/credit and serverless compute $0.010/minute.",
+              "billingUnit": "$10/month base fee + $0.040 per Dagster credit; Serverless compute $0.010/minute; Hybrid compute no extra charge.",
               "priceFormula": "Monthly base subscription plus $0.040 per credit; if using Serverless, add $0.010 per compute minute. Hybrid compute has no compute charge.",
               "evidenceRefs": [
                 "477-pricing"
@@ -269,7 +271,7 @@
               "price": 100,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Up to 3 users, 5 code locations, 1 deployment; pay-as-you-go $0.035/credit and serverless compute $0.010/minute.",
+              "billingUnit": "$100/month base fee + $0.035 per credit; Serverless compute $0.010/minute; Hybrid compute no extra charge.",
               "priceFormula": "Monthly base subscription plus $0.035 per credit; if using Serverless, add $0.010 per compute minute. Hybrid compute has no compute charge.",
               "evidenceRefs": [
                 "477-pricing"
@@ -281,33 +283,32 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Contact sales for enterprise-scale deployments, custom serverless compute, security and support terms.",
+              "billingUnit": "Existing Pro plan is not affected by May 1, 2026 Solo/Starter pay-as-you-go change; annual plan/contract pricing by quote.",
               "evidenceRefs": [
                 "477-pricing"
               ]
             }
           ],
           "pricingPageUrl": "https://dagster.io/pricing",
-          "checkedAt": "2026-12-26",
+          "checkedAt": "2026-12-27",
           "status": "current",
-          "pricingNotes": "Solo USD 10/month + USD 0.040/credit; Starter USD 100/month + USD 0.035/credit; Serverless compute USD 0.010/minute (Hybrid has no compute charge); Pro custom. A credit is one asset materialization or one op execution. 30-day free trial; card requirement unknown."
+          "pricingNotes": "Dagster+ Solo (effective May 1, 2026): $10/month base + $0.040/credit; Serverless compute $0.010/minute, no charge for Hybrid. Starter: $100/month base + $0.035/credit; Serverless $0.010/minute, Hybrid no compute charge. Pro pricing is not affected by this change and remains contract/annual quote-based. Credits billed on actual consumption; annual options may be available by sales."
         },
         "evidence": [
           {
             "id": "477-pricing",
-            "url": "https://dagster.io/pricing",
+            "url": "https://support.dagster.io/articles/3171123463-dagster-solo-and-starter-pricing-updates-may-2026",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-26",
+            "checkedAt": "2026-12-27",
             "supports": [
-              "Solo USD 10/month plus USD 0.040 per credit; serverless compute USD 0.010/minute or no compute charge on Hybrid.",
-              "Starter USD 100/month plus USD 0.035 per credit; up to 3 users, 5 code locations, 1 deployment; serverless compute USD 0.010/minute or no compute charge on Hybrid.",
-              "Pro custom; enterprise-scale deployments, custom serverless compute, unlimited code locations/deployments and support.",
-              "30-day free trial; credit-card requirement is not stated on the current pricing page.",
-              "Credit is one asset materialization or one executed op."
+              "Solo $10/month base fee plus $0.040 per credit, effective May 1, 2026.",
+              "Starter $100/month base fee plus $0.035 per credit, effective May 1, 2026.",
+              "Dagster+ Serverless compute $0.010/minute for Solo/Starter; no charge when using Hybrid.",
+              "Pro plan is not affected by the May 2026 Solo/Starter pay-as-you-go update."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official Dagster pricing page and FAQ; usage charges are additional to the monthly base subscription."
+            "notes": "Official Dagster+ pricing update article last updated April 10, 2026; effective May 1, 2026."
           }
         ],
         "review": {
