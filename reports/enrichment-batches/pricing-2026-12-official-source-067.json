@@ -62,7 +62,7 @@
           "billingUnit": "Pay-as-you-go per audio hour; custom pricing for rate limits, concurrency and enterprise workloads.",
           "status": "current",
           "pricingPageUrl": "https://www.assemblyai.com/pricing/",
-          "checkedAt": "2026-12-26",
+          "checkedAt": "2026-12-27",
           "plans": [
             {
               "name": "Pre-recorded STT 3.7",
@@ -197,7 +197,19 @@
               ]
             },
             {
-              "metric": "speaker_diarization_addon",
+              "metric": "async_diarization_addon",
+              "planName": null,
+              "value": 0.02,
+              "unit": "USD/audio hour",
+              "period": "usage_based",
+              "appliesTo": "all",
+              "status": "available",
+              "evidenceRefs": [
+                "assemblyai-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "metric": "streaming_diarization_addon",
               "planName": null,
               "value": 0.12,
               "unit": "USD/audio hour",
@@ -205,12 +217,48 @@
               "appliesTo": "all",
               "status": "available",
               "evidenceRefs": [
-                "assemblyai-price"
+                "assemblyai-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "metric": "medical_mode_addon",
+              "planName": null,
+              "value": 0.15,
+              "unit": "USD/audio hour",
+              "period": "usage_based",
+              "appliesTo": "all",
+              "status": "available",
+              "evidenceRefs": [
+                "assemblyai-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "metric": "vet_mode_addon",
+              "planName": null,
+              "value": 0.15,
+              "unit": "USD/audio hour",
+              "period": "usage_based",
+              "appliesTo": "all",
+              "status": "available",
+              "evidenceRefs": [
+                "assemblyai-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "metric": "voice_focus_addon",
+              "planName": null,
+              "value": 0.1,
+              "unit": "USD/audio hour",
+              "period": "usage_based",
+              "appliesTo": "all",
+              "status": "available",
+              "evidenceRefs": [
+                "assemblyai-pricing-current-2026-12-27"
               ]
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Pricing is usage-based, not a monthly subscription. Sync and Realtime STT 3.7 are $0.30/audio hour; Realtime Agent $0.45/hour; Dictation API $0.62/hour. Add-ons have separate rates, e.g. speaker diarization $0.12/hour, prompting $0.05/hour, medical mode $0.15/hour. Custom pricing covers enhanced concurrency and custom rate limits. The public pricing page does not establish a permanent free plan; trial/credit availability remains unknown.",
+          "pricingNotes": "Pricing is usage-based, not a monthly subscription. Pre-recorded STT 3.7 $0.21/audio hour; Universal-2 $0.15/hour; Realtime STT 3.7 $0.30/hour; Realtime Agent $0.45/hour; Dictation $0.62/hour. Add-ons separately metered: async diarization $0.02/hour, streaming diarization $0.12/hour, Medical Mode $0.15/hour, Vet Mode $0.15/hour, Voice Focus $0.10/hour. Free tier provides $50 transcription credits (up to 185 hours pre-recorded and 333 hours streaming), no card; billed per second with no minimums. Custom rates for enhanced concurrency and custom rate limits.",
           "freePlanEvidenceRefs": [
             "assemblyai-pricing-current-2026-12-26"
           ],
@@ -239,18 +287,19 @@
             ]
           },
           {
-            "id": "assemblyai-pricing-current-2026-12-26",
+            "id": "assemblyai-pricing-current-2026-12-27",
             "url": "https://www.assemblyai.com/pricing/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-26",
+            "checkedAt": "2026-12-27",
             "evidenceLevel": "primary",
             "supports": [
               "Pre-recorded STT 3.7 USD 0.21/audio hour; Universal-2 USD 0.15/hour; Realtime STT 3.7 USD 0.30/hour; Realtime Agent USD 0.45/hour; Dictation USD 0.62/hour.",
-              "Add-ons are separately metered: async diarization USD 0.02/hr, streaming diarization USD 0.12/hr, Medical Mode USD 0.15/hr, Vet Mode USD 0.15/hr, Voice Focus USD 0.10/hr.",
-              "Free tier provides $50 in transcription credits (up to 185 hours pre-recorded and 333 hours streaming), no card; usage is billed per second, no minimums."
+              "Add-ons: async diarization USD 0.02/hour, streaming diarization USD 0.12/hour, Medical Mode USD 0.15/hour, Vet Mode USD 0.15/hour, Voice Focus USD 0.10/hour.",
+              "Free tier provides USD 50 transcription credits (up to 185 hours pre-recorded and 333 hours streaming), no card; usage billed per second, no minimums.",
+              "Custom pricing for enhanced concurrency and custom rate limits."
             ],
             "reviewer": null,
-            "notes": null
+            "notes": "Official AssemblyAI pricing page checked 2026-12-27; separated async vs streaming diarization rates."
           }
         ],
         "review": {
@@ -323,7 +372,7 @@
           "billingUnit": "Free $0; Pro $5/month; Startup $49/month; Scale $299/month; Enterprise custom.",
           "status": "current",
           "pricingPageUrl": "https://www.cartesia.ai/pricing",
-          "checkedAt": "2026-12-26",
+          "checkedAt": "2026-12-27",
           "plans": [
             {
               "name": "Free",
@@ -331,7 +380,7 @@
               "price": 0,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "20,000 monthly speech credits and $1 voice-agent balance; limited concurrency.",
+              "billingUnit": "20,000 speech credits/month and $1 prepaid Managed Agent balance.",
               "evidenceRefs": [
                 "cartesia-price"
               ]
@@ -342,7 +391,7 @@
               "price": 5,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "$5/month; approximately 133 TTS minutes/month and $1 voice-agent balance.",
+              "billingUnit": "100,000 speech credits/month and $5 prepaid Managed Agent balance.",
               "evidenceRefs": [
                 "cartesia-price"
               ]
@@ -353,7 +402,7 @@
               "price": 49,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "$49/month; approximately 1,667 TTS minutes/month; 2 professional voice clone slots.",
+              "billingUnit": "1,250,000 speech credits/month and $49 prepaid Managed Agent balance.",
               "evidenceRefs": [
                 "cartesia-price"
               ]
@@ -364,7 +413,7 @@
               "price": 299,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "$299/month; approximately 10,667 TTS minutes/month and 4 professional voice clone slots.",
+              "billingUnit": "8,000,000 speech credits/month and $299 prepaid Managed Agent balance.",
               "evidenceRefs": [
                 "cartesia-price"
               ]
@@ -468,7 +517,7 @@
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Free includes 20,000 monthly speech credits and $1 for voice agents; commercial use requires a paid plan. Pro $5/month, Startup $49/month, Scale $299/month. Managed Agents cost $0.03/minute; Cartesia-provided phone numbers add $0.014/minute. LLM usage is billed separately. TTS/STT credits and voice-agent prepaid dollars are separate balances. Published minute equivalents are estimates and depend on model/usage. Current official page confirms speech credits and prepaid Managed Agent dollars are separate balances; Free $1, Pro $5, Startup $49, Scale $299 agent balances. Managed Agent minutes USD 0.03/minute; US Cartesia phone numbers add USD 0.014/minute; LLM billed separately."
+          "pricingNotes": "Free $0/month: 20,000 speech credits/month for TTS/STT and $1 prepaid Managed Agent balance; no commercial-use license. Pro $5/month: 100,000 speech credits and $5 agent balance; commercial license and instant voice cloning. Startup $49/month: 1.25M credits and $49 agent balance; professional voice cloning and organizations. Scale $299/month: 8M credits and $299 agent balance; priority support/high concurrency. Managed Agents $0.03/minute; Cartesia-provided US phone numbers add $0.014/minute; LLM usage billed separately. TTS, STT and voice-agent concurrency pools are separate. Speech credits and prepaid agent dollars are distinct balances."
         },
         "evidence": [
           {
@@ -482,20 +531,20 @@
             ]
           },
           {
-            "id": "cartesia-pricing-current-2026-12-26",
+            "id": "cartesia-pricing-current-2026-12-27",
             "url": "https://www.cartesia.ai/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-26",
+            "checkedAt": "2026-12-27",
             "evidenceLevel": "primary",
             "supports": [
-              "Free USD 0/month: 20,000 speech credits/month for TTS/STT and USD 1 prepaid Managed Agent balance; no commercial-use license.",
+              "Free USD 0/month: 20,000 speech credits/month for TTS/STT and USD 1 prepaid Managed Agent balance; no commercial license.",
               "Pro USD 5/month: 100,000 speech credits and USD 5 agent balance; commercial use license and instant voice cloning.",
-              "Startup USD 49/month: 1.25M credits and USD 49 agent balance; professional voice cloning and organizations.",
-              "Scale USD 299/month: 8M credits and USD 299 agent balance; priority support and high concurrency.",
-              "Enterprise custom credits and agent usage. Managed Agents USD 0.03/minute; Cartesia-provided US phone numbers add USD 0.014/minute; LLM usage billed separately. Speech credits and agent dollars are separate balances."
+              "Startup USD 49/month: 1.25M speech credits and USD 49 agent balance; professional voice cloning and organizations.",
+              "Scale USD 299/month: 8M speech credits and USD 299 agent balance; priority support/high concurrency.",
+              "Managed Agents USD 0.03/minute; Cartesia phone numbers add USD 0.014/minute; LLM usage billed separately; TTS/STT/Agent concurrency pools are separate."
             ],
             "reviewer": null,
-            "notes": null
+            "notes": "Official Cartesia pricing page checked 2026-12-27; corrected credit allowances and distinct prepaid agent balances."
           }
         ],
         "review": {
@@ -679,7 +728,7 @@
           "billingUnit": "Developer $0/seat; Plus $39/seat/month; Enterprise custom; additional usage billed by service.",
           "status": "current",
           "pricingPageUrl": "https://www.langchain.com/pricing",
-          "checkedAt": "2026-12-26",
+          "checkedAt": "2026-12-27",
           "plans": [
             {
               "name": "Developer",
@@ -753,30 +802,6 @@
               ]
             },
             {
-              "metric": "organization_lsu_allowance",
-              "planName": "Developer",
-              "value": 7,
-              "unit": "LSU/month",
-              "period": "monthly",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "langsmith-price"
-              ]
-            },
-            {
-              "metric": "organization_lsu_allowance",
-              "planName": "Plus",
-              "value": 37,
-              "unit": "LSU/month",
-              "period": "monthly",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "langsmith-price"
-              ]
-            },
-            {
               "metric": "lsu_unit_price",
               "planName": "Engine usage",
               "value": 1,
@@ -787,10 +812,34 @@
               "evidenceRefs": [
                 "langsmith-price"
               ]
+            },
+            {
+              "metric": "organization_lsu_allowance",
+              "planName": "Developer",
+              "value": 7,
+              "unit": "LSU/month",
+              "period": "monthly",
+              "appliesTo": "organization",
+              "status": "available",
+              "evidenceRefs": [
+                "langsmith-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "metric": "organization_lsu_allowance",
+              "planName": "Plus",
+              "value": 37,
+              "unit": "LSU/month",
+              "period": "monthly",
+              "appliesTo": "organization",
+              "status": "available",
+              "evidenceRefs": [
+                "langsmith-pricing-current-2026-12-27"
+              ]
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Developer is $0 per seat with one seat and 5,000 base traces/month; Plus is $39 per seat/month with 10,000 base traces/month and 37 LSUs per organization/month; Enterprise is custom. Engine is metered in LSUs at $1/LSU. Agent Server, Fleet, Sandboxes and Gateway can add resource or usage charges. Developer/Plus seat fees and metered trace/service usage are billed separately. Startup discounts and credits require application and are not included as generally available plan prices."
+          "pricingNotes": "Developer $0/seat/month, max 1 seat, 5,000 base traces/month and 7 LSUs/month per organization; Plus $39/seat/month, 10,000 base traces/month and 37 LSUs/month per organization; Enterprise custom. Engine usage is $1/LSU; Plus LSUs beyond included allowance are additional. Plus includes one small serverless Agent Server; additional Agent Server, Fleet, Engine, Sandboxes and Gateway are metered separately. Additional Agent Server rates: runtime compute 0.0675 LSU/vCPU-hour, runtime memory 0.009 LSU/GiB-hour, database compute 0.177 LSU/vCPU-hour, database memory 0.025 LSU/GiB-hour. Developer free for new users through 2026-12-31; check renewal terms after date."
         },
         "evidence": [
           {
@@ -804,18 +853,20 @@
             ]
           },
           {
-            "id": "langsmith-pricing-current-2026-12-26",
+            "id": "langsmith-pricing-current-2026-12-27",
             "url": "https://www.langchain.com/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-26",
+            "checkedAt": "2026-12-27",
             "evidenceLevel": "primary",
             "supports": [
-              "Developer USD 0/seat/month includes up to 5,000 base traces/month; Plus USD 39/seat/month includes 10,000 base traces/month; Enterprise custom.",
-              "Developer has one seat; Plus supports unlimited seats at USD 39/seat/month; usage beyond included trace allowances is pay-as-you-go.",
-              "Plus includes one small serverless Agent Server; additional Agent Server, Fleet, Engine, Sandboxes and Gateway usage are separately metered in LangChain Standard Units (LSUs)."
+              "Developer USD 0/seat/month, max 1 seat, 5,000 base traces/month; current offer free for new users through 2026-12-31.",
+              "Plus USD 39/seat/month, 10,000 base traces/month, unlimited seats; one small serverless Agent Server included.",
+              "Developer includes 7 LSUs/month per organization; Plus includes 37 LSUs/month per organization; additional Engine usage $1/LSU.",
+              "Additional Agent Server metering: runtime compute 0.0675 LSU/vCPU-hour, runtime memory 0.009 LSU/GiB-hour, database compute 0.177 LSU/vCPU-hour, database memory 0.025 LSU/GiB-hour.",
+              "Enterprise custom pricing; additional Sandboxes, Fleet, Engine and Gateway are separately metered."
             ],
             "reviewer": null,
-            "notes": null
+            "notes": "Official LangSmith pricing page checked 2026-12-27; included LSU allowances and year-end Developer offer clarified."
           }
         ],
         "review": {
