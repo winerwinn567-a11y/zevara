@@ -167,25 +167,39 @@
           "pricingModel": "subscription",
           "freePlan": "unknown",
           "freeTrial": "yes",
-          "currency": null,
-          "region": null,
-          "startingPrice": null,
+          "currency": "USD",
+          "region": "United States pricing display. Vendor says payment currency is selected from phone number: USD for US, GBP for UK, EUR for other markets; numeric amount is only normalized here for US.",
+          "startingPrice": 8,
           "billingInterval": "monthly",
-          "billingUnit": "Team plan is listed at $8 per active user per month for up to 100 users. Official page does not explicitly identify the ISO currency code in the captured text. Business and Enterprise plans are custom. The Team plan is billed monthly with no annual commitment; Business and Enterprise generally use annual contracts.",
+          "billingUnit": "USD 8 per active user per month, US pricing display; add-on solutions cost USD 2 per active user/month each.",
           "pricingPageUrl": "https://360learning.com/pricing/",
           "checkedAt": "2026-12-26",
-          "status": "requires_confirmation",
+          "status": "current",
           "plans": [
             {
               "name": "Team",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 8,
+              "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "$8 per active user per month; up to 100 users. ISO currency not explicit in captured page.",
+              "billingUnit": "USD 8 per active user/month in US; up to 100 users; each optional add-on is USD 2 per active user/month; cancel anytime.",
               "evidenceRefs": [
-                "360learning-pricing",
-                "360learning-pricing-current-2026-12-26"
+                "360learning-pricing-current-2026-12-26",
+                "360learning-team-plan-current-2026-12-26"
+              ],
+              "priceOptions": [
+                {
+                  "price": 8,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per active user/month",
+                  "region": "United States",
+                  "status": "current",
+                  "checkedAt": "2026-12-26",
+                  "evidenceRefs": [
+                    "360learning-team-plan-current-2026-12-26"
+                  ]
+                }
               ]
             },
             {
@@ -217,12 +231,12 @@
             "durationDays": 30,
             "creditCardRequired": "unknown",
             "trialType": "full_featured",
-            "notes": "Official pricing FAQ offers a 30-day free trial; card requirement is not stated. Team plan is billed monthly with no annual commitment; Business/Enterprise generally use annual contracts.",
+            "notes": "Official Team Plan page offers a 30-day free trial. The captured page does not specify whether a card is required.",
             "evidenceRefs": [
-              "360learning-pricing-current-2026-12-26"
+              "360learning-team-plan-current-2026-12-26"
             ]
           },
-          "pricingNotes": "The $8 figure is retained in the billing-unit note but not normalized into numeric price/currency until ISO currency is explicit. Vendor states no minimum user count and charges based on active users; this is distinct from the Team plan's up-to-100-user description. Current official page rechecked 2026-12-26: Team $8 per active user/month up to 100 users; Business/Enterprise custom; no minimum users and billing based on active users. Team monthly with no annual commitment; 30-day trial, card requirement unknown. Dollar ISO code remains unconfirmed, so numeric currency fields stay null.",
+          "pricingNotes": "The $8 figure is retained in the billing-unit note but not normalized into numeric price/currency until ISO currency is explicit. Vendor states no minimum user count and charges based on active users; this is distinct from the Team plan's up-to-100-user description. Current official page rechecked 2026-12-26: Team $8 per active user/month up to 100 users; Business/Enterprise custom; no minimum users and billing based on active users. Team monthly with no annual commitment; 30-day trial, card requirement unknown. Dollar ISO code remains unconfirmed, so numeric currency fields stay null. Rechecked 2026-12-27: the official Team Plan page confirms USD 8 per active user/month for the US display, optional add-on solutions USD 2 per active user/month each, monthly billing and cancellation anytime. Official 2026 release notes state currency auto-selects by phone number: USD for US, GBP for UK and EUR for all other markets. Do not apply USD to UK, Canada or Australia; localized numeric amounts should be captured separately. A 30-day free trial is offered; card requirement is not stated.",
           "freeTrialEvidenceRefs": [
             "360learning-pricing-current-2026-12-26"
           ]
@@ -260,6 +274,34 @@
             ],
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "360learning-team-plan-current-2026-12-26",
+            "url": "https://360learning.com/solution/team-plan/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Team Plan costs USD 8 per active user/month in the US display.",
+              "Optional Coaching, Live, Globalization and Extended Academies solutions each add USD 2 per active user/month.",
+              "Team Plan has monthly billing and can be canceled anytime.",
+              "30-day free trial is available; card requirement not stated.",
+              "Up to 100 users/month is the intended Team Plan use case."
+            ],
+            "reviewer": null,
+            "notes": "Official Team Plan page checked 2026-12-27; US pricing display."
+          },
+          {
+            "id": "360learning-regional-currency-selection-2026-12-26",
+            "url": "https://support.360learning.com/hc/en-us/articles/360024018232-Web-Release-Notes-2026",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Team Plan payment currency auto-selects based on phone number: US customers see USD, UK customers GBP, all other customers EUR."
+            ],
+            "reviewer": null,
+            "notes": "Official 2026 release notes; does not state localized numeric prices."
           }
         ],
         "review": {
