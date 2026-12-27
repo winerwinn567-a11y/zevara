@@ -326,7 +326,7 @@
               "price": 6,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "$72 billed annually; 3 users, 10,000 AI credits/month, 5 GB storage and 350 automation runs/month.",
+              "billingUnit": "$6/month equivalent billed annually; current monthly AI credits and usage limits vary by tier.",
               "evidenceRefs": [
                 "437-price"
               ]
@@ -337,7 +337,7 @@
               "price": 10,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "$120 billed annually; 10 users, 50,000 AI credits/month, 100 GB storage and 1,000 automation runs/month.",
+              "billingUnit": "$10/month equivalent billed annually; current monthly AI credits and usage limits vary by tier.",
               "evidenceRefs": [
                 "437-price"
               ]
@@ -348,7 +348,7 @@
               "price": 25,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "$300 billed annually; unlimited users, 150,000 AI credits/month and 10,000 automation runs/month.",
+              "billingUnit": "$25/month equivalent billed annually; current monthly AI credits and usage limits vary by tier.",
               "evidenceRefs": [
                 "437-price"
               ]
@@ -359,7 +359,7 @@
               "price": 100,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "$1,200 billed annually; unlimited users and 600,000 AI credits/month.",
+              "billingUnit": "$100/month equivalent billed annually; current monthly AI credits and usage limits vary by tier.",
               "evidenceRefs": [
                 "437-price"
               ]
@@ -402,12 +402,36 @@
               ]
             },
             {
-              "metric": "automation_runs",
+              "metric": "included_users",
               "planName": "Free",
-              "value": 10,
-              "unit": "runs/month",
-              "period": "monthly",
+              "value": 2,
+              "unit": "users",
+              "period": "total",
               "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "437-price"
+              ]
+            },
+            {
+              "metric": "included_users",
+              "planName": "Starter",
+              "value": 3,
+              "unit": "users",
+              "period": "total",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "437-price"
+              ]
+            },
+            {
+              "metric": "included_users",
+              "planName": "Pro",
+              "value": 10,
+              "unit": "users",
+              "period": "total",
+              "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
                 "437-price"
@@ -460,11 +484,47 @@
               "evidenceRefs": [
                 "437-price"
               ]
+            },
+            {
+              "metric": "automation_runs",
+              "planName": "Starter",
+              "value": 350,
+              "unit": "runs/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "437-price"
+              ]
+            },
+            {
+              "metric": "automation_runs",
+              "planName": "Pro",
+              "value": 1000,
+              "unit": "runs/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "437-price"
+              ]
+            },
+            {
+              "metric": "automation_runs",
+              "planName": "Business",
+              "value": 10000,
+              "unit": "runs/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "437-price"
+              ]
             }
           ],
-          "pricingNotes": "Published prices are monthly equivalents billed annually; annual totals are charged at checkout. The page has a monthly/yearly selector, but the extracted current monthly rates were not available, so no monthly equivalents are inferred.",
+          "pricingNotes": "Free $0 forever: 2 users, 3 apps, 10 automation runs/month, no monthly AI credits (earned credits only). Starter $6/month annual equivalent, 3 users, 10K credits/month, 350 runs, 5GB storage. Pro $10 annual equivalent, 10 users, 50K credits/month, 1,000 runs, 100GB storage. Business $25 annual equivalent, unlimited users, 150K credits/month, 10,000 runs, 1TB storage. Max $100 annual equivalent, unlimited users, 600K credits/month, 320K AI requests/day. Enterprise custom with 1.5M credits/month, custom SLA and SCIM. Annual plans save 50% compared with monthly; lifetime one-time licenses are a separate temporary offer and not recurring subscriptions.",
           "pricingPageUrl": "https://www.taskade.com/pricing",
-          "checkedAt": "2026-12-15",
+          "checkedAt": "2026-12-27",
           "status": "current"
         },
         "evidence": [
@@ -472,19 +532,18 @@
             "id": "437-price",
             "url": "https://www.taskade.com/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
+            "checkedAt": "2026-12-27",
             "supports": [
-              "Free is $0/month and includes 2 users and 3 deployed apps.",
-              "Starter is $6/month billed annually ($72 yearly).",
-              "Pro is $10/month billed annually ($120 yearly).",
-              "Business is $25/month billed annually ($300 yearly).",
-              "Max is $100/month billed annually ($1,200 yearly).",
-              "Enterprise is custom quote.",
-              "Free has 2 users; Starter 3; Pro 10; Business and Max unlimited users."
+              "Free $0 forever, 2 users, 3 live apps, 10 automation runs/month, no recurring AI credits; earn free credits through referrals/actions.",
+              "Starter $6/month billed annually, 3 users, 10K AI credits/month, 350 automation runs/month, 5GB AI storage.",
+              "Pro $10/month billed annually, 10 users, 50K credits/month, 1,000 runs/month, 100GB storage.",
+              "Business $25/month billed annually, unlimited users, 150K credits/month, 10,000 runs/month, 1TB storage.",
+              "Max $100/month billed annually, unlimited users, 600K credits/month, 320K AI requests/day; Enterprise custom with 1.5M credits/month and SCIM.",
+              "Annual billing saves 50% vs monthly; lifetime licenses are separate one-time promotions."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official vendor pricing page checked 2026-12-15."
+            "notes": "Official Taskade pricing page checked 2026-12-27; updated plan tiers, AI credits, automation runs and annual pricing."
           }
         ],
         "review": {
