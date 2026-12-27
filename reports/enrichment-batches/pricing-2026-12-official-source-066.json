@@ -131,7 +131,7 @@
               "price": 12,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Base $12/TB/month for public repositories; private repository storage $18/TB/month. Volume discounts at 50TB, 200TB and 500TB.",
+              "billingUnit": "Public storage USD 12/TB/month; private storage price conflicts across current official captures ($18 vs $25/TB/month), so private storage price requires confirmation.",
               "priceFormula": "Public storage $12/TB/month base, $10 at 50TB+, $9 at 200TB+, $8 at 500TB+; private storage $18/$16/$14/$12 per TB/month.",
               "priceOptions": [],
               "evidenceRefs": [
@@ -145,7 +145,7 @@
               "price": 0.03,
               "currency": "USD",
               "billingInterval": "usage_based",
-              "billingUnit": "CPU upgrade from $0.03/hour; ZeroGPU and CPU Basic are free; GPU hardware rates vary by model and size.",
+              "billingUnit": "CPU Basic and ZeroGPU are free; CPU Upgrade $0.03/hour. GPU examples: T4 small $0.40/hour, T4 medium $0.60, L4 $0.80, 4x L4 $3.80, L40S $1.80, 4x L40S $8.30, 8x L40S $23.50.",
               "priceFormula": "Spaces GPU rates: T4 small $0.40/hour; T4 medium $0.60; L4 $0.80; L40S $1.80; A10G $1.00; A100 $2.50; RTX PRO 6000 $2.75.",
               "priceOptions": [],
               "evidenceRefs": [
@@ -222,19 +222,6 @@
               ]
             },
             {
-              "metric": "storage_private_base",
-              "planName": "Hub Storage",
-              "value": 18,
-              "unit": "USD/TB/month",
-              "period": "monthly",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "hf-pricing",
-                "rendered-source-375-2026-12-26"
-              ]
-            },
-            {
               "metric": "endpoint_starting_rate",
               "planName": "Inference Endpoints",
               "value": 0.033,
@@ -261,23 +248,58 @@
               ]
             },
             {
-              "metric": "gpu_a100",
+              "metric": "gpu_t4_small",
               "planName": "Spaces On-demand Compute",
-              "value": 2.5,
+              "value": 0.4,
               "unit": "USD/hour",
               "period": "hourly",
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "hf-pricing",
-                "rendered-source-375-2026-12-26"
+                "huggingface-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "metric": "gpu_t4_medium",
+              "planName": "Spaces On-demand Compute",
+              "value": 0.6,
+              "unit": "USD/hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "huggingface-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "metric": "gpu_l4",
+              "planName": "Spaces On-demand Compute",
+              "value": 0.8,
+              "unit": "USD/hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "huggingface-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "metric": "gpu_l40s",
+              "planName": "Spaces On-demand Compute",
+              "value": 1.8,
+              "unit": "USD/hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "huggingface-pricing-current-2026-12-27"
               ]
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Hugging Face has several independent bills. Account plans: Free $0; PRO $9/month; Team $20/month; Enterprise $500/month. Hub storage is $12/TB/month public and $18/TB/month private, with volume discounts above 50/200/500 TB. Spaces compute: CPU Basic and ZeroGPU free; CPU Upgrade $0.03/hour; GPU examples T4 $0.40–$0.60/hour, L4 $0.80, L40S $1.80, A100 $2.50, RTX PRO 6000 $2.75. Dedicated Inference Endpoints start at $0.033/hour CPU; GPU examples T4 $0.50, L4 $0.80, L40S $1.80, A100 $2.50, H200 $5.00. Inference Provider token usage is separate and billed by provider/model. Egress/CDN for Hub storage included. Rendered official pricing page confirms Pro $9/month, Team $20/user/month, Enterprise $500/user/month, public storage $12/TB/month, private storage $25/TB/month and transfer $0.10/GB.",
+          "pricingNotes": "Account plans: Free Hub $0; PRO $9/month; Team $20/month; Enterprise $500/month. PRO includes $2/month inference credits and 10× private/2× public storage; Team includes SSO, storage regions, audit logs and org-wide PRO benefits. Hub storage and transfer are separately metered; official captures conflict on private storage ($18 vs $25/TB/month), so leave that price unresolved. Spaces compute includes free CPU Basic and ZeroGPU, CPU Upgrade $0.03/hour; T4 small $0.40, T4 medium $0.60, L4 $0.80, 4x L4 $3.80, L40S $1.80, 4x L40S $8.30, 8x L40S $23.50/hour. Inference endpoints and inference-provider tokens are separate.",
           "pricingPageUrl": "https://huggingface.co/pricing",
-          "checkedAt": "2026-12-26"
+          "checkedAt": "2026-12-27"
         },
         "evidence": [
           {
@@ -307,18 +329,20 @@
             "notes": "JavaScript-rendered official page capture; added as current source evidence. Claim-level independent review remains pending; profile reviewState unchanged."
           },
           {
-            "id": "huggingface-pricing-current-2026-12-26",
+            "id": "huggingface-pricing-current-2026-12-27",
             "url": "https://huggingface.co/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-26",
+            "checkedAt": "2026-12-27",
             "evidenceLevel": "primary",
             "supports": [
-              "Pro USD 9/month; Team USD 20/month; Enterprise USD 500/month; Enterprise Support is separate.",
-              "Pro includes USD 2/month inference credits and 10× private storage; Team includes SSO, storage regions, audit logs, granular access and all organization members receive inference provider benefits.",
-              "Enterprise adds higher storage/bandwidth/API limits, SCIM, security controls and managed billing."
+              "PRO USD 9/month; Team USD 20/month; Enterprise USD 500/month; Enterprise Support separate.",
+              "PRO includes USD 2/month inference credits, 10× private storage, 2× public storage and 8× ZeroGPU quota.",
+              "Team includes SSO, storage regions, audit logs, granular access and organization-wide PRO benefits.",
+              "Spaces hardware rates: CPU Basic free, CPU Upgrade $0.03/hr, ZeroGPU free; T4 small $0.40/hr, T4 medium $0.60, L4 $0.80, 4x L4 $3.80, L40S $1.80, 4x L40S $8.30, 8x L40S $23.50.",
+              "Official captures conflict on private Hub storage price ($18 vs $25/TB/month); leave unstructured pending confirmation."
             ],
             "reviewer": null,
-            "notes": null
+            "notes": "Official Hugging Face pricing page checked 2026-12-27; private storage price conflict explicitly left unresolved."
           }
         ],
         "review": {
@@ -678,66 +702,6 @@
           ],
           "limits": [
             {
-              "metric": "dedicated_l4",
-              "planName": "Pay as you go",
-              "value": 0.8484,
-              "unit": "USD/GPU-hour",
-              "period": "hourly",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "baseten-pricing"
-              ]
-            },
-            {
-              "metric": "dedicated_a10g",
-              "planName": "Pay as you go",
-              "value": 1.2072,
-              "unit": "USD/GPU-hour",
-              "period": "hourly",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "baseten-pricing"
-              ]
-            },
-            {
-              "metric": "dedicated_a100",
-              "planName": "Pay as you go",
-              "value": 4,
-              "unit": "USD/GPU-hour",
-              "period": "hourly",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "baseten-pricing"
-              ]
-            },
-            {
-              "metric": "dedicated_h100",
-              "planName": "Pay as you go",
-              "value": 6.5,
-              "unit": "USD/GPU-hour",
-              "period": "hourly",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "baseten-pricing"
-              ]
-            },
-            {
-              "metric": "dedicated_b200",
-              "planName": "Pay as you go",
-              "value": 9.98,
-              "unit": "USD/GPU-hour",
-              "period": "hourly",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "baseten-pricing"
-              ]
-            },
-            {
               "metric": "sandbox_cpu",
               "planName": "Pay as you go",
               "value": 0.0655,
@@ -772,12 +736,96 @@
               "evidenceRefs": [
                 "baseten-pricing"
               ]
+            },
+            {
+              "metric": "dedicated_l4",
+              "planName": "Pay as you go",
+              "value": 1.7,
+              "unit": "USD/GPU-hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "baseten-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "metric": "dedicated_h100_mig",
+              "planName": "Pay as you go",
+              "value": 3.75,
+              "unit": "USD/GPU-hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "baseten-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "metric": "dedicated_h100",
+              "planName": "Pay as you go",
+              "value": 6.5,
+              "unit": "USD/GPU-hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "baseten-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "metric": "dedicated_rtx_pro_6000",
+              "planName": "Pay as you go",
+              "value": 5,
+              "unit": "USD/GPU-hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "baseten-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "metric": "dedicated_b200",
+              "planName": "Pay as you go",
+              "value": 9.98,
+              "unit": "USD/GPU-hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "baseten-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "metric": "dedicated_b300",
+              "planName": "Pay as you go",
+              "value": 15,
+              "unit": "USD/GPU-hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "baseten-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "metric": "dedicated_gb300",
+              "planName": "Pay as you go",
+              "value": 19,
+              "unit": "USD/GPU-hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "baseten-pricing-current-2026-12-27"
+              ]
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Baseten is usage-based, not a fixed subscription. Model APIs are priced per 1M tokens (examples: joey-1 input $0.01; GLM-5.3-Flash input $0.15/cache $0.03/output $0.50; DeepSeek V4.1 Flash input $0.30/cache $0.007/output $1.20). Dedicated GPU examples: L4 $0.8484/hr, A10G $1.2072, A100 $4.00, H100 $6.50, B200 $9.98. Training GPU rates are separately listed. Sandbox runtime: CPU $0.0655/vCPU-hour; memory $0.0211/GiB-hour; snapshots $0.20/GiB-month; volumes $0.16/GiB-month. Production scale, reserved capacity, custom regions and SLAs require a custom agreement.",
+          "pricingNotes": "Baseten is usage-based, not a fixed subscription. Model APIs are priced per 1M tokens; current examples include DeepSeek V4.1 Flash 1214 input $0.25/cache $0.005/output $1.00, DeepSeek V4.1 Flash 1017 input $0.30/cache $0.007/output $1.20, Kimi K3.1 Pro $2/$0.20/$10, GPT OSS 120B $0.10/$0/$0.50. Dedicated GPU hourly rates: L4 $1.70; A10G $1.2072; H100 MIG $3.75; H100 $6.50; RTX PRO 6000 $5.00; B200 $9.98; B300 $15; GB300 $19. Training compute is separately metered. Sandbox CPU $0.0655/vCPU-hour; memory $0.0211/GiB-hour; snapshot storage $0.20/GiB-month. Production scale, reserved capacity, custom regions and SLAs require a custom agreement.",
           "pricingPageUrl": "https://www.baseten.co/pricing/",
-          "checkedAt": "2026-12-26"
+          "checkedAt": "2026-12-27"
         },
         "evidence": [
           {
@@ -793,18 +841,20 @@
             "notes": "Official pricing page or official developer documentation checked 2026-12-14."
           },
           {
-            "id": "baseten-pricing-current-2026-12-26",
+            "id": "baseten-pricing-current-2026-12-27",
             "url": "https://www.baseten.co/pricing/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-26",
+            "checkedAt": "2026-12-27",
             "evidenceLevel": "primary",
             "supports": [
-              "Baseten Model APIs, Dedicated Inference, Training and Sandboxes use usage-based pricing; no fixed platform subscription is required for pay-as-you-go.",
-              "Dedicated GPU compute is billed per minute: L4 USD 0.02833/min (~USD 1.70/hr), A10G USD 0.02012/min (~USD 1.2072/hr), H100 USD 0.10833/min (~USD 6.50/hr).",
-              "Production scale can reserve capacity with custom pricing, volume discounts, regions and support; no public free plan or trial terms stated."
+              "Pay-as-you-go Model APIs, Dedicated Inference, Training and Sandboxes use usage-based pricing; no fixed platform subscription.",
+              "Dedicated GPU rates: L4 $1.70/hr, A10G $1.2072/hr, H100 MIG $3.75/hr, H100 $6.50/hr, RTX PRO 6000 $5/hr, B200 $9.98/hr, B300 $15/hr, GB300 $19/hr.",
+              "Current token examples: DeepSeek V4.1 Flash 1214 input $0.25/cache $0.005/output $1; DeepSeek V4.1 Flash 1017 $0.30/$0.007/$1.20; Kimi K3.1 Pro $2/$0.20/$10; GPT OSS 120B $0.10/$0/$0.50.",
+              "Sandbox runtime: CPU $0.0655/vCPU-hour, memory $0.0211/GiB-hour; snapshots $0.20/GiB-month.",
+              "Production scale, reserved capacity and private deployment are custom-priced."
             ],
             "reviewer": null,
-            "notes": null
+            "notes": "Official Baseten pricing page checked 2026-12-27; GPU and token rates updated to current public table."
           }
         ],
         "review": {
@@ -880,11 +930,11 @@
             {
               "name": "Serverless Model APIs",
               "status": "available",
-              "price": 0.015,
+              "price": 0.04,
               "currency": "USD",
               "billingInterval": "usage_based",
-              "billingUnit": "Output-priced image/video/audio generation; examples H3 Max Turbo video $0.015/output second, H3 Max $0.03–$0.05/second, Kling Video $0.07–$0.14/second, images from $0.08 each.",
-              "priceFormula": "Model-specific output prices; H3 Max Turbo video $0.015/sec, H3 Max $0.03–$0.05/sec, Kling v2.5 $0.07/sec, Kling v3 Pro $0.14/sec, Nano Banana 2 image $0.08/image.",
+              "billingUnit": "Output-priced image/video/audio generation. Current examples: H3 Max Turbo $0.04/output second; H3 Max $0.08/second; FLUX 3 Max image-to-video/text-to-video $0.17/second; pricing varies by model, resolution and duration.",
+              "priceFormula": "Model-specific output rates; H3 Max Turbo $0.04/sec, H3 Max $0.08/sec, FLUX 3 Max video $0.17/sec. Image/audio models priced per output unit.",
               "priceOptions": [],
               "evidenceRefs": [
                 "fal-pricing"
@@ -896,7 +946,7 @@
               "price": 1.99,
               "currency": "USD",
               "billingInterval": "usage_based",
-              "billingUnit": "Dedicated app deployment on fal GPU fleet; RTX PRO 6000 as low as $1.99/hour, H100 as low as $2.49/hour; list rates vary by GPU.",
+              "billingUnit": "Dedicated app deployment on fal GPU fleet; list/low rates per GPU-hour: RTX PRO 6000 $4/$1.99; H100 $4.50/$2.49; H200 $6/$2.99; B200 $7.99/$5.49; B300 $12.99/$5.99; GB200 $9.99/$5.89.",
               "priceFormula": "GPU list/discounted rates: RTX PRO 6000 $4.00/$1.99 per hour; H100 $4.50/$2.49; H200 $6.00/$2.99; B200 $7.99/$5.49; B300 $12.99/$5.99.",
               "priceOptions": [],
               "evidenceRefs": [
@@ -1004,9 +1054,9 @@
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "fal.ai has no fixed monthly subscription in the captured pricing page. Serverless APIs are billed by output unit: H3 Max Turbo video $0.015/output second, H3 Max $0.03–$0.05/second, Kling v2.5 $0.07/second, Kling v3 Pro $0.14/second, Nano Banana 2 image $0.08/image. Custom GPU deployments: RTX PRO 6000 list $4.00/hr, as low as $1.99; H100 list $4.50/as low as $2.49; H200 $6.00/$2.99; B200 $7.99/$5.49; B300 $12.99/$5.99. Discounted rates depend on capacity and configuration. Enterprise/private capacity custom.",
+          "pricingNotes": "fal.ai has no fixed monthly subscription. Serverless APIs are billed by output unit: H3 Max Turbo $0.04/output second; H3 Max $0.08/second; FLUX 3 Max image-to-video/text-to-video $0.17/second; model-specific image/audio rates apply. Custom GPU deployments: RTX PRO 6000 list $4.00/hr, as low as $1.99; H100 $4.50/$2.49; H200 $6.00/$2.99; B200 $7.99/$5.49; B300 $12.99/$5.99; GB200 $9.99/$5.89. Discounted rates depend on capacity and configuration; Enterprise/private capacity custom.",
           "pricingPageUrl": "https://fal.ai/pricing",
-          "checkedAt": "2026-12-26"
+          "checkedAt": "2026-12-27"
         },
         "evidence": [
           {
@@ -1022,18 +1072,19 @@
             "notes": "Official pricing page or official developer documentation checked 2026-12-14."
           },
           {
-            "id": "fal-ai-pricing-current-2026-12-26",
+            "id": "fal-ai-pricing-current-2026-12-27",
             "url": "https://fal.ai/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-26",
+            "checkedAt": "2026-12-27",
             "evidenceLevel": "primary",
             "supports": [
-              "fal model APIs are usage-based by output unit (per image, second of video, audio unit) or compute time; GPU fleet is hourly.",
-              "H100 list price USD 4.50/hr, as low as USD 2.49/hr; H200 USD 6/hr, as low as USD 2.99/hr; B200 USD 7.99/hr, as low as USD 5.49/hr.",
-              "Example video rates: FLUX 3 Max USD 0.17/second; H3 Max USD 0.08/second; image model prices are per output image."
+              "Serverless model APIs billed by output unit; current video examples: H3 Max Turbo $0.04/output second; H3 Max $0.08/second; FLUX 3 Max $0.17/second.",
+              "Custom GPU list/low hourly rates: RTX PRO 6000 $4/$1.99; H100 $4.50/$2.49; H200 $6/$2.99; B200 $7.99/$5.49; B300 $12.99/$5.99; GB200 $9.99/$5.89.",
+              "Model API rates vary by model, resolution, duration and output type; GPU discounted rates depend on capacity/configuration.",
+              "Enterprise and private capacity custom."
             ],
             "reviewer": null,
-            "notes": null
+            "notes": "Official fal.ai pricing page checked 2026-12-27; refreshed current video and GPU rates."
           }
         ],
         "review": {
