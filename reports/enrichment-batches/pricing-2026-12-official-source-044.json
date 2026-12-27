@@ -69,14 +69,14 @@
               "contractbook-pricing"
             ]
           },
-          "currency": "USD",
+          "currency": null,
           "region": "Official pricing page; currency symbol shown as $; confirm currency on quote if account selector differs.",
-          "startingPrice": 399,
-          "billingInterval": "monthly",
+          "startingPrice": null,
+          "billingInterval": "annually",
           "billingUnit": "USD per month equivalent, billed annually; five users included on Centralize.",
           "pricingPageUrl": "https://contractbook.com/pricing",
           "checkedAt": "2026-12-26",
-          "status": "current",
+          "status": "requires_confirmation",
           "plans": [
             {
               "name": "Essential",
@@ -93,23 +93,12 @@
             {
               "name": "Centralize",
               "status": "available",
-              "price": 399,
-              "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "Per month, billed annually; five users included; up to 350 signed contracts/year.",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "Displayed as $399/month equivalent, billed annually; currency code is not explicit in the captured official pricing page; five users included, up to 350 signed contracts/year.",
               "priceNotes": "Official page shows $399/month billed annually. Confirm currency at checkout/quote.",
-              "priceOptions": [
-                {
-                  "price": 399,
-                  "currency": "USD",
-                  "billingInterval": "monthly",
-                  "status": "requires_confirmation",
-                  "checkedAt": "2026-12-26",
-                  "evidenceRefs": [
-                    "contractbook-pricing"
-                  ]
-                }
-              ],
+              "priceOptions": [],
               "evidenceRefs": [
                 "contractbook-pricing"
               ]
@@ -117,23 +106,12 @@
             {
               "name": "Accelerate",
               "status": "available",
-              "price": 599,
-              "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "Per month, billed annually; ten users included; up to 500 signed contracts/year.",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "Displayed as $599/month equivalent, billed annually; currency code is not explicit in the captured official pricing page; ten users included, up to 500 signed contracts/year.",
               "priceNotes": "Official page shows $599/month billed annually. Confirm currency at checkout/quote.",
-              "priceOptions": [
-                {
-                  "price": 599,
-                  "currency": "USD",
-                  "billingInterval": "monthly",
-                  "status": "requires_confirmation",
-                  "checkedAt": "2026-12-26",
-                  "evidenceRefs": [
-                    "contractbook-pricing"
-                  ]
-                }
-              ],
+              "priceOptions": [],
               "evidenceRefs": [
                 "contractbook-pricing"
               ]
@@ -188,7 +166,7 @@
               ]
             }
           ],
-          "pricingNotes": "Essential converts to a limited Free plan after a 14-day no-card trial. Centralize and Accelerate show $399 and $599 per month billed annually; currency selector context should be confirmed before treating these as universal USD prices. Higher-tier and custom integrations may require a quote."
+          "pricingNotes": "Official Contractbook pricing page displays Centralize at $399/month equivalent and Accelerate at $599/month equivalent, both billed annually, but the captured page does not explicitly identify ISO currency. Numeric price/currency fields are withheld; keep the displayed dollar amounts as text pending locale confirmation. Essential is a limited Free plan after a 14-day full-featured trial with no credit card. Centralize includes five users and up to 350 signed contracts/year; Accelerate ten users and up to 500 signed contracts/year."
         },
         "evidence": [
           {
@@ -221,6 +199,21 @@
             ],
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "contractbook-pricing-current-2026-12-26",
+            "url": "https://contractbook.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "14-day full-featured trial; no credit card required; trial expiry moves the account to a limited Free plan.",
+              "Centralize displayed at $399/month equivalent billed annually; five users and up to 350 signed contracts/year.",
+              "Accelerate displayed at $599/month equivalent billed annually; ten users and up to 500 signed contracts/year.",
+              "Custom package available by quote; currency code not explicit in captured display."
+            ],
+            "reviewer": null,
+            "notes": "Official pricing page; no ISO currency was visible in captured page, so numeric currency normalization withheld."
           }
         ],
         "review": {
@@ -731,12 +724,12 @@
               ]
             }
           ],
-          "pricingNotes": "Clio states that its plans start at $49 USD per user per month and lists Starter, Core, Signature and Elite. The page offers a free-trial CTA but the reviewed pricing content does not disclose trial duration or card requirement. Higher-tier prices are not inferred.",
+          "pricingNotes": "Official Clio pricing page rechecked 2026-12-27: plans start at USD 49/user/month; plan families are Starter, Core, Signature and Elite. The page advertises a 7-day free trial with no credit card. Tier-specific prices above Starter are not published in the captured page; request a quote rather than inventing them.",
           "trialDetails": {
             "durationDays": 7,
             "creditCardRequired": "no",
             "trialType": "full_featured",
-            "notes": "Official Clio pricing page advertises a 7-day free trial with no credit card. Paid plans start at USD 49/user/month; higher tiers require a firm-specific quote.",
+            "notes": "Official Clio pricing page advertises a 7-day free trial with no credit card. Higher tiers require firm-specific pricing.",
             "evidenceRefs": [
               "clio-pricing-current-2026-12-26"
             ]
@@ -771,6 +764,21 @@
             ],
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "clio-pricing-current-2026-12-26",
+            "url": "https://www.clio.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Clio plans start at USD 49 per user per month.",
+              "Plan families include Starter, Core, Signature and Elite.",
+              "The pricing page advertises a 7-day free trial with no credit card.",
+              "Higher-tier pricing requires a firm-specific quote."
+            ],
+            "reviewer": null,
+            "notes": "Official Clio pricing page checked 2026-12-27."
           }
         ],
         "review": {
