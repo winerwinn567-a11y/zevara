@@ -405,7 +405,7 @@
               "price": 0.35,
               "currency": "USD",
               "billingInterval": "usage_based",
-              "billingUnit": "Deployment starting rate of $0.35/hour; workers and optional services billed separately.",
+              "billingUnit": "Deployments start at $0.35/hour; flexible scale-to-zero compute and hibernating deployments.",
               "evidenceRefs": [
                 "478-pricing"
               ]
@@ -416,7 +416,7 @@
               "price": 0.42,
               "currency": "USD",
               "billingInterval": "usage_based",
-              "billingUnit": "Deployment starting rate of $0.42/hour; includes observability, dedicated-cluster networking options, high availability and 24x5 support.",
+              "billingUnit": "Deployments start at $0.42/hour; adds observability/data quality, dedicated clusters, HA and 24x5 support.",
               "evidenceRefs": [
                 "478-pricing"
               ]
@@ -427,7 +427,7 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Quote-based enterprise plan with 24x7 support and one-hour SLA.",
+              "billingUnit": "Custom quote based on deployment, security, support and private cloud requirements.",
               "evidenceRefs": [
                 "478-pricing"
               ]
@@ -438,7 +438,7 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Quote-based plan with custom RBAC, SCIM provisioning and enterprise controls.",
+              "billingUnit": "Custom quote based on deployment, security, support and private cloud requirements.",
               "evidenceRefs": [
                 "478-pricing"
               ]
@@ -449,7 +449,7 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Quote-based plan with cross-region disaster recovery and 24x7 support with 30-minute SLA.",
+              "billingUnit": "Custom quote based on deployment, security, support and private cloud requirements.",
               "evidenceRefs": [
                 "478-pricing"
               ]
@@ -460,31 +460,33 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Private deployment in the customer's environment; contact Astronomer for commercial terms.",
+              "billingUnit": "Custom quote based on deployment, security, support and private cloud requirements.",
               "evidenceRefs": [
                 "478-pricing"
               ]
             }
           ],
           "pricingPageUrl": "https://www.astronomer.io/pricing/",
-          "checkedAt": "2026-12-15",
-          "status": "current"
+          "checkedAt": "2026-12-27",
+          "status": "current",
+          "pricingNotes": "Astro is usage-based. Developer deployments start at $0.35/hour; Team deployments start at $0.42/hour and add end-to-end observability/data quality, dedicated clusters, HA and 24x5 support. Business custom adds SSO enforcement, CI/CD enforcement, 90-day audit logs and 24x7 support. Enterprise and Enterprise Business Critical custom; Private Cloud custom deployment. Annual/monthly billing toggle; hourly deployment pricing means monthly total varies by active hours and cluster size."
         },
         "evidence": [
           {
             "id": "478-pricing",
             "url": "https://www.astronomer.io/pricing/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
+            "checkedAt": "2026-12-27",
             "supports": [
-              "Astro Developer deployments start at $0.35/hour and Team deployments start at $0.42/hour.",
-              "Workers start at $0.13/hour and dedicated single-tenant clusters start at $2.40/hour.",
-              "Astro bills deployments and workers separately; Observe, dedicated clusters, networking and AI token use may add costs.",
-              "Business, Enterprise and Enterprise Business Critical plans require a quote."
+              "Developer deployments start at USD 0.35/hour; flexible scale-to-zero compute and hibernating deployments.",
+              "Team deployments start at USD 0.42/hour; adds observability/data quality, dedicated clusters, HA and 24x5 support.",
+              "Business, Enterprise and Enterprise Business Critical are custom quote; SSO, audit retention and support SLAs vary by tier.",
+              "Astro Private Cloud is custom quote; no fixed public price.",
+              "Usage-based hourly deployment pricing; actual monthly cost varies with cluster size and active hours."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official Astronomer Astro pricing page; hourly figures are starting rates, not a representative total monthly bill."
+            "notes": "Official Astronomer pricing page checked 2026-12-27; replaced stale fixed monthly plan assumptions with hourly deployment rates."
           }
         ],
         "review": {
@@ -576,7 +578,7 @@
           "currency": null,
           "region": "The official page describes open-source, usage-based Cloud and instance-based Enterprise models but publishes no monetary Cloud or Enterprise rates.",
           "startingPrice": 0,
-          "billingInterval": "custom",
+          "billingInterval": "usage_based",
           "billingUnit": "Kestra Core is Apache 2.0 open source; Kestra Cloud is usage-based; Enterprise is instance-based and quote-led.",
           "plans": [
             {
@@ -584,19 +586,19 @@
               "status": "available",
               "price": 0,
               "currency": "USD",
-              "billingInterval": "unknown",
-              "billingUnit": "Apache 2.0 open-source software; unlimited flows and executions. Hosting and infrastructure costs are paid separately by the operator.",
+              "billingInterval": "free",
+              "billingUnit": "Apache 2.0 open source, self-hosted; unlimited flows/executions, hosting/infrastructure paid separately.",
               "evidenceRefs": [
                 "479-pricing"
               ]
             },
             {
               "name": "Kestra Cloud",
-              "status": "custom_quote",
+              "status": "usage_based",
               "price": null,
               "currency": null,
               "billingInterval": "usage_based",
-              "billingUnit": "Managed hosting with usage-based billing; monetary rates are not publicly listed on the official pricing page.",
+              "billingUnit": "Managed usage-based billing: task runs plus compute seconds for scripts on Kestra task runners; monthly allowance included; public unit prices not shown.",
               "evidenceRefs": [
                 "479-pricing"
               ]
@@ -607,30 +609,41 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Instance-based subscription for self-hosted, hybrid or air-gapped deployments; contact sales for pricing.",
+              "billingUnit": "Annual instance-based subscription sized by instances, environments, worker groups and support level; unlimited executions/flows/tasks/assets.",
               "evidenceRefs": [
                 "479-pricing"
               ]
             }
           ],
           "pricingPageUrl": "https://kestra.io/pricing",
-          "checkedAt": "2026-12-15",
-          "status": "current"
+          "checkedAt": "2026-12-27",
+          "status": "current",
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "unknown",
+            "trialType": "full_featured",
+            "notes": "Kestra Cloud offers 14-day free trial on own flows; extended for teams sharing feedback. Enterprise starts with guided trial. Kestra Core needs no trial because open source.",
+            "evidenceRefs": [
+              "479-pricing"
+            ]
+          },
+          "pricingNotes": "Kestra Core Apache 2.0 open source, self-hosted, free with unlimited flows/executions. Kestra Cloud is managed, usage-based: cost mainly task runs; scripts on Kestra task runner add compute billed per second; monthly allowances included, exact public unit prices not shown. Enterprise is self-hosted/hybrid/air-gapped, annual instance-based subscription sized by instances, environments, worker groups and support; unlimited executions/flows/tasks/apps/assets. Cloud 14-day trial on own flows; Enterprise guided trial."
         },
         "evidence": [
           {
             "id": "479-pricing",
-            "url": "https://kestra.io/pricing",
+            "url": "https://kestra.io/pricing.html",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
+            "checkedAt": "2026-12-27",
             "supports": [
-              "Kestra Core is Apache 2.0 open source with no limits on flows or executions.",
-              "Kestra Cloud is managed and usage-based; the page does not publish a monetary rate.",
-              "Kestra Enterprise is instance-based, self-hosted/hybrid/air-gapped and sold through sales."
+              "Kestra Core Apache 2.0 open source, self-hosted, unlimited flows/executions.",
+              "Kestra Cloud managed and usage-based; billed by task runs and compute seconds for scripts on Kestra task runner; monthly allowance included.",
+              "Kestra Enterprise annual instance-based subscription sized by instances, environments, worker groups and support; unlimited executions/flows/tasks/apps/assets.",
+              "Kestra Cloud 14-day free trial on own flows; extended for teams sharing feedback; Enterprise guided trial; Core needs no trial."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official Kestra pricing page; open-source software price does not include hosting or infrastructure."
+            "notes": "Official Kestra pricing page checked 2026-12-27; corrected Cloud usage-based and Enterprise instance-based models."
           }
         ],
         "review": {
