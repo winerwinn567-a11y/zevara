@@ -79,7 +79,7 @@
           "billingUnit": "Cloud Free up to 10 users; paid Cloud from $5.40/user/month monthly or $4.50/user/month annually for 11+ users; Helpdesk free for 3 agents then $6/month or $5.50/yearly per agent.",
           "status": "current",
           "pricingPageUrl": "https://www.jetbrains.com/youtrack/buy/",
-          "checkedAt": "2026-12-26",
+          "checkedAt": "2026-12-27",
           "plans": [
             {
               "name": "YouTrack Cloud Free",
@@ -214,7 +214,7 @@
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "YouTrack Cloud is free for up to 10 users and includes 30 GB storage; Helpdesk is free for up to 3 support agents. For 11+ users, monthly subscription starts at $5.40/user/month and annual billing starts at $4.50/user/month; per-user pricing declines with team size. Helpdesk is $6 per agent/month monthly or $5.50 annually for 4+ agents. The 14-day trial can temporarily scale a free Cloud instance to 100 users, 50 support agents and 100 GB storage, with no credit card required. Prices are approximate and taxes may apply."
+          "pricingNotes": "YouTrack Cloud free for up to 10 users, 30GB storage and 3 Helpdesk support agents. For 11+ users, monthly subscription starts at $5.40/user/month; annual starts at $4.50/user/month, with declining rates for larger teams. Helpdesk first 3 agents free; 4+ agents $6/month or $5.50 annual-effective per agent. 14-day Cloud trial can temporarily scale to 100 users, 50 support agents and 100GB storage, no card. Final price approximate, tax may apply."
         },
         "evidence": [
           {
@@ -228,18 +228,20 @@
             ]
           },
           {
-            "id": "youtrack-pricing-current-2026-12-26",
+            "id": "youtrack-pricing-current-2026-12-27",
             "url": "https://www.jetbrains.com/youtrack/buy/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-26",
+            "checkedAt": "2026-12-27",
             "evidenceLevel": "primary",
             "supports": [
-              "Cloud Free is available for up to 10 users; paid Cloud starts at USD 4.50/user/month with annual billing for 11+ users, and the per-user rate declines with larger teams.",
-              "Cloud paid monthly billing starts at USD 5.40/user/month; annual price is USD 4.50 effective monthly; Helpdesk first 3 agents free, then USD 6/month or USD 5.50 annual effective per agent.",
-              "14-day trial of paid Cloud can expand to 100 users, 50 support agents and 100 GB storage; no credit card required."
+              "Cloud Free up to 10 users, 30GB storage and 3 free Helpdesk agents.",
+              "Paid Cloud for 11+ users starts USD 5.40/user/month monthly or USD 4.50/user/month annual equivalent; per-user price decreases with team size.",
+              "Helpdesk first 3 agents free; 4+ agents USD 6/month or USD 5.50 annual-effective per agent.",
+              "14-day Cloud trial can temporarily scale to 100 users, 50 support agents and 100GB storage; no credit card required.",
+              "Final prices are approximate, with tax potentially added at checkout."
             ],
             "reviewer": null,
-            "notes": null
+            "notes": "Official JetBrains YouTrack Buy and Helpdesk pricing pages checked 2026-12-27."
           }
         ],
         "review": {
@@ -310,7 +312,7 @@
           "billingUnit": "Freelancer $12.50/month billed annually ($19 month-to-month); Desktop $29/month annual; Desktop & Mobile $39/month annual; Team Pro $150/month annual; Enterprise custom.",
           "status": "current",
           "pricingPageUrl": "https://www.browserstack.com/pricing",
-          "checkedAt": "2026-12-26",
+          "checkedAt": "2026-12-27",
           "plans": [
             {
               "name": "Freelancer",
@@ -375,7 +377,7 @@
               "price": 150,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "$150/month billed annually; team access to 3,500+ real desktop and mobile browser combinations.",
+              "billingUnit": "$150/month billed annually; current Live Team Pro default configuration for 5 users and 3,500+ desktop/mobile browser combinations.",
               "evidenceRefs": [
                 "browserstack-price"
               ]
@@ -389,6 +391,17 @@
               "billingUnit": "Volume, enterprise access controls, SSO, IP allowlisting, priority support and custom device lab.",
               "evidenceRefs": [
                 "browserstack-price"
+              ]
+            },
+            {
+              "name": "Live Volume",
+              "status": "available",
+              "price": 249,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "$249/month billed annually for selected 5-user configuration; volume rates depend on seat count.",
+              "evidenceRefs": [
+                "browserstack-pricing-current-2026-12-27"
               ]
             }
           ],
@@ -440,10 +453,22 @@
               "evidenceRefs": [
                 "browserstack-price"
               ]
+            },
+            {
+              "metric": "team_users",
+              "planName": "Live Volume",
+              "value": 5,
+              "unit": "users",
+              "period": "concurrent",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "browserstack-pricing-current-2026-12-27"
+              ]
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "The Freelancer plan is $12.50/month billed annually or $19 month-to-month and includes 100 Live Desktop & Mobile minutes for one user. Desktop is $29/month billed annually; Desktop & Mobile is $39/month billed annually; Team Pro is $150/month billed annually. Enterprise and volume pricing are quote-based. BrowserStack's page lists multiple separate products (Live, Automate, App Live, App Automate, Percy, Test Management and others); this profile captures selected Live/real-device plan entries rather than treating all products as one interchangeable subscription."
+          "pricingNotes": "BrowserStack pricing is product-specific. Selected Live real-device cloud plans: Freelancer $12.50/month billed annually or $19 monthly (100 Live minutes, one user); Desktop & Mobile $39/month billed annually (single user); Live Team Pro $150/month billed annually (default 5 users, 3,500+ browser combinations); Volume $249/month billed annually for 5-user selection, with custom volume rates. Other products (Automate, App Live, App Automate, Percy, Test Management, accessibility) have separate pricing. Enterprise custom; annual saves up to 25%."
         },
         "evidence": [
           {
@@ -457,18 +482,20 @@
             ]
           },
           {
-            "id": "browserstack-pricing-current-2026-12-26",
+            "id": "browserstack-pricing-current-2026-12-27",
             "url": "https://www.browserstack.com/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-26",
+            "checkedAt": "2026-12-27",
             "evidenceLevel": "primary",
             "supports": [
-              "BrowserStack pricing is product-specific across Live, Automate, App Automate, App Live, Percy and Test Management; seat/parallel-session quantities and device access determine the plan.",
-              "Current Live real-device cloud page displays USD 150/month billed annually for a selected high-capacity configuration, with volume options; other product tabs have separate rates.",
-              "Do not treat the selected Live configuration as a universal starting price for every BrowserStack product; profile's older Freelancer/Desktop price ladder requires product-tab reconciliation."
+              "Freelancer USD 12.50/month billed annually or USD 19 monthly; 100 Live Desktop & Mobile minutes, one user; screenshots excluded.",
+              "Desktop & Mobile individual plan USD 39/month billed annually; 3,500+ real browser combinations.",
+              "Live Team Pro USD 150/month billed annually for selected 5-user configuration; volume selection USD 249/month billed annually for 5 users.",
+              "Live plans include unlimited testing minutes; enterprise and volume prices depend on selected seat/device configuration.",
+              "BrowserStack product tabs (Live, Automate, App Live, App Automate, Percy, Test Management and others) have distinct plan pricing; do not merge them into one subscription."
             ],
             "reviewer": null,
-            "notes": null
+            "notes": "Official BrowserStack pricing page and product tab checked 2026-12-27; selected Live team configuration and separate product scope recorded."
           }
         ],
         "review": {
