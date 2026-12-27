@@ -66,7 +66,7 @@
           "billingUnit": "Free $0 with $50 credits lasting 7 days; Team from $49.99/user/month for 5,000 credits; Enterprise custom.",
           "status": "current",
           "pricingPageUrl": "https://www.lindy.ai/pricing",
-          "checkedAt": "2026-12-26",
+          "checkedAt": "2026-12-27",
           "plans": [
             {
               "name": "Free",
@@ -165,9 +165,9 @@
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Current pricing page shows $50 in free credits that last 7 days. Team starts at $49.99 per active user/month for 5,000 credits per user/month, with larger monthly credit bundles available. Credits pool across the workspace; monthly credits reset and do not roll over, while purchased top-up credits remain until used. Top-ups are $10 per 1,000 credits. Enterprise is custom. The page describes free credits but does not establish a recurring Free subscription; freeTrial field remains unknown. Current official page confirms multiple Team credit bundles and states every active user in a workspace is billed. USD 50 introductory credits last 7 days; eligible new workspace owners have a 7-day trial. Joining an existing paid workspace may create a billable seat without a separate trial.",
+          "pricingNotes": "Current pricing page shows $50 in introductory credits valid for 7 days (not a recurring Free subscription). Team starts at $49.99 per active user/month for 5,000 credits/user/month; other packages $59.99/6K, $69.99/7K, $79.99/8K, $99.99/15K, $149.99/20K and higher. Credits pooled across workspace, reset monthly and do not roll over; top-ups $10/1,000 and remain until used. Eligible new workspace owners have a 7-day trial; joining an existing paid workspace can add a paid seat without a separate trial. Enterprise custom.",
           "freeTrialEvidenceRefs": [
-            "lindy-pricing-current-2026-12-26"
+            "lindy-pricing-current-2026-12-27"
           ],
           "trialDetails": {
             "durationDays": 7,
@@ -175,7 +175,7 @@
             "trialType": "limited",
             "notes": "New users start with USD 50 free credits valid for 7 days; eligible new workspace owners can start a 7-day trial. Team starts at USD 49.99/user/month for 5,000 credits; credit top-ups are USD 10/1,000.",
             "evidenceRefs": [
-              "lindy-pricing-current-2026-12-26"
+              "lindy-pricing-current-2026-12-27"
             ]
           }
         },
@@ -191,20 +191,20 @@
             ]
           },
           {
-            "id": "lindy-pricing-current-2026-12-26",
+            "id": "lindy-pricing-current-2026-12-27",
             "url": "https://www.lindy.ai/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-26",
+            "checkedAt": "2026-12-27",
             "evidenceLevel": "primary",
             "supports": [
-              "New users receive USD 50 in free credits valid for 7 days; this is introductory credit, not a recurring subscription plan.",
-              "Team starts at USD 49.99 per active user/month for 5,000 credits/month; additional credit tiers are USD 59.99/6K, USD 69.99/7K, USD 79.99/8K, USD 99.99/15K, USD 149.99/20K and higher.",
-              "Credits are pooled across workspace; monthly credits reset and do not roll over; purchased top-ups are USD 10 per 1,000 credits and remain until used.",
+              "New users receive USD 50 in free introductory credits valid for 7 days; this is not a recurring free subscription.",
+              "Team starts at USD 49.99 per active user/month for 5,000 credits/user/month; other public bundles range from 6K to 1.75M credits at listed prices.",
+              "Credits pool across workspace, refresh monthly and do not roll over; top-ups USD 10/1,000 credits remain until used.",
               "Eligible new workspace owners have a 7-day trial; joining an existing paid workspace can add a paid seat without a separate trial.",
               "Enterprise custom credits/billing with HIPAA/BAA, SSO/SCIM and audit logs."
             ],
             "reviewer": null,
-            "notes": null
+            "notes": "Official Lindy pricing page checked 2026-12-27; introductory credit distinguished from recurring Free subscription."
           }
         ],
         "review": {
@@ -276,7 +276,7 @@
           "billingUnit": "Pay per model usage; no single platform subscription or universal starting price. Example GPT-6.2 Sol standard rates: $2 per 1M input tokens and $10 per 1M output tokens.",
           "status": "current",
           "pricingPageUrl": "https://developers.openai.com/api/docs/pricing",
-          "checkedAt": "2026-12-26",
+          "checkedAt": "2026-12-27",
           "plans": [
             {
               "name": "API model usage",
@@ -288,7 +288,7 @@
               "evidenceRefs": [
                 "openai-api-price"
               ],
-              "priceFormula": "Rates vary by model and usage type. Examples: GPT-6.2 Sol $2/1M input tokens and $10/1M output tokens; GPT-6.2 Astra $8/1M input and $40/1M output; GPT-Live-1 $0.05/minute."
+              "priceFormula": "Model-specific rates per 1M tokens or per modality unit. Current Standard examples: GPT-6.3 Astra $8 input/$40 output; GPT-6.2 Sol $2/$10; GPT-6.1 Terra $1/$5; GPT-6 Luna $0.10/$0.50. GPT-Live-1.2 active session $0.05/minute, active with video $0.07/minute, standby $0.02/minute; backend model/tool usage billed separately."
             }
           ],
           "limits": [
@@ -317,7 +317,7 @@
               ]
             },
             {
-              "metric": "gpt_6_2_astra_input",
+              "metric": "gpt_6_3_astra_input",
               "planName": "API model usage",
               "value": 8,
               "unit": "USD/1M input tokens",
@@ -325,11 +325,11 @@
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "openai-api-price"
+                "openai-api-pricing-current-2026-12-27"
               ]
             },
             {
-              "metric": "gpt_6_2_astra_output",
+              "metric": "gpt_6_3_astra_output",
               "planName": "API model usage",
               "value": 40,
               "unit": "USD/1M output tokens",
@@ -337,11 +337,59 @@
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "openai-api-price"
+                "openai-api-pricing-current-2026-12-27"
               ]
             },
             {
-              "metric": "gpt_live_1_audio",
+              "metric": "gpt_6_1_terra_input",
+              "planName": "API model usage",
+              "value": 1,
+              "unit": "USD/1M input tokens",
+              "period": "usage_based",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "openai-api-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "metric": "gpt_6_1_terra_output",
+              "planName": "API model usage",
+              "value": 5,
+              "unit": "USD/1M output tokens",
+              "period": "usage_based",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "openai-api-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "metric": "gpt_6_luna_input",
+              "planName": "API model usage",
+              "value": 0.1,
+              "unit": "USD/1M input tokens",
+              "period": "usage_based",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "openai-api-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "metric": "gpt_6_luna_output",
+              "planName": "API model usage",
+              "value": 0.5,
+              "unit": "USD/1M output tokens",
+              "period": "usage_based",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "openai-api-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "metric": "gpt_live_1_2_audio_active",
               "planName": "API model usage",
               "value": 0.05,
               "unit": "USD/minute",
@@ -349,12 +397,36 @@
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "openai-api-price"
+                "openai-api-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "metric": "gpt_live_1_2_video_active",
+              "planName": "API model usage",
+              "value": 0.07,
+              "unit": "USD/minute",
+              "period": "usage_based",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "openai-api-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "metric": "gpt_live_1_2_standby",
+              "planName": "API model usage",
+              "value": 0.02,
+              "unit": "USD/minute",
+              "period": "usage_based",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "openai-api-pricing-current-2026-12-27"
               ]
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "OpenAI API has no single fixed subscription price; billing is model- and modality-specific. Examples from the official pricing table: GPT-6.2 Sol standard $2/1M input and $10/1M output tokens; GPT-6.2 Astra $8/1M input and $40/1M output; GPT-Live-1 $0.05/minute. Cached input, batch/background, priority/fast modes, long context, regional processing, image/audio and other modalities use different rates. Rates are examples, not a universal starting price; use the live pricing page for the exact model and mode."
+          "pricingNotes": "OpenAI API has no single fixed subscription price; usage is model- and modality-specific. Current Standard rates per 1M tokens: GPT-6.3 Astra $8/$40 input/output, GPT-6.2 Sol $2/$10, GPT-6.1 Terra $1/$5, GPT-6 Luna $0.10/$0.50. Cached input and cache writes are separately priced; Batch/Flex discounted, Fast and Ultrafast multipliers apply. GPT-Live-1.2 active audio session $0.05/minute, active with video $0.07/minute, standby $0.02/minute; backend model and tool usage billed separately. Regional processing uplift and context length can change rates; always read the live price for exact model, speed, context and modality."
         },
         "evidence": [
           {
@@ -368,18 +440,20 @@
             ]
           },
           {
-            "id": "openai-api-pricing-current-2026-12-26",
+            "id": "openai-api-pricing-current-2026-12-27",
             "url": "https://developers.openai.com/api/docs/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-26",
+            "checkedAt": "2026-12-27",
             "evidenceLevel": "primary",
             "supports": [
-              "OpenAI API is pay-as-you-go with model-specific prices per 1M input/output tokens, cached input, prompt-cache writes and modality-specific units; no platform subscription fee.",
-              "Official pricing table separates Standard, Flex/Batch, Fast and Ultrafast processing tiers and context-length variants; image, audio, video and realtime use separate metering.",
-              "Regional processing endpoints for models released on/after March 5, 2026 carry a 10% uplift; exact price must be read for the chosen model, mode and modality."
+              "API is pay-as-you-go with model-specific prices per 1M input/output tokens, cached input, cache writes and modality-specific units; no platform subscription fee.",
+              "Current Standard examples per 1M tokens: GPT-6.3 Astra $8/$40, GPT-6.2 Sol $2/$10, GPT-6.1 Terra $1/$5, GPT-6 Luna $0.10/$0.50.",
+              "GPT-Live-1.2 active audio session USD 0.05/minute, active with video USD 0.07/minute, standby USD 0.02/minute; backend model/tool usage billed separately.",
+              "Batch/Flex discounted vs Standard; Fast and Ultrafast multipliers apply; cached input/cache writes and long-context rates are separate.",
+              "Regional processing endpoints for models released on/after March 5, 2026 carry a 10% uplift; exact price depends on model, mode and modality."
             ],
             "reviewer": null,
-            "notes": null
+            "notes": "Official OpenAI API pricing and model pages checked 2026-12-27; updated flagship models and GPT-Live-1.2 session pricing."
           }
         ],
         "review": {
@@ -467,7 +541,7 @@
           "billingUnit": "Free $0; Team $4/user/month; Enterprise $21/user/month.",
           "status": "current",
           "pricingPageUrl": "https://github.com/pricing",
-          "checkedAt": "2026-12-26",
+          "checkedAt": "2026-12-27",
           "plans": [
             {
               "name": "Free",
@@ -500,6 +574,50 @@
               "billingUnit": "$21 per user/month; 50,000 Actions minutes/month and 50 GB Packages storage, enterprise governance and managed users.",
               "evidenceRefs": [
                 "github-price"
+              ]
+            },
+            {
+              "name": "GitHub Copilot Free add-on",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Free individual Copilot: 2,000 completions/month; limited chat/agent usage; no card.",
+              "evidenceRefs": [
+                "github-copilot-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "name": "GitHub Copilot Pro add-on",
+              "status": "available",
+              "price": 10,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "USD 10/user/month; includes $15/month total GitHub AI credits.",
+              "evidenceRefs": [
+                "github-copilot-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "name": "GitHub Copilot Pro+ add-on",
+              "status": "available",
+              "price": 39,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "USD 39/user/month; includes $70/month total GitHub AI credits.",
+              "evidenceRefs": [
+                "github-copilot-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "name": "GitHub Copilot Max add-on",
+              "status": "available",
+              "price": 100,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "USD 100/user/month; includes $200/month total GitHub AI credits.",
+              "evidenceRefs": [
+                "github-copilot-pricing-current-2026-12-27"
               ]
             }
           ],
@@ -578,7 +696,7 @@
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "GitHub Free is $0; Team is $4 per user/month; Enterprise is $21 per user/month. GitHub Actions minutes and Packages storage allowances vary by plan; public repositories have separate free allowances. The pricing page advertises a 30-day risk-free trial bundle including GitHub Enterprise, Copilot and Advanced Security. Codespaces, Copilot and security products can add separate usage or subscription charges."
+          "pricingNotes": "GitHub Free is $0; Team is $4 per user/month; Enterprise is $21 per user/month. GitHub Actions minutes and Packages storage allowances vary by plan; public repositories have separate free allowances. The pricing page advertises a 30-day risk-free trial bundle including GitHub Enterprise, Copilot and Advanced Security. Codespaces, Copilot and security products can add separate usage or subscription charges. Copilot is a separate add-on/individual plan family, not included in GitHub Free/Team; GitHub Enterprise includes Copilot access. Individual Copilot: Free 2,000 completions/month, Pro $10/month, Pro+ $39/month, Max $100/month. AI-credit totals $15/$70/$200 per month for Pro/Pro+/Max respectively. Business/Enterprise Copilot seat rates are separately listed in business pricing and must not be conflated with individual tiers."
         },
         "evidence": [
           {
@@ -592,18 +710,33 @@
             ]
           },
           {
-            "id": "github-pricing-current-2026-12-26",
+            "id": "github-pricing-current-2026-12-27",
             "url": "https://github.com/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-26",
+            "checkedAt": "2026-12-27",
             "evidenceLevel": "primary",
             "supports": [
-              "GitHub Free USD 0; Team USD 4/user/month; Enterprise USD 21/user/month.",
-              "Copilot is a separate add-on: Business USD 19/granted seat/month and Enterprise USD 39/seat/month; Pro USD 10/month and Pro+ USD 39/month for individual accounts.",
-              "Metered usage and advanced security products can add separate charges; Copilot and GitHub base plans must not be merged into one price."
+              "GitHub Free $0 with unlimited public/private repositories, 2,000 Actions minutes/month and 500MB Packages storage.",
+              "GitHub Team USD 4/user/month with 3,000 Actions minutes/month and 2GB Packages storage.",
+              "GitHub Enterprise USD 21/user/month with 50,000 Actions minutes/month and 50GB Packages storage; includes Copilot access.",
+              "One 30-day risk-free trial bundle includes GitHub Enterprise, Copilot and Advanced Security.",
+              "Copilot individual plans are separate: Free 2,000 completions/month; Pro $10/month; Pro+ $39/month; Max $100/month; AI-credit pools $15/$70/$200 per month respectively."
             ],
             "reviewer": null,
-            "notes": null
+            "notes": "Official GitHub pricing page and Copilot pricing page checked 2026-12-27; base platform and Copilot add-on tiers kept distinct."
+          },
+          {
+            "id": "github-copilot-pricing-current-2026-12-27",
+            "url": "https://github.com/features/copilot/plans",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-27",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Individual Copilot Free includes 2,000 completions/month; Pro $10/month; Pro+ $39/month; Max $100/month.",
+              "Included GitHub AI credits: Pro $15/month, Pro+ $70/month, Max $200/month; credits used by agent mode, code review, Copilot CLI and other AI features."
+            ],
+            "reviewer": null,
+            "notes": "Official Copilot individual pricing page checked 2026-12-27."
           }
         ],
         "review": {
@@ -677,7 +810,7 @@
           "billingUnit": "Free up to 5 users; Standard $3.65/user/month at 100 seats; Premium $8.00/user/month for 6–100 seats under the October 13, 2026 price schedule.",
           "status": "current",
           "pricingPageUrl": "https://www.atlassian.com/software/bitbucket/pricing",
-          "checkedAt": "2026-12-26",
+          "checkedAt": "2026-12-27",
           "plans": [
             {
               "name": "Free",
@@ -788,7 +921,7 @@
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Bitbucket Cloud Free supports up to 5 users with 50 build minutes/month, 1 GB Git LFS and 10 deployment environments. Standard and Premium are per-user monthly plans. The current Atlassian volume table effective Oct 13, 2026 lists Standard at $3.65/user/month for 100 users; Premium is $8.00/user/month for 6–100, $7.30 for 101–250 and $6.65 for 251+. Additional build minutes cost $10 per 1,000 minutes/month. Do not generalize a single seat-band rate to every team size.",
+          "pricingNotes": "Bitbucket Cloud Free forever up to 5 users; 50 build minutes/month, 1GB LFS and 10 deployment environments. Standard $3.65/user/month and Premium $8/user/month are current selected seat-band displays; exact rates vary by workspace size and Atlassian volume table effective Oct 13, 2026. Additional build minutes $10/1,000 minutes/month. Standard/Premium offer free trial, duration/card requirement not disclosed. Data Center is a separate self-managed product.",
           "freeTrialEvidenceRefs": [
             "bitbucket-pricing-current-2026-12-26"
           ],
@@ -824,18 +957,19 @@
             ]
           },
           {
-            "id": "bitbucket-pricing-current-2026-12-26",
+            "id": "bitbucket-pricing-current-2026-12-27",
             "url": "https://www.atlassian.com/software/bitbucket/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-26",
+            "checkedAt": "2026-12-27",
             "evidenceLevel": "primary",
             "supports": [
-              "Free forever up to 5 users; Standard USD 3.65/user/month; Premium USD 8/user/month.",
-              "Standard and Premium offer a free trial; build minutes, LFS storage and user count have plan-specific limits.",
-              "Bitbucket Data Center is a separate self-managed product with separate licensing."
+              "Free forever up to 5 users; unlimited public/private repos, 1GB LFS and 50 build minutes/month.",
+              "Standard currently displayed USD 3.65/user/month; Premium USD 8/user/month; volume/seat band may change per Atlassian price table.",
+              "Standard and Premium offer free trial; current public page does not specify duration/card requirement.",
+              "Bitbucket Data Center is a separate self-managed product."
             ],
             "reviewer": null,
-            "notes": null
+            "notes": "Official Atlassian Bitbucket pricing page checked 2026-12-27; current headline price confirmed, seat bands remain distinct."
           }
         ],
         "review": {
@@ -921,7 +1055,7 @@
           "billingUnit": "Basic: first 5 users free, then $6/user/month. Basic + Test Plans: $52/user/month. Pipelines and Artifacts have separate allowances and metered charges.",
           "status": "current",
           "pricingPageUrl": "https://azure.microsoft.com/en-us/pricing/details/devops/azure-devops-services/",
-          "checkedAt": "2026-12-26",
+          "checkedAt": "2026-12-27",
           "plans": [
             {
               "name": "Basic",
@@ -1067,7 +1201,7 @@
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Azure DevOps Basic includes the first 5 users free; additional users are $6/user/month. Basic + Test Plans is $52/user/month and the official page advertises a 30-day trial. One Microsoft-hosted parallel job includes 1,800 minutes/month; one self-hosted parallel job includes unlimited minutes. Azure Artifacts includes 2 GiB; additional storage starts at $2/GiB/month. GitHub Advanced Security for Azure DevOps add-ons: Code Security $30/committer/month and Secret Protection $19/committer/month. Microsoft labels prices indicative and subject to agreement, purchase date, region and currency conversion."
+          "pricingNotes": "Azure DevOps Basic first 5 users free, then $6/user/month; Basic + Test Plans $52/user/month with 30-day trial. One Microsoft-hosted parallel job includes 1,800 minutes/month; one self-hosted parallel job includes unlimited minutes. Azure Artifacts includes 2GiB free per organization; extra storage rates: 0–2GiB free, 2–10GiB $2/GiB, 10–100GiB $1/GiB, 100–1,000GiB $0.50/GiB, 1,000+GiB $0.25/GiB. GitHub Advanced Security add-ons: Code Security $30/committer/month, Secret Protection $19/committer/month. Microsoft labels prices indicative and subject to agreement, purchase date, region and currency conversion."
         },
         "evidence": [
           {
@@ -1081,18 +1215,20 @@
             ]
           },
           {
-            "id": "azure-devops-pricing-current-2026-12-26",
+            "id": "azure-devops-pricing-current-2026-12-27",
             "url": "https://azure.microsoft.com/en-us/pricing/details/devops/azure-devops-services/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-26",
+            "checkedAt": "2026-12-27",
             "evidenceLevel": "primary",
             "supports": [
-              "Basic: first 5 users free, then USD 6/user/month; Basic + Test Plans USD 52/user/month with 30-day free trial.",
-              "Azure Artifacts includes 2 GiB free per organization; additional build agents, artifacts and extensions have separate rates.",
-              "Visual Studio subscribers and eligible GitHub Enterprise users may receive included Azure DevOps access; eligibility conditions apply."
+              "Basic: first 5 users free, then USD 6/user/month; Basic + Test Plans USD 52/user/month with 30-day trial.",
+              "Microsoft-hosted pipelines include 1,800 minutes/month and 1 free parallel job; self-hosted includes 1 free parallel job with unlimited minutes.",
+              "Azure Artifacts includes first 2GiB free; additional storage rate card $2/GiB for 2–10GiB, $1/GiB for 10–100GiB, $0.50/GiB for 100–1,000GiB, $0.25/GiB for 1,000+GiB.",
+              "GitHub Advanced Security for Azure DevOps: Code Security $30/committer/month; Secret Protection $19/committer/month.",
+              "Prices are indicative and vary by agreement, purchase date, region and currency conversion."
             ],
             "reviewer": null,
-            "notes": null
+            "notes": "Official Microsoft Azure DevOps Services pricing page checked 2026-12-27."
           }
         ],
         "review": {
