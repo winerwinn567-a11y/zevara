@@ -788,18 +788,6 @@
               ]
             },
             {
-              "name": "AWS Amplify Pay-as-you-go",
-              "status": "available",
-              "price": null,
-              "currency": "USD",
-              "billingInterval": "usage_based",
-              "billingUnit": "Standard build $0.01/minute; large $0.025/minute; XLarge $0.10/minute; data storage $0.023/GB-month; outbound transfer $0.15/GB; SSR $0.30/million requests and $0.20/GB-hour.",
-              "priceFormula": "Build minutes by instance size + storage GB-month + data transfer GB + SSR requests + SSR GB-hours",
-              "evidenceRefs": [
-                "aws-amplify-pricing"
-              ]
-            },
-            {
               "name": "AWS Amplify Pro",
               "status": "available",
               "price": 20,
@@ -911,7 +899,7 @@
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "AWS Amplify has no per-seat charge. The usage-based hosting offer includes 1,000 standard build minutes, 5 GB CDN storage, 15 GB data transfer, 500K SSR requests and 100 GB-hours SSR duration at no cost within the free allowance; overages: standard build $0.01/min, large $0.025/min, XLarge $0.10/min, storage $0.023/GB-month, data transfer $0.15/GB, SSR $0.30/million requests and $0.20/GB-hour. AWS also now lists plan-based Basic $0, Pro $20/month and Pro Plus $45/month, with bundled app/backend allowances and optional overages; these are distinct pricing offers and should be versioned separately.",
+          "pricingNotes": "Current AWS Amplify pricing page offers three account-level plans: Basic $0/month, Pro $20/month and Pro Plus $45/month, with optional usage overages. Basic includes 5 vCPU-hours, 400 GB-hours memory, 100 GB data transfer, 1M CDN requests, 100 BCU-hours per backend and 1 GB database storage per backend. Pro includes 100 vCPU-hours, 1,000 GB-hours memory, 1 TB transfer, 1M requests, 300 BCU-hours pooled and 10 GB pooled DB storage. Pro Plus includes 150 vCPU-hours, 1,500 GB-hours memory, 50 TB transfer, 10M requests, 600 BCU-hours and 20 GB pooled DB storage. Overage rates: memory $0.016/GB-hour, CPU $0.12/vCPU-hour, backend capacity $0.10/BCU-hour, backend DB storage $0.125/GB-month. The former standalone pay-as-you-go plan is not shown as a separate plan on the current page; preserve only its applicable overage meters.",
           "pricingPageUrl": "https://aws.amazon.com/amplify/pricing/",
           "checkedAt": "2026-12-26"
         },
@@ -947,12 +935,14 @@
             "checkedAt": "2026-12-26",
             "evidenceLevel": "primary",
             "supports": [
-              "Basic USD 0/month; Pro USD 20/month; Pro Plus USD 45/month, each with included apps, environments, backends, compute, storage and transfer allowances.",
-              "Overages are optional and billed by service; standard build USD 0.01/minute, large USD 0.025/minute, XLarge USD 0.10/minute; storage USD 0.023/GB-month; transfer USD 0.15/GB.",
-              "Amplify's new plan-based offer coexists with usage-based hosting rates; no single universal fixed price for all workloads."
+              "Basic $0/month; Pro $20/month; Pro Plus $45/month, all account-level plans.",
+              "Basic allowances: 5 vCPU-hours, 400 GB-hours memory, 100 GB transfer, 1M CDN requests, 100 BCU-hours/backend, 1 GB database storage/backend.",
+              "Pro allowances: 100 vCPU-hours, 1,000 GB-hours memory, 1 TB transfer, 1M requests, 300 BCU-hours pooled, 10 GB database storage pooled.",
+              "Pro Plus allowances: 150 vCPU-hours, 1,500 GB-hours memory, 50 TB transfer, 10M requests, 600 BCU-hours, 20 GB database storage.",
+              "Overages: memory $0.016/GB-hour, active CPU $0.12/vCPU-hour, backend capacity $0.10/BCU-hour, DB storage $0.125/GB-month."
             ],
             "reviewer": null,
-            "notes": null
+            "notes": "Official AWS Amplify pricing page checked 2026-12-27; standalone legacy pay-as-you-go plan row removed, metered overage rates retained."
           }
         ],
         "review": {
