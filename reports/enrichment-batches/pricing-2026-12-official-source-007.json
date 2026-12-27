@@ -230,7 +230,7 @@
           "billingInterval": "unknown",
           "billingUnit": "Free $0 per seat/month; Pro $6 per seat/month; Business $13 per seat/month; Enterprise Grid quote on request. Currency code not explicit.",
           "pricingPageUrl": "https://plane.so/pricing",
-          "checkedAt": "2026-12-26",
+          "checkedAt": "2026-12-27",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -247,10 +247,10 @@
             {
               "name": "Pro",
               "status": "available",
-              "price": null,
+              "price": 6,
               "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "$6 per seat/month",
+              "billingInterval": "annually",
+              "billingUnit": "$6/seat/month equivalent billed annually; 500 AI credits/seat/month; one free 2-week trial.",
               "evidenceRefs": [
                 "plane-price"
               ]
@@ -258,10 +258,10 @@
             {
               "name": "Business",
               "status": "available",
-              "price": null,
+              "price": 13,
               "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "$13 per seat/month",
+              "billingInterval": "annually",
+              "billingUnit": "$13/seat/month equivalent billed annually; 1,000 AI credits/seat/month; 2-week trial.",
               "evidenceRefs": [
                 "plane-price"
               ]
@@ -293,25 +293,50 @@
               "plane-price"
             ]
           },
-          "pricingNotes": "Current pricing page displays Free $0/seat/month (up to 12 users), Pro $6/seat/month and Business $13/seat/month billed annually; Enterprise Grid quote on request. Currency code and billing region remain unconfirmed, so numeric currency/price fields stay null. Official pricing page shows 500 Pro and 1,000 Business AI credits/seat/month, while Pro product page says 1,000 credits; keep AI credit allowances unresolved. 14-day no-card trial.",
-          "limits": []
+          "pricingNotes": "Free $0/seat/month, up to 12 users. Pro $6/seat/month annual equivalent (25% savings), 500 AI credits/seat/month; Business $13/seat/month annual equivalent (13% savings), 1,000 AI credits/seat/month; Enterprise Grid custom. Both paid plans offer a 2-week free trial; credit-card requirement not stated. Self-hosted deployment is separate from Cloud plans.",
+          "limits": [
+            {
+              "metric": "ai_credits",
+              "planName": "Pro",
+              "value": 500,
+              "unit": "credits/seat/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "plane-price"
+              ]
+            },
+            {
+              "metric": "ai_credits",
+              "planName": "Business",
+              "value": 1000,
+              "unit": "credits/seat/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "plane-price"
+              ]
+            }
+          ]
         },
         "evidence": [
           {
             "id": "plane-price",
             "url": "https://plane.so/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-26",
+            "checkedAt": "2026-12-27",
             "supports": [
-              "Free Cloud USD 0 per seat/month; up to 12 users, core project management.",
-              "Pro is shown at USD 6 per seat/month billed annually; 14-day trial, no card; includes 500 AI credits per seat/month on the pricing page.",
-              "Business is shown at USD 13 per seat/month billed annually; 14-day trial, no card; includes 1,000 AI credits per seat/month on the pricing page.",
-              "Enterprise Grid is quote on request; custom credits, managed/private deployment and advanced access controls.",
-              "Official Pro product page separately states 1,000 AI credits per seat/month, conflicting with pricing-page table's 500; keep AI credit allowance unresolved pending vendor confirmation. Dollar currency code and billing region are not explicit in retrieved page."
+              "Cloud Free $0/seat/month; up to 12 users; core project/work-item/page features.",
+              "Pro $6/seat/month annual equivalent (25% savings), 500 AI credits/seat/month; 2-week free trial.",
+              "Business $13/seat/month annual equivalent (13% savings), 1,000 AI credits/seat/month; 2-week free trial.",
+              "Enterprise Grid quote-based, custom AI credits, private/managed deployments, granular access, approvals and audit logs.",
+              "Credits are issued monthly per seat; agent usage draws from separate workspace pool."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Currency code and region are not explicit; price fields remain raw strings."
+            "notes": "Official Plane pricing page checked 2026-12-27; current Cloud prices, annual discounts and AI-credit allocations captured."
           }
         ],
         "review": {
