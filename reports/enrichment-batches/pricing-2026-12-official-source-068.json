@@ -65,7 +65,7 @@
           "billingUnit": "Pay-as-you-go $0/month with 10,000 free credits/month; Pro $500/month with 400,000 credits/month; Enterprise custom.",
           "status": "current",
           "pricingPageUrl": "https://www.llamaindex.ai/pricing",
-          "checkedAt": "2026-12-26",
+          "checkedAt": "2026-12-27",
           "plans": [
             {
               "name": "Pay-as-you-go",
@@ -73,11 +73,11 @@
               "price": 0,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "10,000 free credits every month, then $1.50 per 1,000 credits.",
+              "billingUnit": "10,000 free credits/month; then USD 1.25 per 1,000 purchased or auto-reloaded credits; 100 users.",
               "evidenceRefs": [
                 "llamaparse-price"
               ],
-              "priceFormula": "$1.50 per 1,000 credits after the included 10,000 monthly credits."
+              "priceFormula": "USD 1.25 per 1,000 purchased/auto-reloaded credits after 10,000 free monthly credits."
             },
             {
               "name": "Pro",
@@ -85,11 +85,11 @@
               "price": 500,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "400,000 credits/month, then $1.25 per 1,000 credits; limited-time 800,000-credit bonus for eligible business email domains.",
+              "billingUnit": "USD 500/month; 500,000 credits/month, then USD 1.00 per 1,000 purchased/auto-reloaded credits; one-time limited 800,000-credit bonus for eligible business email domains.",
               "evidenceRefs": [
                 "llamaparse-price"
               ],
-              "priceFormula": "$1.25 per 1,000 credits after the included 400,000 monthly credits."
+              "priceFormula": "USD 1.00 per 1,000 purchased/auto-reloaded credits after included 500,000 monthly credits."
             },
             {
               "name": "Enterprise",
@@ -119,7 +119,7 @@
             {
               "metric": "credit_overage_rate",
               "planName": "Pay-as-you-go",
-              "value": 1.5,
+              "value": 1.25,
               "unit": "USD/1000 credits",
               "period": "usage_based",
               "appliesTo": "plan",
@@ -131,7 +131,7 @@
             {
               "metric": "included_credits",
               "planName": "Pro",
-              "value": 400000,
+              "value": 500000,
               "unit": "credits/month",
               "period": "monthly",
               "appliesTo": "plan",
@@ -143,7 +143,7 @@
             {
               "metric": "credit_overage_rate",
               "planName": "Pro",
-              "value": 1.25,
+              "value": 1,
               "unit": "USD/1000 credits",
               "period": "usage_based",
               "appliesTo": "plan",
@@ -202,7 +202,7 @@
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "This profile covers LlamaParse, the commercial parsing/extraction service, not the open-source LlamaIndex framework. Pay-as-you-go includes 10,000 credits/month then $1.50/1,000; Pro is $500/month with 400,000 credits then $1.25/1,000; Enterprise custom. Parsing tiers use 1, 3, 10 or 25 credits per page (Fast, Cost-effective, Agentic, Agentic Plus); extraction, classification, splitting, layout and other options can consume additional credits. Pro's 800,000-credit bonus is a limited-time one-off offer for eligible business email domains and is not recurring monthly allowance."
+          "pricingNotes": "LlamaParse commercial document parsing service (not the open-source LlamaIndex framework). Pay-as-you-go $0/month with 10,000 credits/month, then $1.25 per 1,000 purchased/auto-reloaded credits; 100 users. Pro $500/month with 500,000 credits/month, then $1 per 1,000; one-time 800K bonus for eligible business email domains (not recurring). Enterprise custom with 100 concurrent jobs, SSO and single-tenant/on-prem options. Parse tiers consume 1/3/10/25 credits per page (Fast, Cost-effective, Agentic, Agentic Plus); Extract, Classify and Split consume additional credits. Re-parsing cached files is free."
         },
         "evidence": [
           {
@@ -216,18 +216,20 @@
             ]
           },
           {
-            "id": "llamaindex-pricing-current-2026-12-26",
+            "id": "llamaindex-pricing-current-2026-12-27",
             "url": "https://www.llamaindex.ai/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-26",
+            "checkedAt": "2026-12-27",
             "evidenceLevel": "primary",
             "supports": [
-              "LlamaCloud Pay-as-you-go starts with a free allowance; Pro is USD 500/month; Enterprise custom.",
-              "Pro includes production-scale ingestion, parsing and retrieval, with usage limits and overages defined by document/page volume.",
-              "Open-source LlamaIndex framework is free; LlamaCloud hosted platform pricing is separate from open-source libraries."
+              "Pay-as-you-go $0/month with 10,000 free credits/month; then $1.25 per 1,000 purchased or auto-reloaded credits; 100 users.",
+              "Pro $500/month with 500,000 credits/month; then $1 per 1,000 purchased or auto-reloaded credits.",
+              "Pro includes a one-time limited 800,000-credit bonus for eligible business email domains; unused bonus expires immediately on downgrade.",
+              "Enterprise custom, up to 100 concurrent jobs, SSO, single-tenant/customer-cloud/on-prem deployment.",
+              "Parse tiers cost 1/3/10/25 credits per page; extraction/classification/splitting consume additional credits; cached re-parsing free."
             ],
             "reviewer": null,
-            "notes": null
+            "notes": "Official LlamaParse pricing page checked 2026-12-27; corrected monthly included Pro credits and overage rates."
           }
         ],
         "review": {
@@ -302,7 +304,7 @@
           "billingUnit": "Sandbox $0; Professional $59/workspace/month or $590/year; Team $159/workspace/month or $1,590/year; Community self-hosted free; Enterprise custom.",
           "status": "current",
           "pricingPageUrl": "https://dify.ai/pricing",
-          "checkedAt": "2026-12-26",
+          "checkedAt": "2026-12-27",
           "plans": [
             {
               "name": "Sandbox",
@@ -310,7 +312,7 @@
               "price": 0,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Free Dify Cloud workspace; 200 message credits, 1 member, 5 apps, 50 knowledge documents and 50 MB knowledge storage.",
+              "billingUnit": "Free; 500 app runs/workspace/month, 200 one-time AI credits (basic models), 1 member, up to 5 apps, 50 knowledge documents, 50 MB vector storage, 1,000 one-time trigger events and 30-day logs.",
               "evidenceRefs": [
                 "dify-cloud-price"
               ]
@@ -321,7 +323,7 @@
               "price": 59,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "$59/workspace/month or $590/workspace/year; annual amount is billed annually.",
+              "billingUnit": "$59/workspace/month or $590/workspace/year; 5,000 AI credits/month, 3 team members, up to 50 apps, no monthly app run limit.",
               "evidenceRefs": [
                 "dify-cloud-price"
               ],
@@ -354,7 +356,7 @@
               "price": 159,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "$159/workspace/month or $1,590/workspace/year; annual amount is billed annually.",
+              "billingUnit": "$159/workspace/month or $1,590/workspace/year; 10,000 AI credits/month, 50 team members, up to 200 apps, no monthly app run limit.",
               "evidenceRefs": [
                 "dify-cloud-price"
               ],
@@ -409,7 +411,7 @@
               "metric": "message_credits",
               "planName": "Sandbox",
               "value": 200,
-              "unit": "credits",
+              "unit": "credits total (one-time)",
               "period": "monthly",
               "appliesTo": "free_plan",
               "status": "available",
@@ -500,10 +502,106 @@
               "evidenceRefs": [
                 "dify-cloud-price"
               ]
+            },
+            {
+              "metric": "app_runs",
+              "planName": "Sandbox",
+              "value": 500,
+              "unit": "runs/workspace/month",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "dify-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "metric": "trigger_events",
+              "planName": "Sandbox",
+              "value": 1000,
+              "unit": "events total (no reset)",
+              "period": "total",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "dify-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "metric": "app_request_rate",
+              "planName": "Sandbox",
+              "value": 50,
+              "unit": "requests/minute/workspace",
+              "period": "per_minute",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "dify-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "metric": "team_members",
+              "planName": "Professional",
+              "value": 3,
+              "unit": "members",
+              "period": "concurrent",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "dify-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "metric": "apps",
+              "planName": "Professional",
+              "value": 50,
+              "unit": "apps",
+              "period": "total",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "dify-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "metric": "apps",
+              "planName": "Team",
+              "value": 200,
+              "unit": "apps",
+              "period": "total",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "dify-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "metric": "app_runs",
+              "planName": "Professional",
+              "value": null,
+              "unit": "unlimited",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "dify-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "metric": "app_runs",
+              "planName": "Team",
+              "value": null,
+              "unit": "unlimited",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "dify-pricing-current-2026-12-27"
+              ]
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Dify Cloud Sandbox is free with limited credits/resources; Professional is $59/workspace/month or $590/year; Team is $159/workspace/month or $1,590/year. Community Edition is free to self-host under Dify Open Source License and is distinct from managed Cloud. Enterprise pricing is custom. Message credits are consumed at model-dependent rates; users can switch to their own provider API key after included credits are exhausted. Listed prices exclude applicable taxes. Vendor announced feature/limit updates beginning Dec 17, 2026; recheck limits after that date."
+          "pricingNotes": "Dify Cloud Sandbox free: 500 app runs/workspace/month, 200 one-time AI credits (basic models), 1 member, 5 apps, 50 knowledge documents, 50 MB vector storage, 1,000 one-time trigger events, 50 requests/minute and 30-day logs. Professional $59/month or $590/year (annual save 17%), 5,000 AI credits/month, 3 members, 50 apps, unlimited app runs. Team $159/month or $1,590/year, 10,000 AI credits/month, 50 members, 200 apps, unlimited app runs. AI credits are model-dependent; BYOK provider usage is billed separately. Community Edition is free self-hosted under Dify Open Source License; Enterprise custom. Prices exclude applicable taxes."
         },
         "evidence": [
           {
@@ -527,18 +625,20 @@
             ]
           },
           {
-            "id": "dify-pricing-current-2026-12-26",
+            "id": "dify-pricing-current-2026-12-27",
             "url": "https://dify.ai/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-26",
+            "checkedAt": "2026-12-27",
             "evidenceLevel": "primary",
             "supports": [
-              "Sandbox Free USD 0; Professional USD 59/month or USD 590/year; Team USD 159/month or USD 1,590/year; annual billing saves 17%.",
-              "Professional includes 5,000 AI credits/month, 3 team members and up to 50 apps; Team includes higher member/app limits and collaboration features.",
-              "Community Edition is self-hosted/open source and separate from Dify Cloud paid plans; Enterprise custom."
+              "Sandbox Free: 500 app runs/month, 200 one-time AI credits for basic models, 1 team member, 5 apps, 50 knowledge docs, 50MB vector storage, 1,000 total trigger events and 30-day logs.",
+              "Professional $59/workspace/month or $590/year; 5,000 AI credits/month, 3 members, up to 50 apps, unlimited monthly app runs.",
+              "Team $159/workspace/month or $1,590/year; 10,000 AI credits/month, 50 members, up to 200 apps, unlimited monthly app runs.",
+              "Annual billing saves 17%; prices exclude applicable taxes; AI credits model-dependent; BYOK provider charges separate.",
+              "Community Edition is self-hosted and free under Dify Open Source License; Enterprise custom."
             ],
             "reviewer": null,
-            "notes": null
+            "notes": "Official Dify Cloud pricing page checked 2026-12-27; Sandbox and paid plan limits updated to latest plan matrix."
           }
         ],
         "review": {
@@ -1001,28 +1101,28 @@
         },
         "pricing": {
           "pricingModel": "mixed",
-          "freePlan": "no",
+          "freePlan": "yes",
           "freeTrial": "unknown",
           "currency": "USD",
           "region": "Published USD monthly Pro subscription; Enterprise pricing custom. An 8% orchestration fee applies to Pro usage.",
-          "startingPrice": 37,
-          "billingInterval": "monthly",
+          "startingPrice": null,
+          "billingInterval": "unknown",
           "billingUnit": "Pro $37/month with 20,000 included credits/month and an 8% orchestration fee; Enterprise custom.",
           "status": "requires_confirmation",
           "pricingPageUrl": "https://www.gumloop.com/pricing",
-          "checkedAt": "2026-12-26",
+          "checkedAt": "2026-12-27",
           "plans": [
             {
               "name": "Pro",
-              "status": "available",
-              "price": 37,
-              "currency": "USD",
+              "status": "requires_confirmation",
+              "price": null,
+              "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "$37/month; 20,000 included credits/month, unlimited agents, models, seats and teams; 8% orchestration fee applies.",
+              "billingUnit": "Current pricing page does not publicly show a self-serve Pro price or credit allowance; March 2026 changelog says Solo and Team were consolidated into Pro with more credits at the same price. Confirm in-account checkout.",
               "evidenceRefs": [
                 "gumloop-price"
               ],
-              "priceFormula": "8% orchestration fee applies to usage in addition to the $37/month subscription."
+              "priceFormula": null
             },
             {
               "name": "Enterprise",
@@ -1036,70 +1136,12 @@
               ]
             }
           ],
-          "limits": [
-            {
-              "metric": "included_credits",
-              "planName": "Pro",
-              "value": 20000,
-              "unit": "credits/month",
-              "period": "monthly",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "gumloop-price"
-              ]
-            },
-            {
-              "metric": "orchestration_fee",
-              "planName": "Pro",
-              "value": 8,
-              "unit": "percent",
-              "period": "usage_based",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "gumloop-price"
-              ]
-            },
-            {
-              "metric": "concurrent_workflow_runs",
-              "planName": "Pro",
-              "value": 5,
-              "unit": "runs",
-              "period": "concurrent",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "gumloop-price"
-              ]
-            },
-            {
-              "metric": "concurrent_agent_chats",
-              "planName": "Pro",
-              "value": 25,
-              "unit": "chats",
-              "period": "concurrent",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "gumloop-price"
-              ]
-            },
-            {
-              "metric": "mcp_servers",
-              "planName": "Pro",
-              "value": 1,
-              "unit": "hosted MCP server",
-              "period": "total",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "gumloop-price"
-              ]
-            }
-          ],
+          "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Official 2025 pricing announcement changed the plan names to Solo and Team and expanded Free to 2,000 credits plus one trigger; Solo starts at USD 37/month for 10,000 credits and Team starts around USD 50/month for 60,000+ credits, with a 14-day trial when upgrading to Team. The current pricing page was not independently captured in this pass; preserve existing Pro $37/20,000 credits profile as candidate data until live page reconciliation."
+          "pricingNotes": "Gumloop currently has a Free tier (March 2026 changelog still references Free and Pro tiers) and a unified Pro plan replacing Solo/Team; exact current Pro price, credit allowance and orchestration fee are not publicly visible in the live pricing page capture, which currently presents Enterprise Custom Pricing. Therefore do not display the legacy $37/20,000-credit Pro claim or 2025 Solo/Team price points as current. Enterprise is custom; in-account checkout required to verify current Pro details.",
+          "freePlanEvidenceRefs": [
+            "gumloop-plan-change-official-2026-12-27"
+          ]
         },
         "evidence": [
           {
@@ -1113,18 +1155,34 @@
             ]
           },
           {
-            "id": "gumloop-plan-change-official-2026-12-26",
-            "url": "https://www.gumloop.com/blog/introducing-the-solo-and-team-plans",
+            "id": "gumloop-pricing-current-2026-12-27",
+            "url": "https://www.gumloop.com/pricing",
             "sourceType": "official_documentation",
-            "checkedAt": "2026-12-26",
+            "checkedAt": "2026-12-27",
             "evidenceLevel": "primary",
             "supports": [
-              "Official pricing change announced August 18, 2025: Free includes 2,000 credits and one trigger-based flow; Solo starts USD 37/month for 10,000 credits; Team starts around USD 50/month for 60,000+ credits.",
-              "Upgrading from Solo to Team includes a 14-day trial; Team is about 10% less than the former Pro pricing at equivalent credits.",
-              "This is a dated official announcement; current live pricing page was not independently captured, so the profile remains requires_confirmation."
+              "Live pricing page currently publicly presents Enterprise Custom Pricing but does not expose self-serve Pro price/credit values in captured page.",
+              "March 9, 2026 changelog confirms Solo and Team plans consolidated into one Pro plan; paying users retain collaborative features and no seat limits.",
+              "Current changelog still refers to Free and Pro usage tiers; exact Free credits and current Pro price/credit allowance are not visible in public pricing capture.",
+              "Do not treat older 2025 Solo/Team price points or the legacy Pro $37/20,000 credit profile as current without in-account checkout evidence."
             ],
             "reviewer": null,
-            "notes": null
+            "notes": "Official Gumloop pricing page and changelog checked 2026-12-27; self-serve prices not publicly exposed, so price remains requires_confirmation."
+          },
+          {
+            "id": "gumloop-pricing-current-2026-12-27",
+            "url": "https://www.gumloop.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-27",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Live pricing page currently publicly presents Enterprise Custom Pricing but does not expose self-serve Pro price/credit values in captured page.",
+              "March 9, 2026 changelog confirms Solo and Team plans consolidated into one Pro plan; paying users retain collaborative features and no seat limits.",
+              "Current changelog still refers to Free and Pro usage tiers; exact Free credits and current Pro price/credit allowance are not visible in public pricing capture.",
+              "Do not treat older 2025 Solo/Team price points or the legacy Pro $37/20,000 credit profile as current without in-account checkout evidence."
+            ],
+            "reviewer": null,
+            "notes": "Official Gumloop pricing page and changelog checked 2026-12-27; self-serve prices not publicly exposed, so price remains requires_confirmation."
           }
         ],
         "review": {
