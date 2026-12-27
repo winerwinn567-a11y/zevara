@@ -35,16 +35,16 @@
           "billingUnit": "See plan-level units, usage caps and billing basis.",
           "minimumSeats": null,
           "pricingPageUrl": "https://deepgram.com/pricing",
-          "checkedAt": "2026-12-26",
+          "checkedAt": "2026-12-27",
           "status": "current",
           "plans": [
             {
               "name": "Pay as you go",
-              "status": "custom_quote",
+              "status": "available",
               "price": null,
               "currency": "USD",
               "billingInterval": "usage_based",
-              "billingUnit": "$200 credit then metered usage.",
+              "billingUnit": "$200 free credit, no card, no minimum and no expiry; usage then metered by audio seconds, characters or connection minutes.",
               "minimumQuantity": null,
               "region": "USD official display",
               "evidenceRefs": [
@@ -78,7 +78,7 @@
               ]
             }
           ],
-          "pricingNotes": "$200 free credit, no minimum/expiry/card; then metered usage. Growth prepaid credits from $4,000/year; Enterprise custom. Rates vary by product and usage unit."
+          "pricingNotes": "$200 free credit, no card, no minimum and no expiry; Pay as you go then metered. Growth starts at $4,000/year in prepaid annual credits for up to 20% savings and higher concurrency; Enterprise custom. Current monolingual streaming rates: Nova-3 $0.29/hour, Flux STT $0.39/hour on Pay as you go; Growth $0.25/$0.34 per hour. Multilingual streaming $0.35/hour Nova-3 and $0.47/hour Flux STT; pre-recorded rates are lower. Voice Agent billed per WebSocket connection minute; TTS per 1,000 characters; Audio Intelligence features are separately token-metered. PAYG allows 150 concurrent streaming STT connections, Growth 225; Growth overages are rate +10% and charged weekly with a card on file."
         },
         "monetization": {
           "affiliateStatus": "not_checked",
@@ -101,18 +101,20 @@
             "notes": "Official vendor pricing page; selected claims cross-checked, full profile QA pending."
           },
           {
-            "id": "deepgram-pricing-current-2026-12-26",
+            "id": "deepgram-pricing-current-2026-12-27",
             "url": "https://deepgram.com/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-26",
+            "checkedAt": "2026-12-27",
             "evidenceLevel": "primary",
             "supports": [
-              "Pay as you go starts with USD 200 free credits, no card, no minimum and no expiration; Growth starts at USD 4,000/year prepaid credits for up to 20% savings; Enterprise custom.",
-              "Nova-3 monolingual USD 0.0048/min, multilingual USD 0.0058/min; Flux STT English USD 0.0065/min; Aura-2 TTS USD 0.030/1,000 characters; Voice Agent Standard USD 0.075/min.",
-              "Usage is billed per second of audio, per 1,000 characters or per minute of connection time; rates vary by product and plan."
+              "Pay as you go includes USD 200 free credit, no card, no minimum and no expiration; usage then metered.",
+              "Growth starts at USD 4,000/year in prepaid credits for up to 20% savings and higher concurrency; Enterprise custom.",
+              "Monolingual streaming rates: Nova-3 $0.29/hour and Flux STT $0.39/hour on Pay as you go; Growth $0.25/hour and $0.34/hour respectively.",
+              "Multilingual streaming: Nova-3 $0.35/hour; Flux STT $0.47/hour; pre-recorded rates lower.",
+              "Voice Agent billed per WebSocket connection minute; TTS per 1,000 characters; Audio Intelligence separately token-metered. Pay as you go allows 150 concurrent streaming STT connections, Growth 225; Growth overage rate +10% with card on file."
             ],
             "reviewer": null,
-            "notes": null
+            "notes": "Official Deepgram pricing page checked 2026-12-27; billing units and free-credit terms updated."
           }
         ],
         "review": {
@@ -682,7 +684,7 @@
           "billingUnit": "See plan-level units, usage caps and billing basis.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.runpod.io/pricing",
-          "checkedAt": "2026-12-26",
+          "checkedAt": "2026-12-27",
           "status": "current",
           "plans": [
             {
@@ -691,7 +693,7 @@
               "price": null,
               "currency": "USD",
               "billingInterval": "usage_based",
-              "billingUnit": "Examples: H200 $5.29/hr, H100 NVL $3.19/hr, RTX Pro 6000 $2.69/hr.",
+              "billingUnit": "Pay-as-you-go by second/hour. Current examples: B300 $9.29/hr; H200 $5.29/hr; B200 $8.99/hr; RTX PRO 6000 $2.69/hr; H100 NVL pricing varies by region/availability.",
               "minimumQuantity": null,
               "region": "USD official display",
               "evidenceRefs": [
@@ -704,7 +706,7 @@
               "price": null,
               "currency": "USD",
               "billingInterval": "usage_based",
-              "billingUnit": "Metered inference.",
+              "billingUnit": "Metered inference by GPU-second/hour. Current examples per GPU-hour: B300 $13.99; B200 $12.19; H200 $6.99; H100 $5.89; A100 $2.99; L40/L40S/6000 Ada $1.89; A6000/A40 $1.22; L4/A5000/3090 $0.75; A4000/A4500/RTX 4000/2000 $0.58.",
               "minimumQuantity": null,
               "region": "USD official display",
               "evidenceRefs": [
@@ -717,7 +719,7 @@
               "price": null,
               "currency": "USD",
               "billingInterval": "usage_based",
-              "billingUnit": "Metered multi-node jobs.",
+              "billingUnit": "Multi-node jobs billed per GPU-hour; current examples H200 SXM $6.35, H100 SXM $5.27, A100 SXM $2.63, B300 $11.15 and B200 $10.79. Availability/reservations change live.",
               "minimumQuantity": null,
               "region": "USD official display",
               "evidenceRefs": [
@@ -725,7 +727,7 @@
               ]
             }
           ],
-          "pricingNotes": "GPU cloud metered by hardware/workload. Examples at check: B300 $9.29/hr, H200 $5.29/hr, B200 $8.99/hr, RTX Pro 6000 $2.69/hr, H100 NVL $3.19/hr. Pods, Serverless, Clusters differ."
+          "pricingNotes": "RunPod GPU cloud is usage-based across Pods, Serverless and Clusters. Pods current examples: B300 $9.29/hr, H200 $5.29/hr, B200 $8.99/hr, RTX PRO 6000 $2.69/hr; H100 NVL price varies. Serverless examples per GPU-hour: B300 $13.99, B200 $12.19, H200 $6.99, H100 $5.89, A100 $2.99, L40/L40S/6000 Ada $1.89, A6000/A40 $1.22, L4/A5000/3090 $0.75, A4000/A4500/RTX 4000/2000 $0.58. Clusters examples: H200 SXM $6.35/GPU-hour, H100 SXM $5.27, A100 SXM $2.63, B300 $11.15 and B200 $10.79. Availability, region and reserved capacity can change; enterprise contracts custom."
         },
         "monetization": {
           "affiliateStatus": "not_checked",
@@ -748,18 +750,19 @@
             "notes": "Official vendor pricing page; selected claims cross-checked, full profile QA pending."
           },
           {
-            "id": "runpod-pricing-current-2026-12-26",
+            "id": "runpod-pricing-current-2026-12-27",
             "url": "https://www.runpod.io/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-26",
+            "checkedAt": "2026-12-27",
             "evidenceLevel": "primary",
             "supports": [
-              "GPU Pods are pay-as-you-go by second/hour; examples B300 USD 9.29/hr, H200 USD 5.29/hr, B200 USD 8.99/hr, RTX Pro 6000 USD 2.69/hr.",
-              "Serverless rates by GPU: B300 USD 13.99/hr, B200 USD 12.19/hr, H200 USD 6.99/hr, H100 USD 5.89/hr, A100 USD 2.99/hr, L4/A5000/3090 USD 0.75/hr.",
-              "Clusters are billed per GPU/hour; reserved capacity and contracts are custom."
+              "Pods are pay-as-you-go by second/hour; current examples B300 $9.29/hr, H200 $5.29/hr, B200 $8.99/hr, RTX PRO 6000 $2.69/hr.",
+              "Serverless per GPU-hour examples: B300 $13.99, B200 $12.19, H200 $6.99, H100 $5.89, A100 $2.99, L40/L40S/6000 Ada $1.89, A6000/A40 $1.22, L4/A5000/3090 $0.75, A4000/A4500/RTX 4000/2000 $0.58.",
+              "Clusters per GPU-hour examples: H200 SXM $6.35, H100 SXM $5.27, A100 SXM $2.63, B300 $11.15 and B200 $10.79.",
+              "Pricing updated 2026-12-15; live capacity and regional availability may change."
             ],
             "reviewer": null,
-            "notes": null
+            "notes": "Official RunPod pricing page updated 2026-12-15; refreshed Pods, Serverless and Cluster GPU examples."
           }
         ],
         "review": {
