@@ -60,11 +60,11 @@
           "currency": "USD",
           "region": "USD; official pricing page checked 2026-12-14.",
           "startingPrice": 0,
-          "billingInterval": "monthly",
-          "billingUnit": "Hobby is free; Starter $20/user/month and Team $40/user/month when billed annually; Enterprise custom.",
+          "billingInterval": "annually",
+          "billingUnit": "Starter USD 20/user/month equivalent billed annually (20% annual discount); Team USD 40/user/month equivalent billed annually; Enterprise custom. Monthly-billing price not explicitly displayed in current capture.",
           "status": "current",
           "pricingPageUrl": "https://graphite.com/pricing",
-          "checkedAt": "2026-12-14",
+          "checkedAt": "2026-12-27",
           "plans": [
             {
               "name": "Hobby",
@@ -126,18 +126,23 @@
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Starter and Team prices are displayed per user/month with annual billing selected (20% off); do not present these as month-to-month rates. Hobby is free. Enterprise is quote-based."
+          "pricingNotes": "Hobby free for personal account repos with limited AI Reviews/Chat, CLI, VS Code and MCP. Starter USD 20/user/month billed annually; Team USD 40/user/month billed annually (annual billing 20% off); Enterprise custom. Team includes unlimited AI Reviews/Chat, customizations, automations and Merge Queue. Current official pricing page is graphite.com/pricing; old staging URL in source registry is not a production vendor domain."
         },
         "evidence": [
           {
             "id": "411-price",
             "url": "https://graphite.com/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-14",
+            "checkedAt": "2026-12-27",
             "evidenceLevel": "primary",
             "supports": [
-              "Hobby free; Starter $20/user/month and Team $40/user/month billed annually; Enterprise custom quote."
-            ]
+              "Hobby free for personal account repositories; limited AI Reviews and Chat; CLI, VS Code extension and MCP included.",
+              "Starter USD 20/user/month billed annually; supports all GitHub organization repositories and team insights.",
+              "Team USD 40/user/month billed annually; unlimited AI Reviews and Chat, customizations, automations and Merge Queue.",
+              "Enterprise custom; includes SAML, ACLs, audit logs/SIEM, GHES, SLAs and private uploads.",
+              "Annual billing is 20% off; page does not expose monthly list prices in current captured view."
+            ],
+            "notes": "Official Graphite pricing page checked 2026-12-27; replaced staging URL source with graphite.com official page."
           }
         ],
         "review": {
@@ -199,7 +204,7 @@
           "freePlanEvidenceRefs": [
             "412-price"
           ],
-          "freeTrial": "unknown",
+          "freeTrial": "no",
           "currency": "USD",
           "region": "USD; official pricing page checked 2026-12-14.",
           "startingPrice": null,
@@ -207,7 +212,7 @@
           "billingUnit": "All public packages are quote-based; no fixed public subscription price is listed.",
           "status": "current",
           "pricingPageUrl": "https://checkmarx.com/pricing/",
-          "checkedAt": "2026-12-14",
+          "checkedAt": "2026-12-27",
           "plans": [
             {
               "name": "Start with SAST",
@@ -267,18 +272,22 @@
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Checkmarx explicitly states application security packaging is tailored to modules and organizational needs; no list price is disclosed. Add-ons and prepaid Checkmarx Credits may be separate; avoid inventing a starting price."
+          "pricingNotes": "Checkmarx One packages are quote-based; no one-size-fits-all list price. Essentials includes SAST, SCA, API Security and ASPM; Professional adds malicious package protection, repository health, DAST and container security; Enterprise custom. Add-ons include Fusion, IaC, Secrets, Triage/Remediation/Developer Assist, Codebashing and AI Inventory. No self-serve free trial; vendor offers personalized demo only."
         },
         "evidence": [
           {
             "id": "412-price",
             "url": "https://checkmarx.com/pricing/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-14",
+            "checkedAt": "2026-12-27",
             "evidenceLevel": "primary",
             "supports": [
-              "Essentials, Professional, Enterprise and focused packages are all quote-based; vendor explains there is no public fixed price."
-            ]
+              "Essentials, Professional and Enterprise packages are all custom quote; no fixed public list price.",
+              "Pricing depends on selected modules (SAST, SCA, DAST, API Security etc.), SaaS/self-hosted deployment and developer count.",
+              "No self-serve free trial; personalized demo is available instead.",
+              "Add-ons are separately scoped and priced; no starting price disclosed."
+            ],
+            "notes": "Official Checkmarx pricing page checked 2026-12-27; confirms no self-serve free trial and no list price."
           }
         ],
         "review": {
@@ -350,7 +359,7 @@
           "billingUnit": "Starter $0/month; Team $500/month; Enterprise custom.",
           "status": "current",
           "pricingPageUrl": "https://www.chainguard.dev/pricing",
-          "checkedAt": "2026-12-14",
+          "checkedAt": "2026-12-27",
           "plans": [
             {
               "name": "Starter",
@@ -358,7 +367,7 @@
               "price": 0,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Free tier; 5 users, 5 container images, 100 GB image downloads, 50,000 dependency pulls, 1M tokens and 100 GB private artifact storage.",
+              "billingUnit": "Free $0/month; 5 users, 5 container images, 100GB image downloads, 50,000 dependency pulls, 1M tokens and 100GB private artifact storage.",
               "evidenceRefs": [
                 "413-price"
               ]
@@ -369,7 +378,7 @@
               "price": 500,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "$500/month; unlimited users, 1 TB image downloads, 1M dependency pulls, 5M tokens and 500 GB private artifact storage.",
+              "billingUnit": "$500/month; unlimited users, 5 container images plus base/app/AI images, 1TB image downloads, 1M dependency pulls, 5M tokens and 500GB private artifact storage; managed policies and ticket support.",
               "evidenceRefs": [
                 "413-price"
               ]
@@ -470,21 +479,61 @@
               "evidenceRefs": [
                 "413-price"
               ]
+            },
+            {
+              "metric": "tokens",
+              "planName": "Starter",
+              "value": 1000000,
+              "unit": "tokens",
+              "period": "total",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "413-price"
+              ]
+            },
+            {
+              "metric": "tokens",
+              "planName": "Team",
+              "value": 5000000,
+              "unit": "tokens",
+              "period": "total",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "413-price"
+              ]
+            },
+            {
+              "metric": "private_artifact_storage",
+              "planName": "Team",
+              "value": 500,
+              "unit": "GB",
+              "period": "total",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "413-price"
+              ]
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Starter is free; Team is $500/month. Allowances differ by product family; plan page lists images, downloads, dependency pulls, tokens and storage. Enterprise is custom. Confirm individual product limits before making comparisons."
+          "pricingNotes": "Starter free: 5 users, 5 container images, 100GB image downloads, 50K dependency pulls, 1M tokens, 100GB private artifact storage. Team $500/month: unlimited users, 5 chosen container images plus base/app/AI images, 1TB downloads, 1M dependency pulls, 5M tokens, 500GB private artifact storage, managed policies and ticket support. Enterprise custom with FIPS, SSO/SCIM, audit logs, custom assembly and contractual SLAs. No credit card required for Starter."
         },
         "evidence": [
           {
             "id": "413-price",
             "url": "https://www.chainguard.dev/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-14",
+            "checkedAt": "2026-12-27",
             "evidenceLevel": "primary",
             "supports": [
-              "Starter $0/month with published allowances; Team $500/month; Enterprise custom."
-            ]
+              "Starter $0/month, no card; 5 users, 5 container images, 100GB downloads, 50K dependency pulls, 1M tokens and 100GB private artifact storage.",
+              "Team $500/month; unlimited users, 5 container images plus base/app/AI images, 1TB downloads, 1M dependency pulls, 5M tokens and 500GB private artifact storage.",
+              "Enterprise custom; adds FIPS, SSO/SCIM, audit logs, custom assembly, governance and SLAs.",
+              "Starter and Team are self-serve; Enterprise is contract-based."
+            ],
+            "notes": "Official Chainguard pricing page checked 2026-12-27; current allowances refreshed."
           }
         ],
         "review": {
@@ -553,11 +602,11 @@
           "currency": "USD",
           "region": "USD; official pricing page checked 2026-12-14.",
           "startingPrice": 0,
-          "billingInterval": "monthly",
-          "billingUnit": "Free $0/month with 1,000 subscription units/month and up to 25 users; Enterprise custom units and quote.",
+          "billingInterval": "usage_based",
+          "billingUnit": "Free 1,000 Harness Subscription Units (HSU)/month for up to 25 users; HSU consumed per capability; unit price not publicly stated on free rate card; Enterprise custom units and volume discounts.",
           "status": "current",
           "pricingPageUrl": "https://www.harness.io/pricing",
-          "checkedAt": "2026-12-14",
+          "checkedAt": "2026-12-27",
           "plans": [
             {
               "name": "Free",
@@ -618,21 +667,124 @@
               "evidenceRefs": [
                 "414-price"
               ]
+            },
+            {
+              "metric": "deployment_event",
+              "planName": "Free/Enterprise",
+              "value": 1,
+              "unit": "HSU/event",
+              "period": "usage_based",
+              "appliesTo": "all",
+              "status": "available",
+              "evidenceRefs": [
+                "414-price",
+                "harness-free-rate-card-2026-12-27"
+              ]
+            },
+            {
+              "metric": "repo_build",
+              "planName": "Free/Enterprise",
+              "value": 60,
+              "unit": "HSU/repo/month up to 250K LOC",
+              "period": "monthly",
+              "appliesTo": "all",
+              "status": "available",
+              "evidenceRefs": [
+                "harness-free-rate-card-2026-12-27"
+              ]
+            },
+            {
+              "metric": "active_workspace",
+              "planName": "Free/Enterprise",
+              "value": 20,
+              "unit": "HSU/workspace/month",
+              "period": "monthly",
+              "appliesTo": "all",
+              "status": "available",
+              "evidenceRefs": [
+                "harness-free-rate-card-2026-12-27"
+              ]
+            },
+            {
+              "metric": "ansible_active_host",
+              "planName": "Free/Enterprise",
+              "value": 8,
+              "unit": "HSU/host/month",
+              "period": "monthly",
+              "appliesTo": "all",
+              "status": "available",
+              "evidenceRefs": [
+                "harness-free-rate-card-2026-12-27"
+              ]
+            },
+            {
+              "metric": "database_instance",
+              "planName": "Free/Enterprise",
+              "value": 30,
+              "unit": "HSU/database/month",
+              "period": "monthly",
+              "appliesTo": "all",
+              "status": "available",
+              "evidenceRefs": [
+                "harness-free-rate-card-2026-12-27"
+              ]
+            },
+            {
+              "metric": "artifact_storage",
+              "planName": "Free/Enterprise",
+              "value": 2,
+              "unit": "HSU/GB/month",
+              "period": "monthly",
+              "appliesTo": "all",
+              "status": "available",
+              "evidenceRefs": [
+                "harness-free-rate-card-2026-12-27"
+              ]
+            },
+            {
+              "metric": "sast_scan",
+              "planName": "Free/Enterprise",
+              "value": 2,
+              "unit": "HSU/scan",
+              "period": "usage_based",
+              "appliesTo": "all",
+              "status": "available",
+              "evidenceRefs": [
+                "harness-free-rate-card-2026-12-27"
+              ]
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Harness does not price primarily per seat: usage consumes fungible subscription units across capabilities. Free units reset monthly and do not roll over. Overage is billed at the plan's pay-as-you-go rate; enterprise units and rates are custom. The rate card includes capability-specific unit costs."
+          "pricingNotes": "Harness Free $0/month, no card, up to 25 users and 1,000 fungible Harness Subscription Units (HSU)/month; free units reset monthly and do not roll over. Usage is by capability: deployment 1 HSU/event; repo build 60 HSU/repo/month (up to 250K LOC); active workspace 20 HSU/month; Ansible host 8 HSU/month; database instance 30 HSU/month; artifact storage 2 HSU/GB/month; SAST scan 2 HSU; STO/SCA scan 1 HSU; flag requests 1 HSU/1K; tracked events 1 HSU/5K. HSU dollar value is not published in the free rate card; Enterprise custom units, volume discounts and pay-as-you-go overage. Do not translate HSU into dollars without a contract rate."
         },
         "evidence": [
           {
             "id": "414-price",
             "url": "https://www.harness.io/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-14",
+            "checkedAt": "2026-12-27",
             "evidenceLevel": "primary",
             "supports": [
-              "Free is $0/month for up to 25 users and 1,000 units/month; Enterprise is custom, with capability-specific consumption rates."
-            ]
+              "Free $0/month, no card, up to 25 users and 1,000 HSU/month; free units reset monthly and do not roll over.",
+              "Free rate card: deployment 1 HSU/event; repo build 60 HSU/repo/month (up to 250K LOC); active workspace 20 HSU/month; Ansible host 8 HSU/month; database instance 30 HSU/month; artifact storage 2 HSU/GB/month.",
+              "Security scans: STO 1 HSU, SCA 1 HSU, SAST 2 HSU; flag requests 1 HSU/1K; tracked events 1 HSU/5K.",
+              "HSU dollar value not published on free rate card; overage billed at plan pay-as-you-go rate; enterprise custom units/volume discounts."
+            ],
+            "notes": "Official Harness pricing and Free capability rate card checked 2026-12-27; HSU consumption documented without inventing USD conversion."
+          },
+          {
+            "id": "harness-free-rate-card-2026-12-27",
+            "url": "https://www.harness.io/pricing/rate-card-free",
+            "sourceType": "official_rate_card",
+            "checkedAt": "2026-12-27",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Deployment 1 HSU/event; repo build 60 HSU/repo/month up to 250K LOC; active workspace 20 HSU/month; active Ansible host 8 HSU/month; database 30 HSU/month; artifact storage 2 HSU/GB/month.",
+              "STO and SCA scans 1 HSU each; SAST 2 HSU; flag requests 1 HSU/1,000; tracked events 1 HSU/5,000.",
+              "Rate card explicitly warns HSU consumption, included capabilities and infrastructure credits may change; USD per HSU not listed."
+            ],
+            "reviewer": null,
+            "notes": "Official Harness Free Plan Capability Rate Card checked 2026-12-27."
           }
         ],
         "review": {
@@ -705,7 +857,7 @@
           "billingUnit": "Free plan $0; Pro $30 per active user/month; Enterprise custom. Hosted agents are metered separately by vCPU-minute.",
           "status": "current",
           "pricingPageUrl": "https://www.buildkite.com/pricing/",
-          "checkedAt": "2026-12-26",
+          "checkedAt": "2026-12-27",
           "plans": [
             {
               "name": "Free",
@@ -713,7 +865,7 @@
               "price": 0,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Up to 5 users, 10 concurrent jobs, 2,000 Linux vCPU minutes/month and 250,000 test executions/month.",
+              "billingUnit": "Up to 5 users, 10 concurrent jobs, 2,000 Linux vCPU minutes/month, 250K test executions/month, 1GB OTEL traces/month, 50GB artifact storage/month and 250GB artifact downloads/month.",
               "evidenceRefs": [
                 "415-price"
               ]
@@ -724,7 +876,7 @@
               "price": 30,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "$30 per active user/month; up to 50 users, 250 concurrent agents (10 included), 4,000 Linux AMD64 vCPU minutes/month and 1M test executions/month.",
+              "billingUnit": "$30/active user/month; up to 50 users, 250 concurrent agents (10 included), 4,000 Linux AMD64 vCPU minutes/month, 1M test executions/month, 10GB OTEL traces/month, 250GB artifact storage/month and 2.5TB downloads/month.",
               "evidenceRefs": [
                 "415-price"
               ]
@@ -825,10 +977,82 @@
               "evidenceRefs": [
                 "415-price"
               ]
+            },
+            {
+              "metric": "otel_traces",
+              "planName": "Free",
+              "value": 1,
+              "unit": "GB/month",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "415-price"
+              ]
+            },
+            {
+              "metric": "otel_traces",
+              "planName": "Pro",
+              "value": 10,
+              "unit": "GB/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "415-price"
+              ]
+            },
+            {
+              "metric": "artifact_storage",
+              "planName": "Free",
+              "value": 50,
+              "unit": "GB/month",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "415-price"
+              ]
+            },
+            {
+              "metric": "artifact_storage",
+              "planName": "Pro",
+              "value": 250,
+              "unit": "GB/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "415-price"
+              ]
+            },
+            {
+              "metric": "artifact_downloads",
+              "planName": "Free",
+              "value": 250,
+              "unit": "GB/month",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "415-price"
+              ]
+            },
+            {
+              "metric": "artifact_downloads",
+              "planName": "Pro",
+              "value": 2500,
+              "unit": "GB/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "415-price"
+              ]
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Buildkite Pro is $30 per active user/month. Hosted agent compute is additional usage billing by vCPU-minute and operating system; the pricing page lists separate Linux, Mac and Windows rates. The 30-day all-access trial requires no credit card; the Free plan is ongoing, not merely a trial. Current official page rechecked 2026-12-26: Free up to 5 users/10 concurrent jobs/2K vCPU minutes/250K test executions; Pro $30/active user/month with 30-day no-card trial; Enterprise custom. Hosted agent compute is separate.",
+          "pricingNotes": "Free $0: up to 5 users, 10 concurrent jobs, 2,000 Linux vCPU minutes/month, 250K test executions, 1GB OTEL traces, 50GB artifact storage and 250GB downloads/month. Pro $30/active user/month: up to 50 users, 250 concurrent agents (10 included, then $3.50/agent/month), 4,000 Linux AMD64 vCPU minutes, 1M test executions, 10GB OTEL traces, 250GB artifact storage and 2.5TB downloads/month; additional test executions $15/M, OTEL $0.50/GB and artifact storage/download overages separately metered. Enterprise custom, 30-user minimum. 30-day all-access trial no card.",
           "trialDetails": {
             "durationDays": 30,
             "creditCardRequired": "no",
@@ -844,15 +1068,15 @@
             "id": "415-price",
             "url": "https://www.buildkite.com/pricing/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-26",
+            "checkedAt": "2026-12-27",
             "evidenceLevel": "primary",
             "supports": [
-              "Free $0: up to 5 users, 10 concurrent jobs, 2,000 Linux vCPU minutes/month, 250K test executions/month and 100GB OpenTelemetry traces/month.",
-              "Pro USD 30 per active user/month; includes 10 users, 100 concurrent jobs, 30K vCPU minutes, 1M test executions, 500GB traces and 30-day trace retention.",
-              "Enterprise custom with higher limits, dedicated support and compliance.",
-              "30-day Pro trial, no credit card required; after trial workspace returns to Free unless upgraded.",
-              "Hosted agent compute billed separately by vCPU-minute and operating system."
-            ]
+              "Free $0: up to 5 users, 10 concurrent jobs, 2,000 Linux vCPU minutes/month, 250K test executions, 1GB OTEL traces, 50GB artifact storage and 250GB downloads.",
+              "Pro $30/active user/month: up to 50 users, 250 concurrent agents (10 included), 4,000 Linux AMD64 vCPU minutes, 1M test executions, 10GB OTEL traces, 250GB artifact storage and 2.5TB downloads.",
+              "Overages: extra self-hosted agents $3.50/month, test executions $15/M, OTEL $0.50/GB; artifact storage/download overages separately charged.",
+              "Enterprise custom with 30-user minimum; 30-day full access trial no credit card required."
+            ],
+            "notes": "Official Buildkite pricing page checked 2026-12-27; corrected Free trace allowance and Pro agent concurrency/usage details."
           }
         ],
         "review": {
