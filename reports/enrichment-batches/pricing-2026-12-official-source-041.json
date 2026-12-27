@@ -473,9 +473,9 @@
         "reviewState": "in_progress",
         "identity": {
           "vendorName": "Sage",
-          "productName": "Sage 50 (US pricing scope)",
-          "productUrl": "https://www.sage.com/en-us/products/sage-50/",
-          "officialHomepageUrl": "https://www.sage.com/en-us/",
+          "productName": "Sage Accounting (UK)",
+          "productUrl": "https://www.sage.com/en-gb/sage-business-cloud/sage-accounting/",
+          "officialHomepageUrl": "https://www.sage.com/en-gb/",
           "lifecycleStatus": "active",
           "formerlyKnownAs": []
         },
@@ -513,83 +513,102 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "subscription",
-          "freePlan": "unknown",
+          "pricingModel": "freemium",
+          "freePlan": "yes",
           "freeTrial": "yes",
           "freeTrialEvidenceRefs": [
             "sage50-pricing"
           ],
-          "currency": "USD",
-          "region": "United States; Sage US pricing page for Sage 50.",
-          "startingPrice": 132.17,
-          "billingInterval": "annually",
-          "billingUnit": "Sage 50 US pricing is displayed as monthly amounts but requires a minimum one-year subscription commitment. Pro Accounting $132.17/month, Premium Accounting $182.50/month, Quantum Accounting $271.17/month. Scope is Sage 50 only, not the entire Sage portfolio.",
-          "pricingPageUrl": "https://www.sage.com/en-us/products/sage-50/pricing/",
-          "checkedAt": "2026-12-14",
+          "currency": "GBP",
+          "region": "United Kingdom; GBP pricing excluding 20% VAT.",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
+          "billingUnit": "Per month, excluding VAT; introductory 90% discount for 3 months is temporary and separate from standard price.",
+          "pricingPageUrl": "https://www.sage.com/en-gb/pricing/",
+          "checkedAt": "2026-12-26",
           "status": "current",
           "plans": [
             {
-              "name": "Pro Accounting (Sage 50)",
+              "name": "Sage Sole Trader Free",
               "status": "available",
-              "price": 132.17,
-              "currency": "USD",
-              "billingInterval": "annually",
-              "billingUnit": "Displayed monthly amount; minimum one-year commitment; 1 user.",
+              "price": 0,
+              "currency": "GBP",
+              "billingInterval": "monthly",
+              "billingUnit": "Free plan for non-VAT-registered sole traders; single user.",
+              "minimumQuantity": 1,
+              "region": "United Kingdom",
               "evidenceRefs": [
-                "sage50-pricing"
+                "sage-uk-pricing-current-2026-12-26"
               ]
             },
             {
-              "name": "Premium Accounting (Sage 50)",
+              "name": "Sage Sole Trader",
               "status": "available",
-              "price": 182.5,
-              "currency": "USD",
-              "billingInterval": "annually",
-              "billingUnit": "Displayed monthly amount; minimum one-year commitment; 1–5 users.",
+              "price": 7,
+              "currency": "GBP",
+              "billingInterval": "monthly",
+              "billingUnit": "GBP 7/month standard price; non-VAT-registered sole traders.",
+              "minimumQuantity": 1,
+              "region": "United Kingdom, excluding VAT",
               "evidenceRefs": [
-                "sage50-pricing"
+                "sage-uk-pricing-current-2026-12-26"
               ]
             },
             {
-              "name": "Quantum Accounting (Sage 50)",
+              "name": "Sage Accounting Start",
               "status": "available",
-              "price": 271.17,
-              "currency": "USD",
-              "billingInterval": "annually",
-              "billingUnit": "Displayed monthly amount; minimum one-year commitment; 1–40 users.",
+              "price": 20,
+              "currency": "GBP",
+              "billingInterval": "monthly",
+              "billingUnit": "GBP 20/month standard price; one user; 90% off introductory offer may apply for first 3 months.",
+              "minimumQuantity": 1,
+              "region": "United Kingdom, excluding 20% VAT",
               "evidenceRefs": [
-                "sage50-pricing"
+                "sage-uk-pricing-current-2026-12-26",
+                "sage-uk-trial-current-2026-12-26"
+              ]
+            },
+            {
+              "name": "Sage Accounting Standard",
+              "status": "available",
+              "price": 43,
+              "currency": "GBP",
+              "billingInterval": "monthly",
+              "billingUnit": "GBP 43/month standard price; three users.",
+              "minimumQuantity": 3,
+              "region": "United Kingdom, excluding 20% VAT",
+              "evidenceRefs": [
+                "sage-uk-pricing-current-2026-12-26",
+                "sage-uk-trial-current-2026-12-26"
+              ]
+            },
+            {
+              "name": "Sage Accounting Plus",
+              "status": "available",
+              "price": 59,
+              "currency": "GBP",
+              "billingInterval": "monthly",
+              "billingUnit": "GBP 59/month standard price; unlimited users.",
+              "minimumQuantity": null,
+              "region": "United Kingdom, excluding 20% VAT",
+              "evidenceRefs": [
+                "sage-uk-pricing-current-2026-12-26",
+                "sage-uk-trial-current-2026-12-26"
               ]
             }
           ],
           "trialDetails": {
-            "durationDays": null,
+            "durationDays": 30,
             "creditCardRequired": "unknown",
-            "trialType": "unknown",
-            "notes": "Official pricing page displays Start a free trial for all three Sage 50 tiers. Duration and trial-specific payment requirements are not stated. Page footnote states a valid credit card is required to activate and maintain the subscription service; this is not treated as proof of trial card requirements.",
+            "trialType": "full_featured",
+            "notes": "Official UK Sage Accounting pages offer 30 days free for Start, Standard and Plus. Sage states a payment method is taken up front; the source does not specify that it must be a credit card. Cancel before trial ends to avoid charges.",
             "evidenceRefs": [
-              "sage50-pricing"
+              "sage-uk-trial-current-2026-12-26"
             ]
           },
-          "pricingNotes": "Sage US page is scoped to Sage 50 and shows USD price points. Footnote states minimum one-year commitment and auto-renewal. Do not generalize these Sage 50 prices to Sage Intacct, Sage Accounting, or the whole Sage portfolio. A separate UK Sage pricing page was captured and lists UK-specific plans/prices; it may refer to Sage Sole Trader rather than the existing Sage 50 US profile. Do not merge UK prices into Sage 50 without product/region mapping. Sage UK page lists distinct UK products: Sage Sole Trader Free £0, Sole Trader £7/month, Sage Accounting Start £20/month, Standard £43/month and Plus £59/month; Sage Payroll from £5/employee/month. These are UK product-specific values and are not mapped to the existing Sage 50 profile or US fields."
+          "pricingNotes": "Profile scope corrected from stale Sage 50 US to Sage Accounting UK to match catalog/source registry. Official UK page: Sage Sole Trader Free £0; Sole Trader £7/month; Accounting Start £20/month; Standard £43/month; Plus £59/month, all excluding 20% VAT where applicable. Introductory 90% discount for first three months is promotional and not the standard rate. Sage Intacct and Sage 50 are separate products and are not included in this profile."
         },
         "evidence": [
-          {
-            "id": "sage50-pricing",
-            "url": "https://www.sage.com/en-us/products/sage-50/pricing/",
-            "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-14",
-            "supports": [
-              "Sage 50 Pro Accounting is $132.17/month and supports 1 user",
-              "Sage 50 Premium Accounting is $182.50/month and supports 1–5 users",
-              "Sage 50 Quantum Accounting is $271.17/month and supports 1–40 users",
-              "All three tiers display a free-trial CTA",
-              "Footnote states minimum one-year commitment and auto-renewing subscription"
-            ],
-            "evidenceLevel": "primary",
-            "reviewer": null,
-            "notes": "Official Sage US pricing page. Scope is Sage 50 only; price is displayed monthly while contract commitment is annual."
-          },
           {
             "id": "source-capture-254-2026-12-26",
             "url": "https://www.sage.com/en-gb/pricing/",
@@ -616,6 +635,35 @@
             ],
             "reviewer": null,
             "notes": "Regional UK evidence only; US Sage 50 pricing fields and checkedAt remain unchanged."
+          },
+          {
+            "id": "sage-uk-pricing-current-2026-12-26",
+            "url": "https://www.sage.com/en-gb/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Sage Sole Trader Free is £0/month for non-VAT registered sole traders.",
+              "Sage Sole Trader £7/month; Sage Accounting Start £20/month; Standard £43/month; Plus £59/month, excluding VAT.",
+              "Sage Accounting Start/Standard/Plus user scopes are 1, 3 and unlimited respectively.",
+              "Introductory 90% discount for first three months is a promotion, not the standard price."
+            ],
+            "reviewer": null,
+            "notes": "UK official Sage pricing page; this profile is limited to Sage Accounting UK, not Sage 50 US or Sage Intacct."
+          },
+          {
+            "id": "sage-uk-trial-current-2026-12-26",
+            "url": "https://www.sage.com/en-gb/sage-business-cloud/sage-accounting/",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Sage Accounting Start, Standard and Plus offer a 30-day free trial.",
+              "Payment method is taken up front; cancel during trial to avoid charges.",
+              "Standard is £43/month for three users; Plus £59/month for unlimited users."
+            ],
+            "reviewer": null,
+            "notes": "Official UK product/trial page; card-specific requirement not stated."
           }
         ],
         "review": {
