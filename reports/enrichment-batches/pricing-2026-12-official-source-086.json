@@ -741,16 +741,16 @@
           "currency": "USD",
           "region": "Official Confluent pricing page states USD prices; prices vary by cloud region and actual usage.",
           "startingPrice": 0,
-          "billingInterval": "monthly",
+          "billingInterval": "usage_based",
           "billingUnit": "Basic starts at $0/month; Standard starts at approximately $385/month; Enterprise starts at approximately $895/month. Additional components are usage-metered.",
           "plans": [
             {
               "name": "Basic",
               "status": "available",
-              "price": 0,
+              "price": 0.14,
               "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "Starting at $0/month; serverless managed Kafka cluster with usage charges depending on resource consumption.",
+              "billingInterval": "usage_based",
+              "billingUnit": "eCKU $0.14/hour; ingress/egress $0.05/GB; storage $0.08/GB-month pre-replication; estimated monthly starting cost $0 at 70% utilization.",
               "evidenceRefs": [
                 "480-pricing"
               ]
@@ -758,10 +758,10 @@
             {
               "name": "Standard",
               "status": "available",
-              "price": 385,
+              "price": 0.75,
               "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "Starting estimate of approximately $385/month; final charges depend on cluster size, throughput, storage, region and add-on services.",
+              "billingInterval": "usage_based",
+              "billingUnit": "eCKU $0.75/hour; ingress/egress $0.035–0.050/GB; storage $0.08/GB-month pre-replication; estimated monthly starting cost $385 at 70% utilization.",
               "priceNotes": "Official page uses an approximate starting amount; do not present as a fixed subscription or guaranteed bill.",
               "evidenceRefs": [
                 "480-pricing"
@@ -770,34 +770,64 @@
             {
               "name": "Enterprise",
               "status": "available",
-              "price": 895,
+              "price": null,
               "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "Starting estimate of approximately $895/month; actual cost varies with workload, region, throughput and enterprise requirements.",
+              "billingInterval": "usage_based",
+              "billingUnit": "eCKU $1.75–$2.25/hour; ingress/egress $0.020–0.050/GB; storage $0.08/GB-month pre-replication; estimated monthly starting cost $895 at 70% utilization.",
               "priceNotes": "Official page uses an approximate starting amount; do not present as a fixed subscription or guaranteed bill.",
               "evidenceRefs": [
                 "480-pricing"
               ]
+            },
+            {
+              "name": "Freight",
+              "status": "available",
+              "price": 2.25,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "$2.25/eCKU-hour (minimum 2 eCKUs); ingress/egress $0.014–$0.030/GB; storage $0.03/GB-month; estimated $2,300/month at 70% utilization.",
+              "evidenceRefs": [
+                "480-confluent-pricing-current-2026-12-27"
+              ]
             }
           ],
           "pricingPageUrl": "https://www.confluent.io/pricing/",
-          "checkedAt": "2026-12-15",
-          "status": "current"
+          "checkedAt": "2026-12-27",
+          "status": "current",
+          "pricingNotes": "Confluent Cloud consumption-based, hourly metering with monthly-in-arrears invoices; pay-as-you-go or annual commitments for volume discounts. Basic eCKU first free then $0.14/eCKU-hour, ingress/egress $0.05/GB, storage $0.08/GB-month; estimated $0/month at 70% utilization. Standard $0.75/eCKU-hour, ingress/egress $0.035–$0.050/GB, storage $0.08/GB-month; estimated $385/month. Enterprise $1.75–$2.25/eCKU-hour, ingress/egress $0.020–$0.050/GB, storage $0.08/GB-month; estimated $895/month. Freight $2.25/eCKU-hour (2 eCKU minimum), ingress/egress $0.014–$0.030/GB, storage $0.03/GB-month; estimated $2,300/month. Estimates assume 70% utilization; actual spend depends on data transfer, storage, compute, connectors, ksqlDB, Flink, security add-ons and region. Prices shown pre-replication."
         },
         "evidence": [
           {
-            "id": "480-pricing",
+            "id": "480-confluent-pricing-current-2026-12-27",
             "url": "https://www.confluent.io/pricing/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
+            "checkedAt": "2026-12-27",
             "supports": [
-              "Confluent Cloud Basic starts at $0/month, Standard at approximately $385/month and Enterprise at approximately $895/month.",
-              "Confluent Cloud prices vary by cloud region and are stated in US dollars unless specified otherwise.",
-              "Connect is billed by throughput and task-hour, Flink by CFU/minute, Tableflow by topic-hour and data processed, and Stream Governance by environment-hour."
+              "Basic: first eCKU free, then $0.14/eCKU-hour; ingress/egress $0.05/GB; storage $0.08/GB-month; estimated starting $0/month.",
+              "Standard: $0.75/eCKU-hour; ingress/egress $0.035–$0.050/GB; storage $0.08/GB-month; estimated starting $385/month.",
+              "Enterprise: $1.75–$2.25/eCKU-hour; ingress/egress $0.020–$0.050/GB; storage $0.08/GB-month; estimated starting $895/month.",
+              "Freight: $2.25/eCKU-hour with 2-eCKU minimum; ingress/egress $0.014–$0.030/GB; storage $0.03/GB-month; estimated starting $2,300/month.",
+              "Hourly metering, monthly invoicing; pay-as-you-go or annual commitment; estimated costs assume 70% utilization; prices pre-replication."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official Confluent pricing page; starting amounts are estimates and total costs depend on cluster configuration and metered services."
+            "notes": "Official Confluent pricing page and billing documentation checked 2026-12-27; current eCKU and data-transfer rates captured."
+          },
+          {
+            "id": "480-confluent-pricing-current-2026-12-27",
+            "url": "https://www.confluent.io/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-27",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Basic: first eCKU free, then $0.14/eCKU-hour; ingress/egress $0.05/GB; storage $0.08/GB-month; estimated starting $0/month.",
+              "Standard: $0.75/eCKU-hour; ingress/egress $0.035–$0.050/GB; storage $0.08/GB-month; estimated starting $385/month.",
+              "Enterprise: $1.75–$2.25/eCKU-hour; ingress/egress $0.020–$0.050/GB; storage $0.08/GB-month; estimated starting $895/month.",
+              "Freight: $2.25/eCKU-hour with 2-eCKU minimum; ingress/egress $0.014–$0.030/GB; storage $0.03/GB-month; estimated starting $2,300/month.",
+              "Hourly metering, monthly invoicing; pay-as-you-go or annual commitment; estimated costs assume 70% utilization; prices pre-replication."
+            ],
+            "reviewer": null,
+            "notes": "Official Confluent Cloud pricing page checked 2026-12-27."
           }
         ],
         "review": {
