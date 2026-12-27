@@ -698,9 +698,9 @@
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "GroqCloud has a free rate-limited tier and Developer pay-as-you-go; no fixed monthly subscription. Public pricing is now in the official supported-model and rate-limit documentation because groq.com/pricing redirects to the homepage. Example current rates per 1M tokens: GPT OSS 120B $0.33 input/$0.71 output; GPT OSS 20B $0.17/$0.36; Qwen 3.8 27B preview $0.80/$4.00. Free sample limits for GPT OSS 120B: 30 requests/min, 1,000/day, 8,000 tokens/min, 200,000/day. Developer sample limits: 1,000 requests/min and 250,000 tokens/min; exact limits vary by model and organization. Batch/Flex discounts and audio/tool endpoints have separate rates.",
+          "pricingNotes": "GroqCloud has a free rate-limited tier and Developer pay-as-you-go; no fixed monthly subscription. Current official model catalog prices per 1M tokens: GPT OSS 120B $0.33 input/$0.71 output (cached input $0.17); GPT OSS 20B $0.17/$0.36; Qwen 3.8 27B preview $0.80/$4.00. Free limits are model-specific; GPT OSS 120B example 30 RPM, 1,000 RPD, 8K TPM and 200K TPD. Developer limits vary by model and organization. Enterprise commitments negotiated.",
           "pricingPageUrl": "https://console.groq.com/docs/models",
-          "checkedAt": "2026-12-26"
+          "checkedAt": "2026-12-27"
         },
         "evidence": [
           {
@@ -728,18 +728,20 @@
             "notes": "Official pricing page or official developer documentation checked 2026-12-14."
           },
           {
-            "id": "groq-model-pricing-current-2026-12-26",
+            "id": "groq-model-pricing-current-2026-12-27",
             "url": "https://console.groq.com/docs/models",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-26",
+            "checkedAt": "2026-12-27",
             "evidenceLevel": "primary",
             "supports": [
-              "GroqCloud API pricing is model-specific and usage-based per million input/output tokens; rate varies by model and model family.",
-              "Model availability, context length, throughput limits and price are listed in the official model catalog; free developer tier has rate limits.",
-              "No single universal subscription price; enterprise rate/throughput commitments are negotiated separately."
+              "GroqCloud model prices are usage-based per 1M input/output tokens and vary by model.",
+              "GPT OSS 120B: USD 0.33/1M input, USD 0.17/1M cached input, USD 0.71/1M output.",
+              "Qwen 3.8 27B preview: USD 0.80/1M input and USD 4.00/1M output.",
+              "Free GPT OSS 120B sample limits: 30 RPM, 1,000 RPD, 8K TPM and 200K TPD; rate limits vary by model and organization.",
+              "No universal subscription fee; enterprise throughput/commitments are negotiated."
             ],
             "reviewer": null,
-            "notes": null
+            "notes": "Official Groq model catalog and model-specific rate-limit docs checked 2026-12-27."
           }
         ],
         "review": {
@@ -820,7 +822,7 @@
               "currency": "USD",
               "billingInterval": "usage_based",
               "billingUnit": "Pay per 1M input/output tokens by model; cached input and batch API have separate discounted rates.",
-              "priceFormula": "Model-specific prices per 1M tokens; e.g. GLM-5.3 $1.26 input/$3.96 output; DeepSeek V4.1 Flash $0.30/$1.20; Kimi K3.1 Pro $2/$10.",
+              "priceFormula": "Current model-specific rates per 1M tokens; examples: GLM-5.3 $1.26 input/$0.234 cached/$3.96 output; Kimi K3.1 Pro $2/$0.20 cached/$10; DeepSeek V4.1 Flash 1214 $0.24/$0.0048 cached/$0.96; DeepSeek V4.1 Flash 1017 $0.30/$0.006/$1.20.",
               "priceOptions": [],
               "evidenceRefs": [
                 "together-pricing"
@@ -954,9 +956,9 @@
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Together AI is primarily usage-based. Serverless inference is priced per model/token; examples per 1M tokens include GLM-5.3 $1.26 input/$3.96 output, DeepSeek V4.1 Flash $0.30/$1.20, Kimi K3.1 Pro $2/$10. Provisioned Throughput is $0.05 per PTU/minute (selected model example). Dedicated inference GPU rates: H100 $5.49/hr, H200 $5.99, B200 $9.29, B300 $11.49. GPU clusters: H100 preemptible $2/hr, on-demand $3.99/hr, reserved 3–30 days $3.69/hr, 31–90 days $3.45/hr; availability is live and can be sold out. A promotion on 31–90 day H100 reservations applies only for a limited date window and is not used as list pricing.",
+          "pricingNotes": "Together AI is usage-based. Serverless inference billed per 1M tokens with separate input/cached/output rates; current examples: GLM-5.3 $1.26/$0.234/$3.96; Kimi K3.1 Pro $2/$0.20/$10; DeepSeek V4.1 Flash 1214 $0.24/$0.0048/$0.96; DeepSeek V4.1 Flash 1017 $0.30/$0.006/$1.20. Dedicated inference GPU rates: H100 $5.49/hr, H200 $5.99, B200 $9.29, B300 $11.49. GPU clusters are capacity-sensitive; H100 preemptible $2/hr, on-demand $3.99, reserved 3–30 days $3.69 and 31–90 days $3.45. Provisioned Throughput PTUs billed per minute; no universal fixed subscription.",
           "pricingPageUrl": "https://www.together.ai/pricing",
-          "checkedAt": "2026-12-26"
+          "checkedAt": "2026-12-27"
         },
         "evidence": [
           {
@@ -972,18 +974,20 @@
             "notes": "Official pricing page or official developer documentation checked 2026-12-14."
           },
           {
-            "id": "together-ai-pricing-current-2026-12-26",
+            "id": "together-ai-pricing-current-2026-12-27",
             "url": "https://www.together.ai/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-26",
+            "checkedAt": "2026-12-27",
             "evidenceLevel": "primary",
             "supports": [
-              "Serverless inference is billed per 1M input, cached-input and output tokens, with per-model prices; batch API pricing is separate.",
-              "Dedicated endpoints, training and reserved throughput are separate usage/contract products; price depends on model and GPU capacity.",
-              "Example current rates vary by model: DeepSeek V4.1 Flash input USD 0.24/1M, cached input USD 0.0048/1M, output USD 0.96/1M; Kimi K3.1 Pro input USD 2/1M, output USD 10/1M."
+              "Serverless inference per 1M tokens; current examples: GLM-5.3 input $1.26, cached $0.234, output $3.96; Kimi K3.1 Pro $2/$0.20/$10.",
+              "DeepSeek V4.1 Flash 1214 input $0.24, cached $0.0048, output $0.96; DeepSeek V4.1 Flash 1017 $0.30/$0.006/$1.20.",
+              "Dedicated inference GPU rates per GPU-hour: H100 $5.49, H200 $5.99, B200 $9.29, B300 $11.49.",
+              "GPU cluster rates are live capacity-dependent: H100 preemptible $2/hr, on-demand $3.99/hr, reserved $3.69/$3.45 by term; H200/B200/B300 rates differ and may be sold out.",
+              "Provisioned throughput, dedicated endpoints and enterprise reserved capacity are separate usage/contract products."
             ],
             "reviewer": null,
-            "notes": null
+            "notes": "Official Together AI pricing page checked 2026-12-27; live capacity availability is not guaranteed."
           }
         ],
         "review": {
@@ -1159,9 +1163,9 @@
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Fireworks AI has no fixed subscription tier in the captured pricing page. Serverless is pay-per-token, starting at $0.05 per 1M input tokens for the lowest-priced highlighted model; model rates vary widely. Cached input is billed at half price or less; Spot can be 50% below standard; Flex and Priority have separate rates. Reserved Throughput reserves dollars per minute and provides a 99.9% uptime SLA at serverless model rates. Private cloud/on-prem deployment and enterprise support are custom. Serverless Training API has separate per-token training rates.",
+          "pricingNotes": "Fireworks Platform serverless inference is pay-per-token with no commitment, from $0.05/1M input tokens; cached input is 50% off or less. Reserved Throughput reserves dollars/minute at serverless rates with throughput SLA and 99.9% uptime terms. Dedicated GPU rate card (USD/hour): H100 80GB $8; H200 141GB $8; B200 180GB $13; B300 288GB $15; GB300 288GB $20. Region-restricted deployments are 1.5x; idle deployments scale to zero after one hour by default. Training API and Nexus Pro ($8/month) / Team ($10/seat/month) are separate products; do not mix Nexus subscriptions into inference API pricing. Sovereign private cloud is contract-priced.",
           "pricingPageUrl": "https://fireworks.ai/pricing",
-          "checkedAt": "2026-12-26"
+          "checkedAt": "2026-12-27"
         },
         "evidence": [
           {
@@ -1177,18 +1181,20 @@
             "notes": "Official pricing page or official developer documentation checked 2026-12-14."
           },
           {
-            "id": "fireworks-pricing-current-2026-12-26",
+            "id": "fireworks-pricing-current-2026-12-27",
             "url": "https://fireworks.ai/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-26",
+            "checkedAt": "2026-12-27",
             "evidenceLevel": "primary",
             "supports": [
-              "Serverless inference is pay-per-token with no commitment, from USD 0.05 per 1M input tokens; input, cached input and output are billed separately.",
-              "Reserved Throughput is billed by the minute at serverless rates; Dedicated deployments and training are GPU-time billed.",
-              "Nexus Pro USD 8/month and Team USD 10/seat/month are separate coding/cowork products, not Fireworks inference API subscriptions."
+              "Serverless inference pay-per-token from USD 0.05/1M input tokens; cached input billed at half price or less; no commitment.",
+              "Reserved Throughput is reserved dollars per minute at serverless rates, with SLA and 99.9% uptime terms.",
+              "Dedicated GPU rates per hour: H100 80GB $8, H200 141GB $8, B200 180GB $13, B300 288GB $15, GB300 288GB $20.",
+              "Region-restricted deployments cost 1.5x; idle deployments scale to zero after one hour by default.",
+              "Serverless Training API is separately token-metered; Nexus Pro $8/month and Team $10/seat/month are separate coding products, not inference subscriptions."
             ],
             "reviewer": null,
-            "notes": null
+            "notes": "Official Fireworks pricing page checked 2026-12-27; separated Platform inference from Nexus subscription products."
           }
         ],
         "review": {
