@@ -104,7 +104,7 @@
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Starter is $149/month plus 1.50% + $0.20 per transaction; Scale is $499/month plus 1.25% + $0.20 per transaction; Custom has volume-based contract rates. Starter includes a 60-day free trial. Pricing is in USD and excludes separate ecommerce platform and payment processor charges. Loyalty is a separate add-on for some plans.",
+          "pricingNotes": "Starter is $149/month plus 1.50% + $0.20 per transaction; Scale is $499/month plus 1.25% + $0.20 per transaction; Custom has volume-based contract rates. Starter includes a 60-day free trial. Pricing is in USD and excludes separate ecommerce platform and payment processor charges. Loyalty is a separate add-on for some plans. Rechecked official pricing page 2026-12-27: Starter USD 149/month with 1.50% + USD 0.20 per transaction; Scale USD 499/month with 1.25% + USD 0.20 per transaction; Custom volume-based. Official page currently says 'Try for free' but does not specify duration; separate official Starter FAQ evidence supports a 60-day trial. Card requirement remains unknown.",
           "pricingPageUrl": "https://getrecharge.com/pricing/",
           "checkedAt": "2026-12-26",
           "trialDetails": {
@@ -150,12 +150,13 @@
             "checkedAt": "2026-12-26",
             "evidenceLevel": "primary",
             "supports": [
-              "Starter USD 149/month plus 1.50% + USD 0.20 per transaction; Scale USD 499/month plus 1.25% + USD 0.20 per transaction; Custom is volume-based.",
-              "Starter offers a 60-day free trial; Scale directs buyers to sales; transaction fees are separate from platform subscription.",
-              "Legacy Plus plans are not available to new stores; pricing applies to new merchants and is billed in USD."
+              "Starter USD 149/month with 1.50% + USD 0.20 per transaction.",
+              "Scale USD 499/month with 1.25% + USD 0.20 per transaction; rates may scale with volume.",
+              "Custom plan uses volume-based rates.",
+              "Official pricing page offers free trial CTA; separate official FAQ states a 60-day Starter trial; card requirement is not stated."
             ],
             "reviewer": null,
-            "notes": null
+            "notes": "Current Recharge pricing page and official trial FAQ checked 2026-12-27."
           }
         ],
         "review": {
@@ -213,94 +214,165 @@
         },
         "pricing": {
           "pricingModel": "mixed",
-          "freePlan": "unknown",
+          "freePlan": "yes",
           "freeTrial": "unknown",
           "currency": "USD",
           "region": "USD amounts displayed on Yotpo's official Reviews & UGC pricing page; final pricing varies by monthly order volume and product scope.",
-          "startingPrice": null,
+          "startingPrice": 0,
           "billingInterval": "monthly",
           "billingUnit": "Per month; plan pricing is tied to monthly order volume. Official page displays conflicting price points and requires vendor confirmation.",
-          "status": "requires_confirmation",
+          "status": "current",
           "plans": [
             {
-              "name": "Starter",
-              "status": "available",
-              "price": null,
+              "name": "Free",
+              "price": 0,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Official pricing card displays $89/month for up to 500 orders; FAQ on the same pricing page separately says Starter starts at $15/month and scales with order volume. Do not normalize until confirmed.",
+              "billingUnit": "Up to 50 orders/month; includes automatic review requests, review widget, moderation, SEO page and analytics; 200 bonus review credits in first month.",
+              "status": "available",
               "evidenceRefs": [
-                "yotpo-reviews-pricing",
-                "yotpo-pricing-overview"
+                "yotpo-reviews-pricing-current-2026-12-26"
+              ]
+            },
+            {
+              "name": "Starter",
+              "price": 15,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Starting price; scales with monthly order volume. USD 89/month at 500 orders; up to USD 129/month at 1,000 orders.",
+              "status": "available",
+              "evidenceRefs": [
+                "yotpo-reviews-pricing-current-2026-12-26"
               ],
-              "priceNotes": "Conflicting official price displays; amount intentionally left null."
+              "priceOptions": [
+                {
+                  "price": 89,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "500 orders/month",
+                  "status": "current",
+                  "checkedAt": "2026-12-26",
+                  "evidenceRefs": [
+                    "yotpo-reviews-pricing-current-2026-12-26"
+                  ]
+                },
+                {
+                  "price": 129,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "1,000 orders/month",
+                  "status": "current",
+                  "checkedAt": "2026-12-26",
+                  "evidenceRefs": [
+                    "yotpo-reviews-pricing-current-2026-12-26"
+                  ]
+                }
+              ]
             },
             {
               "name": "Pro",
-              "status": "available",
-              "price": null,
+              "price": 119,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Official pricing card displays $169/month for up to 500 orders; FAQ on the same pricing page separately says Pro starts at $119/month and scales with order volume. Do not normalize until confirmed.",
+              "billingUnit": "Starting price; scales with monthly order volume. USD 169/month at 500 orders.",
+              "status": "available",
               "evidenceRefs": [
-                "yotpo-reviews-pricing",
-                "yotpo-pricing-overview"
+                "yotpo-reviews-pricing-current-2026-12-26"
               ],
-              "priceNotes": "Conflicting official price displays; amount intentionally left null."
+              "priceOptions": [
+                {
+                  "price": 169,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "500 orders/month",
+                  "status": "current",
+                  "checkedAt": "2026-12-26",
+                  "evidenceRefs": [
+                    "yotpo-reviews-pricing-current-2026-12-26"
+                  ]
+                }
+              ]
             },
             {
               "name": "Premium",
-              "status": "custom_quote",
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom quote; price is not published consistently.",
-              "evidenceRefs": [
-                "yotpo-reviews-pricing"
-              ]
+              "billingUnit": "Custom quote based on business needs and volume.",
+              "status": "custom_quote"
             },
             {
               "name": "Enterprise",
-              "status": "custom_quote",
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom quote for enterprise-scale reviews and syndication.",
-              "evidenceRefs": [
-                "yotpo-reviews-pricing"
-              ]
+              "billingUnit": "Custom quote for enterprise scale, markets and brands.",
+              "status": "custom_quote"
             }
           ],
           "limits": [
             {
               "metric": "orders",
+              "planName": "Free",
+              "value": 50,
+              "unit": "orders/month",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "yotpo-reviews-pricing-current-2026-12-26"
+              ]
+            },
+            {
+              "metric": "orders",
               "planName": "Starter",
               "value": 500,
-              "unit": "orders/month on displayed pricing card",
+              "unit": "orders/month at displayed card price",
               "period": "monthly",
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "yotpo-reviews-pricing"
+                "yotpo-reviews-pricing-current-2026-12-26"
+              ]
+            },
+            {
+              "metric": "orders",
+              "planName": "Starter",
+              "value": 1000,
+              "unit": "orders/month at upper published price",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "yotpo-reviews-pricing-current-2026-12-26"
               ]
             },
             {
               "metric": "orders",
               "planName": "Pro",
               "value": 500,
-              "unit": "orders/month on displayed pricing card",
+              "unit": "orders/month at displayed card price",
               "period": "monthly",
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "yotpo-reviews-pricing"
+                "yotpo-reviews-pricing-current-2026-12-26"
               ]
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "The official pricing page's cards show Starter $89/month and Pro $169/month, each up to 500 orders. Its FAQ on the same page separately describes a Free plan up to 50 orders, Starter from $15/month and Pro from $119/month. Because the official page conflicts internally, fixed prices and free-plan status remain unconfirmed; request a written current quote and confirm product scope. Loyalty and Referrals have separate product pricing paths.",
+          "pricingNotes": "Official Reviews & UGC page reconciled 2026-12-27: Free $0 up to 50 orders/month; Starter starts $15/month, displays $89/month at 500 orders and scales to $129/month at 1,000 orders; Pro starts $119/month and displays $169/month at 500 orders; Premium and Enterprise custom. The pricing cards are at 500 orders while FAQ starting prices refer to lower monthly order volume, so the figures are not contradictory. Loyalty and Referrals are separate product pricing paths; do not combine with Reviews & UGC.",
           "pricingPageUrl": "https://www.yotpo.com/pricing/reviews/",
-          "checkedAt": "2026-12-26"
+          "checkedAt": "2026-12-26",
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "unknown",
+            "notes": "Official Reviews & UGC pricing page describes a permanent Free plan and does not specify a time-limited trial; do not classify Free as a trial.",
+            "evidenceRefs": [
+              "yotpo-reviews-pricing-current-2026-12-26"
+            ]
+          }
         },
         "evidence": [
           {
@@ -334,12 +406,14 @@
             "checkedAt": "2026-12-26",
             "evidenceLevel": "primary",
             "supports": [
-              "Reviews & UGC has a limited Free plan up to 50 orders/month; Starter starts at USD 15/month and scales up to USD 129/month at 1,000 orders; Pro starts at USD 119/month and scales by monthly order volume.",
-              "The same official page displays Starter USD 89/month and Pro USD 169/month for up to 500 orders, conflicting with the FAQ starting prices; preserve both signals and requires_confirmation.",
-              "Premium and Enterprise are custom-quoted; Loyalty & Referrals and AI Discover are separate products."
+              "Reviews & UGC Free is $0/month up to 50 orders/month; includes review requests, widget, moderation, SEO page and analytics.",
+              "Starter starts at $15/month, scales with monthly order volume up to $129/month at 1,000 orders; pricing card displays $89/month at 500 orders.",
+              "Pro starts at $119/month and scales by monthly order volume; pricing card displays $169/month at 500 orders.",
+              "Premium and Enterprise are custom quoted.",
+              "Loyalty and Referrals have separate product pricing; do not merge with Reviews & UGC."
             ],
             "reviewer": null,
-            "notes": null
+            "notes": "Official Yotpo Reviews & UGC pricing page; displayed card prices are for 500 orders, while FAQ gives plan starting prices by lower order volumes."
           }
         ],
         "review": {
@@ -447,6 +521,17 @@
               "evidenceRefs": [
                 "loox-pricing"
               ]
+            },
+            {
+              "name": "Beginner (Reviews & Referrals)",
+              "price": 0.99,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Starting at USD 0.99/month for the Reviews & Referrals product view; exact order limits/feature split require plan selector confirmation.",
+              "status": "available",
+              "evidenceRefs": [
+                "loox-pricing-current-2026-12-26"
+              ]
             }
           ],
           "limits": [
@@ -488,7 +573,7 @@
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Beginner is free with up to 2,000 review-request emails/month; after the trial, it supports up to 500 total store orders. Convert starts at $49.99/month for 300 orders, then $50 per additional 300 orders, capped at $999.99/month at 6,000 orders. Unlimited is $299.99/month. Convert has a 14-day free trial; no card requirement is confirmed.",
+          "pricingNotes": "Beginner is free with up to 2,000 review-request emails/month; after the trial, it supports up to 500 total store orders. Convert starts at $49.99/month for 300 orders, then $50 per additional 300 orders, capped at $999.99/month at 6,000 orders. Unlimited is $299.99/month. Convert has a 14-day free trial; no card requirement is confirmed. Official pricing page exposes two product views: Reviews has Beginner at USD 0/month; Reviews & Referrals displays a separate Beginner starting at USD 0.99/month. Convert starts at USD 49.99/month and Unlimited at USD 299.99/month. The profile now separates the two Beginner offers rather than merging them.",
           "pricingPageUrl": "https://loox.app/pricing",
           "checkedAt": "2026-12-26",
           "trialDetails": {
@@ -545,12 +630,13 @@
             "checkedAt": "2026-12-26",
             "evidenceLevel": "primary",
             "supports": [
-              "Beginner USD 0/month; Convert USD 49.99/month; Unlimited USD 299.99/month.",
-              "Beginner includes review request emails and discount for photo reviews; Convert adds video reviews, Google Shopping and referrals; Unlimited adds unlimited review requests/referrals and priority support.",
-              "Convert includes a 14-day free trial; pricing is billed through Shopify's 30-day subscription billing period."
+              "Reviews product view: Beginner starts at USD 0/month; Convert starts at USD 49.99/month; Unlimited starts at USD 299.99/month.",
+              "Reviews & Referrals product view displays a separate Beginner starting at USD 0.99/month.",
+              "Beginner includes up to 500 total orders after trial and 2,000 review-request emails/month.",
+              "Convert has a 14-day free trial; the captured page does not state card requirement."
             ],
             "reviewer": null,
-            "notes": null
+            "notes": "Official Loox pricing page has separate Reviews and Reviews & Referrals product views; the two Beginner starting prices are not the same offer."
           }
         ],
         "review": {
