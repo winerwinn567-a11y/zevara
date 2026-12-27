@@ -111,7 +111,7 @@
               ]
             }
           ],
-          "pricingNotes": "Wise is not a conventional monthly SaaS subscription. Registration is free, but account details cost $31 USD once; transfer and conversion fees vary by currency. Domestic receiving in listed currencies and holding money are shown as free on the US page."
+          "pricingNotes": "Wise is not a conventional monthly SaaS subscription. Registration is free, but account details cost $31 USD once; transfer and conversion fees vary by currency. Domestic receiving in listed currencies and holding money are shown as free on the US page. Rechecked 2026-12-27: US Wise Business account registration is free; one-time setup fee is USD 31 to unlock account details for receiving in 22 currencies. Sending/conversion fees vary by currency and start from 0.23%; domestic receiving in listed currencies and card spending from same-currency balance are free. US-specific amounts must not be generalized to other registered-address markets."
         },
         "evidence": [
           {
@@ -144,6 +144,22 @@
             ],
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "wise-business-fees-current-2026-12-26",
+            "url": "https://wise.com/us/pricing/business",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "US Wise Business account registration is free.",
+              "One-time USD 31 setup fee unlocks account details for receiving in 22 currencies.",
+              "Sending and conversion fees vary by currency and start from 0.23%.",
+              "Domestic receiving in listed currencies and card spending from same-currency balance are free.",
+              "USD 6.11 fixed fee for receiving USD wire/SWIFT payments; local domestic receiving fees vary by corridor."
+            ],
+            "reviewer": null,
+            "notes": "US-specific Wise Business pricing page checked 2026-12-27; setup fee is not a monthly subscription."
           }
         ],
         "review": {
@@ -254,7 +270,7 @@
               ]
             }
           ],
-          "pricingNotes": "Payoneer pricing is transaction-based rather than a fixed SaaS subscription. The vendor labels displayed rates as estimates for common account types and says exact fees are shown in the account. Annual account fee is conditional on low receipt volume. Current official fee page rechecked 2026-12-26: no monthly subscription; USD 29.95 annual account fee may apply below USD 6,000 received in 12 months; receiving/withdrawal/FX fees vary by country and corridor. Do not publish one universal fee across markets."
+          "pricingNotes": "Payoneer pricing is transaction-based rather than a fixed SaaS subscription. The vendor labels displayed rates as estimates for common account types and says exact fees are shown in the account. Annual account fee is conditional on low receipt volume. Current official fee page rechecked 2026-12-26: no monthly subscription; USD 29.95 annual account fee may apply below USD 6,000 received in 12 months; receiving/withdrawal/FX fees vary by country and corridor. Do not publish one universal fee across markets. Official fee page rechecked 2026-12-27 (last updated 2026-01-01): receiving via local currency account is free; non-local currency receiving 1% (minimum USD 1 equivalent); card payment receipts up to 3.99% + USD 0.49; US ACH receipts 1%; annual account fee USD 29.95 only when receipts are below USD 6,000-equivalent in any rolling 12 months. Exact charges vary by sender/recipient location, payment method and currency and are shown before transaction. Do not treat the annual fee as a universal subscription."
         },
         "evidence": [
           {
@@ -288,6 +304,21 @@
             ],
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "payoneer-fees-current-2026-12-26",
+            "url": "https://www.payoneer.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "No monthly subscription fee in typical cases; annual account fee USD 29.95 may apply below USD 6,000 receipts in any 12 consecutive months.",
+              "Local-currency receiving account payments are free; non-local currency receiving is 1% with USD 1 minimum equivalent.",
+              "Card payments to receive funds may cost up to 3.99% + USD 0.49; US ACH receipts 1%.",
+              "Fees vary by country, currency and payment corridor; exact fee is shown before payment confirmation."
+            ],
+            "reviewer": null,
+            "notes": "Official Payoneer fees page last updated 2026-01-01; displayed rates are estimates for common account types and majority regions."
           }
         ],
         "review": {
@@ -387,26 +418,27 @@
               "price": 35,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Monthly subscription; official support article identifies $35/month. The pricing page shows $29.90/month when annual pricing is selected.",
+              "billingUnit": "USD 35/month billed monthly, or USD 29.90/month equivalent billed annually.",
               "priceOptions": [
                 {
                   "price": 35,
                   "currency": "USD",
                   "billingInterval": "monthly",
                   "status": "current",
-                  "checkedAt": "2026-12-14",
+                  "checkedAt": "2026-12-26",
                   "evidenceRefs": [
-                    "mercury-support-pricing"
+                    "mercury-support-pricing-current-2026-12-26"
                   ]
                 },
                 {
                   "price": 29.9,
                   "currency": "USD",
                   "billingInterval": "annually",
-                  "status": "requires_confirmation",
-                  "checkedAt": "2026-12-14",
+                  "billingUnit": "per month equivalent, billed annually",
+                  "status": "current",
+                  "checkedAt": "2026-12-26",
                   "evidenceRefs": [
-                    "mercury-pricing"
+                    "mercury-pricing-current-2026-12-26"
                   ]
                 }
               ],
@@ -418,12 +450,35 @@
             {
               "name": "Mercury Pro",
               "status": "available",
-              "price": 299,
+              "price": 350,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Pricing page displays $299/month; annual/monthly toggle and exact billing basis need confirmation before normalizing.",
+              "billingUnit": "USD 350/month billed monthly, or USD 299/month equivalent billed annually; confirm exact subscription terms in account.",
               "evidenceRefs": [
                 "mercury-pricing"
+              ],
+              "priceOptions": [
+                {
+                  "price": 350,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "status": "current",
+                  "checkedAt": "2026-12-26",
+                  "evidenceRefs": [
+                    "mercury-pricing-current-2026-12-26"
+                  ]
+                },
+                {
+                  "price": 299,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "per month equivalent, billed annually",
+                  "status": "current",
+                  "checkedAt": "2026-12-26",
+                  "evidenceRefs": [
+                    "mercury-pricing-current-2026-12-26"
+                  ]
+                }
               ]
             }
           ],
@@ -437,7 +492,7 @@
               "mercury-support-pricing-current-2026-12-26"
             ]
           },
-          "pricingNotes": "Core banking essentials are free. Mercury Plus monthly price is explicitly stated as $35/month in support documentation; the live pricing page displays $29.90/month when annual pricing is selected. Pro's $299/month display is retained with billing basis requiring confirmation. Banking is provided through partner banks; Mercury is a fintech, not a bank. Current official page rechecked 2026-12-26: Free $0; Plus $35 monthly/$29.90 annual; Pro $350 monthly/$299 annual; Enterprise custom. 30-day trial, card requirement unknown. US business banking only; country eligibility and partner-bank terms apply."
+          "pricingNotes": "Core banking essentials are free. Mercury Plus monthly price is explicitly stated as $35/month in support documentation; the live pricing page displays $29.90/month when annual pricing is selected. Pro's $299/month display is retained with billing basis requiring confirmation. Banking is provided through partner banks; Mercury is a fintech, not a bank. Current official page rechecked 2026-12-26: Free $0; Plus $35 monthly/$29.90 annual; Pro $350 monthly/$299 annual; Enterprise custom. 30-day trial, card requirement unknown. US business banking only; country eligibility and partner-bank terms apply. Current official sources confirm Free $0 banking essentials; Plus USD 35/month or USD 29.90/month annual equivalent; Pro USD 350/month or USD 299/month annual equivalent; Enterprise custom. Plus has a 30-day free trial for organizations that have never paid for Plus or Pro. Mercury is US business banking and eligibility/partner-bank terms apply; retain profile-level requires_confirmation for regional/account-specific fees."
         },
         "evidence": [
           {
@@ -498,6 +553,20 @@
             ],
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "mercury-support-pricing-current-2026-12-26",
+            "url": "https://support.mercury.com/hc/en-us/articles/28769703794580-Mercury-pricing-plans",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Core banking essentials have no monthly subscription, minimum balance, or fees for domestic wires, ACH or checks.",
+              "Mercury Plus costs USD 35/month on monthly billing.",
+              "Eligible organizations that have never paid for Plus or Pro may start a 30-day Mercury Plus trial."
+            ],
+            "reviewer": null,
+            "notes": "Official Mercury Support pricing plans page."
           }
         ],
         "review": {
