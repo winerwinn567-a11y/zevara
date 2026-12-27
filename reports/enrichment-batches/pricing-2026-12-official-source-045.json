@@ -867,37 +867,26 @@
           "pricingModel": "mixed",
           "freePlan": "unknown",
           "freeTrial": "unknown",
-          "currency": "USD",
+          "currency": null,
           "region": "Official pricing page shows dollar-denominated annual starting price; confirm quote and regional taxes.",
-          "startingPrice": 7500,
+          "startingPrice": null,
           "billingInterval": "annually",
           "billingUnit": "Fundamentals starts at $7,500 per year.",
           "pricingPageUrl": "https://secureframe.com/pricing",
           "checkedAt": "2026-12-26",
-          "status": "current",
+          "status": "requires_confirmation",
           "plans": [
             {
               "name": "Fundamentals",
               "status": "available",
-              "price": 7500,
-              "currency": "USD",
+              "price": null,
+              "currency": null,
               "billingInterval": "annually",
-              "billingUnit": "Starting at $7,500 per year; scope and quote should be confirmed.",
+              "billingUnit": "Displayed as $7,500/year; ISO currency and quote scope not explicitly confirmed in captured page.",
               "evidenceRefs": [
                 "secureframe-pricing"
               ],
-              "priceOptions": [
-                {
-                  "price": 7500,
-                  "currency": "USD",
-                  "billingInterval": "annually",
-                  "status": "requires_confirmation",
-                  "checkedAt": "2026-12-26",
-                  "evidenceRefs": [
-                    "secureframe-pricing"
-                  ]
-                }
-              ]
+              "priceOptions": []
             },
             {
               "name": "Complete",
@@ -960,7 +949,7 @@
               ]
             }
           ],
-          "pricingNotes": "Fundamentals starts at $7,500/year. Complete and Defense are quote-based. The pricing page lists one compliance framework for Fundamentals and Complete; AI questionnaire response automation is 100/year for Fundamentals and 15,000/year for Complete. Currency is shown as $ on the official page; confirm exact currency and scope in the quote."
+          "pricingNotes": "Fundamentals starts at $7,500/year. Complete and Defense are quote-based. The pricing page lists one compliance framework for Fundamentals and Complete; AI questionnaire response automation is 100/year for Fundamentals and 15,000/year for Complete. Currency is shown as $ on the official page; confirm exact currency and scope in the quote. The official pricing page displays '$7,500/year' for Fundamentals but the captured page does not explicitly identify ISO currency. Numeric price/currency fields are withheld until locale/currency is confirmed; retain the raw display as text only."
         },
         "evidence": [
           {
@@ -986,12 +975,12 @@
             "checkedAt": "2026-12-26",
             "evidenceLevel": "primary",
             "supports": [
-              "Fundamentals starts at USD 7,500/year; Complete and Defense require a quote.",
-              "Fundamentals includes infrastructure monitoring, custom frameworks/controls/tests, evidence collection, personnel and risk management, policy management and Trust Center.",
-              "Complete adds advanced third-party risk, access reviews, SSO/SCIM and questionnaire automation; Defense adds CMMC SSP/POA&M and managed CUI."
+              "Official pricing page displays Fundamentals starting at $7,500/year; captured page does not explicitly identify ISO currency.",
+              "Complete and Defense are quote-based.",
+              "Fundamentals includes infrastructure monitoring, evidence collection, risk management and one framework; scope must be confirmed in quote."
             ],
             "reviewer": null,
-            "notes": null
+            "notes": "Dollar sign retained as raw display; numeric currency normalization withheld pending locale confirmation."
           }
         ],
         "review": {
