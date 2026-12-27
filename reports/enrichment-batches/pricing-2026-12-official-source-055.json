@@ -53,23 +53,23 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "mixed",
+          "pricingModel": "usage_based",
           "freePlan": "unknown",
           "freeTrial": "yes",
           "currency": "USD",
           "region": "USD public rates shown on Dynatrace pricing page; annual platform commitment and consumption rates apply.",
-          "startingPrice": 7,
-          "billingInterval": "monthly",
-          "billingUnit": "Foundation & Discovery starts at $7/host/month; billed at $0.01 per host-hour; platform-level annual commitment applies.",
+          "startingPrice": null,
+          "billingInterval": "usage_based",
+          "billingUnit": "Annual platform-level commitment, consumed against a USD rate card by capability; unlimited user seats at no extra charge.",
           "status": "current",
           "plans": [
             {
               "name": "Foundation & Discovery",
               "status": "available",
-              "price": 7,
+              "price": 0.01,
               "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "$7/host/month equivalent; billed at $0.01 per host-hour.",
+              "billingInterval": "usage_based",
+              "billingUnit": "USD per host-hour; consumed against annual platform commitment.",
               "priceFormula": null,
               "evidenceRefs": [
                 "dynatrace-pricing"
@@ -78,10 +78,10 @@
             {
               "name": "Infrastructure Monitoring",
               "status": "available",
-              "price": 29,
+              "price": 0.04,
               "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "$29/host/month equivalent; billed at $0.04 per host-hour; includes 4.4M custom metric data points.",
+              "billingInterval": "usage_based",
+              "billingUnit": "USD per host-hour; consumed against annual platform commitment; 4.4M custom metric data points included.",
               "priceFormula": null,
               "evidenceRefs": [
                 "dynatrace-pricing"
@@ -90,10 +90,10 @@
             {
               "name": "Full-Stack Monitoring",
               "status": "available",
-              "price": 58,
+              "price": 0.01,
               "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "$58 per 8 GiB host/month equivalent; billed at $0.01 per memory-GiB-hour and $0.005 per container-hour.",
+              "billingInterval": "usage_based",
+              "billingUnit": "USD per memory-GiB-hour plus USD 0.005/container-hour; consumed against annual platform commitment.",
               "priceFormula": null,
               "evidenceRefs": [
                 "dynatrace-pricing"
@@ -175,7 +175,7 @@
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Dynatrace pricing is based on an annual platform-level commitment, not per capability or per month. Foundation & Discovery is $7/host/month equivalent ($0.01/host-hour); Infrastructure Monitoring $29/host/month equivalent ($0.04/host-hour) and includes 4.4M custom metric data points; Full-Stack Monitoring $58 per 8 GiB host/month equivalent, with memory and container-hour meters. Log Analytics and Telemetry have separate ingest, retention and query rates; e.g. logs ingest/process $0.20/GiB and retain $0.0007/GiB-day.",
+          "pricingNotes": "Dynatrace Platform Subscription (DPS) requires a minimum annual platform-level commitment; consumption draws down the commitment at published capability rate-card prices. No per-seat charges. Current captured capability rates: Foundation & Discovery USD 0.01/host-hour; Infrastructure Monitoring USD 0.04/host-hour (includes 4.4M custom metric data points); Full-Stack Monitoring USD 0.01/memory-GiB-hour plus USD 0.005/container-hour. Log Analytics/Telemetry and other capabilities have separate ingest, retention and query meters. Additional use above annual commitment is billed at order-form on-demand rates. Monthly equivalent amounts in older notes are not fixed monthly subscriptions.",
           "pricingPageUrl": "https://www.dynatrace.com/pricing/",
           "checkedAt": "2026-12-26"
         },
@@ -199,12 +199,13 @@
             "checkedAt": "2026-12-26",
             "evidenceLevel": "primary",
             "supports": [
-              "Foundation & Discovery USD 7/host/month equivalent ($0.01/host-hour); Infrastructure Monitoring USD 29/host/month equivalent ($0.04/host-hour); Full-Stack Monitoring USD 58 per 8 GiB host/month equivalent ($0.01/GiB-hour).",
-              "Infrastructure includes 4.4M custom metric data points per host; Full-Stack includes 67 GiB trace volume and 21M custom metric data points per 8 GiB host.",
-              "Platform has annual commitment; monthly equivalents are calculated from hourly rates and actual usage; logs ingest/process and retention are separate meters."
+              "Dynatrace Platform Subscription requires a minimum annual platform-level commitment; usage across capabilities draws down that commitment.",
+              "No per-seat charges for users under DPS.",
+              "Foundation & Discovery USD 0.01/host-hour; Infrastructure Monitoring USD 0.04/host-hour; Full-Stack Monitoring USD 0.01/memory-GiB-hour plus USD 0.005/container-hour per captured rate card.",
+              "Usage above annual commitment may be billed at on-demand rates in the order form."
             ],
             "reviewer": null,
-            "notes": null
+            "notes": "Official Dynatrace pricing page checked 2026-12-27; do not display monthly equivalents as fixed monthly subscription prices."
           }
         ],
         "review": {
