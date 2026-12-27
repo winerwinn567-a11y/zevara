@@ -377,9 +377,9 @@
             }
           ],
           "limits": [],
-          "pricingNotes": "Only amounts and terms visible on the official vendor pricing page were recorded. Uncaptured monthly prices or unpublished amounts remain unspecified; this profile is in progress pending independent review.",
+          "pricingNotes": "Annual prices: Solo $7/month ($84/year), Solo+ $12/month ($144/year), Team $10/user/month ($120/user/year), Team+ $16/user/month ($192/user/year). Monthly/annual selectors are available; current official captured page shows annual totals only. Solo+ and Team+ include Timesheets plus Focus; Solo and Team include Focus only. No free plan; trial terms not disclosed on pricing page.",
           "pricingPageUrl": "https://www.rescuetime.com/plans/",
-          "checkedAt": "2026-12-15",
+          "checkedAt": "2026-12-27",
           "status": "current"
         },
         "evidence": [
@@ -387,17 +387,17 @@
             "id": "448-price",
             "url": "https://www.rescuetime.com/plans/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
+            "checkedAt": "2026-12-27",
             "supports": [
-              "Solo is $7/month on annual billing ($84/year).",
-              "Solo+ is $12/month on annual billing ($144/year).",
-              "Team is $10/user/month on annual billing ($120/user/year).",
-              "Team+ is $16/user/month on annual billing ($192/user/year).",
-              "Official pricing page offers monthly or annual plan selection; monthly prices were not captured and are not inferred."
+              "Solo $7/month on annual billing ($84/year), individual Focus features.",
+              "Solo+ $12/month annual ($144/year), Timesheets + Focus.",
+              "Team $10/user/month annual ($120/user/year), team Focus.",
+              "Team+ $16/user/month annual ($192/user/year), Timesheets + Focus.",
+              "Monthly/annual selector available; current captured public page shows annual prices; trial terms not disclosed."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official vendor pricing page checked 2026-12-15; only published terms captured."
+            "notes": "Official RescueTime plans page checked 2026-12-27; annual rates reconfirmed."
           }
         ],
         "review": {
@@ -497,11 +497,11 @@
           "pricingModel": "freemium",
           "freePlan": "yes",
           "freePlanEvidenceRefs": [
-            "449-price"
+            "449-reclaim-pricing-current-2026-12-27"
           ],
           "freeTrial": "unknown",
           "freeTrialEvidenceRefs": [
-            "449-price"
+            "449-reclaim-pricing-current-2026-12-27"
           ],
           "currency": "USD",
           "region": "USD pricing; billing cadence and units are specified per plan below.",
@@ -517,7 +517,7 @@
               "billingInterval": "monthly",
               "billingUnit": "Free forever; includes 5 AI agents and core calendar scheduling features.",
               "evidenceRefs": [
-                "449-price"
+                "449-reclaim-pricing-current-2026-12-27"
               ]
             },
             {
@@ -535,12 +535,12 @@
                   "status": "current",
                   "checkedAt": "2026-12-15",
                   "evidenceRefs": [
-                    "449-price"
+                    "449-reclaim-pricing-current-2026-12-27"
                   ]
                 }
               ],
               "evidenceRefs": [
-                "449-price"
+                "449-reclaim-pricing-current-2026-12-27"
               ]
             },
             {
@@ -558,35 +558,62 @@
                   "status": "current",
                   "checkedAt": "2026-12-15",
                   "evidenceRefs": [
-                    "449-price"
+                    "449-reclaim-pricing-current-2026-12-27"
                   ]
                 }
               ],
               "evidenceRefs": [
-                "449-price"
+                "449-reclaim-pricing-current-2026-12-27"
               ]
             }
           ],
-          "limits": [],
-          "pricingNotes": "Only amounts and terms visible on the official vendor pricing page were recorded. Uncaptured monthly prices or unpublished amounts remain unspecified; this profile is in progress pending independent review.",
+          "limits": [
+            {
+              "metric": "ai_agents",
+              "planName": "Lite",
+              "value": 5,
+              "unit": "agents",
+              "period": "total",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "449-reclaim-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "metric": "ai_agents",
+              "planName": "Business",
+              "value": 100,
+              "unit": "agents/seat",
+              "period": "per_seat",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "449-reclaim-pricing-current-2026-12-27"
+              ]
+            }
+          ],
+          "pricingNotes": "Lite free forever with 5 AI agents and core calendar scheduling. Business $15/seat/month, up to 100 seats, includes 100 AI agents/seat and team scheduling, focus time, habits, buffer time, Smart Meetings, PTO sync and delegated access. Enterprise $22/seat/month for over 100 seats with unlimited AI agents/seat and enterprise support. Additional Attendee Users are currently 100% free through July 31 (launch promo); future packs of 10 AUs $18/month. Price and promotions may change; annual pricing not displayed in current page capture.",
           "pricingPageUrl": "https://reclaim.ai/pricing",
-          "checkedAt": "2026-12-15",
+          "checkedAt": "2026-12-27",
           "status": "current"
         },
         "evidence": [
           {
-            "id": "449-price",
+            "id": "449-reclaim-pricing-current-2026-12-27",
             "url": "https://reclaim.ai/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
+            "checkedAt": "2026-12-27",
             "supports": [
-              "Lite is free forever and includes 5 AI agents.",
-              "Business is $15 per seat/month with up to 100 seats.",
-              "Enterprise is $22 per seat/month and supports over 100 seats."
+              "Lite free forever with 5 AI agents and core calendar scheduling.",
+              "Business USD 15/seat/month, up to 100 seats; 100 AI agents/seat and team scheduling/OOO/focus/habits/smart meetings.",
+              "Enterprise USD 22/seat/month for 100+ seats; unlimited AI agents/seat and enterprise-grade support.",
+              "Attendee Users currently 100% free through July 31 launch promotion; future additional packs of 10 AUs $18/month.",
+              "Current public page does not expose annual price or trial terms; do not infer them."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official vendor pricing page checked 2026-12-15; only published terms captured."
+            "notes": "Official Reclaim AI pricing page checked 2026-12-27; added current AI-agent and Attendee User allowances."
           }
         ],
         "review": {
@@ -769,9 +796,9 @@
             }
           ],
           "limits": [],
-          "pricingNotes": "Only amounts and terms visible on the official vendor pricing page were recorded. Uncaptured monthly prices or unpublished amounts remain unspecified; this profile is in progress pending independent review.",
+          "pricingNotes": "Annual pricing: Hero $1,000/year (job postings starting at 3/month); Plus $3,480/year (up to 200 active jobs); Pro $5,508/year (offers/e-signatures, advanced/custom reporting, all-access support). Monthly contracts are mentioned in FAQ but public monthly rates are not exposed in current page capture. Annual billing saves up to 24%. Premium job posting availability subject to job-board eligibility. Standard pricing excludes staffing/recruiting agencies, HR service providers, franchises, multi-location businesses and organizations over 250 employees; special RBO pricing is separate. No trial duration stated.",
           "pricingPageUrl": "https://www.jazzhr.com/pricing",
-          "checkedAt": "2026-12-15",
+          "checkedAt": "2026-12-27",
           "status": "current"
         },
         "evidence": [
@@ -779,16 +806,17 @@
             "id": "450-price",
             "url": "https://www.jazzhr.com/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
+            "checkedAt": "2026-12-27",
             "supports": [
-              "Hero is $1,000/year billed annually.",
-              "Plus is $3,480/year billed annually and includes up to 200 active jobs.",
-              "Pro is $5,508/year billed annually.",
-              "JazzHR states month-to-month contracts are available, but monthly rates were not exposed in the official pricing page content."
+              "Hero $1,000/year billed annually; job postings starting at 3/month.",
+              "Plus $3,480/year; up to 200 active jobs, AI candidate matching, structured interviews and task automation.",
+              "Pro $5,508/year; offers/e-signatures, advanced visual reporting, custom reports and all-access support.",
+              "Annual billing saves up to 24%; monthly contract option mentioned but monthly rates not exposed in current page capture.",
+              "Standard rates exclude staffing agencies, HR service providers, franchises, multi-location businesses and organizations over 250 employees; RBO/staffing pricing is separate."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official vendor pricing page checked 2026-12-15; only published terms captured."
+            "notes": "Official JazzHR pricing page checked 2026-12-27; current annual rates and eligibility restrictions captured."
           }
         ],
         "review": {
