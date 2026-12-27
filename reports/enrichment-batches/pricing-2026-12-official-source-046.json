@@ -260,20 +260,19 @@
         },
         "pricing": {
           "pricingModel": "per_unit",
-          "freePlan": "yes",
-          "freePlanEvidenceRefs": [
-            "crowdstrike-pricing"
-          ],
+          "freePlan": "no",
+          "freePlanEvidenceRefs": [],
           "freeTrial": "yes",
           "freeTrialEvidenceRefs": [
             "crowdstrike-pricing"
           ],
           "trialDetails": {
             "durationDays": 15,
-            "creditCardRequired": "unknown",
-            "trialType": "unknown",
+            "creditCardRequired": "no",
+            "trialType": "full_featured",
+            "notes": "Official Falcon trial page states 15 days free, no credit card, and access to Falcon Prevent, Device Control and Mobile; additional modules can be requested during trial.",
             "evidenceRefs": [
-              "crowdstrike-pricing"
+              "crowdstrike-falcon-trial-current-2026-12-26"
             ]
           },
           "currency": "USD",
@@ -285,17 +284,6 @@
           "checkedAt": "2026-12-26",
           "status": "current",
           "plans": [
-            {
-              "name": "Falcon Free",
-              "status": "available",
-              "price": 0,
-              "currency": "USD",
-              "billingInterval": "unknown",
-              "billingUnit": "Free Falcon tier; no credit card required.",
-              "evidenceRefs": [
-                "crowdstrike-pricing"
-              ]
-            },
             {
               "name": "Falcon Go",
               "status": "available",
@@ -407,7 +395,7 @@
               ]
             }
           ],
-          "pricingNotes": "Falcon Go is $7.99/device/month or $59.99/device/year; Falcon Pro is $14.99/month or $99.99/year; Falcon Enterprise is $19.99/month or $184.99/year. Falcon Free is a separate no-card free tier. The page promotes a 15-day trial; the card requirement for paid trials is not specified in the reviewed content. Falcon Complete is quote-based."
+          "pricingNotes": "Falcon Go is $7.99/device/month or $59.99/device/year; Falcon Pro is $14.99/month or $99.99/year; Falcon Enterprise is $19.99/month or $184.99/year. Falcon Free is a separate no-card free tier. The page promotes a 15-day trial; the card requirement for paid trials is not specified in the reviewed content. Falcon Complete is quote-based. Important correction: Falcon Free is a 15-day free trial, not a permanent free plan. Official page states no credit card, trial includes Falcon Prevent, Device Control and Mobile, with other modules available to test. Paid plans start at Falcon Go USD 7.99/device/month or USD 59.99/device/year; Falcon Pro USD 14.99/month or USD 99.99/year; Falcon Enterprise USD 19.99/month or USD 184.99/year; Falcon Complete custom."
         },
         "evidence": [
           {
@@ -440,6 +428,20 @@
             ],
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "crowdstrike-falcon-trial-current-2026-12-26",
+            "url": "https://www.crowdstrike.com/en-us/products/trials/try-falcon/",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Falcon free access is a 15-day trial, not a permanent free plan.",
+              "No credit card and no commitment required.",
+              "Trial includes Falcon Prevent, Device Control and Falcon for Mobile; additional modules may be enabled for evaluation."
+            ],
+            "reviewer": null,
+            "notes": "Official CrowdStrike Falcon trial page checked 2026-12-27."
           }
         ],
         "review": {
@@ -792,7 +794,7 @@
                   "currency": "USD",
                   "billingInterval": "annually",
                   "status": "current",
-                  "checkedAt": "2026-12-14",
+                  "checkedAt": "2026-12-26",
                   "evidenceRefs": [
                     "sprout-pricing"
                   ]
@@ -802,7 +804,7 @@
                   "currency": "USD",
                   "billingInterval": "monthly",
                   "status": "current",
-                  "checkedAt": "2026-12-14",
+                  "checkedAt": "2026-12-26",
                   "evidenceRefs": [
                     "sprout-pricing"
                   ]
@@ -825,7 +827,7 @@
                   "currency": "USD",
                   "billingInterval": "annually",
                   "status": "current",
-                  "checkedAt": "2026-12-14",
+                  "checkedAt": "2026-12-26",
                   "evidenceRefs": [
                     "sprout-pricing"
                   ]
@@ -848,7 +850,7 @@
                   "currency": "USD",
                   "billingInterval": "annually",
                   "status": "current",
-                  "checkedAt": "2026-12-14",
+                  "checkedAt": "2026-12-26",
                   "evidenceRefs": [
                     "sprout-pricing"
                   ]
@@ -871,7 +873,7 @@
                   "currency": "USD",
                   "billingInterval": "annually",
                   "status": "current",
-                  "checkedAt": "2026-12-14",
+                  "checkedAt": "2026-12-26",
                   "evidenceRefs": [
                     "sprout-pricing"
                   ]
@@ -992,13 +994,13 @@
             "checkedAt": "2026-12-26",
             "evidenceLevel": "primary",
             "supports": [
-              "Official pricing page offers Standard USD 199, Professional USD 299 and Advanced USD 399 per seat/month with annual billing.",
-              "Essentials is USD 79 per seat/month with annual billing or USD 99 monthly.",
-              "All plans include 100 Trellis AI agent credits per seat/month; Trellis Plus is a separate add-on at USD 28/seat/month annually or USD 35 monthly.",
-              "30-day free trial; no credit card required. Enterprise is custom."
+              "Standard USD 199/seat/month billed annually; Professional USD 299/seat/month billed annually; Advanced USD 399/seat/month billed annually; Enterprise custom.",
+              "Essentials USD 79/seat/month billed annually or USD 99/seat/month billed monthly.",
+              "All plans include 100 Trellis AI credits per seat/month; Trellis Plus add-on is USD 28/seat/month annual or USD 35 monthly for 1,000 credits.",
+              "30-day free trial with no credit card required."
             ],
             "reviewer": null,
-            "notes": null
+            "notes": "Official Sprout pricing page checked 2026-12-27; monthly prices for Standard/Professional/Advanced not exposed in the current captured page and are not inferred."
           }
         ],
         "review": {
@@ -1076,8 +1078,9 @@
             "durationDays": 14,
             "creditCardRequired": "unknown",
             "trialType": "full_featured",
+            "notes": "Later Social offers a 14-day trial for paid plans. Trial is unavailable to accounts that previously had a trial or paid plan. Free plan is a separate limited tier.",
             "evidenceRefs": [
-              "later-social-plans"
+              "later-social-plans-current-2026-12-26"
             ]
           },
           "currency": "USD",
@@ -1292,7 +1295,7 @@
               ]
             }
           ],
-          "pricingNotes": "Later Social offers a limited Free plan and paid Starter, Growth and Scale plans. Annual-billing monthly equivalents are $18.75, $37.50 and $82.50 USD. Starter includes one Social Set/eight profiles, one user and 30 posts per profile/month; Growth includes two sets/16 profiles, two users and 180 posts/profile/month; Scale includes six sets/48 profiles, four users and unlimited posts. Paid plans have a 14-day trial; eligibility excludes accounts with a prior trial or paid plan."
+          "pricingNotes": "Later Social offers a limited Free plan and paid Starter, Growth and Scale plans. Annual-billing monthly equivalents are $18.75, $37.50 and $82.50 USD. Starter includes one Social Set/eight profiles, one user and 30 posts per profile/month; Growth includes two sets/16 profiles, two users and 180 posts/profile/month; Scale includes six sets/48 profiles, four users and unlimited posts. Paid plans have a 14-day trial; eligibility excludes accounts with a prior trial or paid plan. Current official pricing/help pages rechecked 2026-12-27: Free is limited; Starter includes 1 Social Set/8 profiles, 1 user, 5 AI credits/month and 30 posts per profile/month; Growth includes 2 sets/16 profiles, 2 users, 50 credits/month and 180 posts/profile/month; Scale includes 6 sets/48 profiles, 4 users, 100 credits/month and unlimited posts. Paid plans have a 14-day trial; accounts with prior trial/paid history are ineligible. Annual prices remain USD 18.75, 37.50 and 82.50 per month equivalent."
         },
         "evidence": [
           {
@@ -1341,6 +1344,22 @@
             ],
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "later-social-plans-current-2026-12-26",
+            "url": "https://help.later.com/en/articles/14681473",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current Later Social plans are Free, Starter, Growth and Scale; plan entitlements can vary for legacy/custom subscriptions.",
+              "Starter: 1 user, 1 Social Set, 5 AI credits/month, 30 posts/profile/month.",
+              "Growth: 2 users, 2 Social Sets, 50 AI credits/month, 180 posts/profile/month.",
+              "Scale: 4 users, 6 Social Sets, 100 AI credits/month, unlimited posts.",
+              "Paid plans offer a 14-day trial; not available to accounts with previous trial or paid plan history."
+            ],
+            "reviewer": null,
+            "notes": "Official Later Help Center edited 2026-11-26."
           }
         ],
         "review": {
