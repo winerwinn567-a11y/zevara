@@ -224,7 +224,7 @@
           "billingUnit": "Growth $9/user/month billed annually; Pro $39/user/month billed annually; Enterprise $59/user/month billed annually.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://www.freshworks.com/crm/pricing/",
-          "checkedAt": "2026-12-11",
+          "checkedAt": "2026-12-28",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -237,7 +237,8 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "freshsales-price"
+                "freshsales-price",
+                "freshsales-pricing-2026-12-28"
               ]
             },
             {
@@ -250,7 +251,8 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "freshsales-price"
+                "freshsales-price",
+                "freshsales-pricing-2026-12-28"
               ]
             },
             {
@@ -263,20 +265,23 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "freshsales-price"
+                "freshsales-price",
+                "freshsales-pricing-2026-12-28"
               ]
             }
           ],
           "freeTrialEvidenceRefs": [
-            "freshsales-price"
+            "freshsales-price",
+            "freshsales-pricing-2026-12-28"
           ],
           "trialDetails": {
             "durationDays": 14,
             "creditCardRequired": "unknown",
             "trialType": "full_featured",
-            "notes": "Official FAQ says the fully-loaded CRM is available for 14 days; payment is required to continue after the trial.",
+            "notes": "Official page says fully-loaded CRM access for 14 days; a credit card is required to continue after trial, but start-of-trial card requirement is not stated.",
             "evidenceRefs": [
-              "freshsales-price"
+              "freshsales-price",
+              "freshsales-pricing-2026-12-28"
             ]
           },
           "limits": [
@@ -312,13 +317,27 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "The official page refers to USD payment methods for US and Canada customers. Monthly plan prices were not reliably separable from the extracted page text; status remains requires_confirmation."
+          },
+          {
+            "id": "freshsales-pricing-2026-12-28",
+            "url": "https://www.freshworks.com/crm/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-28",
+            "supports": [
+              "Growth: $9/user/month billed annually; Pro: $39/user/month billed annually; Enterprise: $59/user/month billed annually.",
+              "The page advertises 20% savings on annual billing and a 14-day trial of the fully loaded CRM.",
+              "The page says a credit card is used to continue after the trial; it does not state that a card is required to start."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Live official Freshsales pricing page rechecked 2026-12-28; annual-billed per-user rates confirmed."
           }
         ],
         "review": {
           "reviewedAt": "2026-12-11",
           "reviewer": null,
           "method": "official_source_review",
-          "notes": "Initial pricing-page capture. Annual price points and 14-day trial are visible; monthly selector values and regional checkout details require further confirmation."
+          "notes": "Initial pricing-page capture. Annual price points and 14-day trial are visible; monthly selector values and regional checkout details require further confirmation. Official pricing page rechecked 2026-12-28; annual prices reconfirmed, card requirement to start remains unknown."
         }
       }
     },
@@ -340,38 +359,40 @@
           "pricingModel": "freemium",
           "freePlan": "yes",
           "freeTrial": "yes",
-          "currency": null,
-          "region": null,
-          "startingPrice": null,
+          "currency": "USD",
+          "region": "United States",
+          "startingPrice": 0,
           "billingInterval": "monthly",
           "billingUnit": "Growth $15 per seat/month; Free is $0 forever. Enterprise custom pricing. Page does not explicitly identify ISO currency or region.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://www.sanity.io/pricing",
-          "checkedAt": "2026-12-11",
+          "checkedAt": "2026-12-28",
           "status": "requires_confirmation",
           "plans": [
             {
               "name": "Free",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 0,
+              "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "$0 forever; up to 20 user seats and 2 public datasets",
+              "billingUnit": "$0 forever; up to 20 seats and 2 public datasets.",
               "minimumQuantity": 1,
               "evidenceRefs": [
-                "sanity-price"
+                "sanity-price",
+                "sanity-pricing-2026-12-28"
               ]
             },
             {
               "name": "Growth",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 15,
+              "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "$15 per seat/month; up to 50 user seats and 2 private or public datasets",
+              "billingUnit": "$15 per seat/month; up to 50 seats and 2 private or public datasets.",
               "minimumQuantity": 1,
               "evidenceRefs": [
-                "sanity-price"
+                "sanity-price",
+                "sanity-pricing-2026-12-28"
               ]
             },
             {
@@ -383,7 +404,8 @@
               "billingUnit": "Custom pricing; contact sales",
               "minimumQuantity": 1,
               "evidenceRefs": [
-                "sanity-price"
+                "sanity-price",
+                "sanity-pricing-2026-12-28"
               ]
             }
           ],
@@ -391,15 +413,17 @@
             "sanity-price"
           ],
           "freeTrialEvidenceRefs": [
-            "sanity-price"
+            "sanity-price",
+            "sanity-pricing-2026-12-28"
           ],
           "trialDetails": {
             "durationDays": null,
             "creditCardRequired": "unknown",
             "trialType": "unknown",
-            "notes": "Growth plan CTA says 'Try for free'; the page does not state the trial duration or card requirement.",
+            "notes": "Growth plan has a Try for free CTA; official page does not disclose trial duration or card requirement.",
             "evidenceRefs": [
-              "sanity-price"
+              "sanity-price",
+              "sanity-pricing-2026-12-28"
             ]
           },
           "limits": [
@@ -507,13 +531,28 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "The page uses '$' without an ISO currency code or regional price selector in the captured text; currency and region remain unconfirmed."
+          },
+          {
+            "id": "sanity-pricing-2026-12-28",
+            "url": "https://www.sanity.io/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-28",
+            "supports": [
+              "Free is $0 forever and includes up to 20 user seats and 2 public datasets.",
+              "Growth is $15 per seat/month and includes up to 50 seats and 2 private or public datasets.",
+              "Enterprise is custom pricing.",
+              "Growth CTA says Try for free, but the page does not state a trial duration or card requirement."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Live official pricing page rechecked 2026-12-28; all displayed prices are per month."
           }
         ],
         "review": {
           "reviewedAt": "2026-12-11",
           "reviewer": null,
           "method": "official_source_review",
-          "notes": "Initial official pricing-page capture. Base prices and listed quotas are visible; trial duration, currency and regional applicability require confirmation."
+          "notes": "Initial official pricing-page capture. Base prices and listed quotas are visible; trial duration, currency and regional applicability require confirmation. Official pricing page rechecked 2026-12-28; normalized Free $0 and Growth $15/seat/month. Trial duration/card requirement remain unknown."
         }
       }
     },
