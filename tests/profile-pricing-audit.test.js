@@ -6,6 +6,14 @@ const pathLib = require("node:path");
 const { auditProfilePricing } = require("../features/profile-pricing-audit.js");
 const { validateAgainstSchema } = require("../scripts/validate-catalog-profiles.js");
 
+function todayInProjectTimezone() {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(new Date());
+  const part = type => parts.find(item => item.type === type).value;
+  return `${part("year")}-${part("month")}-${part("day")}`;
+}
+
 function fixture(overrides = {}) {
   const profile = {
     reviewState: "in_progress",
@@ -184,7 +192,7 @@ test("audits all 1250 catalog profiles without mutating any batch", () => {
     file, data: JSON.parse(fs.readFileSync(pathLib.join(dir, file), "utf8"))
   }));
   const before = JSON.stringify(batches);
-  const report = auditProfilePricing({ batches, today: "2026-12-25" });
+  const report = auditProfilePricing({ batches, today: todayInProjectTimezone() });
   assert.equal(report.metrics.profileCount, 1250);
   assert.equal(report.metrics.planCount, 4132);
   assert.equal(report.metrics.availablePlans, 3066, "measured available-plan count across all 1,250 profiles");
@@ -228,7 +236,7 @@ test("CLI audits the real pricing batches and emits machine-readable JSON", () =
   const root = pathLib.join(__dirname, "..");
   const result = spawnSync(process.execPath, [
     pathLib.join(root, "scripts/audit-profile-pricing.js"),
-    "--today=2026-12-24"
+    "--today=" + todayInProjectTimezone()
   ], { encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr || result.stdout);
   const report = JSON.parse(result.stdout);
