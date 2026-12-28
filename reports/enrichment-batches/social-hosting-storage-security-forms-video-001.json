@@ -601,7 +601,7 @@
               "dropbox-price"
             ]
           },
-          "pricingNotes": "The fetched plans page shows $9.99/month Plus, $16.99/month Family and $15/user/month Standard, but the page did not explicitly label the currency/market in the extracted text. Keep these amounts unconfirmed until localized checkout confirms currency.",
+          "pricingNotes": "The fetched plans page shows $9.99/month Plus, $16.99/month Family and $15/user/month Standard, but the page did not explicitly label the currency/market in the extracted text. Keep these amounts unconfirmed until localized checkout confirms currency. 2026-12-29 source check: /plans rendered JPY Japan-localized amounts, not USD. No JPY values are mapped to the US profile; US pricing remains requires_confirmation.",
           "limits": [
             {
               "metric": "Storage",
@@ -684,6 +684,19 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Retrieved official pricing page was localized to Indonesia but displays USD. Confirm US region checkout before publication of final US price."
+          },
+          {
+            "id": "dropbox-locale-check-2026-12-29",
+            "url": "https://www.dropbox.com/plans",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "The live /plans page rechecked 2026-12-29 renders Japan-localized JPY amounts, including Plus ¥1,200/month and Professional ¥2,000/month.",
+              "This locale-specific capture does not verify the profile's US USD amounts; do not convert JPY or reuse it as US pricing evidence."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Regional source mismatch. US pricing must be checked in the US currency selector or checkout."
           }
         ],
         "review": {
@@ -691,7 +704,7 @@
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Source page is localized and prices may not match the United States. Leave US numeric price null until the correct locale and billing toggle are checked."
+          "notes": "Source page is localized and prices may not match the United States. Leave US numeric price null until the correct locale and billing toggle are checked. Current /plans capture rendered JPY for Japan on 2026-12-29; it cannot validate US USD prices. Do not infer a currency conversion."
         }
       }
     },
@@ -1322,7 +1335,7 @@
               ]
             }
           ],
-          "pricingNotes": "Official Core pricing page rechecked 2026-12-28: Basic $39 monthly or $28 annual equivalent (100 responses/month, 1 user); Plus $79 or $56 annual equivalent (1,000 responses/month, 3 users); Business $129 or $91 annual equivalent (10,000 responses/month, 5 users); Enterprise custom, 6+ users. Growth Flow and Talent remain separate plan families."
+          "pricingNotes": "Official Core pricing page rechecked 2026-12-28: Basic $39 monthly or $28 annual equivalent (100 responses/month, 1 user); Plus $79 or $56 annual equivalent (1,000 responses/month, 3 users); Business $129 or $91 annual equivalent (10,000 responses/month, 5 users); Enterprise custom, 6+ users. Growth Flow and Talent remain separate plan families. 2026-12-29 signal triage: the $3.67 million figure comes from a customer sales-result testimonial on /growth, not a Typeform subscription price. No plan price is inferred; pricing remains requires_confirmation pending official pricing-page evidence."
         },
         "trust": {
           "securityClaims": [],
@@ -1382,6 +1395,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Typeform Core pricing page rechecked 2026-12-28; current Basic/Plus/Business prices and response limits match."
+          },
+          {
+            "id": "typeform-growth-source-check-2026-12-29",
+            "url": "https://www.typeform.com/growth",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "The /growth page is a product/workflow overview and customer-story page, not a subscription pricing page.",
+              "The extracted $3.67 million figure is a customer sales-result testimonial, not a Typeform subscription price.",
+              "Use a vendor-owned pricing page or checkout for Typeform subscription amounts."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official product page inspected 2026-12-29 to classify a false-positive pricing signal."
           }
         ],
         "review": {
@@ -1389,7 +1416,7 @@
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Pricing page contains different monthly and annual price presentations; verify live checkout and overage charges before public price comparison. Official Core pricing page rechecked 2026-12-28; prices and response limits match. Growth Flow/Talent kept separate; independent claim review pending."
+          "notes": "Pricing page contains different monthly and annual price presentations; verify live checkout and overage charges before public price comparison. Official Core pricing page rechecked 2026-12-28; prices and response limits match. Growth Flow/Talent kept separate; independent claim review pending. Corrected the candidate signal source on 2026-12-29: $3.67 million is a customer sales outcome, not a Typeform subscription price."
         }
       }
     },
@@ -1492,7 +1519,7 @@
           "billingUnit": "Pro $14.16/user/month billed annually or $16.99 monthly; retrieved page showed a limited-time 30% promotion.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://zoom.us/pricing",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2026-12-29",
           "status": "current",
           "plans": [
             {
@@ -1501,12 +1528,13 @@
               "price": 0,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Free; meetings up to 40 minutes; 100 participants",
+              "billingUnit": "Free; meetings up to 40 minutes and 100 participants; current page also lists limited AI features.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
                 "zoom-price",
-                "zoom-price-2026-12-28"
+                "zoom-price-2026-12-28",
+                "zoom-pricing-2026-12-29"
               ]
             },
             {
@@ -1515,12 +1543,13 @@
               "price": 14.16,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "$14.16/user/month billed annually; $16.99 monthly",
+              "billingUnit": "$16.99/user/month billed monthly; $14.16/month equivalent billed annually.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
                 "zoom-price",
-                "zoom-price-2026-12-28"
+                "zoom-price-2026-12-28",
+                "zoom-pricing-2026-12-29"
               ]
             },
             {
@@ -1529,12 +1558,13 @@
               "price": 18.33,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "$18.33/user/month billed annually; current official Zoom Workplace pricing page; verify any minimum license count at checkout",
+              "billingUnit": "$21.99/user/month billed monthly; $18.33/month equivalent billed annually; up to 300 participants.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
                 "zoom-price-2026",
-                "zoom-price-2026-12-28"
+                "zoom-price-2026-12-28",
+                "zoom-pricing-2026-12-29"
               ]
             },
             {
@@ -1543,15 +1573,16 @@
               "price": null,
               "currency": "USD",
               "billingInterval": "custom",
-              "billingUnit": "Contact sales; 500+ participant capacity listed",
+              "billingUnit": "Custom pricing; current official page lists up to 1,000 participants.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "zoom-price"
+                "zoom-price",
+                "zoom-pricing-2026-12-29"
               ]
             }
           ],
-          "pricingNotes": "Official Zoom Workplace pricing page rechecked 2026-12-28: Basic free (40-minute meetings, 100 participants); Pro $16.99/user/month or $14.16 annual equivalent; Business $21.99/user/month or $18.33 annual equivalent (up to 300 participants); Enterprise remains custom."
+          "pricingNotes": "Current official US pricing page rechecked 2026-12-29: Pro $16.99 monthly/$14.16 annual equivalent; Business $21.99 monthly/$18.33 annual equivalent; Business supports 300 participants and Enterprise up to 1,000. Minimum seat count and Enterprise quote remain unconfirmed."
         },
         "trust": {
           "securityClaims": [],
@@ -1624,6 +1655,21 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Zoom Workplace pricing page rechecked 2026-12-28; Pro/Business monthly and annual rates and Basic limits are explicit."
+          },
+          {
+            "id": "zoom-pricing-2026-12-29",
+            "url": "https://zoom.us/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "Basic: free, meetings up to 40 minutes and 100 participants.",
+              "Workplace Pro: $16.99/user/month monthly or $14.16/user/month billed annually.",
+              "Workplace Business: $21.99/user/month monthly or $18.33/user/month billed annually; up to 300 participants.",
+              "Enterprise: custom pricing; up to 1,000 participants on the current plan page."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Live official US pricing page rechecked 2026-12-29; no minimum seat count or Enterprise public amount was exposed."
           }
         ],
         "review": {
@@ -1631,7 +1677,7 @@
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Independent factual QA on 2026-12-21 found and corrected the stale Business list price from $12.83 to $18.33/user/month billed annually using current official Zoom pricing. Business monthly price and seat minimum remain unconfirmed; retain in_progress pending further QA. Official Zoom pricing page rechecked 2026-12-28; Basic/Pro/Business current rates confirmed. Enterprise remains custom; independent claim review pending."
+          "notes": "Independent factual QA on 2026-12-21 found and corrected the stale Business list price from $12.83 to $18.33/user/month billed annually using current official Zoom pricing. Business monthly price and seat minimum remain unconfirmed; retain in_progress pending further QA. Official Zoom pricing page rechecked 2026-12-28; Basic/Pro/Business current rates confirmed. Enterprise remains custom; independent claim review pending. Official pricing page rechecked 2026-12-29; corrected Business monthly equivalent to $21.99 and Enterprise capacity to 1,000. Minimum seat count and quote remain unconfirmed."
         }
       }
     }
