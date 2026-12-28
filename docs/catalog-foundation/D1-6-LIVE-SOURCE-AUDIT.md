@@ -178,3 +178,9 @@ All 5,369 signals remain `candidate_needs_review` with `verified: false`. These 
 - Refresh all 1,250 review-queue items after updating iCIMS (455), Collibra (468), Atlan (469), Datafold (472) and Soda (471) using their current official sales/pricing routes. Quote-only records remain amount-unknown; Soda remains requires_confirmation because its /pricing route redirects to the homepage.
 - Rebuild the source reachability report and one-row-per-tool review queue. Do not count source reachability or candidate extraction as claim verification.
 - No profile is promoted to verified; no Main, Supabase, Production or public catalog data is changed.
+
+## Full-catalog source audit rerun after top-catalog pricing refresh — 2026-12-29
+
+- Refresh all 1,250 profiles after official pricing-page rechecks for ActiveCampaign (1), Mailchimp (2), Kit/ConvertKit (4), Notion (9), monday.com (10), Canva (14), QuickBooks (15), Xero US (16) and Wave (17).
+- The audit should preserve configuration-specific prices (contact counts, seats, region, annual/monthly billing), separate list prices from introductory offers, and keep incomplete checkout/eligibility terms explicit.
+- The current pricing audit test inventory includes 624 price options after the additional plan-level options were added; no profile is promoted to verified by this source refresh.
