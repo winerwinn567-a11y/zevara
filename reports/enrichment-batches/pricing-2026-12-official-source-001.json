@@ -426,7 +426,7 @@
           "billingUnit": "per user per month, billed yearly; promotional starting price displayed",
           "minimumSeats": 1,
           "pricingPageUrl": "https://www.microsoft.com/en-us/copilot/pricing/business",
-          "checkedAt": "2026-12-12",
+          "checkedAt": "2026-12-29",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -439,7 +439,8 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "mscopilot-price"
+                "mscopilot-price",
+                "mscopilot-pricing-2026-12-29"
               ]
             },
             {
@@ -452,11 +453,12 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "mscopilot-price"
+                "mscopilot-price",
+                "mscopilot-pricing-2026-12-29"
               ]
             }
           ],
-          "pricingNotes": "This source covers Microsoft 365 Copilot business add-on plans, not the full standalone Copilot consumer experience. Promotional pricing, eligibility and trial terms require confirmation before publishing a starting price."
+          "pricingNotes": "US Microsoft 365 Copilot Business: $25.20/user/month monthly; annual price is currently promoted at $18/user/month from $21. Promotion end date/eligibility and linked trial terms are not fully disclosed in the page capture; retain requires_confirmation."
         },
         "evidence": [
           {
@@ -471,6 +473,21 @@
             ],
             "evidenceLevel": "primary",
             "notes": "Pricing scope is business plans bundled as Microsoft 365 Copilot, not necessarily standalone Copilot consumer plans."
+          },
+          {
+            "id": "mscopilot-pricing-2026-12-29",
+            "url": "https://www.microsoft.com/en-us/copilot/pricing/business",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "Microsoft 365 Copilot Business: $25.20/user/month on monthly billing.",
+              "Annual subscription displays a current promotional $18/user/month price reduced from $21/user/month.",
+              "The page separates Microsoft 365 Copilot Business from Microsoft 365 Business Standard/Premium bundles.",
+              "Trial terms are linked separately; duration and card requirement are not stated in the pricing-page capture."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Live official US business pricing page rechecked 2026-12-29. Promotion end date/eligibility and trial terms still require separate confirmation."
           }
         ],
         "review": {
@@ -478,7 +495,7 @@
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Initial pricing evidence capture from official vendor pricing page; requires independent review and schema validation before publication."
+          "notes": "Initial pricing evidence capture from official vendor pricing page; requires independent review and schema validation before publication. Official US pricing page rechecked 2026-12-29; $25.20 monthly and $18 annual-billed promotional rate reconfirmed. Promotion end date and trial details remain unconfirmed."
         }
       }
     },
@@ -836,7 +853,7 @@
               ]
             }
           ],
-          "pricingNotes": "Pricing page extraction also shows USD 14.99/month adjacent to an Education plan for verified students, valid up to 12 months. It is deliberately not treated as the standard individual Pro price. Team price is USD 24.99 per user per month."
+          "pricingNotes": "Pricing page extraction also shows USD 14.99/month adjacent to an Education plan for verified students, valid up to 12 months. It is deliberately not treated as the standard individual Pro price. Team price is USD 24.99 per user per month. 2026-12-29 identity check: current official pricing page is for Vibe, not explicitly Le Chat. Do not map Vibe Pro/Max prices into this legacy Le Chat record until the product identity/rebrand is confirmed."
         },
         "evidence": [
           {
@@ -851,6 +868,20 @@
             ],
             "evidenceLevel": "primary",
             "notes": "The USD 14.99 value is associated with an Education offer in the retrieved page and is not assigned to a general Pro plan."
+          },
+          {
+            "id": "mistral-vibe-product-mismatch-2026-12-29",
+            "url": "https://mistral.ai/pricing/",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "The current official pricing page describes the Vibe product and lists Free, Pro, Max and Team tiers.",
+              "The page does not explicitly establish that the current Vibe product is identical to the catalog's legacy Mistral Le Chat identity.",
+              "Do not transfer Vibe prices to the Le Chat profile until product identity/rebrand mapping is independently confirmed."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official product identity mismatch documented 2026-12-29; no Vibe price has been copied into the Le Chat profile."
           }
         ],
         "review": {
@@ -858,7 +889,7 @@
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Initial pricing evidence capture from official vendor pricing page; requires independent review and schema validation before publication."
+          "notes": "Initial pricing evidence capture from official vendor pricing page; requires independent review and schema validation before publication. Current official pricing page names Vibe, so this source cannot yet validate the legacy Mistral Le Chat profile. Keep requires_confirmation and do not copy Vibe prices."
         }
       }
     },
