@@ -47,10 +47,10 @@ function fixture(overrides = {}) {
 test("accepts a fully evidenced plan, trial, limit, and regional price", () => {
   const report = auditProfilePricing({ batches: fixture(), today: "2026-12-13" });
   assert.equal(report.errors.length, 0, JSON.stringify(report.errors, null, 2));
-  assert.ok(report.metrics.planCount >= 4100 && report.metrics.planCount <= 4500, "full-catalog plan count remains within expected bounds");
+  assert.equal(report.metrics.planCount, 1);
   assert.equal(report.metrics.trialDetailsProfiles, 1);
-  assert.ok(report.metrics.limitRecords >= 1400 && report.metrics.limitRecords <= 1800, "usage limits remain represented");
-  assert.ok(report.metrics.regionalPricingRecords >= 10 && report.metrics.regionalPricingRecords <= 50, "regional pricing records remain represented");
+  assert.equal(report.metrics.limitRecords, 1);
+  assert.equal(report.metrics.regionalPricingRecords, 1);
 });
 
 
@@ -80,7 +80,7 @@ test("requires plan currency and billing interval when a numeric price is suppli
 test("supports formula-based usage pricing without inventing a flat amount", () => {
   const batches = fixture({ pricing: { plans: [{ name: "Standard Payments", status: "available", price: null, currency: "USD", billingInterval: "usage_based", priceFormula: "2.9% + $0.30 per successful domestic card transaction", evidenceRefs: ["price-source"] }] } });
   const report = auditProfilePricing({ batches, today: "2026-12-13" });
-  assert.ok(report.metrics.formulaPricedPlans >= 70 && report.metrics.formulaPricedPlans <= 150, "formula-priced plans remain represented");
+  assert.equal(report.metrics.formulaPricedPlans, 1);
   assert.ok(!report.warnings.some(issue => issue.code === "available-plan-price-missing"));
 });
 
@@ -92,7 +92,7 @@ test("accepts multiple current billing options and a dated promotional option", 
   ];
   const batches = fixture({ pricing: { plans: [{ name: "Business+", status: "available", price: 15, currency: "USD", billingInterval: "annually", priceOptions: options, evidenceRefs: ["price-source"] }] } });
   const report = auditProfilePricing({ batches, today: "2026-12-13" });
-  assert.ok(report.metrics.priceOptionCount >= 600 && report.metrics.priceOptionCount <= 900, "structured billing options remain represented");
+  assert.equal(report.metrics.priceOptionCount, 3);
   assert.equal(report.errors.length, 0, JSON.stringify(report.errors, null, 2));
 });
 
