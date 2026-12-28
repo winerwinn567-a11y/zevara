@@ -111,3 +111,15 @@ test("validation is read-only and does not promote in-progress profiles", () => 
   assert.equal(JSON.stringify(batches), before);
   assert.equal(report.reviewStates.in_progress, 1247);
 });
+
+
+test("D1.6 schema preserves valid scope, confirmation, and rate-card source semantics", () => {
+  const pricingLimitSchema = schema.$defs.pricingLimit.properties.appliesTo;
+  const planStatusSchema = schema.$defs.plan.properties.status;
+  const evidenceSourceSchema = schema.$defs.evidence.properties.sourceType;
+  for (const scope of ["eligible_account", "organization", "add_on"]) {
+    assert.ok(pricingLimitSchema.enum.includes(scope), "missing pricing scope: " + scope);
+  }
+  assert.ok(planStatusSchema.enum.includes("requires_confirmation"));
+  assert.ok(evidenceSourceSchema.enum.includes("official_rate_card"));
+});
