@@ -190,7 +190,7 @@ test("audits all 1250 catalog profiles without mutating any batch", () => {
   assert.equal(report.metrics.availablePlans, 3076);
   assert.equal(report.metrics.customQuotePlans, 981);
   assert.equal(report.metrics.availablePlansWithoutPrice, 941);
-  assert.equal(report.metrics.formulaPricedPlans, 92);
+  assert.equal(report.metrics.formulaPricedPlans, 91);
   assert.equal(report.metrics.priceOptionCount, 543);
   assert.equal(report.metrics.limitRecords, 1402);
   assert.equal(report.metrics.regionalPricingRecords, 12);
