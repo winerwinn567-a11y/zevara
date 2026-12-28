@@ -166,3 +166,9 @@ All 5,369 signals remain `candidate_needs_review` with `verified: false`. These 
 - Trigger a fresh full-catalog scan after the latest official pricing-page rechecks for catalog IDs 351, 354, 360, 369, 383, 456 and 459.
 - Rebuild the one-row-per-tool pricing evidence review queue and pricing-gap report for all 1,250 catalog IDs.
 - This is source-discovery and queue-refresh work only. Reachability and extracted candidate signals remain unverified; no profile is promoted to verified and no public catalog, Supabase or Production data is changed.
+
+## Full-catalog source audit rerun after claim-level rechecks — 2026-12-29
+
+- Re-run the 1,250-ID official-source scan and evidence review queue after rechecking vendor-owned pricing pages for IDs 351, 360, 369, 383, 456, 459, 477, 479, 481, 482 and 484. ID 354's canonical URL was aligned, but its annual promotion remains held for confirmation.
+- The recheck commit uses the project timezone (Asia/Jakarta) for evidence freshness. The pricing-audit tests also use the project-local date instead of a stale fixed test date.
+- The audit is a source discovery and reconciliation aid, not independent verification. No profile is marked verified, and no Main, Supabase, Production or public product data is changed.
