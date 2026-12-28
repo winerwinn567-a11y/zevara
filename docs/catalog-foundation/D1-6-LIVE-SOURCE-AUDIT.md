@@ -160,3 +160,9 @@ All 5,369 signals remain `candidate_needs_review` with `verified: false`. These 
 
 - Triggered from the latest D1.6 reconciliation branch after the 1,250-profile schema and evidence regression suite passed. This run refreshes reachability and candidate signals for all catalog IDs and rebuilds the one-row-per-tool evidence review queue.
 - Report persistence is restricted to `d1-6-audit-reports`; this is not claim-level verification and does not modify Main, Supabase, Vercel Production, or public product data.
+
+## Full-catalog source audit rerun — 2026-12-29
+
+- Trigger a fresh full-catalog scan after the latest official pricing-page rechecks for catalog IDs 351, 354, 360, 369, 383, 456 and 459.
+- Rebuild the one-row-per-tool pricing evidence review queue and pricing-gap report for all 1,250 catalog IDs.
+- This is source-discovery and queue-refresh work only. Reachability and extracted candidate signals remain unverified; no profile is promoted to verified and no public catalog, Supabase or Production data is changed.
