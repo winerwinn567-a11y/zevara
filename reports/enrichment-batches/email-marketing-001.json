@@ -122,18 +122,18 @@
           "freeTrial": "yes",
           "currency": "USD",
           "region": "United States",
-          "startingPrice": 15,
-          "billingInterval": "annually",
+          "startingPrice": null,
+          "billingInterval": "unknown",
           "billingUnit": "per account at 1,000 contacts; monthly equivalent billed annually",
           "minimumSeats": 1,
-          "pricingPageUrl": "https://www.activecampaign.com/about/faq",
-          "checkedAt": "2026-12-28",
-          "status": "current",
+          "pricingPageUrl": "https://www.activecampaign.com/pricing",
+          "checkedAt": "2026-12-29",
+          "status": "requires_confirmation",
           "plans": [
             {
               "name": "Starter",
               "status": "available",
-              "price": 15,
+              "price": null,
               "currency": "USD",
               "billingInterval": "annually",
               "billingUnit": "per account at 1,000 contacts; $15/month equivalent, $180 billed annually",
@@ -142,7 +142,8 @@
               "evidenceRefs": [
                 "ac-faq",
                 "ac-pricing",
-                "ac-pricing-current-2026-12-28"
+                "ac-pricing-current-2026-12-28",
+                "ac-pricing-current-2026-12-29"
               ],
               "priceOptions": [
                 {
@@ -175,7 +176,8 @@
                     "ac-pricing-current-2026-12-28"
                   ]
                 }
-              ]
+              ],
+              "priceNotes": "Older $15 FAQ amount was not rendered on the current pricing page; keep amount unknown pending fixed checkout configuration."
             },
             {
               "name": "Plus",
@@ -188,7 +190,8 @@
               "region": "United States",
               "evidenceRefs": [
                 "ac-pricing",
-                "ac-pricing-current-2026-12-28"
+                "ac-pricing-current-2026-12-28",
+                "ac-pricing-current-2026-12-29"
               ],
               "priceFormula": "Contact-count based pricing; monthly amount scales with the selected contact list and billing term; exact amount not exposed in the current page fetch.",
               "priceNotes": "Do not publish a numeric amount until the vendor calculator/checkout is checked.",
@@ -236,7 +239,8 @@
               "region": "United States",
               "evidenceRefs": [
                 "ac-pricing",
-                "ac-pricing-current-2026-12-28"
+                "ac-pricing-current-2026-12-28",
+                "ac-pricing-current-2026-12-29"
               ],
               "priceFormula": "Contact-count based pricing; monthly amount scales with the selected contact list and billing term; exact amount not exposed in the current page fetch.",
               "priceNotes": "Do not publish a numeric amount until the vendor calculator/checkout is checked.",
@@ -284,7 +288,8 @@
               "region": "United States",
               "evidenceRefs": [
                 "ac-pricing",
-                "ac-pricing-current-2026-12-28"
+                "ac-pricing-current-2026-12-28",
+                "ac-pricing-current-2026-12-29"
               ],
               "priceFormula": "Contact-count based pricing; monthly amount scales with the selected contact list and billing term; exact amount not exposed in the current page fetch.",
               "priceNotes": "Do not publish a numeric amount until the vendor calculator/checkout is checked.",
@@ -327,14 +332,15 @@
           ],
           "trialDetails": {
             "durationDays": 14,
-            "creditCardRequired": "unknown",
+            "creditCardRequired": "no",
             "trialType": "limited",
-            "notes": "Official FAQ says the trial lasts 14 days, includes up to 100 contacts and 100 emails, and exposes Professional-tier features. No charge occurs unless the user manually upgrades; card requirement was not explicit in the fetched FAQ.",
+            "notes": "Official FAQ says the trial lasts 14 days, includes up to 100 contacts and 100 emails, and exposes Professional-tier features. No charge occurs unless the user manually upgrades; card requirement was not explicit in the fetched FAQ. Current pricing-page trial flow states no credit card required.",
             "evidenceRefs": [
-              "ac-faq"
+              "ac-faq",
+              "ac-pricing-current-2026-12-29"
             ]
           },
-          "pricingNotes": "Official FAQ publishes fixed US prices for 1,000 contacts: Starter $15/month equivalent annually or $19 monthly; Plus $49/$59; Pro $79/$99; Enterprise $145/$179. Price scales with contact count and add-ons; do not extrapolate these amounts beyond the 1,000-contact configuration.",
+          "pricingNotes": "Official FAQ publishes fixed US prices for 1,000 contacts: Starter $15/month equivalent annually or $19 monthly; Plus $49/$59; Pro $79/$99; Enterprise $145/$179. Price scales with contact count and add-ons; do not extrapolate these amounts beyond the 1,000-contact configuration. Current page confirms plan tiers and 14-day no-card trial, but numeric price is not rendered; Starter amount remains unconfirmed.",
           "freePlanEvidenceRefs": [
             "ac-pricing"
           ]
@@ -414,6 +420,20 @@
             ],
             "reviewer": null,
             "notes": "Official ActiveCampaign FAQ pricing section rechecked 2026-12-28; exact 1,000-contact US annual and monthly rates captured."
+          },
+          {
+            "id": "ac-pricing-current-2026-12-29",
+            "url": "https://www.activecampaign.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "Current official page lists Starter, Plus, Pro and Enterprise tiers; numeric price fields render as placeholders for a 1,000-contact configuration in this capture.",
+              "At 1,000 contacts, Starter shows 10,000 email sends/month and one included user; Pro shows 12,000 sends/month and three users; Enterprise shows 15,000 sends/month and five users.",
+              "The current trial CTA is 14 days; the signup modal states no credit card is required."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Pricing page was rechecked; no stable numeric starting price was exposed. Do not carry forward the older $15 Starter figure as a current price without checkout confirmation."
           }
         ],
         "review": {
@@ -421,7 +441,7 @@
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official ActiveCampaign pricing FAQ rechecked 2026-12-28. Prices normalized for the explicit 1,000-contact US configuration; other contact tiers and add-ons remain variable. Profile remains in_progress pending independent review."
+          "notes": "Official ActiveCampaign pricing FAQ rechecked 2026-12-28. Prices normalized for the explicit 1,000-contact US configuration; other contact tiers and add-ons remain variable. Profile remains in_progress pending independent review. Official pricing page and trial flow rechecked 2026-12-29; independent review remains pending."
         }
       }
     },
@@ -512,10 +532,10 @@
           "region": "United States",
           "startingPrice": 13,
           "billingInterval": "monthly",
-          "billingUnit": "per account at 500 contacts; before applicable taxes and overages",
+          "billingUnit": "Starting price per account/month; final amount depends on contact count, billing configuration and applicable taxes.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://mailchimp.com/pricing/marketing/",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2026-12-29",
           "status": "current",
           "plans": [
             {
@@ -529,7 +549,8 @@
               "region": "United States",
               "evidenceRefs": [
                 "mc-pricing",
-                "mailchimp-pricing-current-2026-12-28"
+                "mailchimp-pricing-current-2026-12-28",
+                "mc-pricing-current-2026-12-29"
               ]
             },
             {
@@ -543,7 +564,8 @@
               "region": "United States",
               "evidenceRefs": [
                 "mc-pricing",
-                "mailchimp-pricing-current-2026-12-28"
+                "mailchimp-pricing-current-2026-12-28",
+                "mc-pricing-current-2026-12-29"
               ],
               "priceFormula": "Contact-tier pricing; amount depends on audience size and billing configuration; current page extraction did not expose a stable numeric amount.",
               "priceNotes": "Previous draft amount $13/month at 500 contacts; not confirmed in current page fetch.",
@@ -591,7 +613,8 @@
               "region": "United States",
               "evidenceRefs": [
                 "mc-pricing",
-                "mailchimp-pricing-current-2026-12-28"
+                "mailchimp-pricing-current-2026-12-28",
+                "mc-pricing-current-2026-12-29"
               ],
               "priceFormula": "Contact-tier pricing; amount depends on audience size and billing configuration; current page extraction did not expose a stable numeric amount.",
               "priceNotes": "Previous draft amount $20/month at 500 contacts; not confirmed in current page fetch.",
@@ -638,9 +661,11 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "mc-pricing"
+                "mc-pricing",
+                "mc-pricing-current-2026-12-29"
               ],
-              "priceFormula": "Contact-count based; accounts above 250,000 contacts require Sales for custom pricing; exact amount not exposed."
+              "priceFormula": "Contact-count based; accounts above 250,000 contacts require Sales for custom pricing; exact amount not exposed.",
+              "priceNotes": "Current page displays a $350/month 12-month offer for a selected contact configuration; not normalized as the standard starting price."
             }
           ],
           "freePlanEvidenceRefs": [
@@ -653,12 +678,13 @@
             "durationDays": 14,
             "creditCardRequired": "yes",
             "trialType": "limited",
-            "notes": "Essentials and Standard offer 14-day trials and require valid payment information. Premium trial may be available to qualified new customers through Sales; terms differ.",
+            "notes": "Standard and Essentials: 14-day trial; valid payment information required. Qualified new customers may receive a separate one-month Premium trial through Sales; terms differ.",
             "evidenceRefs": [
-              "mailchimp-pricing-current-2026-12-28"
+              "mailchimp-pricing-current-2026-12-28",
+              "mc-pricing-current-2026-12-29"
             ]
           },
-          "pricingNotes": "Current USD pricing selector at 500 contacts: Essentials starts at $13/month and Standard at $20/month. The page also displays 12-month introductory rates ($11.05 and $17 respectively); eligibility and renewal terms must be confirmed at checkout. Free supports 250 contacts, 500 monthly sends and 250 daily sends. Premium above 250,000 contacts requires Sales.",
+          "pricingNotes": "Current USD pricing selector at 500 contacts: Essentials starts at $13/month and Standard at $20/month. The page also displays 12-month introductory rates ($11.05 and $17 respectively); eligibility and renewal terms must be confirmed at checkout. Free supports 250 contacts, 500 monthly sends and 250 daily sends. Premium above 250,000 contacts requires Sales. Current official pricing page rechecked 2026-12-29; paid starting prices are contact-tier dependent.",
           "limits": [
             {
               "metric": "Contacts",
@@ -669,7 +695,8 @@
               "appliesTo": "free_plan",
               "status": "available",
               "evidenceRefs": [
-                "mc-pricing"
+                "mc-pricing",
+                "mc-pricing-current-2026-12-29"
               ]
             },
             {
@@ -681,7 +708,8 @@
               "appliesTo": "free_plan",
               "status": "available",
               "evidenceRefs": [
-                "mc-pricing"
+                "mc-pricing",
+                "mc-pricing-current-2026-12-29"
               ]
             },
             {
@@ -693,7 +721,8 @@
               "appliesTo": "free_plan",
               "status": "available",
               "evidenceRefs": [
-                "mc-pricing"
+                "mc-pricing",
+                "mc-pricing-current-2026-12-29"
               ]
             }
           ]
@@ -758,6 +787,20 @@
             ],
             "reviewer": null,
             "notes": "Official Mailchimp Marketing pricing page rechecked 2026-12-28; 500-contact USD configuration and trial terms captured."
+          },
+          {
+            "id": "mc-pricing-current-2026-12-29",
+            "url": "https://mailchimp.com/pricing/marketing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "Free plan: 250 contacts, 500 monthly email sends and 250 daily sends.",
+              "Essentials starts at $13/month and Standard starts at $20/month; contact count and checkout configuration affect the final amount.",
+              "Essentials and Standard offer 14-day trials; valid payment information is required. Premium displays a $350/month 12-month offer but is not treated as a stable base price."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official page rechecked; shown prices are starting/selected-contact prices and may vary with contact count and offer terms."
           }
         ],
         "review": {
@@ -765,7 +808,7 @@
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official Mailchimp pricing selector rechecked 2026-12-28 at 500 contacts. Free limits, Essentials/Standard list prices and 14-day trial confirmed; introductory offer retained separately from list price. Profile remains in_progress pending independent review."
+          "notes": "Official Mailchimp pricing selector rechecked 2026-12-28 at 500 contacts. Free limits, Essentials/Standard list prices and 14-day trial confirmed; introductory offer retained separately from list price. Profile remains in_progress pending independent review. Current prices, free limits and trial terms rechecked against the official pricing page; independent review remains pending."
         }
       }
     },
