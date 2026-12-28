@@ -200,3 +200,9 @@ All 5,369 signals remain `candidate_needs_review` with `verified: false`. These 
 - This refresh does not independently verify claims and must not promote profiles to verified. No Main, Supabase, Production or public catalog write is authorized.
 
 - Catalog workflow now cancels superseded runs on the same branch so only the newest full-catalog audit continues; this avoids duplicate 1,250-ID scans during rapid enrichment batches.
+
+## Authoritative PR #208 source audit snapshot — 2026-12-29
+
+- Run this full-catalog scan from the primary D1.6 branch `work/d1-6-missing-profiles-160-170-20261219` after the parallel PR #209 audit wrote to the shared `d1-6-audit-reports` branch.
+- The report-only branch is shared and last-writer-wins; record this run as the authoritative PR #208 snapshot. PR #209 is diverged and its audit snapshot must not be treated as the PR #208 branch state.
+- Preserve the 1,250-ID review queue. Extracted candidate signals remain unverified and no profile is promoted to `verified` by this scan.
