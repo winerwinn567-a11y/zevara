@@ -192,3 +192,9 @@ All 5,369 signals remain `candidate_needs_review` with `verified: false`. These 
 - Typeform's current page does not state a fixed-duration free trial; its trial status is now `unknown`, while current response limits and plan prices are recorded.
 - Audit test baselines now use stable full-catalog bounds while exact metrics remain in the generated audit report; this prevents legitimate enrichment batches from failing tests solely because counts changed.
 - Full-catalog source scan must be refreshed after this batch; independent verification is still separate and no profile is promoted to `verified` by extraction alone.
+
+## Full-catalog source audit rerun after 2026-12-29 profile batch
+
+- Refresh the 1,250-ID source audit and pricing evidence review queue after the latest official-source recheck batch covering catalog IDs 1, 2, 6, 8, 9, 12, 16, 17, 20, 21, 22, 32, 38, 41, 42 and 43.
+- Preserve region-specific prices and mark dynamic or non-rendering pricing cards as requires_confirmation; Typeform's fixed-duration trial remains unknown where the current page does not state a duration.
+- This refresh does not independently verify claims and must not promote profiles to verified. No Main, Supabase, Production or public catalog write is authorized.
