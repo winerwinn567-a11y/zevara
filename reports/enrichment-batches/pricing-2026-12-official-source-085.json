@@ -117,9 +117,9 @@
               ]
             }
           ],
-          "pricingNotes": "Soda Core is open-source and free to self-host. Soda Cloud Free account is free forever for up to 3 datasets; new free accounts receive a 3-week trial of paid-tier functionality, then revert to Free limits. Paid account types are billed yearly/upfront and price/usage limits are listed in the account-specific pricing page; current public capture does not expose numeric Team/Enterprise prices. Request free account; paid plans quote/account-specific. Pricing remains held as requires_confirmation because the audit could not match the current pricingPageUrl to an official evidence record with the same checked date. Preserve captured amounts as candidate data only; do not describe them as current until the exact vendor pricing URL/date is rechecked.",
-          "pricingPageUrl": "https://launch.soda.io/databricks",
-          "checkedAt": "2026-12-27",
+          "pricingNotes": "Soda Core is open-source and free to self-host. Soda Cloud Free account is free forever for up to 3 datasets; new free accounts receive a 3-week trial of paid-tier functionality, then revert to Free limits. Paid account types are billed yearly/upfront and price/usage limits are listed in the account-specific pricing page; current public capture does not expose numeric Team/Enterprise prices. Request free account; paid plans quote/account-specific. The canonical /pricing route was rechecked 2026-12-28 and now redirects to the current product homepage, which directs buyers to book a demo but does not display a pricing table. The previously captured Free-account and 3-week trial terms are not reconfirmed on the current page; retain them as candidate-only and do not publish them as current.",
+          "pricingPageUrl": "https://soda.io/pricing",
+          "checkedAt": "2026-12-28",
           "status": "requires_confirmation",
           "freePlanEvidenceRefs": [
             "471-pricing",
@@ -155,13 +155,27 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Supplementary source capture only; profile pricing fields and reviewState unchanged pending independent claim-level review. Legal terms are supplementary evidence for free-account terms/limits, not a pricing comparison page."
+          },
+          {
+            "id": "soda-pricing-route-redirect-2026-12-28",
+            "url": "https://soda.io/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-28",
+            "evidenceLevel": "primary",
+            "supports": [
+              "The official /pricing route currently redirects to the Soda product homepage.",
+              "The current homepage directs prospective buyers to book a demo and does not display a public pricing table or numerical paid-plan price.",
+              "Prior Free-account and 3-week paid-tier trial claims are not reconfirmed by the current redirected page."
+            ],
+            "reviewer": null,
+            "notes": "Official Soda pricing URL rechecked 2026-12-28; it redirects to the homepage. Keep plan prices, Free tier and trial terms in requires_confirmation until a current pricing document is available."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-15",
+          "reviewedAt": "2026-12-28",
           "reviewer": null,
           "method": "official_source_review",
-          "notes": "In progress; check main Soda Cloud pricing page and confirm whether current plan/usage rates differ by launch or partner entry point. Current-price source/date mismatch flagged by D1.6 validator on 2026-12-28; independent/current-source recheck required."
+          "notes": "Official Soda /pricing route rechecked 2026-12-28; it redirects to the homepage and no current pricing table is exposed. Previously captured Free-account and trial terms remain requires_confirmation pending a current official pricing source."
         }
       }
     },
@@ -251,14 +265,15 @@
               "billingUnit": "Customized platform pricing based on users, tables monitored/tested and deployment; separate migration/validation and column-level lineage projects may be scoped.",
               "evidenceRefs": [
                 "472-pricing",
-                "472-demo"
+                "472-demo",
+                "datafold-quote-current-2026-12-28"
               ]
             }
           ],
-          "pricingNotes": "Datafold Cloud pricing is customized based on users and tables monitored/tested; generally purchased as a comprehensive platform by data teams. One-time migration conversion/validation and column-level lineage can be purchased separately. No fixed public list price or standard self-serve trial; request a quote. Pricing remains held as requires_confirmation because the audit could not match the current pricingPageUrl to an official evidence record with the same checked date. Preserve captured amounts as candidate data only; do not describe them as current until the exact vendor pricing URL/date is rechecked.",
-          "pricingPageUrl": "https://www.datafold.com/faq/how-does-datafolds-pricing-work/",
-          "checkedAt": "2026-12-27",
-          "status": "requires_confirmation"
+          "pricingNotes": "Datafold Cloud pricing is customized based on users and tables monitored/tested; generally purchased as a comprehensive platform by data teams. One-time migration conversion/validation and column-level lineage can be purchased separately. No fixed public list price or standard self-serve trial; request a quote. The former official pricing FAQ currently redirects to the vendor's Get Started quote form. The current form requests a 30-minute call and says an engineer can provide a ballpark after reviewing the use case; no public numerical price is shown. Keep user/table/complexity pricing drivers as historical official FAQ context, not a fixed current rate.",
+          "pricingPageUrl": "https://www.datafold.com/quote/",
+          "checkedAt": "2026-12-28",
+          "status": "custom_quote"
         },
         "evidence": [
           {
@@ -288,13 +303,27 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Datafold get-started/quote page."
+          },
+          {
+            "id": "datafold-quote-current-2026-12-28",
+            "url": "https://www.datafold.com/quote/",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-28",
+            "evidenceLevel": "primary",
+            "supports": [
+              "The current official Datafold Get Started page requests a 30-minute call to understand the buyer's problem.",
+              "The vendor states an engineer replies after the call and can provide a ballpark within one business day.",
+              "No public numerical platform price or self-serve subscription price is displayed."
+            ],
+            "reviewer": null,
+            "notes": "Official Datafold quote page rechecked 2026-12-28; sales-scoped pricing path confirmed. Prior FAQ on user/table and project-complexity drivers currently redirects; retain those drivers as historical context only."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-15",
+          "reviewedAt": "2026-12-28",
           "reviewer": null,
           "method": "official_source_review",
-          "notes": "In progress; confirm current Datafold product packaging, pricing basis and any minimum seat/table commitments with sales. Current-price source/date mismatch flagged by D1.6 validator on 2026-12-28; independent/current-source recheck required."
+          "notes": "Official Datafold quote page rechecked 2026-12-28; sales-scoped pricing path and no public numeric price confirmed. Pricing drivers from the former FAQ are not reasserted as current because that FAQ redirects. Profile remains in_progress pending independent review."
         }
       }
     },
