@@ -127,7 +127,7 @@
           "billingUnit": "Contact-count and plan dependent; price must be captured from a fixed live configuration.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://www.activecampaign.com/pricing",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2026-12-29",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -195,15 +195,17 @@
             }
           ],
           "freeTrialEvidenceRefs": [
-            "ac-faq"
+            "ac-faq",
+            "ac-pricing-2026-12-29"
           ],
           "trialDetails": {
             "durationDays": 14,
-            "creditCardRequired": "unknown",
+            "creditCardRequired": "no",
             "trialType": "limited",
             "notes": "Official FAQ says the trial lasts 14 days, includes up to 100 contacts and 100 emails, and exposes Professional-tier features. No charge occurs unless the user manually upgrades; card requirement was not explicit in the fetched FAQ.",
             "evidenceRefs": [
-              "ac-faq"
+              "ac-faq",
+              "ac-pricing-2026-12-29"
             ]
           },
           "pricingNotes": "Paid plan prices depend on contact count and billing term; the current pricing page did not expose stable numeric amounts for Plus, Pro or Enterprise. Rechecked 2026-12-28: live contact-count selector did not expose stable numeric amounts; retain requires_confirmation and null starting price.",
@@ -285,6 +287,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official page rechecked 2026-12-28; fixed-configuration price still needs confirmation."
+          },
+          {
+            "id": "ac-pricing-2026-12-29",
+            "url": "https://www.activecampaign.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "Current official pricing page offers a 14-day free trial with email sign-up.",
+              "The page explicitly states no credit card is needed to start the 14-day trial.",
+              "Paid pricing remains contact-count and billing-term dependent; the page does not expose stable fixed amounts for all tiers."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Live official page rechecked 2026-12-29. This confirms trial terms only; it does not resolve fixed paid pricing."
           }
         ],
         "review": {
@@ -292,7 +308,7 @@
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official-source first pass only. Legacy price $9 and legacy subjective pros/cons are not promoted. Needs independent review and fixed-configuration price confirmation. Official pricing page rechecked 2026-12-28; fixed-configuration price and independent claim review remain pending."
+          "notes": "Official-source first pass only. Legacy price $9 and legacy subjective pros/cons are not promoted. Needs independent review and fixed-configuration price confirmation. Official pricing page rechecked 2026-12-28; fixed-configuration price and independent claim review remain pending. Current official pricing page rechecked 2026-12-29: 14-day trial is explicitly no-card; fixed paid prices remain contact-count dependent. Profile stays in_progress and pricing requires_confirmation."
         }
       }
     },
@@ -381,12 +397,12 @@
           "freeTrial": "yes",
           "currency": "USD",
           "region": "United States",
-          "startingPrice": null,
+          "startingPrice": 13,
           "billingInterval": "monthly",
           "billingUnit": "per account at 500 contacts for Essentials; verify exact checkout and applicable taxes",
           "minimumSeats": 1,
           "pricingPageUrl": "https://mailchimp.com/pricing/marketing/",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2026-12-29",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -400,21 +416,23 @@
               "region": "United States",
               "evidenceRefs": [
                 "mc-pricing",
-                "mc-pricing-2026-12-28"
+                "mc-pricing-2026-12-28",
+                "mc-pricing-2026-12-29"
               ]
             },
             {
               "name": "Essentials",
               "status": "available",
-              "price": null,
+              "price": 13,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "starting price at 500 contacts; actual price varies by audience size and billing configuration",
+              "billingUnit": "Starting at $13/month; actual amount varies by selected contact tier and billing configuration.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
                 "mc-pricing",
-                "mc-pricing-2026-12-28"
+                "mc-pricing-2026-12-28",
+                "mc-pricing-2026-12-29"
               ],
               "priceFormula": "Contact-tier pricing; amount depends on audience size and billing configuration; current page extraction did not expose a stable numeric amount.",
               "priceNotes": "Previous draft amount $13/month at 500 contacts; not confirmed in current page fetch."
@@ -422,15 +440,16 @@
             {
               "name": "Standard",
               "status": "available",
-              "price": null,
+              "price": 20,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "starting price at 500 contacts; page separately offers a 14-day trial",
+              "billingUnit": "Starting at $20/month; actual amount varies by selected contact tier and billing configuration.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
                 "mc-pricing",
-                "mc-pricing-2026-12-28"
+                "mc-pricing-2026-12-28",
+                "mc-pricing-2026-12-29"
               ],
               "priceFormula": "Contact-tier pricing; amount depends on audience size and billing configuration; current page extraction did not expose a stable numeric amount.",
               "priceNotes": "Previous draft amount $20/month at 500 contacts; not confirmed in current page fetch."
@@ -446,7 +465,8 @@
               "region": "United States",
               "evidenceRefs": [
                 "mc-pricing",
-                "mc-pricing-2026-12-28"
+                "mc-pricing-2026-12-28",
+                "mc-pricing-2026-12-29"
               ],
               "priceFormula": "Contact-count based; accounts above 250,000 contacts require Sales for custom pricing; exact amount not exposed."
             }
@@ -457,18 +477,20 @@
           ],
           "freeTrialEvidenceRefs": [
             "mc-pricing",
-            "mc-pricing-2026-12-28"
+            "mc-pricing-2026-12-28",
+            "mc-trial-terms-2026-12-29"
           ],
           "trialDetails": {
             "durationDays": 14,
-            "creditCardRequired": "yes",
+            "creditCardRequired": "unknown",
             "trialType": "limited",
-            "notes": "Standard and Essentials trials last 14 days and require valid payment information. Qualified new customers may receive a one-month Premium trial through Sales; terms differ.",
+            "notes": "Official terms describe two 14-day trial paths: the standard paid-plan trial requires valid payment information, while a separate eligible no-card trial is limited to 100 email sends. Eligibility and contact tier apply; do not state a universal card requirement.",
             "evidenceRefs": [
-              "mc-pricing"
+              "mc-pricing",
+              "mc-trial-terms-2026-12-29"
             ]
           },
-          "pricingNotes": "Current page confirms free-tier limits and a 14-day Standard/Essentials trial, but the contact-tier price calculator did not expose stable amounts. Prior draft prices ($13 Essentials and $20 Standard at 500 contacts) are retained only in notes and must not be treated as current. Rechecked 2026-12-28: Free remains 250 contacts/500 monthly sends/250 daily; Essentials and Standard 14-day trial confirmed. Paid prices remain null pending fixed contact-tier confirmation.",
+          "pricingNotes": "Current official page: Free up to 250 contacts; Essentials starts at $13/month; Standard starts at $20/month. Prices vary by contact tier and billing configuration. Standard/Essentials have a 14-day trial, with both paid-info and eligible no-card/100-email paths described in official terms. Premium is contact-tier/sales dependent.",
           "limits": [
             {
               "metric": "Contacts",
@@ -567,6 +589,34 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official page rechecked 2026-12-28; paid prices remain variable and are not promoted as fixed."
+          },
+          {
+            "id": "mc-pricing-2026-12-29",
+            "url": "https://mailchimp.com/pricing/marketing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "Free plan: up to 250 contacts and $0/month.",
+              "Essentials starts at $13/month; Standard starts at $20/month; actual amount depends on contact tier and billing configuration.",
+              "Standard and Essentials display a 14-day free-trial offer."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Live official US pricing page rechecked 2026-12-29. Starting prices are not universal fixed prices; contact tier and offer eligibility apply."
+          },
+          {
+            "id": "mc-trial-terms-2026-12-29",
+            "url": "https://mailchimp.com/legal/promotional-offer-terms/",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "Standard paid-plan 14-day trial offer requires valid payment information.",
+              "A separate eligible no-credit-card 14-day trial is available for up to 100 email sends.",
+              "No-card trial eligibility is restricted; if no payment method is added, account changes to the Free plan after trial."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official trial and discount terms rechecked 2026-12-29; distinct trial paths must not be collapsed into a universal card requirement."
           }
         ],
         "review": {
@@ -574,7 +624,7 @@
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official pricing page first pass. Legacy $13 is consistent with Essentials starting price in the retrieved USD view but cannot be assumed to be the old record's intended plan. Pros/cons and ratings remain unverified. Official pricing page rechecked 2026-12-28; free limits and trial refreshed, variable paid prices remain unconfirmed."
+          "notes": "Official pricing page first pass. Legacy $13 is consistent with Essentials starting price in the retrieved USD view but cannot be assumed to be the old record's intended plan. Pros/cons and ratings remain unverified. Official pricing page rechecked 2026-12-28; free limits and trial refreshed, variable paid prices remain unconfirmed. Official pricing and trial terms rechecked 2026-12-29. Updated Essentials/Standard starting prices and corrected trial card requirement to unknown because both card-required and eligible no-card trial variants exist. Profile remains in_progress."
         }
       }
     },
