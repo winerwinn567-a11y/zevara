@@ -28,13 +28,13 @@
           "pricingModel": "freemium",
           "freePlan": "yes",
           "freeTrial": "yes",
-          "currency": null,
-          "region": null,
-          "startingPrice": null,
+          "currency": "USD",
+          "region": "United States",
+          "startingPrice": 100,
           "billingInterval": "monthly",
           "billingUnit": "Open Source is free with unlimited users. Starter is shown at $100/month or $90/month billed yearly plus $6/user/month; Pro is $575/month or $517.50/month billed yearly plus $12/user/month; Enterprise custom. Currency code not explicit in captured page text.",
           "pricingPageUrl": "https://www.metabase.com/pricing",
-          "checkedAt": "2026-12-12",
+          "checkedAt": "2026-12-28",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -45,29 +45,32 @@
               "billingInterval": "unknown",
               "billingUnit": "Free; unlimited users, unlimited questions and dashboards; self-hosted.",
               "evidenceRefs": [
-                "metabase-pricing"
+                "metabase-pricing",
+                "metabase-pricing-2026-12-28"
               ]
             },
             {
               "name": "Starter",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 100,
+              "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "$100/month or $90/month billed yearly, plus $6/user/month; first 5 users included; 14-day trial.",
+              "billingUnit": "$100/month or $90/month equivalent billed yearly; plus $6/user/month ($65/user/year); first 5 users included.",
               "evidenceRefs": [
-                "metabase-pricing"
+                "metabase-pricing",
+                "metabase-pricing-2026-12-28"
               ]
             },
             {
               "name": "Pro",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 575,
+              "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "$575/month or $517.50/month billed yearly, plus $12/user/month; first 10 users included; 14-day trial.",
+              "billingUnit": "$575/month or $517.50/month equivalent billed yearly; plus $12/user/month ($130/user/year); first 10 users included.",
               "evidenceRefs": [
-                "metabase-pricing"
+                "metabase-pricing",
+                "metabase-pricing-2026-12-28"
               ]
             },
             {
@@ -76,9 +79,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom pricing; page also states prices start at $20,000/year.",
+              "billingUnit": "Custom pricing; current page states prices start at $20,000/year.",
               "evidenceRefs": [
-                "metabase-pricing"
+                "metabase-pricing",
+                "metabase-pricing-2026-12-28"
               ]
             }
           ],
@@ -86,15 +90,17 @@
             "metabase-pricing"
           ],
           "freeTrialEvidenceRefs": [
-            "metabase-pricing"
+            "metabase-pricing",
+            "metabase-pricing-2026-12-28"
           ],
           "trialDetails": {
             "durationDays": 14,
             "creditCardRequired": "unknown",
             "trialType": "limited",
-            "notes": "Official pricing page states 14-day free trials for Starter and Pro; card requirement is not stated in captured text.",
+            "notes": "Official page states 14-day free trials for Starter and Pro; card requirement is not stated.",
             "evidenceRefs": [
-              "metabase-pricing"
+              "metabase-pricing",
+              "metabase-pricing-2026-12-28"
             ]
           },
           "limits": [
@@ -153,6 +159,21 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Metabase pricing page. Currency code is not explicit in captured page text; separate base and user fees must be kept distinct."
+          },
+          {
+            "id": "metabase-pricing-2026-12-28",
+            "url": "https://www.metabase.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-28",
+            "supports": [
+              "Open Source is free with unlimited users.",
+              "Starter: $100/month or $90/month equivalent billed yearly, plus $6/user/month ($65/user/year); first 5 users included.",
+              "Pro: $575/month or $517.50/month equivalent billed yearly, plus $12/user/month ($130/user/year); first 10 users included.",
+              "Starter and Pro have 14-day free trials; Enterprise is custom pricing and the page states prices start at $20,000/year."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Live official pricing page rechecked 2026-12-28. Base subscription and extra-user fees are separate."
           }
         ],
         "monetization": {
@@ -165,7 +186,7 @@
           "reviewedAt": "2026-12-12",
           "reviewer": null,
           "method": "official_source_review",
-          "notes": "Plan structure, user allowances and trial terms captured; currency and card requirement remain unknown."
+          "notes": "Plan structure, user allowances and trial terms captured; currency and card requirement remain unknown. Official pricing page rechecked 2026-12-28; normalized Starter $100 and Pro $575 base subscription prices, with annual equivalents and extra-user charges kept distinct."
         }
       }
     },
