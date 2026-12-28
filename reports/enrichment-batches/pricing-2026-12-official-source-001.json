@@ -421,25 +421,73 @@
           "freeTrial": "yes",
           "currency": "USD",
           "region": "United States",
-          "startingPrice": 18,
+          "startingPrice": 21,
           "billingInterval": "annually",
-          "billingUnit": "per user per month, billed yearly; promotional starting price displayed",
+          "billingUnit": "per user/month standard list price; annual subscription; current offer shown at $18, duration not disclosed",
           "minimumSeats": 1,
           "pricingPageUrl": "https://www.microsoft.com/en-us/copilot/pricing/business",
-          "checkedAt": "2026-12-12",
-          "status": "requires_confirmation",
+          "checkedAt": "2026-12-29",
+          "status": "current",
           "plans": [
             {
               "name": "Microsoft 365 Copilot Business",
               "status": "available",
-              "price": 18,
+              "price": 21,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "per user per month, billed yearly; page displays a promotional price reduced from USD 21",
+              "billingUnit": "USD 21/user/month standard list price; current page shows USD 18 promotional price with terms not stated",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "mscopilot-price"
+                "mscopilot-price",
+                "microsoft-copilot-business-pricing-current-2026-12-29"
+              ],
+              "priceOptions": [
+                {
+                  "price": 21,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "per user/month standard list price, billed yearly",
+                  "region": "United States",
+                  "countryCode": "US",
+                  "status": "current",
+                  "checkedAt": "2026-12-29",
+                  "promotionDurationMonths": null,
+                  "promotionEligibility": null,
+                  "evidenceRefs": [
+                    "microsoft-copilot-business-pricing-current-2026-12-29"
+                  ]
+                },
+                {
+                  "price": 18,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "per user/month promotional annual price, billed yearly",
+                  "region": "United States",
+                  "countryCode": "US",
+                  "status": "requires_confirmation",
+                  "checkedAt": "2026-12-29",
+                  "promotionDurationMonths": null,
+                  "promotionEligibility": "Official page displays USD 18 reduced from USD 21, but the offer duration and eligibility are not stated in the captured page. Keep the promotional amount held until terms are confirmed.",
+                  "evidenceRefs": [
+                    "microsoft-copilot-business-pricing-current-2026-12-29"
+                  ]
+                },
+                {
+                  "price": 25.2,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per user/month, monthly subscription",
+                  "region": "United States",
+                  "countryCode": "US",
+                  "status": "current",
+                  "checkedAt": "2026-12-29",
+                  "promotionDurationMonths": null,
+                  "promotionEligibility": null,
+                  "evidenceRefs": [
+                    "microsoft-copilot-business-pricing-current-2026-12-29"
+                  ]
+                }
               ]
             },
             {
@@ -452,11 +500,21 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "mscopilot-price"
+                "mscopilot-price",
+                "microsoft-copilot-business-pricing-current-2026-12-29"
               ]
             }
           ],
-          "pricingNotes": "This source covers Microsoft 365 Copilot business add-on plans, not the full standalone Copilot consumer experience. Promotional pricing, eligibility and trial terms require confirmation before publishing a starting price."
+          "pricingNotes": "This profile covers the Microsoft 365 Copilot Business add-on only, not consumer Copilot or Microsoft 365 Business Standard/Premium bundles. Standard annual list price is USD 21/user/month; the current page displays USD 18/user/month but does not state promotion duration/eligibility, so that offer remains requires_confirmation. Monthly billing is USD 25.20/user/month. The page offers a 1-month trial; card requirement remains unknown. Advanced AI features may incur usage-based billing.",
+          "trialDetails": {
+            "durationDays": 30,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "Official page displays Try free for 1 month for Microsoft 365 Copilot Business. Exact card requirement and conversion terms are in linked trial terms and not inferred here.",
+            "evidenceRefs": [
+              "microsoft-copilot-business-pricing-current-2026-12-29"
+            ]
+          }
         },
         "evidence": [
           {
@@ -471,14 +529,31 @@
             ],
             "evidenceLevel": "primary",
             "notes": "Pricing scope is business plans bundled as Microsoft 365 Copilot, not necessarily standalone Copilot consumer plans."
+          },
+          {
+            "id": "microsoft-copilot-business-pricing-current-2026-12-29",
+            "url": "https://www.microsoft.com/en-us/copilot/pricing/business",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Microsoft 365 Copilot Business add-on standard annual list price USD 21/user/month.",
+              "Current page displays a reduced annual price of USD 18/user/month; offer duration and eligibility are not stated in the captured page, so promotional amount is held separately.",
+              "Monthly subscription price USD 25.20/user/month.",
+              "Official page offers a 1-month free trial; card requirement is not stated in the captured pricing page.",
+              "Advanced AI features have usage-based billing; Microsoft 365 apps are not included in this add-on plan.",
+              "Separate Microsoft 365 Business Standard/Premium bundles have different prices and are not included in this profile."
+            ],
+            "reviewer": null,
+            "notes": "Official Microsoft 365 Copilot Business pricing page rechecked 2026-12-29. Add-on pricing is kept separate from Microsoft 365 bundles and consumer Copilot."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-12",
+          "reviewedAt": "2026-12-29",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Initial pricing evidence capture from official vendor pricing page; requires independent review and schema validation before publication."
+          "notes": "Official Microsoft 365 Copilot Business pricing page rechecked 2026-12-29. Annual list price, monthly rate and 1-month trial confirmed; current $18 annual offer remains held because duration/eligibility are not disclosed. Bundle prices and consumer Copilot are excluded. Profile remains in_progress pending independent review."
         }
       }
     },
