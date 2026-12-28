@@ -567,8 +567,8 @@
                 "mailchimp-pricing-current-2026-12-28",
                 "mc-pricing-current-2026-12-29"
               ],
-              "priceFormula": "Contact-tier pricing; amount depends on audience size and billing configuration; current page extraction did not expose a stable numeric amount.",
-              "priceNotes": "Previous draft amount $13/month at 500 contacts; not confirmed in current page fetch.",
+              "priceFormula": "Contact-tier pricing; USD 13/month starting price at 500 contacts; amount changes with audience size.",
+              "priceNotes": "USD 13/month starting price at 500 contacts. The page also displays USD 11.05/month for 12 months, but offer text restricts the 15% discount to 10,000+ contacts while the selector shows 500; promotional amount held as requires_confirmation.",
               "priceOptions": [
                 {
                   "price": 13,
@@ -592,10 +592,10 @@
                   "billingUnit": "12-month introductory rate shown in the USD pricing selector",
                   "region": "United States",
                   "countryCode": "US",
-                  "status": "promotional",
+                  "status": "requires_confirmation",
                   "checkedAt": "2026-12-28",
                   "promotionDurationMonths": 12,
-                  "promotionEligibility": "Introductory 12-month offer shown on the official page; exact eligibility/renewal terms must be confirmed at checkout.",
+                  "promotionEligibility": "Page says 15% off is for businesses with 10,000+ contacts, but the default 500-contact selector also displays USD 11.05; eligibility/contact threshold conflict unresolved. Do not publish as a 500-contact promotion.",
                   "evidenceRefs": [
                     "mailchimp-pricing-current-2026-12-28"
                   ]
@@ -616,8 +616,8 @@
                 "mailchimp-pricing-current-2026-12-28",
                 "mc-pricing-current-2026-12-29"
               ],
-              "priceFormula": "Contact-tier pricing; amount depends on audience size and billing configuration; current page extraction did not expose a stable numeric amount.",
-              "priceNotes": "Previous draft amount $20/month at 500 contacts; not confirmed in current page fetch.",
+              "priceFormula": "Contact-tier pricing; USD 20/month starting price at 500 contacts; amount changes with audience size.",
+              "priceNotes": "USD 20/month starting price at 500 contacts. The page also displays USD 17/month for 12 months, but offer text restricts the 15% discount to 10,000+ contacts while the selector shows 500; promotional amount held as requires_confirmation.",
               "priceOptions": [
                 {
                   "price": 20,
@@ -641,10 +641,10 @@
                   "billingUnit": "12-month introductory rate shown in the USD pricing selector",
                   "region": "United States",
                   "countryCode": "US",
-                  "status": "promotional",
+                  "status": "requires_confirmation",
                   "checkedAt": "2026-12-28",
                   "promotionDurationMonths": 12,
-                  "promotionEligibility": "Introductory 12-month offer shown on the official page; exact eligibility/renewal terms must be confirmed at checkout.",
+                  "promotionEligibility": "Page says 15% off is for businesses with 10,000+ contacts, but the default 500-contact selector also displays USD 17; eligibility/contact threshold conflict unresolved. Do not publish as a 500-contact promotion.",
                   "evidenceRefs": [
                     "mailchimp-pricing-current-2026-12-28"
                   ]
@@ -654,18 +654,50 @@
             {
               "name": "Premium",
               "status": "available",
-              "price": null,
+              "price": 350,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "higher-volume tier; live price depends on contact selection",
+              "billingUnit": "at the displayed 10,000-contact configuration; contact-tier pricing; higher volumes require sales.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
                 "mc-pricing",
                 "mc-pricing-current-2026-12-29"
               ],
-              "priceFormula": "Contact-count based; accounts above 250,000 contacts require Sales for custom pricing; exact amount not exposed.",
-              "priceNotes": "Current page displays a $350/month 12-month offer for a selected contact configuration; not normalized as the standard starting price."
+              "priceFormula": "Contact-tier pricing; USD 350/month at 10,000 contacts; larger lists require a custom sales quote.",
+              "priceNotes": "Official selector displays USD 350/month at 10,000 contacts and a separate 15% introductory discount (USD 297.50/month) for the first 12 months.",
+              "priceOptions": [
+                {
+                  "price": 350,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per account/month at 10,000 contacts",
+                  "region": "United States",
+                  "countryCode": "US",
+                  "status": "current",
+                  "checkedAt": "2026-12-29",
+                  "promotionDurationMonths": null,
+                  "promotionEligibility": null,
+                  "evidenceRefs": [
+                    "mc-pricing-current-2026-12-29"
+                  ]
+                },
+                {
+                  "price": 297.5,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per account/month at 10,000 contacts; 15% off for 12 months",
+                  "region": "United States",
+                  "countryCode": "US",
+                  "status": "promotional",
+                  "checkedAt": "2026-12-29",
+                  "promotionDurationMonths": 12,
+                  "promotionEligibility": "Official page states 15% off for businesses with 10,000+ contacts; Premium selector is set to 10,000 contacts.",
+                  "evidenceRefs": [
+                    "mc-pricing-current-2026-12-29"
+                  ]
+                }
+              ]
             }
           ],
           "freePlanEvidenceRefs": [
@@ -676,15 +708,14 @@
           ],
           "trialDetails": {
             "durationDays": 14,
-            "creditCardRequired": "yes",
+            "creditCardRequired": "unknown",
             "trialType": "limited",
-            "notes": "Standard and Essentials: 14-day trial; valid payment information required. Qualified new customers may receive a separate one-month Premium trial through Sales; terms differ.",
+            "notes": "Standard and Essentials display 14-day trials. The page includes a no-credit-card note for Essentials when sending up to 100 emails without payment info, but the general card requirement is not explicit for all plans. Qualified new customers may receive a separate one-month Premium trial through Sales; do not conflate it with the 14-day self-serve trial.",
             "evidenceRefs": [
-              "mailchimp-pricing-current-2026-12-28",
               "mc-pricing-current-2026-12-29"
             ]
           },
-          "pricingNotes": "Current USD pricing selector at 500 contacts: Essentials starts at $13/month and Standard at $20/month. The page also displays 12-month introductory rates ($11.05 and $17 respectively); eligibility and renewal terms must be confirmed at checkout. Free supports 250 contacts, 500 monthly sends and 250 daily sends. Premium above 250,000 contacts requires Sales. Current official pricing page rechecked 2026-12-29; paid starting prices are contact-tier dependent.",
+          "pricingNotes": "Current US pricing selector: Free supports 250 contacts, 500 monthly sends and 250 daily sends. Essentials starts at $13/month at 500 contacts and Standard at $20/month at 500 contacts; monthly send limits are 10x and 12x the selected contact count respectively. Premium starts at $350/month at 10,000 contacts. The page shows 15% introductory discounts for 12 months; Premium's 10,000-contact offer is explicit ($297.50/month), while the Essentials/Standard displayed promo amounts conflict with the 10,000+ contact eligibility text and remain requires_confirmation. Trial is 14 days for Standard and Essentials; card requirement is unknown for Standard.",
           "limits": [
             {
               "metric": "Contacts",
@@ -722,6 +753,30 @@
               "status": "available",
               "evidenceRefs": [
                 "mc-pricing",
+                "mc-pricing-current-2026-12-29"
+              ]
+            },
+            {
+              "metric": "Monthly email sends",
+              "planName": "Essentials",
+              "value": 5000,
+              "unit": "emails",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "mc-pricing-current-2026-12-29"
+              ]
+            },
+            {
+              "metric": "Monthly email sends",
+              "planName": "Standard",
+              "value": 6000,
+              "unit": "emails",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
                 "mc-pricing-current-2026-12-29"
               ]
             }
@@ -780,13 +835,11 @@
             "evidenceLevel": "primary",
             "supports": [
               "Free plan: up to 250 contacts, 500 monthly sends and 250 daily sends.",
-              "Essentials starts at USD 13/month at 500 contacts; Standard starts at USD 20/month at 500 contacts.",
-              "Official selector displays 12-month introductory rates of USD 11.05/month for Essentials and USD 17/month for Standard; exact eligibility/renewal terms require checkout confirmation.",
-              "Essentials and Standard 14-day trials require valid payment information.",
-              "Premium above 250,000 contacts requires Sales; contact and send overages may apply."
+              "Essentials and Standard 14-day trial offer is shown in the official pricing selector.",
+              "Previous capture showed starting prices of USD 13/month for Essentials and USD 20/month for Standard at 500 contacts; current 2026-12-29 capture provides the more complete offer/limit context."
             ],
             "reviewer": null,
-            "notes": "Official Mailchimp Marketing pricing page rechecked 2026-12-28; 500-contact USD configuration and trial terms captured."
+            "notes": "Historical official pricing-page capture from 2026-12-28. Superseded by 2026-12-29 recheck for promotion eligibility and card requirements; do not rely on this capture alone for those terms."
           },
           {
             "id": "mc-pricing-current-2026-12-29",
@@ -794,21 +847,24 @@
             "sourceType": "official_pricing_page",
             "checkedAt": "2026-12-29",
             "supports": [
-              "Free plan: 250 contacts, 500 monthly email sends and 250 daily sends.",
-              "Essentials starts at $13/month and Standard starts at $20/month; contact count and checkout configuration affect the final amount.",
-              "Essentials and Standard offer 14-day trials; valid payment information is required. Premium displays a $350/month 12-month offer but is not treated as a stable base price."
+              "Free plan: 250 contacts, 500 monthly email sends and 250 daily email sends.",
+              "Essentials at 500 contacts: starts at USD 13/month; monthly send limit is 10 times maximum contact count (5,000 sends/month at 500 contacts).",
+              "Standard at 500 contacts: starts at USD 20/month; monthly send limit is 12 times maximum contact count (6,000 sends/month at 500 contacts).",
+              "Essentials and Standard display 14-day free trials; current page does not clearly establish a universal payment-card requirement. Essentials page includes a no-credit-card note for sending up to 100 emails without payment info.",
+              "Standard and Essentials display promotional values USD 17/month and USD 11.05/month for 12 months, but the page's offer text says 15% off is for businesses with 10,000+ contacts while the default selector shows 500 contacts; hold these two promo values as requires_confirmation until eligibility is reconciled.",
+              "Premium at the displayed 10,000-contact configuration starts at USD 350/month and shows USD 297.50/month for the first 12 months (15% off); larger contact lists require sales/custom pricing."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official page rechecked; shown prices are starting/selected-contact prices and may vary with contact count and offer terms."
+            "notes": "Official Mailchimp Marketing pricing page rechecked 2026-12-29. The default selector shows 500 contacts for Essentials/Standard and 10,000 for Premium. The 10,000+ contact discount eligibility conflicts with the default 500-contact selector for Essentials/Standard promo amounts; those two promotions are held, not published as general 500-contact offers."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-28",
+          "reviewedAt": "2026-12-29",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official Mailchimp pricing selector rechecked 2026-12-28 at 500 contacts. Free limits, Essentials/Standard list prices and 14-day trial confirmed; introductory offer retained separately from list price. Profile remains in_progress pending independent review. Current prices, free limits and trial terms rechecked against the official pricing page; independent review remains pending."
+          "notes": "Official Mailchimp pricing page rechecked 2026-12-29. Free limits, 500-contact Essentials/Standard list prices, send limits and 14-day trial captured. 10,000+ contact promotion eligibility conflicts with the default 500-contact selector for Essentials/Standard and remains held; Premium 10,000-contact offer is captured separately. Profile remains in_progress pending independent review."
         }
       }
     },
