@@ -184,3 +184,11 @@ All 5,369 signals remain `candidate_needs_review` with `verified: false`. These 
 - Refresh all 1,250 profiles after official pricing-page rechecks for ActiveCampaign (1), Mailchimp (2), Kit/ConvertKit (4), Notion (9), monday.com (10), Canva (14), QuickBooks (15), Xero US (16) and Wave (17).
 - The audit should preserve configuration-specific prices (contact counts, seats, region, annual/monthly billing), separate list prices from introductory offers, and keep incomplete checkout/eligibility terms explicit.
 - The current pricing audit test inventory includes 624 price options after the additional plan-level options were added; no profile is promoted to verified by this source refresh.
+
+
+## 2026-12-29 profile recheck batch
+- Official pricing-page rechecks were added for catalog IDs 1, 2, 6, 8, 9, 12, 16, 17, 20, 21, 22, 32, 38, 41, 42 and 43.
+- Numeric claims were updated only where the current vendor page exposed them. Localized AUD/INR/JPY captures were kept separate from US USD claims; dynamic price cards that did not render remain `requires_confirmation`.
+- Typeform's current page does not state a fixed-duration free trial; its trial status is now `unknown`, while current response limits and plan prices are recorded.
+- Audit test baselines now use stable full-catalog bounds while exact metrics remain in the generated audit report; this prevents legitimate enrichment batches from failing tests solely because counts changed.
+- Full-catalog source scan must be refreshed after this batch; independent verification is still separate and no profile is promoted to `verified` by extraction alone.
