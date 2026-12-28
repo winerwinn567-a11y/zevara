@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-28T17:35:18.634Z",
+  "generatedAt": "2026-12-28T17:35:40.030Z",
   "purpose": "Per-tool pricing evidence review queue. This is an internal research worklist, not publishable pricing data.",
   "rules": [
     "Every catalog ID must have exactly one queue item.",
@@ -13,20 +13,20 @@
     "catalogCount": 1250,
     "profiledCount": 1250,
     "unprofiledCount": 0,
-    "candidateSignalsNeedsReviewCount": 739,
-    "pricingPageReachableNoSignalsCount": 117,
+    "candidateSignalsNeedsReviewCount": 741,
+    "pricingPageReachableNoSignalsCount": 118,
     "homepageOnlyNeedsPricingSourceCount": 74,
-    "noReachableSourceCount": 161,
-    "requiresConfirmationCount": 159,
-    "totalCandidateEvidencePages": 975,
-    "totalCandidateSignals": 6306,
+    "noReachableSourceCount": 163,
+    "requiresConfirmationCount": 154,
+    "totalCandidateEvidencePages": 980,
+    "totalCandidateSignals": 6325,
     "signalCounts": {
       "free_trial": 400,
-      "usage_limit": 1126,
-      "billing_interval": 1729,
-      "price": 2353,
-      "free_plan": 196,
-      "custom_quote": 502
+      "usage_limit": 1128,
+      "billing_interval": 1732,
+      "price": 2364,
+      "free_plan": 194,
+      "custom_quote": 507
     }
   },
   "items": [
@@ -145,7 +145,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-29"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "resolve_conflicting_vendor_source_claims"
@@ -157,7 +157,7 @@
       "officialHomepageUrl": "https://mailchimp.com/",
       "profileBatch": "email-marketing-001.json",
       "profileReviewState": "in_progress",
-      "pricingStatus": "candidate_signals_needs_review",
+      "pricingStatus": "requires_confirmation",
       "candidateEvidence": [
         {
           "url": "https://mailchimp.com/pricing/marketing/",
@@ -170,8 +170,16 @@
       "signals": [
         {
           "type": "price",
+          "match": "$20 /month",
+          "context": "000 500,001-1,000,000 1,000,000+ Try for free Try free for 14 days Free for 14 days Then, starts at $20 /month† per month† Save 15% on 10,000+ contacts Save 15% on 10,000+ contacts $ 20 00 /mo for 12 months per month for 12 months",
+          "sourceUrl": "https://mailchimp.com/pricing/marketing/",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "price",
           "match": "$ 20",
-          "context": "days Then, starts at 0 /month† per month† Save 15% on 10,000+ contacts Save 15% on 10,000+ contacts $ 20 00 /mo for 12 months per month for 12 months Then, starts at /month† per month† Start Free Trial Start Free Trial Buy N",
+          "context": "ys Then, starts at $20 /month† per month† Save 15% on 10,000+ contacts Save 15% on 10,000+ contacts $ 20 00 /mo for 12 months per month for 12 months Then, starts at /month† per month† Start Free Trial Start Free Trial Buy N",
           "sourceUrl": "https://mailchimp.com/pricing/marketing/",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -219,14 +227,14 @@
         {
           "type": "billing_interval",
           "match": "per month",
-          "context": "1-1,000,000 1,000,000+ Try for free Try free for 14 days Free for 14 days Then, starts at 0 /month† per month† Save 15% on 10,000+ contacts Save 15% on 10,000+ contacts $ 20 00 /mo for 12 months per month for 12 months Then, star",
+          "context": "1,000,000 1,000,000+ Try for free Try free for 14 days Free for 14 days Then, starts at $20 /month† per month† Save 15% on 10,000+ contacts Save 15% on 10,000+ contacts $ 20 00 /mo for 12 months per month for 12 months Then, star",
           "sourceUrl": "https://mailchimp.com/pricing/marketing/",
           "verified": false,
           "reviewState": "candidate_needs_review"
         }
       ],
       "signalCounts": {
-        "price": 1,
+        "price": 2,
         "free_plan": 1,
         "free_trial": 3,
         "usage_limit": 1,
@@ -259,10 +267,10 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-29"
+          "value": "2026-12-28"
         }
       },
-      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
+      "nextAction": "resolve_conflicting_vendor_source_claims"
     },
     {
       "catalogId": 3,
@@ -441,7 +449,7 @@
       "officialHomepageUrl": "https://kit.com/",
       "profileBatch": "email-marketing-001.json",
       "profileReviewState": "in_progress",
-      "pricingStatus": "no_reachable_source",
+      "pricingStatus": "requires_confirmation",
       "candidateEvidence": [],
       "signals": [],
       "signalCounts": {},
@@ -472,10 +480,10 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-28"
+          "value": "2026-12-05"
         }
       },
-      "nextAction": "retry_official_source_or_find_vendor_owned_documentation"
+      "nextAction": "resolve_conflicting_vendor_source_claims"
     },
     {
       "catalogId": 5,
@@ -535,10 +543,10 @@
       "officialHomepageUrl": "https://www.hubspot.com/",
       "profileBatch": "crm-productivity-project-management-001.json",
       "profileReviewState": "in_progress",
-      "pricingStatus": "pricing_page_reachable_no_signals",
+      "pricingStatus": "requires_confirmation",
       "candidateEvidence": [
         {
-          "url": "https://www.hubspot.com/pricing/suite?currencyCode=USD",
+          "url": "https://www.hubspot.com/pricing/crm/",
           "title": "Pricing | HubSpot",
           "canonicalUrl": null,
           "sourceTrust": "catalog_candidate_same_official_host",
@@ -581,10 +589,10 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-28"
+          "value": "2026-12-05"
         }
       },
-      "nextAction": "inspect_pricing_page_for_rendered_or_unparsed_terms"
+      "nextAction": "resolve_conflicting_vendor_source_claims"
     },
     {
       "catalogId": 7,
@@ -636,8 +644,15 @@
       "officialHomepageUrl": "https://www.zoho.com/",
       "profileBatch": "crm-productivity-project-management-001.json",
       "profileReviewState": "in_progress",
-      "pricingStatus": "requires_confirmation",
+      "pricingStatus": "candidate_signals_needs_review",
       "candidateEvidence": [
+        {
+          "url": "https://www.zoho.com/crm/complete-feature-list.html",
+          "title": "Feature-wise comparison of Zoho CRM Editions | Zoho CRM",
+          "canonicalUrl": "https://www.zoho.com/crm/complete-feature-list.html",
+          "sourceTrust": "catalog_candidate_same_official_host",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        },
         {
           "url": "https://www.zoho.com/en-us/crm/zohocrm-pricing.html",
           "title": "Zoho CRM Pricing &amp; Editions | Forever Free for 3 Users",
@@ -647,6 +662,70 @@
         }
       ],
       "signals": [
+        {
+          "type": "usage_limit",
+          "match": "3 users",
+          "context": "Pricing (local taxes will be charged in addition to the prices mentioned.) Billed Annually Free for 3 users ₹ 800 /user/month ₹ 1400 /user/month ₹ 2400 /user/month ₹ 2600 /user/month Billed Monthly Free for 3 users ₹ 1,300 /use",
+          "sourceUrl": "https://www.zoho.com/crm/complete-feature-list.html",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "usage_limit",
+          "match": "50,000 records",
+          "context": "ts/ day 200 detailed reports/ day 300 detailed reports/ day Number of records per detailed export - 50,000 records 50,000 records 50,000 records 50,000 records Standard Dashboards - Custom Dashboards - Unlimited Unlimited Unlimited Un",
+          "sourceUrl": "https://www.zoho.com/crm/complete-feature-list.html",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "usage_limit",
+          "match": "500 records",
+          "context": "onders 5 autoresponders Schedule Mass Email - - 10/module 10/module 10/module Zia Data Enrichment - 500 records/user, maximum of 50,000 records 500 records/user, maximum of 50,000 records 500 records/user, maximum of 50,000 records",
+          "sourceUrl": "https://www.zoho.com/crm/complete-feature-list.html",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "usage_limit",
+          "match": "2000 records",
+          "context": "000 records 500 records/user, maximum of 50,000 records 500 records/user, maximum of 50,000 records 2000 records/user, maximum of 50,000 records Churn Prediction - - - 2/org 20/org Field Prediction - - 2/org 2/org 20/org Recommendat",
+          "sourceUrl": "https://www.zoho.com/crm/complete-feature-list.html",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "usage_limit",
+          "match": "10 users",
+          "context": "ndations for CPQ - - Macro Suggestion - - Workflow Suggestion - - - Next Best Experience - - - (&gt;10 users license) (&gt;10 users license) Recommendation Analytics - - Best Time to Contact - - Best Time to Contact Analytics -",
+          "sourceUrl": "https://www.zoho.com/crm/complete-feature-list.html",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "billing_interval",
+          "match": "Billed Annually",
+          "context": "Expand all Collapse all Pricing (local taxes will be charged in addition to the prices mentioned.) Billed Annually Free for 3 users ₹ 800 /user/month ₹ 1400 /user/month ₹ 2400 /user/month ₹ 2600 /user/month Billed Monthly Free for 3 u",
+          "sourceUrl": "https://www.zoho.com/crm/complete-feature-list.html",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "billing_interval",
+          "match": "/month",
+          "context": "s will be charged in addition to the prices mentioned.) Billed Annually Free for 3 users ₹ 800 /user/month ₹ 1400 /user/month ₹ 2400 /user/month ₹ 2600 /user/month Billed Monthly Free for 3 users ₹ 1,300 /user/month ₹ 2,100 /u",
+          "sourceUrl": "https://www.zoho.com/crm/complete-feature-list.html",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "billing_interval",
+          "match": "Billed Monthly",
+          "context": "nnually Free for 3 users ₹ 800 /user/month ₹ 1400 /user/month ₹ 2400 /user/month ₹ 2600 /user/month Billed Monthly Free for 3 users ₹ 1,300 /user/month ₹ 2,100 /user/month ₹ 3,000 /user/month ₹ 3,200 /user/month Sales Force Automation",
+          "sourceUrl": "https://www.zoho.com/crm/complete-feature-list.html",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
         {
           "type": "free_plan",
           "match": "Free Edition",
@@ -713,10 +792,10 @@
         }
       ],
       "signalCounts": {
+        "usage_limit": 7,
+        "billing_interval": 7,
         "free_plan": 1,
-        "free_trial": 1,
-        "usage_limit": 2,
-        "billing_interval": 4
+        "free_trial": 1
       },
       "fields": {
         "pricingModel": {
@@ -745,10 +824,10 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-29"
+          "value": "2026-12-20"
         }
       },
-      "nextAction": "resolve_conflicting_vendor_source_claims"
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
     },
     {
       "catalogId": 9,
@@ -907,7 +986,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-29"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -950,7 +1029,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-28"
+          "value": "2026-12-12"
         }
       },
       "nextAction": "resolve_conflicting_vendor_source_claims"
@@ -1171,7 +1250,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-29"
+          "value": "2026-12-20"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -1403,7 +1482,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-29"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -1538,7 +1617,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-29"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -1550,7 +1629,7 @@
       "officialHomepageUrl": "https://slack.com/",
       "profileBatch": "design-accounting-communication-commerce-001.json",
       "profileReviewState": "in_progress",
-      "pricingStatus": "requires_confirmation",
+      "pricingStatus": "pricing_page_reachable_no_signals",
       "candidateEvidence": [
         {
           "url": "https://slack.com/resources/why-use-slack/tokenless-ai-slackbot",
@@ -1589,10 +1668,10 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-12"
+          "value": "2026-12-28"
         }
       },
-      "nextAction": "resolve_conflicting_vendor_source_claims"
+      "nextAction": "inspect_pricing_page_for_rendered_or_unparsed_terms"
     },
     {
       "catalogId": 19,
@@ -1768,7 +1847,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-29"
+          "value": "2026-12-20"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -1912,7 +1991,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-29"
+          "value": "2026-12-12"
         }
       },
       "nextAction": "resolve_conflicting_vendor_source_claims"
@@ -1924,8 +2003,15 @@
       "officialHomepageUrl": "https://www.grammarly.com/",
       "profileBatch": "ai-analytics-hr-documents-support-001.json",
       "profileReviewState": "in_progress",
-      "pricingStatus": "requires_confirmation",
+      "pricingStatus": "candidate_signals_needs_review",
       "candidateEvidence": [
+        {
+          "url": "https://www.grammarly.com/pro",
+          "title": "Grammarly Pro: The Best Plan for Individuals &amp; Teams",
+          "canonicalUrl": "https://www.grammarly.com/pro",
+          "sourceTrust": "catalog_candidate_same_official_host",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        },
         {
           "url": "https://www.grammarly.com/plans",
           "title": "Grammarly Prices and Plans | Grammarly",
@@ -1935,6 +2021,14 @@
         }
       ],
       "signals": [
+        {
+          "type": "billing_interval",
+          "match": "monthly",
+          "context": "e writing to help you stay focused and achieve more. Tackle the blank page Generate text with 2,000 monthly prompts and adapt writing for a variety of audiences with AI that sounds like your writing style or your company’s bran",
+          "sourceUrl": "https://www.grammarly.com/pro",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
         {
           "type": "price",
           "match": "$0",
@@ -1969,6 +2063,7 @@
         }
       ],
       "signalCounts": {
+        "billing_interval": 1,
         "price": 3,
         "custom_quote": 1
       },
@@ -1999,10 +2094,10 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-29"
+          "value": "2026-12-20"
         }
       },
-      "nextAction": "resolve_conflicting_vendor_source_claims"
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
     },
     {
       "catalogId": 23,
@@ -2398,8 +2493,15 @@
       "officialHomepageUrl": "https://www.semrush.com/",
       "profileBatch": "support-scheduling-seo-automation-001.json",
       "profileReviewState": "in_progress",
-      "pricingStatus": "candidate_signals_needs_review",
+      "pricingStatus": "requires_confirmation",
       "candidateEvidence": [
+        {
+          "url": "https://www.semrush.com/pricing/seo-ai-search/",
+          "title": "SEO &amp; AI Search Plans and Pricing | Semrush",
+          "canonicalUrl": "https://www.semrush.com/pricing/seo-ai-search/",
+          "sourceTrust": "catalog_candidate_same_official_host",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        },
         {
           "url": "https://www.semrush.com/pricing/seo-ai-search/",
           "title": "SEO &amp; AI Search Plans and Pricing | Semrush",
@@ -2488,12 +2590,92 @@
           "sourceUrl": "https://www.semrush.com/pricing/seo-ai-search/",
           "verified": false,
           "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "price",
+          "match": "$ 117",
+          "context": "up to 17% SEO For freelancers and small businesses looking to grow their online visibility with SEO $ 117 . 33 monthly $ 117 . 33 /mo billed annually instead of $ 139 monthly $ 139 Try for free or subscribe What&#x27;s inside",
+          "sourceUrl": "https://www.semrush.com/pricing/seo-ai-search/",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "price",
+          "match": "$ 139",
+          "context": "grow their online visibility with SEO $ 117 . 33 monthly $ 117 . 33 /mo billed annually instead of $ 139 monthly $ 139 Try for free or subscribe What&#x27;s inside: 5 websites to monitor 500 keywords to track daily Basic key",
+          "sourceUrl": "https://www.semrush.com/pricing/seo-ai-search/",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "price",
+          "match": "$ 165",
+          "context": "m prompts Starter SEO + AI Search For small teams and agencies growing across organic search and AI $ 165 . 17 monthly $ 165 . 17 /mo billed annually instead of $ 199 monthly $ 199 Try for free or subscribe SEO: 5 websites to",
+          "sourceUrl": "https://www.semrush.com/pricing/seo-ai-search/",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "price",
+          "match": "$ 199",
+          "context": "s growing across organic search and AI $ 165 . 17 monthly $ 165 . 17 /mo billed annually instead of $ 199 monthly $ 199 Try for free or subscribe SEO: 5 websites to monitor 500 keywords to track daily Keyword research and opt",
+          "sourceUrl": "https://www.semrush.com/pricing/seo-ai-search/",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "price",
+          "match": "$ 248",
+          "context": "ng teams and agencies scaling SEO and AI visibility across multiple markets, locations, or websites $ 248 . 17 monthly $ 248 . 17 /mo billed annually instead of $ 299 monthly $ 299 Try for free or subscribe All Starter featur",
+          "sourceUrl": "https://www.semrush.com/pricing/seo-ai-search/",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "billing_interval",
+          "match": "Monthly",
+          "context": "ity Semrush API Traffic & Market Local Social Advertising AI PR Enterprise Data Products App center Monthly Annually save up to 17% SEO For freelancers and small businesses looking to grow their online visibility with SEO $ 117",
+          "sourceUrl": "https://www.semrush.com/pricing/seo-ai-search/",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "billing_interval",
+          "match": "Annually",
+          "context": "ush API Traffic & Market Local Social Advertising AI PR Enterprise Data Products App center Monthly Annually save up to 17% SEO For freelancers and small businesses looking to grow their online visibility with SEO $ 117 . 33 mon",
+          "sourceUrl": "https://www.semrush.com/pricing/seo-ai-search/",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "billing_interval",
+          "match": "billed annually",
+          "context": "small businesses looking to grow their online visibility with SEO $ 117 . 33 monthly $ 117 . 33 /mo billed annually instead of $ 139 monthly $ 139 Try for free or subscribe What&#x27;s inside: 5 websites to monitor 500 keywords to trac",
+          "sourceUrl": "https://www.semrush.com/pricing/seo-ai-search/",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "custom_quote",
+          "match": "custom plan",
+          "context": "n $ 455 . 67 monthly $ 455 . 67 /mo billed annually instead of $ 549 monthly $ 549 Subscribe or try custom plan All Pro+ features plus: 40 websites to monitor 5,000 keywords to track daily SEO share of voice API data integration Mo",
+          "sourceUrl": "https://www.semrush.com/pricing/seo-ai-search/",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "custom_quote",
+          "match": "Custom pricing",
+          "context": "gions • Shared accountability for results • Consistency, control, and reporting at scale Let’s talk Custom pricing available Request demo Unlimited projects & custom limits Custom large-scale AI prompt tracking Daily or weekly trackin",
+          "sourceUrl": "https://www.semrush.com/pricing/seo-ai-search/",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
         }
       ],
       "signalCounts": {
-        "price": 5,
-        "billing_interval": 3,
-        "custom_quote": 2
+        "price": 10,
+        "billing_interval": 6,
+        "custom_quote": 4
       },
       "fields": {
         "pricingModel": {
@@ -2522,10 +2704,10 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-29"
+          "value": "2026-12-28"
         }
       },
-      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
+      "nextAction": "resolve_conflicting_vendor_source_claims"
     },
     {
       "catalogId": 33,
@@ -2577,7 +2759,7 @@
       "officialHomepageUrl": "https://zapier.com/",
       "profileBatch": "support-scheduling-seo-automation-001.json",
       "profileReviewState": "in_progress",
-      "pricingStatus": "requires_confirmation",
+      "pricingStatus": "homepage_only_needs_pricing_source",
       "candidateEvidence": [],
       "signals": [],
       "signalCounts": {},
@@ -2604,14 +2786,14 @@
         },
         "billingInterval": {
           "status": "draft_value_needs_independent_review",
-          "value": "monthly"
+          "value": "annually"
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-05"
+          "value": "2026-12-28"
         }
       },
-      "nextAction": "resolve_conflicting_vendor_source_claims"
+      "nextAction": "discover_and_verify_vendor_pricing_page"
     },
     {
       "catalogId": 35,
@@ -3048,7 +3230,7 @@
         {
           "type": "free_trial",
           "match": "Free Trial",
-          "context": "Find Your Dropbox Plan | Get 30 Days Free Trial Skip to main content Back Products Solutions Business Pricing Contact sales Get app Sign up Log in Products Solutions B",
+          "context": "Find Your Dropbox Plan | Get 30 Days Free Trial Skip to main content Back Solutions Products Business Pricing Contact sales Get app Sign up Log in Solutions Products B",
           "sourceUrl": "https://www.dropbox.com/plans",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -3136,7 +3318,7 @@
         {
           "type": "custom_quote",
           "match": "Contact sales",
-          "context": "Dropbox Plan | Get 30 Days Free Trial Skip to main content Back Products Solutions Business Pricing Contact sales Get app Sign up Log in Products Solutions Business Pricing Contact sales Get app Where your work lives—and gets done Fr",
+          "context": "Dropbox Plan | Get 30 Days Free Trial Skip to main content Back Solutions Products Business Pricing Contact sales Get app Sign up Log in Solutions Products Business Pricing Contact sales Get app Where your work lives—and gets done Fr",
           "sourceUrl": "https://www.dropbox.com/plans",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -3176,7 +3358,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-29"
+          "value": "2026-12-12"
         }
       },
       "nextAction": "resolve_conflicting_vendor_source_claims"
@@ -3585,8 +3767,8 @@
           "value": "limited"
         },
         "freeTrial": {
-          "status": "unknown",
-          "value": null
+          "status": "draft_value_needs_independent_review",
+          "value": "yes"
         },
         "startingPrice": {
           "status": "draft_value_needs_independent_review",
@@ -3602,7 +3784,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-29"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -3673,7 +3855,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-29"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -3744,7 +3926,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-29"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -4170,7 +4352,7 @@
       "officialHomepageUrl": "https://mail.google.com/",
       "profileBatch": "database-web-payments-ai-support-vpn-email-001.json",
       "profileReviewState": "in_progress",
-      "pricingStatus": "requires_confirmation",
+      "pricingStatus": "no_reachable_source",
       "candidateEvidence": [],
       "signals": [],
       "signalCounts": {},
@@ -4201,10 +4383,10 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-12"
+          "value": "2026-12-28"
         }
       },
-      "nextAction": "resolve_conflicting_vendor_source_claims"
+      "nextAction": "retry_official_source_or_find_vendor_owned_documentation"
     },
     {
       "catalogId": 51,
@@ -4213,7 +4395,7 @@
       "officialHomepageUrl": "https://systeme.io/",
       "profileBatch": "email-marketing-002.json",
       "profileReviewState": "in_progress",
-      "pricingStatus": "requires_confirmation",
+      "pricingStatus": "candidate_signals_needs_review",
       "candidateEvidence": [
         {
           "url": "https://systeme.io/pricing",
@@ -4378,10 +4560,10 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-20"
+          "value": "2026-12-28"
         }
       },
-      "nextAction": "resolve_conflicting_vendor_source_claims"
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
     },
     {
       "catalogId": 52,
@@ -4390,10 +4572,29 @@
       "officialHomepageUrl": "https://claude.com/",
       "profileBatch": "pricing-2026-12-official-source-001.json",
       "profileReviewState": "in_progress",
-      "pricingStatus": "homepage_only_needs_pricing_source",
-      "candidateEvidence": [],
-      "signals": [],
-      "signalCounts": {},
+      "pricingStatus": "candidate_signals_needs_review",
+      "candidateEvidence": [
+        {
+          "url": "https://claude.com/resources/articles/claude-duet",
+          "title": "Introducing Claude Duet | Claude by Anthropic",
+          "canonicalUrl": "https://claude.com/resources/articles/claude-duet",
+          "sourceTrust": "same_official_host_link_from_homepage",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "signals": [
+        {
+          "type": "custom_quote",
+          "match": "Contact sales",
+          "context": "education K-12 teachers Life sciences Manufacturing Nonprofits Browse marketplace Customer stories Contact sales Resources Insights Resources Articles Webinars Changelog Customer stories Anthropic news Go further Learn Events Commun",
+          "sourceUrl": "https://claude.com/resources/articles/claude-duet",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        }
+      ],
+      "signalCounts": {
+        "custom_quote": 1
+      },
       "fields": {
         "pricingModel": {
           "status": "draft_value_needs_independent_review",
@@ -4424,7 +4625,7 @@
           "value": "2026-12-21"
         }
       },
-      "nextAction": "discover_and_verify_vendor_pricing_page"
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
     },
     {
       "catalogId": 53,
@@ -5318,7 +5519,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-12"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "resolve_conflicting_vendor_source_claims"
@@ -5330,10 +5531,78 @@
       "officialHomepageUrl": "https://grok.com/",
       "profileBatch": "pricing-2026-12-official-source-001.json",
       "profileReviewState": "in_progress",
-      "pricingStatus": "requires_confirmation",
-      "candidateEvidence": [],
-      "signals": [],
-      "signalCounts": {},
+      "pricingStatus": "candidate_signals_needs_review",
+      "candidateEvidence": [
+        {
+          "url": "https://grok.com/pricing",
+          "title": "Pricing | Grok",
+          "canonicalUrl": "https://grok.com/pricing",
+          "sourceTrust": "catalog_candidate_same_official_host",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "signals": [
+        {
+          "type": "price",
+          "match": "$ 0",
+          "context": ", Grok Bot and your X benefits on one plan. Try Grok for free Contact Sales Personal Teams API Free $ 0 Plus $ 8 Premium $ 30 Super $ 100 Ultra $ 200 Free $ 0 /month Get started Limited AI usage AI features Limited Chat req",
+          "sourceUrl": "https://grok.com/pricing",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "price",
+          "match": "$ 8",
+          "context": "t and your X benefits on one plan. Try Grok for free Contact Sales Personal Teams API Free $ 0 Plus $ 8 Premium $ 30 Super $ 100 Ultra $ 200 Free $ 0 /month Get started Limited AI usage AI features Limited Chat requests Lim",
+          "sourceUrl": "https://grok.com/pricing",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "price",
+          "match": "$ 30",
+          "context": "benefits on one plan. Try Grok for free Contact Sales Personal Teams API Free $ 0 Plus $ 8 Premium $ 30 Super $ 100 Ultra $ 200 Free $ 0 /month Get started Limited AI usage AI features Limited Chat requests Limited Grok Bui",
+          "sourceUrl": "https://grok.com/pricing",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "price",
+          "match": "$ 100",
+          "context": "n one plan. Try Grok for free Contact Sales Personal Teams API Free $ 0 Plus $ 8 Premium $ 30 Super $ 100 Ultra $ 200 Free $ 0 /month Get started Limited AI usage AI features Limited Chat requests Limited Grok Build agent req",
+          "sourceUrl": "https://grok.com/pricing",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "price",
+          "match": "$ 200",
+          "context": "Try Grok for free Contact Sales Personal Teams API Free $ 0 Plus $ 8 Premium $ 30 Super $ 100 Ultra $ 200 Free $ 0 /month Get started Limited AI usage AI features Limited Chat requests Limited Grok Build agent requests X feat",
+          "sourceUrl": "https://grok.com/pricing",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "custom_quote",
+          "match": "Contact Sales",
+          "context": "Pricing | Grok Products Business Developer Resources Pricing Contact Sales Try Grok Try Grok Grok Plans and pricing Pricing One subscription. Access to everything. Grok Chat, Grok Build, Grok Bo",
+          "sourceUrl": "https://grok.com/pricing",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "custom_quote",
+          "match": "custom plan",
+          "context": "via Origin Not included Not included Included Included Included Show all 38 rows Enterprise Need a custom plan? Contact Sales Talk to our sales team about custom rate limits, dedicated infrastructure, SSO, compliance requirements,",
+          "sourceUrl": "https://grok.com/pricing",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        }
+      ],
+      "signalCounts": {
+        "price": 5,
+        "custom_quote": 2
+      },
       "fields": {
         "pricingModel": {
           "status": "draft_value_needs_independent_review",
@@ -5361,10 +5630,10 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-20"
+          "value": "2026-12-28"
         }
       },
-      "nextAction": "resolve_conflicting_vendor_source_claims"
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
     },
     {
       "catalogId": 62,
@@ -6239,7 +6508,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-28"
+          "value": "2026-12-12"
         }
       },
       "nextAction": "resolve_conflicting_vendor_source_claims"
@@ -6682,7 +6951,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-28"
+          "value": "2026-12-11"
         }
       },
       "nextAction": "resolve_conflicting_vendor_source_claims"
@@ -7540,8 +7809,8 @@
           "value": "yes"
         },
         "startingPrice": {
-          "status": "unknown",
-          "value": null
+          "status": "draft_value_needs_independent_review",
+          "value": 29
         },
         "currency": {
           "status": "draft_value_needs_independent_review",
@@ -7553,7 +7822,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-28"
+          "value": "2026-12-20"
         }
       },
       "nextAction": "resolve_conflicting_vendor_source_claims"
@@ -8921,12 +9190,12 @@
           "value": "yes"
         },
         "startingPrice": {
-          "status": "draft_value_needs_independent_review",
-          "value": 100
+          "status": "unknown",
+          "value": null
         },
         "currency": {
-          "status": "draft_value_needs_independent_review",
-          "value": "USD"
+          "status": "unknown",
+          "value": null
         },
         "billingInterval": {
           "status": "draft_value_needs_independent_review",
@@ -8934,7 +9203,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-28"
+          "value": "2026-12-12"
         }
       },
       "nextAction": "resolve_conflicting_vendor_source_claims"
@@ -10728,8 +10997,8 @@
           "value": null
         },
         "currency": {
-          "status": "draft_value_needs_independent_review",
-          "value": "USD"
+          "status": "unknown",
+          "value": null
         },
         "billingInterval": {
           "status": "draft_value_needs_independent_review",
@@ -10737,7 +11006,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-28"
+          "value": "2026-12-12"
         }
       },
       "nextAction": "resolve_conflicting_vendor_source_claims"
@@ -10890,7 +11159,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-28"
+          "value": "2026-12-12"
         }
       },
       "nextAction": "resolve_conflicting_vendor_source_claims"
@@ -11571,12 +11840,12 @@
           "value": "yes"
         },
         "startingPrice": {
-          "status": "draft_value_needs_independent_review",
-          "value": 0
+          "status": "unknown",
+          "value": null
         },
         "currency": {
-          "status": "draft_value_needs_independent_review",
-          "value": "USD"
+          "status": "unknown",
+          "value": null
         },
         "billingInterval": {
           "status": "draft_value_needs_independent_review",
@@ -11584,7 +11853,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-28"
+          "value": "2026-12-11"
         }
       },
       "nextAction": "resolve_conflicting_vendor_source_claims"
@@ -11740,12 +12009,12 @@
           "value": null
         },
         "startingPrice": {
-          "status": "draft_value_needs_independent_review",
-          "value": 35
+          "status": "unknown",
+          "value": null
         },
         "currency": {
-          "status": "draft_value_needs_independent_review",
-          "value": "USD"
+          "status": "unknown",
+          "value": null
         },
         "billingInterval": {
           "status": "draft_value_needs_independent_review",
@@ -11753,7 +12022,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-28"
+          "value": "2026-12-12"
         }
       },
       "nextAction": "resolve_conflicting_vendor_source_claims"
@@ -11934,12 +12203,12 @@
           "value": "yes"
         },
         "startingPrice": {
-          "status": "draft_value_needs_independent_review",
-          "value": 0
+          "status": "unknown",
+          "value": null
         },
         "currency": {
-          "status": "draft_value_needs_independent_review",
-          "value": "USD"
+          "status": "unknown",
+          "value": null
         },
         "billingInterval": {
           "status": "draft_value_needs_independent_review",
@@ -11947,7 +12216,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-28"
+          "value": "2026-12-12"
         }
       },
       "nextAction": "resolve_conflicting_vendor_source_claims"
@@ -12516,7 +12785,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-28"
+          "value": "2026-12-12"
         }
       },
       "nextAction": "resolve_conflicting_vendor_source_claims"
@@ -12705,8 +12974,8 @@
           "value": null
         },
         "currency": {
-          "status": "draft_value_needs_independent_review",
-          "value": "USD"
+          "status": "unknown",
+          "value": null
         },
         "billingInterval": {
           "status": "draft_value_needs_independent_review",
@@ -12714,7 +12983,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-28"
+          "value": "2026-12-26"
         }
       },
       "nextAction": "resolve_conflicting_vendor_source_claims"
@@ -12860,7 +13129,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-28"
+          "value": "2026-12-26"
         }
       },
       "nextAction": "resolve_conflicting_vendor_source_claims"
@@ -12927,12 +13196,12 @@
           "value": "yes"
         },
         "startingPrice": {
-          "status": "draft_value_needs_independent_review",
-          "value": 8
+          "status": "unknown",
+          "value": null
         },
         "currency": {
-          "status": "draft_value_needs_independent_review",
-          "value": "USD"
+          "status": "unknown",
+          "value": null
         },
         "billingInterval": {
           "status": "draft_value_needs_independent_review",
@@ -12940,7 +13209,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-28"
+          "value": "2026-12-26"
         }
       },
       "nextAction": "resolve_conflicting_vendor_source_claims"
@@ -19554,17 +19823,9 @@
           "reviewState": "candidate_needs_review"
         },
         {
-          "type": "price",
-          "match": "$10",
-          "context": "ry feature Recommended Pro For established teams adding CRM enrichment and AI workflows Starting at $10K per year Get pricing Start free trial Everything in Starter, plus: Discounted credit pricing Enough credits for basic",
-          "sourceUrl": "https://www.zoominfo.com/pricing",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
           "type": "free_trial",
           "match": "Free trial",
-          "context": "er Company About us Careers Partner program Newsroom Pricing Log in Your GTM One demo Contact sales Free trial Flexible pricing. Choose how you pay. Add a contact or company once. Every update for the next 12 months is free. Packa",
+          "context": "er Company About us Careers Partner program Newsroom Pricing Log in Your GTM One demo Contact sales Free trial Flexible pricing. Choose how you pay. Add a contact or company once. Every update for the next 12 months is free. Start",
           "sourceUrl": "https://www.zoominfo.com/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -19572,7 +19833,7 @@
         {
           "type": "billing_interval",
           "match": "per year",
-          "context": ". Add a contact or company once. Every update for the next 12 months is free. Packages start at $3K per year. Get pricing By submitting this form, you agree to ZoomInfo’s Privacy Policy and Terms of Use . You may unsubscribe at",
+          "context": "contact or company once. Every update for the next 12 months is free. Starter packages start at $3K per year. Get pricing By submitting this form, you agree to ZoomInfo’s Privacy Policy and Terms of Use . You may unsubscribe at",
           "sourceUrl": "https://www.zoominfo.com/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -19580,7 +19841,7 @@
         {
           "type": "billing_interval",
           "match": "per month",
-          "context": "der behind them. You pay twice. One source, verified at the record. Others Cheap per call, variable per month. Nobody knows the bill until it lands. Work runs on your context graph, not a new call each time. GTM Conte",
+          "context": "der behind them. You pay twice. One source, verified at the record. Others Cheap per call, variable per month. Nobody knows the bill until it lands. Work runs on your context graph, not a new call each time. GTM Context Graph Eve",
           "sourceUrl": "https://www.zoominfo.com/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -19596,14 +19857,14 @@
         {
           "type": "custom_quote",
           "match": "Talk to sales",
-          "context": "re Compare every feature Enterprise Everything in Pro, plus advanced admin and compliance controls. Talk to sales Get pricing Get a demo Enterprise adds: Auto-provisioning from your identity provider (SCIM) Data Passport Control: cho",
+          "context": "ompare every feature Enterprise Everything in Starter, plus advanced admin and compliance controls. Talk to sales. Get pricing Get a demo Enterprise adds Auto-provisioning from your identity provider (SCIM) Data Passport Control: cho",
           "sourceUrl": "https://www.zoominfo.com/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
         }
       ],
       "signalCounts": {
-        "price": 2,
+        "price": 1,
         "free_trial": 1,
         "billing_interval": 2,
         "custom_quote": 2
@@ -30365,32 +30626,24 @@
         },
         {
           "type": "price",
-          "match": "$0 /month",
-          "context": "Pricing Start for free. Upgrade as you go. Monthly Yearly Save up to 28 % with yearly billing Free $0 /month Free forever, no card required Try Bolt with daily limits. No credit card. Start free You get: Public and private proje",
+          "match": "$0",
+          "context": "arted Sign in Explore plans Start for free. Upgrade as you grow. Yearly Save up to 28% Monthly Free $0 / month Build for free with usage and hosting limits. Start free 1M tokens/month 300K daily token limit (~3 prompts) Pu",
           "sourceUrl": "https://bolt.new/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
         },
         {
           "type": "price",
-          "match": "$25 /month",
-          "context": "on websites 10MB file upload limit Website hosting Up to 333k web requests Unlimited databases Pro $25 /month Billed monthly Everything in Free, plus real app capacity and your own domain. Get Pro You get: Public and private proj",
+          "match": "$25",
+          "context": "ustom domains Not included: Limited hosting capacity Not included: Custom branding MOST POPULAR Pro $25 / month Get more building and hosting capacity, custom domains, and more. Get Pro 10M tokens/month with rollover No dai",
           "sourceUrl": "https://bolt.new/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
         },
         {
           "type": "price",
-          "match": "$30 /month",
-          "context": "atabases Expanded database capacity Choice of database provider Image editing with AI Teams Popular $30 /month Per paid seat, billed monthly Everything in Pro, plus shared capacity and team controls for collaboration. Start a team",
-          "sourceUrl": "https://bolt.new/pricing",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "free_plan",
-          "match": "Free forever",
-          "context": "tart for free. Upgrade as you go. Monthly Yearly Save up to 28 % with yearly billing Free $0 /month Free forever, no card required Try Bolt with daily limits. No credit card. Start free You get: Public and private projects Up to 3 c",
+          "match": "$30",
+          "context": "der Secure data storage with SOC 2 Type II Connectors and MCPs Access to the newest AI models Teams $30 / month / paid seat Get everything in Pro, plus collaboration tools. Great for small teams. Get Teams 10M tokens/month",
           "sourceUrl": "https://bolt.new/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -30398,15 +30651,7 @@
         {
           "type": "free_plan",
           "match": "Free plan",
-          "context": "y allowance stay in your balance for up to two months, as long as your paid subscription is active. Free plan tokens don’t roll over. To see how token rollover works with examples, check the Token rollover FAQs . What’s the diffe",
-          "sourceUrl": "https://bolt.new/pricing",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "billing_interval",
-          "match": "Monthly",
-          "context": "Trust Build and Learn Blog Templates Get Started Sign in Pricing Start for free. Upgrade as you go. Monthly Yearly Save up to 28 % with yearly billing Free $0 /month Free forever, no card required Try Bolt with daily limits. No",
+          "context": "billing? Can I change my plan later? Can I cancel my subscription? What are the token limits on the Free plan? Are you ready? Start building today Join thousands of teams shipping faster with our enterprise platform. Start buildi",
           "sourceUrl": "https://bolt.new/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -30414,23 +30659,23 @@
         {
           "type": "billing_interval",
           "match": "Yearly",
-          "context": "ild and Learn Blog Templates Get Started Sign in Pricing Start for free. Upgrade as you go. Monthly Yearly Save up to 28 % with yearly billing Free $0 /month Free forever, no card required Try Bolt with daily limits. No credit",
+          "context": "ild and Learn Blog Templates Get Started Sign in Explore plans Start for free. Upgrade as you grow. Yearly Save up to 28% Monthly Free $0 / month Build for free with usage and hosting limits. Start free 1M tokens/month 300K da",
           "sourceUrl": "https://bolt.new/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
         },
         {
           "type": "billing_interval",
-          "match": "per month",
-          "context": "t free You get: Public and private projects Up to 3 collaborators 300K tokens daily limit 1M tokens per month Bolt branding on websites 10MB file upload limit Website hosting Up to 333k web requests Unlimited databases Pro $25 /m",
+          "match": "Monthly",
+          "context": "plates Get Started Sign in Explore plans Start for free. Upgrade as you grow. Yearly Save up to 28% Monthly Free $0 / month Build for free with usage and hosting limits. Start free 1M tokens/month 300K daily token limit (~3 pro",
           "sourceUrl": "https://bolt.new/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
         },
         {
           "type": "billing_interval",
-          "match": "Billed monthly",
-          "context": "s 10MB file upload limit Website hosting Up to 333k web requests Unlimited databases Pro $25 /month Billed monthly Everything in Free, plus real app capacity and your own domain. Get Pro You get: Public and private projects Unlimited",
+          "match": "/month",
+          "context": "up to 28% Monthly Free $0 / month Build for free with usage and hosting limits. Start free 1M tokens/month 300K daily token limit (~3 prompts) Public and private projects Up to 3 collaborators Unlimited databases Website hosti",
           "sourceUrl": "https://bolt.new/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -30438,7 +30683,15 @@
         {
           "type": "billing_interval",
           "match": "annual",
-          "context": "over works with examples, check the Token rollover FAQs . What’s the difference between monthly and annual billing? With an annual plan, you pay for the full year up front at a discounted price. With a monthly plan, you pay mo",
+          "context": "yone on my team? Do tokens roll over from month to month? What’s the difference between monthly and annual billing? Can I change my plan later? Can I cancel my subscription? What are the token limits on the Free plan? Are you",
+          "sourceUrl": "https://bolt.new/pricing",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "custom_quote",
+          "match": "Custom pricing",
+          "context": "d sharing settings Private NPM registries support Design system tools Simplified billing Enterprise Custom pricing Get customized and scalable features, plus advanced security and Bolt support. Book a demo Unlimited tokens, priced by",
           "sourceUrl": "https://bolt.new/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -30446,8 +30699,9 @@
       ],
       "signalCounts": {
         "price": 4,
-        "free_plan": 2,
-        "billing_interval": 5
+        "free_plan": 1,
+        "billing_interval": 4,
+        "custom_quote": 1
       },
       "fields": {
         "pricingModel": {
@@ -33380,7 +33634,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-28"
+          "value": "2026-12-14"
         }
       },
       "nextAction": "retry_official_source_or_find_vendor_owned_documentation"
@@ -33571,7 +33825,7 @@
       "officialHomepageUrl": "https://www.magnific.com/",
       "profileBatch": "pricing-2026-12-official-source-061.json",
       "profileReviewState": "in_progress",
-      "pricingStatus": "requires_confirmation",
+      "pricingStatus": "no_reachable_source",
       "candidateEvidence": [],
       "signals": [],
       "signalCounts": {},
@@ -33605,7 +33859,7 @@
           "value": "2026-12-27"
         }
       },
-      "nextAction": "resolve_conflicting_vendor_source_claims"
+      "nextAction": "retry_official_source_or_find_vendor_owned_documentation"
     },
     {
       "catalogId": 355,
@@ -34324,7 +34578,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-28"
+          "value": "2026-12-27"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -35048,7 +35302,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-28"
+          "value": "2026-12-26"
         }
       },
       "nextAction": "retry_official_source_or_find_vendor_owned_documentation"
@@ -36473,7 +36727,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-28"
+          "value": "2026-12-27"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -42030,7 +42284,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-28"
+          "value": "2026-12-27"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -42215,8 +42469,8 @@
           "value": null
         },
         "currency": {
-          "status": "draft_value_needs_independent_review",
-          "value": "USD"
+          "status": "unknown",
+          "value": null
         },
         "billingInterval": {
           "status": "unknown",
@@ -42224,7 +42478,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-28"
+          "value": "2026-12-27"
         }
       },
       "nextAction": "resolve_conflicting_vendor_source_claims"
@@ -42482,7 +42736,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-28"
+          "value": "2026-12-27"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -44493,7 +44747,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-28"
+          "value": "2026-12-27"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -44555,7 +44809,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-28"
+          "value": "2026-12-27"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -44874,7 +45128,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-28"
+          "value": "2026-12-27"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -45822,7 +46076,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-28"
+          "value": "2026-12-27"
         }
       },
       "nextAction": "inspect_pricing_page_for_rendered_or_unparsed_terms"
@@ -45873,7 +46127,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-28"
+          "value": "2026-12-27"
         }
       },
       "nextAction": "inspect_pricing_page_for_rendered_or_unparsed_terms"
@@ -45947,7 +46201,7 @@
       "officialHomepageUrl": "https://soda.io/",
       "profileBatch": "pricing-2026-12-official-source-085.json",
       "profileReviewState": "in_progress",
-      "pricingStatus": "requires_confirmation",
+      "pricingStatus": "no_reachable_source",
       "candidateEvidence": [],
       "signals": [],
       "signalCounts": {},
@@ -45978,10 +46232,10 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-28"
+          "value": "2026-12-27"
         }
       },
-      "nextAction": "resolve_conflicting_vendor_source_claims"
+      "nextAction": "retry_official_source_or_find_vendor_owned_documentation"
     },
     {
       "catalogId": 472,
@@ -46040,7 +46294,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-28"
+          "value": "2026-12-27"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -46461,9 +46715,9 @@
       "pricingStatus": "candidate_signals_needs_review",
       "candidateEvidence": [
         {
-          "url": "https://dagster.io/pricing",
-          "title": "Dagster Pricing | Flexible Plans for Every Data Team",
-          "canonicalUrl": "https://dagster.io/pricing",
+          "url": "https://support.dagster.io/articles/3171123463-dagster-solo-and-starter-pricing-updates-may-2026",
+          "title": "Dagster+ Solo and Starter pricing updates (May 2026) | Dagster Support Center",
+          "canonicalUrl": "https://support.dagster.io/articles/3171123463-dagster-solo-and-starter-pricing-updates-may-2026",
           "sourceTrust": "catalog_candidate_same_official_host",
           "status": "reachable_official_source_candidate_not_claim_verification"
         }
@@ -46471,115 +46725,64 @@
       "signals": [
         {
           "type": "price",
-          "match": "$10 per month",
-          "context": "ing designed for teams from individual builders to production-scale data platforms. Plans Solo Plan $10 per month Personal projects and simple pipelines Start free Pay-as-you-go $0.040/credit Serverless compute $0.010/minute 1 User 1",
-          "sourceUrl": "https://dagster.io/pricing",
+          "match": "$10/month",
+          "context": "with usage billed based on actual consumption. Updated pricing effective May 1, 2026 Solo Base fee: $10/month Credit usage: $0.040 per credit Serverless compute: $0.010 per minute if you use Dagster+ Serverless. No charge if you",
+          "sourceUrl": "https://support.dagster.io/articles/3171123463-dagster-solo-and-starter-pricing-updates-may-2026",
           "verified": false,
           "reviewState": "candidate_needs_review"
         },
         {
           "type": "price",
           "match": "$0.040",
-          "context": "orms. Plans Solo Plan $10 per month Personal projects and simple pipelines Start free Pay-as-you-go $0.040/credit Serverless compute $0.010/minute 1 User 1 Code location 1 Deployment 30-day free trial Starter Plan Recommended",
-          "sourceUrl": "https://dagster.io/pricing",
+          "context": "on actual consumption. Updated pricing effective May 1, 2026 Solo Base fee: $10/month Credit usage: $0.040 per credit Serverless compute: $0.010 per minute if you use Dagster+ Serverless. No charge if you use Hybrid Starter Ba",
+          "sourceUrl": "https://support.dagster.io/articles/3171123463-dagster-solo-and-starter-pricing-updates-may-2026",
           "verified": false,
           "reviewState": "candidate_needs_review"
         },
         {
           "type": "price",
           "match": "$0.010",
-          "context": "th Personal projects and simple pipelines Start free Pay-as-you-go $0.040/credit Serverless compute $0.010/minute 1 User 1 Code location 1 Deployment 30-day free trial Starter Plan Recommended $100 per month Small teams runnin",
-          "sourceUrl": "https://dagster.io/pricing",
+          "context": "effective May 1, 2026 Solo Base fee: $10/month Credit usage: $0.040 per credit Serverless compute: $0.010 per minute if you use Dagster+ Serverless. No charge if you use Hybrid Starter Base fee: $100/month Credit usage: $0.03",
+          "sourceUrl": "https://support.dagster.io/articles/3171123463-dagster-solo-and-starter-pricing-updates-may-2026",
           "verified": false,
           "reviewState": "candidate_needs_review"
         },
         {
           "type": "price",
-          "match": "$100 per month",
-          "context": "ompute $0.010/minute 1 User 1 Code location 1 Deployment 30-day free trial Starter Plan Recommended $100 per month Small teams running production pipelines Start free Pay-as-you-go $0.035/credit Serverless compute $0.010/minute Up to",
-          "sourceUrl": "https://dagster.io/pricing",
+          "match": "$100/month",
+          "context": "te: $0.010 per minute if you use Dagster+ Serverless. No charge if you use Hybrid Starter Base fee: $100/month Credit usage: $0.035 per credit Serverless compute: $0.010 per minute if you use Dagster+ Serverless. No charge if you",
+          "sourceUrl": "https://support.dagster.io/articles/3171123463-dagster-solo-and-starter-pricing-updates-may-2026",
           "verified": false,
           "reviewState": "candidate_needs_review"
         },
         {
           "type": "price",
           "match": "$0.035",
-          "context": "r Plan Recommended $100 per month Small teams running production pipelines Start free Pay-as-you-go $0.035/credit Serverless compute $0.010/minute Up to 3 Users 5 Code locations 1 Deployment Catalog Search 30-day free trial Pr",
-          "sourceUrl": "https://dagster.io/pricing",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "free_trial",
-          "match": "free trial",
-          "context": "as-you-go $0.040/credit Serverless compute $0.010/minute 1 User 1 Code location 1 Deployment 30-day free trial Starter Plan Recommended $100 per month Small teams running production pipelines Start free Pay-as-you-go $0.035/credit",
-          "sourceUrl": "https://dagster.io/pricing",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "usage_limit",
-          "match": "1 User",
-          "context": "ojects and simple pipelines Start free Pay-as-you-go $0.040/credit Serverless compute $0.010/minute 1 User 1 Code location 1 Deployment 30-day free trial Starter Plan Recommended $100 per month Small teams running production p",
-          "sourceUrl": "https://dagster.io/pricing",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "usage_limit",
-          "match": "3 Users",
-          "context": "production pipelines Start free Pay-as-you-go $0.035/credit Serverless compute $0.010/minute Up to 3 Users 5 Code locations 1 Deployment Catalog Search 30-day free trial Pro Plan Contact Sales Building and scaling an enterpris",
-          "sourceUrl": "https://dagster.io/pricing",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "usage_limit",
-          "match": "1 credit",
-          "context": "sum of asset materializations and ops executed. Every asset materialized in your pipeline counts as 1 credit. This includes assets defined as software-defined assets as well as asset materialization events logged from an op. Eac",
-          "sourceUrl": "https://dagster.io/pricing",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "billing_interval",
-          "match": "per month",
-          "context": "designed for teams from individual builders to production-scale data platforms. Plans Solo Plan $10 per month Personal projects and simple pipelines Start free Pay-as-you-go $0.040/credit Serverless compute $0.010/minute 1 User 1",
-          "sourceUrl": "https://dagster.io/pricing",
+          "context": "you use Dagster+ Serverless. No charge if you use Hybrid Starter Base fee: $100/month Credit usage: $0.035 per credit Serverless compute: $0.010 per minute if you use Dagster+ Serverless. No charge if you use Hybrid Frequently",
+          "sourceUrl": "https://support.dagster.io/articles/3171123463-dagster-solo-and-starter-pricing-updates-may-2026",
           "verified": false,
           "reviewState": "candidate_needs_review"
         },
         {
           "type": "billing_interval",
           "match": "/month",
-          "context": "How does pricing work for Solo and Starter? Solo and Starter use a pay-as-you-go model. Solo is $10/month plus $0.040 per credit, and Starter is $100/month plus $0.035 per credit. If you use Dagster Serverless, serverless com",
-          "sourceUrl": "https://dagster.io/pricing",
+          "context": "h usage billed based on actual consumption. Updated pricing effective May 1, 2026 Solo Base fee: $10/month Credit usage: $0.040 per credit Serverless compute: $0.010 per minute if you use Dagster+ Serverless. No charge if you",
+          "sourceUrl": "https://support.dagster.io/articles/3171123463-dagster-solo-and-starter-pricing-updates-may-2026",
           "verified": false,
           "reviewState": "candidate_needs_review"
         },
         {
           "type": "billing_interval",
-          "match": "annually",
-          "context": "can get access to everything Dagster has to offer, free for 30 days. Can I get a discount by paying annually or buying credits? Yes! We are happy to create customized purchase structures for customers in our Pro plan. Please con",
-          "sourceUrl": "https://dagster.io/pricing",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "custom_quote",
-          "match": "Contact Sales",
-          "context": "$0.010/minute Up to 3 Users 5 Code locations 1 Deployment Catalog Search 30-day free trial Pro Plan Contact Sales Building and scaling an enterprise data platform Request a Demo Custom Serverless compute Unlimited code locations Unli",
-          "sourceUrl": "https://dagster.io/pricing",
+          "match": "annual",
+          "context": "del? If your team has consistent usage, expects to grow, or wants a different pricing structure, an annual plan may be a better fit. If you have account-specific questions or want to explore annual plan options, contact us . R",
+          "sourceUrl": "https://support.dagster.io/articles/3171123463-dagster-solo-and-starter-pricing-updates-may-2026",
           "verified": false,
           "reviewState": "candidate_needs_review"
         }
       ],
       "signalCounts": {
         "price": 5,
-        "free_trial": 1,
-        "usage_limit": 3,
-        "billing_interval": 3,
-        "custom_quote": 1
+        "billing_interval": 2
       },
       "fields": {
         "pricingModel": {
@@ -46608,7 +46811,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-28"
+          "value": "2026-12-27"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -46726,7 +46929,7 @@
       "pricingStatus": "candidate_signals_needs_review",
       "candidateEvidence": [
         {
-          "url": "https://kestra.io/pricing",
+          "url": "https://kestra.io/pricing.html",
           "title": "Kestra Pricing: Open Source, Cloud &amp; Enterprise Plans | Kestra",
           "canonicalUrl": "https://kestra.io/pricing",
           "sourceTrust": "catalog_candidate_same_official_host",
@@ -46738,7 +46941,7 @@
           "type": "custom_quote",
           "match": "Contact Sales",
           "context": "Kestra Pricing: Open Source, Cloud & Enterprise Plans | Kestra Star Contact Sales Get Started Menu Product Editions Kestra Core Open Source Kestra Enterprise Kestra Cloud Request Access Platform Kestra",
-          "sourceUrl": "https://kestra.io/pricing",
+          "sourceUrl": "https://kestra.io/pricing.html",
           "verified": false,
           "reviewState": "candidate_needs_review"
         }
@@ -46773,7 +46976,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-28"
+          "value": "2026-12-27"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -46897,7 +47100,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-28"
+          "value": "2026-12-27"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -47075,7 +47278,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-28"
+          "value": "2026-12-27"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -47255,7 +47458,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-28"
+          "value": "2026-12-27"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -64726,7 +64929,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-22"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -64777,7 +64980,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "inspect_pricing_page_for_rendered_or_unparsed_terms"
@@ -64839,7 +65042,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-17"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -64910,7 +65113,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -64961,7 +65164,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-22"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "inspect_pricing_page_for_rendered_or_unparsed_terms"
@@ -65065,7 +65268,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-22"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -65193,7 +65396,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -65357,7 +65560,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -65444,7 +65647,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-22"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -65495,7 +65698,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-17"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "inspect_pricing_page_for_rendered_or_unparsed_terms"
@@ -65632,7 +65835,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-17"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "inspect_pricing_page_for_rendered_or_unparsed_terms"
@@ -65737,7 +65940,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-22"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -65875,24 +66078,42 @@
       "pricingStatus": "candidate_signals_needs_review",
       "candidateEvidence": [
         {
-          "url": "https://business.linkedin.com/learn/compare-plans",
-          "title": "LinkedIn Learning - Compare Pricing &amp; Plans | LinkedIn Learning Solutions",
-          "canonicalUrl": "https://business.linkedin.com/learn/compare-plans",
-          "sourceTrust": "same_official_host_link_from_homepage",
+          "url": "https://business.linkedin.com/learn/product/linkedin-learning-for-teams",
+          "title": "LinkedIn Learning for Teams: Product Overview | LinkedIn Learning Solutions",
+          "canonicalUrl": "https://business.linkedin.com/learn/product/linkedin-learning-for-teams",
+          "sourceTrust": "catalog_candidate_same_official_host",
           "status": "reachable_official_source_candidate_not_claim_verification"
         }
       ],
       "signals": [
         {
+          "type": "price",
+          "match": "$379.88",
+          "context": "esigned for small teams &amp; organizations who need 20 or fewer licenses.&lt;br />\\r\\n&lt;br />\\r\\n$379.88 USD per seat/year&lt;/p>\\r\\n&#34;}}\" id=\"text-3a4c7ec4cd\" class=\"cmp-text\"> Designed for small teams & organizations wh",
+          "sourceUrl": "https://business.linkedin.com/learn/product/linkedin-learning-for-teams",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "free_trial",
+          "match": "free trial",
+          "context": "d for small teams & organizations who need 20 or fewer licenses. $379.88 USD per seat/year Unlock a free trial LinkedIn Learning helps teams everywhere stay ahead of the curve. With unlimited access to LinkedIn’s library of &lt;b>",
+          "sourceUrl": "https://business.linkedin.com/learn/product/linkedin-learning-for-teams",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
           "type": "custom_quote",
           "match": "Contact sales",
-          "context": "port&lt;/a>&lt;/li>\\r\\n&lt;/ul>\\r\\n&#34;}}\" id=\"header-resources-support\" class=\"cmp-text\"> Support Contact sales LinkedIn Learning&lt;/p>\\r\\n&#34;}}\" id=\"text-4856002075\" class=\"cmp-text\"> LinkedIn Learning Compare Plans For Busines",
-          "sourceUrl": "https://business.linkedin.com/learn/compare-plans",
+          "context": "port&lt;/a>&lt;/li>\\r\\n&lt;/ul>\\r\\n&#34;}}\" id=\"header-resources-support\" class=\"cmp-text\"> Support Contact sales LinkedIn Learning For Teams Designed for small teams &amp; organizations who need 20 or fewer licenses.&lt;br />\\r\\n&lt",
+          "sourceUrl": "https://business.linkedin.com/learn/product/linkedin-learning-for-teams",
           "verified": false,
           "reviewState": "candidate_needs_review"
         }
       ],
       "signalCounts": {
+        "price": 1,
+        "free_trial": 1,
         "custom_quote": 1
       },
       "fields": {
@@ -65922,7 +66143,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -65984,7 +66205,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -66210,7 +66431,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -66272,7 +66493,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -66588,7 +66809,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -66708,7 +66929,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -66948,7 +67169,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-17"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -67019,7 +67240,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-17"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -67114,7 +67335,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-17"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -67210,7 +67431,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-17"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -67457,7 +67678,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-17"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -67519,7 +67740,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-17"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -67623,7 +67844,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-17"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -67759,7 +67980,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -67879,7 +68100,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -68083,7 +68304,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -68126,7 +68347,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "retry_official_source_or_find_vendor_owned_documentation"
@@ -68255,7 +68476,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "retry_official_source_or_find_vendor_owned_documentation"
@@ -68400,7 +68621,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -68496,7 +68717,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -68567,7 +68788,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -68696,7 +68917,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -68758,7 +68979,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -68829,7 +69050,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -68974,7 +69195,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -69017,7 +69238,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "retry_official_source_or_find_vendor_owned_documentation"
@@ -69068,7 +69289,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "inspect_pricing_page_for_rendered_or_unparsed_terms"
@@ -69111,7 +69332,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "discover_and_verify_vendor_pricing_page"
@@ -69182,7 +69403,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -69225,7 +69446,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "discover_and_verify_vendor_pricing_page"
@@ -69345,7 +69566,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -69403,7 +69624,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "inspect_pricing_page_for_rendered_or_unparsed_terms"
@@ -69522,7 +69743,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -69592,7 +69813,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -69670,7 +69891,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "resolve_conflicting_vendor_source_claims"
@@ -69713,7 +69934,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-17"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "retry_official_source_or_find_vendor_owned_documentation"
@@ -69866,7 +70087,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -70003,7 +70224,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -70061,7 +70282,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-17"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "inspect_pricing_page_for_rendered_or_unparsed_terms"
@@ -70181,7 +70402,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -70310,7 +70531,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -70431,7 +70652,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -70493,7 +70714,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -70544,7 +70765,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "inspect_pricing_page_for_rendered_or_unparsed_terms"
@@ -70639,7 +70860,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -70690,7 +70911,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "inspect_pricing_page_for_rendered_or_unparsed_terms"
@@ -70827,7 +71048,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -70898,7 +71119,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -70949,7 +71170,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "inspect_pricing_page_for_rendered_or_unparsed_terms"
@@ -71125,7 +71346,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -71253,7 +71474,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -71330,7 +71551,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -71392,7 +71613,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -71454,7 +71675,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -71516,7 +71737,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -71612,7 +71833,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -71655,7 +71876,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "discover_and_verify_vendor_pricing_page"
@@ -71713,7 +71934,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "inspect_pricing_page_for_rendered_or_unparsed_terms"
@@ -71764,7 +71985,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "resolve_conflicting_vendor_source_claims"
@@ -71807,7 +72028,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "resolve_conflicting_vendor_source_claims"
@@ -71865,7 +72086,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "inspect_pricing_page_for_rendered_or_unparsed_terms"
@@ -71908,7 +72129,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "retry_official_source_or_find_vendor_owned_documentation"
@@ -71959,7 +72180,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "inspect_pricing_page_for_rendered_or_unparsed_terms"
@@ -72002,7 +72223,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "retry_official_source_or_find_vendor_owned_documentation"
@@ -72045,7 +72266,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "retry_official_source_or_find_vendor_owned_documentation"
@@ -72088,7 +72309,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "retry_official_source_or_find_vendor_owned_documentation"
@@ -72131,7 +72352,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "retry_official_source_or_find_vendor_owned_documentation"
@@ -72193,7 +72414,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -72236,7 +72457,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "resolve_conflicting_vendor_source_claims"
@@ -72323,7 +72544,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "resolve_conflicting_vendor_source_claims"
@@ -72451,7 +72672,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -72733,7 +72954,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -72804,7 +73025,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -72999,7 +73220,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -73136,7 +73357,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -73411,7 +73632,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -73477,7 +73698,7 @@
         {
           "type": "free_trial",
           "match": "14-day trial",
-          "context": "oducts Customers Pricing Company Resources Sign in Get started Find a plan to fuel your goals. Free 14-day trial of All-in-One Change plan or cancel anytime Add payroll to any plan No credit card required 6 Months Free: Payroll & Pl",
+          "context": "and when a call-out or a rush hits, it helps you cover the shift and keep your team on track. Free 14-day trial of All-in-One Change plan or cancel anytime Add payroll to any plan No credit card required 6 Months Free: Payroll & Pl",
           "sourceUrl": "https://www.joinhomebase.com/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -73547,7 +73768,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -73668,7 +73889,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -73980,7 +74201,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -74261,7 +74482,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -74366,7 +74587,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -74537,7 +74758,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -74706,7 +74927,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -74930,7 +75151,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -75213,7 +75434,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -75342,7 +75563,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -75447,7 +75668,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -75560,7 +75781,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -75689,7 +75910,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -75803,7 +76024,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -75947,7 +76168,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -76227,7 +76448,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -77220,7 +77441,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -77428,7 +77649,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -77586,7 +77807,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-23"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -77674,7 +77895,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-17"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -78019,7 +78240,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-17"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -78440,7 +78661,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-17"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -78544,7 +78765,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-17"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -78623,7 +78844,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-17"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -79568,7 +79789,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-17"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -79757,7 +79978,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-17"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -80123,7 +80344,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-17"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -80226,7 +80447,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-17"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -80494,7 +80715,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-17"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -80599,7 +80820,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-17"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -80758,7 +80979,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-17"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -80886,7 +81107,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-17"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -80965,7 +81186,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-17"
+          "value": "2026-12-28"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -91690,46 +91911,18 @@
       "officialHomepageUrl": "https://workspace.google.com/",
       "profileBatch": "pricing-2026-12-official-source-996-1005-001.json",
       "profileReviewState": "in_progress",
-      "pricingStatus": "candidate_signals_needs_review",
+      "pricingStatus": "pricing_page_reachable_no_signals",
       "candidateEvidence": [
         {
-          "url": "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans",
-          "title": "Compare Flexible and Annual/Fixed-Term payment plans &nbsp;|&nbsp; Billing & subscriptions &nbsp;|&nbsp; Google Workspace Help",
-          "canonicalUrl": "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans",
+          "url": "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans?hl=de",
+          "title": "Preismodelle für den flexiblen und den Jahrestarif bzw. Vertrag mit fester Laufzeit vergleichen &nbsp;|&nbsp; Billing & subscriptions &nbsp;|&nbsp; Google Workspace Help",
+          "canonicalUrl": "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans?hl=de",
           "sourceTrust": "catalog_candidate_same_official_host",
           "status": "reachable_official_source_candidate_not_claim_verification"
         }
       ],
-      "signals": [
-        {
-          "type": "free_plan",
-          "match": "free edition",
-          "context": "s edition Switch to Enterprise Standard edition Switch to Enterprise Plus edition Transition from a free edition Restore a suspended Annual Plan contract Pause your Workspace subscription Cancel a subscription or your account Cancel",
-          "sourceUrl": "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "billing_interval",
-          "match": "Annual",
-          "context": "Compare Flexible and Annual/Fixed-Term payment plans | Billing & subscriptions | Google Workspace Help Skip to main content Billing & subscriptions",
-          "sourceUrl": "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "billing_interval",
-          "match": "monthly",
-          "context": "your tax information Invoices and transactions Check your billing account balance Download or print monthly invoices Download or print transactions Print payment receipts Payments different on Transactions and Invoices pages I",
-          "sourceUrl": "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        }
-      ],
-      "signalCounts": {
-        "free_plan": 1,
-        "billing_interval": 2
-      },
+      "signals": [],
+      "signalCounts": {},
       "fields": {
         "pricingModel": {
           "status": "draft_value_needs_independent_review",
@@ -91760,7 +91953,7 @@
           "value": "2026-12-17"
         }
       },
-      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
+      "nextAction": "inspect_pricing_page_for_rendered_or_unparsed_terms"
     },
     {
       "catalogId": 1001,
@@ -106386,16 +106579,16 @@
       "signals": [
         {
           "type": "price",
-          "match": "$17.50 /month",
-          "context": "es you access to unlimited learning and tutoring – and more. Monthly Annual Most popular Individual $17.50 /month Family $35 /month 6 seats included Subscribe now *Billed as one payment. Renews annually, cancel anytime. You can turn",
+          "match": "$15 /month",
+          "context": "es you access to unlimited learning and tutoring – and more. Monthly Annual Most popular Individual $15 /month Family $30 /month 6 seats included Subscribe now *Billed as one payment. Renews annually, cancel anytime. You can turn",
           "sourceUrl": "https://brilliant.org/subscribe/",
           "verified": false,
           "reviewState": "candidate_needs_review"
         },
         {
           "type": "price",
-          "match": "$35 /month",
-          "context": "mited learning and tutoring – and more. Monthly Annual Most popular Individual $17.50 /month Family $35 /month 6 seats included Subscribe now *Billed as one payment. Renews annually, cancel anytime. You can turn off auto-renew fro",
+          "match": "$30 /month",
+          "context": "nlimited learning and tutoring – and more. Monthly Annual Most popular Individual $15 /month Family $30 /month 6 seats included Subscribe now *Billed as one payment. Renews annually, cancel anytime. You can turn off auto-renew fro",
           "sourceUrl": "https://brilliant.org/subscribe/",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -106403,7 +106596,7 @@
         {
           "type": "usage_limit",
           "match": "6 seats",
-          "context": "ing and tutoring – and more. Monthly Annual Most popular Individual $17.50 /month Family $35 /month 6 seats included Subscribe now *Billed as one payment. Renews annually, cancel anytime. You can turn off auto-renew from your s",
+          "context": "arning and tutoring – and more. Monthly Annual Most popular Individual $15 /month Family $30 /month 6 seats included Subscribe now *Billed as one payment. Renews annually, cancel anytime. You can turn off auto-renew from your s",
           "sourceUrl": "https://brilliant.org/subscribe/",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -106411,7 +106604,7 @@
         {
           "type": "billing_interval",
           "match": "Monthly",
-          "context": "e full Brilliant experience Premium gives you access to unlimited learning and tutoring – and more. Monthly Annual Most popular Individual $17.50 /month Family $35 /month 6 seats included Subscribe now *Billed as one payment. R",
+          "context": "e full Brilliant experience Premium gives you access to unlimited learning and tutoring – and more. Monthly Annual Most popular Individual $15 /month Family $30 /month 6 seats included Subscribe now *Billed as one payment. Rene",
           "sourceUrl": "https://brilliant.org/subscribe/",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -106419,7 +106612,7 @@
         {
           "type": "billing_interval",
           "match": "Annual",
-          "context": "rilliant experience Premium gives you access to unlimited learning and tutoring – and more. Monthly Annual Most popular Individual $17.50 /month Family $35 /month 6 seats included Subscribe now *Billed as one payment. Renews a",
+          "context": "rilliant experience Premium gives you access to unlimited learning and tutoring – and more. Monthly Annual Most popular Individual $15 /month Family $30 /month 6 seats included Subscribe now *Billed as one payment. Renews annu",
           "sourceUrl": "https://brilliant.org/subscribe/",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -106427,7 +106620,7 @@
         {
           "type": "billing_interval",
           "match": "annually",
-          "context": "idual $17.50 /month Family $35 /month 6 seats included Subscribe now *Billed as one payment. Renews annually, cancel anytime. You can turn off auto-renew from your settings. Subscribe now Over 100,000 5-star reviews “Tantalizing",
+          "context": "dividual $15 /month Family $30 /month 6 seats included Subscribe now *Billed as one payment. Renews annually, cancel anytime. You can turn off auto-renew from your settings. Subscribe now Over 100,000 5-star reviews “Tantalizing",
           "sourceUrl": "https://brilliant.org/subscribe/",
           "verified": false,
           "reviewState": "candidate_needs_review"
