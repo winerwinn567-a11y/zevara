@@ -172,3 +172,9 @@ All 5,369 signals remain `candidate_needs_review` with `verified: false`. These 
 - Re-run the 1,250-ID official-source scan and evidence review queue after rechecking vendor-owned pricing pages for IDs 351, 360, 369, 383, 456, 459, 477, 479, 481, 482 and 484. ID 354's canonical URL was aligned, but its annual promotion remains held for confirmation.
 - The recheck commit uses the project timezone (Asia/Jakarta) for evidence freshness. The pricing-audit tests also use the project-local date instead of a stale fixed test date.
 - The audit is a source discovery and reconciliation aid, not independent verification. No profile is marked verified, and no Main, Supabase, Production or public product data is changed.
+
+## Full-catalog source audit rerun after enterprise/redirect reconciliation — 2026-12-29
+
+- Refresh all 1,250 review-queue items after updating iCIMS (455), Collibra (468), Atlan (469), Datafold (472) and Soda (471) using their current official sales/pricing routes. Quote-only records remain amount-unknown; Soda remains requires_confirmation because its /pricing route redirects to the homepage.
+- Rebuild the source reachability report and one-row-per-tool review queue. Do not count source reachability or candidate extraction as claim verification.
+- No profile is promoted to verified; no Main, Supabase, Production or public catalog data is changed.
