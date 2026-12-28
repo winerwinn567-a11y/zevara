@@ -109,7 +109,7 @@
           "billingUnit": "Official pricing page did not expose stable numeric prices in retrieved content; verify checkout for target country and billing term.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://chatgpt.com/pricing/",
-          "checkedAt": "2026-12-12",
+          "checkedAt": "2026-12-29",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -194,7 +194,7 @@
           "freePlanEvidenceRefs": [
             "gpt-price"
           ],
-          "pricingNotes": "The official pricing page confirms the Free tier and its feature limits, but stable numeric prices for Go, Plus, Pro and Business were not rendered in this fetch. Keep those amounts unknown pending country-specific checkout confirmation.",
+          "pricingNotes": "The official pricing page confirms the Free tier and its feature limits, but stable numeric prices for Go, Plus, Pro and Business were not rendered in this fetch. Keep those amounts unknown pending country-specific checkout confirmation. Current pricing page renders A$ values; this is not a US USD quote. Keep US paid prices unknown pending a US-localized source.",
           "limits": [
             {
               "metric": "Uploads",
@@ -310,6 +310,19 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Do not infer monthly price from localized or incomplete page render. Prices left null pending exact US checkout confirmation."
+          },
+          {
+            "id": "gpt-price-localized-2026-12-29",
+            "url": "https://chatgpt.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "Current pricing page capture renders Australian-dollar values: Free A$0, Go A$13/month, Plus A$30/month and Pro from A$155/month.",
+              "This localized AUD display is not evidence for the US USD price profile; US numeric prices remain unconfirmed."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Currency shown is AUD; no country label was exposed in the capture. Do not map these values to the US profile."
           }
         ],
         "review": {
@@ -317,7 +330,7 @@
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Plan names and broad entitlements reviewed. Numeric pricing must be fetched from the US checkout view before publication; no price inferred."
+          "notes": "Plan names and broad entitlements reviewed. Numeric pricing must be fetched from the US checkout view before publication; no price inferred. Localized pricing page rechecked 2026-12-29; AUD display captured but US prices remain unverified."
         }
       }
     },
@@ -410,9 +423,9 @@
           "billingInterval": "annually",
           "billingUnit": "Pro $144/member/year ($12 monthly equivalent), $30 monthly or $60 quarterly; Pro supports up to 149 seats. Official support says regional pricing in EUR and GBP; rates appear at checkout.",
           "minimumSeats": 1,
-          "pricingPageUrl": "https://www.grammarly.com/pro",
-          "checkedAt": "2026-12-20",
-          "status": "current",
+          "pricingPageUrl": "https://www.grammarly.com/plans",
+          "checkedAt": "2026-12-29",
+          "status": "requires_confirmation",
           "plans": [
             {
               "name": "Free",
@@ -455,7 +468,8 @@
                 "gram-price-2026"
               ]
             }
-          ]
+          ],
+          "pricingNotes": "Current generic pricing page renders INR, not USD; US price remains requires_confirmation."
         },
         "trust": {
           "securityClaims": [],
@@ -529,6 +543,19 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official support article confirms billing periods and seat cap; regional prices are not published as static values."
+          },
+          {
+            "id": "gram-price-localized-2026-12-29",
+            "url": "https://www.grammarly.com/plans",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "Current generic plans page renders INR: Free ₹0/month and Plus ₹392/member/month billed annually; Enterprise is contact sales.",
+              "This localized INR display does not confirm the United States USD prices in the profile."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Do not map INR values to the US profile; existing USD amounts remain candidate values until a US-localized price page or checkout is captured."
           }
         ],
         "review": {
@@ -536,7 +563,7 @@
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Grammarly Business has been replaced by Grammarly Pro; do not retain old Business plan pricing. Regional pricing is shown at checkout."
+          "notes": "Grammarly Business has been replaced by Grammarly Pro; do not retain old Business plan pricing. Regional pricing is shown at checkout. Localized pricing page rechecked 2026-12-29; INR display captured but US prices remain unverified."
         }
       }
     },
