@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-28T17:39:57.493Z",
+  "generatedAt": "2026-12-28T17:48:51.574Z",
   "purpose": "Per-tool pricing evidence review queue. This is an internal research worklist, not publishable pricing data.",
   "rules": [
     "Every catalog ID must have exactly one queue item.",
@@ -14,18 +14,18 @@
     "profiledCount": 1250,
     "unprofiledCount": 0,
     "candidateSignalsNeedsReviewCount": 740,
-    "pricingPageReachableNoSignalsCount": 117,
-    "homepageOnlyNeedsPricingSourceCount": 74,
+    "pricingPageReachableNoSignalsCount": 118,
+    "homepageOnlyNeedsPricingSourceCount": 75,
     "noReachableSourceCount": 160,
-    "requiresConfirmationCount": 159,
-    "totalCandidateEvidencePages": 976,
-    "totalCandidateSignals": 6303,
+    "requiresConfirmationCount": 157,
+    "totalCandidateEvidencePages": 975,
+    "totalCandidateSignals": 6296,
     "signalCounts": {
-      "free_trial": 402,
-      "usage_limit": 1131,
-      "billing_interval": 1723,
-      "price": 2349,
-      "free_plan": 195,
+      "free_trial": 400,
+      "usage_limit": 1125,
+      "billing_interval": 1721,
+      "price": 2354,
+      "free_plan": 193,
       "custom_quote": 503
     }
   },
@@ -170,8 +170,16 @@
       "signals": [
         {
           "type": "price",
+          "match": "$20 /month",
+          "context": "000 500,001-1,000,000 1,000,000+ Try for free Try free for 14 days Free for 14 days Then, starts at $20 /month† per month† Save 15% on 10,000+ contacts Save 15% on 10,000+ contacts $ 20 00 /mo for 12 months per month for 12 months",
+          "sourceUrl": "https://mailchimp.com/pricing/marketing/",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "price",
           "match": "$ 20",
-          "context": "days Then, starts at 0 /month† per month† Save 15% on 10,000+ contacts Save 15% on 10,000+ contacts $ 20 00 /mo for 12 months per month for 12 months Then, starts at /month† per month† Start Free Trial Start Free Trial Buy N",
+          "context": "ys Then, starts at $20 /month† per month† Save 15% on 10,000+ contacts Save 15% on 10,000+ contacts $ 20 00 /mo for 12 months per month for 12 months Then, starts at /month† per month† Start Free Trial Start Free Trial Buy N",
           "sourceUrl": "https://mailchimp.com/pricing/marketing/",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -219,14 +227,14 @@
         {
           "type": "billing_interval",
           "match": "per month",
-          "context": "1-1,000,000 1,000,000+ Try for free Try free for 14 days Free for 14 days Then, starts at 0 /month† per month† Save 15% on 10,000+ contacts Save 15% on 10,000+ contacts $ 20 00 /mo for 12 months per month for 12 months Then, star",
+          "context": "1,000,000 1,000,000+ Try for free Try free for 14 days Free for 14 days Then, starts at $20 /month† per month† Save 15% on 10,000+ contacts Save 15% on 10,000+ contacts $ 20 00 /mo for 12 months per month for 12 months Then, star",
           "sourceUrl": "https://mailchimp.com/pricing/marketing/",
           "verified": false,
           "reviewState": "candidate_needs_review"
         }
       ],
       "signalCounts": {
-        "price": 1,
+        "price": 2,
         "free_plan": 1,
         "free_trial": 3,
         "usage_limit": 1,
@@ -1938,7 +1946,7 @@
         {
           "type": "price",
           "match": "$0",
-          "context": "Grammarly Prices and Plans | Grammarly Free $0 USD / month Create account Pro $12 USD Try for free Email reminder 2 days before trial ends. Start 14-day Free Trial En",
+          "context": "Grammarly Prices and Plans | Grammarly Free $0 USD / month Create account Pro $12 USD Try for free Email reminder 2 days before trial ends. Try for $0.00 Enterprise C",
           "sourceUrl": "https://www.grammarly.com/plans",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -1946,15 +1954,15 @@
         {
           "type": "price",
           "match": "$12",
-          "context": "Grammarly Prices and Plans | Grammarly Free $0 USD / month Create account Pro $12 USD Try for free Email reminder 2 days before trial ends. Start 14-day Free Trial Enterprise Contact Sales Grammarly Ho",
+          "context": "Grammarly Prices and Plans | Grammarly Free $0 USD / month Create account Pro $12 USD Try for free Email reminder 2 days before trial ends. Try for $0.00 Enterprise Contact Sales Grammarly Home Product",
           "sourceUrl": "https://www.grammarly.com/plans",
           "verified": false,
           "reviewState": "candidate_needs_review"
         },
         {
-          "type": "free_trial",
-          "match": "Free Trial",
-          "context": "month Create account Pro $12 USD Try for free Email reminder 2 days before trial ends. Start 14-day Free Trial Enterprise Contact Sales Grammarly Home Product Learn Features AI agents AI assistant AI at Grammarly Trust & security",
+          "type": "price",
+          "match": "$0.00",
+          "context": "SD / month Create account Pro $12 USD Try for free Email reminder 2 days before trial ends. Try for $0.00 Enterprise Contact Sales Grammarly Home Product Learn Features AI agents AI assistant AI at Grammarly Trust & security",
           "sourceUrl": "https://www.grammarly.com/plans",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -1962,15 +1970,14 @@
         {
           "type": "custom_quote",
           "match": "Contact Sales",
-          "context": "ro $12 USD Try for free Email reminder 2 days before trial ends. Start 14-day Free Trial Enterprise Contact Sales Grammarly Home Product Learn Features AI agents AI assistant AI at Grammarly Trust & security Superhuman Use Grammarly",
+          "context": "account Pro $12 USD Try for free Email reminder 2 days before trial ends. Try for $0.00 Enterprise Contact Sales Grammarly Home Product Learn Features AI agents AI assistant AI at Grammarly Trust & security Superhuman Use Grammarly",
           "sourceUrl": "https://www.grammarly.com/plans",
           "verified": false,
           "reviewState": "candidate_needs_review"
         }
       ],
       "signalCounts": {
-        "price": 2,
-        "free_trial": 1,
+        "price": 3,
         "custom_quote": 1
       },
       "fields": {
@@ -3049,7 +3056,7 @@
         {
           "type": "free_trial",
           "match": "Free Trial",
-          "context": "Find Your Dropbox Plan | Get 30 Days Free Trial Skip to main content Back Solutions Products Business Pricing Contact sales Get app Sign up Log in Solutions Products B",
+          "context": "Find Your Dropbox Plan | Get 30 Days Free Trial Skip to main content Back Products Solutions Business Pricing Contact sales Get app Sign up Log in Products Solutions B",
           "sourceUrl": "https://www.dropbox.com/plans",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -3097,7 +3104,7 @@
         {
           "type": "billing_interval",
           "match": "annual",
-          "context": "ers fast, there’s a Dropbox plan for you Limited-time offer: Get 3 free months when you purchase an annual Plus, Standard, or Advanced plan. Offer ends January 1. Choose your billing cycle Billed monthly Billed yearly New AI f",
+          "context": "ers fast, there’s a Dropbox plan for you Limited-time offer: Get 3 free months when you purchase an annual Plus, Standard, or Advanced plan. Offer ends January 1. Choose your billing cycle Billed monthly Billed yearly Help me",
           "sourceUrl": "https://www.dropbox.com/plans",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -3105,7 +3112,7 @@
         {
           "type": "billing_interval",
           "match": "Billed monthly",
-          "context": "urchase an annual Plus, Standard, or Advanced plan. Offer ends January 1. Choose your billing cycle Billed monthly Billed yearly New AI features Plus Standard Recommended For personal use For teams and professionals For teams and prof",
+          "context": "urchase an annual Plus, Standard, or Advanced plan. Offer ends January 1. Choose your billing cycle Billed monthly Billed yearly Help me choose New AI features Plus Standard Recommended For personal use For teams and professionals For",
           "sourceUrl": "https://www.dropbox.com/plans",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -3113,7 +3120,7 @@
         {
           "type": "billing_interval",
           "match": "Billed yearly",
-          "context": "al Plus, Standard, or Advanced plan. Offer ends January 1. Choose your billing cycle Billed monthly Billed yearly New AI features Plus Standard Recommended For personal use For teams and professionals For teams and professionals For",
+          "context": "al Plus, Standard, or Advanced plan. Offer ends January 1. Choose your billing cycle Billed monthly Billed yearly Help me choose New AI features Plus Standard Recommended For personal use For teams and professionals For teams and pro",
           "sourceUrl": "https://www.dropbox.com/plans",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -3137,7 +3144,7 @@
         {
           "type": "custom_quote",
           "match": "Contact sales",
-          "context": "Dropbox Plan | Get 30 Days Free Trial Skip to main content Back Solutions Products Business Pricing Contact sales Get app Sign up Log in Solutions Products Business Pricing Contact sales Get app Where your work lives—and gets done Fr",
+          "context": "Dropbox Plan | Get 30 Days Free Trial Skip to main content Back Products Solutions Business Pricing Contact sales Get app Sign up Log in Products Solutions Business Pricing Contact sales Get app Where your work lives—and gets done Fr",
           "sourceUrl": "https://www.dropbox.com/plans",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -4214,7 +4221,7 @@
       "officialHomepageUrl": "https://systeme.io/",
       "profileBatch": "email-marketing-002.json",
       "profileReviewState": "in_progress",
-      "pricingStatus": "requires_confirmation",
+      "pricingStatus": "candidate_signals_needs_review",
       "candidateEvidence": [
         {
           "url": "https://systeme.io/pricing",
@@ -4379,10 +4386,10 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-20"
+          "value": "2026-12-29"
         }
       },
-      "nextAction": "resolve_conflicting_vendor_source_claims"
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
     },
     {
       "catalogId": 52,
@@ -5222,7 +5229,7 @@
       "officialHomepageUrl": "https://copilot.microsoft.com/",
       "profileBatch": "pricing-2026-12-official-source-001.json",
       "profileReviewState": "in_progress",
-      "pricingStatus": "requires_confirmation",
+      "pricingStatus": "candidate_signals_needs_review",
       "candidateEvidence": [
         {
           "url": "https://www.microsoft.com/en-us/copilot/pricing/business",
@@ -5326,7 +5333,7 @@
         },
         "startingPrice": {
           "status": "draft_value_needs_independent_review",
-          "value": 18
+          "value": 21
         },
         "currency": {
           "status": "draft_value_needs_independent_review",
@@ -5338,10 +5345,10 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-12"
+          "value": "2026-12-29"
         }
       },
-      "nextAction": "resolve_conflicting_vendor_source_claims"
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
     },
     {
       "catalogId": 61,
@@ -7300,8 +7307,24 @@
       "signals": [
         {
           "type": "price",
+          "match": "$ 0",
+          "context": "et a Demo Get a Demo Try for Free Plans for every stage of support Monthly Annual - 16 % Free Basic $ 0 $19 per user/mo For individuals or small teams that are just starting out. Start with Free Only the essentials... 1 sha",
+          "sourceUrl": "https://www.helpscout.com/pricing/",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "price",
+          "match": "$19 per user",
+          "context": "Demo Get a Demo Try for Free Plans for every stage of support Monthly Annual - 16 % Free Basic $ 0 $19 per user/mo For individuals or small teams that are just starting out. Start with Free Only the essentials... 1 shared email Inb",
+          "sourceUrl": "https://www.helpscout.com/pricing/",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "price",
           "match": "$ 25 per user",
-          "context": "emo Try for Free Deliver delightful support at every stage of growth Monthly Annual - 16 % Standard $ 25 per user/mo , billed annually $ 30 per user/mo , billed monthly For growing teams looking to automate more tasks and move beyond",
+          "context": "box 1 public knowledge base Limited saved replies 25 contacts / month No AI tools included Standard $ 25 per user/mo , billed annually $ 30 per user/mo , billed monthly For growing teams looking to automate more tasks and move beyond",
           "sourceUrl": "https://www.helpscout.com/pricing/",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -7309,7 +7332,7 @@
         {
           "type": "price",
           "match": "$ 30 per user",
-          "context": "support at every stage of growth Monthly Annual - 16 % Standard $ 25 per user/mo , billed annually $ 30 per user/mo , billed monthly For growing teams looking to automate more tasks and move beyond email. Try for Free Get core featu",
+          "context": "saved replies 25 contacts / month No AI tools included Standard $ 25 per user/mo , billed annually $ 30 per user/mo , billed monthly For growing teams looking to automate more tasks and move beyond email. Try for Free Get core featu",
           "sourceUrl": "https://www.helpscout.com/pricing/",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -7323,33 +7346,9 @@
           "reviewState": "candidate_needs_review"
         },
         {
-          "type": "price",
-          "match": "$ 54 per user",
-          "context": "Unlimited tags and saved replies AI Inbox assistant Plus Popular $ 45 per user/mo , billed annually $ 54 per user/mo , billed monthly For teams managing higher volume and complexity across multiple channels. Try for Free Everything i",
-          "sourceUrl": "https://www.helpscout.com/pricing/",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "price",
-          "match": "$ 75 per user",
-          "context": "Round robin routing Salesforce, Jira, and HubSpot Internal teams Group conversations by company Pro $ 75 per user/mo , billed annually $ 90 per user/mo , billed monthly For teams that need the highest level of scale and security. Boo",
-          "sourceUrl": "https://www.helpscout.com/pricing/",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "free_plan",
-          "match": "Free plan",
-          "context": "vements so your agent keeps getting better. Pre-paid discounts available. Just need the basics? The Free plan includes 5 users, 1 Inbox, and 1 Docs site. The Free plan gives you 5 users, 1 Inbox, and 1 Docs site. Just need the ba",
-          "sourceUrl": "https://www.helpscout.com/pricing/",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
           "type": "usage_limit",
-          "match": "5 users",
-          "context": "nt keeps getting better. Pre-paid discounts available. Just need the basics? The Free plan includes 5 users, 1 Inbox, and 1 Docs site. The Free plan gives you 5 users, 1 Inbox, and 1 Docs site. Just need the basics? Start with",
+          "match": "25 contacts",
+          "context": "with Free Only the essentials... 1 shared email Inbox 1 public knowledge base Limited saved replies 25 contacts / month No AI tools included Standard $ 25 per user/mo , billed annually $ 30 per user/mo , billed monthly For growing",
           "sourceUrl": "https://www.helpscout.com/pricing/",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -7357,7 +7356,7 @@
         {
           "type": "billing_interval",
           "match": "Monthly",
-          "context": "icing Log In Get a Demo Get a Demo Try for Free Deliver delightful support at every stage of growth Monthly Annual - 16 % Standard $ 25 per user/mo , billed annually $ 30 per user/mo , billed monthly For growing teams looking t",
+          "context": "form that scales Pricing Log In Get a Demo Get a Demo Try for Free Plans for every stage of support Monthly Annual - 16 % Free Basic $ 0 $19 per user/mo For individuals or small teams that are just starting out. Start with Free",
           "sourceUrl": "https://www.helpscout.com/pricing/",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -7365,7 +7364,7 @@
         {
           "type": "billing_interval",
           "match": "Annual",
-          "context": "g In Get a Demo Get a Demo Try for Free Deliver delightful support at every stage of growth Monthly Annual - 16 % Standard $ 25 per user/mo , billed annually $ 30 per user/mo , billed monthly For growing teams looking to autom",
+          "context": "t scales Pricing Log In Get a Demo Get a Demo Try for Free Plans for every stage of support Monthly Annual - 16 % Free Basic $ 0 $19 per user/mo For individuals or small teams that are just starting out. Start with Free Only t",
           "sourceUrl": "https://www.helpscout.com/pricing/",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -7373,7 +7372,7 @@
         {
           "type": "billing_interval",
           "match": "billed annually",
-          "context": "liver delightful support at every stage of growth Monthly Annual - 16 % Standard $ 25 per user/mo , billed annually $ 30 per user/mo , billed monthly For growing teams looking to automate more tasks and move beyond email. Try for Free",
+          "context": "dge base Limited saved replies 25 contacts / month No AI tools included Standard $ 25 per user/mo , billed annually $ 30 per user/mo , billed monthly For growing teams looking to automate more tasks and move beyond email. Try for Free",
           "sourceUrl": "https://www.helpscout.com/pricing/",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -7381,7 +7380,7 @@
         {
           "type": "billing_interval",
           "match": "billed monthly",
-          "context": "tage of growth Monthly Annual - 16 % Standard $ 25 per user/mo , billed annually $ 30 per user/mo , billed monthly For growing teams looking to automate more tasks and move beyond email. Try for Free Get core features like... Multiple",
+          "context": "ontacts / month No AI tools included Standard $ 25 per user/mo , billed annually $ 30 per user/mo , billed monthly For growing teams looking to automate more tasks and move beyond email. Try for Free Get core features like... Multiple",
           "sourceUrl": "https://www.helpscout.com/pricing/",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -7397,7 +7396,6 @@
       ],
       "signalCounts": {
         "price": 5,
-        "free_plan": 1,
         "usage_limit": 1,
         "billing_interval": 5
       },
@@ -11240,15 +11238,7 @@
       "profileBatch": "pricing-2026-12-official-source-022.json",
       "profileReviewState": "in_progress",
       "pricingStatus": "requires_confirmation",
-      "candidateEvidence": [
-        {
-          "url": "https://wordpress.com/me/purchases",
-          "title": "WordPress.com",
-          "canonicalUrl": null,
-          "sourceTrust": "same_official_host_link_from_homepage",
-          "status": "reachable_official_source_candidate_not_claim_verification"
-        }
-      ],
+      "candidateEvidence": [],
       "signals": [],
       "signalCounts": {},
       "fields": {
@@ -12424,6 +12414,30 @@
       "signals": [
         {
           "type": "price",
+          "match": "$ 1,600 Per month",
+          "context": "r subscribers’ journey with personalized prompts and automation that fuel revenue growth. As low as $ 1,600 Per month, billed annually. Based on your prompt volume and capability needs. Request pricing details WHAT’S INCLUDED: AI powered",
+          "sourceUrl": "https://recurly.com/pricing/",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "price",
+          "match": "$ 850 Per month",
+          "context": "recognition Streamline and automate compliance with multiple revenue reporting standards. As low as $ 850 Per month, billed annually. Based on your billing volume. Request pricing details WHAT’S INCLUDED: Automated contract modificatio",
+          "sourceUrl": "https://recurly.com/pricing/",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "price",
+          "match": "$84",
+          "context": "SCALE Always-on, enterprise-ready infrastructure 8,600+ merchants served 294M subscribers worldwide $84B+ total payment volume 250+ Countries and territories For subscription businesses at every stage Transparent recurring",
+          "sourceUrl": "https://recurly.com/pricing/",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "price",
           "match": "$ 249 per month",
           "context": "enterprise volume. Subscription Products Starter For subscription businesses just getting started. $ 249 per month + 0.9% of billing volume (first $40K of billings included at no charge each month) Start your 90-day free trial WHAT’S",
           "sourceUrl": "https://recurly.com/pricing/",
@@ -12434,30 +12448,6 @@
           "type": "price",
           "match": "$40",
           "context": "r For subscription businesses just getting started. $ 249 per month + 0.9% of billing volume (first $40K of billings included at no charge each month) Start your 90-day free trial WHAT’S INCLUDED: Automated global subscript",
-          "sourceUrl": "https://recurly.com/pricing/",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "price",
-          "match": "$1",
-          "context": "t methods 20+ payment gateways All-Access MOST POPULAR For subscription businesses ready for scale. $1M billing volume minimum. As low as &lt;1% of billing volume, billed annually. More volume, better rate! Request pricing",
-          "sourceUrl": "https://recurly.com/pricing/",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "price",
-          "match": "$0.19",
-          "context": "ue capabilities, integrated directly into your Shopify stack. Starting at 0.65% of billing volume + $0.19 per subscription order . More volume, better rate! Get started, risk free WHAT’S INCLUDED: Intelligent churn-prevention",
-          "sourceUrl": "https://recurly.com/pricing/",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "price",
-          "match": "$84",
-          "context": "SCALE Always-on, enterprise-ready infrastructure 8,600+ merchants served 294M subscribers worldwide $84B+ total payment volume 250+ Countries and territories SUPPORT & SERVICES Your unfair advantage Our Customer Experience",
           "sourceUrl": "https://recurly.com/pricing/",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -12480,8 +12470,8 @@
         },
         {
           "type": "billing_interval",
-          "match": "per month",
-          "context": "prise volume. Subscription Products Starter For subscription businesses just getting started. $ 249 per month + 0.9% of billing volume (first $40K of billings included at no charge each month) Start your 90-day free trial WHAT’S",
+          "match": "Per month",
+          "context": "ibers’ journey with personalized prompts and automation that fuel revenue growth. As low as $ 1,600 Per month, billed annually. Based on your prompt volume and capability needs. Request pricing details WHAT’S INCLUDED: AI powered",
           "sourceUrl": "https://recurly.com/pricing/",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -12489,7 +12479,15 @@
         {
           "type": "billing_interval",
           "match": "billed annually",
-          "context": "ription businesses ready for scale. $1M billing volume minimum. As low as &lt;1% of billing volume, billed annually. More volume, better rate! Request pricing details WHAT’S INCLUDED: Everything in Starter, plus... AI-Powered agents, a",
+          "context": "ney with personalized prompts and automation that fuel revenue growth. As low as $ 1,600 Per month, billed annually. Based on your prompt volume and capability needs. Request pricing details WHAT’S INCLUDED: AI powered propensity to ch",
+          "sourceUrl": "https://recurly.com/pricing/",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "billing_interval",
+          "match": "monthly",
+          "context": "ications SSP automation Rules-driven allocations Real-time revenue insights & forecasting Automated monthly close Unified workbench Multi-GAAP compliance Immutable audit trail Multi-everything support WHY RECURLY Recurly runs y",
           "sourceUrl": "https://recurly.com/pricing/",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -12506,7 +12504,7 @@
       "signalCounts": {
         "price": 5,
         "free_trial": 2,
-        "billing_interval": 2,
+        "billing_interval": 3,
         "custom_quote": 1
       },
       "fields": {
@@ -27041,7 +27039,7 @@
       "officialHomepageUrl": "https://www.getrecharge.com/",
       "profileBatch": "pricing-2026-12-official-source-050.json",
       "profileReviewState": "in_progress",
-      "pricingStatus": "no_reachable_source",
+      "pricingStatus": "homepage_only_needs_pricing_source",
       "candidateEvidence": [],
       "signals": [],
       "signalCounts": {},
@@ -27075,7 +27073,7 @@
           "value": "2026-12-26"
         }
       },
-      "nextAction": "retry_official_source_or_find_vendor_owned_documentation"
+      "nextAction": "discover_and_verify_vendor_pricing_page"
     },
     {
       "catalogId": 298,
@@ -27532,128 +27530,10 @@
       "officialHomepageUrl": "https://render.com/",
       "profileBatch": "pricing-2026-12-official-source-051.json",
       "profileReviewState": "in_progress",
-      "pricingStatus": "candidate_signals_needs_review",
-      "candidateEvidence": [
-        {
-          "url": "https://render.com/pricing",
-          "title": "Pricing | Render",
-          "canonicalUrl": null,
-          "sourceTrust": "catalog_candidate_same_official_host",
-          "status": "reachable_official_source_candidate_not_claim_verification"
-        }
-      ],
-      "signals": [
-        {
-          "type": "price",
-          "match": "$15",
-          "context": "t up Render with an AI agent, fetch https://render.com/agents.md. Happy holidays! New customers get $15 in Render credits. Claim now Product Agent execution Sandboxes Beta Give agents an isolated computer Workflows Orchestr",
-          "sourceUrl": "https://render.com/pricing",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "price",
-          "match": "$0 /mo",
-          "context": "billed per service, by the second. Hobby For individuals building personal projects and prototypes. $0 /mo + compute Deploy for free Deploy for free Connect your repo, and go Deploy up to 25 services 5 GB of bandwidth included",
-          "sourceUrl": "https://render.com/pricing",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "price",
-          "match": "$25 /mo",
-          "context": "s Firewall & DDoS mitigation Chat support Pro For teams deploying production-grade apps and agents. $25 /mo + compute Start with Pro Start with Pro All Hobby features, plus: Unlimited users & services 25 GB bandwidth included F",
-          "sourceUrl": "https://render.com/pricing",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "price",
-          "match": "$499 /mo",
-          "context": "WS Private Links Workspace audit logs Scale For teams that need advanced governance and compliance. $499 /mo + compute Start with Scale Start with Scale All Pro features, plus: Multiple workspaces 1 TB of bandwidth included Exte",
-          "sourceUrl": "https://render.com/pricing",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "price",
-          "match": "$100",
-          "context": "cal account team Support Slack channel Support response SLAs Are you a VC-funded startup? Get up to $100K in credits with Render for Startups ↗ Looking to migrate? We can help and you can get up to $10K in credits. Sign up n",
-          "sourceUrl": "https://render.com/pricing",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "usage_limit",
-          "match": "5 GB",
-          "context": "$0 /mo + compute Deploy for free Deploy for free Connect your repo, and go Deploy up to 25 services 5 GB of bandwidth included Single-service previews Global regions & CDN Custom domains Firewall & DDoS mitigation Chat suppo",
-          "sourceUrl": "https://render.com/pricing",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "usage_limit",
-          "match": "25 GB",
-          "context": "25 /mo + compute Start with Pro Start with Pro All Hobby features, plus: Unlimited users & services 25 GB bandwidth included Full-stack previews Horizontal autoscaling Isolated environments OIDC authentication AWS Private Lin",
-          "sourceUrl": "https://render.com/pricing",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "usage_limit",
-          "match": "1 TB",
-          "context": "e. $499 /mo + compute Start with Scale Start with Scale All Pro features, plus: Multiple workspaces 1 TB of bandwidth included Extended metrics retention Inbound IP rules HIPAA-compliant workspaces SAML SSO & SCIM Advanced R",
-          "sourceUrl": "https://render.com/pricing",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "usage_limit",
-          "match": "96 GB",
-          "context": "scale compute as you need it. Compute plans Starting at Services and workers Scale up to 12 CPU and 96 GB of RAM Start for free Private services Web services with HTTP/2 and full TLS Background workers Node, Python, Go, Rust,",
-          "sourceUrl": "https://render.com/pricing",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "usage_limit",
-          "match": "2 GB",
-          "context": "ce Free ( limitations apply ) 512 MB free $0/month Less than 1 CPU 512 MB 0.5c-512mb $7/month 1 CPU 2 GB 1c-2g $25/month 2 CPU 4 GB 2c-4g $85/month 8 GB 2c-8g $135/month 16 GB 2c-16g $200/month 4 CPU 8 GB 4c-8g $175/month 16",
-          "sourceUrl": "https://render.com/pricing",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "billing_interval",
-          "match": "per month",
-          "context": "kground workers Node, Python, Go, Rust, Ruby, and Elixir Custom Docker containers SSDs for $0.25/GB per month CPU RAM Instance ID Price Free ( limitations apply ) 512 MB free $0/month Less than 1 CPU 512 MB 0.5c-512mb $7/month 1",
-          "sourceUrl": "https://render.com/pricing",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "billing_interval",
-          "match": "/month",
-          "context": "ners SSDs for $0.25/GB per month CPU RAM Instance ID Price Free ( limitations apply ) 512 MB free $0/month Less than 1 CPU 512 MB 0.5c-512mb $7/month 1 CPU 2 GB 1c-2g $25/month 2 CPU 4 GB 2c-4g $85/month 8 GB 2c-8g $135/month",
-          "sourceUrl": "https://render.com/pricing",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "custom_quote",
-          "match": "Custom pricing",
-          "context": "BAC roles Organization audit logs Enterprise For teams that need dedicated support and uptime SLAs. Custom pricing Get in touch Get in touch All Scale features, plus: Contractual uptime SLAs Dedicated technical account team Support Sl",
-          "sourceUrl": "https://render.com/pricing",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        }
-      ],
-      "signalCounts": {
-        "price": 5,
-        "usage_limit": 5,
-        "billing_interval": 2,
-        "custom_quote": 1
-      },
+      "pricingStatus": "no_reachable_source",
+      "candidateEvidence": [],
+      "signals": [],
+      "signalCounts": {},
       "fields": {
         "pricingModel": {
           "status": "draft_value_needs_independent_review",
@@ -27684,7 +27564,7 @@
           "value": "2026-12-26"
         }
       },
-      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
+      "nextAction": "retry_official_source_or_find_vendor_owned_documentation"
     },
     {
       "catalogId": 303,
@@ -30503,32 +30383,24 @@
         },
         {
           "type": "price",
-          "match": "$0 /month",
-          "context": "Pricing Start for free. Upgrade as you go. Monthly Yearly Save up to 28 % with yearly billing Free $0 /month Free forever, no card required Try Bolt with daily limits. No credit card. Start free You get: Public and private proje",
+          "match": "$0",
+          "context": "arted Sign in Explore plans Start for free. Upgrade as you grow. Yearly Save up to 28% Monthly Free $0 / month Build for free with usage and hosting limits. Start free 1M tokens/month 300K daily token limit (~3 prompts) Pu",
           "sourceUrl": "https://bolt.new/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
         },
         {
           "type": "price",
-          "match": "$25 /month",
-          "context": "on websites 10MB file upload limit Website hosting Up to 333k web requests Unlimited databases Pro $25 /month Billed monthly Everything in Free, plus real app capacity and your own domain. Get Pro You get: Public and private proj",
+          "match": "$25",
+          "context": "ustom domains Not included: Limited hosting capacity Not included: Custom branding MOST POPULAR Pro $25 / month Get more building and hosting capacity, custom domains, and more. Get Pro 10M tokens/month with rollover No dai",
           "sourceUrl": "https://bolt.new/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
         },
         {
           "type": "price",
-          "match": "$30 /month",
-          "context": "atabases Expanded database capacity Choice of database provider Image editing with AI Teams Popular $30 /month Per paid seat, billed monthly Everything in Pro, plus shared capacity and team controls for collaboration. Start a team",
-          "sourceUrl": "https://bolt.new/pricing",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "free_plan",
-          "match": "Free forever",
-          "context": "tart for free. Upgrade as you go. Monthly Yearly Save up to 28 % with yearly billing Free $0 /month Free forever, no card required Try Bolt with daily limits. No credit card. Start free You get: Public and private projects Up to 3 c",
+          "match": "$30",
+          "context": "der Secure data storage with SOC 2 Type II Connectors and MCPs Access to the newest AI models Teams $30 / month / paid seat Get everything in Pro, plus collaboration tools. Great for small teams. Get Teams 10M tokens/month",
           "sourceUrl": "https://bolt.new/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -30536,15 +30408,7 @@
         {
           "type": "free_plan",
           "match": "Free plan",
-          "context": "y allowance stay in your balance for up to two months, as long as your paid subscription is active. Free plan tokens don’t roll over. To see how token rollover works with examples, check the Token rollover FAQs . What’s the diffe",
-          "sourceUrl": "https://bolt.new/pricing",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "billing_interval",
-          "match": "Monthly",
-          "context": "Trust Build and Learn Blog Templates Get Started Sign in Pricing Start for free. Upgrade as you go. Monthly Yearly Save up to 28 % with yearly billing Free $0 /month Free forever, no card required Try Bolt with daily limits. No",
+          "context": "billing? Can I change my plan later? Can I cancel my subscription? What are the token limits on the Free plan? Are you ready? Start building today Join thousands of teams shipping faster with our enterprise platform. Start buildi",
           "sourceUrl": "https://bolt.new/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -30552,23 +30416,23 @@
         {
           "type": "billing_interval",
           "match": "Yearly",
-          "context": "ild and Learn Blog Templates Get Started Sign in Pricing Start for free. Upgrade as you go. Monthly Yearly Save up to 28 % with yearly billing Free $0 /month Free forever, no card required Try Bolt with daily limits. No credit",
+          "context": "ild and Learn Blog Templates Get Started Sign in Explore plans Start for free. Upgrade as you grow. Yearly Save up to 28% Monthly Free $0 / month Build for free with usage and hosting limits. Start free 1M tokens/month 300K da",
           "sourceUrl": "https://bolt.new/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
         },
         {
           "type": "billing_interval",
-          "match": "per month",
-          "context": "t free You get: Public and private projects Up to 3 collaborators 300K tokens daily limit 1M tokens per month Bolt branding on websites 10MB file upload limit Website hosting Up to 333k web requests Unlimited databases Pro $25 /m",
+          "match": "Monthly",
+          "context": "plates Get Started Sign in Explore plans Start for free. Upgrade as you grow. Yearly Save up to 28% Monthly Free $0 / month Build for free with usage and hosting limits. Start free 1M tokens/month 300K daily token limit (~3 pro",
           "sourceUrl": "https://bolt.new/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
         },
         {
           "type": "billing_interval",
-          "match": "Billed monthly",
-          "context": "s 10MB file upload limit Website hosting Up to 333k web requests Unlimited databases Pro $25 /month Billed monthly Everything in Free, plus real app capacity and your own domain. Get Pro You get: Public and private projects Unlimited",
+          "match": "/month",
+          "context": "up to 28% Monthly Free $0 / month Build for free with usage and hosting limits. Start free 1M tokens/month 300K daily token limit (~3 prompts) Public and private projects Up to 3 collaborators Unlimited databases Website hosti",
           "sourceUrl": "https://bolt.new/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -30576,7 +30440,15 @@
         {
           "type": "billing_interval",
           "match": "annual",
-          "context": "over works with examples, check the Token rollover FAQs . What’s the difference between monthly and annual billing? With an annual plan, you pay for the full year up front at a discounted price. With a monthly plan, you pay mo",
+          "context": "yone on my team? Do tokens roll over from month to month? What’s the difference between monthly and annual billing? Can I change my plan later? Can I cancel my subscription? What are the token limits on the Free plan? Are you",
+          "sourceUrl": "https://bolt.new/pricing",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "custom_quote",
+          "match": "Custom pricing",
+          "context": "d sharing settings Private NPM registries support Design system tools Simplified billing Enterprise Custom pricing Get customized and scalable features, plus advanced security and Bolt support. Book a demo Unlimited tokens, priced by",
           "sourceUrl": "https://bolt.new/pricing",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -30584,8 +30456,9 @@
       ],
       "signalCounts": {
         "price": 4,
-        "free_plan": 2,
-        "billing_interval": 5
+        "free_plan": 1,
+        "billing_interval": 4,
+        "custom_quote": 1
       },
       "fields": {
         "pricingModel": {
@@ -73836,47 +73709,10 @@
       "officialHomepageUrl": "https://connecteam.com/",
       "profileBatch": "pricing-2026-12-official-source-776-785-001.json",
       "profileReviewState": "in_progress",
-      "pricingStatus": "candidate_signals_needs_review",
-      "candidateEvidence": [
-        {
-          "url": "https://connecteam.com/small-business-plan/",
-          "title": "Everything Your Small Business Needs to Succeed | Connecteam",
-          "canonicalUrl": "https://connecteam.com/small-business-plan/",
-          "sourceTrust": "same_official_host_link_from_homepage",
-          "status": "reachable_official_source_candidate_not_claim_verification"
-        }
-      ],
-      "signals": [
-        {
-          "type": "price",
-          "match": "$4,000/year",
-          "context": "e Small Business Plan includes free access to all Connecteam products and features, worth more than $4,000/year of subscriptions (Expert plan capabilities): The Operations Hub: Time Clock, Scheduling, Forms, and Quick Tasks The Com",
-          "sourceUrl": "https://connecteam.com/small-business-plan/",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "usage_limit",
-          "match": "10 users",
-          "context": "The employee management app that sets your business up for success &#8211; entirely free for up to 10 users Create your free account Trusted by Over 100,000 Companies Worldwide What our customers love most SCHEDULING & TIME clo",
-          "sourceUrl": "https://connecteam.com/small-business-plan/",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "custom_quote",
-          "match": "Contact Sales",
-          "context": "to us directly. The World&#8217;s #1 All-in-One Employee Management App Start for free Book a demo Contact Sales Send a message Login Follow us Product Employee Time Clock NFC Time Tracking Employee Scheduling Checklists",
-          "sourceUrl": "https://connecteam.com/small-business-plan/",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        }
-      ],
-      "signalCounts": {
-        "price": 1,
-        "usage_limit": 1,
-        "custom_quote": 1
-      },
+      "pricingStatus": "homepage_only_needs_pricing_source",
+      "candidateEvidence": [],
+      "signals": [],
+      "signalCounts": {},
       "fields": {
         "pricingModel": {
           "status": "draft_value_needs_independent_review",
@@ -73907,7 +73743,7 @@
           "value": "2026-12-23"
         }
       },
-      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
+      "nextAction": "discover_and_verify_vendor_pricing_page"
     },
     {
       "catalogId": 781,
@@ -90672,7 +90508,7 @@
         {
           "type": "price",
           "match": "$16.75 /month",
-          "context": "additional time for longer or more complex projects. Start free Start free {most popular} Standard $16.75 /month $199/year $25 /month More room to collaborate, refine your work and bring your ideas together. Includes: 10 collaborato",
+          "context": "additional time for longer or more complex projects. Start free Start free {most popular} Standard $16.75 /month $199/year $25 /month More space to write, revise, and collaborate. Includes: 10 collaborators per project — The number",
           "sourceUrl": "https://www.overleaf.com/user/subscription/plans",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -90680,7 +90516,7 @@
         {
           "type": "price",
           "match": "$199/year",
-          "context": "me for longer or more complex projects. Start free Start free {most popular} Standard $16.75 /month $199/year $25 /month More room to collaborate, refine your work and bring your ideas together. Includes: 10 collaborators per pro",
+          "context": "me for longer or more complex projects. Start free Start free {most popular} Standard $16.75 /month $199/year $25 /month More space to write, revise, and collaborate. Includes: 10 collaborators per project — The number of people",
           "sourceUrl": "https://www.overleaf.com/user/subscription/plans",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -90688,7 +90524,7 @@
         {
           "type": "price",
           "match": "$25 /month",
-          "context": "ger or more complex projects. Start free Start free {most popular} Standard $16.75 /month $199/year $25 /month More room to collaborate, refine your work and bring your ideas together. Includes: 10 collaborators per project — The",
+          "context": "ger or more complex projects. Start free Start free {most popular} Standard $16.75 /month $199/year $25 /month More space to write, revise, and collaborate. Includes: 10 collaborators per project — The number of people you can inv",
           "sourceUrl": "https://www.overleaf.com/user/subscription/plans",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -90696,7 +90532,7 @@
         {
           "type": "price",
           "match": "$33.25 /month",
-          "context": "to groups at degree-granting institutions. * Get Standard Try for free instead arrow_right_alt Pro $33.25 /month $399/year $45 /month Advanced tools and unlimited collaboration for your most ambitious projects. Includes: Unlimited c",
+          "context": "to groups at degree-granting institutions. * Get Standard Try for free instead arrow_right_alt Pro $33.25 /month $399/year $45 /month Best for individuals and teams collaborating on complex projects. Includes: Unlimited collaborator",
           "sourceUrl": "https://www.overleaf.com/user/subscription/plans",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -90704,7 +90540,7 @@
         {
           "type": "usage_limit",
           "match": "1 user",
-          "context": "to Claude or ChatGPT to let them work with your projects. (coming soon) How many users do you need? 1 user keyboard_arrow_down 1 user 2 users 3 users 4 users 5 users 10 users 20 users 20+ users? Contact sales to get the best d",
+          "context": "or longer or more complex projects. Save an extra 10% on group licenses How many users do you need? 1 user keyboard_arrow_down 1 user 2 users 3 users 4 users 5 users 10 users 20 users 20+ users? Contact sales to get the best d",
           "sourceUrl": "https://www.overleaf.com/user/subscription/plans",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -90712,7 +90548,7 @@
         {
           "type": "usage_limit",
           "match": "2 users",
-          "context": "ork with your projects. (coming soon) How many users do you need? 1 user keyboard_arrow_down 1 user 2 users 3 users 4 users 5 users 10 users 20 users 20+ users? Contact sales to get the best discounts. Save an extra 10% on grou",
+          "context": ". Save an extra 10% on group licenses How many users do you need? 1 user keyboard_arrow_down 1 user 2 users 3 users 4 users 5 users 10 users 20 users 20+ users? Contact sales to get the best discounts. Get Standard Apply 40% ac",
           "sourceUrl": "https://www.overleaf.com/user/subscription/plans",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -90720,7 +90556,7 @@
         {
           "type": "usage_limit",
           "match": "3 users",
-          "context": "your projects. (coming soon) How many users do you need? 1 user keyboard_arrow_down 1 user 2 users 3 users 4 users 5 users 10 users 20 users 20+ users? Contact sales to get the best discounts. Save an extra 10% on group licens",
+          "context": "n extra 10% on group licenses How many users do you need? 1 user keyboard_arrow_down 1 user 2 users 3 users 4 users 5 users 10 users 20 users 20+ users? Contact sales to get the best discounts. Get Standard Apply 40% academic d",
           "sourceUrl": "https://www.overleaf.com/user/subscription/plans",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -90728,7 +90564,7 @@
         {
           "type": "usage_limit",
           "match": "4 users",
-          "context": "ojects. (coming soon) How many users do you need? 1 user keyboard_arrow_down 1 user 2 users 3 users 4 users 5 users 10 users 20 users 20+ users? Contact sales to get the best discounts. Save an extra 10% on group licenses Get S",
+          "context": "10% on group licenses How many users do you need? 1 user keyboard_arrow_down 1 user 2 users 3 users 4 users 5 users 10 users 20 users 20+ users? Contact sales to get the best discounts. Get Standard Apply 40% academic discount",
           "sourceUrl": "https://www.overleaf.com/user/subscription/plans",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -90736,7 +90572,7 @@
         {
           "type": "usage_limit",
           "match": "5 users",
-          "context": "(coming soon) How many users do you need? 1 user keyboard_arrow_down 1 user 2 users 3 users 4 users 5 users 10 users 20 users 20+ users? Contact sales to get the best discounts. Save an extra 10% on group licenses Get Standard",
+          "context": "roup licenses How many users do you need? 1 user keyboard_arrow_down 1 user 2 users 3 users 4 users 5 users 10 users 20 users 20+ users? Contact sales to get the best discounts. Get Standard Apply 40% academic discount — Availa",
           "sourceUrl": "https://www.overleaf.com/user/subscription/plans",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -90744,7 +90580,7 @@
         {
           "type": "billing_interval",
           "match": "Yearly",
-          "context": "to your most ambitious collaborative project, find the plan that helps you do more. Billing period Yearly 3+ months free 3+ months free info Available to students currently enrolled at a degree-granting institution. Student F",
+          "context": "yone, from individual students and researchers to large businesses and universities. Billing period Yearly 3+ months free 3+ months free info Available to students currently enrolled at a degree-granting institution. Student F",
           "sourceUrl": "https://www.overleaf.com/user/subscription/plans",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -90752,7 +90588,7 @@
         {
           "type": "custom_quote",
           "match": "Contact sales",
-          "context": "eed? 1 user keyboard_arrow_down 1 user 2 users 3 users 4 users 5 users 10 users 20 users 20+ users? Contact sales to get the best discounts. Save an extra 10% on group licenses Get Standard Apply 40% academic discount — Available to",
+          "context": "eed? 1 user keyboard_arrow_down 1 user 2 users 3 users 4 users 5 users 10 users 20 users 20+ users? Contact sales to get the best discounts. Get Standard Apply 40% academic discount — Available to groups at degree-granting institutio",
           "sourceUrl": "https://www.overleaf.com/user/subscription/plans",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -91849,42 +91685,57 @@
       "pricingStatus": "candidate_signals_needs_review",
       "candidateEvidence": [
         {
-          "url": "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans",
-          "title": "Compare Flexible and Annual/Fixed-Term payment plans &nbsp;|&nbsp; Billing & subscriptions &nbsp;|&nbsp; Google Workspace Help",
-          "canonicalUrl": "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans",
+          "url": "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans?hl=zh-tw",
+          "title": "付款方案比較：彈性與年約/定期方案 &nbsp;|&nbsp; Billing & subscriptions &nbsp;|&nbsp; Google Workspace Help",
+          "canonicalUrl": "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans?hl=zh-tw",
           "sourceTrust": "catalog_candidate_same_official_host",
           "status": "reachable_official_source_candidate_not_claim_verification"
         }
       ],
       "signals": [
         {
-          "type": "free_plan",
-          "match": "free edition",
-          "context": "s edition Switch to Enterprise Standard edition Switch to Enterprise Plus edition Transition from a free edition Restore a suspended Annual Plan contract Pause your Workspace subscription Cancel a subscription or your account Cancel",
-          "sourceUrl": "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans",
+          "type": "price",
+          "match": "$8.40",
+          "context": "無 自合約生效日起，依所購授權提供 1 年期以上的服務。 如要選擇多年方案，請與 Google 業務代表 聯絡。 帳單週期 每月 按月或按年 按月付款 Business Starter： 每位使用者 $8.40 美元 Business Standar： 每位使用者 $16.80 美元 Business Plus： 每位使用者 $26.40 美元 Business Starter： 每位使用者 $7 美元 Business Standard： 每位",
+          "sourceUrl": "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans?hl=zh-tw",
           "verified": false,
           "reviewState": "candidate_needs_review"
         },
         {
-          "type": "billing_interval",
-          "match": "Annual",
-          "context": "Compare Flexible and Annual/Fixed-Term payment plans | Billing & subscriptions | Google Workspace Help Skip to main content Billing & subscriptions",
-          "sourceUrl": "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans",
+          "type": "price",
+          "match": "$16.80",
+          "context": "多年方案，請與 Google 業務代表 聯絡。 帳單週期 每月 按月或按年 按月付款 Business Starter： 每位使用者 $8.40 美元 Business Standar： 每位使用者 $16.80 美元 Business Plus： 每位使用者 $26.40 美元 Business Starter： 每位使用者 $7 美元 Business Standard： 每位使用者 $14 美元 Business Plus： 每位使用者 $2",
+          "sourceUrl": "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans?hl=zh-tw",
           "verified": false,
           "reviewState": "candidate_needs_review"
         },
         {
-          "type": "billing_interval",
-          "match": "monthly",
-          "context": "your tax information Invoices and transactions Check your billing account balance Download or print monthly invoices Download or print transactions Print payment receipts Payments different on Transactions and Invoices pages I",
-          "sourceUrl": "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans",
+          "type": "price",
+          "match": "$26.40",
+          "context": "按月或按年 按月付款 Business Starter： 每位使用者 $8.40 美元 Business Standar： 每位使用者 $16.80 美元 Business Plus： 每位使用者 $26.40 美元 Business Starter： 每位使用者 $7 美元 Business Standard： 每位使用者 $14 美元 Business Plus： 每位使用者 $22 美元 按年付款 不適用 Business Starter：",
+          "sourceUrl": "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans?hl=zh-tw",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "price",
+          "match": "$7",
+          "context": "者 $8.40 美元 Business Standar： 每位使用者 $16.80 美元 Business Plus： 每位使用者 $26.40 美元 Business Starter： 每位使用者 $7 美元 Business Standard： 每位使用者 $14 美元 Business Plus： 每位使用者 $22 美元 按年付款 不適用 Business Starter： 每位使用者 $84 美元 Business Standar",
+          "sourceUrl": "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans?hl=zh-tw",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "price",
+          "match": "$14",
+          "context": "使用者 $16.80 美元 Business Plus： 每位使用者 $26.40 美元 Business Starter： 每位使用者 $7 美元 Business Standard： 每位使用者 $14 美元 Business Plus： 每位使用者 $22 美元 按年付款 不適用 Business Starter： 每位使用者 $84 美元 Business Standard： 每位使用者 $168 美元 Business Plus：",
+          "sourceUrl": "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans?hl=zh-tw",
           "verified": false,
           "reviewState": "candidate_needs_review"
         }
       ],
       "signalCounts": {
-        "free_plan": 1,
-        "billing_interval": 2
+        "price": 5
       },
       "fields": {
         "pricingModel": {
@@ -106542,16 +106393,16 @@
       "signals": [
         {
           "type": "price",
-          "match": "$15 /month",
-          "context": "es you access to unlimited learning and tutoring – and more. Monthly Annual Most popular Individual $15 /month Family $30 /month 6 seats included Subscribe now *Billed as one payment. Renews annually, cancel anytime. You can turn",
+          "match": "$20 /month",
+          "context": "es you access to unlimited learning and tutoring – and more. Monthly Annual Most popular Individual $20 /month Family $40 /month 6 seats included Subscribe now *Billed as one payment. Renews annually, cancel anytime. You can turn",
           "sourceUrl": "https://brilliant.org/subscribe/",
           "verified": false,
           "reviewState": "candidate_needs_review"
         },
         {
           "type": "price",
-          "match": "$30 /month",
-          "context": "nlimited learning and tutoring – and more. Monthly Annual Most popular Individual $15 /month Family $30 /month 6 seats included Subscribe now *Billed as one payment. Renews annually, cancel anytime. You can turn off auto-renew fro",
+          "match": "$40 /month",
+          "context": "nlimited learning and tutoring – and more. Monthly Annual Most popular Individual $20 /month Family $40 /month 6 seats included Subscribe now *Billed as one payment. Renews annually, cancel anytime. You can turn off auto-renew fro",
           "sourceUrl": "https://brilliant.org/subscribe/",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -106559,7 +106410,7 @@
         {
           "type": "usage_limit",
           "match": "6 seats",
-          "context": "arning and tutoring – and more. Monthly Annual Most popular Individual $15 /month Family $30 /month 6 seats included Subscribe now *Billed as one payment. Renews annually, cancel anytime. You can turn off auto-renew from your s",
+          "context": "arning and tutoring – and more. Monthly Annual Most popular Individual $20 /month Family $40 /month 6 seats included Subscribe now *Billed as one payment. Renews annually, cancel anytime. You can turn off auto-renew from your s",
           "sourceUrl": "https://brilliant.org/subscribe/",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -106567,7 +106418,7 @@
         {
           "type": "billing_interval",
           "match": "Monthly",
-          "context": "e full Brilliant experience Premium gives you access to unlimited learning and tutoring – and more. Monthly Annual Most popular Individual $15 /month Family $30 /month 6 seats included Subscribe now *Billed as one payment. Rene",
+          "context": "e full Brilliant experience Premium gives you access to unlimited learning and tutoring – and more. Monthly Annual Most popular Individual $20 /month Family $40 /month 6 seats included Subscribe now *Billed as one payment. Rene",
           "sourceUrl": "https://brilliant.org/subscribe/",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -106575,7 +106426,7 @@
         {
           "type": "billing_interval",
           "match": "Annual",
-          "context": "rilliant experience Premium gives you access to unlimited learning and tutoring – and more. Monthly Annual Most popular Individual $15 /month Family $30 /month 6 seats included Subscribe now *Billed as one payment. Renews annu",
+          "context": "rilliant experience Premium gives you access to unlimited learning and tutoring – and more. Monthly Annual Most popular Individual $20 /month Family $40 /month 6 seats included Subscribe now *Billed as one payment. Renews annu",
           "sourceUrl": "https://brilliant.org/subscribe/",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -106583,7 +106434,7 @@
         {
           "type": "billing_interval",
           "match": "annually",
-          "context": "dividual $15 /month Family $30 /month 6 seats included Subscribe now *Billed as one payment. Renews annually, cancel anytime. You can turn off auto-renew from your settings. Subscribe now Over 100,000 5-star reviews “Tantalizing",
+          "context": "dividual $20 /month Family $40 /month 6 seats included Subscribe now *Billed as one payment. Renews annually, cancel anytime. You can turn off auto-renew from your settings. Subscribe now Over 100,000 5-star reviews “Tantalizing",
           "sourceUrl": "https://brilliant.org/subscribe/",
           "verified": false,
           "reviewState": "candidate_needs_review"
@@ -106728,111 +106579,18 @@
       "officialHomepageUrl": "https://www.coursera.org/",
       "profileBatch": "pricing-2026-12-official-source-1146-1155-001.json",
       "profileReviewState": "in_progress",
-      "pricingStatus": "candidate_signals_needs_review",
+      "pricingStatus": "pricing_page_reachable_no_signals",
       "candidateEvidence": [
         {
           "url": "https://www.coursera.org/courseraplus/",
-          "title": "Coursera Plus | Unlimited Access to 10,000+ Online Courses",
-          "canonicalUrl": "https://www.coursera.org/courseraplus",
+          "title": null,
+          "canonicalUrl": null,
           "sourceTrust": "catalog_candidate_same_official_host",
           "status": "reachable_official_source_candidate_not_claim_verification"
         }
       ],
-      "signals": [
-        {
-          "type": "price",
-          "match": "$399",
-          "context": "ernments Explore Degrees &#8203; Log In Join for Free Join for Free Coursera Plus Save now Save now $399 $199 /year Go into 2027 with 50% off a whole year of skills Set yourself up to succeed with Coursera Plus for $199/year",
-          "sourceUrl": "https://www.coursera.org/courseraplus/",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "price",
-          "match": "$199 /year",
-          "context": "nts Explore Degrees &#8203; Log In Join for Free Join for Free Coursera Plus Save now Save now $399 $199 /year Go into 2027 with 50% off a whole year of skills Set yourself up to succeed with Coursera Plus for $199/year ($17/month",
-          "sourceUrl": "https://www.coursera.org/courseraplus/",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "price",
-          "match": "$199/year",
-          "context": "Go into 2027 with 50% off a whole year of skills Set yourself up to succeed with Coursera Plus for $199/year ($17/month, billed annually). Explore courses from experts like Microsoft, Adobe, IBM, and Meta as you enjoy the freedo",
-          "sourceUrl": "https://www.coursera.org/courseraplus/",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "price",
-          "match": "$17/month",
-          "context": "27 with 50% off a whole year of skills Set yourself up to succeed with Coursera Plus for $199/year ($17/month, billed annually). Explore courses from experts like Microsoft, Adobe, IBM, and Meta as you enjoy the freedom to build",
-          "sourceUrl": "https://www.coursera.org/courseraplus/",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "price",
-          "match": "$59/month",
-          "context": ", IBM, and Meta as you enjoy the freedom to build career skills whenever you need them. Save now or $59/month after a 7-day free trial $199 for 12 months (regularly $399) Offer ends February 2, 2027, see our Offer Terms . Learn f",
-          "sourceUrl": "https://www.coursera.org/courseraplus/",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "free_trial",
-          "match": "free trial",
-          "context": "njoy the freedom to build career skills whenever you need them. Save now or $59/month after a 7-day free trial $199 for 12 months (regularly $399) Offer ends February 2, 2027, see our Offer Terms . Learn from 350+ leading universi",
-          "sourceUrl": "https://www.coursera.org/courseraplus/",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "billing_interval",
-          "match": "/month",
-          "context": "with 50% off a whole year of skills Set yourself up to succeed with Coursera Plus for $199/year ($17/month, billed annually). Explore courses from experts like Microsoft, Adobe, IBM, and Meta as you enjoy the freedom to build",
-          "sourceUrl": "https://www.coursera.org/courseraplus/",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "billing_interval",
-          "match": "billed annually",
-          "context": "off a whole year of skills Set yourself up to succeed with Coursera Plus for $199/year ($17/month, billed annually). Explore courses from experts like Microsoft, Adobe, IBM, and Meta as you enjoy the freedom to build career skills whe",
-          "sourceUrl": "https://www.coursera.org/courseraplus/",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "billing_interval",
-          "match": "Billed Monthly",
-          "context": "Coursera Plus Master multiple topics or skills and earn unlimited credentials Select billing cycle Billed Monthly Billed Annually Status: Save 50% Save 50% $399 $199 /year 14-day money-back guarantee Save now Key features: Access tho",
-          "sourceUrl": "https://www.coursera.org/courseraplus/",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "billing_interval",
-          "match": "quarterly",
-          "context": "s Analytics and custom benchmark reporting AI powered program builder Flexible payment options like quarterly billing and invoicing Save on learning for the career goals ahead of you Get Coursera Plus Frequently asked questions C",
-          "sourceUrl": "https://www.coursera.org/courseraplus/",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        },
-        {
-          "type": "billing_interval",
-          "match": "monthly",
-          "context": "ht for me? Yes! We have two options, depending on which payment plan you choose. If you opt to make monthly payments, you can take advantage of a 7-day free trial to experience learning with Coursera Plus before you decide to p",
-          "sourceUrl": "https://www.coursera.org/courseraplus/",
-          "verified": false,
-          "reviewState": "candidate_needs_review"
-        }
-      ],
-      "signalCounts": {
-        "price": 5,
-        "free_trial": 1,
-        "billing_interval": 5
-      },
+      "signals": [],
+      "signalCounts": {},
       "fields": {
         "pricingModel": {
           "status": "draft_value_needs_independent_review",
@@ -106863,7 +106621,7 @@
           "value": "2026-12-19"
         }
       },
-      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
+      "nextAction": "inspect_pricing_page_for_rendered_or_unparsed_terms"
     },
     {
       "catalogId": 1151,
@@ -107681,10 +107439,104 @@
       "officialHomepageUrl": "https://restream.io/",
       "profileBatch": "pricing-2026-12-official-source-1156-1165-001.json",
       "profileReviewState": "in_progress",
-      "pricingStatus": "homepage_only_needs_pricing_source",
-      "candidateEvidence": [],
-      "signals": [],
-      "signalCounts": {},
+      "pricingStatus": "candidate_signals_needs_review",
+      "candidateEvidence": [
+        {
+          "url": "https://restream.io/pricing",
+          "title": "Pricing Plans | Restream",
+          "canonicalUrl": "https://restream.io/pricing",
+          "sourceTrust": "catalog_candidate_same_official_host",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "signals": [
+        {
+          "type": "price",
+          "match": "$ 0",
+          "context": "ive streams and broadcast everywhere at once. Creator Business Monthly Annually Save 20 % Free plan $ 0 /forever Get started for free A taste of multistreaming: Stream on 2 channels at once Restream branding Standard $ 19 /",
+          "sourceUrl": "https://restream.io/pricing",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "price",
+          "match": "$ 19 /mo",
+          "context": "started for free A taste of multistreaming: Stream on 2 channels at once Restream branding Standard $ 19 /mo Choose this plan Free features, plus: Stream on 3 channels at once No Restream branding Guest channels Reach more viewe",
+          "sourceUrl": "https://restream.io/pricing",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "price",
+          "match": "$ 99 /mo",
+          "context": "r event. Clips +$ 19 /mo Automatically turn streams into TikTok-ready clips. - 50 Clips + Webinars +$ 99 /mo Host private webinars and stream to your team on Slack. - 100 attendees + Professional $ 49 /mo Choose this plan Standa",
+          "sourceUrl": "https://restream.io/pricing",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "price",
+          "match": "$ 49 /mo",
+          "context": "rs +$ 99 /mo Host private webinars and stream to your team on Slack. - 100 attendees + Professional $ 49 /mo Choose this plan Standard features, plus: Stream on 5 channels at once Stream in Full HD 1080p Record in 4K Ultra HD Du",
+          "sourceUrl": "https://restream.io/pricing",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "price",
+          "match": "$ 29 /mo",
+          "context": "the same time without extra work. For example, horizontal to YouTube and vertical to TikTok. Clips +$ 29 /mo Automatically turn streams into TikTok-ready clips. - 100 Clips + Webinars +$ 99 /mo Host private webinars and stream t",
+          "sourceUrl": "https://restream.io/pricing",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "free_plan",
+          "match": "Free plan",
+          "context": "eautiful live streams and broadcast everywhere at once. Creator Business Monthly Annually Save 20 % Free plan $ 0 /forever Get started for free A taste of multistreaming: Stream on 2 channels at once Restream branding Standard $",
+          "sourceUrl": "https://restream.io/pricing",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "billing_interval",
+          "match": "Monthly",
+          "context": "t you want to grow Create beautiful live streams and broadcast everywhere at once. Creator Business Monthly Annually Save 20 % Free plan $ 0 /forever Get started for free A taste of multistreaming: Stream on 2 channels at once",
+          "sourceUrl": "https://restream.io/pricing",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "billing_interval",
+          "match": "Annually",
+          "context": "nt to grow Create beautiful live streams and broadcast everywhere at once. Creator Business Monthly Annually Save 20 % Free plan $ 0 /forever Get started for free A taste of multistreaming: Stream on 2 channels at once Restream",
+          "sourceUrl": "https://restream.io/pricing",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "billing_interval",
+          "match": "Annual",
+          "context": "eam backup Unlimited Upload & Stream Trusted by 10 million streamers across the globe Compare plans Annual pricing Free plan $ 0 / forever Get started Standard $ 0 / mo Choose this plan Professional $ 0 / mo Choose this plan B",
+          "sourceUrl": "https://restream.io/pricing",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "custom_quote",
+          "match": "Contact sales",
+          "context": "ct Launches › Webinars › Q&As/AMAs Town Halls › Sports News Interviews Music Releases About Pricing Contact sales Log in Get started Products Studio Multistreaming Upload & Stream Clips Chat Webinars Solutions Creators Tech Teams Med",
+          "sourceUrl": "https://restream.io/pricing",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        }
+      ],
+      "signalCounts": {
+        "price": 5,
+        "free_plan": 1,
+        "billing_interval": 3,
+        "custom_quote": 1
+      },
       "fields": {
         "pricingModel": {
           "status": "draft_value_needs_independent_review",
@@ -107715,7 +107567,7 @@
           "value": "2026-12-18"
         }
       },
-      "nextAction": "discover_and_verify_vendor_pricing_page"
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
     },
     {
       "catalogId": 1159,
@@ -114761,9 +114613,85 @@
       "profileBatch": "pricing-2026-12-official-source-1226-1235-001.json",
       "profileReviewState": "in_progress",
       "pricingStatus": "requires_confirmation",
-      "candidateEvidence": [],
-      "signals": [],
-      "signalCounts": {},
+      "candidateEvidence": [
+        {
+          "url": "https://www.awwwards.com/plans/user-plans",
+          "title": "User Plans - Awwwards",
+          "canonicalUrl": "https://www.awwwards.com/plans/user-plans",
+          "sourceTrust": "same_official_host_link_from_homepage",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "signals": [
+        {
+          "type": "price",
+          "match": "$12/month",
+          "context": "User Plans - Awwwards The Creative Pass Watch all courses for just $12/month search#close\"> search#toggleMobile\"> search#toggleDropdown\"> Explore search#doToogleTab\"> Awards Honor Mentions Nominee",
+          "sourceUrl": "https://www.awwwards.com/plans/user-plans",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "price",
+          "match": "$96",
+          "context": "nthly change-plan#change\"> Billed annually Basic Plan Member 6.7 $ / month Billed annually you save $96 -58% Select Basic 10% off on website submissions 10% off on market products 60% discount on courses Featured in 1 categ",
+          "sourceUrl": "https://www.awwwards.com/plans/user-plans",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "price",
+          "match": "$144",
+          "context": "cost Add collaborators to websites Professional Plan Member 13.8 $ / month Billed annually you save $144 -58% Select Professional Recommended All Basic features 30% off on website submissions 30% off on market products 75% d",
+          "sourceUrl": "https://www.awwwards.com/plans/user-plans",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "price",
+          "match": "$2772",
+          "context": "nal video in profile (Coming Soon) International Plan Member 324 $ / month Billed annually you save $2772 -58% Select International All Pro features Featured in 5 distinct categories 50% discount on website submissions 50% di",
+          "sourceUrl": "https://www.awwwards.com/plans/user-plans",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "billing_interval",
+          "match": "/month",
+          "context": "User Plans - Awwwards The Creative Pass Watch all courses for just $12/month search#close\"> search#toggleMobile\"> search#toggleDropdown\"> Explore search#doToogleTab\"> Awards Honor Mentions Nominee",
+          "sourceUrl": "https://www.awwwards.com/plans/user-plans",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "billing_interval",
+          "match": "Annual",
+          "context": "es Sites of the Day Sites of the Month Sites of the Year Honors New Most Awarded Profiles Jury 2026 Annual Awards search#doToogleTab\"> Trending Portfolio Websites Free fonts Animated websites Sites of the Day Scrolling One pag",
+          "sourceUrl": "https://www.awwwards.com/plans/user-plans",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "billing_interval",
+          "match": "Billed monthly",
+          "context": "gister\">Sign Up login#open\"> Be Pro Join Directory Professional Plans Choose the best plan for you. Billed monthly change-plan#change\"> Billed annually Basic Plan Member 6.7 $ / month Billed annually you save $96 -58% Select Basic 10%",
+          "sourceUrl": "https://www.awwwards.com/plans/user-plans",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "billing_interval",
+          "match": "Billed annually",
+          "context": "Join Directory Professional Plans Choose the best plan for you. Billed monthly change-plan#change\"> Billed annually Basic Plan Member 6.7 $ / month Billed annually you save $96 -58% Select Basic 10% off on website submissions 10% off o",
+          "sourceUrl": "https://www.awwwards.com/plans/user-plans",
+          "verified": false,
+          "reviewState": "candidate_needs_review"
+        }
+      ],
+      "signalCounts": {
+        "price": 4,
+        "billing_interval": 4
+      },
       "fields": {
         "pricingModel": {
           "status": "draft_value_needs_independent_review",
