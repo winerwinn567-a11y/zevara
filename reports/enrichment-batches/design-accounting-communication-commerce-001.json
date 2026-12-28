@@ -950,7 +950,7 @@
               ]
             }
           ],
-          "pricingNotes": "Only the US pricing page was reviewed. Do not generalize these amounts to other countries.",
+          "pricingNotes": "Only the US pricing page was reviewed. Do not generalize these amounts to other countries. 2026-12-29 regional check: /id/pricing-plans is Indonesia-specific and its 90% promotion must not be applied to the US pricing profile. US prices remain pending a fresh US-page/checkout recheck.",
           "limits": [
             {
               "metric": "Invoice limit",
@@ -1008,6 +1008,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "The US pricing page was not returned with stable numeric prices in this source retrieval; price deliberately left null pending direct live confirmation."
+          },
+          {
+            "id": "xero-id-locale-check-2026-12-29",
+            "url": "https://www.xero.com/id/pricing-plans/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "The Indonesia-localized pricing page states prices are in USD and displays an Indonesia-specific 90% first-three-month promotion for eligible new Indonesian customers.",
+              "The Indonesia promotion is restricted to customers in Indonesia purchasing their first organization with a specified code.",
+              "This Indonesia-localized source is not evidence for the US plan prices or US promotional eligibility."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Regional source mismatch documented 2026-12-29. Do not replace the US /us/pricing-plans/ evidence with the Indonesia page."
           }
         ],
         "review": {
@@ -1015,7 +1029,7 @@
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Do not substitute Xero Indonesia prices for the US target-market profile. Confirm US-specific price and trial before publication."
+          "notes": "Do not substitute Xero Indonesia prices for the US target-market profile. Confirm US-specific price and trial before publication. 2026-12-29: Indonesia pricing page was checked to resolve extracted signals; its 90% promotion is Indonesia-only and is not used for the US profile. Keep requires_confirmation."
         }
       }
     },
@@ -1109,7 +1123,7 @@
           "billingUnit": "Pro $19 USD/month or $190/year in the US; $25 CAD/month or $250/year in Canada. Starter free. Payment processing fees separate.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://www.waveapps.com/pricing",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2026-12-29",
           "status": "current",
           "plans": [
             {
@@ -1123,7 +1137,8 @@
               "region": "United States",
               "evidenceRefs": [
                 "wave-price-2026",
-                "wave-price-2026-12-28"
+                "wave-price-2026-12-28",
+                "wave-pricing-2026-12-29"
               ]
             },
             {
@@ -1137,21 +1152,23 @@
               "region": "United States",
               "evidenceRefs": [
                 "wave-price-2026",
-                "wave-price-2026-12-28"
+                "wave-price-2026-12-28",
+                "wave-pricing-2026-12-29"
               ],
               "priceOptions": [
                 {
                   "price": 9.5,
                   "currency": "USD",
                   "billingInterval": "monthly",
-                  "billingUnit": "introductory monthly price; standard rate is $19/month",
+                  "billingUnit": "per business per month; promotional first three months",
                   "region": "United States",
+                  "countryCode": "US",
                   "status": "promotional",
-                  "checkedAt": "2026-12-28",
+                  "checkedAt": "2026-12-29",
                   "promotionDurationMonths": 3,
-                  "promotionEligibility": "Save $28.50 off the first three months",
+                  "promotionEligibility": "Official pricing page says save $28.50 off the first three months of Pro; detailed eligibility terms are not stated in the captured page.",
                   "evidenceRefs": [
-                    "wave-price-2026-12-28"
+                    "wave-pricing-2026-12-29"
                   ]
                 }
               ]
@@ -1167,11 +1184,12 @@
               "region": "Canada",
               "evidenceRefs": [
                 "wave-price-2026",
-                "wave-price-2026-12-28"
+                "wave-price-2026-12-28",
+                "wave-pricing-2026-12-29"
               ]
             }
           ],
-          "pricingNotes": "Starter is free. Pro is $19 USD/month or $190 USD/year in the United States; $25 CAD/month or $250 CAD/year in Canada. The official page advertises $9.50 USD/month for the first three months (save $28.50); this is promotional, not standard list price. Payment processing fees are separate."
+          "pricingNotes": "Current official page reconfirms Pro at $19 USD/month and $25 CAD/month. A separate $9.50 USD/month Pro promotion applies for the first three months (save $28.50); it is not the standard rate. UK/Australia localized pricing is not captured and remains unknown."
         },
         "trust": {
           "securityClaims": [],
@@ -1246,6 +1264,21 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Wave pricing page rechecked 2026-12-28; USD and CAD prices and the three-month introductory offer are displayed."
+          },
+          {
+            "id": "wave-pricing-2026-12-29",
+            "url": "https://www.waveapps.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "Starter is free.",
+              "Pro is $19 USD/month billed monthly; Canada view displays $25 CAD/month.",
+              "A Pro promotion displays $9.50 USD/month for the first three months, saving $28.50.",
+              "The current page identifies the promotion duration but does not expose full eligibility terms in the captured content."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Live official pricing page rechecked 2026-12-29. Standard and promotional amounts are kept distinct; UK/Australia pricing remains unknown."
           }
         ],
         "review": {
@@ -1253,7 +1286,7 @@
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Wave is region-limited; verify availability and payments by country. Pro discount shown in pricing view is introductory; standard rate is retained. Official pricing page rechecked 2026-12-28; US/Canada prices and the first-three-month promotion captured. Profile remains in_progress pending independent claim review."
+          "notes": "Wave is region-limited; verify availability and payments by country. Pro discount shown in pricing view is introductory; standard rate is retained. Official pricing page rechecked 2026-12-28; US/Canada prices and the first-three-month promotion captured. Profile remains in_progress pending independent claim review. Official pricing page rechecked 2026-12-29; structured the $9.50 first-three-month promotion separately from the $19 standard US rate. UK/Australia remain unconfirmed; profile stays in_progress."
         }
       }
     },
