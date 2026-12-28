@@ -198,3 +198,5 @@ All 5,369 signals remain `candidate_needs_review` with `verified: false`. These 
 - Refresh the 1,250-ID source audit and pricing evidence review queue after the latest official-source recheck batch covering catalog IDs 1, 2, 6, 8, 9, 12, 16, 17, 20, 21, 22, 32, 38, 41, 42 and 43.
 - Preserve region-specific prices and mark dynamic or non-rendering pricing cards as requires_confirmation; Typeform's fixed-duration trial remains unknown where the current page does not state a duration.
 - This refresh does not independently verify claims and must not promote profiles to verified. No Main, Supabase, Production or public catalog write is authorized.
+
+- Catalog workflow now cancels superseded runs on the same branch so only the newest full-catalog audit continues; this avoids duplicate 1,250-ID scans during rapid enrichment batches.
