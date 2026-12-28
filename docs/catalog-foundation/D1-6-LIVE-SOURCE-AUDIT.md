@@ -206,3 +206,9 @@ All 5,369 signals remain `candidate_needs_review` with `verified: false`. These 
 - Run this full-catalog scan from the primary D1.6 branch `work/d1-6-missing-profiles-160-170-20261219` after the parallel PR #209 audit wrote to the shared `d1-6-audit-reports` branch.
 - The report-only branch is shared and last-writer-wins; record this run as the authoritative PR #208 snapshot. PR #209 is diverged and its audit snapshot must not be treated as the PR #208 branch state.
 - Preserve the 1,250-ID review queue. Extracted candidate signals remain unverified and no profile is promoted to `verified` by this scan.
+
+## Full-catalog source audit rerun after latest pricing reconciliations — 2026-12-29
+
+- Refresh all 1,250 profile queue items after the Mailchimp (ID 2) offer/trial reconciliation, Systeme.io (ID 51) US locale and annual-price confirmation, and Microsoft 365 Copilot Business (ID 60) current annual/monthly pricing and trial recheck.
+- Preserve explicit locale separation: Systeme.io US English monthly/annual rates are confirmed; Microsoft Copilot's USD 18 annual offer remains requires_confirmation until duration/eligibility is stated; Mailchimp Essentials/Standard 10,000+ contact offer values remain held because the default 500-contact selector conflicts with the eligibility text.
+- No profile is promoted to verified by this source refresh; candidate extraction remains unverified and no Main, Supabase or Production write is authorized.
