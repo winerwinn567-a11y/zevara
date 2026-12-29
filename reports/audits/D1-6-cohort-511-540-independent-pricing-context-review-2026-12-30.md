@@ -1,7 +1,7 @@
 # D1.6 cohort 511–540 — independent pricing context review
 **Review date:** 2026-12-30  
 **Queue snapshot:** `reports/d1-6-pricing-evidence-review-queue.json`, generated 2026-12-29 20:44:33 UTC.  
-**Scope:** 30 catalog profiles, 241 extracted candidate signals, 22 current official-source cross-checks, and targeted updates to 22 existing profile records.  
+**Scope:** 30 catalog profiles, 241 extracted candidate signals, 25 current official-source cross-checks, and targeted updates to 25 existing profile records.  
 **Gate:** profiles remain in progress; no candidate claim was promoted to independently verified.
 
 ## Cohort inventory
@@ -14,11 +14,14 @@
 
 | ID | Vendor | Current official evidence | Profile action / disposition |
 |---:|---|---|---|
+| 511 | Rockerbox | https://www.rockerbox.com/ — current official site describes a Marketing Data Foundation with MTA, MMM and incrementality testing, and routes buyers to Request a Demo; no public monetary rate card is displayed. | Updated current official homepage evidence; custom quote retained, numeric price and free-plan/trial status remain unknown. |
 | 512 | TapClicks | https://www.tapclicks.com/pricing — SmartStory, SmartReports, SmartAnalytics and SmartSuite are custom quoted by clients, connectors/data, add-ons and setup. First 10 clients are included; 14-day trial with no card. | Updated existing profile; no fixed price invented. |
 | 513 | Whatagraph | https://whatagraph.com/pricing — current lineup is Data Hub from €38/month billed annually (10 sources) and Intelligence Hub from €399/month billed annually (25 sources). Data Hub has a 7-day trial up to 10 sources. | Replaced stale Max/Prime matrix with Data Hub/Intelligence Hub; old Max €699 / Prime quote not carried forward. |
 | 514 | AgencyAnalytics | https://agencyanalytics.com/pricing — USD 20 per managed client/month billed annually; 20% annual saving; 14-day trial with no card; 25+ clients can request volume pricing. | Updated per-client basis and trial; exact monthly-billed rate not captured, so not inferred. |
 | 515 | Swydo | https://www.swydo.com/pricing/ — Connect USD 29/month monthly or USD 26 annual equivalent; Pro USD 69 monthly or USD 62 annual equivalent. Both include 10 sources and unlimited clients/users; 14-day no-card trial. Extra source fees vary by plan and volume. | Updated annual/monthly price options, source quotas and metered source fees. |
 | 516 | Databox | https://databox.com/pricing — Agency starts at USD 79/month billed annually plus USD 20/month account packs; Business USD 499 monthly or USD 399/month billed annually ($4,788/year). 14-day Business trial, no card. Custom services from $15,000 are not a subscription fee. | Updated account-pack model and monthly/annual Business prices; separated custom implementation from subscription. |
+| 517 | Geckoboard | https://www.geckoboard.com/pricing/ — Essentials from USD 79/month billed annually (2 dashboards, 1 editor, 1 screen); Performance from USD 319/month billed annually (20 dashboards, 3 editors, 5 screens); Enterprise custom. Official help confirms a 14-day trial of paid features and data sources; card requirement not stated. | Refreshed current pricing and structured 14-day trial; free-plan status remains unknown. |
+| 518 | Klipfolio | https://www.klipfolio.com/pricing — Base USD 120/month annual or USD 140 monthly; Grow USD 190/$220; Team USD 310/$350; Team+ USD 600/$690. Unlimited users and 130+ integrations; dashboards/refresh rates vary. 14-day trial, no card. | Refreshed current prices and trial evidence; preserved the published monthly/annual price pairs. |
 | 520 | Supermetrics | https://supermetrics.com/pricing — Starter USD 59 monthly or USD 44/month billed yearly; Growth USD 222 monthly or USD 177/yearly equivalent; Enterprise custom; 14-day no-card trial. | Updated monthly and annual price options and destination/source basis. |
 | 521 | Funnel | https://funnel.io/pricing and https://help.funnel.io/en/articles/6172404-flexpoints — Starter from USD 300/month billed annually; Business from USD 600/month billed annually; 14-day trial. Plans start at 400 recurring flexpoints and capacity is added in 100-point increments. Flexpoints are recurring capacity, not consumable credits and do not roll over. | Updated current price/usage model; add-on flexpoint bundle price remains unknown. |
 | 522 | Windsor.ai | https://windsor.ai/pricing/ — 30-day trial starts with 1 user, 10 sources, 15 accounts and 5 destination tasks; afterward Forever Free is 1 user, 1 source and 1 account. Basic $23 monthly/$19 annual; Standard $118/$99; Plus $299/$249; Professional $598/$499; Enterprise custom. | Refreshed trial-to-free transition and monthly/annual rates. |
@@ -38,14 +41,13 @@
 | 540 | Nusii | https://nusii.com/pricing/ — Freelancer $29/month for 1 user; Agency $49/month for 3 users (extra $19/user); Business $129/month for 5 users (extra $29/user); 14-day trial; annual billing gives two months free. | Refreshed seat allowances and trial; currency code/region remain unconfirmed, so numeric currency fields remain null. |
 
 ## Not re-written in this pass
-- ID 511 Rockerbox: source discovery still needed; no numeric public price inferred.
-- ID 517 Geckoboard, 518 Klipfolio and 519 Power My Analytics: existing dated evidence retained; not re-scraped in this pass.
+- ID 519 Power My Analytics: existing dated evidence retained; not re-scraped in this pass.
 - ID 529 Accelo and 530 Kantata: no new source verification; quote/unknown status retained.
 - ID 535 Pumble: currency code remains unconfirmed; `requires_confirmation` retained.
 - ID 539 Better Proposals: existing dated evidence retained; not re-scraped in this pass.
 
 ## Disposition
-- 22 existing profile records updated with current official-source evidence and structured pricing/trial details.
+- 25 existing profile records updated with current official-source evidence and structured pricing/trial details, including follow-up refreshes for IDs 511, 517 and 518.
 - Productive (528), Planview ProjectPlace (526), Camphouse/Mediatool identity (523), and Nusii currency scope (540) remain explicitly unresolved where the source does not settle the issue.
 - No candidate claim was promoted to independently verified; no catalog Main/Production changes were made.
 - The source queue snapshot remains the 2026-12-29 version. The PR-triggered catalog workflow skips live official-source audit, queue rebuild and audit-report persistence; a fresh queue still needs a push/authorized audit run.
