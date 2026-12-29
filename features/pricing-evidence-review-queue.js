@@ -110,6 +110,7 @@ function evidenceSupportsSignal(signal, supportedText) {
 
 // Keep source-page matches separate from independent human verification and preserve unmatched claim work.
 // Rebuild the audit queue after recording the verified price-option terms in profile data.
+// Refresh this queue after the second 100-source review batch and 16 profile evidence updates.
 function matchingEvidenceIds(signal, profile, referenceDate) {
   const sourceUrl = normalizeEvidenceUrl(signal.sourceUrl);
   if (!sourceUrl || !profile || !Array.isArray(profile.evidence)) return [];
