@@ -191,9 +191,21 @@
           "billingUnit": null,
           "minimumSeats": null,
           "pricingPageUrl": "https://www.twilio.com/en-us/flex/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-29",
           "status": "current",
           "plans": [
+            {
+              "name": "User + Usage free trial — existing account",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "one_time",
+              "billingUnit": "30 free active-user months for existing Twilio accounts; usage of Twilio primitives is charged separately.",
+              "evidenceRefs": [
+                "vendor-pricing-917-2026-12-29"
+              ],
+              "priceNotes": "Trial entitlement; not a recurring plan."
+            },
             {
               "name": "Flex free trial — new account",
               "status": "available",
@@ -202,7 +214,8 @@
               "billingInterval": "unknown",
               "billingUnit": "5,000 free active user hours for new Twilio Flex accounts.",
               "evidenceRefs": [
-                "vendor-pricing-917-2026-12-17"
+                "vendor-pricing-917-2026-12-17",
+                "vendor-pricing-917-2026-12-29"
               ],
               "priceNotes": "Official vendor source checked 2026-12-17; no numeric amount normalized unless ISO currency is explicit. Independent review required."
             },
@@ -214,7 +227,8 @@
               "billingInterval": "monthly",
               "billingUnit": "Per monthly active user plus metered usage; page displays a starting rate of $35 per monthly active user, but does not explicitly state ISO currency.",
               "evidenceRefs": [
-                "vendor-pricing-917-2026-12-17"
+                "vendor-pricing-917-2026-12-17",
+                "vendor-pricing-917-2026-12-29"
               ],
               "priceNotes": "Official vendor source checked 2026-12-17; no numeric amount normalized unless ISO currency is explicit. Independent review required."
             },
@@ -226,7 +240,8 @@
               "billingInterval": "monthly",
               "billingUnit": "Per named user per month; page displays a starting rate of $150, currency code not explicit.",
               "evidenceRefs": [
-                "vendor-pricing-917-2026-12-17"
+                "vendor-pricing-917-2026-12-17",
+                "vendor-pricing-917-2026-12-29"
               ],
               "priceNotes": "Official vendor source checked 2026-12-17; no numeric amount normalized unless ISO currency is explicit. Independent review required."
             },
@@ -238,7 +253,8 @@
               "billingInterval": "usage_based",
               "billingUnit": "Per active user hour; page displays a starting rate of $1, currency code not explicit.",
               "evidenceRefs": [
-                "vendor-pricing-917-2026-12-17"
+                "vendor-pricing-917-2026-12-17",
+                "vendor-pricing-917-2026-12-29"
               ],
               "priceNotes": "Official vendor source checked 2026-12-17; no numeric amount normalized unless ISO currency is explicit. Independent review required."
             },
@@ -250,12 +266,19 @@
               "billingInterval": "usage_based",
               "billingUnit": "Public beta usage prices are shown per voice minute and digital message; currency code is not explicit.",
               "evidenceRefs": [
-                "vendor-pricing-917-2026-12-17"
+                "vendor-pricing-917-2026-12-17",
+                "vendor-pricing-917-2026-12-29"
               ],
               "priceNotes": "Official vendor source checked 2026-12-17; no numeric amount normalized unless ISO currency is explicit. Independent review required."
             }
           ],
-          "pricingNotes": "Official-source draft only. Dollar symbols without an explicit ISO currency code are not normalized as USD. Unpublished prices remain null; all records require independent review."
+          "pricingNotes": "New accounts: 5,000 free active-user hours. Existing accounts: 30 free active-user months; Twilio primitive usage is charged separately. Paid models display from $35 per monthly active user, $150 per named user/month, or $1 per active-user hour; ISO currency is not explicit.",
+          "freePlanEvidenceRefs": [
+            "vendor-pricing-917-2026-12-29"
+          ],
+          "freeTrialEvidenceRefs": [
+            "vendor-pricing-917-2026-12-29"
+          ]
         },
         "evidence": [
           {
@@ -270,6 +293,20 @@
             ],
             "reviewer": null,
             "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          },
+          {
+            "id": "vendor-pricing-917-2026-12-29",
+            "url": "https://www.twilio.com/en-us/flex/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "New Twilio Flex accounts receive a 5,000 free active-user-hour trial.",
+              "Existing Twilio accounts can receive 30 free active-user months under User + Usage; usage of Twilio primitives is charged separately.",
+              "User + Usage starts at $35 per monthly active user, Named User at $150/user/month and Active User Hour at $1/hour; ISO currency is not explicit."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official vendor pricing page captured 2026-12-29. Capture is not independent claim verification; profile remains in_progress."
           }
         ],
         "review": {
@@ -1179,10 +1216,10 @@
           "region": "Global; dollar-denominated prices are kept descriptive unless the official source explicitly states an ISO currency code.",
           "startingPrice": null,
           "billingInterval": "custom",
-          "billingUnit": null,
+          "billingUnit": "Starter $45/month single host and Growth $80/month per host when paid yearly; annual billing advertises 30% savings. Premium remains on earlier evidence pending recheck.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.demio.com/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-29",
           "status": "current",
           "plans": [
             {
@@ -1191,9 +1228,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Single host; official page displays $45/month paid yearly or $63/month paid monthly; currency code is not explicitly stated. Attendee room shown at 50.",
+              "billingUnit": "Single host; $45/month paid yearly in the current capture; monthly price not captured; currency code not explicit.",
               "evidenceRefs": [
-                "vendor-pricing-925-2026-12-17"
+                "vendor-pricing-925-2026-12-17",
+                "vendor-pricing-925-2026-12-29"
               ],
               "priceNotes": "Official vendor source checked 2026-12-17; no numeric amount normalized unless ISO currency is explicit. Independent review required."
             },
@@ -1203,9 +1241,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Per host; official page displays $117/month paid yearly; currency code is not explicitly stated. Attendee room sizes configurable.",
+              "billingUnit": "Per host; $80/month paid yearly in the current capture; currency code not explicit.",
               "evidenceRefs": [
-                "vendor-pricing-925-2026-12-17"
+                "vendor-pricing-925-2026-12-17",
+                "vendor-pricing-925-2026-12-29"
               ],
               "priceNotes": "Official vendor source checked 2026-12-17; no numeric amount normalized unless ISO currency is explicit. Independent review required."
             },
@@ -1217,12 +1256,19 @@
               "billingInterval": "monthly",
               "billingUnit": "Per host; official page displays $196/month paid yearly; currency code is not explicitly stated.",
               "evidenceRefs": [
-                "vendor-pricing-925-2026-12-17"
+                "vendor-pricing-925-2026-12-17",
+                "vendor-pricing-925-2026-12-29"
               ],
               "priceNotes": "Official vendor source checked 2026-12-17; no numeric amount normalized unless ISO currency is explicit. Independent review required."
             }
           ],
-          "pricingNotes": "Official-source draft only. Dollar symbols without an explicit ISO currency code are not normalized as USD. Unpublished prices remain null; all records require independent review."
+          "pricingNotes": "Starter $45/month single host and Growth $80/month per host when paid yearly; annual billing advertises 30% savings. Premium remains on earlier evidence pending recheck.",
+          "freePlanEvidenceRefs": [
+            "vendor-pricing-925-2026-12-29"
+          ],
+          "freeTrialEvidenceRefs": [
+            "vendor-pricing-925-2026-12-29"
+          ]
         },
         "evidence": [
           {
@@ -1237,6 +1283,21 @@
             ],
             "reviewer": null,
             "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          },
+          {
+            "id": "vendor-pricing-925-2026-12-29",
+            "url": "https://www.demio.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "Starter is displayed at $45/month for a single host when paid yearly.",
+              "Growth is displayed at $80/month per host when paid yearly.",
+              "The page advertises annual billing savings of 30%; currency code is not explicit.",
+              "Premium numeric price was not visible in the captured excerpt and is not refreshed by this evidence."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official vendor pricing page captured 2026-12-29. Capture is not independent claim verification; profile remains in_progress."
           }
         ],
         "review": {
