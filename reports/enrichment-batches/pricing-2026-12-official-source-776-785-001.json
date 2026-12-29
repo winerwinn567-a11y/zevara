@@ -924,7 +924,7 @@
         },
         "pricing": {
           "pricingModel": "mixed",
-          "freePlan": "unknown",
+          "freePlan": "no",
           "freePlanEvidenceRefs": [
             "d16-782-current-pricing"
           ],
@@ -936,11 +936,11 @@
           "region": "US restaurant plans; page displays dollar symbol without explicit ISO currency code",
           "startingPrice": null,
           "billingInterval": "monthly",
-          "billingUnit": "Core $299/month; Pro $499/month. Prepaid Experiences carry a separate 2% service fee; other add-ons may be billed separately. Dollar symbol only; ISO currency not explicit.",
+          "billingUnit": "Core $299/month and Pro $499/month plus $1 per network cover. A separate US-only Basic plan at $149/month appears on a page variant/cached version; current pricing page capture only shows Core/Pro, so Basic availability requires confirmation.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.opentable.com/restaurant-solutions/plans/",
-          "checkedAt": "2026-12-23",
-          "status": "current",
+          "checkedAt": "2026-12-30",
+          "status": "requires_confirmation",
           "plans": [
             {
               "name": "Core",
@@ -948,11 +948,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "$299/month; reservation profile, booking widget, reviews, integrations, advertising, floor plans, table management, waitlist and POS integration.",
+              "billingUnit": "$299/month plus $1 per network cover; reservations from restaurant's own website included; prepaid experiences/ticketing carry 2% service fee.",
               "evidenceRefs": [
-                "d16-782-current-pricing"
-              ],
-              "priceNotes": "Dollar symbol displayed without explicit ISO currency code."
+                "opentable-pricing-current-2026-12-30"
+              ]
             },
             {
               "name": "Pro",
@@ -960,14 +959,24 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "$499/month; includes Core features plus guest CRM, guest profiles, automated email campaigns, guest tags and additional insights.",
+              "billingUnit": "$499/month plus $1 per network cover; includes Core features plus more guest insights/CRM; prepaid experiences/ticketing carry 2% service fee.",
               "evidenceRefs": [
-                "d16-782-current-pricing"
-              ],
-              "priceNotes": "Dollar symbol displayed without explicit ISO currency code."
+                "opentable-pricing-current-2026-12-30"
+              ]
+            },
+            {
+              "name": "Basic (US-only page variant)",
+              "status": "requires_confirmation",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "Older/currently variant page shows $149/month, free $1.50 network cover for 30 days then $1.50/cover; website reservations $0.25/cover or $49/month flat. Current main page capture no longer shows Basic.",
+              "evidenceRefs": [
+                "opentable-basic-plan-variant-2026-12-30"
+              ]
             }
           ],
-          "pricingNotes": "Official OpenTable restaurant plans page rechecked 2026-12-23. Core is $299/month and Pro is $499/month. Prepaid Experiences carry a separate 2% service fee; Ticketing, Notify Me, event management and premium SMS may be add-ons. These transaction/add-on fees are not the base subscription rate. Dollar symbol is shown without an explicit ISO currency code; numeric price fields remain null."
+          "pricingNotes": "Current main official plan page shows Core $299/month and Pro $499/month, each with a $1 network cover fee; website reservations are included. Prepaid experiences and ticketing carry a 2% service fee. Standard contract is one year and auto-renews unless notice is given 30 days before renewal. A US-only Basic plan appears in a page variant/cached version at $149/month with $1.50 per network cover after the first 30 days and website reservations at $0.25/cover or $49/month flat; the current main page capture omits Basic, so keep it requires_confirmation. Dollar symbol is not explicitly ISO-coded; numeric currency fields remain null. The 30-day cover-fee waiver on Basic is a promotional fee waiver, not a free product trial."
         },
         "evidence": [
           {
@@ -1020,14 +1029,44 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Existing Firecrawl batch 004 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "opentable-pricing-current-2026-12-30",
+            "url": "https://www.opentable.com/restaurant-solutions/plans/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Current main page lists Core at $299/month and Pro at $499/month.",
+              "Both Core and Pro charge $1 per network cover; reservations from the restaurant's own website are included.",
+              "Prepaid experiences and prepaid ticketing carry a 2% service fee.",
+              "Standard contract is one year and auto-renews; customer must notify 30 days before renewal to avoid renewal.",
+              "The current page capture does not show Basic; dollar symbol is not explicitly ISO-coded."
+            ],
+            "notes": "Current main plan page checked 2026-12-30; keep currency code null."
+          },
+          {
+            "id": "opentable-basic-plan-variant-2026-12-30",
+            "url": "https://www.opentable.com/restaurant-solutions/plans/?Lead.Marketing_ID__c=content_page_tipsoutdoordining",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "A US-only Basic plan variant shows $149/month.",
+              "Basic's network cover fee is free for 30 days then $1.50/cover; website reservations are $0.25/cover or $49/month flat.",
+              "Core is $299/month and Pro is $499/month; both $1 per network cover."
+            ],
+            "notes": "A different page variant shows Basic; because current main page omits it, Basic remains requires_confirmation and is not treated as a generally available current tier."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-23",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official OpenTable restaurant plans page rechecked 2026-12-23. Core/Pro monthly subscription rates and separate 2% prepaid Experiences fee captured; ISO currency remains unconfirmed. Profile remains in_progress."
+          "notes": "Official OpenTable restaurant plans page rechecked 2026-12-23. Core/Pro monthly subscription rates and separate 2% prepaid Experiences fee captured; ISO currency remains unconfirmed. Profile remains in_progress. Updated current Core/Pro pricing and cover fees; Basic page variant retained requires_confirmation; 30-day fee waiver not misclassified as free trial."
         }
       }
     },
