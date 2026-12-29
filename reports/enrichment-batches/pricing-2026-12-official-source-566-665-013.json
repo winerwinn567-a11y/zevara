@@ -409,11 +409,11 @@
           "currency": "USD",
           "region": "US / USD explicitly stated",
           "startingPrice": 8,
-          "billingInterval": "monthly",
-          "billingUnit": "Lite USD 8/user/month, Core USD 11/user/month and Premium USD 14/user/month; 5-user minimum. Custom starts at 50 users. Dedicated IP server add-on costs USD 40/month. Payments explicitly charged in USD.",
+          "billingInterval": "annually",
+          "billingUnit": "USD 8/user/month billed annually or USD 10 monthly (Lite); USD 11/$14 (Core); USD 14/$18 (Premium). Five-user minimum. Dedicated IP server add-on USD 40/month for Core and Premium.",
           "minimumSeats": 5,
           "pricingPageUrl": "https://nordlayer.com/pricing/",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -421,36 +421,102 @@
               "status": "available",
               "price": 8,
               "currency": "USD",
-              "billingInterval": "monthly",
+              "billingInterval": "annually",
               "evidenceRefs": [
                 "nordlayer-pricing-20261217"
               ],
-              "billingUnit": "USD 8/user/month; 5-user minimum.",
-              "priceNotes": "Displayed amounts remain text-only because the source does not explicitly state an ISO currency code."
+              "billingUnit": "USD 8/user/month billed annually or USD 10/user/month billed monthly; 5-user minimum. No dedicated IP; shared gateways.",
+              "priceNotes": "Displayed amounts remain text-only because the source does not explicitly state an ISO currency code.",
+              "priceOptions": [
+                {
+                  "price": 10,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "nordlayer-pricing-current-2026-12-30"
+                  ]
+                },
+                {
+                  "price": 8,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "nordlayer-pricing-current-2026-12-30"
+                  ]
+                }
+              ]
             },
             {
               "name": "Core",
               "status": "available",
               "price": 11,
               "currency": "USD",
-              "billingInterval": "monthly",
+              "billingInterval": "annually",
               "evidenceRefs": [
                 "nordlayer-pricing-20261217"
               ],
-              "billingUnit": "USD 11/user/month; 5-user minimum; dedicated IP server add-on required at USD 40/month.",
-              "priceNotes": "Displayed amounts remain text-only because the source does not explicitly state an ISO currency code."
+              "billingUnit": "USD 11/user/month billed annually or USD 14/user/month billed monthly; 5-user minimum. Dedicated IP server add-on required at USD 40/month.",
+              "priceNotes": "Displayed amounts remain text-only because the source does not explicitly state an ISO currency code.",
+              "priceOptions": [
+                {
+                  "price": 14,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "nordlayer-pricing-current-2026-12-30"
+                  ]
+                },
+                {
+                  "price": 11,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "nordlayer-pricing-current-2026-12-30"
+                  ]
+                }
+              ]
             },
             {
               "name": "Premium",
               "status": "available",
               "price": 14,
               "currency": "USD",
-              "billingInterval": "monthly",
+              "billingInterval": "annually",
               "evidenceRefs": [
                 "nordlayer-pricing-20261217"
               ],
-              "billingUnit": "USD 14/user/month; 5-user minimum; dedicated IP server add-on required at USD 40/month.",
-              "priceNotes": "Displayed amounts remain text-only because the source does not explicitly state an ISO currency code."
+              "billingUnit": "USD 14/user/month billed annually or USD 18/user/month billed monthly; 5-user minimum. Dedicated IP server add-on required at USD 40/month.",
+              "priceNotes": "Displayed amounts remain text-only because the source does not explicitly state an ISO currency code.",
+              "priceOptions": [
+                {
+                  "price": 18,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "nordlayer-pricing-current-2026-12-30"
+                  ]
+                },
+                {
+                  "price": 14,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "nordlayer-pricing-current-2026-12-30"
+                  ]
+                }
+              ]
             },
             {
               "name": "Custom",
@@ -464,7 +530,8 @@
               "billingUnit": "Custom pricing for teams with 50+ users.",
               "priceNotes": "Displayed amounts remain text-only because the source does not explicitly state an ISO currency code."
             }
-          ]
+          ],
+          "pricingNotes": "Current official page has monthly and annual selectors: Lite USD 10 monthly or USD 8/user/month annual; Core USD 14 monthly or USD 11 annual; Premium USD 18 monthly or USD 14 annual. All require 5 users. Dedicated IP server is a separate USD 40/month add-on required for Core and Premium. Custom offer for 50+ users. The 14-day money-back guarantee is not a free trial; freeTrial remains unknown."
         },
         "evidence": [
           {
@@ -483,6 +550,22 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          },
+          {
+            "id": "nordlayer-pricing-current-2026-12-30",
+            "url": "https://nordlayer.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Lite is USD 10/user/month monthly or USD 8/user/month billed annually; 5-user minimum.",
+              "Core is USD 14 monthly or USD 11 annually; 5-user minimum; dedicated IP server add-on USD 40/month required.",
+              "Premium is USD 18 monthly or USD 14 annually; 5-user minimum; dedicated IP server add-on USD 40/month required.",
+              "Custom is available for organizations with 50+ users.",
+              "Page advertises a 14-day money-back guarantee, not a free trial."
+            ],
+            "reviewer": null,
+            "notes": "Current official NordLayer pricing page checked 2026-12-30; currency USD is explicitly shown."
           }
         ],
         "review": {
@@ -546,7 +629,7 @@
           "billingUnit": "Tech-Touch, Hybrid-Touch and High-Touch plans are available through Request Pricing; no public numeric price is shown.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.vitally.io/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -585,7 +668,8 @@
               "billingUnit": "Request pricing; designed for one-to-one customer success.",
               "priceNotes": "Displayed amounts remain text-only because the source does not explicitly state an ISO currency code."
             }
-          ]
+          ],
+          "pricingNotes": "Current official pricing page still lists Tech-Touch, Hybrid-Touch and High-Touch packages with Request Pricing calls to action; no public numeric rates or trial duration are shown. Core features, unlimited automations, observer seats, SSO and integration library are included across plans."
         },
         "evidence": [
           {
@@ -602,6 +686,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          },
+          {
+            "id": "vitally-pricing-current-2026-12-30",
+            "url": "https://www.vitally.io/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Tech-Touch, Hybrid-Touch and High-Touch plans are available.",
+              "Each plan uses a Request Pricing call to action; no public numeric price is displayed.",
+              "All plans include core features, unlimited automations, observer seats, SSO, integration library and unlimited docs."
+            ],
+            "reviewer": null,
+            "notes": "Current official Vitally pricing page checked 2026-12-30."
           }
         ],
         "review": {
