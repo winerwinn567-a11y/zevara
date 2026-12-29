@@ -48,3 +48,7 @@
 - The remaining 85 profiles still need claim-level review, including 18 no-source profiles, 10 homepage-only profiles, 15 reachable/no-signal pages and 8 matched-evidence profiles awaiting independent review in the dated queue.
 - Priority follow-ups: confirm Creatio's US rate card and minimum contract; confirm Salesmate's live rate card; update SugarAI product identity only after catalog mapping approval; map Oracle's $150 SKU only to Fusion Sales Enterprise; inspect the 15 no-signal pricing pages for rendered terms.
 - No profile JSON changed and no candidate claim was promoted to `verified`.
+
+
+## Full-catalog source audit refresh marker
+This isolated work branch was created from PR #208 head `7fc4c62beccefff5a0491c0b181e3a4ac8dbd8c5` to avoid cancellation from concurrent pushes on the main D1.6 work branch. Run the full 1,250-profile live official-source audit, rebuild the per-tool pricing evidence review queue, and persist the resulting audit artifacts to `d1-6-audit-reports`. Do not alter catalog profiles or mark claims verified as a side effect of the audit.
