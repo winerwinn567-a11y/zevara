@@ -27,3 +27,22 @@
 - The 2026-12-29 queue snapshot remains unchanged and will continue to show stale no-source statuses until the full-catalog audit/queue is regenerated from current profile batches.
 - No claims were promoted to `verified`; no catalog/Main or Production changes were made.
 - Next: retry source discovery for IDs 428, 436 and 497; then regenerate the full 1,250-profile audit/queue after the pending CI workflow is available. Keep PR #208 Draft until independent claim review and visual QA gates pass.
+
+
+## Final source-discovery closure — IDs 428, 436 and 497 (2026-12-30)
+
+The three remaining profiles from the original 10-item no-source slice now have official vendor pricing sources. The 2026-12-29 queue snapshot remains historical and has not yet been regenerated.
+
+| ID | Vendor | Official source and current findings | Structured action |
+|---:|---|---|---|
+| 428 | Fern | https://site.buildwithfern.com/pricing — Free forever at $0/month: 10 team members, 1,000 pages, 250 AI credits/month and 2,000 page generations/month; one site; Enterprise custom. Fern is now part of the Postman Agent Stack. | Existing canonical profile in `pricing-2026-12-official-source-076.json` already contains this evidence checked 2026-12-27 and the same limits. No duplicate write. |
+| 436 | MeisterTask | https://www.meistertask.com/pricing.md — Basic free; Pro reference pricing EUR 13.50/user/month annual or EUR 17.50 monthly; Business EUR 24 annual or EUR 31 monthly; Enterprise custom. EUR prices are reference rates for Germany, Austria and most of Europe; geo-based rates differ elsewhere. New accounts get a 14-day Business reverse trial, then revert to Basic/free. | Updated existing canonical profile in `pricing-2026-12-official-source-078.json`: replaced stale USD/global price assumptions with the EUR reference pricing and separate annual/monthly options; added 14-day trial evidence; clarified 20/75/350 AI credits per month. Profile remains `in_progress`. |
+| 497 | Userflow | https://www.userflow.com/pricing — Essentials USD 300/month or USD 240/month billed annually; Studio USD 500/month or USD 400 annual equivalent; both include 1,000 MAUs and unlimited seats. Additional MAUs start at $40/month per 1,000 and drop to $10 at scale. Studio includes 500 Adoption Agent credits/month; 14-day trial without a card. | Existing canonical profile in `pricing-2026-12-official-source-090.json` already includes the 2026-12-30 current source and structured plan options. No duplicate write. |
+
+### Closure status
+- All 10 profiles previously marked `no_reachable_source` in the 2026-12-29 cohort 401–500 snapshot now have a current official pricing page or official pricing documentation identified.
+- For IDs 407, 416, 417, 437, 464, 474 and 483, canonical profiles already had dated official evidence; the prior queue state was stale.
+- IDs 428 and 497 also already had current canonical evidence; no duplicate profiles were created.
+- ID 436 received a targeted structured profile correction for currency, billing cadence, trial and AI-credit basis.
+- This closes source discovery only. It does not independently verify all candidate claims or resolve the remaining 9 reachable/no-signal cases and 71 candidate-signal profiles.
+- No claim was promoted to `verified`; no catalog/Main or Production changes were made. Regenerate the full 1,250-profile audit/queue after CI becomes available.
