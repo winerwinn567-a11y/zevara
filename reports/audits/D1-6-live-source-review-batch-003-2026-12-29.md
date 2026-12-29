@@ -11,7 +11,7 @@ Status: source discovery/capture completed; **not independent verification** and
 - Direct page captures returned HTTP 200.
 - Listed usage: 106 credits; billed 101.65 credits after 4.35 credits discount. No purchase or upgrade was made.
 - Four canonical follow-up scrapes: `job_72b451a0fbb15bab294e8d3b`; 4/4 completed, 0 failed; 4 credits.
-- This batch was selected from the previously unworked 936–1095 area. Previously worked/excluded IDs 987, 1082, and 1066–1075 were not selected. The prior source/research ranges outside this gap were not rerun.
+- The batch selection used the 936–1095 queue area, but a post-run reconciliation found that the selected IDs already had profile records and official-source evidence dated 2026-12-17 or 2026-12-18. This was therefore a live source refresh/recheck, **not** a first-time or non-overlapping review batch. Do not count these 100 operations as 100 newly researched profiles. Previously worked IDs 987, 1082, and 1066–1075 were excluded from this refresh.
 
 ## Direct page captures (94)
 
@@ -228,3 +228,16 @@ The following are page-capture observations to reconcile against the existing pr
 - Candidate source captures are not independent review; all new claims remain `in_progress` pending exact field-to-source reconciliation.
 - PR #208 remains Draft/unmerged; no Main or Production changes were made.
 - Next step is to reconcile these 100 IDs against existing profile JSON and the field-level review queue, then update only supported fields. Do not rerun the same 100 source URLs.
+
+
+## Reconciliation correction — existing profile work found
+
+After the batch completed, the queue's `profileBatch` references were checked against the underlying profile files on `work/d1-6-next-pricing-research-1106-1115-20261219`. All 100 selected IDs already had profile records in 15 existing batch files. The files were dated 2026-12-17 or 2026-12-18; for example, `pricing-2026-12-official-source-936-945-001.json` contains IDs 936–945 with official evidence references and pricing `checkedAt` 2026-12-17.
+
+Therefore:
+- Batch 003 is a **live refresh of existing evidence**, not 100 new profiles or 100 first-time source reviews.
+- The direct scrapes mostly revisit URLs already stored in the profiles. They must not be counted as new coverage or new independent verification.
+- The useful deltas are limited to changed/current page content and canonical-source clarifications (notably IDs 936, 941, 993, 1022, 1040, 1078 and 1091). These need to be reconciled against the existing profile fields before any update.
+- No profile JSON was changed by this batch, and no claim was promoted to `verified`.
+- Future batch selection must inspect each queue item's `profileBatch`, existing evidence IDs/URLs and `checkedAt` before starting a source operation. A missing independent review is not the same as an untouched profile.
+
