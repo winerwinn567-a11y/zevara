@@ -1262,7 +1262,8 @@
           "pricingModel": "usage_based",
           "freePlan": "yes",
           "freePlanEvidenceRefs": [
-            "coderabbit-pricing-current-2026-12-27"
+            "coderabbit-pricing-current-2026-12-27",
+            "coderabbit-pricing-current-2026-12-30"
           ],
           "freeTrial": "yes",
           "freeTrialEvidenceRefs": [
@@ -1284,8 +1285,19 @@
           "billingUnit": "One Carrot equals $1; Essentials charges per review, with review size based on file allowances. Advanced/Enterprise commitments and additional agents use variable credits/quotes.",
           "status": "current",
           "pricingPageUrl": "https://www.coderabbit.ai/pricing",
-          "checkedAt": "2026-12-29",
+          "checkedAt": "2026-12-30",
           "plans": [
+            {
+              "name": "Individual Developer",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Free individual developer allocation: 50 Carrot credits ($50 value) each month, shared across CodeRabbit products; public repository reviews have separate rate limits.",
+              "evidenceRefs": [
+                "coderabbit-pricing-current-2026-12-30"
+              ]
+            },
             {
               "name": "Open Source",
               "status": "available",
@@ -1383,10 +1395,22 @@
               "evidenceRefs": [
                 "coderabbit-pricing-current-2026-12-27"
               ]
+            },
+            {
+              "metric": "monthly_individual_developer_credits",
+              "planName": "Individual Developer",
+              "value": 50,
+              "unit": "Carrot credits ($50 value)/month",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "coderabbit-pricing-current-2026-12-30"
+              ]
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "New signups use pay-per-review Carrots: 1 Carrot=$1. Essentials 1 Carrot per 25 files, max base charge 5 Carrots ($5)/review; Advanced 3 Carrots per 50 files, max 10 Carrots ($10)/review; Enterprise annual Carrot commitment, max 10 Carrots/review. Extra pre-merge checks: pack of 5 costs 1 Carrot; extra linked repositories and Agent/Deep Scan usage separately charged. Advanced 14-day trial, no card; Verify test runs free during trial. Existing seat-based subscribers grandfathered at Essentials $30/$24 annual equivalent, Team $60/$48, Advanced $90/$72; Team merged into Essentials for new subscriptions. Free public open-source reviews remain available."
+          "pricingNotes": "New signups use pay-per-review Carrots: 1 Carrot=$1. Essentials 1 Carrot per 25 files, max base charge 5 Carrots ($5)/review; Advanced 3 Carrots per 50 files, max 10 Carrots ($10)/review; Enterprise annual Carrot commitment, max 10 Carrots/review. Extra pre-merge checks: pack of 5 costs 1 Carrot; extra linked repositories and Agent/Deep Scan usage separately charged. Advanced 14-day trial, no card; Verify test runs free during trial. Existing seat-based subscribers grandfathered at Essentials $30/$24 annual equivalent, Team $60/$48, Advanced $90/$72; Team merged into Essentials for new subscriptions. Free public open-source reviews remain available. Current official pricing page checked 2026-12-30 also advertises 50 free Carrot credits ($50 value) per month for individual developers. Treat this as a separate Individual Developer free allocation shared across CodeRabbit products; public repository reviews have separate rate limits. Do not conflate it with organization Essentials/Advanced pay-per-review charges."
         },
         "evidence": [
           {
@@ -1418,6 +1442,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Current official pricing page. This is usage-based per-review billing, not a flat seat subscription."
+          },
+          {
+            "id": "coderabbit-pricing-current-2026-12-30",
+            "url": "https://www.coderabbit.ai/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Individual developers receive 50 Carrot credits ($50 value) every month.",
+              "The individual monthly credit is one balance shared across CodeRabbit products.",
+              "Public repository reviews use separate rate limits."
+            ],
+            "notes": "Current official pricing page checked 2026-12-30. Do not conflate Individual Developer monthly credits with the separate Open Source public-repository plan or paid organization subscriptions."
           }
         ],
         "review": {
