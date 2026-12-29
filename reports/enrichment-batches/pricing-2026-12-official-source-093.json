@@ -76,10 +76,10 @@
           "freePlan": "no",
           "freeTrial": "yes",
           "currency": "USD",
-          "region": "Official vendor pricing page; USD prices as displayed for standard published plans.",
+          "region": "United States; all prices on the official page are USD.",
           "startingPrice": 79,
           "billingInterval": "annually",
-          "billingUnit": "Business is $399/month billed annually; Agency starts at $79/month billed annually plus account packs.",
+          "billingUnit": "Agency from $79/month billed annually plus account packs; Business $399/month equivalent billed annually ($4,788/year) or $499/month.",
           "plans": [
             {
               "name": "Agency",
@@ -87,9 +87,9 @@
               "price": 79,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "$79/month billed annually; add-on account packs are $20/month each, with 1 account, 5 data sources and 50 AI credits per pack.",
+              "billingUnit": "$79/month billed annually; unlimited users; add account packs at $20/month each. Each pack adds 1 account, 5 data sources and 50 AI credits/month.",
               "evidenceRefs": [
-                "516-price"
+                "databox-pricing-current-2026-12-30"
               ]
             },
             {
@@ -98,27 +98,65 @@
               "price": 399,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "$399/month equivalent, $4,788 billed annually; up to 10 users, 30 data sources and 1,500 AI credits/month.",
+              "billingUnit": "$399/month equivalent ($4,788 billed annually); $499/month on monthly billing; up to 10 users, 30 data sources and 1,500 AI credits/month.",
               "evidenceRefs": [
-                "516-price"
+                "databox-pricing-current-2026-12-30"
+              ],
+              "priceOptions": [
+                {
+                  "price": 399,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "per workspace/month equivalent, $4,788 annual total",
+                  "region": "United States",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "databox-pricing-current-2026-12-30"
+                  ]
+                },
+                {
+                  "price": 499,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per workspace/month billed monthly",
+                  "region": "United States",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "databox-pricing-current-2026-12-30"
+                  ]
+                }
               ]
             },
             {
               "name": "Custom",
               "status": "custom_quote",
               "price": null,
-              "currency": null,
+              "currency": "USD",
               "billingInterval": "custom",
-              "billingUnit": "Custom implementation and AI/data engineering services quoted to scope; vendor states projects start at $15,000.",
+              "billingUnit": "Custom engineering/implementation service starts at $15,000; this is not a recurring subscription plan price.",
               "evidenceRefs": [
-                "516-price"
+                "databox-pricing-current-2026-12-30"
               ]
             }
           ],
           "pricingPageUrl": "https://databox.com/pricing",
-          "checkedAt": "2026-12-15",
+          "checkedAt": "2026-12-30",
           "status": "current",
-          "pricingNotes": "14-day Business trial without credit card; no ongoing free plan. Custom services starting amount is not a subscription plan price."
+          "pricingNotes": "No permanent free plan; every account starts with a 14-day Business trial without a credit card. Business is $499/month monthly or $399/month billed annually ($4,788/year), up to 10 users, 30 sources and 1,500 AI credits/month. Agency starts at $79/month billed annually and scales with $20/month account packs; each pack adds one account, five sources and 50 monthly AI credits. Custom implementation starts at $15,000 but is not a recurring subscription price. Prices are USD.",
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "no",
+            "trialType": "full_featured",
+            "notes": "Every account starts with a 14-day Business trial; no credit card required. No permanent free plan.",
+            "evidenceRefs": [
+              "databox-pricing-current-2026-12-30"
+            ]
+          },
+          "freeTrialEvidenceRefs": [
+            "databox-pricing-current-2026-12-30"
+          ]
         },
         "evidence": [
           {
@@ -134,13 +172,28 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor pricing page checked 2026-12-15. Published prices, billing basis and custom quote status recorded as displayed."
+          },
+          {
+            "id": "databox-pricing-current-2026-12-30",
+            "url": "https://databox.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Agency starts at USD 79/month billed annually; account packs are USD 20/month each, adding 1 account, 5 data sources and 50 AI credits/month.",
+              "Business is USD 399/month billed annually (USD 4,788/year) or USD 499/month monthly; includes up to 10 users, 30 data sources and 1,500 AI credits/month.",
+              "14-day Business trial requires no credit card; no permanent free plan.",
+              "Custom service starts at USD 15,000, not a recurring subscription price."
+            ],
+            "notes": "Official Databox pricing page checked 2026-12-30."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-15",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "method": "official_source_review",
-          "notes": "Draft; confirm country-specific taxes, plan eligibility, usage allowances and trial details before human verification."
+          "notes": "Draft; confirm country-specific taxes, plan eligibility, usage allowances and trial details before human verification. Rechecked official plan prices, account-pack basis and no-card trial 2026-12-30."
         }
       }
     },
@@ -671,14 +724,14 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "mixed",
+          "pricingModel": "subscription",
           "freePlan": "unknown",
-          "freeTrial": "unknown",
+          "freeTrial": "yes",
           "currency": "USD",
-          "region": "Official vendor pricing page; USD prices as displayed for standard published plans.",
+          "region": "USD pricing selector on official Supermetrics page; destination/source allowances vary by package.",
           "startingPrice": 44,
           "billingInterval": "annually",
-          "billingUnit": "Fixed subscription tiers determined by destination, data sources, users and accounts.",
+          "billingUnit": "Starter $44/month annual equivalent or $59 monthly; Growth $177/month annual equivalent or $222 monthly; Enterprise custom.",
           "plans": [
             {
               "name": "Starter",
@@ -686,9 +739,35 @@
               "price": 44,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "$44/month billed yearly ($59 monthly); one core destination, two data sources, one user.",
+              "billingUnit": "$44/month billed yearly or $59/month billed monthly; one core destination, two data sources, one user.",
               "evidenceRefs": [
-                "520-price"
+                "supermetrics-pricing-current-2026-12-30"
+              ],
+              "priceOptions": [
+                {
+                  "price": 44,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "per month equivalent billed yearly",
+                  "region": "United States",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "supermetrics-pricing-current-2026-12-30"
+                  ]
+                },
+                {
+                  "price": 59,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per month billed monthly",
+                  "region": "United States",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "supermetrics-pricing-current-2026-12-30"
+                  ]
+                }
               ]
             },
             {
@@ -697,9 +776,35 @@
               "price": 177,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "$177/month billed yearly ($222 monthly); one core destination, seven data sources and two users.",
+              "billingUnit": "$177/month billed yearly or $222/month billed monthly; one core destination, seven data sources and two users.",
               "evidenceRefs": [
-                "520-price"
+                "supermetrics-pricing-current-2026-12-30"
+              ],
+              "priceOptions": [
+                {
+                  "price": 177,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "per month equivalent billed yearly",
+                  "region": "United States",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "supermetrics-pricing-current-2026-12-30"
+                  ]
+                },
+                {
+                  "price": 222,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per month billed monthly",
+                  "region": "United States",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "supermetrics-pricing-current-2026-12-30"
+                  ]
+                }
               ]
             },
             {
@@ -715,9 +820,21 @@
             }
           ],
           "pricingPageUrl": "https://supermetrics.com/pricing",
-          "checkedAt": "2026-12-15",
+          "checkedAt": "2026-12-30",
           "status": "current",
-          "pricingNotes": "Annual billing shows 25% savings for Starter and 20% for Growth; official page describes fixed subscription pricing, not metered data volume."
+          "pricingNotes": "Current USD pricing: Starter $59/month billed monthly or $44/month billed yearly; Growth $222/month monthly or $177/month yearly; Enterprise custom. Annual discount up to 25%. Starter includes one core destination, two data sources and one user; Growth includes one core destination, seven data sources and two users. 14-day trial, no card. Do not confuse core destination/source quotas with a flat per-seat price.",
+          "freeTrialEvidenceRefs": [
+            "supermetrics-pricing-current-2026-12-30"
+          ],
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "no",
+            "trialType": "full_featured",
+            "notes": "14-day free trial; no credit card required. Enterprise features and destinations differ from self-serve Starter/Growth.",
+            "evidenceRefs": [
+              "supermetrics-pricing-current-2026-12-30"
+            ]
+          }
         },
         "evidence": [
           {
@@ -733,13 +850,28 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor pricing page checked 2026-12-15. Published prices, billing basis and custom quote status recorded as displayed."
+          },
+          {
+            "id": "supermetrics-pricing-current-2026-12-30",
+            "url": "https://supermetrics.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Starter USD 59/month monthly or USD 44/month billed yearly; one core destination, two data sources, one user.",
+              "Growth USD 222/month monthly or USD 177/month billed yearly; one core destination, seven data sources, two users.",
+              "Annual billing saves up to 25%; Enterprise is custom quote.",
+              "14-day free trial without a credit card."
+            ],
+            "notes": "Official Supermetrics pricing page checked 2026-12-30."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-15",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "method": "official_source_review",
-          "notes": "Draft; confirm country-specific taxes, plan eligibility, usage allowances and trial details before human verification."
+          "notes": "Draft; confirm country-specific taxes, plan eligibility, usage allowances and trial details before human verification. Current USD plan selector, source/destination allowances and trial rechecked 2026-12-30."
         }
       }
     }
