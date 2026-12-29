@@ -102,8 +102,9 @@
             }
           ],
           "pricingPageUrl": "https://www.rockerbox.com/",
-          "checkedAt": "2026-12-15",
-          "status": "current"
+          "checkedAt": "2026-12-30",
+          "status": "current",
+          "pricingNotes": "Current official Rockerbox site describes a modular Marketing Data Foundation with MTA, MMM and incrementality testing, and routes buyers to Request a Demo. It publishes no monetary plan or rate card; keep custom quote pricing and all price amounts unknown. Do not infer free-plan or free-trial status from the absence of a public price."
         },
         "evidence": [
           {
@@ -117,6 +118,19 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor page checked 2026-12-15. Prices and plan terms are recorded only as currently displayed."
+          },
+          {
+            "id": "rockerbox-pricing-current-2026-12-30",
+            "url": "https://www.rockerbox.com/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official site describes the Marketing Data Foundation, MTA, MMM and incrementality testing as separate methodologies/modules.",
+              "Current official site directs buyers to Request a Demo and does not display a public monetary rate card."
+            ],
+            "reviewer": null,
+            "notes": "Official current site checked 2026-12-30; pricing remains quote-led with no public list price."
           }
         ],
         "review": {
@@ -271,7 +285,16 @@
           "freeTrialEvidenceRefs": [
             "tapclicks-pricing-current-2026-12-30"
           ],
-          "pricingNotes": "All four plans are custom quoted according to clients/accounts, connectors and data volume, chosen plan/add-ons and onboarding. Every plan includes the first 10 clients, automated data warehousing, SmartSlides AI reports, TapData Lite connectors, pre-defined data blends and basic AI data transformation. A 14-day full-access trial is available without a credit card. No public numeric subscription price is published."
+          "pricingNotes": "All four plans (SmartStory, SmartReports, SmartAnalytics and SmartSuite) are custom quote; pricing scales with clients/accounts, data sources, plan/add-ons and setup. Every plan includes 10 clients at no extra charge. 14-day free trial, no credit card required. Do not publish a fixed price.",
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "no",
+            "trialType": "full_featured",
+            "notes": "14-day trial; connect own data sources and build a report before discussing a quote.",
+            "evidenceRefs": [
+              "tapclicks-pricing-current-2026-12-30"
+            ]
+          }
         },
         "evidence": [
           {
@@ -394,14 +417,14 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "mixed",
-          "freePlan": "no",
+          "pricingModel": "subscription",
+          "freePlan": "unknown",
           "freeTrial": "yes",
           "currency": "EUR",
-          "region": "EUR pricing selector shown on official pricing page; annual billing. Regional selector may show other currencies.",
+          "region": "EUR pricing selector on current official pricing page; regional currency may differ.",
           "startingPrice": 38,
           "billingInterval": "annually",
-          "billingUnit": "Monthly equivalent billed annually; source-count based rather than per-seat.",
+          "billingUnit": "Data Hub €38/month billed annually; Intelligence Hub from €399/month billed annually. Data Hub includes 10 sources; Intelligence Hub includes 25 sources.",
           "plans": [
             {
               "name": "Data Hub",
@@ -409,7 +432,7 @@
               "price": 38,
               "currency": "EUR",
               "billingInterval": "annually",
-              "billingUnit": "From €38/month billed annually; 10 connected sources included; no per-seat fee stated.",
+              "billingUnit": "€38/month billed annually; 10 sources included (one connected account = one source); unlimited users.",
               "evidenceRefs": [
                 "whatagraph-pricing-current-2026-12-30"
               ]
@@ -420,7 +443,7 @@
               "price": 399,
               "currency": "EUR",
               "billingInterval": "annually",
-              "billingUnit": "From €399/month billed annually; 25 sources included; source capacity scales; adds IQ Agents, premium integrations, white-label reports/dashboards, custom domain and dedicated customer success.",
+              "billingUnit": "From €399/month billed annually; 25 sources included; adds IQ Agents, premium integrations, white-label reports/dashboards and dedicated success support.",
               "evidenceRefs": [
                 "whatagraph-pricing-current-2026-12-30"
               ]
@@ -436,12 +459,38 @@
             "durationDays": 7,
             "creditCardRequired": "unknown",
             "trialType": "limited",
-            "notes": "Official page states a 7-day Data Hub trial with up to 10 sources. Intelligence Hub requires a demo; trial card requirement not stated in captured page.",
+            "notes": "7-day Data Hub trial with up to 10 sources; the current pricing page does not state card requirement.",
             "evidenceRefs": [
               "whatagraph-pricing-current-2026-12-30"
             ]
           },
-          "pricingNotes": "Product/package lineup has changed from the legacy Max/Prime model. Current official page lists Data Hub from €38/month billed annually (10 sources) and Intelligence Hub from €399/month billed annually (25 sources). Pricing is based on connected accounts/sources, not seats. Data Hub has a 7-day trial up to 10 sources; Intelligence Hub is demo-led. Do not carry forward legacy Max €699 / Prime quote as the current plan matrix."
+          "pricingNotes": "Current official pricing page now shows Data Hub €38/month billed annually and Intelligence Hub from €399/month billed annually. Data Hub includes 10 sources; Intelligence Hub includes 25. 7-day Data Hub trial, up to 10 sources; card requirement not stated. Legacy Max (€699) and Prime quote tiers are not the current public plan names/rate card and must not be presented as current.",
+          "limits": [
+            {
+              "metric": "data_sources",
+              "planName": "Data Hub",
+              "value": 10,
+              "unit": "connected sources",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "whatagraph-pricing-current-2026-12-30"
+              ]
+            },
+            {
+              "metric": "data_sources",
+              "planName": "Intelligence Hub",
+              "value": 25,
+              "unit": "connected sources",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "whatagraph-pricing-current-2026-12-30"
+              ]
+            }
+          ]
         },
         "evidence": [
           {
@@ -573,7 +622,7 @@
         },
         "pricing": {
           "pricingModel": "subscription",
-          "freePlan": "no",
+          "freePlan": "unknown",
           "freeTrial": "yes",
           "currency": "USD",
           "region": "USD selector; vendor supports USD, CAD, AUD, NZD, GBP and EUR with regional variation.",
@@ -603,12 +652,12 @@
             "durationDays": 14,
             "creditCardRequired": "no",
             "trialType": "full_featured",
-            "notes": "14-day trial with nearly all features of the most robust plan; some trial limitations apply. No card required.",
+            "notes": "14-day free trial, no credit card required.",
             "evidenceRefs": [
               "agencyanalytics-pricing-current-2026-12-30"
             ]
           },
-          "pricingNotes": "Core pricing is USD 20 per managed client/month billed annually, with a 20% annual discount; monthly billing is available without a contract but its exact numeric rate was not shown in this capture. Includes unlimited data sources, reports/dashboards and staff users. Agencies managing 25+ clients can request volume discounts. 14-day no-card trial; a separate 30-day money-back guarantee is not a trial."
+          "pricingNotes": "Core costs USD 20 per managed client per month billed annually (20% annual saving); 14-day free trial, no credit card required. Unlimited data sources, reports/dashboards and staff accounts per client. Volume pricing available for 25+ clients."
         },
         "evidence": [
           {
