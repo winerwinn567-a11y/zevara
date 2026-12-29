@@ -76,10 +76,10 @@
           "freePlan": "no",
           "freeTrial": "yes",
           "currency": "USD",
-          "region": "Official vendor pricing page; USD prices and billing bases as displayed where published.",
+          "region": "USD pricing selector on Funnel's official pricing page.",
           "startingPrice": 300,
           "billingInterval": "annually",
-          "billingUnit": "Annual subscription with recurring flexpoint capacity; additional capacity purchased in 100-point increments.",
+          "billingUnit": "Starter from USD 300/month billed annually; Business from USD 600/month billed annually; flexpoints are recurring capacity, with add-on capacity purchased in 100-point increments.",
           "plans": [
             {
               "name": "Starter",
@@ -116,9 +116,21 @@
             }
           ],
           "pricingPageUrl": "https://funnel.io/pricing",
-          "checkedAt": "2026-12-15",
+          "checkedAt": "2026-12-30",
           "status": "current",
-          "pricingNotes": "14-day free trial. Flexpoints are purchased capacity, not credits or a variable data-volume meter; additional capacity is purchased in 100-point increments. The amount for extra flexpoint bundles is not stated in the retrieved pricing page."
+          "pricingNotes": "Starter from USD 300/month billed annually; Business from USD 600/month billed annually; Enterprise custom. Plans start at 400 recurring flexpoints and add capacity in 100-point increments. Flexpoints are a recurring usage/capacity allowance, not a consumable credit balance and do not roll over; additional bundle pricing is not stated in the captured page. 14-day trial.",
+          "freeTrialEvidenceRefs": [
+            "funnel-pricing-current-2026-12-30"
+          ],
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "14-day trial; captured official source does not specify card requirement.",
+            "evidenceRefs": [
+              "funnel-pricing-current-2026-12-30"
+            ]
+          }
         },
         "evidence": [
           {
@@ -134,13 +146,28 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor pricing page checked 2026-12-15. Unknown amounts and trial terms remain unknown; no estimates substituted."
+          },
+          {
+            "id": "funnel-pricing-current-2026-12-30",
+            "url": "https://funnel.io/pricing-funnel-measure",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Starter starts at USD 300/month billed annually; Business starts at USD 600/month billed annually; Enterprise custom.",
+              "Starter includes 100+ connectors, 13 destinations, one workspace and one portal; Business includes 600+ connectors, 47 destinations and unlimited workspaces/portals.",
+              "Plans start at 400 flexpoints; add capacity in 100-point increments. Flexpoints are recurring capacity and do not roll over.",
+              "14-day free trial; card requirement not established by the current page capture."
+            ],
+            "notes": "Current official pricing page and Flexpoints help checked 2026-12-30."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-15",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "method": "official_source_review",
-          "notes": "Draft; confirm region-specific tax, plan eligibility, usage allowances and contract scope before human verification."
+          "notes": "Draft; confirm region-specific tax, plan eligibility, usage allowances and contract scope before human verification. Current pricing and recurring flexpoint model rechecked 2026-12-30."
         }
       }
     },
@@ -290,9 +317,9 @@
             }
           ],
           "pricingPageUrl": "https://windsor.ai/pricing/",
-          "checkedAt": "2026-12-26",
+          "checkedAt": "2026-12-30",
           "status": "current",
-          "pricingNotes": "30-day trial capacity steps down to Forever Free after day 30; no card required. Prices are monthly equivalents with annual billing; monthly alternatives are recorded in plan notes."
+          "pricingNotes": "The 30-day Free entry experience includes 1 user, 10 sources, 15 accounts and 5 destination tasks; after day 30 it steps down to the permanent Forever Free allowance of 1 user, 1 source and 1 account. Basic starts at $19/month billed annually or $23 monthly; Standard $99 annual/$118 monthly; Plus $249 annual/$299 monthly; Professional $499 annual/$598 monthly; Enterprise custom. The free trial and permanent Free plan are separate states."
         },
         "evidence": [
           {
@@ -308,13 +335,27 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor pricing page checked 2026-12-15. Unknown amounts and trial terms remain unknown; no estimates substituted."
+          },
+          {
+            "id": "windsor-pricing-current-2026-12-30",
+            "url": "https://windsor.ai/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "A 30-day trial starts with 1 user, 10 data sources, 15 accounts and 5 destination tasks; afterward the Forever Free plan is 1 user, 1 source and 1 account.",
+              "Basic is USD 19/month annual equivalent or USD 23 monthly; Standard USD 99 annual or USD 118 monthly; Plus USD 249 annual or USD 299 monthly; Professional USD 499 annual or USD 598 monthly.",
+              "Enterprise is custom quote."
+            ],
+            "notes": "Official pricing page checked 2026-12-30; trial and permanent Free limits separated."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-15",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "method": "official_source_review",
-          "notes": "Draft; confirm region-specific tax, plan eligibility, usage allowances and contract scope before human verification."
+          "notes": "Draft; confirm region-specific tax, plan eligibility, usage allowances and contract scope before human verification. Rechecked free/trial transition and monthly/annual rates 2026-12-30."
         }
       }
     },
@@ -393,71 +434,60 @@
           "freePlan": "unknown",
           "freeTrial": "unknown",
           "currency": null,
-          "region": "Official vendor pricing page; USD prices and billing bases as displayed where published.",
+          "region": "Camphouse official pricing page; advertiser and agency commercial models; no public currency/amount.",
           "startingPrice": null,
-          "billingInterval": "annually",
-          "billingUnit": "Annual commercial pricing based on advertiser media spend or agency market count/size; no per-seat fee.",
+          "billingInterval": "custom",
+          "billingUnit": "Custom pricing based on advertiser media-operation scale or agency market size; no per-seat fee; monthly or annual billing with 20% annual saving.",
           "plans": [
             {
-              "name": "Pro (Advertiser)",
+              "name": "Advertiser Pro",
               "status": "custom_quote",
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom annual price based on the scale of the advertiser's media operation.",
+              "billingUnit": "Custom quote for media planning and management; pricing depends on scale and selected modules.",
               "evidenceRefs": [
-                "523-price"
+                "camphouse-pricing-current-2026-12-30"
               ]
             },
             {
-              "name": "Plus (Advertiser)",
+              "name": "Advertiser Plus",
               "status": "custom_quote",
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom annual price; adds media inventory, workflows, role-based access, connectors and global budget management.",
+              "billingUnit": "Custom quote; adds broader media inventory, workflows, access controls, connectors and global budget management.",
               "evidenceRefs": [
-                "523-price"
+                "camphouse-pricing-current-2026-12-30"
               ]
             },
             {
-              "name": "Enterprise (Advertiser)",
+              "name": "Advertiser Enterprise",
               "status": "custom_quote",
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom annual price; includes AI-supported forecasting, automation, custom integrations and dedicated support.",
+              "billingUnit": "Custom quote for enterprise scope and modules.",
               "evidenceRefs": [
-                "523-price"
+                "camphouse-pricing-current-2026-12-30"
               ]
             },
             {
-              "name": "X Plan (Agency)",
+              "name": "Agency X Plan",
               "status": "custom_quote",
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Flat annual fee per market for agency-wide use; client access is an add-on.",
+              "billingUnit": "Flat annual fee per market; client access is an add-on. Numeric price not public.",
               "evidenceRefs": [
-                "523-price"
-              ]
-            },
-            {
-              "name": "One Plan (Agency)",
-              "status": "custom_quote",
-              "price": null,
-              "currency": null,
-              "billingInterval": "custom",
-              "billingUnit": "Custom annual model for one international client shared by agency and advertiser.",
-              "evidenceRefs": [
-                "523-price"
+                "camphouse-pricing-current-2026-12-30"
               ]
             }
           ],
           "pricingPageUrl": "https://camphouse.io/pricing",
-          "checkedAt": "2026-12-15",
-          "status": "current",
-          "pricingNotes": "Current product brand is Camphouse, formerly Mediatool. Pricing page says choose monthly or annual billing and save 20% yearly, while FAQ describes annual agency/advertiser models; exact amounts are not published. No per-seat charge."
+          "checkedAt": "2026-12-30",
+          "status": "requires_confirmation",
+          "pricingNotes": "The catalog entry is named Mediatool, while the current official pricing page is branded Camphouse; product identity/rebrand mapping needs confirmation before public catalog publication. The page lists advertiser Pro/Plus/Enterprise and agency X Plan, all custom quoted and priced by operational scale/market rather than per seat. Monthly or annual billing is available, with 20% saving for annual commitment. No numeric public rate or trial term was captured."
         },
         "evidence": [
           {
@@ -473,13 +503,28 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor pricing page checked 2026-12-15. Unknown amounts and trial terms remain unknown; no estimates substituted."
+          },
+          {
+            "id": "camphouse-pricing-current-2026-12-30",
+            "url": "https://camphouse.io/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Current page branded Camphouse lists Pro, Plus and Enterprise product plans with custom quote pricing.",
+              "Advertiser and agency commercial models differ; agency X Plan uses an annual fee per market and client access is an add-on.",
+              "No public numeric rate is disclosed; pricing is dynamic by media scale and chosen modules.",
+              "Annual commitment saves 20%; no public trial duration established."
+            ],
+            "notes": "Official Camphouse pricing page checked 2026-12-30. Catalog still labels the product Mediatool; do not silently rewrite identity without product mapping confirmation."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-15",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "method": "official_source_review",
-          "notes": "Draft; confirm region-specific tax, plan eligibility, usage allowances and contract scope before human verification."
+          "notes": "Draft; confirm region-specific tax, plan eligibility, usage allowances and contract scope before human verification. Current Camphouse-branded pricing source added; Mediatool/Camphouse product identity remains requires_confirmation."
         }
       }
     },
@@ -574,9 +619,9 @@
             }
           ],
           "pricingPageUrl": "https://www.adverity.com/pricing",
-          "checkedAt": "2026-12-15",
+          "checkedAt": "2026-12-30",
           "status": "current",
-          "pricingNotes": "Official pricing page states that it does not use rigid pricing plans and instead provides a fully customized quote. No free plan or trial claim is inferred from the pricing page."
+          "pricingNotes": "Adverity does not publish rigid plan prices or a fixed price list. It provides a customized quote based on the customer's requirements; the official page routes buyers to a demo and tailored commercial proposal. No public numeric price or self-serve trial duration was found in the current page capture."
         },
         "evidence": [
           {
@@ -592,13 +637,26 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor pricing page checked 2026-12-15. Unknown amounts and trial terms remain unknown; no estimates substituted."
+          },
+          {
+            "id": "adverity-pricing-current-2026-12-30",
+            "url": "https://www.adverity.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Adverity says it does not use rigid pricing plans and provides a fully customized quote based on customer needs.",
+              "The public pricing page does not disclose a numeric subscription amount or self-serve trial duration."
+            ],
+            "notes": "Current official pricing page checked 2026-12-30."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-15",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "method": "official_source_review",
-          "notes": "Draft; confirm region-specific tax, plan eligibility, usage allowances and contract scope before human verification."
+          "notes": "Draft; confirm region-specific tax, plan eligibility, usage allowances and contract scope before human verification. Public pricing page rechecked; quote-only status preserved."
         }
       }
     },
@@ -675,10 +733,10 @@
           "freePlan": "unknown",
           "freeTrial": "unknown",
           "currency": "USD",
-          "region": "Official vendor pricing page; USD prices and billing bases as displayed where published.",
+          "region": "USD public pricing; usage scales with annual row volume and daily actions.",
           "startingPrice": 100,
           "billingInterval": "monthly",
-          "billingUnit": "Mixed fixed and annual starting prices; usage/consumption scope is based on data volume and processing.",
+          "billingUnit": "MCP Only USD 100/month; Starter from USD 20,000/year; Growth from USD 41,700/year; Enterprise custom. Managed plans scale by data rows and processing volume.",
           "plans": [
             {
               "name": "MCP Only",
@@ -686,9 +744,9 @@
               "price": 100,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "$100/month; 2M rows/year, 300 MCP actions/week and one workspace.",
+              "billingUnit": "USD 100/month; MCP, knowledge graph, connections and modeling with user's existing LLM; 2M rows/year, daily sync, 300 MCP actions/week, one workspace.",
               "evidenceRefs": [
-                "525-price"
+                "improvado-pricing-current-2026-12-30"
               ]
             },
             {
@@ -697,9 +755,9 @@
               "price": 20000,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "Starts at $20,000/year; 20M rows/year, one workspace and all connectors/destinations.",
+              "billingUnit": "From USD 20,000/year; 20M rows/year, 20 actions/day, 400 MCP actions/week, one workspace; all connectors/destinations included.",
               "evidenceRefs": [
-                "525-price"
+                "improvado-pricing-current-2026-12-30"
               ]
             },
             {
@@ -708,27 +766,27 @@
               "price": 41700,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "Starts at $41,700/year; 60M–200M rows/year and up to 10 workspaces.",
+              "billingUnit": "From USD 41,700/year; 60M–200M rows/year, 40–90 actions/day, 800–1,800 MCP actions/week, up to 10 workspaces; premium support.",
               "evidenceRefs": [
-                "525-price"
+                "improvado-pricing-current-2026-12-30"
               ]
             },
             {
               "name": "Enterprise",
               "status": "custom_quote",
               "price": null,
-              "currency": null,
+              "currency": "USD",
               "billingInterval": "custom",
-              "billingUnit": "Custom enterprise quote with up to one billion rows/year, custom sync frequency and unlimited workspaces.",
+              "billingUnit": "Custom enterprise quote; up to 1B rows/year, 600 actions/day, 12,000 MCP actions/week and unlimited workspaces.",
               "evidenceRefs": [
-                "525-price"
+                "improvado-pricing-current-2026-12-30"
               ]
             }
           ],
           "pricingPageUrl": "https://improvado.io/pricing",
-          "checkedAt": "2026-12-26",
+          "checkedAt": "2026-12-30",
           "status": "current",
-          "pricingNotes": "Pricing page describes consumption-based pricing driven by data volume and processing. MCP Only is a separate fixed monthly product; add-on analytics modules (MTA, MMM, incrementality and creative analytics) are separately scoped."
+          "pricingNotes": "Current public price matrix: MCP Only $100/month; Starter from $20,000/year; Growth from $41,700/year; Enterprise custom. MCP Only is a separate self-service integration-only product with the user's existing LLM. Managed Starter/Growth include connectors and destinations; price scales by row volume and processing usage, not by connector count. No per-connector fee. Enterprise row/action limits are much higher and custom. No public free plan or trial term established in the captured page."
         },
         "evidence": [
           {
@@ -744,13 +802,29 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor pricing page checked 2026-12-15. Unknown amounts and trial terms remain unknown; no estimates substituted."
+          },
+          {
+            "id": "improvado-pricing-current-2026-12-30",
+            "url": "https://improvado.io/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "MCP Only is USD 100/month; 2M rows/year, daily sync, 300 MCP actions/week and one workspace.",
+              "Starter from USD 20,000/year; 20M rows/year, 20 actions/day, 400 MCP actions/week and one workspace.",
+              "Growth from USD 41,700/year; 60M–200M rows/year, 40–90 actions/day, 800–1,800 MCP actions/week and up to 10 workspaces.",
+              "Enterprise is quote-based; up to 1B rows/year, 600 actions/day, 12,000 MCP actions/week and unlimited workspaces.",
+              "Managed plans include all connectors and destinations; pricing is based on data volume/processing, not connector count."
+            ],
+            "notes": "Current official pricing page and FAQ checked 2026-12-30."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-15",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "method": "official_source_review",
-          "notes": "Draft; confirm region-specific tax, plan eligibility, usage allowances and contract scope before human verification."
+          "notes": "Draft; confirm region-specific tax, plan eligibility, usage allowances and contract scope before human verification. Current MCP Only and managed plan prices, row-volume and action quotas refreshed."
         }
       }
     }
