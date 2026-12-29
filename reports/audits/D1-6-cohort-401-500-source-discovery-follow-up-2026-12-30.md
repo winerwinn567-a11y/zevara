@@ -52,3 +52,5 @@ The three remaining profiles from the original 10-item no-source slice now have 
 The cohort follow-up changed canonical profile evidence (Estuary ID 474 and MeisterTask ID 436) and resolved the remaining source-discovery gaps. A full 1,250-profile official-source audit and pricing-review queue rebuild is required now; this commit message intentionally includes `source audit` so the existing no-cost GitHub Actions workflow runs its source-audit, queue-build and report-persistence steps. The audit results, not this note, determine the refreshed queue state.
 
 Final audit-preflight correction: MeisterTask ID 436's new evidence source type is normalized to `official_pricing_page` so its `pricingPageUrl` and `checkedAt` match the evidence-audit contract. The full-catalog source audit is rerun from this latest profile state.
+
+Schema validation correction: MeisterTask profile-level `billingInterval` now uses the allowed canonical value `monthly`; each plan retains its explicit annual and monthly price options. This preserves the mixed billing detail without introducing a non-schema enum.
