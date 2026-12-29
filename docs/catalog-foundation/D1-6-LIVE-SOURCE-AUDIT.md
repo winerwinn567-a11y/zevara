@@ -226,3 +226,10 @@ All 5,369 signals remain `candidate_needs_review` with `verified: false`. These 
 - Request a fresh full-catalog scan from the current D1.6 reconciliation branch after reconciling existing evidence batches and correcting the exact-head record.
 - This trigger refreshes the official-source reachability report and the per-tool evidence review queue for all 1,250 catalog IDs. It does not independently verify pricing claims or promote any profile to verified.
 - Persist generated reports only on `d1-6-audit-reports`; do not modify Main, Supabase, Vercel Production, or public catalog data.
+
+
+## Source audit retry after branch concurrency — 2026-12-30
+
+- The previous source-audit run was cancelled when a newer D1.6 commit arrived on this branch; its catalog test stage had passed, but the live scan and queue persistence did not finish.
+- Retry the full 1,250-ID official-source scan and rebuild the per-tool evidence review queue from the current branch head. Persist reports only to `d1-6-audit-reports`.
+- This is discovery/queue refresh only. Do not mark claims verified or change Main, Supabase, Vercel Production, or public catalog data.
