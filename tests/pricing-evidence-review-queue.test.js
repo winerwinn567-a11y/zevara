@@ -49,3 +49,28 @@ test("does not promote signals to verified pricing or infer absent values", () =
   assert.equal(result.items[0].signals[0].verified, false);
   assert.equal(result.items[0].pricingStatus, "candidate_signals_needs_review");
 });
+
+
+test("matches candidate signals to existing dated official evidence without marking them verified", () => {
+  const result = buildPricingEvidenceReviewQueue({
+    catalog: [{ id: 10, name: "Vendor Match", officialWebsiteUrl: "https://match.example/" }],
+    audit: { generatedAt: "2026-12-29T00:00:00.000Z", items: [{ catalogId: 10, pages: [{
+      kind: "pricing", status: "http_ok_html", url: "https://match.example/pricing",
+      pricingSignals: [{ type: "price", match: "$10/month", context: "Starter costs $10/month", verified: false }]
+    }] }] },
+    batches: [{ file: "match.json", data: { records: [{ catalogId: 10, profile: {
+      reviewState: "in_progress",
+      pricing: { status: "current", startingPrice: 10, currency: "USD", billingInterval: "monthly", checkedAt: "2026-12-29" },
+      evidence: [{ id: "vendor-price-2026-12-29", url: "https://match.example/pricing/", sourceType: "official_pricing_page", checkedAt: "2026-12-29", supports: ["Starter costs $10/month"] }]
+    } }] } }]
+  });
+
+  const item = result.items[0];
+  assert.equal(item.pricingStatus, "profile_evidence_matched_pending_independent_review");
+  assert.equal(item.signals[0].reviewState, "profile_evidence_matched_pending_independent_review");
+  assert.equal(item.signals[0].verified, false);
+  assert.deepEqual(item.signals[0].matchedEvidenceIds, ["vendor-price-2026-12-29"]);
+  assert.equal(result.summary.profileEvidenceMatchedSignalsCount, 1);
+  assert.equal(result.summary.candidateSignalsNeedsReviewCount, 0);
+  assert.equal(item.nextAction, "independent_review_profile_evidence");
+});
