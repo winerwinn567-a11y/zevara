@@ -212,3 +212,10 @@ All 5,369 signals remain `candidate_needs_review` with `verified: false`. These 
 - Refresh all 1,250 profile queue items after the Mailchimp (ID 2) offer/trial reconciliation, Systeme.io (ID 51) US locale and annual-price confirmation, and Microsoft 365 Copilot Business (ID 60) current annual/monthly pricing and trial recheck.
 - Preserve explicit locale separation: Systeme.io US English monthly/annual rates are confirmed; Microsoft Copilot's USD 18 annual offer remains requires_confirmation until duration/eligibility is stated; Mailchimp Essentials/Standard 10,000+ contact offer values remain held because the default 500-contact selector conflicts with the eligibility text.
 - No profile is promoted to verified by this source refresh; candidate extraction remains unverified and no Main, Supabase or Production write is authorized.
+
+
+## Full-catalog audit trigger after live source review batch 002 — 2026-12-29
+
+- Batch 002 completed 100 distinct vendor-owned pricing/plans pages with 100 HTTP 200 responses and no failed, cancelled, or HTTP-error requests.
+- Trigger a fresh 1,250-ID official-source audit and rebuild the one-item-per-tool evidence review queue against the latest branch data, including batch 002 and subsequent profile refreshes.
+- Persist only to `d1-6-audit-reports`. Treat candidate extraction and same-URL matching as review assistance, not independent claim verification. Do not promote any profile to `verified`, merge Main, write Supabase, or deploy Production.
