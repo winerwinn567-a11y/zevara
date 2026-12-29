@@ -170,3 +170,17 @@
 - PR #208 remains Draft/unmerged. The latest head at the time of this report was `9be02ee75784f81ddb08fd23eea9cf0bbe7b1b75`; its BENITEZH and Zevara regression workflows were failing and require diagnosis. Vercel returned a READY Preview for that exact head; Production remains unchanged on Main.
 - Next batch must exclude these 100 IDs and all previously reviewed/corrected IDs. Continue from the remaining unreviewed cohort only after checking the updated branch history and tracker.
 
+
+
+## Post-capture CI and deployment reconciliation — 2026-12-29
+
+- The initial CI failure on head `9be02ee` was traced to three stale `current` labels whose latest generic source-discovery records did not match the exact pricing URL/date required by the evidence gate: DocuSign (26), Asana (11), and Canva (14).
+- These three profiles were conservatively moved to `requires_confirmation`; no numeric price, plan, trial, currency or usage claim was altered, and none was marked verified.
+- Exact-head CI on `30e897352ca37bf20ff82b58bd763e7bc1e5fc2c` then passed:
+  - Catalog foundation: 560/560.
+  - BENITEZH regression: 560/560.
+  - Zevara source regression: 623/623.
+  - Zero failures, skips or todos.
+- Vercel Preview for exact head `30e8973` is READY: https://benitezh-rflw7oh89-winerwinn.vercel.app.
+- Production remains on Main `92c2af33298c07dbe1b366b46ff462e90360e17e`. PR #208 remains Draft/open/unmerged.
+- Batch 004 remains source capture only. Field-level reconciliation of the 100 selected profiles is still pending; no independent claim verification is implied.
