@@ -83,6 +83,7 @@ function profileContainsSignalClaim(signal, pricing) {
   return false;
 }
 
+// Match only dated official pricing claims already represented in the profile; this never verifies them.
 function matchingEvidenceIds(signal, profile, referenceDate) {
   const sourceUrl = normalizeEvidenceUrl(signal.sourceUrl);
   if (!sourceUrl || !profile || !Array.isArray(profile.evidence)) return [];
