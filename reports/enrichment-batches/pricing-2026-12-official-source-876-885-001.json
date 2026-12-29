@@ -740,20 +740,57 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "usage_based",
+          "pricingModel": "mixed",
           "freePlan": "unknown",
           "freeTrial": "demo_only",
           "currency": null,
           "region": "Global; price recommendation depends on monthly order volume",
           "startingPrice": null,
           "billingInterval": "monthly",
-          "billingUnit": null,
+          "billingUnit": "Classic is displayed at $199/month and includes 500 orders/month; Advanced and Plus are custom priced based on order volume. ISO currency is not explicit.",
           "minimumSeats": null,
           "pricingPageUrl": "https://loyaltylion.com/pricing",
-          "checkedAt": "2026-12-17",
-          "status": "unknown",
-          "plans": [],
-          "pricingNotes": "Official pricing page lists Classic, Advanced and Plus plan families and says monthly order volume is used to price and recommend the best plan. The captured official page does not expose numeric prices or explicit trial terms; no amount or quote-only status is inferred."
+          "checkedAt": "2026-12-29",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Classic",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "Displayed $199/month; 500 orders/month; currency ISO not explicit.",
+              "evidenceRefs": [
+                "vendor-pricing-882-2026-12-29"
+              ],
+              "priceNotes": "Amount remains descriptive because ISO currency is not explicitly stated."
+            },
+            {
+              "name": "Advanced",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing based on monthly order volume.",
+              "evidenceRefs": [
+                "vendor-pricing-882-2026-12-29"
+              ],
+              "priceNotes": "No public numeric amount."
+            },
+            {
+              "name": "Plus",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing based on monthly order volume.",
+              "evidenceRefs": [
+                "vendor-pricing-882-2026-12-29"
+              ],
+              "priceNotes": "No public numeric amount."
+            }
+          ],
+          "pricingNotes": "Classic is displayed at $199/month and includes 500 orders/month; Advanced and Plus are custom priced based on order volume. ISO currency is not explicit."
         },
         "evidence": [
           {
@@ -769,6 +806,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor page or official vendor marketplace listing checked 2026-12-17. Draft only; independent review required."
+          },
+          {
+            "id": "vendor-pricing-882-2026-12-29",
+            "url": "https://loyaltylion.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "The captured official pricing page lists Classic at US$199/month and includes 500 orders/month.",
+              "Advanced and Plus are shown as custom-priced tiers.",
+              "The page says monthly order volume is used to recommend and price the plan."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official vendor pricing page captured 2026-12-29. Capture is not independent claim verification; profile remains in_progress."
           }
         ],
         "review": {
