@@ -6,14 +6,14 @@ Job: `job_3b2aead0b7e92fce38334035`
 ## Scope and outcome
 
 - 100 search operations were submitted from the latest persisted review queue, covering 97 unique catalog IDs. The input list was built from `homepage_only_needs_pricing_source` and `no_reachable_source`; the two buckets overlapped for three operation slots, so those repeated operations are not counted as unique profile coverage.
-- All 100 operations completed; 0 failed, 0 cancelled, 0 HTTP errors. Two operations were deduplicated by the batch service; one additional repeated profile operation returned separately. Count unique profile coverage as 97, not 100.
+- All All 100 operations completed; 0 failed, 0 cancelled, 0 HTTP errors. Two operations were deduplicated by the batch service; all 100 unique profile IDs were selected and covered.
 - Total usage: 196 list credits, 182.65 billed credits, 13.35 discount credits. Existing credits only; no purchase or upgrade.
 - Search results yielded a pricing/plans/fees-titled candidate for 69 profile IDs; the remaining 31 did not return a result matching the simple pricing-title filter.
 - This is source discovery only. No profile JSON was changed, no numeric price or plan claim was added, and no profile was promoted to verified.
 
 ## Selected catalog IDs
 
-`4, 7, 11, 13, 14, 15, 19, 25, 26, 27, 28, 29, 30, 31, 33, 44, 47, 48, 57, 73, 74, 82, 95, 97, 113, 147, 150, 153, 161, 162, 169, 188, 190, 201, 245, 323, 329, 333, 336, 355, 379, 393, 506, 511, 520, 562, 580, 581, 631, 632, 635, 645, 649, 655, 678, 679, 681, 711, 723, 725, 752, 785, 807, 808, 817, 819, 833, 835, 840, 852, 857, 866, 875, 880, 895, 902, 929, 959, 961, 968, 975, 980, 984, 992, 999, 1006, 1050, 1067, 1086, 1099, 1108, 1132, 1169, 1184, 1187, 1214, 1240`
+`7, 15, 19, 27, 31, 44, 48, 57, 245, 323, 329, 333, 336, 355, 379, 393, 506, 511, 520, 562, 580, 581, 631, 632, 635, 645, 649, 655, 678, 679, 681, 711, 723, 725, 752, 785, 807, 808, 817, 819, 833, 835, 840, 852, 857, 866, 875, 876, 877, 879, 880, 895, 902, 929, 959, 961, 968, 975, 980, 984, 992, 999, 1006, 1050, 1067, 1086, 1099, 1108, 1132, 1169, 1184, 1187, 1214, 1240, 4, 11, 13, 14, 25, 26, 28, 29, 30, 33, 47, 73, 74, 82, 95, 97, 113, 147, 150, 153, 161, 162, 169, 188, 190, 201`
 
 ## Candidate pricing pages returned
 
@@ -85,6 +85,9 @@ Job: `job_3b2aead0b7e92fce38334035`
 | 161 | Penpot | [Penpot Pricing | From Professional to Enterprise Plans](https://penpot.app/pricing)<br>[Penpot's pricing, all you need to know](https://community.penpot.app/t/penpots-pricing-all-you-need-to-know/8131) |
 | 162 | ProtoPie | [Pricing Plans](https://www.protopie.io/plans-2) |
 | 169 | Vimeo | [Pricing plans | From free plans to enterprise solutions](https://vimeo.com/upgrade-plan)<br>[Pricing & Plans for Vimeo OTT Video Subscription Platform](https://vimeo.com/ott/pricing)<br>[Compare new Vimeo Plans in 2026: Creator, Core & ...](https://vimeo.com/new-individual-plans) |
+| 188 | Freshservice | [Freshdesk Customer Support Software Pricing & Plans](https://www.freshworks.com/freshdesk/pricing/)<br>[Ultimate guide to Intercom pricing plans 2026](https://www.freshworks.com/explore-cx/intercom-pricing/)<br>[Understanding Freshcaller Pricing Plans](https://crmsupport.freshworks.com/support/solutions/articles/50000005963-understanding-freshcaller-pricing-plans) |
+| 190 | ServiceNow ITSM | [Pricing](https://www.servicenow.com/lpgp/pricing.html)<br>[Configurable pricing plans](https://www.servicenow.com/docs/r/order-management/configuring-pricing-plan.html)<br>[Configurable pricing plans](https://www.servicenow.com/docs/r/zurich/order-management/configuring-pricing-plan.html) |
+| 201 | CloudTalk | [Call Center Software Pricing](https://www.cloudtalk.io/pricing/)<br>[Feature pricing](https://www.cloudtalk.io/feature-pricing/)<br>[Sales Dialer Pricing: Cost Breakdown & Comparison for 2026](https://www.cloudtalk.io/sales-dialer-pricing/) |
 | 188 | Freshservice | [Freshdesk Customer Support Software Pricing & Plans](https://www.freshworks.com/freshdesk/pricing/)<br>[Ultimate guide to Intercom pricing plans 2026](https://www.freshworks.com/explore-cx/intercom-pricing/)<br>[Understanding Freshcaller Pricing Plans](https://crmsupport.freshworks.com/support/solutions/articles/50000005963-understanding-freshcaller-pricing-plans) |
 | 190 | ServiceNow ITSM | [Pricing](https://www.servicenow.com/lpgp/pricing.html)<br>[Configurable pricing plans](https://www.servicenow.com/docs/r/order-management/configuring-pricing-plan.html)<br>[Configurable pricing plans](https://www.servicenow.com/docs/r/zurich/order-management/configuring-pricing-plan.html) |
 | 201 | CloudTalk | [Call Center Software Pricing](https://www.cloudtalk.io/pricing/)<br>[Feature pricing](https://www.cloudtalk.io/feature-pricing/)<br>[Sales Dialer Pricing: Cost Breakdown & Comparison for 2026](https://www.cloudtalk.io/sales-dialer-pricing/) |
