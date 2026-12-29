@@ -864,7 +864,7 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "custom_quote",
+          "pricingModel": "per_seat",
           "freePlan": "unknown",
           "freePlanEvidenceRefs": [
             "d16-741-current-contact"
@@ -877,25 +877,36 @@
           "region": "Enterprise legal organizations",
           "startingPrice": null,
           "billingInterval": "monthly",
-          "billingUnit": "Litify enterprise legal platform is sold through a product demonstration and sales engagement; no public numeric pricing is displayed.",
+          "billingUnit": "Vendor site is demo/contact-led with no public rate card. Salesforce AppExchange listing separately shows a starting amount of $200 per user/month, but the currency code, contract terms and whether this applies to all Litify deployments are not explicit.",
           "minimumSeats": null,
-          "pricingPageUrl": null,
-          "checkedAt": "2026-12-23",
-          "status": "custom_quote",
+          "pricingPageUrl": "https://www.litify.com/contact",
+          "checkedAt": "2026-12-30",
+          "status": "requires_confirmation",
           "plans": [
             {
-              "name": "Litify platform",
+              "name": "Litify enterprise platform",
               "status": "custom_quote",
               "price": null,
               "currency": null,
               "billingInterval": "custom",
+              "billingUnit": "Vendor quote based on legal team requirements and selected modules; no public vendor rate card.",
               "evidenceRefs": [
-                "litify-pricing-20261217"
-              ],
-              "billingUnit": "Request a demo and contact sales for enterprise legal operations pricing; no public numeric rate.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+                "litify-contact-current-2026-12-30"
+              ]
+            },
+            {
+              "name": "Salesforce AppExchange listing",
+              "status": "requires_confirmation",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "Marketplace listing displays starting at $200 per user/month; currency code and universal availability not explicit.",
+              "evidenceRefs": [
+                "litify-appexchange-pricing-current-2026-12-30"
+              ]
             }
-          ]
+          ],
+          "pricingNotes": "Current Litify vendor site is contact/demo-led and does not publish a numeric rate. Salesforce AppExchange listing displays a starting price of $200 per user/month, but it is a channel-specific marketplace listing and the currency code/contract terms are not explicit in the listing capture. Keep the amount as a candidate marketplace signal only; do not promote it to a universal USD starting price until Litify confirms."
         },
         "evidence": [
           {
@@ -926,14 +937,41 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Litify contact/demo page rechecked 2026-12-23; enterprise sales-led pricing reconfirmed."
+          },
+          {
+            "id": "litify-contact-current-2026-12-30",
+            "url": "https://www.litify.com/contact",
+            "sourceType": "official_product_or_pricing_page",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Litify's current vendor site routes prospects to a demo/contact process for its enterprise legal platform.",
+              "No numeric vendor rate card or standard trial terms are published on the contact page."
+            ],
+            "notes": "Official vendor contact page checked 2026-12-30."
+          },
+          {
+            "id": "litify-appexchange-pricing-current-2026-12-30",
+            "url": "https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3A00000DvNozUAF",
+            "sourceType": "official_marketplace",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Salesforce AppExchange listing displays a starting price of $200 per user/month.",
+              "The listing mentions discounts for nonprofits.",
+              "Currency code and complete contract terms are not explicit in the captured listing; treat as channel-specific."
+            ],
+            "notes": "Official Salesforce AppExchange listing, not the vendor's own rate card; keep requires_confirmation."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-23",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official Litify contact page rechecked 2026-12-23. Enterprise platform remains demo-led with no public numeric rate; free/trial availability remains unknown. Profile remains in_progress."
+          "notes": "Official Litify contact page rechecked 2026-12-23. Enterprise platform remains demo-led with no public numeric rate; free/trial availability remains unknown. Profile remains in_progress. Added channel-specific AppExchange price signal; retained requires_confirmation due currency/contract ambiguity."
         }
       }
     },
