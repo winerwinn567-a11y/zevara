@@ -219,3 +219,10 @@ All 5,369 signals remain `candidate_needs_review` with `verified: false`. These 
 - Batch 002 completed 100 distinct vendor-owned pricing/plans pages with 100 HTTP 200 responses and no failed, cancelled, or HTTP-error requests.
 - Trigger a fresh 1,250-ID official-source audit and rebuild the one-item-per-tool evidence review queue against the latest branch data, including batch 002 and subsequent profile refreshes.
 - Persist only to `d1-6-audit-reports`. Treat candidate extraction and same-URL matching as review assistance, not independent claim verification. Do not promote any profile to `verified`, merge Main, write Supabase, or deploy Production.
+
+
+## Full-catalog source audit trigger — 2026-12-30
+
+- Request a fresh full-catalog scan from the current D1.6 reconciliation branch after reconciling existing evidence batches and correcting the exact-head record.
+- This trigger refreshes the official-source reachability report and the per-tool evidence review queue for all 1,250 catalog IDs. It does not independently verify pricing claims or promote any profile to verified.
+- Persist generated reports only on `d1-6-audit-reports`; do not modify Main, Supabase, Vercel Production, or public catalog data.
