@@ -59,7 +59,8 @@
           "pricingModel": "mixed",
           "freePlan": "yes",
           "freePlanEvidenceRefs": [
-            "hf-pricing"
+            "hf-pricing",
+            "huggingface-pricing-current-2026-12-29"
           ],
           "freeTrial": "no",
           "currency": "USD",
@@ -80,7 +81,8 @@
               "priceOptions": [],
               "evidenceRefs": [
                 "hf-pricing",
-                "rendered-source-375-2026-12-26"
+                "rendered-source-375-2026-12-26",
+                "huggingface-pricing-current-2026-12-29"
               ]
             },
             {
@@ -94,7 +96,8 @@
               "priceOptions": [],
               "evidenceRefs": [
                 "hf-pricing",
-                "rendered-source-375-2026-12-26"
+                "rendered-source-375-2026-12-26",
+                "huggingface-pricing-current-2026-12-29"
               ]
             },
             {
@@ -108,7 +111,8 @@
               "priceOptions": [],
               "evidenceRefs": [
                 "hf-pricing",
-                "rendered-source-375-2026-12-26"
+                "rendered-source-375-2026-12-26",
+                "huggingface-pricing-current-2026-12-29"
               ]
             },
             {
@@ -122,7 +126,8 @@
               "priceOptions": [],
               "evidenceRefs": [
                 "hf-pricing",
-                "rendered-source-375-2026-12-26"
+                "rendered-source-375-2026-12-26",
+                "huggingface-pricing-current-2026-12-29"
               ]
             },
             {
@@ -132,11 +137,12 @@
               "currency": "USD",
               "billingInterval": "monthly",
               "billingUnit": "Public storage USD 12/TB/month; private storage price conflicts across current official captures ($18 vs $25/TB/month), so private storage price requires confirmation.",
-              "priceFormula": "Public storage $12/TB/month base, $10 at 50TB+, $9 at 200TB+, $8 at 500TB+; private storage $18/$16/$14/$12 per TB/month.",
+              "priceFormula": "Public storage USD 12/TB/month; private storage unit price unknown because official captures conflict USD 18 vs USD 25/TB/month; do not publish private unit rate.",
               "priceOptions": [],
               "evidenceRefs": [
                 "hf-pricing",
-                "rendered-source-375-2026-12-26"
+                "rendered-source-375-2026-12-26",
+                "huggingface-pricing-current-2026-12-29"
               ]
             },
             {
@@ -150,7 +156,8 @@
               "priceOptions": [],
               "evidenceRefs": [
                 "hf-pricing",
-                "rendered-source-375-2026-12-26"
+                "rendered-source-375-2026-12-26",
+                "huggingface-pricing-current-2026-12-29"
               ]
             },
             {
@@ -164,7 +171,8 @@
               "priceOptions": [],
               "evidenceRefs": [
                 "hf-pricing",
-                "rendered-source-375-2026-12-26"
+                "rendered-source-375-2026-12-26",
+                "huggingface-pricing-current-2026-12-29"
               ]
             }
           ],
@@ -297,9 +305,9 @@
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Account plans: Free Hub $0; PRO $9/month; Team $20/month; Enterprise $500/month. PRO includes $2/month inference credits and 10× private/2× public storage; Team includes SSO, storage regions, audit logs and org-wide PRO benefits. Hub storage and transfer are separately metered; official captures conflict on private storage ($18 vs $25/TB/month), so leave that price unresolved. Spaces compute includes free CPU Basic and ZeroGPU, CPU Upgrade $0.03/hour; T4 small $0.40, T4 medium $0.60, L4 $0.80, 4x L4 $3.80, L40S $1.80, 4x L40S $8.30, 8x L40S $23.50/hour. Inference endpoints and inference-provider tokens are separate.",
+          "pricingNotes": "Current official page rechecked 2026-12-29: Free Hub $0; PRO $9/month; Team $20/month; Enterprise $500/month. PRO includes $2/month inference credits, 10× private storage, 2× public storage and 8× ZeroGPU quota. Public storage is $12/TB/month; private storage unit pricing remains unresolved because prior official captures conflict ($18 vs $25/TB/month) and the current page only confirms the multiplier, not the unit rate. Spaces CPU Basic/ZeroGPU are free; CPU Upgrade $0.03/hour; GPU hourly rates vary by accelerator. Dedicated Inference starts $0.033/hour.",
           "pricingPageUrl": "https://huggingface.co/pricing",
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-29"
         },
         "evidence": [
           {
@@ -332,17 +340,33 @@
             "id": "huggingface-pricing-current-2026-12-27",
             "url": "https://huggingface.co/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-27",
+            "checkedAt": "2026-12-29",
             "evidenceLevel": "primary",
             "supports": [
-              "PRO USD 9/month; Team USD 20/month; Enterprise USD 500/month; Enterprise Support separate.",
+              "PRO USD 9/month; Team USD 20/month; Enterprise USD 500/month.",
               "PRO includes USD 2/month inference credits, 10× private storage, 2× public storage and 8× ZeroGPU quota.",
-              "Team includes SSO, storage regions, audit logs, granular access and organization-wide PRO benefits.",
-              "Spaces hardware rates: CPU Basic free, CPU Upgrade $0.03/hr, ZeroGPU free; T4 small $0.40/hr, T4 medium $0.60, L4 $0.80, 4x L4 $3.80, L40S $1.80, 4x L40S $8.30, 8x L40S $23.50.",
-              "Official captures conflict on private Hub storage price ($18 vs $25/TB/month); leave unstructured pending confirmation."
+              "Current page confirms public storage USD 12/TB/month; it does not expose a private storage unit price in the captured content. Prior official captures conflict USD 18 vs USD 25/TB/month; keep private storage price unknown.",
+              "Spaces CPU Basic and ZeroGPU free; CPU Upgrade USD 0.03/hour; GPU rates are accelerator-specific.",
+              "Dedicated Inference starts at USD 0.033/hour."
             ],
             "reviewer": null,
             "notes": "Official Hugging Face pricing page checked 2026-12-27; private storage price conflict explicitly left unresolved."
+          },
+          {
+            "id": "huggingface-pricing-current-2026-12-29",
+            "url": "https://huggingface.co/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "PRO USD 9/month; Team USD 20/month; Enterprise USD 500/month.",
+              "PRO includes USD 2/month inference credits, 10× private storage, 2× public storage and 8× ZeroGPU quota.",
+              "Current page confirms public storage USD 12/TB/month; it does not expose a private storage unit price in the captured content. Prior official captures conflict USD 18 vs USD 25/TB/month; keep private storage price unknown.",
+              "Spaces CPU Basic and ZeroGPU free; CPU Upgrade USD 0.03/hour; GPU rates are accelerator-specific.",
+              "Dedicated Inference starts at USD 0.033/hour."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current page confirms account plans and storage multipliers; private storage unit rate remains intentionally unresolved."
           }
         ],
         "review": {
@@ -683,7 +707,8 @@
               "priceFormula": "Model APIs per 1M tokens; dedicated GPU compute per minute; training GPU rates per minute; sandboxes CPU $0.0655/vCPU-hour and memory $0.0211/GiB-hour.",
               "priceOptions": [],
               "evidenceRefs": [
-                "baseten-pricing"
+                "baseten-pricing",
+                "baseten-pricing-current-2026-12-29"
               ]
             },
             {
@@ -696,7 +721,8 @@
               "priceFormula": null,
               "priceOptions": [],
               "evidenceRefs": [
-                "baseten-pricing"
+                "baseten-pricing",
+                "baseten-pricing-current-2026-12-29"
               ]
             }
           ],
@@ -710,7 +736,8 @@
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "baseten-pricing"
+                "baseten-pricing",
+                "baseten-pricing-current-2026-12-29"
               ]
             },
             {
@@ -722,7 +749,8 @@
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "baseten-pricing"
+                "baseten-pricing",
+                "baseten-pricing-current-2026-12-29"
               ]
             },
             {
@@ -734,7 +762,8 @@
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "baseten-pricing"
+                "baseten-pricing",
+                "baseten-pricing-current-2026-12-29"
               ]
             },
             {
@@ -746,7 +775,8 @@
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "baseten-pricing-current-2026-12-27"
+                "baseten-pricing-current-2026-12-27",
+                "baseten-pricing-current-2026-12-29"
               ]
             },
             {
@@ -758,7 +788,8 @@
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "baseten-pricing-current-2026-12-27"
+                "baseten-pricing-current-2026-12-27",
+                "baseten-pricing-current-2026-12-29"
               ]
             },
             {
@@ -770,7 +801,8 @@
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "baseten-pricing-current-2026-12-27"
+                "baseten-pricing-current-2026-12-27",
+                "baseten-pricing-current-2026-12-29"
               ]
             },
             {
@@ -782,7 +814,8 @@
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "baseten-pricing-current-2026-12-27"
+                "baseten-pricing-current-2026-12-27",
+                "baseten-pricing-current-2026-12-29"
               ]
             },
             {
@@ -794,7 +827,8 @@
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "baseten-pricing-current-2026-12-27"
+                "baseten-pricing-current-2026-12-27",
+                "baseten-pricing-current-2026-12-29"
               ]
             },
             {
@@ -806,7 +840,8 @@
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "baseten-pricing-current-2026-12-27"
+                "baseten-pricing-current-2026-12-27",
+                "baseten-pricing-current-2026-12-29"
               ]
             },
             {
@@ -818,14 +853,135 @@
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "baseten-pricing-current-2026-12-27"
+                "baseten-pricing-current-2026-12-27",
+                "baseten-pricing-current-2026-12-29"
+              ]
+            },
+            {
+              "metric": "token_glm_54_input",
+              "planName": "GLM-5.4",
+              "value": 1.4,
+              "unit": "USD/1M input tokens",
+              "period": "usage_based",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "baseten-pricing-current-2026-12-29"
+              ]
+            },
+            {
+              "metric": "token_glm_54_cached",
+              "planName": "GLM-5.4",
+              "value": 0.18,
+              "unit": "USD/1M cached input tokens",
+              "period": "usage_based",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "baseten-pricing-current-2026-12-29"
+              ]
+            },
+            {
+              "metric": "token_glm_54_output",
+              "planName": "GLM-5.4",
+              "value": 4.4,
+              "unit": "USD/1M output tokens",
+              "period": "usage_based",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "baseten-pricing-current-2026-12-29"
+              ]
+            },
+            {
+              "metric": "token_deepseek_v4_1_1214_input",
+              "planName": "DeepSeek V4.1 Flash 1214",
+              "value": 0.25,
+              "unit": "USD/1M input tokens",
+              "period": "usage_based",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "baseten-pricing-current-2026-12-29"
+              ]
+            },
+            {
+              "metric": "token_deepseek_v4_1_1214_cached",
+              "planName": "DeepSeek V4.1 Flash 1214",
+              "value": 0.005,
+              "unit": "USD/1M cached input tokens",
+              "period": "usage_based",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "baseten-pricing-current-2026-12-29"
+              ]
+            },
+            {
+              "metric": "token_deepseek_v4_1_1214_output",
+              "planName": "DeepSeek V4.1 Flash 1214",
+              "value": 1,
+              "unit": "USD/1M output tokens",
+              "period": "usage_based",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "baseten-pricing-current-2026-12-29"
+              ]
+            },
+            {
+              "metric": "token_kimi_k3_1_pro_input",
+              "planName": "Kimi K3.1 Pro",
+              "value": 2,
+              "unit": "USD/1M input tokens",
+              "period": "usage_based",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "baseten-pricing-current-2026-12-29"
+              ]
+            },
+            {
+              "metric": "token_kimi_k3_1_pro_output",
+              "planName": "Kimi K3.1 Pro",
+              "value": 10,
+              "unit": "USD/1M output tokens",
+              "period": "usage_based",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "baseten-pricing-current-2026-12-29"
+              ]
+            },
+            {
+              "metric": "sandbox_volume_storage",
+              "planName": "Sandboxes",
+              "value": 0.16,
+              "unit": "USD/GiB-month",
+              "period": "usage_based",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "baseten-pricing-current-2026-12-29"
+              ]
+            },
+            {
+              "metric": "sandbox_image_storage",
+              "planName": "Sandboxes",
+              "value": 0.045,
+              "unit": "USD/GiB-month",
+              "period": "usage_based",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "baseten-pricing-current-2026-12-29"
               ]
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Baseten is usage-based, not a fixed subscription. Model APIs are priced per 1M tokens; current examples include DeepSeek V4.1 Flash 1214 input $0.25/cache $0.005/output $1.00, DeepSeek V4.1 Flash 1017 input $0.30/cache $0.007/output $1.20, Kimi K3.1 Pro $2/$0.20/$10, GPT OSS 120B $0.10/$0/$0.50. Dedicated GPU hourly rates: L4 $1.70; A10G $1.2072; H100 MIG $3.75; H100 $6.50; RTX PRO 6000 $5.00; B200 $9.98; B300 $15; GB300 $19. Training compute is separately metered. Sandbox CPU $0.0655/vCPU-hour; memory $0.0211/GiB-hour; snapshot storage $0.20/GiB-month. Production scale, reserved capacity, custom regions and SLAs require a custom agreement.",
+          "pricingNotes": "Baseten is usage-based, not a fixed subscription. Current Model API examples per 1M tokens: GLM-5.4 input/cache/output USD 1.40/0.18/4.40; DeepSeek V4.1 Flash 1214 USD 0.25/0.005/1.00; 1017 USD 0.30/0.007/1.20; Kimi K3.1 Pro USD 2/0.20/10; GPT OSS 120B USD 0.10/0/0.50. Dedicated GPU rates per hour: L4 $1.70; A10G $1.2072; H100 MIG $3.75; H100 $6.50; RTX PRO 6000 $5; B200 $9.98; B300 $15; GB300 $19. Training is separately metered. Sandbox CPU $0.0655/vCPU-hour; memory $0.0211/GiB-hour; snapshots $0.20/GiB-month; volumes $0.16/GiB-month; images $0.045/GiB-month. Production capacity and reserved compute custom.",
           "pricingPageUrl": "https://www.baseten.co/pricing/",
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-29"
         },
         "evidence": [
           {
@@ -855,6 +1011,22 @@
             ],
             "reviewer": null,
             "notes": "Official Baseten pricing page checked 2026-12-27; GPU and token rates updated to current public table."
+          },
+          {
+            "id": "baseten-pricing-current-2026-12-29",
+            "url": "https://www.baseten.co/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "Pay-as-you-go Model APIs, Dedicated Inference, Training and Sandboxes use usage-based pricing; no fixed platform subscription.",
+              "Model API per 1M tokens: GLM-5.4 input/cache/output USD 1.40/0.18/4.40; DeepSeek V4.1 Flash 1214 USD 0.25/0.005/1.00; 1017 USD 0.30/0.007/1.20; Kimi K3.1 Pro USD 2/0.20/10; GPT OSS 120B USD 0.10/0/0.50.",
+              "Dedicated GPU rates per hour: L4 USD 1.70; A10G 1.2072; H100 MIG 3.75; H100 6.50; RTX PRO 6000 5.00; B200 9.98; B300 15; GB300 19.",
+              "Sandbox CPU USD 0.0655/vCPU-hour; memory USD 0.0211/GiB-hour; snapshots USD 0.20/GiB-month; volumes USD 0.16/GiB-month; images USD 0.045/GiB-month.",
+              "Production scale, reserved capacity, custom regions and SLAs require a custom agreement."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current official Baseten pricing page captured 2026-12-29; model/token table and sandbox storage rates refreshed."
           }
         ],
         "review": {
