@@ -66,7 +66,11 @@ function profileContainsSignalClaim(signal, pricing) {
   if (signal.type === "trial" || signal.type === "free_trial") return pricing.freeTrial === "yes" || Boolean(pricing.trialDetails);
   if (signal.type === "free_plan") return pricing.freePlan === "yes" || pricing.freePlan === "limited";
   if (signal.type === "billing_interval") {
-    const intervals = [pricing.billingInterval, ...plans.map(plan => plan.billingInterval)].map(value => String(value || "").toLowerCase());
+    const intervals = [
+      pricing.billingInterval,
+      ...plans.map(plan => plan.billingInterval),
+      ...plans.flatMap(plan => (Array.isArray(plan.priceOptions) ? plan.priceOptions : []).map(option => option.billingInterval))
+    ].map(value => String(value || "").toLowerCase());
     const text = match.toLowerCase();
     return intervals.some(interval => interval && text.includes(interval)) ||
       (text.includes("monthly") && intervals.includes("monthly")) ||
@@ -95,6 +99,17 @@ function evidenceSupportsSignal(signal, supportedText) {
   }
   if (signal.type === "trial" || signal.type === "free_trial") {
     return /free trial/.test(supportedText);
+  }
+  if (signal.type === "free_plan") {
+    return /free plan|free forever|\\bfree\\s+usd\\s*0/.test(supportedText);
+  }
+  if (signal.type === "custom_quote") {
+    return /custom quote|custom pricing|contact for pricing|contact sales|request a quote/.test(supportedText);
+  }
+  if (signal.type === "billing_interval") {
+    const match = normalizeClaimText(signal.match);
+    if (/monthly|per month|\\/month/.test(match)) return /monthly|per month|\\/month/.test(supportedText);
+    if (/annual|yearly|billed annually|billed yearly/.test(match)) return /annual|yearly|billed annually|billed yearly/.test(supportedText);
   }
   return false;
 }
