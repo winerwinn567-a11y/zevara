@@ -116,3 +116,36 @@ test("does not match stale official pricing evidence to a current candidate sign
   assert.deepEqual(result.items[0].signals[0].matchedEvidenceIds, []);
   assert.equal(result.items[0].pricingStatus, "candidate_signals_needs_review");
 });
+
+
+test("matches supported free-plan, custom-quote and monthly price-option signals without verifying them", () => {
+  const result = buildPricingEvidenceReviewQueue({
+    catalog: [{ id: 13, name: "Vendor Plans", officialWebsiteUrl: "https://plans.example/" }],
+    audit: { generatedAt: "2026-12-29T00:00:00.000Z", items: [{ catalogId: 13, pages: [{
+      kind: "pricing", status: "http_ok_html", url: "https://plans.example/pricing",
+      pricingSignals: [
+        { type: "free_plan", match: "Free plan", context: "Free plan $0" },
+        { type: "custom_quote", match: "Contact sales", context: "Enterprise custom quote" },
+        { type: "billing_interval", match: "Monthly", context: "Monthly billing available" }
+      ]
+    }] }] },
+    batches: [{ file: "plans.json", data: { records: [{ catalogId: 13, profile: {
+      reviewState: "in_progress",
+      pricing: {
+        freePlan: "yes",
+        billingInterval: "annually",
+        plans: [
+          { name: "Free", price: 0, billingInterval: "monthly" },
+          { name: "Starter", price: 5, billingInterval: "annually", priceOptions: [{ price: 6, billingInterval: "monthly" }] },
+          { name: "Enterprise", price: null, billingInterval: "custom", status: "custom_quote" }
+        ]
+      },
+      evidence: [{ id: "plans-evidence", url: "https://plans.example/pricing", sourceType: "official_pricing_page", checkedAt: "2026-12-29", supports: ["Free plan USD 0. Starter USD 5/month billed annually; monthly billing USD 6/month. Enterprise custom quote."] }]
+    } }] } }]
+  });
+
+  const signals = result.items[0].signals;
+  assert.equal(result.items[0].pricingStatus, "profile_evidence_matched_pending_independent_review");
+  assert.equal(signals.every(signal => signal.reviewState === "profile_evidence_matched_pending_independent_review"), true);
+  assert.equal(signals.every(signal => signal.verified === false), true);
+});
