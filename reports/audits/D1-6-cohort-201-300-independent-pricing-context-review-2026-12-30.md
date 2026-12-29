@@ -46,3 +46,11 @@
 - Reconcile CloudTalk’s newly found pricing page and Shippo’s $17/$19 discrepancy. Inspect no-signal pages (Demandbase, MailerLite, Twilio Segment, ShipStation) for rendered terms or confirm no public prices.
 - Continue non-overlapping review after checking prior `profileBatch` and evidence references. Keep uncertain values unknown or `requires_confirmation`; no claim is verified by reachability or extraction alone.
 - No catalog profile JSON changed; no claims were promoted to verified by this report.
+
+
+## Follow-up reconciliation against existing profile records — 2026-12-30
+This correction prevents duplicate work and supersedes the report's “remaining work” note where it named CloudTalk and Shippo as unresolved:
+
+- **CloudTalk (ID 201) was already updated in the existing profile batch** `reports/enrichment-batches/pricing-2026-12-official-source-032.json`. The record includes a fresh 2026-12-30 official pricing evidence entry and separates EUR per-seat Starter/Essential/Expert monthly vs annual billing, minimum licenses, calling/number add-ons, AI products, and the 14-day Expert trial. It remains `in_progress`; this is not independent claim verification. Do not re-scrape or re-enter it.
+- **Shippo (ID 294) was already reconciled in** `reports/enrichment-batches/D1-6-pricing-profiles-101-120.json`. The profile separates the USD 19 month-to-month 31–200 label tier from the USD 205 annual total (about USD 17.08/month equivalent), and records higher monthly label-volume tiers, Starter free allowance, user limits and overage. Its evidence record is dated 2026-12-26 and the profile remains `in_progress`. The apparent $17/$19 conflict is already explained by billing cadence; do not rework it as an unresolved price discrepancy.
+- The full-catalog queue snapshot cited above was generated 2026-12-29 and predates later profile updates; it is a stale triage snapshot for these fields. The source-audit workflow must regenerate it before any next-batch selection. No new profile JSON change was made in this follow-up.
