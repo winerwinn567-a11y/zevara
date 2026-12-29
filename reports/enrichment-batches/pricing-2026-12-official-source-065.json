@@ -1,0 +1,1177 @@
+{
+  "batchId": "pricing-2026-12-official-source-065",
+  "createdAt": "2026-12-14",
+  "description": "Official-source pricing enrichment for catalog IDs 370–374: Cohere, Groq, Together AI, Fireworks AI and Replicate. Separates free trial API access from production inference, per-token model rates, reserved throughput, dedicated GPU hourly rates, and private model idle-time billing.",
+  "records": [
+    {
+      "catalogId": 370,
+      "name": "Cohere",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Cohere",
+          "productName": "Cohere Platform",
+          "productUrl": "https://cohere.com/pricing",
+          "officialHomepageUrl": "https://cohere.com",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Enterprise AI model platform with trial and production APIs, token-metered inference, retrieval/reranking and dedicated Model Vault deployments.",
+          "primaryJobToBeDone": "Build enterprise AI applications using language models, embeddings, reranking, search and private model deployments.",
+          "useCases": [
+            "LLM inference",
+            "Embeddings",
+            "Reranking",
+            "Document parsing",
+            "Enterprise search",
+            "Private model hosting"
+          ],
+          "customerSegments": [
+            "individual",
+            "freelancer",
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "AI infrastructure",
+            "Enterprise software",
+            "Cloud computing"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas",
+            "on_premise"
+          ],
+          "apiAvailability": "public_api"
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "no",
+          "freeTrial": "yes",
+          "freeTrialEvidenceRefs": [
+            "cohere-pricing"
+          ],
+          "currency": "USD",
+          "region": "USD prices. Trial API keys are free but rate-limited and non-production; Production API is pay-as-you-go; Model Vault is priced per dedicated instance.",
+          "startingPrice": 0,
+          "billingInterval": "usage_based",
+          "billingUnit": "Trial API free for evaluation; Production API billed by model tokens; Model Vault instances from $3/hour or $2,000/month.",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Trial API Key",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "one_time",
+              "billingUnit": "Free API access for evaluation; rate-limited and not permitted for production or commercial use.",
+              "priceFormula": null,
+              "priceOptions": [],
+              "evidenceRefs": [
+                "cohere-pricing"
+              ]
+            },
+            {
+              "name": "Production API Pay as you go",
+              "status": "available",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "Billed monthly by model-specific input/output tokens; production keys require approval and are charged in arrears.",
+              "priceFormula": "Model-specific token pricing; legacy Command examples $1.00/1M input and $2.00/1M output; current production model rates vary by model.",
+              "priceOptions": [],
+              "evidenceRefs": [
+                "cohere-pricing"
+              ]
+            },
+            {
+              "name": "Model Vault Embed 5 Fast Small",
+              "status": "available",
+              "price": 2000,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Dedicated managed instance; $3/hour or $2,000/month for a small performance tier.",
+              "priceFormula": null,
+              "priceOptions": [],
+              "evidenceRefs": [
+                "cohere-pricing"
+              ]
+            },
+            {
+              "name": "Model Vault Embed 5 Fast Medium",
+              "status": "available",
+              "price": 3250,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Dedicated managed instance; $5/hour or $3,250/month for a medium performance tier.",
+              "priceFormula": null,
+              "priceOptions": [],
+              "evidenceRefs": [
+                "cohere-pricing"
+              ]
+            },
+            {
+              "name": "Model Vault Rerank 4 Pro Large",
+              "status": "available",
+              "price": 6500,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Dedicated managed instance; $10/hour or $6,500/month for a large performance tier.",
+              "priceFormula": null,
+              "priceOptions": [],
+              "evidenceRefs": [
+                "cohere-pricing"
+              ]
+            },
+            {
+              "name": "Model Vault Parse 5 XL",
+              "status": "available",
+              "price": 4300,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Dedicated managed instance; $7/hour or $4,300/month for XL performance tier.",
+              "priceFormula": null,
+              "priceOptions": [],
+              "evidenceRefs": [
+                "cohere-pricing"
+              ]
+            },
+            {
+              "name": "Private Deployment / Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom model customization, private deployment, reserved capacity, security and support terms.",
+              "priceFormula": null,
+              "priceOptions": [],
+              "evidenceRefs": [
+                "cohere-pricing"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "model_vault_small_hourly",
+              "planName": "Model Vault Embed 5 Fast Small",
+              "value": 3,
+              "unit": "USD/hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "cohere-pricing"
+              ]
+            },
+            {
+              "metric": "model_vault_medium_hourly",
+              "planName": "Model Vault Embed 5 Fast Medium",
+              "value": 5,
+              "unit": "USD/hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "cohere-pricing"
+              ]
+            },
+            {
+              "metric": "model_vault_large_hourly",
+              "planName": "Model Vault Rerank 4 Pro Large",
+              "value": 10,
+              "unit": "USD/hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "cohere-pricing"
+              ]
+            },
+            {
+              "metric": "model_vault_xl_hourly",
+              "planName": "Model Vault Parse 5 XL",
+              "value": 7,
+              "unit": "USD/hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "cohere-pricing"
+              ]
+            }
+          ],
+          "regionalPricing": [],
+          "pricingNotes": "Cohere Trial API keys are free but rate-limited and not allowed for production/commercial use. Production API keys are billed pay-as-you-go by model token; most current rates are model-specific, and the public pricing page lists legacy Command examples only. Model Vault is dedicated managed hosting priced by model/performance tier: Embed 5 Fast Small $3/hour or $2,000/month; Medium $5/hour or $3,250/month; Rerank 4 Pro Large $10/hour or $6,500/month; Parse 5 XL $7/hour or $4,300/month. Private deployments and model customization are custom-priced.",
+          "pricingPageUrl": "https://cohere.com/pricing",
+          "checkedAt": "2026-12-14"
+        },
+        "evidence": [
+          {
+            "id": "cohere-pricing",
+            "url": "https://cohere.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Trial API keys are free but rate-limited and non-production; Production API is pay-as-you-go; Model Vault instance examples range from $3/hour/$2,000 monthly to $10/hour/$6,500 monthly, depending on model and performance tier; private deployment is custom."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official pricing page or official developer documentation checked 2026-12-14."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Trial keys are not production access. Do not apply legacy Command token rates to current models. Model Vault price depends on model and performance tier."
+        }
+      }
+    },
+    {
+      "catalogId": 371,
+      "name": "Groq",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Groq",
+          "productName": "GroqCloud",
+          "productUrl": "https://console.groq.com/docs/models",
+          "officialHomepageUrl": "https://console.groq.com",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Low-latency AI inference API with a free rate-limited tier, per-model token pricing, batch/flex modes and enterprise capacity.",
+          "primaryJobToBeDone": "Run low-latency LLM and speech inference through a hosted API using model-specific pricing and rate limits.",
+          "useCases": [
+            "LLM inference",
+            "Speech transcription",
+            "Text-to-speech",
+            "Batch inference",
+            "Flex processing",
+            "Enterprise inference"
+          ],
+          "customerSegments": [
+            "individual",
+            "freelancer",
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "AI infrastructure",
+            "Cloud computing",
+            "Developer tools"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas",
+            "on_premise"
+          ],
+          "apiAvailability": "public_api"
+        },
+        "pricing": {
+          "pricingModel": "usage_based",
+          "freePlan": "yes",
+          "freePlanEvidenceRefs": [
+            "groq-models",
+            "groq-limits"
+          ],
+          "freeTrial": "no",
+          "currency": "USD",
+          "region": "USD per 1M tokens; Groq's marketing pricing URL redirects to the homepage, so the official model catalog and rate-limit docs are the pricing source of truth.",
+          "startingPrice": 0,
+          "billingInterval": "usage_based",
+          "billingUnit": "Free rate-limited tier; Developer is pay-as-you-go by model/token; Enterprise negotiated.",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "No monthly subscription; model-specific request and token quotas apply. GPT OSS 120B sample limits: 30 RPM, 1,000 RPD, 8K TPM, 200K TPD.",
+              "priceFormula": null,
+              "priceOptions": [],
+              "evidenceRefs": [
+                "groq-models",
+                "groq-limits"
+              ]
+            },
+            {
+              "name": "Developer Pay as you go",
+              "status": "available",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "Usage billed by model tokens, audio and tool calls; higher developer rate limits and spending controls.",
+              "priceFormula": "Example rates per 1M tokens: GPT OSS 120B $0.33 input/$0.71 output; GPT OSS 20B $0.17/$0.36; Qwen 3.8 27B preview $0.80/$4.00.",
+              "priceOptions": [],
+              "evidenceRefs": [
+                "groq-models",
+                "groq-limits"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom volume, performance tier, private/on-prem deployment and dedicated support.",
+              "priceFormula": null,
+              "priceOptions": [],
+              "evidenceRefs": [
+                "groq-models"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "requests_per_minute",
+              "planName": "Free",
+              "value": 30,
+              "unit": "requests/minute",
+              "period": "minute",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "groq-limits"
+              ]
+            },
+            {
+              "metric": "requests_per_day",
+              "planName": "Free",
+              "value": 1000,
+              "unit": "requests/day",
+              "period": "daily",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "groq-limits"
+              ]
+            },
+            {
+              "metric": "tokens_per_minute",
+              "planName": "Free",
+              "value": 8000,
+              "unit": "tokens/minute",
+              "period": "minute",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "groq-limits"
+              ]
+            },
+            {
+              "metric": "tokens_per_day",
+              "planName": "Free",
+              "value": 200000,
+              "unit": "tokens/day",
+              "period": "daily",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "groq-limits"
+              ]
+            },
+            {
+              "metric": "requests_per_minute",
+              "planName": "Developer",
+              "value": 1000,
+              "unit": "requests/minute",
+              "period": "minute",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "groq-limits"
+              ]
+            },
+            {
+              "metric": "tokens_per_minute",
+              "planName": "Developer",
+              "value": 250000,
+              "unit": "tokens/minute",
+              "period": "minute",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "groq-limits"
+              ]
+            }
+          ],
+          "regionalPricing": [],
+          "pricingNotes": "GroqCloud has a free rate-limited tier and Developer pay-as-you-go; no fixed monthly subscription. Public pricing is now in the official supported-model and rate-limit documentation because groq.com/pricing redirects to the homepage. Example current rates per 1M tokens: GPT OSS 120B $0.33 input/$0.71 output; GPT OSS 20B $0.17/$0.36; Qwen 3.8 27B preview $0.80/$4.00. Free sample limits for GPT OSS 120B: 30 requests/min, 1,000/day, 8,000 tokens/min, 200,000/day. Developer sample limits: 1,000 requests/min and 250,000 tokens/min; exact limits vary by model and organization. Batch/Flex discounts and audio/tool endpoints have separate rates.",
+          "pricingPageUrl": "https://console.groq.com/docs/models",
+          "checkedAt": "2026-12-14"
+        },
+        "evidence": [
+          {
+            "id": "groq-models",
+            "url": "https://console.groq.com/docs/models",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Official supported-model catalog publishes per-1M-token rates: GPT OSS 120B $0.33 input/$0.71 output; GPT OSS 20B $0.17/$0.36; Qwen3.8-27B preview $0.80/$4.00. Some enterprise models are contact-sales."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official pricing page or official developer documentation checked 2026-12-14."
+          },
+          {
+            "id": "groq-limits",
+            "url": "https://console.groq.com/docs/rate-limits",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Free sample limits include 30 RPM, 1,000 RPD, 8K TPM and 200K TPD for GPT OSS 120B; Developer limits include 1,000 RPM and 250K TPM. Limits vary by model and organization."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official pricing page or official developer documentation checked 2026-12-14."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Rates and limits are model-specific and may change. Groq's dedicated pricing page no longer serves a pricing table; official console docs are authoritative."
+        }
+      }
+    },
+    {
+      "catalogId": 372,
+      "name": "Together AI",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Together AI",
+          "productName": "Together AI Platform",
+          "productUrl": "https://www.together.ai/pricing",
+          "officialHomepageUrl": "https://www.together.ai",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "AI inference and GPU cloud platform with serverless token billing, provisioned throughput units, dedicated GPU instances and GPU clusters.",
+          "primaryJobToBeDone": "Run open and proprietary models, reserve inference throughput and provision dedicated GPU compute.",
+          "useCases": [
+            "Serverless model inference",
+            "Dedicated inference endpoints",
+            "GPU clusters",
+            "Provisioned throughput",
+            "Batch inference",
+            "Model training"
+          ],
+          "customerSegments": [
+            "individual",
+            "freelancer",
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "AI infrastructure",
+            "Cloud computing",
+            "Developer tools"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas",
+            "on_premise"
+          ],
+          "apiAvailability": "public_api"
+        },
+        "pricing": {
+          "pricingModel": "usage_based",
+          "freePlan": "no",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "USD token rates and per-GPU-hour prices; live capacity and promotional availability may vary by model, region and reservation window.",
+          "startingPrice": 0.05,
+          "billingInterval": "usage_based",
+          "billingUnit": "Serverless token rates vary by model; dedicated GPU instances from $5.49/GPU-hour; GPU clusters from $2/GPU-hour preemptible.",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Serverless Inference",
+              "status": "available",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "Pay per 1M input/output tokens by model; cached input and batch API have separate discounted rates.",
+              "priceFormula": "Model-specific prices per 1M tokens; e.g. GLM-5.3 $1.26 input/$3.96 output; DeepSeek V4.1 Flash $0.30/$1.20; Kimi K3.1 Pro $2/$10.",
+              "priceOptions": [],
+              "evidenceRefs": [
+                "together-pricing"
+              ]
+            },
+            {
+              "name": "Provisioned Throughput",
+              "status": "available",
+              "price": 0.05,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "Reserve throughput units (PTUs); price is per PTU/minute and delivered tokens/minute depend on selected model and token type.",
+              "priceFormula": null,
+              "priceOptions": [],
+              "evidenceRefs": [
+                "together-pricing"
+              ]
+            },
+            {
+              "name": "Dedicated Inference GPU",
+              "status": "available",
+              "price": 5.49,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "Dedicated single-tenant GPU instances from $5.49/GPU-hour (H100); H200 $5.99, B200 $9.29, B300 $11.49.",
+              "priceFormula": "GPU-specific rates: H100 $5.49/hour; H200 $5.99; B200 $9.29; B300 $11.49.",
+              "priceOptions": [],
+              "evidenceRefs": [
+                "together-pricing"
+              ]
+            },
+            {
+              "name": "GPU Clusters",
+              "status": "available",
+              "price": 2,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "Preemptible GPU clusters from $2/GPU-hour (H100); on-demand and reserved rates vary by GPU and reservation duration.",
+              "priceFormula": "Example H100 rates: preemptible $2/hour, on-demand $3.99, reserved 3–30 days $3.69, 31–90 days $3.45.",
+              "priceOptions": [],
+              "evidenceRefs": [
+                "together-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise / Custom Capacity",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom dedicated capacity, reserved GPU supply, enterprise support and contract terms.",
+              "priceFormula": null,
+              "priceOptions": [],
+              "evidenceRefs": [
+                "together-pricing"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "ptu_rate",
+              "planName": "Provisioned Throughput",
+              "value": 0.05,
+              "unit": "USD/PTU/minute",
+              "period": "minute",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "together-pricing"
+              ]
+            },
+            {
+              "metric": "h100_dedicated",
+              "planName": "Dedicated Inference GPU",
+              "value": 5.49,
+              "unit": "USD/GPU-hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "together-pricing"
+              ]
+            },
+            {
+              "metric": "h200_dedicated",
+              "planName": "Dedicated Inference GPU",
+              "value": 5.99,
+              "unit": "USD/GPU-hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "together-pricing"
+              ]
+            },
+            {
+              "metric": "b200_dedicated",
+              "planName": "Dedicated Inference GPU",
+              "value": 9.29,
+              "unit": "USD/GPU-hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "together-pricing"
+              ]
+            },
+            {
+              "metric": "b300_dedicated",
+              "planName": "Dedicated Inference GPU",
+              "value": 11.49,
+              "unit": "USD/GPU-hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "together-pricing"
+              ]
+            },
+            {
+              "metric": "h100_preemptible",
+              "planName": "GPU Clusters",
+              "value": 2,
+              "unit": "USD/GPU-hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "together-pricing"
+              ]
+            }
+          ],
+          "regionalPricing": [],
+          "pricingNotes": "Together AI is primarily usage-based. Serverless inference is priced per model/token; examples per 1M tokens include GLM-5.3 $1.26 input/$3.96 output, DeepSeek V4.1 Flash $0.30/$1.20, Kimi K3.1 Pro $2/$10. Provisioned Throughput is $0.05 per PTU/minute (selected model example). Dedicated inference GPU rates: H100 $5.49/hr, H200 $5.99, B200 $9.29, B300 $11.49. GPU clusters: H100 preemptible $2/hr, on-demand $3.99/hr, reserved 3–30 days $3.69/hr, 31–90 days $3.45/hr; availability is live and can be sold out. A promotion on 31–90 day H100 reservations applies only for a limited date window and is not used as list pricing.",
+          "pricingPageUrl": "https://www.together.ai/pricing",
+          "checkedAt": "2026-12-14"
+        },
+        "evidence": [
+          {
+            "id": "together-pricing",
+            "url": "https://www.together.ai/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Serverless token rates vary by model; PTU price is $0.05/PTU/minute in the displayed estimator; dedicated inference GPU rates H100 $5.49/hr, H200 $5.99, B200 $9.29, B300 $11.49; H100 GPU cluster rates $2 preemptible, $3.99 on-demand and $3.45–$3.69 reserved."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official pricing page or official developer documentation checked 2026-12-14."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "This profile is usage-metered, not a fixed subscription. GPU capacity availability and limited-time reservation promotions change frequently; do not treat promotional pricing as standard."
+        }
+      }
+    },
+    {
+      "catalogId": 373,
+      "name": "Fireworks AI",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Fireworks AI",
+          "productName": "Fireworks AI Platform",
+          "productUrl": "https://fireworks.ai/pricing",
+          "officialHomepageUrl": "https://fireworks.ai",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "AI inference, training and deployment platform with per-token serverless pricing, reserved throughput and private-cloud deployment options.",
+          "primaryJobToBeDone": "Serve open models, optimize inference costs and reserve throughput for production workloads.",
+          "useCases": [
+            "Serverless LLM inference",
+            "Reserved throughput",
+            "Batch and Flex inference",
+            "Model training",
+            "Private cloud deployment"
+          ],
+          "customerSegments": [
+            "individual",
+            "freelancer",
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "AI infrastructure",
+            "Cloud computing",
+            "Developer tools"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas",
+            "on_premise"
+          ],
+          "apiAvailability": "public_api"
+        },
+        "pricing": {
+          "pricingModel": "usage_based",
+          "freePlan": "no",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "USD per 1M tokens; pricing varies by model and serving mode. Cached inputs, Flex, Spot and Priority have different rates.",
+          "startingPrice": 0.05,
+          "billingInterval": "usage_based",
+          "billingUnit": "Serverless from $0.05 per 1M input tokens; reserved throughput billed by minute at model rates; private cloud custom.",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Serverless Inference",
+              "status": "available",
+              "price": 0.05,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "From $0.05 per 1M input tokens for the least expensive highlighted model; model-specific input, cached-input and output rates apply.",
+              "priceFormula": "Per-model rates per 1M tokens; examples range from $0.05 input/$0.20 output to multi-dollar premium models; cached input and Spot/Flex/priority rates differ.",
+              "priceOptions": [],
+              "evidenceRefs": [
+                "fireworks-pricing"
+              ]
+            },
+            {
+              "name": "Reserved Throughput",
+              "status": "available",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "Reserve dollars per minute; guaranteed throughput and 99.9% uptime SLA; billed at serverless model rates while reserved.",
+              "priceFormula": null,
+              "priceOptions": [],
+              "evidenceRefs": [
+                "fireworks-pricing"
+              ]
+            },
+            {
+              "name": "Private Cloud / On-prem",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Run Fireworks inside customer cloud or private environment with custom deployment and capacity.",
+              "priceFormula": null,
+              "priceOptions": [],
+              "evidenceRefs": [
+                "fireworks-pricing"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "minimum_input_rate",
+              "planName": "Serverless Inference",
+              "value": 0.05,
+              "unit": "USD/1M input tokens",
+              "period": "usage_based",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "fireworks-pricing"
+              ]
+            },
+            {
+              "metric": "minimum_output_rate",
+              "planName": "Serverless Inference",
+              "value": 0.2,
+              "unit": "USD/1M output tokens",
+              "period": "usage_based",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "fireworks-pricing"
+              ]
+            },
+            {
+              "metric": "cached_input_discount",
+              "planName": "Serverless Inference",
+              "value": 50,
+              "unit": "percent discount",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "fireworks-pricing"
+              ]
+            },
+            {
+              "metric": "spot_discount",
+              "planName": "Serverless Inference",
+              "value": 50,
+              "unit": "percent discount",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "fireworks-pricing"
+              ]
+            },
+            {
+              "metric": "uptime_sla",
+              "planName": "Reserved Throughput",
+              "value": 99.9,
+              "unit": "percent",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "fireworks-pricing"
+              ]
+            }
+          ],
+          "regionalPricing": [],
+          "pricingNotes": "Fireworks AI has no fixed subscription tier in the captured pricing page. Serverless is pay-per-token, starting at $0.05 per 1M input tokens for the lowest-priced highlighted model; model rates vary widely. Cached input is billed at half price or less; Spot can be 50% below standard; Flex and Priority have separate rates. Reserved Throughput reserves dollars per minute and provides a 99.9% uptime SLA at serverless model rates. Private cloud/on-prem deployment and enterprise support are custom. Serverless Training API has separate per-token training rates.",
+          "pricingPageUrl": "https://fireworks.ai/pricing",
+          "checkedAt": "2026-12-14"
+        },
+        "evidence": [
+          {
+            "id": "fireworks-pricing",
+            "url": "https://fireworks.ai/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Serverless starts at $0.05 per 1M input tokens; per-model input/cached/output rates vary; cached input is half price or less; Spot can be 50% off; Reserved Throughput billed by minute with 99.9% uptime SLA; private cloud/on-prem custom."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official pricing page or official developer documentation checked 2026-12-14."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Serverless price is model-specific, not a universal flat token rate. Reserved throughput is a reservation commitment; private cloud is custom."
+        }
+      }
+    },
+    {
+      "catalogId": 374,
+      "name": "Replicate",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Replicate",
+          "productName": "Replicate",
+          "productUrl": "https://replicate.com/pricing",
+          "officialHomepageUrl": "https://replicate.com",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Cloud platform for running public and private machine-learning models with hardware-time and model-output usage billing.",
+          "primaryJobToBeDone": "Run, fine-tune and deploy open-source and proprietary ML models through hosted APIs and dedicated hardware.",
+          "useCases": [
+            "Hosted model inference",
+            "Image and video generation",
+            "Speech and transcription",
+            "Private model deployment",
+            "Fine-tuning and training"
+          ],
+          "customerSegments": [
+            "individual",
+            "freelancer",
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "AI infrastructure",
+            "Cloud computing",
+            "Developer tools"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas",
+            "on_premise"
+          ],
+          "apiAvailability": "public_api"
+        },
+        "pricing": {
+          "pricingModel": "usage_based",
+          "freePlan": "no",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "USD rates; public models are billed by hardware time or model input/output, while private models bill dedicated uptime including idle time.",
+          "startingPrice": 0.0001,
+          "billingInterval": "usage_based",
+          "billingUnit": "CPU from $0.000100/second ($0.36/hour); GPU rates vary by hardware and model.",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Public Model Inference",
+              "status": "available",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "Pay only for processing time on most public models; some models are priced per output image, token or video second.",
+              "priceFormula": "Model-specific pricing; examples FLUX 1.1 Pro $0.04/output image, FLUX Dev $0.025/image, FLUX Schnell $3/1,000 images, Ideogram v3 Quality $0.09/image, Wan 2.1 480p video $0.09/output second.",
+              "priceOptions": [],
+              "evidenceRefs": [
+                "replicate-pricing"
+              ]
+            },
+            {
+              "name": "Private Model Deployment",
+              "status": "available",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "Dedicated hardware billed for setup, idle and active time while the model is online; fast-boot fine-tunes billed only while processing.",
+              "priceFormula": "Hardware time continues while private model instances are online, including idle and setup time.",
+              "priceOptions": [],
+              "evidenceRefs": [
+                "replicate-pricing"
+              ]
+            },
+            {
+              "name": "CPU",
+              "status": "available",
+              "price": 0.0001,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "$0.000100/second or $0.36/hour; 4x CPU, 8 GB RAM.",
+              "priceFormula": null,
+              "priceOptions": [],
+              "evidenceRefs": [
+                "replicate-pricing"
+              ]
+            },
+            {
+              "name": "NVIDIA T4 GPU",
+              "status": "available",
+              "price": 0.000225,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "$0.000225/second or $0.81/hour; 1 GPU, 4x CPU, 16 GB GPU RAM.",
+              "priceFormula": null,
+              "priceOptions": [],
+              "evidenceRefs": [
+                "replicate-pricing"
+              ]
+            },
+            {
+              "name": "NVIDIA L40S GPU",
+              "status": "available",
+              "price": 0.000975,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "$0.000975/second or $3.51/hour; 1 GPU, 10x CPU, 48 GB GPU RAM.",
+              "priceFormula": null,
+              "priceOptions": [],
+              "evidenceRefs": [
+                "replicate-pricing"
+              ]
+            },
+            {
+              "name": "NVIDIA A100 80GB GPU",
+              "status": "available",
+              "price": 0.0014,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "$0.001400/second or $5.04/hour; 1 GPU, 10x CPU, 80 GB GPU RAM.",
+              "priceFormula": null,
+              "priceOptions": [],
+              "evidenceRefs": [
+                "replicate-pricing"
+              ]
+            },
+            {
+              "name": "NVIDIA H100 GPU",
+              "status": "available",
+              "price": 0.001525,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "$0.001525/second or $5.49/hour; 1 GPU, 13x CPU, 80 GB GPU RAM.",
+              "priceFormula": null,
+              "priceOptions": [],
+              "evidenceRefs": [
+                "replicate-pricing"
+              ]
+            },
+            {
+              "name": "NVIDIA H200 GPU",
+              "status": "available",
+              "price": 0.001525,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "$0.001525/second or $5.49/hour; 1 GPU, 13x CPU, 80 GB GPU RAM.",
+              "priceFormula": null,
+              "priceOptions": [],
+              "evidenceRefs": [
+                "replicate-pricing"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "cpu_rate",
+              "planName": "CPU",
+              "value": 0.0001,
+              "unit": "USD/second",
+              "period": "usage_based",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "replicate-pricing"
+              ]
+            },
+            {
+              "metric": "t4_rate",
+              "planName": "NVIDIA T4 GPU",
+              "value": 0.000225,
+              "unit": "USD/second",
+              "period": "usage_based",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "replicate-pricing"
+              ]
+            },
+            {
+              "metric": "l40s_rate",
+              "planName": "NVIDIA L40S GPU",
+              "value": 0.000975,
+              "unit": "USD/second",
+              "period": "usage_based",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "replicate-pricing"
+              ]
+            },
+            {
+              "metric": "a100_rate",
+              "planName": "NVIDIA A100 80GB GPU",
+              "value": 0.0014,
+              "unit": "USD/second",
+              "period": "usage_based",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "replicate-pricing"
+              ]
+            },
+            {
+              "metric": "h100_rate",
+              "planName": "NVIDIA H100 GPU",
+              "value": 0.001525,
+              "unit": "USD/second",
+              "period": "usage_based",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "replicate-pricing"
+              ]
+            },
+            {
+              "metric": "h200_rate",
+              "planName": "NVIDIA H200 GPU",
+              "value": 0.001525,
+              "unit": "USD/second",
+              "period": "usage_based",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "replicate-pricing"
+              ]
+            },
+            {
+              "metric": "flux_1_1_pro_output",
+              "planName": "Public Model Inference",
+              "value": 0.04,
+              "unit": "USD/output image",
+              "period": "usage_based",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "replicate-pricing"
+              ]
+            },
+            {
+              "metric": "ideogram_v3_quality_output",
+              "planName": "Public Model Inference",
+              "value": 0.09,
+              "unit": "USD/output image",
+              "period": "usage_based",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "replicate-pricing"
+              ]
+            }
+          ],
+          "regionalPricing": [],
+          "pricingNotes": "Replicate has no monthly subscription: public models are billed by hardware time or model output; private models are billed for setup, idle and active time while online (except fast-boot fine-tunes). Hardware rates: CPU $0.000100/sec ($0.36/hr); T4 $0.000225/sec ($0.81/hr); L40S $0.000975/sec ($3.51/hr); A100 $0.001400/sec ($5.04/hr); H100/H200 $0.001525/sec ($5.49/hr). Example model rates: FLUX 1.1 Pro $0.04/image; FLUX Dev $0.025/image; FLUX Schnell $3/1,000 images; Ideogram v3 Quality $0.09/image; Wan 2.1 480p $0.09/output video second. Additional multi-GPU instances are priced separately; committed-spend contracts may apply.",
+          "pricingPageUrl": "https://replicate.com/pricing",
+          "checkedAt": "2026-12-14"
+        },
+        "evidence": [
+          {
+            "id": "replicate-pricing",
+            "url": "https://replicate.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Public models are billed by hardware time or input/output; CPU $0.000100/sec, T4 $0.000225/sec, L40S $0.000975/sec, A100 $0.001400/sec, H100/H200 $0.001525/sec. Examples include FLUX 1.1 Pro $0.04/image and Ideogram v3 Quality $0.09/image. Private model instances are billed for setup, idle and active time."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official pricing page or official developer documentation checked 2026-12-14."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "No fixed subscription. Hardware time and per-output pricing vary by model; private deployments incur idle-time costs while online."
+        }
+      }
+    }
+  ]
+}

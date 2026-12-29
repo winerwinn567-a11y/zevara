@@ -1,0 +1,1004 @@
+{
+  "batchId": "pricing-2026-12-official-source-050",
+  "createdAt": "2026-12-14",
+  "description": "Official-source pricing enrichment for catalog IDs 296–300: AfterShip, Recharge, Yotpo, Loox and DigitalOcean. Volume tiers, transaction fees, product-specific plans, conflicting official price displays and metered cloud billing are kept explicit; unsupported amounts remain null.",
+  "records": [
+    {
+      "catalogId": 296,
+      "name": "AfterShip",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "AfterShip",
+          "productName": "AfterShip",
+          "productUrl": "https://www.aftership.com/pricing",
+          "officialHomepageUrl": "https://www.aftership.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Post-purchase commerce platform with separate tracking, returns and shipping products priced by monthly shipment or return volume.",
+          "primaryJobToBeDone": "Manage shipment visibility, returns and shipping workflows after ecommerce checkout.",
+          "useCases": [
+            "Shipment tracking",
+            "Returns management",
+            "Shipping label workflows",
+            "Post-purchase customer experience"
+          ],
+          "customerSegments": [
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Ecommerce",
+            "Retail",
+            "Logistics"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "public_api"
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "unknown",
+          "freeTrial": "yes",
+          "freeTrialEvidenceRefs": [
+            "aftership-pricing"
+          ],
+          "currency": "USD",
+          "region": "Official pricing page states all prices are in USD; product prices depend on monthly shipment or return volume.",
+          "startingPrice": 11,
+          "billingInterval": "monthly",
+          "billingUnit": "Per product per month; tracking, returns and shipping are priced separately by monthly volume.",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Tracking Essentials",
+              "status": "available",
+              "price": 11,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "100 shipments/month included; price scales with volume (e.g. 1,000 shipments/month is $59).",
+              "evidenceRefs": [
+                "aftership-pricing"
+              ]
+            },
+            {
+              "name": "Tracking Premium",
+              "status": "available",
+              "price": 70,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "500 shipments/month included at the displayed Premium tier; price scales with volume.",
+              "evidenceRefs": [
+                "aftership-pricing"
+              ]
+            },
+            {
+              "name": "Tracking Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Volumes above 5,000 shipments/month and enterprise requirements are quoted by sales.",
+              "evidenceRefs": [
+                "aftership-pricing"
+              ]
+            },
+            {
+              "name": "Returns Essentials",
+              "status": "available",
+              "price": 59,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "100 returns/month included; price scales with return volume.",
+              "evidenceRefs": [
+                "aftership-pricing"
+              ]
+            },
+            {
+              "name": "Returns Premium",
+              "status": "available",
+              "price": 119,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "100 returns/month included at the displayed Premium tier; price scales with return volume.",
+              "evidenceRefs": [
+                "aftership-pricing"
+              ]
+            },
+            {
+              "name": "Returns Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Enterprise returns and warranty requirements are quoted by sales.",
+              "evidenceRefs": [
+                "aftership-pricing"
+              ]
+            },
+            {
+              "name": "Shipping Essentials",
+              "status": "available",
+              "price": 11,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "100 shipments/month included; 1,000 shipments/month is $47.",
+              "evidenceRefs": [
+                "aftership-pricing"
+              ]
+            },
+            {
+              "name": "Shipping Premium",
+              "status": "available",
+              "price": 89,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "2,000 shipments/month starting volume for Premium; price scales with volume.",
+              "evidenceRefs": [
+                "aftership-pricing"
+              ]
+            },
+            {
+              "name": "Shipping Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Enterprise shipping volumes and custom carrier/API requirements are quoted by sales.",
+              "evidenceRefs": [
+                "aftership-pricing"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "shipments",
+              "planName": "Tracking Essentials",
+              "value": 100,
+              "unit": "shipments/month at listed entry price",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "aftership-pricing"
+              ]
+            },
+            {
+              "metric": "shipments",
+              "planName": "Tracking Premium",
+              "value": 500,
+              "unit": "shipments/month at displayed Premium tier",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "aftership-pricing"
+              ]
+            },
+            {
+              "metric": "returns",
+              "planName": "Returns Essentials",
+              "value": 100,
+              "unit": "returns/month at listed entry price",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "aftership-pricing"
+              ]
+            },
+            {
+              "metric": "returns",
+              "planName": "Returns Premium",
+              "value": 100,
+              "unit": "returns/month at displayed Premium tier",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "aftership-pricing"
+              ]
+            },
+            {
+              "metric": "shipments",
+              "planName": "Shipping Essentials",
+              "value": 100,
+              "unit": "shipments/month at listed entry price",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "aftership-pricing"
+              ]
+            },
+            {
+              "metric": "shipments",
+              "planName": "Shipping Premium",
+              "value": 2000,
+              "unit": "shipments/month starting Premium tier",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "aftership-pricing"
+              ]
+            }
+          ],
+          "regionalPricing": [],
+          "pricingNotes": "AfterShip prices Tracking, Returns and Shipping as separate products, each with monthly volume selectors. All amounts are USD. Examples at 100 units/month: Tracking Essentials $11, Returns Essentials $59, Shipping Essentials $11; different volume tiers change the amount. Above 5,000/month or enterprise needs are custom. Annual billing advertises 18% savings. Free-trial duration and card requirement are not stated in the captured pricing page.",
+          "pricingPageUrl": "https://www.aftership.com/pricing",
+          "checkedAt": "2026-12-14"
+        },
+        "evidence": [
+          {
+            "id": "aftership-pricing",
+            "url": "https://www.aftership.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "AfterShip sells separate Tracking, Returns and Shipping products with volume-based monthly plans; USD prices include Tracking Essentials $11/month for 100 shipments, Returns Essentials $59/month for 100 returns, Shipping Essentials $11/month for 100 shipments; Enterprise is custom; annual billing advertises 18% savings; free trial offered."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official vendor pricing page. Entry prices are tied to the displayed monthly volume, not universal flat rates."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Separate product modules and their volume bases are preserved. Do not sum or compare Tracking, Returns and Shipping as a single plan."
+        }
+      }
+    },
+    {
+      "catalogId": 297,
+      "name": "Recharge",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Recharge",
+          "productName": "Recharge",
+          "productUrl": "https://getrecharge.com/pricing/",
+          "officialHomepageUrl": "https://getrecharge.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Subscription commerce platform for recurring billing, subscriber portals, retention and subscription operations.",
+          "primaryJobToBeDone": "Launch and manage recurring ecommerce subscriptions and improve subscriber retention.",
+          "useCases": [
+            "Subscription billing",
+            "Recurring ecommerce orders",
+            "Subscriber self-service portals",
+            "Subscription retention and payment recovery"
+          ],
+          "customerSegments": [
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Ecommerce",
+            "Retail",
+            "Subscription commerce"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "no",
+          "freeTrial": "yes",
+          "freeTrialEvidenceRefs": [
+            "recharge-pricing",
+            "recharge-billing-pricing"
+          ],
+          "currency": "USD",
+          "region": "Official Recharge pricing states all fees are billed in USD, subject to taxes and other prevailing charges.",
+          "startingPrice": 149,
+          "billingInterval": "monthly",
+          "billingUnit": "Monthly platform fee plus usage-based transaction fees; pricing is separate from ecommerce platform and payment processor fees.",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Starter",
+              "status": "available",
+              "price": 149,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Month-to-month; 1.50% plus $0.20 per transaction after the 60-day free trial.",
+              "priceFormula": "1.50% of transaction amount + USD 0.20 per transaction",
+              "evidenceRefs": [
+                "recharge-pricing",
+                "recharge-billing-pricing"
+              ]
+            },
+            {
+              "name": "Scale",
+              "status": "available",
+              "price": 499,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Monthly platform fee plus 1.25% and $0.20 per transaction; terms and transaction rates can scale with volume.",
+              "priceFormula": "1.25% of transaction amount + USD 0.20 per transaction",
+              "evidenceRefs": [
+                "recharge-pricing",
+                "recharge-billing-pricing"
+              ]
+            },
+            {
+              "name": "Custom",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Volume-based rates and contract-specific terms for high-volume subscription brands.",
+              "evidenceRefs": [
+                "recharge-pricing",
+                "recharge-billing-pricing"
+              ]
+            }
+          ],
+          "limits": [],
+          "regionalPricing": [],
+          "pricingNotes": "Starter is $149/month plus 1.50% + $0.20 per transaction; Scale is $499/month plus 1.25% + $0.20 per transaction; Custom has volume-based contract rates. Starter includes a 60-day free trial. Pricing is in USD and excludes separate ecommerce platform and payment processor charges. Loyalty is a separate add-on for some plans.",
+          "pricingPageUrl": "https://getrecharge.com/pricing/",
+          "checkedAt": "2026-12-14",
+          "trialDetails": {
+            "durationDays": 60,
+            "creditCardRequired": "unknown",
+            "trialType": "full_featured",
+            "notes": "Official Recharge FAQ states a 60-day Starter trial; card requirement is not specified in the captured pricing source.",
+            "evidenceRefs": [
+              "recharge-pricing",
+              "recharge-billing-pricing"
+            ]
+          }
+        },
+        "evidence": [
+          {
+            "id": "recharge-pricing",
+            "url": "https://getrecharge.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Starter $149/month, Scale $499/month, Custom volume-based; Starter 60-day free trial; transaction fee rates are 1.50% + $0.20 and 1.25% + $0.20 respectively; all fees billed in USD."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official pricing page; recurring platform fees and variable transaction fees are separate."
+          },
+          {
+            "id": "recharge-billing-pricing",
+            "url": "https://support.getrecharge.com/hc/en-us/articles/360008682914-Recharge-billing-and-pricing",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "For new stores, Starter is $149/month plus 1.50% + $0.20 per transaction; Scale is $499/month plus 1.25% + $0.20 per transaction; Starter has a 60-day free trial; older Plus and 25-50 plans are legacy/not available to new merchants."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Recharge billing documentation confirms transaction fees and new-store eligibility."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Legacy Plus and 25-50 pricing are intentionally excluded from current new-merchant plan list."
+        }
+      }
+    },
+    {
+      "catalogId": 298,
+      "name": "Yotpo",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Yotpo",
+          "productName": "Yotpo Reviews & UGC",
+          "productUrl": "https://www.yotpo.com/pricing/reviews/",
+          "officialHomepageUrl": "https://www.yotpo.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Ecommerce reviews and user-generated-content product within Yotpo's broader reviews, loyalty and referrals platform.",
+          "primaryJobToBeDone": "Collect, display and syndicate customer reviews and user-generated content to support ecommerce conversion.",
+          "useCases": [
+            "Product reviews",
+            "User-generated content",
+            "Review syndication",
+            "Ecommerce customer feedback"
+          ],
+          "customerSegments": [
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Ecommerce",
+            "Retail",
+            "Digital commerce"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "unknown",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "USD amounts displayed on Yotpo's official Reviews & UGC pricing page; final pricing varies by monthly order volume and product scope.",
+          "startingPrice": null,
+          "billingInterval": "monthly",
+          "billingUnit": "Per month; plan pricing is tied to monthly order volume. Official page displays conflicting price points and requires vendor confirmation.",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Starter",
+              "status": "available",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Official pricing card displays $89/month for up to 500 orders; FAQ on the same pricing page separately says Starter starts at $15/month and scales with order volume. Do not normalize until confirmed.",
+              "evidenceRefs": [
+                "yotpo-reviews-pricing",
+                "yotpo-pricing-overview"
+              ],
+              "priceNotes": "Conflicting official price displays; amount intentionally left null."
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Official pricing card displays $169/month for up to 500 orders; FAQ on the same pricing page separately says Pro starts at $119/month and scales with order volume. Do not normalize until confirmed.",
+              "evidenceRefs": [
+                "yotpo-reviews-pricing",
+                "yotpo-pricing-overview"
+              ],
+              "priceNotes": "Conflicting official price displays; amount intentionally left null."
+            },
+            {
+              "name": "Premium",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom quote; price is not published consistently.",
+              "evidenceRefs": [
+                "yotpo-reviews-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom quote for enterprise-scale reviews and syndication.",
+              "evidenceRefs": [
+                "yotpo-reviews-pricing"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "orders",
+              "planName": "Starter",
+              "value": 500,
+              "unit": "orders/month on displayed pricing card",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "yotpo-reviews-pricing"
+              ]
+            },
+            {
+              "metric": "orders",
+              "planName": "Pro",
+              "value": 500,
+              "unit": "orders/month on displayed pricing card",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "yotpo-reviews-pricing"
+              ]
+            }
+          ],
+          "regionalPricing": [],
+          "pricingNotes": "The official pricing page's cards show Starter $89/month and Pro $169/month, each up to 500 orders. Its FAQ on the same page separately describes a Free plan up to 50 orders, Starter from $15/month and Pro from $119/month. Because the official page conflicts internally, fixed prices and free-plan status remain unconfirmed; request a written current quote and confirm product scope. Loyalty and Referrals have separate product pricing paths.",
+          "pricingPageUrl": "https://www.yotpo.com/pricing/reviews/",
+          "checkedAt": "2026-12-14"
+        },
+        "evidence": [
+          {
+            "id": "yotpo-reviews-pricing",
+            "url": "https://www.yotpo.com/pricing/reviews/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Pricing cards show Reviews & UGC Starter $89/month and Pro $169/month for up to 500 orders; Premium and Enterprise are custom quote."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official product pricing page; only the card display is captured here."
+          },
+          {
+            "id": "yotpo-pricing-overview",
+            "url": "https://www.yotpo.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "The official page FAQ states a Free plan up to 50 orders/month, Starter from $15/month and Pro from $119/month, conflicting with the displayed pricing cards."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Yotpo pricing page. Internal inconsistency is recorded rather than choosing one price."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "No single Yotpo starting price is promoted while official pricing displays conflict. Keep all plan prices unconfirmed until vendor confirmation."
+        }
+      }
+    },
+    {
+      "catalogId": 299,
+      "name": "Loox",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Loox",
+          "productName": "Loox",
+          "productUrl": "https://loox.app/pricing",
+          "officialHomepageUrl": "https://loox.app/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Shopify reviews and referrals app for collecting photo and video reviews and displaying social proof.",
+          "primaryJobToBeDone": "Collect and display customer reviews and referrals to increase ecommerce trust and conversion.",
+          "useCases": [
+            "Product reviews",
+            "Photo and video reviews",
+            "Review request emails",
+            "Customer referrals"
+          ],
+          "customerSegments": [
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Ecommerce",
+            "Retail"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "yes",
+          "freePlanEvidenceRefs": [
+            "loox-pricing",
+            "loox-beginner"
+          ],
+          "freeTrial": "yes",
+          "freeTrialEvidenceRefs": [
+            "loox-convert"
+          ],
+          "currency": "USD",
+          "region": "USD pricing displayed on Loox official pricing page; billing is processed through Shopify's subscription billing cycle.",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
+          "billingUnit": "Beginner free plan; paid Convert and Unlimited plans billed monthly with order-volume limits/usage tiers.",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Beginner",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Free plan; up to 2,000 review-request emails/month and up to 500 total orders after the trial ends.",
+              "evidenceRefs": [
+                "loox-pricing",
+                "loox-beginner"
+              ]
+            },
+            {
+              "name": "Convert",
+              "status": "available",
+              "price": 49.99,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$49.99/month for first 300 monthly orders; +$50 per additional 300 orders, capped at $999.99/month at 6,000 orders.",
+              "priceFormula": "USD 49.99/month for first 300 monthly orders + USD 50 for each additional 300 orders; capped at USD 999.99/month at 6,000 orders",
+              "evidenceRefs": [
+                "loox-pricing",
+                "loox-convert"
+              ]
+            },
+            {
+              "name": "Unlimited",
+              "status": "available",
+              "price": 299.99,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Unlimited review requests and referrals; official pricing page lists $299.99/month.",
+              "evidenceRefs": [
+                "loox-pricing"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "review_request_emails",
+              "planName": "Beginner",
+              "value": 2000,
+              "unit": "emails/month",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "loox-beginner"
+              ]
+            },
+            {
+              "metric": "orders",
+              "planName": "Beginner",
+              "value": 500,
+              "unit": "total orders after trial ends",
+              "period": null,
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "loox-beginner"
+              ]
+            },
+            {
+              "metric": "orders",
+              "planName": "Convert",
+              "value": 300,
+              "unit": "orders/month at base price",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "loox-convert"
+              ]
+            }
+          ],
+          "regionalPricing": [],
+          "pricingNotes": "Beginner is free with up to 2,000 review-request emails/month; after the trial, it supports up to 500 total store orders. Convert starts at $49.99/month for 300 orders, then $50 per additional 300 orders, capped at $999.99/month at 6,000 orders. Unlimited is $299.99/month. Convert has a 14-day free trial; no card requirement is confirmed.",
+          "pricingPageUrl": "https://loox.app/pricing",
+          "checkedAt": "2026-12-14",
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "unknown",
+            "trialType": "full_featured",
+            "notes": "Official Loox help page confirms a 14-day free trial for Convert; card requirement not stated.",
+            "evidenceRefs": [
+              "loox-convert"
+            ]
+          }
+        },
+        "evidence": [
+          {
+            "id": "loox-pricing",
+            "url": "https://loox.app/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Beginner $0/month, Convert $49.99/month and Unlimited $299.99/month; Loox bills through Shopify's 30-day subscription billing period."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Loox pricing page."
+          },
+          {
+            "id": "loox-beginner",
+            "url": "https://help.loox.io/article/445-using-the-loox-beginner-plan",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Beginner is free, allows up to 2,000 review-request emails per month, and supports up to 500 total store orders after trial ends."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Loox help article updated July 2026."
+          },
+          {
+            "id": "loox-convert",
+            "url": "https://help.loox.io/support/solutions/articles/501000296094-the-convert-plan",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Convert costs $49.99/month for first 300 monthly orders plus $50 for each additional 300, capped at $999.99/month at 6,000 orders; includes a 14-day free trial."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Loox help article clarifies usage pricing and trial duration."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Beginner's 500-order cap applies after trial ends; Convert's price scales with Shopify order volume. Do not treat $49.99 as an unlimited flat rate."
+        }
+      }
+    },
+    {
+      "catalogId": 300,
+      "name": "DigitalOcean",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "DigitalOcean",
+          "productName": "DigitalOcean Cloud Platform",
+          "productUrl": "https://www.digitalocean.com/pricing",
+          "officialHomepageUrl": "https://www.digitalocean.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Cloud infrastructure platform with virtual machines, managed databases, Kubernetes, object storage, serverless functions and app hosting.",
+          "primaryJobToBeDone": "Provision and operate cloud compute, storage, databases and application infrastructure with usage-based billing.",
+          "useCases": [
+            "Cloud virtual machines",
+            "Managed databases",
+            "Object storage",
+            "Kubernetes clusters",
+            "App hosting and serverless functions"
+          ],
+          "customerSegments": [
+            "individual",
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Cloud computing",
+            "Software development",
+            "IT infrastructure"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "public_api"
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "limited",
+          "freePlanEvidenceRefs": [
+            "digitalocean-pricing"
+          ],
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "Official DigitalOcean pricing page lists USD prices; selected product availability and total usage charges may vary by region and resource configuration.",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
+          "billingUnit": "Product-specific monthly caps and metered usage; Droplets are billed per second with a 60-second minimum and bundled monthly cap.",
+          "status": "current",
+          "plans": [
+            {
+              "name": "App Platform Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Free tier; official pricing page states up to 3 static sites can be built and deployed for free.",
+              "evidenceRefs": [
+                "digitalocean-pricing"
+              ]
+            },
+            {
+              "name": "Basic Droplet",
+              "status": "available",
+              "price": 4,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Entry bundled Basic Droplet: 1 vCPU, 512 MiB RAM, 10 GiB SSD and 500 GiB transfer; per-second billing with 60-second minimum and monthly cap.",
+              "priceFormula": "Per-second billing with 60-second minimum; monthly cap at the selected bundled Droplet price",
+              "evidenceRefs": [
+                "digitalocean-pricing",
+                "digitalocean-droplets"
+              ]
+            },
+            {
+              "name": "Managed Databases",
+              "status": "available",
+              "price": 15,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Starting price for managed database products; final cost depends on engine, node size and configuration.",
+              "evidenceRefs": [
+                "digitalocean-pricing"
+              ]
+            },
+            {
+              "name": "Spaces Object Storage",
+              "status": "available",
+              "price": 5,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Starting monthly price; additional storage and transfer terms may apply.",
+              "evidenceRefs": [
+                "digitalocean-pricing"
+              ]
+            },
+            {
+              "name": "Volumes Block Storage",
+              "status": "available",
+              "price": 10,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Starting monthly price; billed according to provisioned block storage.",
+              "evidenceRefs": [
+                "digitalocean-pricing"
+              ]
+            },
+            {
+              "name": "Kubernetes",
+              "status": "available",
+              "price": 12,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Starting monthly price for managed Kubernetes; cluster resources and worker nodes add separate costs.",
+              "evidenceRefs": [
+                "digitalocean-pricing"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "vCPU",
+              "planName": "Basic Droplet",
+              "value": 1,
+              "unit": "vCPU",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "digitalocean-droplets"
+              ]
+            },
+            {
+              "metric": "memory",
+              "planName": "Basic Droplet",
+              "value": 512,
+              "unit": "MiB RAM",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "digitalocean-droplets"
+              ]
+            },
+            {
+              "metric": "SSD",
+              "planName": "Basic Droplet",
+              "value": 10,
+              "unit": "GiB",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "digitalocean-droplets"
+              ]
+            },
+            {
+              "metric": "transfer",
+              "planName": "Basic Droplet",
+              "value": 500,
+              "unit": "GiB outbound transfer",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "digitalocean-droplets"
+              ]
+            }
+          ],
+          "regionalPricing": [],
+          "pricingNotes": "DigitalOcean is a multi-product cloud platform, not one subscription. Official starting prices include App Platform $0/month (three static sites free), Basic Droplets $4/month, Managed Databases $15/month, Spaces $5/month, Volumes $10/month and Kubernetes $12/month. Droplets use per-second billing with a 60-second minimum; bundled Droplets have a monthly cap. Additional compute, storage, backup and egress charges depend on configuration and usage.",
+          "pricingPageUrl": "https://www.digitalocean.com/pricing",
+          "checkedAt": "2026-12-14"
+        },
+        "evidence": [
+          {
+            "id": "digitalocean-pricing",
+            "url": "https://www.digitalocean.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Official starting prices: App Platform $0/month with three static sites free; Droplets $4/month; Kubernetes $12/month; Managed Databases $15/month; Spaces $5/month; Volumes $10/month; public internet egress overage $0.01/GiB."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official DigitalOcean pricing overview; starting prices vary by product and selected configuration."
+          },
+          {
+            "id": "digitalocean-droplets",
+            "url": "https://www.digitalocean.com/pricing/droplets",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Basic Droplet starts at $4/month for 512 MiB RAM, 1 vCPU, 500 GiB transfer and 10 GiB SSD; effective January 1, 2026, Droplets are billed per second with a 60-second minimum and monthly caps for bundled plans."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Droplet pricing page; resource configuration and metered billing are kept explicit."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Starting prices are product-level entry points, not a total cost estimate. Cloud resource usage, storage, backups and outbound data transfer may add charges."
+        }
+      }
+    }
+  ]
+}

@@ -72,15 +72,15 @@
         "pricing": {
           "pricingModel": "freemium",
           "freePlan": "yes",
-          "freeTrial": "unknown",
+          "freeTrial": "yes",
           "currency": "USD",
           "region": "United States",
-          "startingPrice": null,
-          "billingInterval": "monthly",
-          "billingUnit": "Paid plan price not captured in this source pass; subscriber-tier pricing needs official pricing page review.",
+          "startingPrice": 12.49,
+          "billingInterval": "annually",
+          "billingUnit": "Lite starts at $12.49/month and Plus at $19.99/month billed annually for the selected subscriber tier; monthly rates vary by subscriber count.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://www.aweber.com/pricing.htm",
-          "checkedAt": "2026-12-05",
+          "checkedAt": "2026-12-13",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -89,13 +89,104 @@
               "price": 0,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "500 subscribers; 3,000 monthly emails; one list profile; one workflow",
+              "billingUnit": "500 subscribers; 3,000 monthly email sends; one list profile and one workflow.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "aw-cost"
+                "aw-cost",
+                "aweber-pricing-review-20261213"
+              ]
+            },
+            {
+              "name": "Lite",
+              "status": "available",
+              "price": 12.49,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "Starting at $12.49/month billed annually for the selected subscriber tier; 10x subscriber volume monthly email sends; one list; 3 landing pages, automations and users.",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "aweber-pricing-review-20261213"
+              ],
+              "priceOptions": [
+                {
+                  "price": 15,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per account/month at 500 subscribers",
+                  "region": "United States",
+                  "status": "current",
+                  "checkedAt": "2026-12-13",
+                  "evidenceRefs": [
+                    "aweber-pricing-review-20261213"
+                  ]
+                },
+                {
+                  "price": 12.49,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "per account/month billed annually at starting subscriber tier",
+                  "region": "United States",
+                  "status": "current",
+                  "checkedAt": "2026-12-13",
+                  "evidenceRefs": [
+                    "aweber-pricing-review-20261213"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Plus",
+              "status": "available",
+              "price": 19.99,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "Starting at $19.99/month billed annually for the selected subscriber tier; 12x subscriber volume monthly sends; unlimited lists, automations and users.",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "aweber-pricing-review-20261213"
+              ],
+              "priceOptions": [
+                {
+                  "price": 30,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per account/month at 500 subscribers",
+                  "region": "United States",
+                  "status": "current",
+                  "checkedAt": "2026-12-13",
+                  "evidenceRefs": [
+                    "aweber-pricing-review-20261213"
+                  ]
+                },
+                {
+                  "price": 19.99,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "per account/month billed annually at starting subscriber tier",
+                  "region": "United States",
+                  "status": "current",
+                  "checkedAt": "2026-12-13",
+                  "evidenceRefs": [
+                    "aweber-pricing-review-20261213"
+                  ]
+                }
               ]
             }
+          ],
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "unknown",
+            "trialType": "full_featured",
+            "notes": "Official pricing page offers a 14-day trial for Lite and Plus; card requirement is not explicit in captured evidence.",
+            "evidenceRefs": [
+              "aweber-pricing-review-20261213"
+            ]
+          },
+          "freeTrialEvidenceRefs": [
+            "aweber-pricing-review-20261213"
           ]
         },
         "trust": {
@@ -141,14 +232,32 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "aweber-pricing-review-20261213",
+            "url": "https://www.aweber.com/pricing.htm",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-13",
+            "supports": [
+              "14-day free trial available for Lite and Plus",
+              "Lite starts at $12.49/month billed annually",
+              "Plus starts at $19.99/month billed annually",
+              "At 500 subscribers, Lite is $15/month or $150/year",
+              "At 500 subscribers, Plus is $30/month or $240/year",
+              "Lite sends 10x subscriber volume monthly; Plus sends 12x subscriber volume monthly",
+              "Free plan limits from existing official documentation remain 500 subscribers and 3,000 monthly emails"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official AWeber pricing page plus official pricing documentation. Subscriber tier changes price; annual amounts are billed in advance."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-05",
+          "reviewedAt": "2026-12-13",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Only official plan overview checked. Paid plan pricing, trial details, and current integrations still need official-source review."
+          "notes": "Added official current Lite/Plus starting prices, 500-subscriber monthly rates and 14-day trial; free plan evidence preserved. Still in_progress pending independent review."
         }
       }
     },
@@ -253,7 +362,7 @@
           "billingUnit": "Starter at 1,000 contacts list tier; annual equivalent starts at $15.58/month, net of local taxes",
           "minimumSeats": 1,
           "pricingPageUrl": "https://www.getresponse.com/pricing",
-          "checkedAt": "2026-12-05",
+          "checkedAt": "2026-12-13",
           "status": "current",
           "plans": [
             {
@@ -266,7 +375,8 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "gr-free"
+                "gr-free",
+                "getresponse-pricing-review-20261213"
               ]
             },
             {
@@ -279,7 +389,34 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "gr-pricing"
+                "gr-pricing",
+                "getresponse-pricing-review-20261213"
+              ],
+              "priceOptions": [
+                {
+                  "price": 19,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per account/month; contact tier applies",
+                  "region": "United States",
+                  "status": "current",
+                  "checkedAt": "2026-12-13",
+                  "evidenceRefs": [
+                    "getresponse-pricing-review-20261213"
+                  ]
+                },
+                {
+                  "price": 15.58,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "per account/month billed annually; contact tier applies",
+                  "region": "United States",
+                  "status": "current",
+                  "checkedAt": "2026-12-13",
+                  "evidenceRefs": [
+                    "getresponse-pricing-review-20261213"
+                  ]
+                }
               ]
             },
             {
@@ -292,7 +429,34 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "gr-pricing"
+                "gr-pricing",
+                "getresponse-pricing-review-20261213"
+              ],
+              "priceOptions": [
+                {
+                  "price": 59,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per account/month; contact tier applies",
+                  "region": "United States",
+                  "status": "current",
+                  "checkedAt": "2026-12-13",
+                  "evidenceRefs": [
+                    "getresponse-pricing-review-20261213"
+                  ]
+                },
+                {
+                  "price": 48.38,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "per account/month billed annually; contact tier applies",
+                  "region": "United States",
+                  "status": "current",
+                  "checkedAt": "2026-12-13",
+                  "evidenceRefs": [
+                    "getresponse-pricing-review-20261213"
+                  ]
+                }
               ]
             },
             {
@@ -305,7 +469,34 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "gr-pricing"
+                "gr-pricing",
+                "getresponse-pricing-review-20261213"
+              ],
+              "priceOptions": [
+                {
+                  "price": 69,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per account/month; contact tier applies",
+                  "region": "United States",
+                  "status": "current",
+                  "checkedAt": "2026-12-13",
+                  "evidenceRefs": [
+                    "getresponse-pricing-review-20261213"
+                  ]
+                },
+                {
+                  "price": 56.58,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "per account/month billed annually; contact tier applies",
+                  "region": "United States",
+                  "status": "current",
+                  "checkedAt": "2026-12-13",
+                  "evidenceRefs": [
+                    "getresponse-pricing-review-20261213"
+                  ]
+                }
               ]
             },
             {
@@ -318,10 +509,24 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "gr-pricing"
+                "gr-pricing",
+                "getresponse-pricing-review-20261213"
               ]
             }
-          ]
+          ],
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "Official pricing page states new Free accounts receive 14 days of premium feature access; after 14 days premium features are removed unless upgraded.",
+            "evidenceRefs": [
+              "getresponse-pricing-review-20261213"
+            ]
+          },
+          "freeTrialEvidenceRefs": [
+            "getresponse-pricing-review-20261213"
+          ],
+          "pricingNotes": "Monthly rates: Starter $19, Marketer $59, Creator $69. Annual billing (12-month prepay, 18% discount): $15.58, $48.38 and $56.58 per month respectively. All standard paid plans include unlimited monthly email sends; prices depend on contact-list tier. Enterprise is custom. Free account is a separate limited plan; 14-day premium trial applies to new Free accounts."
         },
         "trust": {
           "securityClaims": [],
@@ -381,14 +586,33 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "getresponse-pricing-review-20261213",
+            "url": "https://www.getresponse.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-13",
+            "supports": [
+              "Starter $19/month or $15.58/month billed annually",
+              "Marketer $59/month or $48.38/month billed annually",
+              "Creator $69/month or $56.58/month billed annually",
+              "Annual prepay is 12 months with 18% discount",
+              "Paid standard plans include unlimited monthly email sends",
+              "14-day premium-feature trial for new Free accounts",
+              "Enterprise pricing is custom",
+              "Prices depend on list-size tier"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official GetResponse pricing page; displayed prices are USD net of local taxes."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-05",
+          "reviewedAt": "2026-12-13",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official pricing page and Free page reviewed. Free tier and 14-day premium trial are distinct; avoid treating trial as a permanent free plan. Prices are net of local taxes and depend on list size."
+          "notes": "Refreshed official monthly/annual prices, contact-tier caveat and 14-day premium trial; still in_progress pending independent review."
         }
       }
     },
@@ -474,12 +698,12 @@
           "freeTrial": "yes",
           "currency": "USD",
           "region": "United States",
-          "startingPrice": 9,
+          "startingPrice": null,
           "billingInterval": "monthly",
           "billingUnit": "Pro pricing starts around $9/month in retrieved pricing view; price depends on selected contact count; promotional discounts excluded.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://moosend.com/pricing/",
-          "checkedAt": "2026-12-12",
+          "checkedAt": "2026-12-13",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -488,12 +712,13 @@
               "price": 0,
               "currency": "USD",
               "billingInterval": "one_time",
-              "billingUnit": "30-day trial; up to 1,000 contacts; unlimited email sends; not a permanent free plan",
+              "billingUnit": "30-day limited trial; up to 1,000 contacts; unlimited email sends; no credit card; not a permanent free plan.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
                 "mo-price",
-                "mo-faq"
+                "mo-faq",
+                "mo-price-review-20261213"
               ]
             },
             {
@@ -502,11 +727,12 @@
               "price": null,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Contact-count and billing-period dependent; monthly, biannual and annual options",
+              "billingUnit": "Contact-count pricing; monthly, biannual (15% discount) and annual (20% discount) billing options; exact price requires calculator selection.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "mo-price"
+                "mo-price",
+                "mo-price-review-20261213"
               ],
               "priceFormula": "Contact-count and billing-period dependent; vendor calculator/checkout required for an exact amount.",
               "priceNotes": "Previous draft amount $9/month was not confirmed in the current page fetch; do not publish as current."
@@ -517,11 +743,12 @@
               "price": null,
               "currency": "USD",
               "billingInterval": "custom",
-              "billingUnit": "Build a plan with optional enterprise add-ons",
+              "billingUnit": "Custom plan assembled from Pro plus selected Enterprise add-ons; contact sales.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "mo-price"
+                "mo-price",
+                "mo-price-review-20261213"
               ],
               "priceFormula": "Customizable plan with selected Enterprise add-ons; exact quote depends on configuration."
             },
@@ -535,25 +762,24 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "mo-price"
+                "mo-price",
+                "mo-price-review-20261213"
               ]
             }
           ],
           "freeTrialEvidenceRefs": [
-            "mo-price",
-            "mo-faq"
+            "mo-price-review-20261213"
           ],
           "trialDetails": {
             "durationDays": 30,
             "creditCardRequired": "no",
             "trialType": "limited",
-            "notes": "Official pricing page says 30-day free trial with no credit card; trial includes up to 1,000 contacts and unlimited email sends.",
+            "notes": "Official pricing page currently confirms 30-day trial with no card; trial includes up to 1,000 contacts and unlimited email sends. It is not a permanent free plan.",
             "evidenceRefs": [
-              "mo-price",
-              "mo-faq"
+              "mo-price-review-20261213"
             ]
           },
-          "pricingNotes": "Pro pricing depends on selected contact count and billing period; current page fetch did not expose a stable numeric amount.",
+          "pricingNotes": "Pro pricing is dynamically based on contact count and billing cadence: monthly, biannual (15% saving) or annual (20% saving). Current page's calculator is contact-count driven and a stable numeric amount was not captured, so keep normalized startingPrice null. Moosend+ is a customizable plan with optional Enterprise add-ons; Enterprise is custom. Email-credit packs are separate prepaid usage options.",
           "freePlanEvidenceRefs": [
             "mo-price"
           ]
@@ -616,14 +842,32 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "mo-price-review-20261213",
+            "url": "https://moosend.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-13",
+            "supports": [
+              "30-day free trial; no credit card required",
+              "Trial includes up to 1,000 contacts and unlimited email sends",
+              "Pro price depends on contact count",
+              "Monthly, biannual (15% discount) and annual (20% discount) billing options",
+              "Moosend+ is configurable with selected Enterprise add-ons",
+              "Enterprise is custom",
+              "Prepaid email-credit packs are separate from subscriptions"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official pricing page checked 2026-12-13; exact calculator price remains unnormalized until contact count and billing cadence are selected."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-05",
+          "reviewedAt": "2026-12-13",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official pricing page indicates 30-day trial and dynamic pricing by contact quantity. Retrieved page also contains promotional codes; not used as baseline. Do not mislabel trial as free plan."
+          "notes": "Refreshed current official trial and contact-based billing evidence; numerical price remains null because dynamic calculator was not fixed to a contact count."
         }
       }
     }

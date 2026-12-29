@@ -1,0 +1,914 @@
+{
+  "batchId": "pricing-2026-12-official-source-051",
+  "createdAt": "2026-12-14",
+  "description": "Official-source pricing enrichment for catalog IDs 301–305: Cloudflare, Render, Railway, Fly.io and Heroku. Workspace fees, compute charges, resource usage, included credits and regional/egress billing are separated; variable costs are not flattened into subscription prices.",
+  "records": [
+    {
+      "catalogId": 301,
+      "name": "Cloudflare",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Cloudflare",
+          "productName": "Cloudflare Workers",
+          "productUrl": "https://developers.cloudflare.com/workers/platform/pricing/",
+          "officialHomepageUrl": "https://www.cloudflare.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Cloudflare application platform and edge developer services; this pricing snapshot focuses on Workers and related included usage.",
+          "primaryJobToBeDone": "Deploy and run serverless code at the edge with request, CPU and storage-based billing.",
+          "useCases": [
+            "Serverless application hosting",
+            "Edge compute",
+            "API and request processing",
+            "Scheduled and event-driven workloads"
+          ],
+          "customerSegments": [
+            "individual",
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Cloud computing",
+            "Software development",
+            "Networking"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "yes",
+          "freePlanEvidenceRefs": [
+            "cloudflare-workers-pricing"
+          ],
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "Cloudflare Workers pricing is stated in USD; included usage is monthly, with daily limits for the Free plan.",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
+          "billingUnit": "Workers Free is no charge with usage limits; Workers Paid has a $5/month account minimum plus metered overages.",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Workers Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Free plan; 100,000 requests/day and 10 ms CPU time per invocation; limits apply to Workers and included related services.",
+              "evidenceRefs": [
+                "cloudflare-workers-pricing"
+              ]
+            },
+            {
+              "name": "Workers Paid",
+              "status": "available",
+              "price": 5,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Minimum account charge of $5/month; includes 10 million requests and 30 million CPU milliseconds per month, then usage overages apply.",
+              "priceFormula": "USD 5/month minimum + USD 0.30 per additional million requests + USD 0.02 per additional million CPU milliseconds",
+              "evidenceRefs": [
+                "cloudflare-workers-pricing"
+              ]
+            },
+            {
+              "name": "Workers Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Enterprise accounts are billed according to the usage model and terms in their contract.",
+              "evidenceRefs": [
+                "cloudflare-workers-pricing"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "requests",
+              "planName": "Workers Free",
+              "value": 100000,
+              "unit": "requests/day",
+              "period": "daily",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "cloudflare-workers-pricing"
+              ]
+            },
+            {
+              "metric": "cpu_time",
+              "planName": "Workers Free",
+              "value": 10,
+              "unit": "milliseconds per invocation",
+              "period": null,
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "cloudflare-workers-pricing"
+              ]
+            }
+          ],
+          "regionalPricing": [],
+          "pricingNotes": "This profile covers Workers pricing only, not every Cloudflare product. Workers Free includes 100,000 requests/day and 10 ms CPU per invocation. Workers Paid costs a minimum $5/month and includes 10 million requests plus 30 million CPU milliseconds/month; overages are $0.30 per additional million requests and $0.02 per additional million CPU milliseconds. Other Cloudflare products have separate pricing.",
+          "pricingPageUrl": "https://developers.cloudflare.com/workers/platform/pricing/",
+          "checkedAt": "2026-12-14"
+        },
+        "evidence": [
+          {
+            "id": "cloudflare-workers-pricing",
+            "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Workers Free is available by default with 100,000 requests/day and 10 ms CPU per invocation; Workers Paid has a $5/month minimum, includes 10 million requests and 30 million CPU milliseconds/month, with overage rates of $0.30 per million requests and $0.02 per million CPU milliseconds; Enterprise is contract-priced."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Cloudflare developer pricing documentation updated October 2, 2026. Scope is Workers, not all Cloudflare products."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Workers is one Cloudflare product family. Do not generalize its $5 minimum or usage limits to Cloudflare's other products."
+        }
+      }
+    },
+    {
+      "catalogId": 302,
+      "name": "Render",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Render",
+          "productName": "Render",
+          "productUrl": "https://render.com/pricing",
+          "officialHomepageUrl": "https://render.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Cloud application hosting platform with workspace subscriptions and separately billed compute, database, cache and storage resources.",
+          "primaryJobToBeDone": "Deploy and operate applications, background workers, databases and related cloud services.",
+          "useCases": [
+            "Web application hosting",
+            "Background workers",
+            "Managed PostgreSQL",
+            "Key-value storage",
+            "Application previews and deployments"
+          ],
+          "customerSegments": [
+            "individual",
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Cloud computing",
+            "Software development",
+            "IT infrastructure"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "yes",
+          "freePlanEvidenceRefs": [
+            "render-pricing"
+          ],
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "USD pricing shown on Render's official pricing page; workspace subscription and compute charges are billed separately.",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
+          "billingUnit": "Hobby workspace is $0/month plus compute; paid workspace plans are also charged compute separately.",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Hobby Workspace",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Workspace plan for personal projects; compute billed separately. Includes up to 25 services and 5 GB bandwidth.",
+              "evidenceRefs": [
+                "render-pricing"
+              ]
+            },
+            {
+              "name": "Pro Workspace",
+              "status": "available",
+              "price": 25,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Workspace fee plus compute; includes 25 GB bandwidth and production/team features.",
+              "evidenceRefs": [
+                "render-pricing"
+              ]
+            },
+            {
+              "name": "Scale Workspace",
+              "status": "available",
+              "price": 499,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Workspace fee plus compute; includes 1 TB bandwidth and advanced governance features.",
+              "evidenceRefs": [
+                "render-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise Workspace",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom workspace pricing and contractual support/SLA terms.",
+              "evidenceRefs": [
+                "render-pricing"
+              ]
+            },
+            {
+              "name": "Free Web Service",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Free compute tier with limitations; 512 MB RAM.",
+              "evidenceRefs": [
+                "render-pricing"
+              ]
+            },
+            {
+              "name": "Starter Web Service",
+              "status": "available",
+              "price": 7,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Entry paid compute tier: less than 1 CPU and 512 MB RAM.",
+              "evidenceRefs": [
+                "render-pricing"
+              ]
+            },
+            {
+              "name": "Free Postgres",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Free limited PostgreSQL instance with 256 MB RAM and 100 connections.",
+              "evidenceRefs": [
+                "render-pricing"
+              ]
+            },
+            {
+              "name": "Starter Postgres",
+              "status": "available",
+              "price": 6,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Entry paid PostgreSQL tier: less than 1 CPU, 256 MB RAM and 100 connections; storage billed separately.",
+              "evidenceRefs": [
+                "render-pricing"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "services",
+              "planName": "Hobby Workspace",
+              "value": 25,
+              "unit": "services",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "render-pricing"
+              ]
+            },
+            {
+              "metric": "bandwidth",
+              "planName": "Hobby Workspace",
+              "value": 5,
+              "unit": "GB",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "render-pricing"
+              ]
+            },
+            {
+              "metric": "bandwidth",
+              "planName": "Pro Workspace",
+              "value": 25,
+              "unit": "GB",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "render-pricing"
+              ]
+            },
+            {
+              "metric": "bandwidth",
+              "planName": "Scale Workspace",
+              "value": 1,
+              "unit": "TB",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "render-pricing"
+              ]
+            }
+          ],
+          "regionalPricing": [],
+          "pricingNotes": "Workspace fees: Hobby $0/month, Pro $25/month, Scale $499/month, Enterprise custom; all are plus compute. Render also lists separate compute tiers, including Free web service $0/month (512 MB RAM), paid web service from $7/month, Free Postgres $0 (256 MB RAM/100 connections) and paid Postgres from $6/month. Storage and other resources can add charges.",
+          "pricingPageUrl": "https://render.com/pricing",
+          "checkedAt": "2026-12-14"
+        },
+        "evidence": [
+          {
+            "id": "render-pricing",
+            "url": "https://render.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Workspace plans: Hobby $0/month plus compute, Pro $25/month plus compute, Scale $499/month plus compute, Enterprise custom; web service compute Free $0 and paid from $7/month; Postgres Free $0 and paid from $6/month; storage billed separately."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Render pricing page. Workspace subscription fees and resource compute costs are distinct."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Do not present the $25 Pro workspace subscription as the full cost of running an application; compute and storage are separate."
+        }
+      }
+    },
+    {
+      "catalogId": 303,
+      "name": "Railway",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Railway",
+          "productName": "Railway",
+          "productUrl": "https://docs.railway.com/pricing",
+          "officialHomepageUrl": "https://railway.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Cloud application platform with subscription tiers that include usage credits and separate metered resource consumption.",
+          "primaryJobToBeDone": "Deploy applications and manage compute, memory, storage and network resources with usage-based billing.",
+          "useCases": [
+            "Application deployment",
+            "Cloud compute",
+            "Database hosting",
+            "Development and staging environments"
+          ],
+          "customerSegments": [
+            "individual",
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Cloud computing",
+            "Software development"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "yes",
+          "freePlanEvidenceRefs": [
+            "railway-pricing"
+          ],
+          "freeTrial": "yes",
+          "freeTrialEvidenceRefs": [
+            "railway-pricing"
+          ],
+          "currency": "USD",
+          "region": "USD plan and resource rates displayed in official Railway pricing documentation.",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
+          "billingUnit": "Subscription fee is credited toward resource usage; compute is billed by the minute and resource rates depend on consumption.",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$0/month with $5 of monthly usage for small apps that may sleep when idle; no credit card required.",
+              "evidenceRefs": [
+                "railway-pricing"
+              ]
+            },
+            {
+              "name": "Hobby",
+              "status": "available",
+              "price": 5,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$5/month subscription credit applied to resource usage; additional usage billed at resource rates.",
+              "evidenceRefs": [
+                "railway-pricing"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": 20,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$20/month subscription credit applied to resource usage; additional usage billed at resource rates.",
+              "evidenceRefs": [
+                "railway-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom compliance, SLA and support terms.",
+              "evidenceRefs": [
+                "railway-pricing"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "RAM",
+              "planName": "Hobby",
+              "value": 10,
+              "unit": "USD per GB per month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "railway-pricing"
+              ]
+            },
+            {
+              "metric": "CPU",
+              "planName": "Hobby",
+              "value": 20,
+              "unit": "USD per vCPU per month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "railway-pricing"
+              ]
+            },
+            {
+              "metric": "network_egress",
+              "planName": "Hobby",
+              "value": 0.05,
+              "unit": "USD per GB",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "railway-pricing"
+              ]
+            },
+            {
+              "metric": "volume_storage",
+              "planName": "Hobby",
+              "value": 0.15,
+              "unit": "USD per GB per month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "railway-pricing"
+              ]
+            }
+          ],
+          "regionalPricing": [],
+          "pricingNotes": "Railway subscription fee is credited toward usage rather than added on top of resource charges. Free is $0/month with $5 usage; Hobby is $5/month; Pro is $20/month; Enterprise is custom. Resource rates: RAM $10/GB/month, CPU $20/vCPU/month, egress $0.05/GB and volume storage $0.15/GB/month. Compute is billed by the minute. New accounts may receive a 30-day trial; details depend on account eligibility.",
+          "pricingPageUrl": "https://docs.railway.com/pricing",
+          "checkedAt": "2026-12-14"
+        },
+        "evidence": [
+          {
+            "id": "railway-pricing",
+            "url": "https://docs.railway.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Free $0/month with $5 monthly usage and no credit card; Hobby $5/month; Pro $20/month; Enterprise custom; subscription fee offsets resource consumption; RAM $10/GB/month, CPU $20/vCPU/month, egress $0.05/GB, volume storage $0.15/GB/month; compute billed by the minute."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Railway pricing documentation; subscription fees are usage credits, not a simple flat fee on top of compute."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Free trial eligibility and duration are not assumed for all accounts; $5/$20 subscriptions are usage credits and resource consumption may exceed them."
+        }
+      }
+    },
+    {
+      "catalogId": 304,
+      "name": "Fly.io",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Fly.io",
+          "productName": "Fly.io",
+          "productUrl": "https://fly.io/pricing/",
+          "officialHomepageUrl": "https://fly.io/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Cloud platform for running application Machines, Sprites and managed Postgres with per-second or metered resource billing.",
+          "primaryJobToBeDone": "Run applications close to users with configurable compute, storage, networking and managed database services.",
+          "useCases": [
+            "Application hosting",
+            "Regional compute",
+            "Managed PostgreSQL",
+            "Container and VM deployment"
+          ],
+          "customerSegments": [
+            "individual",
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Cloud computing",
+            "Software development",
+            "IT infrastructure"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "limited",
+          "freePlanEvidenceRefs": [
+            "fly-pricing"
+          ],
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "USD pricing displayed; compute and egress prices depend on selected region. Egress prices differ by geography.",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
+          "billingUnit": "Free plan includes $5 usage; Pay As You Go has no minimum subscription and bills actual usage monthly.",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Includes $5 of usage each month; up to 3 Machines and 3 Sprites, 1 user; credit card required.",
+              "evidenceRefs": [
+                "fly-pricing"
+              ]
+            },
+            {
+              "name": "Pay As You Go",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "No minimum spend; usage billed monthly. Up to 100 Machines and 100 Sprites; additional support may be purchased.",
+              "evidenceRefs": [
+                "fly-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom limits, committed spend discounts and reserved regional capacity.",
+              "evidenceRefs": [
+                "fly-pricing"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "Machines",
+              "planName": "Free",
+              "value": 3,
+              "unit": "Machines",
+              "period": null,
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "fly-pricing"
+              ]
+            },
+            {
+              "metric": "Sprites",
+              "planName": "Free",
+              "value": 3,
+              "unit": "Sprites",
+              "period": null,
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "fly-pricing"
+              ]
+            },
+            {
+              "metric": "users",
+              "planName": "Free",
+              "value": 1,
+              "unit": "user",
+              "period": null,
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "fly-pricing"
+              ]
+            }
+          ],
+          "regionalPricing": [],
+          "pricingNotes": "Free is $0/month and includes $5 usage, up to 3 Machines and 3 Sprites, and 1 user; credit card required. Pay As You Go has no minimum spend and bills usage monthly. Example shared-cpu-1x 256 MB Machine is $0.003/hour (about $2.19 for a 730-hour month); Managed Postgres Developer starts at $4/month. Storage and egress are separate, with egress rates varying by region.",
+          "pricingPageUrl": "https://fly.io/pricing/",
+          "checkedAt": "2026-12-14"
+        },
+        "evidence": [
+          {
+            "id": "fly-pricing",
+            "url": "https://fly.io/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Free $0/month includes $5 usage, up to 3 Machines and 3 Sprites, one user and requires a credit card; Pay As You Go $0/month plus usage; shared-cpu-1x 256 MB Machine $0.003/hour or $2.19/month; Managed Postgres Developer $4/month; storage and regional egress billed separately."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Fly.io pricing page. Per-month compute examples assume a 730-hour month; actual charges depend on runtime."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Free plan includes $5 usage and requires a card; it is not an unrestricted free tier. Regional egress differences must remain visible in cost comparisons."
+        }
+      }
+    },
+    {
+      "catalogId": 305,
+      "name": "Heroku",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Salesforce",
+          "productName": "Heroku",
+          "productUrl": "https://www.heroku.com/pricing/",
+          "officialHomepageUrl": "https://www.heroku.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Cloud application platform with managed dyno runtimes, deployment workflows and add-on services.",
+          "primaryJobToBeDone": "Build, deploy and operate cloud applications using managed application processes and platform services.",
+          "useCases": [
+            "Application hosting",
+            "Web and worker dynos",
+            "Managed deployment",
+            "Application operations"
+          ],
+          "customerSegments": [
+            "individual",
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Cloud computing",
+            "Software development",
+            "IT infrastructure"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "subscription",
+          "freePlan": "no",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "USD monthly Dyno prices displayed on Heroku's official pricing page; Private and Classic dynos require Private Space.",
+          "startingPrice": 5,
+          "billingInterval": "monthly",
+          "billingUnit": "Per Dyno per month; multiple processes, add-ons and Private Spaces may add separate charges.",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Eco Dyno",
+              "status": "available",
+              "price": 5,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "0.5 GB RAM; personal accounts only; sleeps after 30 minutes of inactivity.",
+              "evidenceRefs": [
+                "heroku-pricing"
+              ]
+            },
+            {
+              "name": "Basic Dyno",
+              "status": "available",
+              "price": 7,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "0.5 GB RAM; always-on; up to 10 process types.",
+              "evidenceRefs": [
+                "heroku-pricing"
+              ]
+            },
+            {
+              "name": "Standard-1X Dyno",
+              "status": "available",
+              "price": 25,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "0.5 GB RAM; horizontal scalability and application metrics.",
+              "evidenceRefs": [
+                "heroku-pricing"
+              ]
+            },
+            {
+              "name": "Standard-2X Dyno",
+              "status": "available",
+              "price": 50,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "1 GB RAM; horizontal scalability and application metrics.",
+              "evidenceRefs": [
+                "heroku-pricing"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "RAM",
+              "planName": "Eco Dyno",
+              "value": 0.5,
+              "unit": "GB",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "heroku-pricing"
+              ]
+            },
+            {
+              "metric": "RAM",
+              "planName": "Basic Dyno",
+              "value": 0.5,
+              "unit": "GB",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "heroku-pricing"
+              ]
+            },
+            {
+              "metric": "RAM",
+              "planName": "Standard-1X Dyno",
+              "value": 0.5,
+              "unit": "GB",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "heroku-pricing"
+              ]
+            },
+            {
+              "metric": "RAM",
+              "planName": "Standard-2X Dyno",
+              "value": 1,
+              "unit": "GB",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "heroku-pricing"
+              ]
+            }
+          ],
+          "regionalPricing": [],
+          "pricingNotes": "Heroku Dyno monthly prices include Eco $5, Basic $7, Standard-1X $25 and Standard-2X $50. Eco is for personal accounts and sleeps after 30 minutes of inactivity; Basic is always on. Private Dynos and other compute tiers are priced separately and require Private Space where indicated. No free plan is listed in the captured current pricing table.",
+          "pricingPageUrl": "https://www.heroku.com/pricing/",
+          "checkedAt": "2026-12-14"
+        },
+        "evidence": [
+          {
+            "id": "heroku-pricing",
+            "url": "https://www.heroku.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Current Dyno table lists Eco $5/month, Basic $7/month, Standard-1X $25/month and Standard-2X $50/month, with RAM and availability characteristics; Private and Classic Dynos require Private Space."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Heroku pricing page. Prices are per Dyno; multiple Dynos and add-ons increase total application cost."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Per-Dyno prices are not full application bills. Eco sleep behavior and Private Space requirements are material plan constraints."
+        }
+      }
+    }
+  ]
+}

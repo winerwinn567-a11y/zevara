@@ -24,7 +24,7 @@ function fixture(overrides = {}) {
 }
 
 test("matches current pricing only to the same dated official pricing evidence", () => {
-  const report = auditProfileEvidence({ ...fixture(), today: "2026-12-12" });
+  const report = auditProfileEvidence({ ...fixture(), today: "2026-12-13" });
   assert.equal(report.metrics.currentPricingProfiles, 1);
   assert.equal(report.metrics.currentPricingEvidenceMatched, 1);
   assert.equal(report.errors.length, 0);
@@ -32,14 +32,14 @@ test("matches current pricing only to the same dated official pricing evidence",
 
 test("rejects a current price without a matching official pricing source and date", () => {
   const input = fixture({ pricing: { status: "current", pricingPageUrl: "https://vendor.example/plans", checkedAt: "2026-12-05", startingPrice: 10 } });
-  const report = auditProfileEvidence({ ...input, today: "2026-12-12" });
+  const report = auditProfileEvidence({ ...input, today: "2026-12-13" });
   assert.ok(report.errors.some(issue => issue.code === "current-price-without-matching-evidence"));
 });
 
 test("flags stale pricing evidence without promoting or deleting the claim", () => {
   const input = fixture({ evidence: [{ id: "price-source", url: "https://vendor.example/pricing", sourceType: "official_pricing_page", checkedAt: "2026-10-01", evidenceLevel: "primary", supports: ["Old price"] }], pricing: { status: "requires_confirmation", pricingPageUrl: "https://vendor.example/pricing", checkedAt: "2026-10-01", startingPrice: 10 } });
   const before = JSON.stringify(input);
-  const report = auditProfileEvidence({ ...input, today: "2026-12-12" });
+  const report = auditProfileEvidence({ ...input, today: "2026-12-13" });
   assert.ok(report.warnings.some(issue => issue.code === "stale-pricing-evidence"));
   assert.equal(JSON.stringify(input), before);
 });
@@ -56,32 +56,32 @@ test("rejects future-dated evidence and duplicate evidence IDs", () => {
 
 test("flags a mismatch between official source type and evidence level", () => {
   const input = fixture({ evidence: [{ id: "price-source", url: "https://vendor.example/pricing", sourceType: "official_pricing_page", checkedAt: "2026-12-05", evidenceLevel: "independent", supports: ["Price"] }] });
-  const report = auditProfileEvidence({ ...input, today: "2026-12-12" });
+  const report = auditProfileEvidence({ ...input, today: "2026-12-13" });
   assert.ok(report.warnings.some(issue => issue.code === "source-level-mismatch"));
 });
 
 test("approved affiliate status requires an approved URL, approval date, and disclosure", () => {
   const input = fixture({ monetization: { affiliateStatus: "approved", approvedTrackingUrl: null, approvalCheckedAt: null, disclosureRequired: false } });
-  const report = auditProfileEvidence({ ...input, today: "2026-12-12" });
+  const report = auditProfileEvidence({ ...input, today: "2026-12-13" });
   assert.ok(report.errors.some(issue => issue.code === "approved-affiliate-incomplete"));
 });
 
 test("reviewed profiles require dated human reviewer metadata", () => {
   const input = fixture({ reviewState: "reviewed", review: { reviewedAt: null, reviewer: null } });
-  const report = auditProfileEvidence({ ...input, today: "2026-12-12" });
+  const report = auditProfileEvidence({ ...input, today: "2026-12-13" });
   assert.ok(report.errors.some(issue => issue.code === "reviewed-without-human-review"));
 });
 
 test("does not convert in-progress profiles into verified records", () => {
   const input = fixture();
   const before = JSON.stringify(input);
-  const report = auditProfileEvidence({ ...input, today: "2026-12-12" });
+  const report = auditProfileEvidence({ ...input, today: "2026-12-13" });
   assert.equal(report.reviewStates.in_progress, 1);
   assert.equal(report.metrics.verifiedProfiles, 0);
   assert.equal(JSON.stringify(input), before);
 });
 
-test("audits all 195 source-backed profiles without mutating catalog or batches", () => {
+test("audits all 1079 source-backed profiles without mutating catalog or batches", () => {
   const fs = require("node:fs");
   const path = require("node:path");
   const root = path.join(__dirname, "..");
@@ -92,10 +92,10 @@ test("audits all 195 source-backed profiles without mutating catalog or batches"
   }));
   const beforeCatalog = JSON.stringify(catalog);
   const beforeBatches = JSON.stringify(batches);
-  const report = auditProfileEvidence({ catalog, batches, today: "2026-12-12" });
-  assert.equal(report.metrics.profileCount, 195);
+  const report = auditProfileEvidence({ catalog, batches, today: "2026-12-18" });
+  assert.equal(report.metrics.profileCount, 1079);
   assert.equal(report.metrics.evidenceCoverage, 100);
-  assert.equal(report.reviewStates.in_progress, 195);
+  assert.equal(report.reviewStates.in_progress, 1076);
   assert.equal(report.metrics.verifiedProfiles, 0);
   assert.equal(report.metrics.currentPricingEvidenceMatched, report.metrics.currentPricingProfiles);
   assert.equal(report.errors.length, 0, JSON.stringify(report.errors.slice(0, 20), null, 2));
@@ -113,20 +113,20 @@ test("evidence audit reports coverage and missing profiles across the full 1,250
   const batches = fs.readdirSync(batchDir).filter(name => name.endsWith(".json")).sort().map(file => ({
     file, data: JSON.parse(fs.readFileSync(path.join(batchDir, file), "utf8"))
   }));
-  const report = auditProfileEvidence({ catalog, batches, today: "2026-12-12" });
+  const report = auditProfileEvidence({ catalog, batches, today: "2026-12-18" });
   assert.equal(report.metrics.catalogCount, 1250);
   assert.equal(report.metrics.uniqueCatalogCount, 1250);
-  assert.equal(report.metrics.coveredCatalogProfiles, 195);
-  assert.equal(report.metrics.missingCatalogProfiles, 1055);
-  assert.equal(report.metrics.catalogCoverage, 15.6);
+  assert.equal(report.metrics.coveredCatalogProfiles, 1079);
+  assert.equal(report.metrics.missingCatalogProfiles, 171);
+  assert.equal(report.metrics.catalogCoverage, 86.32);
   assert.equal(report.metrics.evidenceCoverage, 100);
-  assert.equal(report.missingProfileCatalogIds.length, 1055);
+  assert.equal(report.missingProfileCatalogIds.length, 171);
   assert.equal(report.isCatalogEvidenceComplete, false);
 });
 
 test("evidence audit strict mode can require every catalog item to have a profile", () => {
   const input = fixture();
-  const report = auditProfileEvidence({ ...input, today: "2026-12-12", requireCatalogCoverage: true });
+  const report = auditProfileEvidence({ ...input, today: "2026-12-13", requireCatalogCoverage: true });
   assert.equal(report.isCatalogEvidenceComplete, true);
   assert.deepEqual(report.missingProfileCatalogIds, []);
 });
@@ -135,7 +135,7 @@ test("evidence audit strict mode can require every catalog item to have a profil
 test("strict catalog coverage rejects an audit with missing profiles", () => {
   const input = fixture();
   input.catalog.push({ id: 2, name: "Unprofiled" });
-  const report = auditProfileEvidence({ ...input, today: "2026-12-12", requireCatalogCoverage: true });
+  const report = auditProfileEvidence({ ...input, today: "2026-12-13", requireCatalogCoverage: true });
   assert.equal(report.isCatalogEvidenceComplete, false);
   assert.deepEqual(report.missingProfileCatalogIds, ["2"]);
   assert.ok(report.errors.some(issue => issue.code === "incomplete-catalog-profile-coverage"));
@@ -146,11 +146,11 @@ test("CLI runs the complete evidence audit and emits machine-readable JSON", () 
   const root = require("node:path").join(__dirname, "..");
   const result = spawnSync(process.execPath, [
     require("node:path").join(root, "scripts/audit-profile-evidence.js"),
-    "--today=2026-12-12"
+    "--today=2026-12-18"
   ], { encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr || result.stdout);
   const report = JSON.parse(result.stdout);
-  assert.equal(report.metrics.profileCount, 195);
+  assert.equal(report.metrics.profileCount, 1079);
   assert.equal(report.metrics.evidenceCoverage, 100);
   assert.equal(report.metrics.currentPricingEvidenceCoverage, 100);
   assert.equal(report.errors.length, 0);

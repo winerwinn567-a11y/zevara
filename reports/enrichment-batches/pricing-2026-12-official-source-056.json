@@ -1,0 +1,1007 @@
+{
+  "batchId": "pricing-2026-12-official-source-056",
+  "createdAt": "2026-12-14",
+  "description": "Official-source pricing enrichment for catalog IDs 326–330: CodeSandbox, StackBlitz, Bolt.new, Firebase and Appwrite. Preserves CodeSandbox VM credits, StackBlitz annual/monthly seats, Bolt token allowances, Firebase Spark/Blaze product-specific quotas and Appwrite's Pro base fee plus resource overages.",
+  "records": [
+    {
+      "catalogId": 326,
+      "name": "CodeSandbox",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "CodeSandbox / Together AI",
+          "productName": "CodeSandbox SDK",
+          "productUrl": "https://codesandbox.stream/pricing",
+          "officialHomepageUrl": "https://codesandbox.stream",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Cloud development and VM sandbox platform with free browser sandboxes and usage-metered virtual machine credits.",
+          "primaryJobToBeDone": "Create and run isolated browser-based development environments and programmable sandboxes for developers and AI agents.",
+          "useCases": [
+            "Browser IDE",
+            "VM sandboxes",
+            "AI agent code execution",
+            "Collaborative development",
+            "SDK sandbox infrastructure"
+          ],
+          "customerSegments": [
+            "individual",
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Developer tools",
+            "Cloud IDE",
+            "AI infrastructure"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "yes",
+          "freePlanEvidenceRefs": [
+            "codesandbox-pricing",
+            "codesandbox-sdk-pricing"
+          ],
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "USD public pricing; VM credit charges are usage-based and rounded to whole minutes.",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
+          "billingUnit": "Build is free; Scale starts at $170/workspace/month and includes 160 VM hours; additional VM credits are billed by consumption.",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Build",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Free workspace with 5 members, 400 monthly VM credits, up to 10 concurrent VMs and SDK Lite access.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "codesandbox-pricing"
+              ]
+            },
+            {
+              "name": "Scale",
+              "status": "available",
+              "price": 170,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "From $170/workspace/month; up to 20 members, 160 monthly VM credit hours, 250 concurrent VMs and 1,000 new sandboxes/hour.",
+              "priceFormula": "USD 170/workspace/month + additional VM credits at published per-credit rates",
+              "evidenceRefs": [
+                "codesandbox-pricing",
+                "codesandbox-sdk-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom VM credit allocations, unlimited members, bespoke concurrency, bulk discounts and dedicated support.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "codesandbox-pricing"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "monthly_vm_credits",
+              "planName": "Build",
+              "value": 400,
+              "unit": "credits/month",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "codesandbox-pricing"
+              ]
+            },
+            {
+              "metric": "concurrent_vms",
+              "planName": "Build",
+              "value": 10,
+              "unit": "VMs",
+              "period": null,
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "codesandbox-pricing"
+              ]
+            },
+            {
+              "metric": "monthly_vm_hours",
+              "planName": "Scale",
+              "value": 160,
+              "unit": "hours/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "codesandbox-pricing"
+              ]
+            },
+            {
+              "metric": "concurrent_vms",
+              "planName": "Scale",
+              "value": 250,
+              "unit": "VMs",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "codesandbox-pricing"
+              ]
+            },
+            {
+              "metric": "vm_credit",
+              "planName": "Scale",
+              "value": 0.01486,
+              "unit": "USD/credit",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "codesandbox-sdk-pricing"
+              ]
+            }
+          ],
+          "regionalPricing": [],
+          "pricingNotes": "Current CodeSandbox/Together AI pricing: Build free with 400 monthly VM credits and 10 concurrent VMs; Scale from $170/workspace/month with up to 20 members, 160 monthly VM hours and 250 concurrent VMs; Enterprise custom. VM credits cost $0.01486 each in the SDK documentation, billed by whole minutes. The pricing page and SDK documentation show differing credit descriptions in places; preserve source-level distinctions and do not convert all included hours into a single dollar value.",
+          "pricingPageUrl": "https://codesandbox.stream/pricing",
+          "checkedAt": "2026-12-14"
+        },
+        "evidence": [
+          {
+            "id": "codesandbox-pricing",
+            "url": "https://codesandbox.stream/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Build is $0 with 5 members and 10 concurrent VM sandboxes; Scale starts at $170/month per workspace with up to 20 members, 160 hours of monthly VM credits and 250 concurrent VMs; Enterprise custom."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official CodeSandbox pricing page after the Together AI transition."
+          },
+          {
+            "id": "codesandbox-sdk-pricing",
+            "url": "https://codesandbox.stream/docs/sdk/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "VM credits cost $0.01486 each and are billed by the minute; VM size credit rates vary by CPU and RAM; Build allows 10 concurrent VMs and Scale 250."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official CodeSandbox SDK pricing documentation."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "CodeSandbox's current commercial offer is branded through Together AI/CodeSandbox. Legacy CodeSandbox Pro and new SDK Build/Scale offers are not interchangeable."
+        }
+      }
+    },
+    {
+      "catalogId": 327,
+      "name": "StackBlitz",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "StackBlitz",
+          "productName": "StackBlitz WebContainers",
+          "productUrl": "https://stackblitz.com/pricing",
+          "officialHomepageUrl": "https://stackblitz.com",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Browser-based development environment with free personal projects, paid Pro and Teams subscriptions and enterprise options.",
+          "primaryJobToBeDone": "Create and collaborate on full-stack web development environments that run directly in the browser.",
+          "useCases": [
+            "Browser-based IDE",
+            "WebContainers",
+            "Public and private project collaboration",
+            "GitHub repository editing",
+            "Team development environments"
+          ],
+          "customerSegments": [
+            "individual",
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Developer tools",
+            "Cloud IDE",
+            "Web development"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "subscription",
+          "freePlan": "yes",
+          "freePlanEvidenceRefs": [
+            "stackblitz-pricing"
+          ],
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "USD pricing; annual and monthly billing prices differ.",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
+          "billingUnit": "Personal $0; Pro $18/month annual or $25 monthly; Teams $55/member/month annual or $60 monthly.",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Personal",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Free; unlimited public projects, browser IDE, public GitHub repositories and up to 1 MB uploads per project.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "stackblitz-pricing"
+              ]
+            },
+            {
+              "name": "Pro — Annual",
+              "status": "available",
+              "price": 18,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$18/month billed annually.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "stackblitz-pricing"
+              ]
+            },
+            {
+              "name": "Pro — Monthly",
+              "status": "available",
+              "price": 25,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$25/month billed monthly.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "stackblitz-pricing"
+              ]
+            },
+            {
+              "name": "Teams — Annual",
+              "status": "available",
+              "price": 55,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$55 per member/month billed annually; team collaboration and private repository integrations.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "stackblitz-pricing"
+              ]
+            },
+            {
+              "name": "Teams — Monthly",
+              "status": "available",
+              "price": 60,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$60 per member/month billed monthly.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "stackblitz-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise & Self-hosted",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom security, SSO, self-hosted/on-premise/VPC deployment and dedicated support.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "stackblitz-pricing"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "public_projects",
+              "planName": "Personal",
+              "value": null,
+              "unit": "unlimited",
+              "period": null,
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "stackblitz-pricing"
+              ]
+            },
+            {
+              "metric": "file_upload",
+              "planName": "Personal",
+              "value": 1,
+              "unit": "MB per project",
+              "period": null,
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "stackblitz-pricing"
+              ]
+            },
+            {
+              "metric": "team_size",
+              "planName": "Teams — Annual",
+              "value": 10,
+              "unit": "users",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "stackblitz-pricing"
+              ]
+            }
+          ],
+          "regionalPricing": [],
+          "pricingNotes": "Personal is free with unlimited public projects and up to 1 MB file uploads per project. Pro is $18/month billed annually or $25 monthly. Teams is $55/member/month billed annually or $60 monthly and supports teams up to 10 users. Enterprise/Self-hosted is custom. StackBlitz includes Bolt plan feature bundles; do not conflate StackBlitz subscription with Bolt token usage beyond the linked product terms.",
+          "pricingPageUrl": "https://stackblitz.com/pricing",
+          "checkedAt": "2026-12-14"
+        },
+        "evidence": [
+          {
+            "id": "stackblitz-pricing",
+            "url": "https://stackblitz.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Personal is free; Pro is $18/month billed annually or $25 monthly; Teams is $55/member/month billed annually or $60 monthly; Enterprise/Self-hosted is custom. Personal includes unlimited public projects and 1 MB uploads per project."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official StackBlitz pricing page."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Monthly equivalents for annual billing are not month-to-month prices; Teams price is per member."
+        }
+      }
+    },
+    {
+      "catalogId": 328,
+      "name": "Bolt.new",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "StackBlitz",
+          "productName": "Bolt.new",
+          "productUrl": "https://bolt.new/pricing",
+          "officialHomepageUrl": "https://bolt.new",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "AI-powered application builder with monthly token allowances, hosting, database capacity and per-seat team plans.",
+          "primaryJobToBeDone": "Generate, edit and publish web applications through natural-language prompts and AI coding agents.",
+          "useCases": [
+            "AI app development",
+            "Website generation",
+            "Full-stack app prototyping",
+            "AI coding",
+            "Hosted application deployment"
+          ],
+          "customerSegments": [
+            "individual",
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "AI software development",
+            "Developer tools",
+            "Application hosting"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "subscription",
+          "freePlan": "yes",
+          "freePlanEvidenceRefs": [
+            "bolt-pricing"
+          ],
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "USD monthly pricing shown; yearly billing discounts available.",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
+          "billingUnit": "Free $0 with 1M tokens/month; Pro $25/month; Teams $30 per paid seat/month; Enterprise custom.",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "1M tokens/month and 300K daily limit; up to 3 collaborators, public/private projects, hosting and unlimited databases.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "bolt-pricing"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": 25,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$25/month billed monthly; starts at 10M tokens/month, no daily token limit, custom domains and unused-token rollover.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "bolt-pricing"
+              ]
+            },
+            {
+              "name": "Teams",
+              "status": "available",
+              "price": 30,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$30 per paid seat/month; 10M tokens/month per paid seat, team controls and centralized billing.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "bolt-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing, unlimited token capacity by usage, advanced security, SSO, audit logs and dedicated support.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "bolt-pricing"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "monthly_tokens",
+              "planName": "Free",
+              "value": 1000000,
+              "unit": "tokens/month",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "bolt-pricing"
+              ]
+            },
+            {
+              "metric": "daily_tokens",
+              "planName": "Free",
+              "value": 300000,
+              "unit": "tokens/day",
+              "period": "daily",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "bolt-pricing"
+              ]
+            },
+            {
+              "metric": "monthly_tokens",
+              "planName": "Pro",
+              "value": 10000000,
+              "unit": "tokens/month starting allowance",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "bolt-pricing"
+              ]
+            },
+            {
+              "metric": "monthly_tokens",
+              "planName": "Teams",
+              "value": 10000000,
+              "unit": "tokens/month per paid seat starting allowance",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "bolt-pricing"
+              ]
+            }
+          ],
+          "regionalPricing": [],
+          "pricingNotes": "Free is $0 with 1M tokens/month and a 300K daily limit. Pro is $25/month with a starting allowance of 10M tokens/month and no daily limit; Teams is $30 per paid seat/month, with a monthly allowance per paid seat. Enterprise custom. Paid tokens roll over for up to two months while subscription remains active; free tokens do not roll over. Annual billing can reduce prices, but captured current page shows monthly rates.",
+          "pricingPageUrl": "https://bolt.new/pricing",
+          "checkedAt": "2026-12-14"
+        },
+        "evidence": [
+          {
+            "id": "bolt-pricing",
+            "url": "https://bolt.new/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Free includes 1M tokens/month and 300K daily limit; Pro is $25/month with 10M tokens/month starting allowance; Teams is $30/month per paid seat with 10M tokens/month per paid seat; Enterprise custom. Paid tokens roll over up to two months while subscription remains active."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Bolt pricing page. Prices shown for monthly billing; annual discounts are available."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Token allowances are usage capacity, not unlimited AI calls. Teams price is per paid seat and each seat has its own allowance."
+        }
+      }
+    },
+    {
+      "catalogId": 329,
+      "name": "Firebase",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Google",
+          "productName": "Firebase",
+          "productUrl": "https://firebase.google.com/pricing",
+          "officialHomepageUrl": "https://firebase.google.com",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Google app development platform with no-cost Spark quotas and Blaze pay-as-you-go billing across database, hosting, authentication and testing services.",
+          "primaryJobToBeDone": "Build and operate mobile and web applications using managed backend services and Google Cloud integrations.",
+          "useCases": [
+            "Authentication",
+            "Realtime Database",
+            "Cloud Firestore",
+            "App Hosting",
+            "Cloud Functions",
+            "Analytics and messaging"
+          ],
+          "customerSegments": [
+            "individual",
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Backend as a service",
+            "Cloud computing",
+            "Mobile development"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "usage_based",
+          "freePlan": "yes",
+          "freePlanEvidenceRefs": [
+            "firebase-pricing"
+          ],
+          "freeTrial": "yes",
+          "freeTrialEvidenceRefs": [
+            "firebase-pricing"
+          ],
+          "currency": "USD",
+          "region": "USD list rates; underlying Google Cloud products and services have regional pricing differences.",
+          "startingPrice": 0,
+          "billingInterval": "usage_based",
+          "billingUnit": "Spark is no-cost with service quotas; Blaze is pay-as-you-go with Spark no-cost allowances included and eligible accounts may receive $300 in free credit.",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Spark (No-cost)",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "No-cost plan with service-specific quotas; no payment method required.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "firebase-pricing"
+              ]
+            },
+            {
+              "name": "Blaze (Pay as you go)",
+              "status": "available",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "Pay for usage beyond no-cost quotas; Spark allowances remain included. Eligible accounts may receive $300 in free credit.",
+              "priceFormula": "Underlying Google Cloud product rates applied after service-specific free quotas; charges vary by product, region and usage",
+              "evidenceRefs": [
+                "firebase-pricing"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "realtime_database_connections",
+              "planName": "Spark",
+              "value": 100,
+              "unit": "simultaneous connections",
+              "period": null,
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "firebase-pricing"
+              ]
+            },
+            {
+              "metric": "realtime_database_storage",
+              "planName": "Spark",
+              "value": 1,
+              "unit": "GB",
+              "period": null,
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "firebase-pricing"
+              ]
+            },
+            {
+              "metric": "realtime_database_download",
+              "planName": "Spark",
+              "value": 10,
+              "unit": "GB/month",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "firebase-pricing"
+              ]
+            },
+            {
+              "metric": "app_hosting_bandwidth",
+              "planName": "Blaze",
+              "value": 10,
+              "unit": "GiB/month no-cost",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "firebase-pricing"
+              ]
+            },
+            {
+              "metric": "remote_config_fetch",
+              "planName": "Blaze",
+              "value": 100000,
+              "unit": "requests/day no-cost",
+              "period": "daily",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "firebase-pricing"
+              ]
+            }
+          ],
+          "regionalPricing": [],
+          "pricingNotes": "Spark is no-cost and requires no payment method, with service-specific quotas. Blaze is pay-as-you-go and includes Spark no-cost usage limits; eligible accounts may receive $300 in free credit. Examples: Realtime Database Spark has 100 simultaneous connections, 1 GB storage and 10 GB/month downloads; Blaze has 200K connections per database, first 1 GB stored free then $5/GB, downloads free up to about 10 GB/month then $1/GB. App Hosting Blaze includes 10 GiB/month egress then $0.20/GiB uncached or $0.15/GiB cached, and 5 GB storage then $0.10/GB. Pricing differs across Firebase products.",
+          "pricingPageUrl": "https://firebase.google.com/pricing",
+          "checkedAt": "2026-12-14"
+        },
+        "evidence": [
+          {
+            "id": "firebase-pricing",
+            "url": "https://firebase.google.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Spark is no-cost with service quotas and no payment method; Blaze is pay-as-you-go with Spark no-cost usage included and eligible users may receive $300 credit. Realtime Database Spark includes 100 connections, 1 GB storage and 10 GB/month downloads; Blaze charges $5/GB stored after 1 GB and $1/GB downloaded after 10 GB/month. App Hosting includes 10 GiB egress and 5 GB storage before usage charges."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Firebase pricing page; product-level rates and allowances vary by service."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Firebase is a portfolio with different meters per product. Never treat Blaze as one flat monthly plan or generalize a single service's quotas to the entire platform."
+        }
+      }
+    },
+    {
+      "catalogId": 330,
+      "name": "Appwrite",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Appwrite",
+          "productName": "Appwrite Cloud",
+          "productUrl": "https://appwrite.io/pricing",
+          "officialHomepageUrl": "https://appwrite.io",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Backend-as-a-service platform with Free, Pro and Enterprise plans covering authentication, databases, storage, functions, messaging and realtime.",
+          "primaryJobToBeDone": "Build and operate application backends using managed authentication, databases, storage, functions and realtime services.",
+          "useCases": [
+            "Authentication",
+            "Databases",
+            "File storage",
+            "Cloud functions",
+            "Realtime",
+            "Messaging and notifications"
+          ],
+          "customerSegments": [
+            "individual",
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Backend as a service",
+            "Cloud computing",
+            "Developer tools"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "yes",
+          "freePlanEvidenceRefs": [
+            "appwrite-pricing"
+          ],
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "USD public prices; usage allowances and overages vary by service and database compute type.",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
+          "billingUnit": "Free $0; Pro from $25/month with $10 monthly database compute credits; Enterprise custom.",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$0; 2 projects, 75K monthly active users, 500K database reads, 250K writes, 2 GB storage, 5 GB bandwidth and 750K executions.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "appwrite-pricing"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": 25,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Starts at $25/month; includes $10 monthly compute credits, 2 TB bandwidth, 150 GB storage, 3.5M executions and usage-based overages.",
+              "priceFormula": "USD 25/month base + resource overages beyond included quotas; dedicated database compute from USD 10/month",
+              "evidenceRefs": [
+                "appwrite-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom quotas, security, support, SLA and contractual terms.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "appwrite-pricing"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "monthly_active_users",
+              "planName": "Free",
+              "value": 75000,
+              "unit": "MAU",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "appwrite-pricing"
+              ]
+            },
+            {
+              "metric": "database_reads",
+              "planName": "Free",
+              "value": 500000,
+              "unit": "reads/month",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "appwrite-pricing"
+              ]
+            },
+            {
+              "metric": "database_writes",
+              "planName": "Free",
+              "value": 250000,
+              "unit": "writes/month",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "appwrite-pricing"
+              ]
+            },
+            {
+              "metric": "storage",
+              "planName": "Free",
+              "value": 2,
+              "unit": "GB",
+              "period": null,
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "appwrite-pricing"
+              ]
+            },
+            {
+              "metric": "bandwidth",
+              "planName": "Pro",
+              "value": 2,
+              "unit": "TB/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "appwrite-pricing"
+              ]
+            },
+            {
+              "metric": "additional_reads",
+              "planName": "Pro",
+              "value": 0.06,
+              "unit": "USD/100K reads",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "appwrite-pricing"
+              ]
+            },
+            {
+              "metric": "additional_writes",
+              "planName": "Pro",
+              "value": 0.1,
+              "unit": "USD/100K writes",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "appwrite-pricing"
+              ]
+            },
+            {
+              "metric": "dedicated_database_compute",
+              "planName": "Pro",
+              "value": 10,
+              "unit": "USD/month starting price",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "appwrite-pricing"
+              ]
+            }
+          ],
+          "regionalPricing": [],
+          "pricingNotes": "Free is $0 with 2 projects, 75K MAU, 500K reads/month, 250K writes/month, 2 GB storage, 5 GB bandwidth and 750K executions. Pro starts at $25/month with $10 monthly database compute credits, 2 TB bandwidth, 150 GB storage and 3.5M executions; additional API bandwidth is $15/100 GB/month, storage $2.80/100 GB, reads $0.06/100K and writes $0.10/100K. Dedicated database compute starts at $10/month. Enterprise custom. SSO add-on is $150/month/project.",
+          "pricingPageUrl": "https://appwrite.io/pricing",
+          "checkedAt": "2026-12-14"
+        },
+        "evidence": [
+          {
+            "id": "appwrite-pricing",
+            "url": "https://appwrite.io/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Free is $0 with 75K MAU, 500K database reads, 250K writes, 2 GB storage, 5 GB bandwidth and 750K executions. Pro starts at $25/month with $10 monthly compute credits, 2 TB bandwidth and 150 GB storage; additional bandwidth $15/100 GB, storage $2.80/100 GB, reads $0.06/100K and writes $0.10/100K; dedicated DB compute starts $10/month. Enterprise custom."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Appwrite pricing page; product quotas and overages are service-specific."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Pro is a base platform fee plus usage overages; dedicated database compute and SSO add-ons are separate costs."
+        }
+      }
+    }
+  ]
+}

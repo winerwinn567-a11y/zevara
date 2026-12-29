@@ -1,0 +1,923 @@
+{
+  "batchId": "pricing-2026-12-official-source-054",
+  "createdAt": "2026-12-14",
+  "description": "Official-source pricing enrichment for catalog IDs 316–320: Typesense, Elastic Cloud, Grafana Cloud, Datadog and New Relic. Separates cluster runtime, resource-based/serverless usage, product-specific observability meters, annual vs monthly host/user pricing and telemetry ingest rates.",
+  "records": [
+    {
+      "catalogId": 316,
+      "name": "Typesense",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Typesense",
+          "productName": "Typesense Cloud",
+          "productUrl": "https://typesense.org/",
+          "officialHomepageUrl": "https://typesense.org",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Open-source search engine with a managed cloud service billed by cluster runtime and infrastructure consumption.",
+          "primaryJobToBeDone": "Deploy fast typo-tolerant search for websites and applications using self-managed or managed clusters.",
+          "useCases": [
+            "Site search",
+            "Product search",
+            "Autocomplete",
+            "Vector and hybrid search"
+          ],
+          "customerSegments": [
+            "individual",
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Search technology",
+            "Developer tools",
+            "Cloud hosting"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "usage_based",
+          "freePlan": "unknown",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "USD public cloud billing; cluster rates depend on selected configuration and region.",
+          "startingPrice": null,
+          "billingInterval": "usage_based",
+          "billingUnit": "Managed cloud clusters incur a fixed hourly fee while running, plus bandwidth, optional backups, extra disk and support.",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Typesense Cloud Pay-as-you-go",
+              "status": "available",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "Hourly cluster fee depends on selected RAM/CPU configuration; additional bandwidth, backups, extra disk and optional prioritized support.",
+              "priceFormula": "Hourly cluster configuration fee + bandwidth per GB + optional backup storage per GB-month + extra disk per GB-month + optional support",
+              "evidenceRefs": [
+                "typesense-billing"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "cluster_runtime",
+              "planName": "Typesense Cloud Pay-as-you-go",
+              "value": null,
+              "unit": "per-hour cluster rate varies by configuration",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "typesense-billing"
+              ]
+            },
+            {
+              "metric": "bandwidth",
+              "planName": "Typesense Cloud Pay-as-you-go",
+              "value": 0.1,
+              "unit": "USD/GB approximate",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "typesense-billing"
+              ]
+            },
+            {
+              "metric": "backup_storage",
+              "planName": "Typesense Cloud Pay-as-you-go",
+              "value": null,
+              "unit": "USD/GB/month; dashboard quote",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "typesense-billing"
+              ]
+            },
+            {
+              "metric": "extra_disk",
+              "planName": "Typesense Cloud Pay-as-you-go",
+              "value": null,
+              "unit": "USD/GB/month; depends on node configuration",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "typesense-billing"
+              ]
+            }
+          ],
+          "regionalPricing": [],
+          "pricingNotes": "Typesense Cloud is pay-as-you-go without long-term contracts. The cluster fee is fixed per hour for the selected RAM/CPU configuration and continues while the cluster is running, even with no traffic. Bandwidth is approximately $0.09–$0.12/GB depending on region. Optional backups and extra disk are billed per GB-month; prioritized support is optional. Exact cluster price is shown in the live configuration calculator, not a universal flat plan price.",
+          "pricingPageUrl": "https://cloud-help.typesense.org/article/billing-process",
+          "checkedAt": "2026-12-14"
+        },
+        "evidence": [
+          {
+            "id": "typesense-billing",
+            "url": "https://cloud-help.typesense.org/article/billing-process",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Typesense Cloud has pay-as-you-go hourly cluster fees based on selected RAM/CPU configuration; bandwidth is about $0.09–$0.12/GB by region; optional backup storage and extra disk are billed per GB-month; there are no long-term contracts."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Typesense Cloud billing documentation updated 2026-11-02; the fixed hourly cluster charge continues while provisioned."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Do not invent a universal starting price. Exact cluster pricing is configuration-dependent and available in the live cloud calculator."
+        }
+      }
+    },
+    {
+      "catalogId": 317,
+      "name": "Elastic Cloud",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Elastic",
+          "productName": "Elastic Cloud",
+          "productUrl": "https://www.elastic.co/pricing/",
+          "officialHomepageUrl": "https://www.elastic.co",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Hosted and serverless Elastic platform for search, observability and security, with resource-based or usage-based billing.",
+          "primaryJobToBeDone": "Deploy managed Elasticsearch and related search, observability and security solutions in hosted or serverless environments.",
+          "useCases": [
+            "Hosted Elasticsearch",
+            "Serverless search",
+            "Observability",
+            "Security analytics",
+            "Vector search"
+          ],
+          "customerSegments": [
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Search technology",
+            "Observability",
+            "Cybersecurity",
+            "Cloud computing"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "usage_based",
+          "freePlan": "unknown",
+          "freeTrial": "yes",
+          "freeTrialEvidenceRefs": [
+            "elastic-cloud-pricing"
+          ],
+          "currency": "USD",
+          "region": "Pricing varies by cloud provider, region, deployment model and selected resources.",
+          "startingPrice": null,
+          "billingInterval": "usage_based",
+          "billingUnit": "Elastic Cloud Hosted is resource-based; Serverless is usage-based; pay-as-you-go monthly or prepaid. Self-managed licensing is separate.",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Elastic Cloud Hosted",
+              "status": "available",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "Resource-based billing according to cluster capacity and configuration; pay monthly or prepaid.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "elastic-cloud-pricing"
+              ]
+            },
+            {
+              "name": "Elastic Cloud Serverless",
+              "status": "available",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "Usage-based billing for search, observability and security serverless projects; pay monthly or prepaid.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "elastic-cloud-pricing"
+              ]
+            },
+            {
+              "name": "Elastic Self-managed",
+              "status": "available",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "Self-managed deployment with license-based pricing; infrastructure is operated by the customer.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "elastic-cloud-pricing"
+              ]
+            }
+          ],
+          "limits": [],
+          "regionalPricing": [],
+          "pricingNotes": "Elastic Cloud offers Hosted (resource-based), Serverless (usage-based) and Self-managed (license-based) deployment models. Hosted and Serverless support monthly pay-as-you-go or prepaid. Exact prices depend on cloud provider, region, solution and selected resources; the official page directs users to trial or contact sales rather than publishing one universal base price.",
+          "pricingPageUrl": "https://www.elastic.co/pricing/",
+          "checkedAt": "2026-12-14"
+        },
+        "evidence": [
+          {
+            "id": "elastic-cloud-pricing",
+            "url": "https://www.elastic.co/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Elastic Cloud Hosted uses resource-based pricing; Serverless uses usage-based pricing; both offer monthly pay-as-you-go or prepaid billing. Self-managed is license-based. Price varies by cloud, region, solution and configuration."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Elastic pricing comparison page; no universal numeric starting price is published in the captured page."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Exact numeric rates are calculator/configuration-dependent; do not invent a single price for Elastic Cloud."
+        }
+      }
+    },
+    {
+      "catalogId": 318,
+      "name": "Grafana Cloud",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Grafana Labs",
+          "productName": "Grafana Cloud",
+          "productUrl": "https://grafana.com/pricing/",
+          "officialHomepageUrl": "https://grafana.com",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Managed observability platform with a free tier, usage-based Pro services and annual Enterprise commitments.",
+          "primaryJobToBeDone": "Collect, visualize and analyze metrics, logs, traces, profiles and application telemetry.",
+          "useCases": [
+            "Infrastructure monitoring",
+            "Metrics and logs",
+            "Application observability",
+            "Dashboards and alerting",
+            "AI and agent observability"
+          ],
+          "customerSegments": [
+            "individual",
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Observability",
+            "Monitoring",
+            "Developer tools",
+            "Cloud computing"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "yes",
+          "freePlanEvidenceRefs": [
+            "grafana-cloud-pricing"
+          ],
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "USD prices on Grafana Cloud pricing page; volume-based tiered rates apply by product.",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
+          "billingUnit": "Free $0; Pro from $19/month plus usage; Enterprise starts at $25,000/year spend commitment.",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Grafana Cloud Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Always free with usage limits and 14-day retention for metrics, logs, traces, profiles and k6 tests.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "grafana-cloud-pricing"
+              ]
+            },
+            {
+              "name": "Grafana Cloud Pro",
+              "status": "available",
+              "price": 19,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Platform fee from $19/month plus product-specific usage charges; free-tier allowances are included.",
+              "priceFormula": "USD 19/month platform fee + metered product usage above free allowances",
+              "evidenceRefs": [
+                "grafana-cloud-pricing"
+              ]
+            },
+            {
+              "name": "Grafana Cloud Enterprise",
+              "status": "custom_quote",
+              "price": 25000,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "Starts at $25,000/year spend commitment; annual commitment, custom retention, premium support and deployment flexibility.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "grafana-cloud-pricing"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "metrics_active_series",
+              "planName": "Grafana Cloud Free",
+              "value": 10000,
+              "unit": "active series/month",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "grafana-cloud-pricing"
+              ]
+            },
+            {
+              "metric": "metrics_retention",
+              "planName": "Grafana Cloud Free",
+              "value": 14,
+              "unit": "days",
+              "period": null,
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "grafana-cloud-pricing"
+              ]
+            },
+            {
+              "metric": "logs_ingest",
+              "planName": "Grafana Cloud Free",
+              "value": 50,
+              "unit": "GB/month",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "grafana-cloud-pricing"
+              ]
+            },
+            {
+              "metric": "metrics_price",
+              "planName": "Grafana Cloud Pro",
+              "value": 6.5,
+              "unit": "USD/1,000 active series",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "grafana-cloud-pricing"
+              ]
+            },
+            {
+              "metric": "logs_process",
+              "planName": "Grafana Cloud Pro",
+              "value": 0.05,
+              "unit": "USD/GB",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "grafana-cloud-pricing"
+              ]
+            },
+            {
+              "metric": "logs_write",
+              "planName": "Grafana Cloud Pro",
+              "value": 0.4,
+              "unit": "USD/GB",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "grafana-cloud-pricing"
+              ]
+            },
+            {
+              "metric": "logs_retain",
+              "planName": "Grafana Cloud Pro",
+              "value": 0.1,
+              "unit": "USD/GB",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "grafana-cloud-pricing"
+              ]
+            }
+          ],
+          "regionalPricing": [],
+          "pricingNotes": "Grafana Cloud Free is $0 with usage limits and 14-day retention. Pro starts at $19/month platform fee plus usage; metrics Pro starts at $6.50 per 1,000 active series, and Logs Pro starts at $0.05/GB processed, $0.40/GB written and $0.10/GB retained. Enterprise starts at a $25,000 annual spend commitment. Product-specific prices differ across Metrics, Logs, AI, visualization and testing; these examples are not a full bill estimate.",
+          "pricingPageUrl": "https://grafana.com/pricing/",
+          "checkedAt": "2026-12-14"
+        },
+        "evidence": [
+          {
+            "id": "grafana-cloud-pricing",
+            "url": "https://grafana.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Grafana Cloud Free is $0; Pro starts at $19/month plus usage; Enterprise starts at a $25,000/year spend commitment. Metrics Free includes 10k active series and 14-day retention; Metrics Pro starts at $6.50/1k series. Logs Free includes 50 GB/month; Logs Pro rates start at $0.05/GB process, $0.40/GB write and $0.10/GB retain."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Grafana pricing page; prices and allowances vary by product and usage tier."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Grafana Cloud has distinct product-level usage meters. $19/month is the Pro platform fee, not the full cost of all telemetry."
+        }
+      }
+    },
+    {
+      "catalogId": 319,
+      "name": "Datadog",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Datadog",
+          "productName": "Datadog",
+          "productUrl": "https://www.datadoghq.com/pricing/",
+          "officialHomepageUrl": "https://www.datadoghq.com",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Cloud monitoring and security platform with product-specific host, container, event, log, span and data-ingest pricing.",
+          "primaryJobToBeDone": "Monitor infrastructure, applications, logs, networks and security events in one observability platform.",
+          "useCases": [
+            "Infrastructure monitoring",
+            "APM and tracing",
+            "Log management",
+            "Network monitoring",
+            "Cloud security"
+          ],
+          "customerSegments": [
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Observability",
+            "Monitoring",
+            "Cybersecurity",
+            "Cloud computing"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "unknown",
+          "freeTrial": "yes",
+          "currency": "USD",
+          "region": "US list prices shown; selected services and contracts may vary by region, product and billing cadence.",
+          "startingPrice": 15,
+          "billingInterval": "monthly",
+          "billingUnit": "Product-level charges vary by billing unit; Infrastructure Pro $15/host/month annual or $18 month-to-month/on-demand; Infrastructure Enterprise $23 annual or $27 month-to-month.",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Infrastructure Monitoring Pro — Annual",
+              "status": "available",
+              "price": 15,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Per infrastructure host per month, billed annually.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "datadog-pricing"
+              ]
+            },
+            {
+              "name": "Infrastructure Monitoring Pro — Monthly",
+              "status": "available",
+              "price": 18,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Per infrastructure host per month, billed month-to-month or on-demand.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "datadog-pricing"
+              ]
+            },
+            {
+              "name": "Infrastructure Monitoring Enterprise — Annual",
+              "status": "available",
+              "price": 23,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Per infrastructure host per month, billed annually.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "datadog-pricing"
+              ]
+            },
+            {
+              "name": "Infrastructure Monitoring Enterprise — Monthly",
+              "status": "available",
+              "price": 27,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Per infrastructure host per month, billed month-to-month or on-demand.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "datadog-pricing"
+              ]
+            },
+            {
+              "name": "Infrastructure Monitoring Basic",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Contact Sales for per-host pricing.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "datadog-pricing"
+              ]
+            },
+            {
+              "name": "APM",
+              "status": "available",
+              "price": 31,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Per APM host per month, billed annually; month-to-month and on-demand list price is $36/host/month.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "datadog-pricing"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "container_monitoring",
+              "planName": "Infrastructure Monitoring Pro — Annual",
+              "value": 1,
+              "unit": "USD/container/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "datadog-pricing"
+              ]
+            },
+            {
+              "metric": "container_monitoring_hourly",
+              "planName": "Infrastructure Monitoring Pro — Annual",
+              "value": 0.002,
+              "unit": "USD/container-hour",
+              "period": "hourly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "datadog-pricing"
+              ]
+            },
+            {
+              "metric": "custom_metrics",
+              "planName": "Infrastructure Monitoring Pro — Annual",
+              "value": 5,
+              "unit": "USD/100 metrics/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "datadog-pricing"
+              ]
+            },
+            {
+              "metric": "apm_ingest",
+              "planName": "APM",
+              "value": 0.1,
+              "unit": "USD/GB ingested/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "datadog-pricing"
+              ]
+            }
+          ],
+          "regionalPricing": [],
+          "pricingNotes": "Datadog is priced by product and billing unit, not one universal platform subscription. Infrastructure Monitoring Pro is $15/host/month annually or $18 month-to-month/on-demand; Enterprise is $23 annually or $27 monthly/on-demand. APM host is $31/host/month annually or $36 monthly/on-demand; APM ingestion is $0.10/GB. Additional container, custom metrics, logs, spans, network and security products carry separate charges. Infrastructure Basic is contact-sales priced.",
+          "pricingPageUrl": "https://www.datadoghq.com/pricing/list/",
+          "checkedAt": "2026-12-14"
+        },
+        "evidence": [
+          {
+            "id": "datadog-pricing",
+            "url": "https://www.datadoghq.com/pricing/list/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Infrastructure Pro costs $15/host/month annually or $18 month-to-month/on-demand; Infrastructure Enterprise costs $23 annually or $27 monthly; APM is $31/host/month annually or $36 monthly; APM ingest $0.10/GB; container monitoring $1/container/month or $0.002/container-hour; custom metrics $5 per 100/month. Infrastructure Basic is contact sales."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Datadog pricing list; the catalog lists many independent products and billing units."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "Prices are product-level examples, not a bundled Datadog plan. Annual and month-to-month prices must remain distinct."
+        }
+      }
+    },
+    {
+      "catalogId": 320,
+      "name": "New Relic",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "New Relic",
+          "productName": "New Relic",
+          "productUrl": "https://newrelic.com/pricing",
+          "officialHomepageUrl": "https://newrelic.com",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "Usage-based observability platform priced by data ingest and user type, with four editions and a 100 GB monthly free allowance.",
+          "primaryJobToBeDone": "Monitor application performance, infrastructure, logs, traces, digital experience and security telemetry.",
+          "useCases": [
+            "Application performance monitoring",
+            "Infrastructure monitoring",
+            "Log management",
+            "Distributed tracing",
+            "Digital experience monitoring",
+            "AIOps"
+          ],
+          "customerSegments": [
+            "individual",
+            "startup",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Observability",
+            "Monitoring",
+            "Developer tools",
+            "Cybersecurity"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "yes",
+          "freePlanEvidenceRefs": [
+            "newrelic-pricing"
+          ],
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "USD public pricing; EU data center storage adds $0.05/GB/month.",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
+          "billingUnit": "Free tier includes 100 GB ingest/month and one full platform user; paid editions add user charges and usage-based ingest fees.",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "100 GB data ingest/month, one full platform user, unlimited basic users and 500 synthetic checks; no credit card required.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "newrelic-pricing"
+              ]
+            },
+            {
+              "name": "Standard",
+              "status": "available",
+              "price": 10,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "First full platform user $10; up to five full platform users, with additional full users $99 each; $49/core user.",
+              "priceFormula": "USD 10 first full platform user/month + USD 99/additional full platform user/month + USD 49/core user/month + data ingest beyond 100 GB",
+              "evidenceRefs": [
+                "newrelic-pricing"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": 349,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "$349 per full platform user/month with annual commitment or $418.80/user/month pay-as-you-go; unlimited full platform users.",
+              "priceFormula": "USD 349/full platform user/month annual or USD 418.80/user/month monthly pay-as-you-go + usage",
+              "evidenceRefs": [
+                "newrelic-pricing"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Contact Sales for enterprise user pricing and terms.",
+              "priceFormula": null,
+              "evidenceRefs": [
+                "newrelic-pricing"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "metric": "data_ingest",
+              "planName": "Free",
+              "value": 100,
+              "unit": "GB/month",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "newrelic-pricing"
+              ]
+            },
+            {
+              "metric": "synthetic_checks",
+              "planName": "Free",
+              "value": 500,
+              "unit": "checks/month",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "newrelic-pricing"
+              ]
+            },
+            {
+              "metric": "data_ingest_overage_original",
+              "planName": "Standard",
+              "value": 0.4,
+              "unit": "USD/GB",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "newrelic-pricing"
+              ]
+            },
+            {
+              "metric": "data_ingest_overage_plus",
+              "planName": "Standard",
+              "value": 0.6,
+              "unit": "USD/GB",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "newrelic-pricing"
+              ]
+            },
+            {
+              "metric": "eu_data_center",
+              "planName": "Standard",
+              "value": 0.05,
+              "unit": "USD/GB/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "newrelic-pricing"
+              ]
+            },
+            {
+              "metric": "synthetic_overage",
+              "planName": "Standard",
+              "value": 0.005,
+              "unit": "USD/check",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "newrelic-pricing"
+              ]
+            }
+          ],
+          "regionalPricing": [],
+          "pricingNotes": "Free is perpetual and includes 100 GB/month ingest, one full platform user, unlimited basic users, 500 synthetic checks and at least 8 days default retention. Standard: first full platform user $10/month, additional full users $99/month (maximum five), core users $49/month. Pro: $349/full platform user/month annual or $418.80 monthly pay-as-you-go. Enterprise custom. Data ingest beyond 100 GB: $0.40/GB Original or $0.60/GB Data Plus; EU data center adds $0.05/GB/month; extra synthetic checks $0.005 each. No per-host or per-agent charges.",
+          "pricingPageUrl": "https://newrelic.com/info/pricing",
+          "checkedAt": "2026-12-14"
+        },
+        "evidence": [
+          {
+            "id": "newrelic-pricing",
+            "url": "https://newrelic.com/info/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-14",
+            "supports": [
+              "Free includes 100 GB data ingest/month, one full platform user, unlimited basic users and 500 synthetic checks. Original data overage is $0.40/GB; Data Plus $0.60/GB. Standard full platform users: $10 first user and $99 additional; Pro: $349/user/month annual or $418.80 monthly; Core users $49; Enterprise contact sales."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official New Relic pricing page last updated 2026-08-20. No per-host, per-agent or per-container charges."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-14",
+          "reviewer": null,
+          "method": "official_source_review",
+          "notes": "New Relic's price is a combination of ingest and user counts. Keep free ingest allowance, user classes and Data Plus rates distinct."
+        }
+      }
+    }
+  ]
+}

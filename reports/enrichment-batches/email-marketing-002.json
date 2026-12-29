@@ -803,7 +803,7 @@
           "billingUnit": "Comfort starts at $12/month; Free is limited to 250 active subscribers and 2,500 monthly emails; paid pricing scales by active subscriber count.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://www.mailerlite.com/pricing",
-          "checkedAt": "2026-12-05",
+          "checkedAt": "2026-12-13",
           "status": "current",
           "plans": [
             {
@@ -812,11 +812,12 @@
               "price": 0,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "250 active subscribers; 2,500 emails per 30-day period; 2 seats",
+              "billingUnit": "Up to 250 active subscribers; 2,500 monthly emails; 2 seats; 3 automations; 1 website and 1 landing page.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "ml-free-change"
+                "ml-free-change",
+                "ml-pricing-review-20261213"
               ]
             },
             {
@@ -825,11 +826,12 @@
               "price": 12,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Starts at $12/month; pricing based on active subscribers",
+              "billingUnit": "Starts at $12/month; price scales by active subscriber count; 3 user seats; 50 automations.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "ml-price"
+                "ml-price",
+                "ml-pricing-review-20261213"
               ]
             },
             {
@@ -838,11 +840,12 @@
               "price": 25,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Starts at $25/month; unlimited sends and feature use subject to fair use",
+              "billingUnit": "Starts at $25/month; price scales by active subscriber count; unlimited seats and sends subject to fair-use terms.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "ml-price"
+                "ml-price",
+                "ml-pricing-review-20261213"
               ]
             },
             {
@@ -851,14 +854,28 @@
               "price": null,
               "currency": "USD",
               "billingInterval": "custom",
-              "billingUnit": "200,000+ subscribers; custom sending and support",
+              "billingUnit": "Custom pricing for 200,000+ subscribers; dedicated support and custom sending volume.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "ml-price"
+                "ml-price",
+                "ml-pricing-review-20261213"
               ]
             }
-          ]
+          ],
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "no",
+            "trialType": "full_featured",
+            "notes": "Official pricing page states a 14-day premium-feature trial with no credit card required; after the trial, account can remain on Free within its limits.",
+            "evidenceRefs": [
+              "ml-pricing-review-20261213"
+            ]
+          },
+          "freeTrialEvidenceRefs": [
+            "ml-pricing-review-20261213"
+          ],
+          "pricingNotes": "Pricing is usage-based by active subscriber count and send volume. Free: up to 250 active subscribers, 2,500 monthly emails and 2 seats. Comfort starts at $12/month; Power starts at $25/month. Enterprise is custom for 200,000+ subscribers. Paid plan price scales with list size; annual discount may apply."
         },
         "trust": {
           "securityClaims": [],
@@ -916,14 +933,31 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "ml-pricing-review-20261213",
+            "url": "https://www.mailerlite.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-13",
+            "supports": [
+              "Free plan up to 250 active subscribers, 2,500 monthly emails and 2 seats",
+              "Comfort starts at $12/month",
+              "Power starts at $25/month",
+              "Enterprise is custom for 200,000+ subscribers",
+              "14-day premium feature trial; no credit card required",
+              "Pricing scales with active subscriber count and sending volume"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current official pricing page; price tiers are subscriber-volume dependent and applicable taxes may apply."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-05",
+          "reviewedAt": "2026-12-13",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Important change: Free plan limits were reduced June 16, 2026. Do not retain old 500-subscriber/12,000-send claims. Trial availability and plan limits need exact current checkout validation."
+          "notes": "Existing profile updated with current official pricing, free-plan limits and 14-day no-card trial evidence; still in_progress pending independent review."
         }
       }
     },
@@ -1014,7 +1048,7 @@
         "pricing": {
           "pricingModel": "subscription",
           "freePlan": "unknown",
-          "freeTrial": "unknown",
+          "freeTrial": "yes",
           "currency": "USD",
           "region": "United States",
           "startingPrice": null,
@@ -1022,7 +1056,7 @@
           "billingUnit": "Vendor pricing depends on subscriber tier and current selected plan; retrieved pricing content did not expose a stable base amount.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://www.campaignmonitor.com/pricing",
-          "checkedAt": "2026-12-12",
+          "checkedAt": "2026-12-13",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -1031,14 +1065,14 @@
               "price": null,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Contact-tier pricing; exact amount must be selected in vendor calculator",
+              "billingUnit": "Contact-tier pricing; 2,500 monthly sends; exact amount requires selecting a contact count in vendor calculator.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "cm-price"
+                "cm-pricing-review-20261213"
               ],
-              "priceFormula": "Contact-tier pricing; exact amount requires selecting a contact count in the vendor calculator and was not exposed in this fetch.",
-              "priceNotes": "Keep the amount unknown until a fixed contact count is selected and the checkout price is recorded."
+              "priceFormula": "Price depends on selected contact count and monthly/annual billing; no stable amount exposed in current page capture.",
+              "priceNotes": "Keep numeric price null until fixed contact tier and checkout amount are captured."
             },
             {
               "name": "Essentials",
@@ -1046,17 +1080,44 @@
               "price": null,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Contact-tier pricing; exact amount must be selected in vendor calculator",
+              "billingUnit": "Contact-tier pricing; unlimited email sends; exact amount requires selecting a contact count in vendor calculator.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "cm-price"
+                "cm-pricing-review-20261213"
               ],
-              "priceFormula": "Contact-tier pricing; exact amount requires selecting a contact count in the vendor calculator and was not exposed in this fetch.",
-              "priceNotes": "Keep the amount unknown until a fixed contact count is selected and the checkout price is recorded."
+              "priceFormula": "Price depends on selected contact count and monthly/annual billing; no stable amount exposed in current page capture.",
+              "priceNotes": "Keep numeric price null until fixed contact tier and checkout amount are captured."
+            },
+            {
+              "name": "Premier",
+              "status": "available",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Contact-tier pricing; unlimited sends and advanced engagement/support features; exact amount requires selecting a contact count.",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "cm-pricing-review-20261213"
+              ],
+              "priceFormula": "Price depends on selected contact count and monthly/annual billing; no stable amount exposed in current page capture.",
+              "priceNotes": "Keep numeric price null until fixed contact tier and checkout amount are captured."
             }
           ],
-          "pricingNotes": "Current page uses a contact-count selector/calculator. The page references a Free tier, but its eligibility and limits were not sufficiently clear in this fetch; Lite and Essentials numeric amounts were not exposed."
+          "pricingNotes": "The official pricing calculator varies by selected contact count and billing cadence; amounts were not exposed in the captured page, so all normalized numeric prices remain null. The 30-day trial is limited to 500 contacts and 500 sends. Lite has 2,500 monthly sends; Essentials and Premier have unlimited sends. Official page confirms displayed prices are USD and annual purchase saves 10%.",
+          "trialDetails": {
+            "durationDays": 30,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "Official pricing page identifies 500 contacts and 500 email sends for the 30-day free trial. Do not treat this as a permanent free plan.",
+            "evidenceRefs": [
+              "cm-pricing-review-20261213"
+            ]
+          },
+          "freeTrialEvidenceRefs": [
+            "cm-pricing-review-20261213"
+          ]
         },
         "trust": {
           "securityClaims": [],
@@ -1098,14 +1159,32 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "cm-pricing-review-20261213",
+            "url": "https://www.campaignmonitor.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-13",
+            "supports": [
+              "Lite, Essentials and Premier are current pricing tiers",
+              "Trial provides 500 contacts and 500 email sends for 30 days",
+              "Lite includes 2,500 monthly sends",
+              "Essentials and Premier include unlimited email sends",
+              "Pricing varies by contact count and monthly/annual billing",
+              "Annual purchase offers 10% discount",
+              "Displayed prices are USD; additional supported currencies include CAD, EUR, GBP, AUD and NZD"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official page uses a dynamic contact-count calculator; exact numeric amounts were not exposed in this page capture."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-05",
+          "reviewedAt": "2026-12-13",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Pricing page was partially rendered without a stable numeric base price in the retrieved content. Do not invent a starting price. Existing legacy pros/cons remain unverified."
+          "notes": "Pricing tiers, contact-volume pricing, USD currency and 30-day limited trial updated from official pricing page; numeric prices remain null until a fixed contact tier is selected."
         }
       }
     },
@@ -1195,8 +1274,8 @@
         },
         "pricing": {
           "pricingModel": "subscription",
-          "freePlan": "no",
-          "freeTrial": "yes",
+          "freePlan": "unknown",
+          "freeTrial": "unknown",
           "currency": "USD",
           "region": "United States",
           "startingPrice": 12,
@@ -1204,7 +1283,7 @@
           "billingUnit": "Lite starts at $12/month; exact price depends on contact count and send allowance; annual prepay discounts are separate.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://www.constantcontact.com/pricing",
-          "checkedAt": "2026-12-05",
+          "checkedAt": "2026-12-13",
           "status": "current",
           "plans": [
             {
@@ -1217,7 +1296,8 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "cc-price"
+                "cc-price",
+                "constant-contact-pricing-review-20261213"
               ]
             },
             {
@@ -1230,7 +1310,8 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "cc-price"
+                "cc-price",
+                "constant-contact-pricing-review-20261213"
               ]
             },
             {
@@ -1243,10 +1324,12 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "cc-price"
+                "cc-price",
+                "constant-contact-pricing-review-20261213"
               ]
             }
-          ]
+          ],
+          "pricingNotes": "Lite starts at $12/month, Standard at $35/month and Premium at $80/month; actual cost varies by contact count. Monthly email allowances are 10x/12x/24x contacts respectively; overage sends are $0.002 each. Premium includes 500 SMS messages; Lite/Standard can add SMS starting at $10/month USD for 1–500 messages. Annual prepay saves up to 15% (nonprofits up to 30%). The 30-day money-back guarantee is a refund policy, not evidence of a free trial."
         },
         "trust": {
           "securityClaims": [],
@@ -1290,14 +1373,35 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "constant-contact-pricing-review-20261213",
+            "url": "https://www.constantcontact.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-13",
+            "supports": [
+              "Lite starts at $12/month",
+              "Standard starts at $35/month",
+              "Premium starts at $80/month",
+              "Price varies with contact count",
+              "Monthly send limits are 10x, 12x and 24x contacts for Lite, Standard and Premium",
+              "Overage sends cost $0.002 each",
+              "Premium includes 500 SMS messages",
+              "Lite and Standard SMS add-on starts at $10/month USD for 1–500 messages",
+              "Annual prepay discount up to 15%; nonprofit discount up to 30%",
+              "30-day money-back guarantee is a refund policy, not a trial"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official pricing page; all starting prices and SMS add-on values are USD."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-05",
+          "reviewedAt": "2026-12-13",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Prices depend on contact count; overage fees apply. The 30-day money-back guarantee is not a free plan or free trial. Do not label as free."
+          "notes": "Updated official plan pricing, contact-based send allowances, SMS charges and refund-versus-trial distinction; still in_progress pending independent review."
         }
       }
     }
