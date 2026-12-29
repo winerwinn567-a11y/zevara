@@ -921,24 +921,58 @@
         "reviewState": "in_progress",
         "identity": {
           "vendorName": "Shippo",
-          "productName": "Shippo",
-          "productUrl": "https://goshippo.com/pricing",
-          "officialHomepageUrl": "https://goshippo.com",
+          "productName": "Shippo Shipping Platform",
+          "productUrl": "https://goshippo.com/",
+          "officialHomepageUrl": "https://goshippo.com/",
           "lifecycleStatus": "active",
           "formerlyKnownAs": []
         },
+        "overview": {
+          "shortDescription": "Shipping platform for purchasing and managing ecommerce shipping labels, carrier rates, tracking and shipping workflows.",
+          "primaryJobToBeDone": "Create and manage shipping labels and carrier workflows for ecommerce shipments.",
+          "useCases": [
+            "Shipping label creation",
+            "Carrier rate comparison",
+            "Shipment tracking",
+            "Returns and shipping automation",
+            "Ecommerce shipping integrations"
+          ],
+          "customerSegments": [
+            "individual",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": [
+            "Ecommerce",
+            "Retail",
+            "Logistics"
+          ]
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [
+            "web",
+            "api"
+          ],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "available"
+        },
         "pricing": {
-          "pricingModel": "mixed",
+          "pricingModel": "freemium",
           "freePlan": "yes",
-          "freeTrial": "unknown",
+          "freeTrial": "yes",
           "currency": "USD",
-          "region": "USD official vendor display; taxes and regional checkout may vary",
+          "region": "United States official pricing and support view; localized pricing may differ.",
           "startingPrice": 0,
           "billingInterval": "monthly",
-          "billingUnit": "See plan-level units, usage caps and billing basis.",
-          "minimumSeats": null,
+          "billingUnit": "Starter is permanently free up to 30 labels/month. Pro is volume-tiered and billed monthly or annually in advance; subscription periods run in 30-day cycles.",
+          "minimumSeats": 1,
           "pricingPageUrl": "https://goshippo.com/pricing",
-          "checkedAt": "2026-12-26",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -947,11 +981,10 @@
               "price": 0,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "30 labels/mo; 1 login; own carrier $0.05/label.",
-              "minimumQuantity": null,
-              "region": "USD official display",
+              "billingUnit": "Free plan; up to 30 labels per 30-day subscription period; 1 login user. Own-carrier labels cost $0.05 each.",
               "evidenceRefs": [
-                "d16-294-official"
+                "shippo-pricing-current-2026-12-30",
+                "shippo-plan-overview-current-2026-12-30"
               ]
             },
             {
@@ -960,36 +993,51 @@
               "price": 19,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "USD 19/month for 31–200 labels; USD 17/month equivalent billed annually at USD 205/year. Higher monthly tiers: $29 (201–500), $54 (501–1,000), $79 (1,001–2,500), $139 (2,501–5,000), $199 (5,001–10,000).",
-              "minimumQuantity": null,
-              "region": "USD official display",
+              "billingUnit": "31–200 labels per 30-day cycle; month-to-month price $19; up to 5 login users. Annual billing is $205 prepaid for the year (10% discount), approximately $17.08/month effective; pricing page rounds this to $17/month.",
               "evidenceRefs": [
-                "d16-294-official"
+                "shippo-pricing-current-2026-12-30",
+                "shippo-plan-overview-current-2026-12-30",
+                "shippo-shipping-label-pricing-current-2026-12-30"
               ],
               "priceOptions": [
                 {
                   "price": 19,
                   "currency": "USD",
                   "billingInterval": "monthly",
-                  "billingUnit": "31–200 labels/month",
+                  "billingUnit": "Per account/month for 31–200 labels",
+                  "region": "United States",
                   "status": "current",
-                  "checkedAt": "2026-12-26",
+                  "checkedAt": "2026-12-30",
                   "evidenceRefs": [
-                    "shippo-pricing-current-2026-12-26"
+                    "shippo-plan-overview-current-2026-12-30"
                   ]
                 },
                 {
                   "price": 205,
                   "currency": "USD",
                   "billingInterval": "annually",
-                  "billingUnit": "per year; USD 17.08/month equivalent for the 1–200 label tier",
+                  "billingUnit": "Annual prepaid total for 31–200 labels; 10% discount; approximately $17.08/month effective",
+                  "region": "United States",
                   "status": "current",
-                  "checkedAt": "2026-12-26",
+                  "checkedAt": "2026-12-30",
                   "evidenceRefs": [
-                    "shippo-pricing-current-2026-12-26"
+                    "shippo-plan-overview-current-2026-12-30",
+                    "shippo-shipping-label-pricing-current-2026-12-30"
                   ]
                 }
               ]
+            },
+            {
+              "name": "Pro higher-volume tiers",
+              "status": "available",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Monthly fee scales by label volume: $29 for 201–500; $54 for 501–1,000; $79 for 1,001–2,500; $139 for 2,501–5,000; $199 for 5,001–10,000 labels per 30-day cycle. Login-user limits vary by tier.",
+              "evidenceRefs": [
+                "shippo-plan-overview-current-2026-12-30"
+              ],
+              "priceFormula": "Monthly subscription fee by 30-day label-volume tier: USD 29 for 201–500; USD 54 for 501–1,000; USD 79 for 1,001–2,500; USD 139 for 2,501–5,000; USD 199 for 5,001–10,000 labels."
             },
             {
               "name": "Premier",
@@ -997,59 +1045,140 @@
               "price": null,
               "currency": "USD",
               "billingInterval": "custom",
-              "billingUnit": "15+ logins; unlimited shipments.",
-              "minimumQuantity": null,
-              "region": "USD official display",
+              "billingUnit": "Custom pricing for 10,001+ labels/month or enterprise volume; unlimited shipments and dedicated account manager.",
               "evidenceRefs": [
-                "d16-294-official"
+                "shippo-pricing-current-2026-12-30",
+                "shippo-plan-overview-current-2026-12-30"
               ]
             }
           ],
-          "pricingNotes": "Starter free up to 30 labels/mo, one login; own carrier account $0.05/label. Pro $17/mo or $205/year, up to 10,000 labels/mo and 5 logins. Overage $0.08/label. Premier custom, 15+ logins/unlimited shipments. Correction: the pricing page's USD 17/month is the annual-billing equivalent ($205/year), not the month-to-month fee. Official Shippo subscription help lists Pro monthly tiers $19 (31–200 labels), $29 (201–500), $54 (501–1,000), $79 (1,001–2,500), $139 (2,501–5,000), $199 (5,001–10,000). Starter remains free for up to 30 labels/month; own-carrier labels cost $0.05 on Starter and are free on Pro; overage beyond 10,000 is $0.08/label."
-        },
-        "monetization": {
-          "affiliateStatus": "not_checked",
-          "approvedTrackingUrl": null,
-          "approvalCheckedAt": null,
-          "disclosureRequired": true
+          "limits": [
+            {
+              "metric": "labels",
+              "planName": "Starter",
+              "value": 30,
+              "unit": "labels per 30-day cycle",
+              "period": "30_day",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "shippo-plan-overview-current-2026-12-30"
+              ]
+            },
+            {
+              "metric": "labels",
+              "planName": "Pro",
+              "value": 200,
+              "unit": "labels per 30-day cycle at entry Pro tier",
+              "period": "30_day",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "shippo-plan-overview-current-2026-12-30"
+              ]
+            },
+            {
+              "metric": "users",
+              "planName": "Starter",
+              "value": 1,
+              "unit": "login user",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "shippo-pricing-current-2026-12-30"
+              ]
+            },
+            {
+              "metric": "users",
+              "planName": "Pro",
+              "value": 5,
+              "unit": "login users",
+              "period": null,
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "shippo-pricing-current-2026-12-30",
+                "shippo-plan-overview-current-2026-12-30"
+              ]
+            }
+          ],
+          "freePlanEvidenceRefs": [
+            "shippo-pricing-current-2026-12-30",
+            "shippo-plan-overview-current-2026-12-30"
+          ],
+          "freeTrialEvidenceRefs": [
+            "shippo-plan-overview-current-2026-12-30"
+          ],
+          "trialDetails": {
+            "durationDays": 30,
+            "creditCardRequired": "unknown",
+            "trialType": "full_featured",
+            "notes": "Every customer can try Pro free for 30 days; downgrade to Starter before the trial ends to avoid the selected Pro subscription fee. Card requirement is not established by the captured official sources.",
+            "evidenceRefs": [
+              "shippo-plan-overview-current-2026-12-30"
+            ]
+          },
+          "pricingNotes": "The apparent $17 vs $19 conflict is resolved by billing cadence: the official pricing page rounds the annual-billing effective price to $17/month and shows $205/year; the official support article states $19/month when billed monthly or $205 charged upfront for annual billing (10% discount). Store $19 as the month-to-month entry price and $205 as the annual prepaid total; do not store $17 as the monthly-billed price. Pro tier pricing scales by label volume and the billing cycle is 30 days, not necessarily a calendar month. Starter is permanently free up to 30 labels per cycle. The Pro 30-day trial is separate from Starter. Own-carrier labels on Starter are $0.05 each; labels beyond 10,000/month are $0.08 each. API calls not associated with Shippo labels (including tracking, rating and address validation) are billed separately at API Starter rates. Pricing is US-context only.",
+          "monetization": {
+            "affiliateStatus": "not_checked",
+            "approvedTrackingUrl": null,
+            "approvalCheckedAt": null,
+            "disclosureRequired": true
+          }
         },
         "evidence": [
           {
-            "id": "d16-294-official",
+            "id": "shippo-pricing-current-2026-12-30",
             "url": "https://goshippo.com/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-21",
-            "supports": [
-              "Public pricing and plan names",
-              "Published billing interval and selected usage limits/trial details"
-            ],
+            "checkedAt": "2026-12-30",
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official vendor pricing page; selected claims cross-checked, full profile QA pending."
+            "supports": [
+              "Starter is free and supports up to 30 labels per month; one login user.",
+              "Pro pricing page displays monthly/annual billing selection and rounds annual-billed entry pricing to $17/month with $205/year.",
+              "Premier is contact sales/custom; Pro supports up to 10,000 labels with higher-volume tiers.",
+              "Starter own-carrier labels are $0.05 each; overage above 10,000 labels is $0.08 per label.",
+              "API calls not associated with Shippo labels are billed separately."
+            ],
+            "notes": "Official Shippo pricing page; annual display uses a rounded effective monthly value. Support article provides exact monthly charge."
           },
           {
-            "id": "shippo-pricing-current-2026-12-26",
-            "url": "https://goshippo.com/pricing",
-            "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-26",
+            "id": "shippo-plan-overview-current-2026-12-30",
+            "url": "https://support.goshippo.com/hc/en-us/articles/360003855652-Shippo-Subscription-Plan-Overview",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-30",
             "evidenceLevel": "primary",
-            "supports": [
-              "Starter is free for up to 30 labels/month, 1 login; connecting own carrier costs $0.05/label.",
-              "Pro starts at USD 17/month equivalent billed annually ($205/year) for up to 200 labels; monthly 31–200 tier is USD 19/month.",
-              "Monthly Pro label tiers: USD 29 (201–500), $54 (501–1,000), $79 (1,001–2,500), $139 (2,501–5,000), $199 (5,001–10,000).",
-              "Pro includes up to 5 user logins and free own-carrier connection; overage beyond 10,000 labels is $0.08/label.",
-              "Premier custom, 15+ users and unlimited shipments."
-            ],
             "reviewer": null,
-            "notes": "Official Shippo pricing page and support subscription table reconciled 2026-12-27; annual equivalent is distinguished from month-to-month price."
+            "supports": [
+              "All customers start on free Starter up to 30 labels per month.",
+              "Pro has a 30-day free trial; downgrade before the trial ends to avoid the selected subscription fee.",
+              "Entry Pro costs $19/month for 31–200 labels or $205 charged annually in advance (10% discount).",
+              "Higher monthly tiers are $29 for 201–500; $54 for 501–1,000; $79 for 1,001–2,500; $139 for 2,501–5,000; and $199 for 5,001–10,000 labels.",
+              "Subscription periods and label-volume limits reset every 30 days, not on the first day of the calendar month."
+            ],
+            "notes": "Official support plan overview resolves monthly versus annual effective pricing; payment-card requirement not stated in the captured article."
+          },
+          {
+            "id": "shippo-shipping-label-pricing-current-2026-12-30",
+            "url": "https://goshippo.com/shipping/shipping-label-pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Shippo describes Pro as $19/month or $17/month billed annually for up to 200 labels; this explicitly identifies $17 as annual-billing effective price.",
+              "Starter covers up to 30 labels/month; Premier is custom pricing."
+            ],
+            "notes": "Official Shippo explanatory pricing page; its stated comparison date is September 30, 2026."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-21",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
-          "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Selected pricing claims checked; full profile QA and schema validation pending."
+          "notes": "Canonical Shippo profile reconciled into the existing cohort batch after duplicate-ID detection. The temporary standalone file was only a staging duplicate and is not retained. Official-source context is recorded; independent claim-level verification remains outstanding."
         }
       }
     },
