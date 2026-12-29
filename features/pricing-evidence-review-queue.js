@@ -17,7 +17,7 @@ function normalizeEvidenceUrl(value) {
     if (url.protocol !== "https:") return "";
     url.hash = "";
     url.search = "";
-    if (url.pathname.length > 1) url.pathname = url.pathname.replace(/\\/+$/, "");
+    if (url.pathname.length > 1) url.pathname = url.pathname.replace(/\/+$/, "");
     return url.href;
   } catch (_) {
     return "";
@@ -27,8 +27,8 @@ function normalizeEvidenceUrl(value) {
 function normalizeClaimText(value) {
   return String(value || "")
     .toLowerCase()
-    .replace(/[\\u2010-\\u2015]/g, "-")
-    .replace(/\\s+/g, " ")
+    .replace(/[\u2010-\u2015]/g, "-")
+    .replace(/\s+/g, " ")
     .trim();
 }
 
@@ -43,7 +43,7 @@ function projectDate(value) {
 }
 
 function evidenceIsFresh(checkedAt, referenceDate) {
-  if (typeof checkedAt !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(checkedAt)) return false;
+  if (typeof checkedAt !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(checkedAt)) return false;
   const checkedMs = Date.parse(checkedAt + "T00:00:00Z");
   const referenceMs = Date.parse(referenceDate + "T00:00:00Z");
   if (!Number.isFinite(checkedMs) || !Number.isFinite(referenceMs)) return false;
@@ -53,7 +53,7 @@ function evidenceIsFresh(checkedAt, referenceDate) {
 
 function profileContainsSignalClaim(signal, pricing) {
   const match = String(signal.match || "");
-  const numbers = [...match.matchAll(/\\d+(?:\\.\\d+)?/g)].map(item => Number(item[0]));
+  const numbers = [...match.matchAll(/\d+(?:\.\d+)?/g)].map(item => Number(item[0]));
   const plans = Array.isArray(pricing.plans) ? pricing.plans : [];
   if (signal.type === "price") {
     const prices = [pricing.startingPrice];
