@@ -1,7 +1,7 @@
 # D1.6 Live Official-Source Review — Batch 003
 
 Date: 2026-12-29  
-Status: source discovery/capture completed; **not independent verification** and not a completion claim.
+Status: live refresh/recheck of existing profiles completed; **not new profile coverage, independent verification, or a completion claim**.
 
 ## Execution result
 
