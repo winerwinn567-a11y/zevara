@@ -1675,7 +1675,7 @@
           "billingUnit": "Pro price displayed as $8.75 per user/month when paying monthly; temporary 50% offer shown as $4.38.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://slack.com/pricing",
-          "checkedAt": "2026-12-12",
+          "checkedAt": "2026-12-29",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -1688,7 +1688,8 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "slack-price"
+                "slack-price",
+                "slack-pricing-live-2026-12-29"
               ]
             },
             {
@@ -1701,7 +1702,8 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "slack-price"
+                "slack-price",
+                "slack-pricing-live-2026-12-29"
               ],
               "priceOptions": [
                 {
@@ -1712,7 +1714,7 @@
                   "region": "USD pricing",
                   "countryCode": null,
                   "status": "current",
-                  "checkedAt": "2026-12-12",
+                  "checkedAt": "2026-12-29",
                   "promotionDurationMonths": null,
                   "promotionEligibility": null,
                   "evidenceRefs": [
@@ -1727,11 +1729,26 @@
                   "region": "USD pricing",
                   "countryCode": null,
                   "status": "current",
-                  "checkedAt": "2026-12-12",
+                  "checkedAt": "2026-12-29",
                   "promotionDurationMonths": null,
                   "promotionEligibility": null,
                   "evidenceRefs": [
                     "slack-price"
+                  ]
+                },
+                {
+                  "price": 4.38,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "50% promotional price per user/month for the first 3 months; standard rate $8.75 thereafter",
+                  "region": "United States",
+                  "countryCode": "US",
+                  "status": "promotional",
+                  "checkedAt": "2026-12-29",
+                  "promotionDurationMonths": 3,
+                  "promotionEligibility": "Online Pro purchase within the first 7 days after creating a team; monthly billing only; 50% off for the first 3 months, then standard price applies.",
+                  "evidenceRefs": [
+                    "slack-pricing-live-2026-12-29"
                   ]
                 }
               ]
@@ -1746,7 +1763,8 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "slack-price"
+                "slack-price",
+                "slack-pricing-live-2026-12-29"
               ],
               "priceOptions": [
                 {
@@ -1757,7 +1775,7 @@
                   "region": "USD pricing",
                   "countryCode": null,
                   "status": "current",
-                  "checkedAt": "2026-12-12",
+                  "checkedAt": "2026-12-29",
                   "promotionDurationMonths": null,
                   "promotionEligibility": null,
                   "evidenceRefs": [
@@ -1772,11 +1790,26 @@
                   "region": "USD pricing",
                   "countryCode": null,
                   "status": "current",
-                  "checkedAt": "2026-12-12",
+                  "checkedAt": "2026-12-29",
                   "promotionDurationMonths": null,
                   "promotionEligibility": null,
                   "evidenceRefs": [
                     "slack-price"
+                  ]
+                },
+                {
+                  "price": 9,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "50% promotional price per user/month for the first 3 months; standard rate $18 thereafter",
+                  "region": "United States",
+                  "countryCode": "US",
+                  "status": "promotional",
+                  "checkedAt": "2026-12-29",
+                  "promotionDurationMonths": 3,
+                  "promotionEligibility": "Online Business+ purchase within the first 7 days after creating a team; monthly billing only; 50% off for the first 3 months, then standard price applies.",
+                  "evidenceRefs": [
+                    "slack-pricing-live-2026-12-29"
                   ]
                 }
               ]
@@ -1791,14 +1824,16 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "slack-price"
+                "slack-price",
+                "slack-pricing-live-2026-12-29"
               ]
             }
           ],
           "freePlanEvidenceRefs": [
-            "slack-price"
+            "slack-price",
+            "slack-pricing-live-2026-12-29"
           ],
-          "pricingNotes": "The current official page shows Pro at $8.75/user/month monthly or $7.25 annually, and Business+ at $18 monthly or $15 annually. A temporary Pro discount is displayed; terms were not fully captured.",
+          "pricingNotes": "Current official pricing page rechecked 2026-12-29: Free is $US0; Pro is $US8.75/user/month monthly or $US7.25/user/month annually; Business+ is $US18/user/month monthly or $US15/user/month annually; Enterprise+ is custom. A 50% discount applies to eligible online Pro or Business+ monthly purchases made within the first 7 days after creating a team, for the first 3 months only. It excludes annual subscriptions and Enterprise+; standard pricing applies after the discount period. Amounts are explicitly labelled USD on the official page.",
           "limits": [
             {
               "metric": "Message history",
@@ -1883,6 +1918,22 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "slack-pricing-live-2026-12-29",
+            "url": "https://slack.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "Free is $US0 forever; 90-day message history and up to 10 app integrations.",
+              "Pro is $US8.75/user/month monthly or $US7.25/user/month annually.",
+              "Business+ is $US18/user/month monthly or $US15/user/month annually.",
+              "Enterprise+ pricing is custom; contact sales.",
+              "50% off Pro and Business+ monthly purchases for the first 3 months when purchased online within the first 7 days of creating a team; not available for annual subscriptions or Enterprise+; standard price applies after the discount period."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official pricing page redirects to an en-NZ route but labels amounts explicitly as $US; promotion terms captured from the same page."
           }
         ],
         "review": {
