@@ -108,6 +108,7 @@ function evidenceSupportsSignal(signal, supportedText) {
   return false;
 }
 
+// Keep source-page matches separate from independent human verification and preserve unmatched claim work.
 function matchingEvidenceIds(signal, profile, referenceDate) {
   const sourceUrl = normalizeEvidenceUrl(signal.sourceUrl);
   if (!sourceUrl || !profile || !Array.isArray(profile.evidence)) return [];
