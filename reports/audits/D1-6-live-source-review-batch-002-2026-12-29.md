@@ -135,3 +135,8 @@ All affected profiles remain in `in_progress`; none was promoted to `verified`. 
 3. Repair broad or mismatched candidate URLs (e.g. Twilio Segment ID 227) and keep quote-only vendors price-unknown.
 4. Continue non-overlapping canonical-page batches of at least 100; do not repeat batch 001 or batch 002 pages.
 5. Keep D1.6 open until every profile has a complete plan contract, explicit price/currency/billing/usage/trial terms or a documented unknown, and independent claim review. No Main merge or Production deployment before QA passes.
+
+
+## Post-correction full-catalog refresh
+
+This batch is complete. The full-catalog official-source audit and per-tool evidence queue must be regenerated against the updated profile data in this branch; the previous report-only snapshot predates the batch-002 corrections.
