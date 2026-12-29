@@ -58,3 +58,7 @@ This correction prevents duplicate work and supersedes the report's “remaining
 
 ## Full-catalog refresh trigger
 The profile reconciliation above is complete. This documentation commit uses the catalog workflow's required `source audit` trigger phrase so the full 1,250-profile live source audit and review queue can be regenerated against the latest branch state. This refresh is required before selecting any further profile batch because the previously inspected report-branch queue predates these profile changes.
+
+
+## Post-correction audit trigger
+Catalog foundation and BENITEZH regression tests passed on the corrected branch head. This source-audit marker requests a fresh full-catalog audit and queue rebuild after the CloudTalk/Shippo reconciliation and schema corrections. Previous queue snapshots predate these changes and must not be used for new batch selection.
