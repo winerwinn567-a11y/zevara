@@ -23,3 +23,13 @@ A targeted follow-up capture of the 34 profiles in the persisted review queue wh
 
 ## Next action
 For each profile, inspect the exact plan, amount, currency, billing basis, eligibility, usage limit and regional context against the page text; record conflicts or unknowns explicitly. A reviewer must independently approve each claim before any status can change. Do not count this capture batch as 34 independently verified profiles.
+
+## Signal-text triage — 2026-12-30
+
+A literal, case-insensitive text-presence pass was run against the captured markdown for the 34-page cohort:
+- 34/34 page captures returned HTTP 200.
+- 78 extracted signal labels were compared; 73 were literal matches and 5 were not found by the simple matcher.
+- Manual-context flags (not automatic claim failures): Trello ID 75 — `Free plan`; Acuity Scheduling ID 202 — `monthly`; Prezi ID 363 — `FREE trial`; Zoho Inventory ID 547 — `1 user`; Lawmatics ID 740 — `Contact sales`.
+- These are only text-matcher discrepancies. They may arise from case, wording, formatting, rendered content or context. They must be checked against the actual page meaning before deciding whether a candidate signal is supported.
+- The other 73 literal matches are not claim verification either; matching a phrase does not prove plan scope, currentness, currency, billing cadence or eligibility.
+- The full Firecrawl job returned 34 completed operations (indices 0–33); the status endpoint's inline response limit exposed only 32 in the first aggregate extraction, so the final two records were checked separately.
