@@ -997,12 +997,12 @@
           "currency": null,
           "region": "Enterprise legal and compliance teams",
           "startingPrice": null,
-          "billingInterval": "monthly",
-          "billingUnit": "Exterro platform products for eDiscovery, legal hold, privacy and digital forensics are sold through enterprise consultation; no public numeric pricing is displayed.",
+          "billingInterval": "custom",
+          "billingUnit": "Vendor sells broad eDiscovery/data-risk products via demo and sales quote. AWS Marketplace separately lists Exterro Review at $43,400 for a 12-month contract covering unlimited review licenses up to 500GB data; this is one product-specific channel offer, not a universal Exterro platform starting price.",
           "minimumSeats": null,
-          "pricingPageUrl": null,
-          "checkedAt": "2026-12-23",
-          "status": "custom_quote",
+          "pricingPageUrl": "https://www.exterro.com/about/contact-us",
+          "checkedAt": "2026-12-30",
+          "status": "requires_confirmation",
           "plans": [
             {
               "name": "Exterro platform",
@@ -1010,13 +1010,24 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
+              "billingUnit": "Broad platform and module pricing requires a vendor quote.",
               "evidenceRefs": [
-                "exterro-pricing-20261217"
-              ],
-              "billingUnit": "Request a demo and sales consultation for product bundle and enterprise pricing; no public numeric rate.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code and a consistent billing basis."
+                "exterro-contact-current-2026-12-30"
+              ]
+            },
+            {
+              "name": "Exterro Review — AWS Marketplace 12-month contract",
+              "status": "requires_confirmation",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "Marketplace lists $43,400 per 12 months for unlimited review licenses up to 500GB data; additional AWS infrastructure costs may apply. Currency code not explicit in the captured listing.",
+              "evidenceRefs": [
+                "exterro-review-aws-marketplace-current-2026-12-30"
+              ]
             }
-          ]
+          ],
+          "pricingNotes": "Exterro's official site is demo/contact-led and does not publish a universal rate card. AWS Marketplace lists a specific Exterro Review 12-month contract at $43,400, covering unlimited review licenses up to 500GB data; additional AWS infrastructure costs may apply. This is not necessarily the same product scope as the broader Exterro Legal GRC/eDiscovery platform in the catalog. Keep the overall profile requires_confirmation; do not use $43,400 as a universal starting price."
         },
         "evidence": [
           {
@@ -1046,14 +1057,41 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Exterro eDiscovery product page rechecked 2026-12-23; enterprise demo-led pricing remains unpriced."
+          },
+          {
+            "id": "exterro-contact-current-2026-12-30",
+            "url": "https://www.exterro.com/about/contact-us",
+            "sourceType": "official_product_or_pricing_page",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Exterro directs prospects to contact its team for software information or a demo.",
+              "The public contact/demo pages do not disclose a general numeric subscription rate."
+            ],
+            "notes": "Official Exterro contact page checked 2026-12-30."
+          },
+          {
+            "id": "exterro-review-aws-marketplace-current-2026-12-30",
+            "url": "https://aws.amazon.com/marketplace/pp/prodview-xi36j4kzmpddq",
+            "sourceType": "official_marketplace",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "AWS Marketplace lists Exterro Review at $43,400 for a 12-month contract.",
+              "The offer covers unlimited review licenses up to 500GB data.",
+              "Additional AWS infrastructure costs may apply; the listing is product-specific and not a universal Exterro platform rate."
+            ],
+            "notes": "Official AWS Marketplace listing; currency code not explicit in capture; retain as channel-specific requires_confirmation signal."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-23",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official Exterro eDiscovery product page rechecked 2026-12-23. Enterprise suite scope and demo-led sales path reconfirmed; numeric pricing and free/trial terms remain unknown. Profile remains in_progress."
+          "notes": "Official Exterro eDiscovery product page rechecked 2026-12-23. Enterprise suite scope and demo-led sales path reconfirmed; numeric pricing and free/trial terms remain unknown. Profile remains in_progress. Added AWS Marketplace product-specific contract price; broad platform remains quote-based and requires scope confirmation."
         }
       }
     },
