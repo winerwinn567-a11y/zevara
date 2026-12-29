@@ -3,14 +3,17 @@
 ## Scope
 This addendum follows the earlier cohort 201–300 context review and source-discovery reports. It records only new structured-profile actions and the current status of the Twilio Segment overage discrepancy. It does not repeat the 100-profile queue inventory.
 
-## 1. Shippo (catalog ID 294) — missing structured record added
-A recursive repository-tree check found no Shippo-named profile file and no structured Shippo record in the previously cited `D1-6-pricing-profiles-101-120.json`. The prior report's statement that the Shippo profile already existed in that file was incorrect. The existing file contains a different catalog cohort.
+## 1. Shippo (catalog ID 294) — duplicate profile reconciled into canonical batch
 
-Created:
-- `reports/enrichment-batches/shippo-pricing-001.json`
-- Commit: `584d63f8e77a384e9764d121bb871158d4876da7`
+A later recursive-tree and exact-record check found that catalog ID 294 **already existed** in `reports/enrichment-batches/D1-6-pricing-profiles-101-120.json`. The earlier assumption in the initial gap note that this file contained no Shippo record was incorrect. A temporary standalone file `reports/enrichment-batches/shippo-pricing-001.json` was created from that incorrect assumption and caused the CI duplicate-profile failure.
 
-Current official source reconciliation:
+Correction completed:
+- Merged the newer, more complete official-source profile into the existing canonical record in `D1-6-pricing-profiles-101-120.json`.
+- Removed the redundant `shippo-pricing-001.json` file.
+- Added a structured usage-price formula for the higher-volume Pro tiers to avoid a misleading null-price available plan.
+- Kept the canonical profile `reviewState: in_progress`; no claim is independently verified.
+
+Current official-source reconciliation:
 - Starter: permanently free up to 30 labels per 30-day subscription cycle.
 - Pro entry tier: USD 19/month for 31–200 labels, up to 5 login users.
 - Annual option: USD 205 prepaid for the year (10% discount), approximately USD 17.08/month effective; pricing page rounds this to USD 17/month. USD 17 is not the month-to-month subscription fee.
@@ -24,8 +27,6 @@ Official sources:
 - https://goshippo.com/pricing
 - https://support.goshippo.com/hc/en-us/articles/360003855652-Shippo-Subscription-Plan-Overview
 - https://goshippo.com/shipping/shipping-label-pricing
-
-The new record remains `reviewState: in_progress`; no claim is independently verified.
 
 ## 2. Twilio Segment (catalog ID 227) — overage note refined, conflict remains
 Updated existing record in `reports/enrichment-batches/pricing-2026-12-official-source-036.json` (commit `c09c0766312c9f52c7ccbea7a1e6975c468175ba`).
