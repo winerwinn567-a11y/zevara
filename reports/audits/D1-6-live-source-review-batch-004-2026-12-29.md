@@ -198,3 +198,7 @@ Two profile updates were made only after comparing the returned official page te
 
 - **AdvancedMD (ID 695):** updated MedSpa from $279 to $278/provider/month; added the current Billing Services range of $229–$1,070/provider/month and separate encounter-based rates ($0.87–$1.74 per claim for practice management; $1.08–$2.17 when bundled with EHR). Currency remains unconfirmed because the page uses dollar symbols only. The older 4–8% of collections claim was not reconfirmed, so overall pricing is held at `requires_confirmation`.
 - **Doxy.me (ID 709):** refreshed official pricing evidence to 2026-12-29 and recorded the page's explicit 30-day free-trial CTA. Trial plan scope and card requirement are not stated and remain unknown; the separate Free $0 plan is not conflated with the trial.
+
+
+- **CosmoLex (ID 746):** refreshed official evidence to 2026-12-29; recorded the 10-day free trial and explicit no-credit-card requirement. Existing Launch/Core/Pro list prices and annual savings were reconfirmed; amounts remain text-only because ISO currency is not explicit.
+- **Logikcull (ID 751):** refreshed official evidence to 2026-12-29; recorded the no-commit sample-matter test, unlimited users/projects/downloads, 10 GB minimum and that a payment card is added only when the customer proceeds to upload data. No fixed trial duration or public numeric per-GB rate is stated.
