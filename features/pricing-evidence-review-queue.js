@@ -99,17 +99,6 @@ function evidenceSupportsSignal(signal, supportedText) {
 }
 
 function matchingEvidenceIds(signal, profile, referenceDate) {
-");
-      return new RegExp("(?:\\\\$|\\\\busd\\\\s*)" + escaped + "\\\\b", "i").test(supportedText);
-    });
-  }
-  if (signal.type === "trial" || signal.type === "free_trial") {
-    return /free trial/.test(supportedText);
-  }
-  return false;
-}
-
-function matchingEvidenceIds(signal, profile, referenceDate) {
   const sourceUrl = normalizeEvidenceUrl(signal.sourceUrl);
   if (!sourceUrl || !profile || !Array.isArray(profile.evidence)) return [];
   if (!profileContainsSignalClaim(signal, profile.pricing || {})) return [];
