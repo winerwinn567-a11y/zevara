@@ -194,3 +194,7 @@ Two profile updates were made only after comparing the returned official page te
 - **Jobber (ID 714):** refreshed official pricing evidence to 2026-12-29; recorded annual-prepaid new-customer offer end time (2026-12-31 11:59 p.m. PT), eligibility and renewal amounts. Core $22 for 12 months then $29; Connect $75 then $99; Grow $112 then $149. USD is explicit. Promotional rates remain distinct from standard prices.
 - Both profiles remain `in_progress`; no independent verification or `verified` promotion occurred.
 - Other sampled profiles (Guesty 666, D2L 668, Healthie 706, Doxy.me 709, Follow Up Boss 732) already had matching current claims/evidence or an unresolved ambiguity. They were not needlessly rewritten.
+
+
+- **AdvancedMD (ID 695):** updated MedSpa from $279 to $278/provider/month; added the current Billing Services range of $229–$1,070/provider/month and separate encounter-based rates ($0.87–$1.74 per claim for practice management; $1.08–$2.17 when bundled with EHR). Currency remains unconfirmed because the page uses dollar symbols only. The older 4–8% of collections claim was not reconfirmed, so overall pricing is held at `requires_confirmation`.
+- **Doxy.me (ID 709):** refreshed official pricing evidence to 2026-12-29 and recorded the page's explicit 30-day free-trial CTA. Trial plan scope and card requirement are not stated and remain unknown; the separate Free $0 plan is not conflated with the trial.
