@@ -97,18 +97,12 @@ function evidenceSupportsSignal(signal, supportedText) {
     const supportedAmounts = [...supportedText.matchAll(/(?:\$|usd\s*)(\d+(?:\.\d+)?)/gi)].map(item => Number(item[1]));
     return amounts.some(amount => supportedAmounts.includes(amount));
   }
-  if (signal.type === "trial" || signal.type === "free_trial") {
-    return /free trial/.test(supportedText);
-  }
-  if (signal.type === "free_plan") {
-    return /free plan|free forever|\\bfree\\s+usd\\s*0/.test(supportedText);
-  }
-  if (signal.type === "custom_quote") {
-    return /custom quote|custom pricing|contact for pricing|contact sales|request a quote/.test(supportedText);
-  }
+  if (signal.type === "trial" || signal.type === "free_trial") return /free trial/.test(supportedText);
+  if (signal.type === "free_plan") return /free plan|free forever|\bfree\s+usd\s*0/.test(supportedText);
+  if (signal.type === "custom_quote") return /custom quote|custom pricing|contact for pricing|contact sales|request a quote/.test(supportedText);
   if (signal.type === "billing_interval") {
     const match = normalizeClaimText(signal.match);
-    if (/monthly|per month|\\/month/.test(match)) return /monthly|per month|\\/month/.test(supportedText);
+    if (/monthly|per month|\/month/.test(match)) return /monthly|per month|\/month/.test(supportedText);
     if (/annual|yearly|billed annually|billed yearly/.test(match)) return /annual|yearly|billed annually|billed yearly/.test(supportedText);
   }
   return false;
