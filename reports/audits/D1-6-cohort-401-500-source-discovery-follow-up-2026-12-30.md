@@ -46,3 +46,7 @@ The three remaining profiles from the original 10-item no-source slice now have 
 - ID 436 received a targeted structured profile correction for currency, billing cadence, trial and AI-credit basis.
 - This closes source discovery only. It does not independently verify all candidate claims or resolve the remaining 9 reachable/no-signal cases and 71 candidate-signal profiles.
 - No claim was promoted to `verified`; no catalog/Main or Production changes were made. Regenerate the full 1,250-profile audit/queue after CI becomes available.
+
+
+## Full-catalog refresh trigger
+The cohort follow-up changed canonical profile evidence (Estuary ID 474 and MeisterTask ID 436) and resolved the remaining source-discovery gaps. A full 1,250-profile official-source audit and pricing-review queue rebuild is required now; this commit message intentionally includes `source audit` so the existing no-cost GitHub Actions workflow runs its source-audit, queue-build and report-persistence steps. The audit results, not this note, determine the refreshed queue state.
