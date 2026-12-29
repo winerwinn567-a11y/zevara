@@ -184,3 +184,13 @@
 - Vercel Preview for exact head `30e8973` is READY: https://benitezh-rflw7oh89-winerwinn.vercel.app.
 - Production remains on Main `92c2af33298c07dbe1b366b46ff462e90360e17e`. PR #208 remains Draft/open/unmerged.
 - Batch 004 remains source capture only. Field-level reconciliation of the 100 selected profiles is still pending; no independent claim verification is implied.
+
+
+## Field-level corrections from batch 004 — 2026-12-29
+
+Two profile updates were made only after comparing the returned official page text with the existing profile fields:
+
+- **SimplePractice (ID 691):** refreshed official pricing evidence to 2026-12-29; recorded that the 30-day trial explicitly requires no credit card. The trial begins on Plus; converting within the first 7 days qualifies for 50% off 3 months, otherwise standard pricing applies. Standard monthly prices remain $49/$79/$99 and are not replaced by promotional amounts.
+- **Jobber (ID 714):** refreshed official pricing evidence to 2026-12-29; recorded annual-prepaid new-customer offer end time (2026-12-31 11:59 p.m. PT), eligibility and renewal amounts. Core $22 for 12 months then $29; Connect $75 then $99; Grow $112 then $149. USD is explicit. Promotional rates remain distinct from standard prices.
+- Both profiles remain `in_progress`; no independent verification or `verified` promotion occurred.
+- Other sampled profiles (Guesty 666, D2L 668, Healthie 706, Doxy.me 709, Follow Up Boss 732) already had matching current claims/evidence or an unresolved ambiguity. They were not needlessly rewritten.
