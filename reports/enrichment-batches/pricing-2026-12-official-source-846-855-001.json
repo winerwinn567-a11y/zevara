@@ -50,23 +50,49 @@
           "pricingModel": "subscription",
           "freePlan": "no",
           "freePlanEvidenceRefs": [
-            "vendor-pricing-846-2026-12-17"
+            "vendor-pricing-846-2026-12-17",
+            "vendor-pricing-846-2026-12-29"
           ],
-          "freeTrial": "yes",
+          "freeTrial": "unknown",
           "freeTrialEvidenceRefs": [
-            "vendor-pricing-846-2026-12-17"
+            "vendor-pricing-846-2026-12-29"
           ],
-          "currency": null,
-          "region": "Region and room-count based",
-          "startingPrice": null,
+          "currency": "USD",
+          "region": "USD display; price varies by bookable-room and property configuration",
+          "startingPrice": 39,
           "billingInterval": "monthly",
-          "billingUnit": "Official page offers 30-day free trial. Monthly subscription varies by room count and region; Basic also has a variable 1% booking fee. Exact amount requires room count and regional quote.",
+          "billingUnit": "Basics from US$39/month plus 1% booking fee; Pro from US$179/month with a displayed three-month-free offer. Price varies by room/property configuration; offer eligibility and billing basis require confirmation.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.littlehotelier.com/pricing/",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-29",
           "status": "current",
-          "plans": [],
-          "pricingNotes": "Official page offers 30-day free trial. Monthly subscription varies by room count and region; Basic also has a variable 1% booking fee. Exact amount requires room count and regional quote."
+          "plans": [
+            {
+              "name": "Basics",
+              "status": "available",
+              "price": 39,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Displayed starting price; room/property configuration affects final price; 1% booking fee.",
+              "evidenceRefs": [
+                "vendor-pricing-846-2026-12-29"
+              ],
+              "priceNotes": "Official page display; final configured amount and tax may vary."
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": 179,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Displayed starting price; room/property configuration affects final price; page shows three months free.",
+              "evidenceRefs": [
+                "vendor-pricing-846-2026-12-29"
+              ],
+              "priceNotes": "Three-month offer is kept separate from the recurring list price; eligibility/terms not fully captured."
+            }
+          ],
+          "pricingNotes": "Basics from US$39/month plus 1% booking fee; Pro from US$179/month with a displayed three-month-free offer. Price varies by room/property configuration; offer eligibility and billing basis require confirmation."
         },
         "evidence": [
           {
@@ -84,6 +110,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor pricing or help-center page checked 2026-12-17. Draft only; independent review required."
+          },
+          {
+            "id": "vendor-pricing-846-2026-12-29",
+            "url": "https://www.littlehotelier.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "The captured official page displays Basics from US$39/month plus a 1% booking fee.",
+              "The captured official page displays Pro from US$179/month and a 'Free 3 months' offer.",
+              "Displayed pricing is generated using bookable-room and property inputs; exact configured price and promotion eligibility require confirmation."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official vendor pricing page captured 2026-12-29. Capture is not independent claim verification; profile remains in_progress."
           }
         ],
         "review": {
@@ -429,23 +469,61 @@
           "pricingModel": "subscription",
           "freePlan": "no",
           "freePlanEvidenceRefs": [
-            "vendor-pricing-850-2026-12-17"
+            "vendor-pricing-850-2026-12-17",
+            "vendor-pricing-850-2026-12-29"
           ],
-          "freeTrial": "yes",
+          "freeTrial": "unknown",
           "freeTrialEvidenceRefs": [
-            "vendor-pricing-850-2026-12-17"
+            "vendor-pricing-850-2026-12-29"
           ],
-          "currency": "AUD",
-          "region": "AUD pricing; starting price dynamically displayed and depends on room count",
-          "startingPrice": null,
+          "currency": "USD",
+          "region": "USD pricing-page display; per property/month; groups and chains custom quote",
+          "startingPrice": 135,
           "billingInterval": "monthly",
-          "billingUnit": "Official page offers a 14-day free trial. Starting prices are AUD/month for a five-room property, but numeric values are dynamically masked in retrieved content; exact amount requires quote. Monthly per-property billing; tax excluded.",
+          "billingUnit": "SiteMinder from US$135/property/month; SiteMinder Plus from US$179/property/month; groups and chains custom quote. Trial duration not reconfirmed in this capture.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.siteminder.com/pricing/",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-29",
           "status": "current",
-          "plans": [],
-          "pricingNotes": "Official page offers a 14-day free trial. Starting prices are AUD/month for a five-room property, but numeric values are dynamically masked in retrieved content; exact amount requires quote. Monthly per-property billing; tax excluded."
+          "plans": [
+            {
+              "name": "SiteMinder",
+              "status": "available",
+              "price": 135,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Starting price per property/month.",
+              "evidenceRefs": [
+                "vendor-pricing-850-2026-12-29"
+              ],
+              "priceNotes": "Displayed USD amount; final terms depend on property and contract."
+            },
+            {
+              "name": "SiteMinder Plus",
+              "status": "available",
+              "price": 179,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Starting price per property/month.",
+              "evidenceRefs": [
+                "vendor-pricing-850-2026-12-29"
+              ],
+              "priceNotes": "Displayed USD amount; final terms depend on property and contract."
+            },
+            {
+              "name": "Groups and Chains",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom quote for group/chain portfolios.",
+              "evidenceRefs": [
+                "vendor-pricing-850-2026-12-29"
+              ],
+              "priceNotes": "No public numeric price."
+            }
+          ],
+          "pricingNotes": "SiteMinder from US$135/property/month; SiteMinder Plus from US$179/property/month; groups and chains custom quote. Trial duration not reconfirmed in this capture."
         },
         "evidence": [
           {
@@ -462,6 +540,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor pricing or help-center page checked 2026-12-17. Draft only; independent review required."
+          },
+          {
+            "id": "vendor-pricing-850-2026-12-29",
+            "url": "https://www.siteminder.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "The captured official page displays SiteMinder from US$135/month.",
+              "The captured official page displays SiteMinder Plus from US$179/month.",
+              "Groups and chains are directed to custom quotes; the page states these prices in USD."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official vendor pricing page captured 2026-12-29. Capture is not independent claim verification; profile remains in_progress."
           }
         ],
         "review": {
@@ -924,20 +1016,22 @@
           "pricingModel": "subscription",
           "freePlan": "no",
           "freePlanEvidenceRefs": [
-            "vendor-pricing-855-2026-12-17"
+            "vendor-pricing-855-2026-12-17",
+            "vendor-pricing-855-2026-12-29"
           ],
           "freeTrial": "unknown",
           "freeTrialEvidenceRefs": [
-            "vendor-pricing-855-2026-12-17"
+            "vendor-pricing-855-2026-12-17",
+            "vendor-pricing-855-2026-12-29"
           ],
           "currency": "USD",
           "region": "Global; product and country specific",
           "startingPrice": 19,
           "billingInterval": "monthly",
-          "billingUnit": "Employer of Record starts at $599/employee/month on annual contracts; Global Payroll starts at $19/employee/month; US PEO starts at $99/employee/month. Platform included, no base fee; no standard setup/onboarding fees.",
+          "billingUnit": "Employer of Record starts at $599/employee/month on annual contracts; Global Payroll starts at $19/employee/month; US PEO starts at $99/employee/month. Platform included, no base fee; no standard setup/onboarding fees. Contractor Management starts at US$29/contractor/month.",
           "minimumSeats": null,
           "pricingPageUrl": "https://remote.com/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-29",
           "status": "current",
           "plans": [
             {
@@ -947,7 +1041,8 @@
               "currency": "USD",
               "billingInterval": "monthly",
               "evidenceRefs": [
-                "vendor-pricing-855-2026-12-17"
+                "vendor-pricing-855-2026-12-17",
+                "vendor-pricing-855-2026-12-29"
               ],
               "billingUnit": "Starting price per employee/month on annual contracts.",
               "priceNotes": "Official pricing page checked 2026-12-17; eligibility, billing and regional terms apply."
@@ -959,7 +1054,8 @@
               "currency": "USD",
               "billingInterval": "monthly",
               "evidenceRefs": [
-                "vendor-pricing-855-2026-12-17"
+                "vendor-pricing-855-2026-12-17",
+                "vendor-pricing-855-2026-12-29"
               ],
               "billingUnit": "Starting price per employee/month.",
               "priceNotes": "Official pricing page checked 2026-12-17; eligibility, billing and regional terms apply."
@@ -971,13 +1067,26 @@
               "currency": "USD",
               "billingInterval": "monthly",
               "evidenceRefs": [
-                "vendor-pricing-855-2026-12-17"
+                "vendor-pricing-855-2026-12-17",
+                "vendor-pricing-855-2026-12-29"
               ],
               "billingUnit": "Starting price per employee/month; US bank account required.",
               "priceNotes": "Official pricing page checked 2026-12-17; eligibility, billing and regional terms apply."
+            },
+            {
+              "name": "Contractor Management",
+              "status": "available",
+              "price": 29,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Starting price per contractor/month; only contractors actively worked with in that month are billed.",
+              "evidenceRefs": [
+                "vendor-pricing-855-2026-12-29"
+              ],
+              "priceNotes": "Official page display; country/product terms may vary."
             }
           ],
-          "pricingNotes": "Employer of Record starts at $599/employee/month on annual contracts; Global Payroll starts at $19/employee/month; US PEO starts at $99/employee/month. Platform included, no base fee; no standard setup/onboarding fees."
+          "pricingNotes": "Employer of Record starts at $599/employee/month on annual contracts; Global Payroll starts at $19/employee/month; US PEO starts at $99/employee/month. Platform included, no base fee; no standard setup/onboarding fees. Contractor Management starts at US$29/contractor/month."
         },
         "evidence": [
           {
@@ -995,6 +1104,21 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor pricing or help-center page checked 2026-12-17. Draft only; independent review required."
+          },
+          {
+            "id": "vendor-pricing-855-2026-12-29",
+            "url": "https://remote.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "The captured official page lists Employer of Record from US$599 per employee/month on annual contracts.",
+              "Global Payroll starts at US$19 per employee/month.",
+              "Contractor Management starts at US$29 per contractor/month.",
+              "The Remote Platform is included with no base fee in the displayed plans."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official vendor pricing page captured 2026-12-29. Capture is not independent claim verification; profile remains in_progress."
           }
         ],
         "review": {
