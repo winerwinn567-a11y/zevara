@@ -827,8 +827,8 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "per_seat",
-          "freePlan": "unknown",
+          "pricingModel": "custom_quote",
+          "freePlan": "no",
           "freePlanEvidenceRefs": [
             "phreesia-pricing-20261217"
           ],
@@ -839,26 +839,37 @@
           "currency": null,
           "region": "US page or region not conclusively identified",
           "startingPrice": null,
-          "billingInterval": "monthly",
-          "billingUnit": "Phreesia generally uses a per-provider, per-month subscription model; pricing varies by organization size, implementation, EHR integration and payment processing. No public numeric rates.",
+          "billingInterval": "custom",
+          "billingUnit": "Temporary full-access no-cost offer for Phreesia Intake through May 31, 2027; standard pricing is stated to begin May 1, 2027. Ongoing price is customized by organization size, workflows and selected products; no numeric rate published.",
           "minimumSeats": null,
-          "pricingPageUrl": null,
-          "checkedAt": "2026-12-17",
-          "status": "custom_quote",
+          "pricingPageUrl": "https://www.phreesia.com/pricing/",
+          "checkedAt": "2026-12-30",
+          "status": "requires_confirmation",
           "plans": [
             {
-              "name": "Phreesia platform",
+              "name": "Temporary Phreesia Intake access",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Full platform access, all Intake products, no cost through May 31, 2027; offer start date not established in captured page.",
+              "evidenceRefs": [
+                "phreesia-pricing-current-2026-12-30"
+              ]
+            },
+            {
+              "name": "Standard Phreesia Intake subscription",
               "status": "custom_quote",
               "price": null,
               "currency": null,
               "billingInterval": "custom",
+              "billingUnit": "Standard pricing stated to begin May 1, 2027; quote depends on organization size, workflows and selected products; no per-message fees.",
               "evidenceRefs": [
-                "phreesia-pricing-20261217"
-              ],
-              "billingUnit": "Per-provider/month subscription; quote depends on organization size, implementation, EHR integrations and payment processing.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+                "phreesia-pricing-current-2026-12-30"
+              ]
             }
-          ]
+          ],
+          "pricingNotes": "Current official pricing page advertises full access to the Phreesia Intake platform, every Intake product, at no cost through May 31, 2027. The same page says standard pricing begins May 1, 2027, so the advertised free-end date and standard-price start date overlap by one month; keep requires_confirmation until clarified. The offer is a temporary promotional access period, not evidence of a permanent free plan or standard free trial. After the offer, pricing is tailored to organization size, workflows and products; the vendor says no per-message charges."
         },
         "evidence": [
           {
@@ -875,14 +886,29 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Phreesia product/demo page and official buyer guide; per-provider pricing model is described but no public rate is shown."
+          },
+          {
+            "id": "phreesia-pricing-current-2026-12-30",
+            "url": "https://www.phreesia.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Full access to the Phreesia Intake platform and every Intake product is offered at no cost through May 31, 2027.",
+              "The same page states standard pricing begins May 1, 2027, creating an overlap/inconsistent date that needs clarification.",
+              "After the promotional period, pricing is customized to organization size, workflows and selected products.",
+              "Vendor states there are no per-message charges."
+            ],
+            "notes": "Temporary offer is not a permanent free plan. Standard-price start and offer-end dates overlap; status requires_confirmation."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required. Current offer added; May 1 standard pricing vs May 31 free-end date conflict retained as requires_confirmation."
         }
       }
     },
