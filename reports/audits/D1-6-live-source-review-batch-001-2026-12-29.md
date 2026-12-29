@@ -50,3 +50,17 @@
 4. Refresh the full 1,250-profile source audit and review queue after this review. The current report-only queue snapshot predates this 29-page scrape.
 5. Continue in non-overlapping batches of at least 100 valid canonical pricing URLs, not 100 arbitrary candidate URLs. Do not repeat already reviewed source pages.
 6. Keep PR #208 Draft/unmerged; do not merge to Main or deploy Production. PR #209 remains a separate diverged branch and must not be merged blindly.
+
+
+## Canonical-source correction follow-up — 2026-12-29
+
+The four candidate URL problems were checked against the current vendor-owned public routes. Three profile records were corrected and one remains price-unknown:
+
+| Catalog ID | Vendor | Current canonical source | Correction now recorded |
+|---:|---|---|---|
+| 18 | Slack | https://slack.com/pricing | Replaced the editorial article as the evidence source. Current page: Free $US0; Pro $US8.75/user/month monthly or $US7.25 annually; Business+ $US18 monthly or $US15 annually; Enterprise+ custom. The 50% offer is limited to eligible online monthly Pro/Business+ purchases within the first 7 days after team creation, for 3 months; annual and Enterprise+ are excluded. |
+| 106 | Amplitude | https://www.amplitude.com/pricing | Replaced the signup route as the pricing evidence source. Free: 2M events/month, 10K session replays/month, unlimited seats, no credit card. Plus starts at $0 with first 2M events free, requires a card and scales by event volume; Growth/Enterprise custom. |
+| 128 | WordPress.com | https://wordpress.com/pricing/ | Replaced the authenticated purchases route. Corrected annual equivalents: Personal $4/month, Premium $8, Business $25, Commerce $45; monthly prices are $9/$18/$40/$70. Two- and three-year terms have lower equivalents; tax excluded. The earlier $9/$18/$40 figures were monthly prices, not annual. |
+| 156 | Lucidspark | https://lucid.co/pricing | Replaced the old blog guide as the active pricing URL. The canonical route redirected to Lucid app pricing but exposed no readable current numeric prices. The current Lucid Help Center plan overview lists Free, Individual, Team and Enterprise across Lucidchart/Lucidspark; Enterprise requires sales. Historical blog values ($9 Individual/$10 Team) lack billing cadence and remain withheld. |
+
+The corresponding profile JSON files were updated in the D1.6 branch with dated evidence, explicit billing/promotion terms and preserved `requires_confirmation` / `in_progress` review status. No profile was promoted to `verified`. Sentry ID 68 remains supported only by an official Help Center article; canonical pricing-page cross-check is still required.
