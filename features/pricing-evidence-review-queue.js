@@ -63,7 +63,7 @@ function profileContainsSignalClaim(signal, pricing) {
     }
     return numbers.some(number => prices.some(price => typeof price === "number" && price === number));
   }
-  if (signal.type === "trial") return pricing.freeTrial === "yes" || Boolean(pricing.trialDetails);
+  if (signal.type === "trial" || signal.type === "free_trial") return pricing.freeTrial === "yes" || Boolean(pricing.trialDetails);
   if (signal.type === "free_plan") return pricing.freePlan === "yes" || pricing.freePlan === "limited";
   if (signal.type === "billing_interval") {
     const intervals = [pricing.billingInterval, ...plans.map(plan => plan.billingInterval)].map(value => String(value || "").toLowerCase());
@@ -84,6 +84,23 @@ function profileContainsSignalClaim(signal, pricing) {
 }
 
 // Match only dated official pricing claims already represented in the profile; this never verifies them.
+function evidenceSupportsSignal(signal, supportedText) {
+  const claimTexts = [signal.match, signal.context].map(normalizeClaimText).filter(Boolean);
+  if (claimTexts.some(claim => supportedText.includes(claim))) return true;
+  if (signal.type === "price") {
+    const amounts = [...String(signal.match || "").matchAll(/\\d+(?:\\.\\d+)?/g)].map(item => item[0]);
+    return amounts.some(amount => {
+      const escaped = amount.replace(/[.*+?^\\${}()|[\\]\\\\]/g, "\\\\function matchingEvidenceIds(signal, profile, referenceDate) {
+");
+      return new RegExp("(?:\\\\$|\\\\busd\\\\s*)" + escaped + "\\\\b", "i").test(supportedText);
+    });
+  }
+  if (signal.type === "trial" || signal.type === "free_trial") {
+    return /free trial/.test(supportedText);
+  }
+  return false;
+}
+
 function matchingEvidenceIds(signal, profile, referenceDate) {
   const sourceUrl = normalizeEvidenceUrl(signal.sourceUrl);
   if (!sourceUrl || !profile || !Array.isArray(profile.evidence)) return [];
@@ -95,7 +112,7 @@ function matchingEvidenceIds(signal, profile, referenceDate) {
     if (normalizeEvidenceUrl(evidence.url) !== sourceUrl) continue;
     if (!evidenceIsFresh(evidence.checkedAt, referenceDate)) continue;
     const supportedText = normalizeClaimText(Array.isArray(evidence.supports) ? evidence.supports.join(" ") : evidence.supports);
-    if (!supportedText || !claimTexts.some(claim => supportedText.includes(claim))) continue;
+    if (!supportedText || !evidenceSupportsSignal(signal, supportedText)) continue;
     if (evidence.id) matches.push(String(evidence.id));
   }
   return [...new Set(matches)].sort();
