@@ -584,10 +584,11 @@
               "price": 0,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Free for up to 10GB/month moved data and 2 connector instances; 2-day trial of paid features.",
+              "billingUnit": "Free up to 10GB/month moved data and 2 connector instances; no credit card required. This is the permanent Developer tier, separate from the Cloud paid-feature trial.",
               "evidenceRefs": [
                 "474-pricing",
-                "474-docs"
+                "474-docs",
+                "estuary-pricing-current-2026-12-30"
               ]
             },
             {
@@ -596,11 +597,12 @@
               "price": 0.5,
               "currency": "USD",
               "billingInterval": "usage_based",
-              "billingUnit": "$0.50/GB moved data; connector instance fees $100/month for first 6, then $50/month each additional.",
+              "billingUnit": "$0.50 per GB moved data plus connector instance fees ($100/month for each of first six; $50/month for each additional instance), prorated hourly. A 30-day free trial starts when usage exceeds Developer limits.",
               "priceFormula": "$0.50 per GB moved + $100/month per each of first 6 active connector instances + $50/month per additional active connector instance; connector charges prorated hourly.",
               "evidenceRefs": [
                 "474-pricing",
-                "474-docs"
+                "474-docs",
+                "estuary-pricing-current-2026-12-30"
               ]
             },
             {
@@ -616,23 +618,25 @@
               ]
             }
           ],
-          "pricingNotes": "Estuary Developer Free: up to 10GB/month moved data and 2 connector instances. Paid Cloud usage-based: $0.50/GB moved data; connector instance fees $100/month for first six instances, then $50/month each additional. Enterprise custom for private networking, dedicated infrastructure and higher SLA. 2-day trial of paid features; billing based on data movement and connector count.",
+          "pricingNotes": "Developer Free: up to 10GB/month moved data and 2 connector instances, no card. Cloud usage-based: $0.50/GB moved data; $100/month per connector instance for first six, then $50/month each additional, prorated hourly. Data is counted on capture and delivery. Current official pricing page checked 2026-12-30 states 30-day Cloud trial when usage exceeds Developer limits; an earlier 2026-12-27 excerpt said 2 days, so current capture is recorded as the superseding source. Enterprise custom.",
           "pricingPageUrl": "https://estuary.dev/pricing/",
-          "checkedAt": "2026-12-27",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "freePlanEvidenceRefs": [
             "474-docs"
           ],
           "freeTrialEvidenceRefs": [
-            "474-docs"
+            "474-docs",
+            "estuary-pricing-current-2026-12-30"
           ],
           "trialDetails": {
             "durationDays": 30,
             "creditCardRequired": "unknown",
             "trialType": "full_featured",
-            "notes": "Cloud trial starts when Developer free-tier limits are exceeded; payment method is required to continue after trial.",
+            "notes": "Cloud trial starts when Developer free-tier limits are exceeded; current official pricing page states a 30-day trial. Add a payment method to continue after trial. The Developer tier itself remains permanently free up to 10GB/month and 2 connector instances.",
             "evidenceRefs": [
-              "474-docs"
+              "474-docs",
+              "estuary-pricing-current-2026-12-30"
             ]
           }
         },
@@ -669,6 +673,22 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Estuary pricing documentation; authoritative details on usage calculation and trial transition."
+          },
+          {
+            "id": "estuary-pricing-current-2026-12-30",
+            "date": "2026-12-30",
+            "url": "https://estuary.dev/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Developer plan is free up to 10GB/month of data moved and 2 connector instances, with no credit card.",
+              "Cloud pay-as-you-go charges USD 0.50 per GB moved plus USD 100/month per connector instance for the first six and USD 50/month per additional instance; connector instances are prorated hourly.",
+              "Cloud plan starts with a 30-day free trial when usage exceeds Developer tier limits.",
+              "Data volume is counted on capture and again on delivery, including transformed data."
+            ],
+            "notes": "Current official pricing page checked 2026-12-30. This supersedes the earlier 2-day trial string in the 2026-12-27 pricing-page excerpt; current page explicitly states a 30-day trial after leaving Developer level."
           }
         ],
         "review": {
