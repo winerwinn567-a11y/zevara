@@ -74,3 +74,45 @@ test("matches candidate signals to existing dated official evidence without mark
   assert.equal(result.summary.candidateSignalsNeedsReviewCount, 0);
   assert.equal(item.nextAction, "independent_review_profile_evidence");
 });
+
+
+test("matches equivalent official price formatting and free-trial signals while keeping them unverified", () => {
+  const result = buildPricingEvidenceReviewQueue({
+    catalog: [{ id: 11, name: "Vendor Formatting", officialWebsiteUrl: "https://format.example/" }],
+    audit: { generatedAt: "2026-12-29T00:00:00.000Z", items: [{ catalogId: 11, pages: [{
+      kind: "pricing", status: "http_ok_html", url: "https://format.example/pricing",
+      pricingSignals: [
+        { type: "price", match: "$5 /month", context: "Essentials $5 /month" },
+        { type: "free_trial", match: "free trial", context: "14-day free trial" }
+      ]
+    }] }] },
+    batches: [{ file: "format.json", data: { records: [{ catalogId: 11, profile: {
+      reviewState: "in_progress",
+      pricing: { startingPrice: 5, freeTrial: "yes", plans: [{ price: 5, billingInterval: "monthly" }] },
+      evidence: [{ id: "format-price", url: "https://format.example/pricing/", sourceType: "official_pricing_page", checkedAt: "2026-12-29", supports: ["Essentials: USD 5 per channel/month; 14-day free trial"] }]
+    } }] } }]
+  });
+
+  const item = result.items[0];
+  assert.equal(item.pricingStatus, "profile_evidence_matched_pending_independent_review");
+  assert.equal(item.signals.every(signal => signal.verified === false), true);
+  assert.deepEqual(item.signals.map(signal => signal.matchedEvidenceIds), [["format-price"], ["format-price"]]);
+});
+
+test("does not match stale official pricing evidence to a current candidate signal", () => {
+  const result = buildPricingEvidenceReviewQueue({
+    catalog: [{ id: 12, name: "Vendor Stale", officialWebsiteUrl: "https://stale.example/" }],
+    audit: { generatedAt: "2026-12-29T00:00:00.000Z", items: [{ catalogId: 12, pages: [{
+      kind: "pricing", status: "http_ok_html", url: "https://stale.example/pricing",
+      pricingSignals: [{ type: "price", match: "$10/month", context: "Starter $10/month" }]
+    }] }] },
+    batches: [{ file: "stale.json", data: { records: [{ catalogId: 12, profile: {
+      pricing: { startingPrice: 10 },
+      evidence: [{ id: "old-price", url: "https://stale.example/pricing", sourceType: "official_pricing_page", checkedAt: "2026-11-01", supports: ["Starter $10/month"] }]
+    } }] } }]
+  });
+
+  assert.equal(result.items[0].signals[0].reviewState, "candidate_needs_review");
+  assert.deepEqual(result.items[0].signals[0].matchedEvidenceIds, []);
+  assert.equal(result.items[0].pricingStatus, "candidate_signals_needs_review");
+});
