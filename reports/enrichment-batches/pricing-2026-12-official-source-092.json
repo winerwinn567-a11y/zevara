@@ -212,7 +212,7 @@
         },
         "pricing": {
           "pricingModel": "custom_quote",
-          "freePlan": "no",
+          "freePlan": "unknown",
           "freeTrial": "yes",
           "currency": null,
           "region": "Official vendor pricing page; currency and billing period are recorded as displayed.",
@@ -266,8 +266,12 @@
             }
           ],
           "pricingPageUrl": "https://www.tapclicks.com/pricing",
-          "checkedAt": "2026-12-15",
-          "status": "current"
+          "checkedAt": "2026-12-30",
+          "status": "current",
+          "freeTrialEvidenceRefs": [
+            "tapclicks-pricing-current-2026-12-30"
+          ],
+          "pricingNotes": "All four plans are custom quoted according to clients/accounts, connectors and data volume, chosen plan/add-ons and onboarding. Every plan includes the first 10 clients, automated data warehousing, SmartSlides AI reports, TapData Lite connectors, pre-defined data blends and basic AI data transformation. A 14-day full-access trial is available without a credit card. No public numeric subscription price is published."
         },
         "evidence": [
           {
@@ -282,13 +286,27 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor page checked 2026-12-15. Prices and plan terms are recorded only as currently displayed."
+          },
+          {
+            "id": "tapclicks-pricing-current-2026-12-30",
+            "url": "https://www.tapclicks.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "SmartStory, SmartReports, SmartAnalytics and SmartSuite are custom quote; pricing scales with clients, connectors/data volume, add-ons and setup.",
+              "All plans include the first 10 clients and a common startup bundle.",
+              "A 14-day free trial is available with no credit card required."
+            ],
+            "notes": "Current official pricing page and FAQ checked 2026-12-30."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-15",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "method": "official_source_review",
-          "notes": "In progress; requires independent human review before verification."
+          "notes": "In progress; requires independent human review before verification. Current official pricing and trial terms rechecked 2026-12-30; numeric price remains undisclosed."
         }
       }
     },
@@ -378,39 +396,52 @@
         "pricing": {
           "pricingModel": "mixed",
           "freePlan": "no",
-          "freeTrial": "unknown",
+          "freeTrial": "yes",
           "currency": "EUR",
-          "region": "Official vendor pricing page; currency and billing period are recorded as displayed.",
-          "startingPrice": 699,
+          "region": "EUR pricing selector shown on official pricing page; annual billing. Regional selector may show other currencies.",
+          "startingPrice": 38,
           "billingInterval": "annually",
-          "billingUnit": "Annual subscription with source-credit allowance.",
+          "billingUnit": "Monthly equivalent billed annually; source-count based rather than per-seat.",
           "plans": [
             {
-              "name": "Max",
+              "name": "Data Hub",
               "status": "available",
-              "price": 699,
+              "price": 38,
               "currency": "EUR",
               "billingInterval": "annually",
-              "billingUnit": "Starting at €699 per month, billed annually; includes 50 source credits and unlimited users/reports.",
+              "billingUnit": "From €38/month billed annually; 10 connected sources included; no per-seat fee stated.",
               "evidenceRefs": [
-                "513-price"
+                "whatagraph-pricing-current-2026-12-30"
               ]
             },
             {
-              "name": "Prime",
-              "status": "custom_quote",
-              "price": null,
-              "currency": null,
-              "billingInterval": "custom",
-              "billingUnit": "Custom annual pricing; adds enterprise integrations, public API and data warehouse destinations.",
+              "name": "Intelligence Hub",
+              "status": "available",
+              "price": 399,
+              "currency": "EUR",
+              "billingInterval": "annually",
+              "billingUnit": "From €399/month billed annually; 25 sources included; source capacity scales; adds IQ Agents, premium integrations, white-label reports/dashboards, custom domain and dedicated customer success.",
               "evidenceRefs": [
-                "513-price"
+                "whatagraph-pricing-current-2026-12-30"
               ]
             }
           ],
           "pricingPageUrl": "https://whatagraph.com/pricing",
-          "checkedAt": "2026-12-15",
-          "status": "current"
+          "checkedAt": "2026-12-30",
+          "status": "current",
+          "freeTrialEvidenceRefs": [
+            "whatagraph-pricing-current-2026-12-30"
+          ],
+          "trialDetails": {
+            "durationDays": 7,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "Official page states a 7-day Data Hub trial with up to 10 sources. Intelligence Hub requires a demo; trial card requirement not stated in captured page.",
+            "evidenceRefs": [
+              "whatagraph-pricing-current-2026-12-30"
+            ]
+          },
+          "pricingNotes": "Product/package lineup has changed from the legacy Max/Prime model. Current official page lists Data Hub from €38/month billed annually (10 sources) and Intelligence Hub from €399/month billed annually (25 sources). Pricing is based on connected accounts/sources, not seats. Data Hub has a 7-day trial up to 10 sources; Intelligence Hub is demo-led. Do not carry forward legacy Max €699 / Prime quote as the current plan matrix."
         },
         "evidence": [
           {
@@ -425,13 +456,28 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor page checked 2026-12-15. Prices and plan terms are recorded only as currently displayed."
+          },
+          {
+            "id": "whatagraph-pricing-current-2026-12-30",
+            "url": "https://whatagraph.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Current plans are Data Hub from €38/month billed annually with 10 sources, and Intelligence Hub from €399/month billed annually with 25 sources.",
+              "Price is based on connected sources, not seats.",
+              "Data Hub offers a 7-day free trial up to 10 sources; Intelligence Hub requires a demo.",
+              "Legacy Max/Prime plan names and prices are not the current published plan lineup."
+            ],
+            "notes": "Current official pricing page checked 2026-12-30; replaces stale Max/Prime matrix."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-15",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "method": "official_source_review",
-          "notes": "In progress; requires independent human review before verification."
+          "notes": "In progress; requires independent human review before verification. Replaced legacy Max/Prime plan matrix with current Data Hub/Intelligence Hub structure."
         }
       }
     },
@@ -530,10 +576,10 @@
           "freePlan": "no",
           "freeTrial": "yes",
           "currency": "USD",
-          "region": "Official vendor pricing page; currency and billing period are recorded as displayed.",
+          "region": "USD selector; vendor supports USD, CAD, AUD, NZD, GBP and EUR with regional variation.",
           "startingPrice": 20,
           "billingInterval": "annually",
-          "billingUnit": "Per managed client per month.",
+          "billingUnit": "USD 20 per managed client/month billed annually; annual commitment; monthly plan available with no contract but its numeric rate was not exposed in this capture.",
           "plans": [
             {
               "name": "Core",
@@ -548,8 +594,21 @@
             }
           ],
           "pricingPageUrl": "https://agencyanalytics.com/pricing",
-          "checkedAt": "2026-12-15",
-          "status": "current"
+          "checkedAt": "2026-12-30",
+          "status": "current",
+          "freeTrialEvidenceRefs": [
+            "agencyanalytics-pricing-current-2026-12-30"
+          ],
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "no",
+            "trialType": "full_featured",
+            "notes": "14-day trial with nearly all features of the most robust plan; some trial limitations apply. No card required.",
+            "evidenceRefs": [
+              "agencyanalytics-pricing-current-2026-12-30"
+            ]
+          },
+          "pricingNotes": "Core pricing is USD 20 per managed client/month billed annually, with a 20% annual discount; monthly billing is available without a contract but its exact numeric rate was not shown in this capture. Includes unlimited data sources, reports/dashboards and staff users. Agencies managing 25+ clients can request volume discounts. 14-day no-card trial; a separate 30-day money-back guarantee is not a trial."
         },
         "evidence": [
           {
@@ -564,13 +623,28 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor page checked 2026-12-15. Prices and plan terms are recorded only as currently displayed."
+          },
+          {
+            "id": "agencyanalytics-pricing-current-2026-12-30",
+            "url": "https://agencyanalytics.com/pricing?currency=USD",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Core starts at USD 20 per managed client/month billed annually; 20% annual saving.",
+              "Unlimited data sources, reports/dashboards and staff users are included per client.",
+              "14-day trial requires no credit card; volume pricing available for 25+ clients.",
+              "Monthly subscription has no contract; annual subscription requires a one-year commitment."
+            ],
+            "notes": "Official pricing page and help FAQ checked 2026-12-30."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-15",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "method": "official_source_review",
-          "notes": "In progress; requires independent human review before verification."
+          "notes": "In progress; requires independent human review before verification. Current per-client basis and 14-day no-card trial reconfirmed."
         }
       }
     },
@@ -662,84 +736,112 @@
           "freePlan": "no",
           "freeTrial": "yes",
           "currency": "USD",
-          "region": "Official vendor pricing page; currency and billing period are recorded as displayed.",
-          "startingPrice": 29,
-          "billingInterval": "monthly",
-          "billingUnit": "Base fee plus per-data-source usage rates.",
+          "region": "United States USD pricing selector; EU selector displays EUR and regional billing may differ.",
+          "startingPrice": 26,
+          "billingInterval": "annually",
+          "billingUnit": "Monthly equivalent billed annually; 10 active data sources included per plan, unlimited clients and users; additional connected sources are metered.",
           "plans": [
             {
               "name": "Connect",
               "status": "available",
-              "price": 29,
+              "price": 26,
               "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "10 data sources included; unlimited clients and users; $2 per additional active source/month",
+              "billingInterval": "annually",
+              "billingUnit": "USD 26/month equivalent billed annually; USD 29/month on monthly billing; 10 data sources included, unlimited clients/users; each extra source USD 2/month.",
               "evidenceRefs": [
-                "515-price"
+                "swydo-pricing-current-2026-12-30"
+              ],
+              "priceOptions": [
+                {
+                  "price": 26,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "per account/month equivalent billed annually",
+                  "region": "United States",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "swydo-pricing-current-2026-12-30"
+                  ]
+                },
+                {
+                  "price": 29,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per account/month billed monthly",
+                  "region": "United States",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "swydo-pricing-current-2026-12-30"
+                  ]
+                }
               ]
             },
             {
               "name": "Pro",
               "status": "available",
-              "price": 69,
+              "price": 62,
               "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "10 data sources included; unlimited clients and users; AI report builder and summaries; source fees tiered",
+              "billingInterval": "annually",
+              "billingUnit": "USD 62/month equivalent billed annually; USD 69/month on monthly billing; 10 data sources included, unlimited clients/users; extra-source tiers: USD 4.05 (11–100), USD 2.70 (101–500), USD 1.80 (501+).",
               "evidenceRefs": [
-                "515-price"
+                "swydo-pricing-current-2026-12-30"
+              ],
+              "priceOptions": [
+                {
+                  "price": 62,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "per account/month equivalent billed annually",
+                  "region": "United States",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "swydo-pricing-current-2026-12-30"
+                  ]
+                },
+                {
+                  "price": 69,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per account/month billed monthly",
+                  "region": "United States",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "swydo-pricing-current-2026-12-30"
+                  ]
+                }
               ]
             }
           ],
           "pricingPageUrl": "https://www.swydo.com/pricing/",
-          "checkedAt": "2026-12-26",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "limits": [
             {
-              "metric": "additional_data_source_fee",
+              "metric": "included_data_sources",
               "planName": "Connect",
-              "value": 2,
-              "unit": "USD/source/month",
-              "period": "monthly",
+              "value": 10,
+              "unit": "active data sources",
+              "period": "included",
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "515-price"
+                "swydo-pricing-current-2026-12-30"
               ]
             },
             {
-              "metric": "additional_data_source_fee_11_100",
+              "metric": "included_data_sources",
               "planName": "Pro",
-              "value": 4.5,
-              "unit": "USD/source/month",
-              "period": "monthly",
+              "value": 10,
+              "unit": "active data sources",
+              "period": "included",
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "515-price"
-              ]
-            },
-            {
-              "metric": "additional_data_source_fee_101_500",
-              "planName": "Pro",
-              "value": 3,
-              "unit": "USD/source/month",
-              "period": "monthly",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "515-price"
-              ]
-            },
-            {
-              "metric": "additional_data_source_fee_501_plus",
-              "planName": "Pro",
-              "value": 2,
-              "unit": "USD/source/month",
-              "period": "monthly",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "515-price"
+                "swydo-pricing-current-2026-12-30"
               ]
             }
           ],
@@ -747,12 +849,15 @@
             "durationDays": 14,
             "creditCardRequired": "no",
             "trialType": "full_featured",
-            "notes": "14-day free trial; no credit card required.",
+            "notes": "Both Connect and Pro offer a 14-day free trial with no credit card required.",
             "evidenceRefs": [
-              "515-price"
+              "swydo-pricing-current-2026-12-30"
             ]
           },
-          "pricingNotes": "Current Swydo pricing page rechecked 2026-12-26: Connect $29/month, Pro $69/month; 10 data sources included on each, unlimited clients/users; annual billing saves 10%. Connect additional sources $2 each; Pro source tiers $4.50 (11–100), $3 (101–500), $2 (501+). EUR for EU countries, USD elsewhere; VAT excluded. 14-day no-card trial."
+          "pricingNotes": "Current US USD selector: Connect $29/month monthly or $26/month annual equivalent; Pro $69 monthly or $62 annual equivalent. Annual billing saves 10%. Both include 10 active data sources and unlimited clients/users. Connect extra sources $2 each; Pro extra sources $4.05 (11–100), $2.70 (101–500), $1.80 (501+). EU help page separately displays EUR rates; do not mix currencies. 14-day no-card trial.",
+          "freeTrialEvidenceRefs": [
+            "swydo-pricing-current-2026-12-30"
+          ]
         },
         "evidence": [
           {
@@ -770,13 +875,28 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor page checked 2026-12-15. Prices and plan terms are recorded only as currently displayed."
+          },
+          {
+            "id": "swydo-pricing-current-2026-12-30",
+            "url": "https://www.swydo.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Connect is USD 29/month monthly or USD 26/month annual effective; includes 10 sources; extra source USD 2/month.",
+              "Pro is USD 69/month monthly or USD 62/month annual effective; includes 10 sources; extra source rates are USD 4.05, 2.70 and 1.80 by volume tier.",
+              "Both plans include unlimited clients and users and have a 14-day no-card trial.",
+              "Pricing is based on active connected data sources, not number of clients or seats."
+            ],
+            "notes": "Official US pricing selector and billing FAQ checked 2026-12-30."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-15",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "method": "official_source_review",
-          "notes": "In progress; requires independent human review before verification."
+          "notes": "In progress; requires independent human review before verification. Updated annual-equivalent rates, monthly options, source-volume fees and trial details from current US pricing selector."
         }
       }
     }
