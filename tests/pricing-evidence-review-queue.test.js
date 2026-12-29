@@ -135,7 +135,7 @@ test("matches supported free-plan, custom-quote and monthly price-option signals
         freePlan: "yes",
         billingInterval: "annually",
         plans: [
-          { name: "Free", price: 0, billingInterval: "monthly" },
+          { name: "Free", price: 0, billingInterval: "usage_based" },
           { name: "Starter", price: 5, billingInterval: "annually", priceOptions: [{ price: 6, billingInterval: "monthly" }] },
           { name: "Enterprise", price: null, billingInterval: "custom", status: "custom_quote" }
         ]
