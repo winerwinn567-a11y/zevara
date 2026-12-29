@@ -1,0 +1,47 @@
+# D1.6 independent pricing review — IDs 111–120
+
+**Review date:** 2026-12-30  
+**Queue snapshot:** reports/d1-6-pricing-evidence-review-queue.json, generated 2026-12-29 20:44:33 UTC.  
+**Historical packet snapshot:** reports/d1-6-pricing-review-packets.json, generated 2026-12-12 10:30:40 UTC.  
+**Scope:** 10 catalog profiles; current official-source context review and reconciliation of saved evidence.  
+**Gate:** report-only; no profile JSON changed, no review state changed, no claim promoted to verified.
+
+## Anti-duplication and source reconciliation
+
+- IDs 112 (Crazy Egg), 115 (LaunchDarkly), 116 (Statsig), 117 (GrowthBook) and 118 (Flagsmith) already received direct official-source checks in the cohort 101–200 contextual report. Those sources were reused, not repeated.
+- The 12-Dec historical packet contains 65 candidate fragments for IDs 111–120; the 29-Dec queue contains 68 signals. Per-ID differences: UserTesting 9 vs 0; Optimizely 1 vs 0; LaunchDarkly 14 vs 12; Clerk 0 vs 12; Auth0 2 vs 5. Other counts align.
+- These are separate snapshots with different extraction coverage. Do not add them together or infer completion from the totals.
+
+## Current official-source findings
+
+| ID | Product | Current official-source context | Review disposition |
+|---:|---|---|---|
+| 111 | UserTesting | Current [official plans page](https://www.usertesting.com/plans) offers Advanced, Ultimate and Ultimate+ under two consumption models: test-based consumption (pay by tests, unlimited enterprise users/no per-seat fee) or team-based unlimited testing. The official FAQ says buyers can request a trial before an annual subscription or run one free website test; pricing varies by users, test types and features and is sales-quoted. | Existing custom-quote classification is correct. The one-off free website test is not a permanent Free plan. Trial is request-based; duration/card requirements are not stated. Keep test-based capacity, platform access fee and team-based unlimited separate. |
+| 112 | Crazy Egg | The [official pricing page](https://www.crazyegg.com/pricing), rechecked 29-Dec in cohort 101–200, lists Starter $29, Plus $99, Pro $249 and Enterprise $599 monthly-equivalent, all billed annually. It includes a 30-day trial; the official FAQ says a card is required and billing starts only after the trial if not cancelled. Pageview/recording caps are 5K/50, 150K/1K, 500K/5K and 1M/10K respectively; no overages, contact sales for more capacity. | Existing profile values align. Keep annual-equivalent basis and 30-day card-required trial explicit; do not describe these as monthly-billed prices. |
+| 113 | VWO | The old [VWO pricing URL](https://vwo.com/pricing/) now redirects to [Wingify Platform pricing](https://wingify.com/pricing/). The current page states “AB Tasty and VWO have united” and presents a combined Wingify platform with an “Explore for Free” CTA and demo/quote paths; it does not publish numeric VWO plan prices. | This is a product/brand-boundary change, not proof of a VWO free plan. Keep numeric price unknown and preserve the redirect/merger context; do not publish old VWO plan names as if the standalone pricing page were unchanged. |
+| 114 | Optimizely | Current [official plans page](https://www.optimizely.com/plans) says every business gets a personalized plan and requests a custom quote. Official [trial terms](https://www.optimizely.com/legal/trial) allow buyers to request a trial; an Optimizely representative contacts the buyer about trial provisioning. | Custom-quote classification is correct. A trial can be requested, but duration, card requirement and eligibility are not public in the captured terms. Product family matters: Experimentation, CMS, Analytics, Personalization, Commerce and other offerings may be quoted separately. |
+| 115 | LaunchDarkly | The [official pricing page](https://launchdarkly.com/pricing/), rechecked in cohort 101–200, lists Developer Free (unlimited seats/flags, 5 service connections, 1,000 client-side MAU, 5,000 AI runs, 5,000 session replays, 5,000 errors, 10m trace spans and 10m log lines). Foundation is usage-priced: $10/service connection plus $8.33 per 1,000 client-side MAU/month on annual billing, or $12 plus $10/1,000 MAU monthly. Enterprise custom. | Existing formula is correct. Keep service-connection fee and client-side MAU charge separate; do not turn Foundation into a flat $10 or per-seat plan. |
+| 116 | Statsig | The [official pricing page](https://www.statsig.com/pricing), rechecked in cohort 101–200, lists Developer Free with 2M events and 50K session replays/month; Pro $150/month per project includes 5M events and 100K session replays, with $0.05 per 1K event overage; Enterprise custom. | Existing profile aligns. Pro is per project, not per seat; overages are charged after included events and billed separately. |
+| 117 | GrowthBook | The [official pricing page](https://www.growthbook.io/pricing), rechecked in cohort 101–200, lists Cloud Starter Free up to 3 users/1 project; Cloud Pro $40/seat/month up to 30 users/3 projects; Enterprise custom. Self-hosted is a separate deployment with infrastructure costs. | Existing profile aligns. Keep Cloud vs self-hosted separate; don't call self-hosted “free” without accounting for infrastructure/operations. |
+| 118 | Flagsmith | The [official pricing page](https://www.flagsmith.com/pricing), rechecked 29-Dec in cohort 101–200, lists Free 50K requests/month and up to 100K experiment users; Startup $40/month equivalent billed yearly or $45 monthly; Scale-Up $250 monthly equivalent billed yearly or $300 monthly; Enterprise custom. Startup/Scale-Up have 14-day trials; overages apply. | Existing profile aligns. Keep annual-equivalent and monthly checkout prices separate; request and experiment-user allowances are different units. |
+| 119 | Clerk | Current [official pricing](https://clerk.com/pricing) lists Hobby Free (3 dashboard seats, unlimited apps, 50K monthly retained users per app); Pro $20/month billed annually with 50K MRU/app included and $0.02/month per additional MRU; Business $250/month billed annually with 10 dashboard seats included and $20/month per additional seat; Enterprise custom and annual-only. Additional SSO and Directory Sync connections are $75/month; B2B Authentication enhanced add-on is $100/month or $85/month billed annually, with $1/month per additional retained organization. | Existing profile omits Business and some add-ons. Keep per-app MRU, dashboard seats, SSO/Directory Sync and B2B organizations as separate billable units. The current page does not expose a monthly Pro/Business price in the captured view; do not infer it from the annual rate. |
+| 120 | Auth0 | Current [official pricing](https://auth0.com/pricing) and [official FAQ](https://auth0.com/faq) confirm Free $0 up to 25,000 MAU/no card; Essentials starts at 500 MAU at $35/month B2C or $150/month B2B; Professional starts at 500 MAU at $240/month B2C or $800/month B2B; Enterprise custom. Custom domains on Free require card verification. | Existing B2C/B2B price matrix aligns. Keep use case (B2C vs B2B) and 500-MAU starting basis explicit; do not assume all free-plan setup is card-free because custom domains require verification. No standard trial duration is stated. |
+
+## Material corrections and open holds
+
+1. **Product/brand merger — VWO:** its pricing URL redirects to Wingify Platform after AB Tasty and VWO united. The old standalone VWO pricing structure should not be represented as current without a product-boundary decision.
+2. **Trial request — Optimizely:** a trial request form exists, but no public duration or card terms. Do not leave the trial status unknown solely because the page is quote-led; a request-based trial exists.
+3. **Consumption pricing — LaunchDarkly/Statsig:** LaunchDarkly Foundation is a two-part usage formula; Statsig Pro is per project with event overages. Neither is a generic per-seat flat rate.
+4. **Incomplete profile — Clerk:** current Business tier, dashboard seat pricing, SSO/Directory Sync and B2B Authentication add-on are missing from the saved profile and need enrichment.
+5. **Usage/MAU boundary — Auth0/Clerk:** Auth0 charges by MAU with distinct B2C/B2B pricing; Clerk charges MRUs per app plus optional SSO/Directory Sync and organization features. Do not merge their user metrics or billable units.
+6. **Annual basis — Crazy Egg/Flagsmith:** monthly-equivalent annual prices are not monthly checkout prices. Keep the card-required 30-day Crazy Egg trial separate from Flagsmith's 14-day trial.
+7. **Queue/packet mismatch:** 12-Dec packet has 65 fragments and 29-Dec queue has 68 signals; UserTesting/Optimizely/LaunchDarkly/Clerk/Auth0 differ. Rebuild from current profile records before using candidate counts as completeness evidence.
+
+## Disposition
+
+- 10/10 profiles received current official-source context review.
+- Prior direct source checks for Crazy Egg, LaunchDarkly, Statsig, GrowthBook and Flagsmith were reused; no duplicate capture operation was claimed.
+- 65 historical packet fragments and 68 later queue signals were reconciled as separate snapshots; they were not combined.
+- No profile JSON changed; no pricing field, review state or verified flag changed.
+- This is a contextual independent-review pass, not claim-by-claim approval and not closure of D1.6.
+- Next: apply supported updates for Clerk and Optimizely trial status; resolve VWO/Wingify product identity; then continue IDs 121–130.
