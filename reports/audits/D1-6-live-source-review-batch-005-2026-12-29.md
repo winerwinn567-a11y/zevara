@@ -39,3 +39,18 @@
 - PR #208 remains Draft/unmerged. No Main merge, Supabase write or Production deployment.
 - Production remains on Main `92c2af33298c07dbe1b366b46ff462e90360e17e`.
 - Next: reconcile the 99 successful captures against existing profile JSON, then retry PlayHT only after validating its canonical URL. Exclude all 100 selected IDs from future batches.
+
+
+## Anti-duplication correction — 29 December 2026
+
+A post-run comparison against the full ID table in live-source batch 003 found that the original selection note above was incomplete: **33 of the 100 Batch 005 IDs overlap batch 003**. The 33 repeated IDs are: 986, 988, 989, 990, 991, 994, 996, 997, 998, 1001, 1002, 1008, 1009, 1010, 1011, 1013, 1015, 1016, 1017, 1018, 1020, 1021, 1023, 1025, 1026, 1027, 1028, 1029, 1030, 1042, 1043, 1044, 1045.
+
+Corrected accounting:
+- 100 IDs were distinct within Batch 005 itself.
+- 33 IDs were previously captured in batch 003; they are repeat captures and must not count as new source coverage.
+- 67 IDs were new relative to batches 001–004.
+- Of the 67 new IDs, 66 captured successfully and PlayHT ID 1041 failed DNS. Overall operation result remains 99 successful captures and 1 DNS failure.
+- Across batches 001–005, unique source-review coverage is 396 catalog IDs (29 + 100 + 100 + 100 + 100 − 33), before accounting for other non-batch historical work. Do not use the original "100 non-overlapping" statement for progress reporting.
+- The 11 profile field updates listed in the separate reconciliation report remain valid; two updates (Tavily 1016 and LALAL.AI 1043) are from the repeated portion of the batch. They are source corrections, not new coverage.
+
+This correction supersedes the earlier claim that batch 005 was fully non-overlapping. Future selection must use the complete source-ID lists from every batch report, not only the IDs that received profile JSON edits.
