@@ -84,6 +84,7 @@ function profileContainsSignalClaim(signal, pricing) {
 }
 
 // Match only dated official pricing claims already represented in the profile; this never verifies them.
+// Currency amount equivalence is accepted only when the same amount is present in both the profile and same-URL evidence.
 function evidenceSupportsSignal(signal, supportedText) {
   const claimTexts = [signal.match, signal.context].map(normalizeClaimText).filter(Boolean);
   if (claimTexts.some(claim => supportedText.includes(claim))) return true;
