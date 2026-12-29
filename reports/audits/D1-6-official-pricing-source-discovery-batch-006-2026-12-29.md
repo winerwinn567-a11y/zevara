@@ -5,8 +5,8 @@ Job: `job_3b2aead0b7e92fce38334035`
 
 ## Scope and outcome
 
-- 100 search operations were submitted from the latest persisted review queue: 74 profiles marked `homepage_only_needs_pricing_source` and 26 marked `no_reachable_source`.
-- All 100 operations completed; 0 failed, 0 cancelled, 0 HTTP errors. Two operations were deduplicated by the batch service.
+- 100 search operations were submitted from the latest persisted review queue, covering 97 unique catalog IDs. The input list was built from `homepage_only_needs_pricing_source` and `no_reachable_source`; the two buckets overlapped for three operation slots, so those repeated operations are not counted as unique profile coverage.
+- All 100 operations completed; 0 failed, 0 cancelled, 0 HTTP errors. Two operations were deduplicated by the batch service; one additional repeated profile operation returned separately. Count unique profile coverage as 97, not 100.
 - Total usage: 196 list credits, 182.65 billed credits, 13.35 discount credits. Existing credits only; no purchase or upgrade.
 - Search results yielded a pricing/plans/fees-titled candidate for 69 profile IDs; the remaining 31 did not return a result matching the simple pricing-title filter.
 - This is source discovery only. No profile JSON was changed, no numeric price or plan claim was added, and no profile was promoted to verified.
