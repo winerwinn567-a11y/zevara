@@ -1,0 +1,50 @@
+# D1.6 independent pricing review — IDs 201–210
+
+**Review date:** 2026-12-30  
+**Queue snapshot:** reports/d1-6-pricing-evidence-review-queue.json, generated 2026-12-29 20:44:33 UTC.  
+**Historical packet snapshot:** reports/d1-6-pricing-review-packets.json, generated 2026-12-12 10:30:40 UTC.  
+**Scope:** 10 catalog profiles; current official-source context review and reconciliation of saved evidence and the 201–300 cohort report.  
+**Gate:** report-only; no profile JSON changed, no review state changed, no claim promoted to verified.
+
+## Anti-duplication and source reconciliation
+
+- IDs 201 (CloudTalk), 202 (Acuity), 203 (SavvyCal) and 204 (Cal.com) already received direct current official-source checks in the cohort 201–300 report. Those sources were reused.
+- CloudTalk (201) already has a 30-Dec evidence update in reports/enrichment-batches/pricing-2026-12-official-source-032.json; do not re-scrape or re-enter it. Acuity (202) already has a 26-Dec official evidence refresh. Cal.com (204) has a 29-Dec current page capture.
+- IDs 205–210 were reviewed from existing official-source captures dated 22–29 Dec in D1-6-pricing-profiles-121-140.json and pricing-2026-12-official-source-033.json.
+- The 12-Dec historical packet contains 41 candidate fragments for IDs 201–210; the 29-Dec queue contains 50 signals. Per-ID differences: Acuity 18 vs 9; SavvyCal 12 vs 11; Cal.com 0 vs 16; ZoomInfo 6 vs 7; Clari 0 vs 2. Other counts align.
+- These are separate snapshots with different extraction coverage. Do not add them together or infer completion from the totals.
+
+## Current official-source findings
+
+| ID | Product | Current official-source context | Review disposition |
+|---:|---|---|---|
+| 201 | CloudTalk | The [official pricing page](https://www.cloudtalk.io/pricing/) rechecked 30-Dec lists EUR per user/month: Starter €25 annual or €34 monthly; Essential €29 annual or €39 monthly; Expert €49 annual or €69 monthly (minimum 3 licenses). Starter/Essential minimum 1 license. Calling, phone numbers, bundles and AI agents are separate. Expert has a 14-day full-feature trial, no card, €10 calling credit, 10 SMS and a local number (up to 3 total). One number included; extra numbers from €6/month by country; first 50 AI Receptionist minutes free. US/Canada billed customers have an 11% cost-recovery fee; taxes extra. | Existing profile already contains a 30-Dec official evidence record and correct EUR/seat/AI separation. Do not duplicate. EUR display is not localized USD/GBP/CAD/AUD. |
+| 202 | Acuity Scheduling | The [official pricing page](https://www.acuityscheduling.com/pricing?entry_point=acuity&btn=nav), rechecked 26-Dec, lists USD (tax excluded): Starter $16/month annual equivalent or $20 monthly; Standard $27/$34; Premium $55/$69. Paid tiers include 1/6/36 calendars respectively. All three paid plans have a 7-day full-feature trial, no card; annual billing saves 20%. | Existing profile aligns. Keep annual effective and monthly checkout prices separate and preserve the calendar limits. |
+| 203 | SavvyCal | The [official plans and pricing documentation](https://docs.savvycal.com/plans-and-pricing), rechecked 26-Dec, says Free accounts can connect calendars, create links and polls, but free links cannot accept bookings. Basic $12/user/month or $120/year; Premium $20/user/month or $200/year. No self-serve free trial; 30-day money-back guarantee is a refund policy, not a trial. Currency code is not explicit. | Existing requires_confirmation state is correct. Keep numeric price fields null until ISO currency is confirmed; distinguish free setup from usable booking and money-back guarantee from trial. |
+| 204 | Cal.com | The [official pricing page](https://cal.com/pricing), rechecked 29-Dec, lists Individual Free forever; Teams $12/user/month billed yearly or $16 monthly; Organizations $28 annual equivalent or $37 monthly; Enterprise custom annual. Teams/Organizations advertise a 14-day trial; card requirement is not stated. | Existing profile aligns. Preserve Individual Free separately from paid trials, and keep annual/monthly prices and Enterprise quote distinct. |
+| 205 | Apollo.io | The [official pricing page](https://www.apollo.io/pricing), rechecked 29-Dec, lists Free $0 (900 credits/seat/year granted monthly); Basic $49/seat/month billed annually (30,000 credits/seat/year); Professional $79 annual equivalent (48,000 credits/seat/year); Organization custom annual. Eligible Free users can activate one 14-day Basic or Professional trial; Organization has no trial. Add-ons such as Inbound and Advanced Dialer are separate. | Existing profile aligns. Keep annual-contract monthly equivalents separate from monthly billing (not captured); credit grants are not monthly recurring price. Card requirement is unknown. |
+| 206 | ZoomInfo | The [official pricing page](https://www.zoominfo.com/pricing) and [official GTM One announcement](https://zoominfotechnologiesinc.gcs-web.com/news-releases/news-release-details/zoominfo-introduces-flexible-pricing-gtm-one-every-contact-and/), checked 22–26 Dec, state GTM One credit packages start at US$3,000; package size, included credits, duration and payment cadence are not disclosed. Alternative unmetered data access is quote-based. There is no per-seat fee; unlimited team users. Data and workflow credits are separate; no overage fees, tasks pause when credits are exhausted. | Existing profile correctly stores $3,000 as a custom/unspecified-cadence package floor, not a monthly or per-seat price. Free-plan/trial status remains unknown. Do not normalize the floor into startingPrice per month. |
+| 207 | Outreach | The [official pricing page](https://www.outreach.ai/pricing), rechecked 26-Dec, describes seat-based subscription plus consumption-based AI credits. Package allowances: Amplify Essentials 10,000 credits; Core 25,000; Plus 50,000; Pro 100,000. Public monetary subscription rates are not disclosed; free-plan/trial status is not stated. | Existing requires_confirmation status is correct. AI-credit quantities are not prices; keep seat fee and credits separate and do not assert a free trial or no trial. |
+| 208 | Salesloft | The [official pricing page](https://www.salesloft.com/pricing), rechecked 26-Dec, lists Sales Execution, Revenue Predictability and Connected Revenue. Pricing is per user and depends on package, add-ons and team size; no public numeric rate. Packages include Cadence/Rhythm, CRM Sync, Analytics and Conversation Intelligence; additional AI capabilities may be added per seat. A 15-minute intro call is required for a quote. Trial terms are not stated. | Existing custom-quote/per-user classification is correct. Keep the three product packages separate; an intro call is not a trial. |
+| 209 | Gong | The [official pricing page](https://www.gong.io/pricing), rechecked 26-Dec, describes two cost components: per-user licenses and a platform fee based on supported users. No public numeric amount, Free plan or trial details are disclosed. | Existing requires_confirmation status is correct. Total cost requires user count, product scope and quote; do not invent a per-seat starting price from an incomplete fee formula. |
+| 210 | Clari | The [AWS Marketplace Clari offer](https://aws.amazon.com/marketplace/pp/prodview-vdg3htlrsg24y) shows a $10,000 / 12-month contract dimension, but does not define the billing unit/quantity; implementation and professional services are excluded. The current [Salesloft pricing page](https://www.salesloft.com/pricing) includes Revenue Predictability as a product family after the Salesloft/Clari portfolio integration, but publishes no numeric price. | Keep requires_confirmation. The $10,000 Marketplace amount is not a universal Clari list price or per-seat price. Keep the marketplace offer separate from the current Salesloft Revenue Predictability package; resolve product identity/alias mapping before public use. |
+
+## Material corrections and open holds
+
+1. **Regional price and add-ons — CloudTalk:** EUR seat prices, calling, phone numbers, AI agent products and US/Canada cost-recovery fee are distinct. Existing 30-Dec evidence is already in the profile; do not duplicate.
+2. **Free vs trial — SavvyCal:** free links cannot accept bookings; no self-serve trial. The 30-day money-back guarantee is not a trial.
+3. **Annual effective price — Acuity/Cal.com/Apollo:** preserve annual contract equivalents separately from monthly checkout and keep calendar/credit allowances attached to the correct tier.
+4. **Package floor vs subscription — ZoomInfo:** $3,000 is a GTM One package starting point with unspecified duration/credits, not monthly or per-seat.
+5. **Credits vs price — Outreach:** 10K/25K/50K/100K are AI-credit allowances, not dollar amounts.
+6. **Custom quote — Salesloft/Gong:** Salesloft per-user pricing and Gong's per-user + platform fee are not publicly numeric; do not infer a rate from package descriptions.
+7. **Product identity — Clari:** current Salesloft Revenue Predictability is related to the Clari portfolio, but the AWS Marketplace $10K/12-month listing has no defined unit. Keep the alias mapping and amount held.
+8. **Queue/packet mismatch:** 12-Dec packet has 41 fragments and 29-Dec queue has 50 signals; Acuity/SavvyCal/Cal.com/ZoomInfo/Clari differ. Rebuild from current profile data before using candidate counts as completion evidence.
+
+## Disposition
+
+- 10/10 profiles received official-source contextual review.
+- Prior current-source checks for CloudTalk, Acuity, SavvyCal and Cal.com were reused; no duplicate capture operation was claimed.
+- 41 historical packet fragments and 50 later queue signals were reconciled as separate snapshots; they were not combined.
+- No profile JSON changed; no pricing field, review state or verified flag changed.
+- This is a contextual independent-review pass, not claim-by-claim approval and not closure of D1.6.
+- Next: resolve SavvyCal currency, ZoomInfo package dimensions and Clari/Salesloft product mapping; then continue IDs 211–220.
