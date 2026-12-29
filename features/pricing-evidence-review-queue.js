@@ -88,9 +88,17 @@ function evidenceSupportsSignal(signal, supportedText) {
   const claimTexts = [signal.match, signal.context].map(normalizeClaimText).filter(Boolean);
   if (claimTexts.some(claim => supportedText.includes(claim))) return true;
   if (signal.type === "price") {
-    const amounts = [...String(signal.match || "").matchAll(/\\d+(?:\\.\\d+)?/g)].map(item => item[0]);
-    return amounts.some(amount => {
-      const escaped = amount.replace(/[.*+?^\\${}()|[\\]\\\\]/g, "\\\\function matchingEvidenceIds(signal, profile, referenceDate) {
+    const amounts = [...String(signal.match || "").matchAll(/\d+(?:\.\d+)?/g)].map(item => Number(item[0]));
+    const supportedAmounts = [...supportedText.matchAll(/(?:\$|usd\s*)(\d+(?:\.\d+)?)/gi)].map(item => Number(item[1]));
+    return amounts.some(amount => supportedAmounts.includes(amount));
+  }
+  if (signal.type === "trial" || signal.type === "free_trial") {
+    return /free trial/.test(supportedText);
+  }
+  return false;
+}
+
+function matchingEvidenceIds(signal, profile, referenceDate) {
 ");
       return new RegExp("(?:\\\\$|\\\\busd\\\\s*)" + escaped + "\\\\b", "i").test(supportedText);
     });
