@@ -1363,7 +1363,7 @@
           "billingUnit": "Vendor pricing depends on subscriber tier and current selected plan; retrieved pricing content did not expose a stable base amount.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://www.campaignmonitor.com/pricing",
-          "checkedAt": "2026-12-26",
+          "checkedAt": "2026-12-30",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -1376,7 +1376,8 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "cm-pricing-review-20261213"
+                "cm-pricing-review-20261213",
+                "campaign-monitor-pricing-current-2026-12-30"
               ],
               "priceFormula": "Price depends on selected contact count and monthly/annual billing; no stable amount exposed in current page capture.",
               "priceNotes": "Keep numeric price null until fixed contact tier and checkout amount are captured."
@@ -1391,7 +1392,8 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "cm-pricing-review-20261213"
+                "cm-pricing-review-20261213",
+                "campaign-monitor-pricing-current-2026-12-30"
               ],
               "priceFormula": "Price depends on selected contact count and monthly/annual billing; no stable amount exposed in current page capture.",
               "priceNotes": "Keep numeric price null until fixed contact tier and checkout amount are captured."
@@ -1406,24 +1408,27 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "cm-pricing-review-20261213"
+                "cm-pricing-review-20261213",
+                "campaign-monitor-pricing-current-2026-12-30"
               ],
               "priceFormula": "Price depends on selected contact count and monthly/annual billing; no stable amount exposed in current page capture.",
               "priceNotes": "Keep numeric price null until fixed contact tier and checkout amount are captured."
             }
           ],
-          "pricingNotes": "The official pricing calculator varies by selected contact count and billing cadence; amounts were not exposed in the captured page, so all normalized numeric prices remain null. The 30-day trial is limited to 500 contacts and 500 sends. Lite has 2,500 monthly sends; Essentials and Premier have unlimited sends. Official page confirms displayed prices are USD and annual purchase saves 10%. Current official page rechecked 2026-12-26: USD prices vary with selected contact count; annual saves 10%. Lite 2,500 sends/month, Essentials/Premier unlimited sends. 30-day trial capped at 500 contacts/500 sends; no permanent Free tier implied.",
+          "pricingNotes": "The official pricing calculator varies by selected contact count and billing cadence; amounts were not exposed in the captured page, so all normalized numeric prices remain null. The 30-day trial is limited to 500 contacts and 500 sends. Lite has 2,500 monthly sends; Essentials and Premier have unlimited sends. Official page confirms displayed prices are USD and annual purchase saves 10%. Current official page rechecked 2026-12-26: USD prices vary with selected contact count; annual saves 10%. Lite 2,500 sends/month, Essentials/Premier unlimited sends. 30-day trial capped at 500 contacts/500 sends; no permanent Free tier implied. Current official pricing page rechecked 2026-12-30: Lite, Essentials, Premier and Enterprise are displayed; contact-count selector and monthly/annual billing determine exact amount, so numeric price remains null. Lite includes 2,500 monthly sends; Essentials/Premier unlimited campaign and journey sends; annual discount 10%. Current page confirms a free trial but does not restate its duration or cap; the previously captured 30-day, 500-contact/500-send trial remains an earlier-source claim and is not re-normalized from this page.",
           "trialDetails": {
             "durationDays": 30,
             "creditCardRequired": "unknown",
             "trialType": "limited",
             "notes": "Official pricing page confirms 30-day trial capped at 500 contacts and 500 sends; it is not a permanent Free plan. Card requirement not stated.",
             "evidenceRefs": [
-              "campaign-monitor-pricing-current-2026-12-26"
+              "campaign-monitor-pricing-current-2026-12-26",
+              "campaign-monitor-pricing-current-2026-12-30"
             ]
           },
           "freeTrialEvidenceRefs": [
-            "cm-pricing-review-20261213"
+            "cm-pricing-review-20261213",
+            "campaign-monitor-pricing-current-2026-12-30"
           ]
         },
         "trust": {
@@ -1500,6 +1505,21 @@
             ],
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "campaign-monitor-pricing-current-2026-12-30",
+            "url": "https://www.campaignmonitor.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Current official page names Lite, Essentials, Premier and Enterprise; the calculator depends on contact count and monthly/annual billing.",
+              "Lite includes 2,500 monthly sends; Essentials and Premier include unlimited campaign and journey sends; Enterprise is custom quote.",
+              "Annual purchase offers 10% discount; the page states displayed prices are USD but supports additional currencies.",
+              "The current page confirms a free trial but does not publish trial duration or caps in the captured page."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Rechecked official pricing page 2026-12-30. Existing 30-day/500-contact/500-send trial detail remains based on the earlier official capture; the current page itself does not restate those limits."
           }
         ],
         "review": {
@@ -1606,7 +1626,7 @@
           "billingUnit": "Lite starts at $12/month; exact price depends on contact count and send allowance; annual prepay discounts are separate.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://www.constantcontact.com/pricing",
-          "checkedAt": "2026-12-26",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -1615,12 +1635,39 @@
               "price": 12,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Starts at USD 12/month monthly; USD 9/month equivalent billed annually at entry tier; contact-count pricing; 10× contacts in monthly sends.",
+              "billingUnit": "Starts at USD 12/month monthly; USD 10.2/month equivalent billed annually at entry tier; contact-count pricing.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
                 "cc-price",
-                "constant-contact-pricing-review-20261213"
+                "constant-contact-pricing-review-20261213",
+                "constant-contact-pricing-current-2026-12-30"
+              ],
+              "priceOptions": [
+                {
+                  "price": 12,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per account/month at entry tier",
+                  "region": "United States",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "constant-contact-pricing-current-2026-12-30"
+                  ]
+                },
+                {
+                  "price": 10.2,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "per account/month equivalent billed annually at entry tier; 15% annual savings",
+                  "region": "United States",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "constant-contact-pricing-current-2026-12-30"
+                  ]
+                }
               ]
             },
             {
@@ -1629,12 +1676,39 @@
               "price": 35,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Starts at USD 35/month monthly; USD 26.25/month equivalent billed annually at entry tier; contact-count pricing; 12× contacts in monthly sends.",
+              "billingUnit": "Starts at USD 35/month monthly; USD 29.75/month equivalent billed annually at entry tier; contact-count pricing.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
                 "cc-price",
-                "constant-contact-pricing-review-20261213"
+                "constant-contact-pricing-review-20261213",
+                "constant-contact-pricing-current-2026-12-30"
+              ],
+              "priceOptions": [
+                {
+                  "price": 35,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per account/month at entry tier",
+                  "region": "United States",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "constant-contact-pricing-current-2026-12-30"
+                  ]
+                },
+                {
+                  "price": 29.75,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "per account/month equivalent billed annually at entry tier; 15% annual savings",
+                  "region": "United States",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "constant-contact-pricing-current-2026-12-30"
+                  ]
+                }
               ]
             },
             {
@@ -1643,28 +1717,59 @@
               "price": 80,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Starts at USD 80/month monthly; USD 60/month equivalent billed annually at entry tier; contact-count pricing; 24× contacts in monthly sends; 500 SMS included.",
+              "billingUnit": "Starts at USD 80/month monthly; USD 68/month equivalent billed annually at entry tier; contact-count pricing.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
                 "cc-price",
-                "constant-contact-pricing-review-20261213"
+                "constant-contact-pricing-review-20261213",
+                "constant-contact-pricing-current-2026-12-30"
+              ],
+              "priceOptions": [
+                {
+                  "price": 80,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per account/month at entry tier",
+                  "region": "United States",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "constant-contact-pricing-current-2026-12-30"
+                  ]
+                },
+                {
+                  "price": 68,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "per account/month equivalent billed annually at entry tier; 15% annual savings",
+                  "region": "United States",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "constant-contact-pricing-current-2026-12-30"
+                  ]
+                }
               ]
             }
           ],
-          "pricingNotes": "Lite starts at $12/month, Standard at $35/month and Premium at $80/month; actual cost varies by contact count. Monthly email allowances are 10x/12x/24x contacts respectively; overage sends are $0.002 each. Premium includes 500 SMS messages; Lite/Standard can add SMS starting at $10/month USD for 1–500 messages. Annual prepay saves up to 15% (nonprofits up to 30%). The 30-day money-back guarantee is a refund policy, not evidence of a free trial.",
+          "pricingNotes": "Lite starts at $12/month, Standard at $35/month and Premium at $80/month; actual cost varies by contact count. Monthly email allowances are 10x/12x/24x contacts respectively; overage sends are $0.002 each. Premium includes 500 SMS messages; Lite/Standard can add SMS starting at $10/month USD for 1–500 messages. Annual prepay saves up to 15% (nonprofits up to 30%). The 30-day money-back guarantee is a refund policy, not evidence of a free trial. Official pricing page rechecked 2026-12-30: monthly starts at $12/$35/$80; current annual selector shows $10.20/$29.75/$68 per month (15% savings). A current offer explicitly gives 7 days free without a card, while the page also shows a separate 30-day trial selector; do not collapse these into one universal duration. The 30-day money-back guarantee is distinct.",
           "freeTrialEvidenceRefs": [
-            "constant-contact-pricing-current-2026-12-26"
+            "constant-contact-pricing-current-2026-12-26",
+            "constant-contact-pricing-current-2026-12-30"
           ],
           "trialDetails": {
-            "durationDays": 30,
+            "durationDays": null,
             "creditCardRequired": "no",
             "trialType": "limited",
-            "notes": "Free trial for paid platform; no credit card required. This is not a permanent free plan. 30-day money-back guarantee is separate from trial.",
+            "notes": "Current official offer explicitly provides a 7-day free trial with no credit card required; the pricing page also displays a separate 30-day trial selector label. Do not treat the 30-day money-back guarantee as trial duration; exact selected offer remains variable.",
             "evidenceRefs": [
-              "constant-contact-pricing-current-2026-12-26"
+              "constant-contact-pricing-current-2026-12-30"
             ]
-          }
+          },
+          "freePlanEvidenceRefs": [
+            "constant-contact-pricing-current-2026-12-30"
+          ]
         },
         "trust": {
           "securityClaims": [],
@@ -1743,6 +1848,22 @@
             ],
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "constant-contact-pricing-current-2026-12-30",
+            "url": "https://www.constantcontact.com/pricing?offer=7day",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Lite starts at USD 12/month; Standard at USD 35/month; Premium at USD 80/month, with prices based on contact count and email volume.",
+              "The current annual selector shows USD 10.20/month for Lite, USD 29.75/month for Standard and USD 68/month for Premium, representing 15% annual savings.",
+              "Current offer shows a 7-day free trial with no credit card required and 50% off the first three months after the trial.",
+              "The page also displays a separate 30-day trial selector label; duration therefore depends on offer/selection and should not be normalized to one universal trial length.",
+              "Constant Contact describes the service as paid; the 30-day money-back guarantee is separate from the trial."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official page checked 2026-12-30. Current annual discount is 15%; do not reuse earlier 25% annual equivalents. Trial offer selector shows 7-day and 30-day labels, so duration remains unnormalized."
           }
         ],
         "review": {
