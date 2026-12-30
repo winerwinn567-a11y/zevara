@@ -1,7 +1,7 @@
 # D1.6 official-source reconciliation — IDs 921–930 (2026-12-30)
 
 **Review date:** 2026-12-30  
-**Scope:** Ten webinar and event-platform profiles. IDs 921–925 were found in the 916–925 manifest; IDs 927–930 were found in the 926–935 manifest. **ID 926 (WebinarJam) was missing from the manifest and was added after checking the catalog and default-branch code search; no prior WebinarJam pricing profile was found.**  
+**Scope:** Ten webinar and event-platform profiles. IDs 921–925 were found in the 916–925 manifest; IDs 927–930 were found in the 926–935 manifest. **ID 926 (WebinarJam) already existed in D1-6-pricing-profiles-101-120.json. It was re-reviewed and updated in place there; a duplicate draft that I had temporarily added to the 926–935 manifest was removed after CI identified the cross-manifest duplicate.**  
 **Gate:** All profiles remain `in_progress`; no claim promoted to independently verified.
 
 ## Official-source findings and structured disposition
@@ -22,7 +22,7 @@
 ## Validation and safeguards
 
 - IDs 921–925 were already present in `pricing-2026-12-official-source-916-925-001.json`; IDs 927–930 were already present in `pricing-2026-12-official-source-926-935-001.json`.
-- **ID 926 was absent** from the existing 926–935 manifest and from default-branch code search results for `WebinarJam` (other than a catalog-ingestion test fixture). It was added once to the existing 926–935 manifest using the current official pricing pages.
+- **ID 926 was already present** in `D1-6-pricing-profiles-101-120.json`. Its existing profile was updated in place with the current official WebinarJam pricing evidence; the temporary duplicate draft in `pricing-2026-12-official-source-926-935-001.json` was removed. The 926–935 manifest now intentionally starts at ID 927.
 - No other catalog IDs or profile drafts were created. All ten profiles remain `in_progress`.
 - Currency was not inferred from dollar symbols. Demio, WebinarJam, Whova, Airmeet, RingCentral Events and Bizzabo-style dollar prices remain descriptive; Livestorm's older EUR rate is pending reconfirmation.
 - The WebinarJam $1/14-day Basic trial is a paid trial, not a free trial; the 30-day money-back guarantee is separate.
