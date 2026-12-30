@@ -1058,8 +1058,8 @@
         "identity": {
           "vendorName": "PlayHT",
           "productName": "PlayHT",
-          "productUrl": "https://play.ht/",
-          "officialHomepageUrl": "https://play.ht/",
+          "productUrl": "https://playht.co/",
+          "officialHomepageUrl": "https://playht.co/",
           "lifecycleStatus": "active",
           "formerlyKnownAs": []
         },
@@ -1130,35 +1130,70 @@
           "apiAvailability": "public_api"
         },
         "pricing": {
-          "pricingModel": "usage_based",
-          "freePlan": "unknown",
-          "freeTrial": "unknown",
+          "pricingModel": "freemium",
+          "freePlan": "yes",
+          "freeTrial": "no",
           "currency": null,
           "region": "Official vendor pages checked 2026-12-17; currency not normalized where ISO code is not explicitly stated.",
-          "startingPrice": null,
-          "billingInterval": "unknown",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
           "billingUnit": "See plan entries; billing units vary by vendor.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://play.ht/pricing/",
-          "checkedAt": "2026-12-17",
-          "status": "not_public",
+          "pricingPageUrl": "https://playht.co/pricing/",
+          "checkedAt": "2026-12-31",
+          "status": "current",
           "plans": [
             {
-              "name": "API pricing",
-              "status": "not_public",
+              "name": "Starter",
+              "status": "available",
+              "price": 0,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "Free forever; 10,000 credits/month, 1 voice clone slot, 1 team seat, MP3 output, no card.",
+              "evidenceRefs": [
+                "official-pricing-refresh-1041-2026-12-31"
+              ]
+            },
+            {
+              "name": "Creator",
+              "status": "available",
               "price": null,
               "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "Official API documentation points to the vendor pricing page and API tab, but current public numeric rates and plan limits could not be confirmed from accessible official content.",
+              "billingInterval": "monthly",
+              "billingUnit": "$9.99/month or $8.33/month equivalent billed annually ($99.99/year); 1M credits/month, 3 voice clone slots, 1 seat, MP3/WAV.",
               "evidenceRefs": [
-                "vendor-pricing-1041-2026-12-17"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1041-2026-12-31"
+              ]
+            },
+            {
+              "name": "Studio",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "$34.99/month or $29.16/month equivalent billed annually ($349.90/year); 3.5M credits/month, 10 voice clone slots, 10 seats, API access and higher concurrency.",
+              "evidenceRefs": [
+                "official-pricing-refresh-1041-2026-12-31"
+              ]
+            },
+            {
+              "name": "Scale",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom invoicing, SSO/SAML, DPA, SLA and dedicated customer success.",
+              "evidenceRefs": [
+                "official-pricing-refresh-1041-2026-12-31"
+              ]
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Official API documentation confirms supported TTS, streaming, voice cloning and points to the PlayHT pricing page with an API tab. The current public pricing page did not expose reliable plan prices or free-tier limits in the retrieved official content. Do not infer pricing from third-party pages; request vendor confirmation."
+          "pricingNotes": "Starter free forever with 10k credits/month and no card; Creator $9.99/mo or $99.99/year; Studio $34.99/mo or $349.90/year; Scale custom. No time-limited trial; 7-day money-back guarantee is a refund policy, not a trial. Prepaid credits never expire. Currency not ISO-qualified.",
+          "freePlanEvidenceRefs": [
+            "official-pricing-refresh-1041-2026-12-31"
+          ]
         },
         "evidence": [
           {
@@ -1184,6 +1219,19 @@
             ],
             "reviewer": null,
             "notes": "Official product documentation; independent review still required."
+          },
+          {
+            "id": "official-pricing-refresh-1041-2026-12-31",
+            "url": "https://playht.co/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current PlayHT pricing page: Starter free with 10,000 credits/month and no card; Creator $9.99/month or $8.33/month equivalent billed annually ($99.99/year); Studio $34.99/month or $29.16/month equivalent billed annually ($349.90/year); Scale custom invoicing.",
+              "No time-limited free trial; Starter is free forever. Paid plans have a 7-day money-back guarantee. Prepaid credit packs never expire. Dollar symbol is not ISO-qualified."
+            ],
+            "reviewer": null,
+            "notes": "Current official PlayHT pricing page rechecked 2026-12-31."
           }
         ],
         "review": {
@@ -1308,12 +1356,12 @@
           "freeTrial": "no",
           "currency": null,
           "region": "Official vendor pages checked 2026-12-17; currency not normalized where ISO code is not explicitly stated.",
-          "startingPrice": null,
-          "billingInterval": "unknown",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
           "billingUnit": "See plan entries; billing units vary by vendor.",
           "minimumSeats": null,
           "pricingPageUrl": "https://auphonic.com/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
@@ -1322,9 +1370,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "2 hours of processed audio per month; free outputs include an Auphonic jingle; unused free credits do not stack.",
+              "billingUnit": "2 hours processed audio/month; free outputs include Auphonic jingle; no card; unused free credits do not stack.",
               "evidenceRefs": [
-                "vendor-pricing-1042-2026-12-17"
+                "official-pricing-refresh-1042-2026-12-31",
+                "official-pricing-faq-refresh-1042-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -1334,9 +1383,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "S 9h, M 21h, L 45h, XL 100h and XXL 250h per month; recurring credits reset monthly; unused credits do not roll over; currency selector offers EUR/USD.",
+              "billingUnit": "S 9h, M 21h, L 45h, XL 100h, XXL 250h/month; unused recurring credits reset monthly and do not roll over; 20% discount on yearly billing; EUR/USD currency selector.",
               "evidenceRefs": [
-                "vendor-pricing-1042-2026-12-17"
+                "official-pricing-refresh-1042-2026-12-31",
+                "official-pricing-faq-refresh-1042-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -1346,9 +1396,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "one_time",
-              "billingUnit": "Packages from 5 hours upward; credits do not expire and are used after recurring credits but before free credits; currency selector offers EUR/USD.",
+              "billingUnit": "Packages from 5h to 3,000h+; credits never expire, are used after recurring but before free credits; EUR/USD currency selector.",
               "evidenceRefs": [
-                "vendor-pricing-1042-2026-12-17"
+                "official-pricing-refresh-1042-2026-12-31",
+                "official-pricing-faq-refresh-1042-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -1358,19 +1409,20 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Business features include team accounts, priority processing, manual invoicing and custom contracts; contact vendor for commercial terms.",
+              "billingUnit": "Team accounts, priority processing, manual invoicing and custom contracts; contact vendor.",
               "evidenceRefs": [
-                "vendor-pricing-1042-2026-12-17"
+                "official-pricing-refresh-1042-2026-12-31",
+                "official-pricing-faq-refresh-1042-2026-12-31"
               ],
               "priceNotes": null
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Official pricing provides 2 free processing hours each month. Recurring credits include S 9h, M 21h, L 45h, XL 100h and XXL 250h/month; one-time credits range from 5h upward and do not expire. The page offers a currency selector (EUR/USD) and dynamic prices that were not reliably exposed in the source snapshot, so no numeric prices are normalized. Business contracts can be custom.",
+          "pricingNotes": "Free 2 hours/month, no card; recurring S–XXL 9–250 hours/month with 20% yearly discount; one-time packs 5–3,000h+ never expire. Currency selector offers EUR/USD and dynamic prices not exposed in retrieved page; no numeric paid price normalized. Billing is by processed audio duration with 3-minute minimum; free outputs include jingle. Loyalty rewards add monthly hours after 6, 12 and 24 months.",
           "freePlanEvidenceRefs": [
-            "vendor-pricing-1042-2026-12-17",
-            "vendor-product-1042-2026-12-17"
+            "official-pricing-refresh-1042-2026-12-31",
+            "official-pricing-faq-refresh-1042-2026-12-31"
           ]
         },
         "evidence": [
@@ -1416,6 +1468,31 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Existing Firecrawl batch 005 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "official-pricing-refresh-1042-2026-12-31",
+            "url": "https://auphonic.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current official pricing page: free 2 hours of processed audio/month, free outputs include an Auphonic jingle, unused free credits do not stack. Recurring plans S 9h, M 21h, L 45h, XL 100h, XXL 250h/month; unused recurring credits reset monthly and do not roll over.",
+              "One-time credits range from 5h to 3,000h+ and never expire; recurring and one-time credits can be combined; currency selector offers EUR/USD; prices are dynamic and not exposed in the page text."
+            ],
+            "reviewer": null,
+            "notes": "Current official Auphonic pricing page rechecked 2026-12-31."
+          },
+          {
+            "id": "official-pricing-faq-refresh-1042-2026-12-31",
+            "url": "https://auphonic.com/help/web/pricing_faq.html",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official FAQ says free signup requires only email and no payment card; billing is based on audio duration with a 3-minute minimum per production. One-time credits never expire; recurring credits reset monthly."
+            ],
+            "reviewer": null,
+            "notes": "Current official pricing FAQ rechecked 2026-12-31."
           }
         ],
         "review": {
@@ -1782,72 +1859,83 @@
           "pricingModel": "subscription",
           "freePlan": "yes",
           "freeTrial": "yes",
-          "currency": null,
-          "region": "Official vendor pages checked 2026-12-17; currency not normalized where ISO code is not explicitly stated.",
-          "startingPrice": null,
-          "billingInterval": "unknown",
+          "currency": "USD",
+          "region": "Official pricing page explicitly states USD.",
+          "startingPrice": 0,
+          "billingInterval": "annually",
           "billingUnit": "See plan entries; billing units vary by vendor.",
           "minimumSeats": null,
           "pricingPageUrl": "https://capacities.io/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
               "name": "Basic",
               "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "monthly",
-              "billingUnit": "Free forever; unlimited spaces, objects and blocks, device sync, custom object types, import/export, offline support and 5 GB total media upload cap.",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "unknown",
+              "billingUnit": "Free forever; no card; unlimited spaces, objects, blocks and sync; 5 GB total media upload, then 100 MB/month.",
               "evidenceRefs": [
-                "vendor-pricing-1044-2026-12-17"
+                "official-pricing-refresh-1044-2026-12-31"
               ],
               "priceNotes": null
             },
             {
               "name": "Pro",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 9.99,
+              "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "$9.99/month equivalent, billed yearly in USD; includes AI assistant, whiteboards, tasks, smart queries, calendar integration, media analysis, API and more.",
+              "billingUnit": "USD $9.99/month billed yearly; includes AI assistant, whiteboards, tasks, smart queries, calendar, media analysis and API.",
               "evidenceRefs": [
-                "vendor-pricing-1044-2026-12-17"
+                "official-pricing-refresh-1044-2026-12-31"
               ],
               "priceNotes": null
             },
             {
               "name": "Believer",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 12.49,
+              "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "From $12.49/month equivalent, billed yearly in USD; includes Pro features and early beta access.",
+              "billingUnit": "From USD $12.49/month billed yearly; includes Pro and early beta access.",
               "evidenceRefs": [
-                "vendor-pricing-1044-2026-12-17"
+                "official-pricing-refresh-1044-2026-12-31"
               ],
               "priceNotes": null
             },
             {
               "name": "Plus AI add-on",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 8.33,
+              "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "Optional add-on displayed $8.33/month, billed annually in USD; adds a larger AI budget for regular AI use. Requires Pro or Believer.",
+              "billingUnit": "Optional USD $8.33/month billed annually; adds larger AI budget and top-ups; requires Pro or Believer.",
               "evidenceRefs": [
-                "vendor-pricing-1044-2026-12-17"
+                "official-pricing-refresh-1044-2026-12-31"
               ],
               "priceNotes": null
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Official pricing page lists Basic free forever, Pro $9.99/month billed yearly in USD, Believer from $12.49/month billed yearly, and optional Plus AI add-on $8.33/month billed annually in USD. Pro trial is available in the app; no credit card is required for the free Pro trial. Plus is an add-on, not a standalone base subscription.",
+          "pricingNotes": "Basic Free forever; Pro USD $9.99/month billed yearly; Believer from USD $12.49/month billed yearly; Plus AI add-on USD $8.33/month billed yearly. Pro trial available in-app with no card; duration not published. Plus is an add-on requiring Pro or Believer.",
           "freePlanEvidenceRefs": [
-            "vendor-pricing-1044-2026-12-17",
-            "vendor-product-1044-2026-12-17"
-          ]
+            "official-pricing-refresh-1044-2026-12-31"
+          ],
+          "freeTrialEvidenceRefs": [
+            "official-pricing-refresh-1044-2026-12-31"
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "no",
+            "trialType": "full_featured",
+            "notes": "Pro free trial available in app; no credit card required; duration not stated.",
+            "evidenceRefs": [
+              "official-pricing-refresh-1044-2026-12-31"
+            ]
+          }
         },
         "evidence": [
           {
@@ -1892,6 +1980,19 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Existing Firecrawl batch 005 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "official-pricing-refresh-1044-2026-12-31",
+            "url": "https://capacities.io/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current official pricing page explicitly labels USD: Basic Free forever, no card; Pro USD $9.99/month billed yearly; Believer from USD $12.49/month billed yearly; optional Plus AI add-on USD $8.33/month billed annually. Pro free trial is available in app with no card; duration not stated.",
+              "Basic includes unlimited spaces/objects/blocks, sync and offline support; Pro adds AI, whiteboards, tasks, calendar, media analysis and public API."
+            ],
+            "reviewer": null,
+            "notes": "Current official Capacities pricing page rechecked 2026-12-31; USD explicitly stated."
           }
         ],
         "review": {
@@ -2019,23 +2120,23 @@
           "freeTrial": "no",
           "currency": null,
           "region": "Official vendor pages checked 2026-12-17; currency not normalized where ISO code is not explicitly stated.",
-          "startingPrice": null,
-          "billingInterval": "unknown",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
           "billingUnit": "See plan entries; billing units vary by vendor.",
           "minimumSeats": null,
           "pricingPageUrl": "https://anytype.io/pricing/",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
               "name": "Free",
               "status": "available",
-              "price": null,
+              "price": 0,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "100 MB remote storage, 10 shared channels and unlimited private channels.",
+              "billingUnit": "Free; 100 MB remote storage, 10 shared channels, unlimited private channels.",
               "evidenceRefs": [
-                "vendor-pricing-1045-2026-12-17"
+                "official-pricing-refresh-1045-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -2045,9 +2146,9 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Displayed $4/month; 1 GB remote storage and unlimited shared/private channels; dollar currency code not explicit.",
+              "billingUnit": "Displayed $4/month; 1 GB remote storage; unlimited shared/private channels; 30-day refund guarantee.",
               "evidenceRefs": [
-                "vendor-pricing-1045-2026-12-17"
+                "official-pricing-refresh-1045-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -2057,9 +2158,9 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Displayed $8/month; 10 GB remote storage and unlimited shared/private channels; dollar currency code not explicit.",
+              "billingUnit": "Displayed $8/month; 10 GB remote storage; unlimited shared/private channels; 30-day refund guarantee.",
               "evidenceRefs": [
-                "vendor-pricing-1045-2026-12-17"
+                "official-pricing-refresh-1045-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -2069,9 +2170,9 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Displayed $16/month; 100 GB remote storage and unlimited shared/private channels; dollar currency code not explicit.",
+              "billingUnit": "Displayed $16/month; 100 GB remote storage; unlimited shared/private channels; 30-day refund guarantee.",
               "evidenceRefs": [
-                "vendor-pricing-1045-2026-12-17"
+                "official-pricing-refresh-1045-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -2081,19 +2182,18 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Separate Anytype for Business offering for company workspace, SSO, admin panel and self-hosting; public numeric price not listed.",
+              "billingUnit": "Separate Business workspace with SSO, admin panel and self-hosting; contact vendor for price.",
               "evidenceRefs": [
-                "vendor-pricing-1045-2026-12-17"
+                "official-pricing-refresh-1045-2026-12-31"
               ],
               "priceNotes": null
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Official pricing page lists Free with 100 MB remote storage, Plus displayed $4/month with 1 GB, Pro $8/month with 10 GB, and Ultra $16/month with 100 GB. Dollar symbol is not explicitly ISO-coded, so numeric prices are not normalized. Users may self-host their own network and manage limits without membership fees. Business plan is offered separately.",
+          "pricingNotes": "Free 100 MB remote storage; Plus $4/mo, Pro $8/mo, Ultra $16/mo. Currency code not explicit. 30-day money-back guarantee is not a free trial. Self-hosted network does not require membership; Anytype for Business is separate.",
           "freePlanEvidenceRefs": [
-            "vendor-pricing-1045-2026-12-17",
-            "vendor-product-1045-2026-12-17"
+            "official-pricing-refresh-1045-2026-12-31"
           ]
         },
         "evidence": [
@@ -2134,6 +2234,19 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Existing Firecrawl batch 005 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "official-pricing-refresh-1045-2026-12-31",
+            "url": "https://anytype.io/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current official pricing page: Free 100 MB remote storage, 10 shared channels and unlimited private channels; Plus $4/month with 1 GB; Pro $8/month with 10 GB; Ultra $16/month with 100 GB. 30-day money-back guarantee on memberships, not a free trial.",
+              "Self-hosting a network does not require membership fees; Business is a separate offering with SSO, admin panel and self-hosting."
+            ],
+            "reviewer": null,
+            "notes": "Current official Anytype pricing page rechecked 2026-12-31; dollar symbol is not ISO-qualified."
           }
         ],
         "review": {
