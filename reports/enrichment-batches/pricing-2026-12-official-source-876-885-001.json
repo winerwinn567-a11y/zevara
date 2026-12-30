@@ -51,17 +51,17 @@
         },
         "pricing": {
           "pricingModel": "freemium",
-          "freePlan": "yes",
+          "freePlan": "limited",
           "freeTrial": "yes",
           "currency": null,
           "region": "International; current pricing page shows AUD in plan display while support documentation labels prices USD, so currency needs reconciliation.",
           "startingPrice": null,
           "billingInterval": "monthly",
-          "billingUnit": null,
+          "billingUnit": "Current live pricing page displays $29/$99/$299/$499 per month, with AUD label and USD footer note; official support article says USD $29/$79/$175/$500. 14-day paid-plan trial; annual save 20%; Shopify-only free tier 25 invites/month. Currency and tier price conflict remains requires_confirmation.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.reviews.io/front/free-trial-sign-up",
-          "checkedAt": "2026-12-17",
-          "status": "current",
+          "checkedAt": "2026-12-30",
+          "status": "requires_confirmation",
           "plans": [
             {
               "name": "Free",
@@ -71,60 +71,80 @@
               "billingInterval": "monthly",
               "billingUnit": "25 review invites/month; $0 tier; currency is not material for zero-price plan.",
               "evidenceRefs": [
-                "vendor-pricing-876-2026-12-17"
+                "vendor-pricing-876-2026-12-17",
+                "official-pricing-refresh-876-2026-12-30"
               ],
               "priceNotes": "Official vendor source checked 2026-12-17; currency and pricing conditions retained in evidence notes."
             },
             {
               "name": "Essentials",
-              "status": "available",
+              "status": "requires_confirmation",
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
               "billingUnit": "Displayed $29/month; pricing page shows AUD in the plan display but also says prices are USD; do not encode numeric amount until conflict is resolved.",
               "evidenceRefs": [
-                "vendor-pricing-876-2026-12-17"
+                "vendor-pricing-876-2026-12-17",
+                "official-pricing-refresh-876-2026-12-30"
               ],
               "priceNotes": "Official vendor source checked 2026-12-17; currency and pricing conditions retained in evidence notes."
             },
             {
               "name": "Start-Up",
-              "status": "available",
+              "status": "requires_confirmation",
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
               "billingUnit": "Displayed $99/month; currency label conflicts within official pricing material; do not encode numeric amount.",
               "evidenceRefs": [
-                "vendor-pricing-876-2026-12-17"
+                "vendor-pricing-876-2026-12-17",
+                "official-pricing-refresh-876-2026-12-30"
               ],
               "priceNotes": "Official vendor source checked 2026-12-17; currency and pricing conditions retained in evidence notes."
             },
             {
               "name": "Grow",
-              "status": "available",
+              "status": "requires_confirmation",
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
               "billingUnit": "Displayed $299/month; currency label conflicts within official pricing material; do not encode numeric amount.",
               "evidenceRefs": [
-                "vendor-pricing-876-2026-12-17"
+                "vendor-pricing-876-2026-12-17",
+                "official-pricing-refresh-876-2026-12-30"
               ],
               "priceNotes": "Official vendor source checked 2026-12-17; currency and pricing conditions retained in evidence notes."
             },
             {
               "name": "Plus",
-              "status": "custom_quote",
+              "status": "requires_confirmation",
               "price": null,
               "currency": null,
               "billingInterval": "custom",
               "billingUnit": "Book-demo tier; no public amount on page.",
               "evidenceRefs": [
-                "vendor-pricing-876-2026-12-17"
+                "vendor-pricing-876-2026-12-17",
+                "official-pricing-refresh-876-2026-12-30"
               ],
               "priceNotes": "Official vendor source checked 2026-12-17; currency and pricing conditions retained in evidence notes."
             }
           ],
-          "pricingNotes": "Official live pricing page lists a Free tier with 25 review invites and 14-day trial; Essentials, Start-Up and Grow plans are displayed with $29, $99 and $299 amounts, but the page's currency label conflicts with its USD note and official support documentation. Numeric amounts and currency intentionally left null until vendor currency presentation is reconciled. Plus directs to book a demo; treated as quote/custom."
+          "pricingNotes": "Official live pricing page and support article conflict: live page shows $29/$99/$299/$499 with an AUD label but says prices are USD; official support article says USD $29/$79/$175/$500. Do not encode numeric prices until resolved. Free tier is Shopify-only with 25 invites/month. Paid plans offer a 14-day trial; annual billing saves 20%.",
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "14-day trial for paid plans; free tier is Shopify-only with 25 monthly review invites.",
+            "evidenceRefs": [
+              "official-pricing-refresh-876-2026-12-30"
+            ]
+          },
+          "freePlanEvidenceRefs": [
+            "official-pricing-refresh-876-2026-12-30"
+          ],
+          "freeTrialEvidenceRefs": [
+            "official-pricing-refresh-876-2026-12-30"
+          ]
         },
         "evidence": [
           {
@@ -140,14 +160,43 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor page or official vendor marketplace listing checked 2026-12-17. Draft only; independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-876-2026-12-30",
+            "url": "https://www.reviews.io/front/free-trial-sign-up",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Current live page lists Essentials $29, Start-Up $99, Grow $299 and Plus $499 per month; page's plan display shows an AUD label while a footer note says prices are USD.",
+              "Official support article dated 4 September 2026 says prices are USD and lists Essentials $29, Start-Up $79, Grow from $175 and Plus $500/month.",
+              "Free tier is Shopify-only with 25 invites/month; paid tiers include a 14-day free trial; annual billing saves 20%.",
+              "Currency label and Start-Up/Grow/Plus prices conflict between official live pricing page and official support article."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Preserved official-source conflict; no numeric prices/currency promoted until vendor clarifies the live page vs support documentation."
+          },
+          {
+            "id": "official-pricing-refresh-876-2026-12-30",
+            "url": "https://support.reviews.io/en/articles/15862829-what-s-included-in-each-reviews-io-subscription-plan",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Official REVIEWS.io support article dated 4 September 2026 says prices are in USD.",
+              "Support article lists Free Shopify-only (25 invites), Essentials $29/month, Start-Up $79/month, Grow from $175/month and Plus $500/month.",
+              "Support article says annual billing saves 20%."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official support pricing snapshot added to document conflict with live pricing page; not treated as overriding current page without clarification."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official source checked 2026-12-17. Draft only; independent review required. Official-source refresh 2026-12-30: Preserved official-source conflict; no numeric prices/currency promoted until vendor clarifies the live page vs support documentation. Profile remains in_progress; no verified promotion."
         }
       }
     },
@@ -198,10 +247,10 @@
           "region": "Global; paid prices are per domain and require 12-month commitment; currency code not explicitly stated in captured pricing.",
           "startingPrice": null,
           "billingInterval": "monthly",
-          "billingUnit": null,
+          "billingUnit": "FreeStart: 50 invitations/month; Plus from $319/domain/month billed annually with 12-month commitment and 14-day trial; Premium from $799/domain/month billed annually; Enterprise custom. Currency code not explicit.",
           "minimumSeats": null,
           "pricingPageUrl": "https://business.trustpilot.com/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -212,7 +261,8 @@
               "billingInterval": "monthly",
               "billingUnit": "Free plan; 50 review invitations/month; no numeric price.",
               "evidenceRefs": [
-                "vendor-pricing-877-2026-12-17"
+                "vendor-pricing-877-2026-12-17",
+                "official-pricing-refresh-877-2026-12-30"
               ],
               "priceNotes": "Official vendor source checked 2026-12-17; currency and pricing conditions retained in evidence notes."
             },
@@ -224,7 +274,8 @@
               "billingInterval": "annually",
               "billingUnit": "From $319/month per domain, billed annually; 12-month commitment and 14-day free trial; currency code not explicit in page extract.",
               "evidenceRefs": [
-                "vendor-pricing-877-2026-12-17"
+                "vendor-pricing-877-2026-12-17",
+                "official-pricing-refresh-877-2026-12-30"
               ],
               "priceNotes": "Official vendor source checked 2026-12-17; currency and pricing conditions retained in evidence notes."
             },
@@ -236,7 +287,8 @@
               "billingInterval": "annually",
               "billingUnit": "From $799/month per domain, billed annually; 12-month commitment; currency code not explicit in page extract.",
               "evidenceRefs": [
-                "vendor-pricing-877-2026-12-17"
+                "vendor-pricing-877-2026-12-17",
+                "official-pricing-refresh-877-2026-12-30"
               ],
               "priceNotes": "Official vendor source checked 2026-12-17; currency and pricing conditions retained in evidence notes."
             },
@@ -248,12 +300,28 @@
               "billingInterval": "custom",
               "billingUnit": "Contact sales for pricing estimate; unlimited invitations and enterprise features.",
               "evidenceRefs": [
-                "vendor-pricing-877-2026-12-17"
+                "vendor-pricing-877-2026-12-17",
+                "official-pricing-refresh-877-2026-12-30"
               ],
               "priceNotes": "Official vendor source checked 2026-12-17; currency and pricing conditions retained in evidence notes."
             }
           ],
-          "pricingNotes": "Official pricing page lists FreeStart, Plus from $319/month per domain billed annually with 14-day free trial, Premium from $799/month per domain billed annually, and Enterprise custom estimate. Currency ISO code not explicit in page extract, so numeric values left null. Free tier offers 50 review invitations/month."
+          "pricingNotes": "FreeStart has 50 invitations/month; Plus starts at $319/domain/month billed annually with 12-month commitment and 14-day trial; Premium starts at $799/domain/month billed annually; Enterprise custom. Quote depends on domain count, traffic, business size and revenue. Currency ISO not explicit, so prices remain text-only.",
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "Plus tier offers 14-day free trial; FreeStart is a separate ongoing free plan.",
+            "evidenceRefs": [
+              "official-pricing-refresh-877-2026-12-30"
+            ]
+          },
+          "freePlanEvidenceRefs": [
+            "official-pricing-refresh-877-2026-12-30"
+          ],
+          "freeTrialEvidenceRefs": [
+            "official-pricing-refresh-877-2026-12-30"
+          ]
         },
         "evidence": [
           {
@@ -289,14 +357,29 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Existing Firecrawl batch 005 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "official-pricing-refresh-877-2026-12-30",
+            "url": "https://business.trustpilot.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Trustpilot Business FreeStart provides 50 review invitations/month at no cost and requires no credit card.",
+              "Plus starts at $319/month per domain billed annually, with a 12-month commitment and a 14-day free trial.",
+              "Premium starts at $799/month per domain billed annually; Enterprise requires a sales estimate.",
+              "Prices are per domain; quote also considers traffic, business size and annual revenue. Captured page does not explicitly identify ISO currency."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current pricing and contract structure reconfirmed; dollar amounts remain text-only pending explicit currency code."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official source checked 2026-12-17. Draft only; independent review required. Official-source refresh 2026-12-30: Current pricing and contract structure reconfirmed; dollar amounts remain text-only pending explicit currency code. Profile remains in_progress; no verified promotion."
         }
       }
     },
@@ -350,7 +433,7 @@
           "billingUnit": null,
           "minimumSeats": null,
           "pricingPageUrl": "https://www.bazaarvoice.com/company/bazaarvoice-faqs/",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "custom_quote",
           "plans": [
             {
@@ -361,7 +444,8 @@
               "billingInterval": "custom",
               "billingUnit": "Official FAQ says multiple packages; contact sales for pricing.",
               "evidenceRefs": [
-                "vendor-pricing-878-2026-12-17"
+                "vendor-pricing-878-2026-12-17",
+                "official-pricing-refresh-878-2026-12-30"
               ],
               "priceNotes": "Official vendor source checked 2026-12-17; currency and pricing conditions retained in evidence notes."
             }
@@ -381,14 +465,28 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor page or official vendor marketplace listing checked 2026-12-17. Draft only; independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-878-2026-12-30",
+            "url": "https://www.bazaarvoice.com/company/bazaarvoice-faqs/",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Official Bazaarvoice FAQ says it offers multiple packages for SMB and enterprise customers and directs prospects to contact sales for details.",
+              "Official FAQ answers the free-trial question by directing prospects to request a demo; it does not promise a free subscription trial.",
+              "No public numeric price or standard billing unit is published."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current official FAQ confirms multiple packages and sales-led pricing; demo is not a free trial."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official source checked 2026-12-17. Draft only; independent review required. Official-source refresh 2026-12-30: Current official FAQ confirms multiple packages and sales-led pricing; demo is not a free trial. Profile remains in_progress; no verified promotion."
         }
       }
     },
@@ -432,17 +530,17 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "custom_quote",
+          "pricingModel": "usage_based",
           "freePlan": "unknown",
           "freeTrial": "demo_only",
           "currency": null,
           "region": "Global; brands and retailers",
           "startingPrice": null,
-          "billingInterval": "monthly",
-          "billingUnit": null,
+          "billingInterval": "usage_based",
+          "billingUnit": "Usage-based pricing by reviews collected for applicable products; total fees and billing cycle are set in the customer's Service Order. No universal public numeric rate.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://www.powerreviews.com/",
-          "checkedAt": "2026-12-17",
+          "pricingPageUrl": "https://www.powerreviews.com/products/",
+          "checkedAt": "2026-12-30",
           "status": "custom_quote",
           "plans": [
             {
@@ -458,7 +556,7 @@
               "priceNotes": "Official vendor source checked 2026-12-17; currency and pricing conditions retained in evidence notes."
             }
           ],
-          "pricingNotes": "Official PowerReviews materials describe an all-in-one pricing model with no upcharge for add-ons, but no public numeric price or standard billing unit is stated. Service fees are set in an individual Service Order; buyers must request a demo/quote."
+          "pricingNotes": "Official product page says some offerings are priced by reviews collected. Product family includes ratings/reviews, image/video, Q&A, social curation, sampling, UGC syndication and analytics. Fees and billing cycle are customer-specific in a Service Order; no universal public rate."
         },
         "evidence": [
           {
@@ -474,14 +572,28 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor page or official vendor marketplace listing checked 2026-12-17. Draft only; independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-879-2026-12-30",
+            "url": "https://www.powerreviews.com/products/",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Official PowerReviews product page says some products are priced by reviews collected.",
+              "Official product pages describe ratings/reviews, image/video content, Q&A, social curation, sampling, UGC syndication and analytics.",
+              "No universal public numeric rate is published; fees and billing cycle are set in the customer's Service Order."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Usage-based meter and contract-specific fee terms refreshed from current official product material."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official source checked 2026-12-17. Draft only; independent review required. Official-source refresh 2026-12-30: Usage-based meter and contract-specific fee terms refreshed from current official product material. Profile remains in_progress; no verified promotion."
         }
       }
     },
@@ -531,11 +643,11 @@
           "currency": null,
           "region": "Global; pricing is tied to monthly order-volume bands and product bundles",
           "startingPrice": null,
-          "billingInterval": "monthly",
-          "billingUnit": null,
+          "billingInterval": "mixed",
+          "billingUnit": "Platform and bundles are normally annual and priced by monthly order volume; Platform Scale is custom fixed annual pricing for unlimited orders. Individual products may be monthly or annual. Bundles are 30% below separate purchase pricing. No universal numeric price published.",
           "minimumSeats": null,
           "pricingPageUrl": "https://okendo.io/pricing/",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "custom_quote",
           "plans": [
             {
@@ -546,7 +658,8 @@
               "billingInterval": "custom",
               "billingUnit": "Pricing is determined after selecting monthly order volume; speak to sales.",
               "evidenceRefs": [
-                "vendor-pricing-880-2026-12-17"
+                "vendor-pricing-880-2026-12-17",
+                "official-pricing-refresh-880-2026-12-30"
               ],
               "priceNotes": "Official vendor source checked 2026-12-17; currency and pricing conditions retained in evidence notes."
             },
@@ -558,12 +671,13 @@
               "billingInterval": "custom",
               "billingUnit": "Custom annual pricing for unlimited orders; speak to sales.",
               "evidenceRefs": [
-                "vendor-pricing-880-2026-12-17"
+                "vendor-pricing-880-2026-12-17",
+                "official-pricing-refresh-880-2026-12-30"
               ],
               "priceNotes": "Official vendor source checked 2026-12-17; currency and pricing conditions retained in evidence notes."
             }
           ],
-          "pricingNotes": "Official pricing page requires monthly order-volume selection and directs customers to speak to sales for the platform and Scale plans. Scale has custom pricing and unlimited orders. No numeric public amount or free-trial terms are published in the captured official page."
+          "pricingNotes": "Official page rechecked 2026-12-30: Platform and bundles are priced by monthly order volume and require sales contact; Platform Scale is custom fixed annual pricing for unlimited orders. Bundles combine three products at 30% less than buying separately. Individual products may be monthly or annual. No numeric universal platform price; no third-party app listing amounts imported."
         },
         "evidence": [
           {
@@ -594,14 +708,30 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Existing Firecrawl batch 005 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "official-pricing-refresh-880-2026-12-30",
+            "url": "https://okendo.io/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Official Okendo pricing page asks visitors to select monthly order volume and directs them to speak to sales for the Platform and bundles.",
+              "Platform Scale has custom pricing with a fixed annual price for unlimited orders.",
+              "Bundles combine three products at 30% less than buying separately.",
+              "Individual product subscriptions can be monthly or annual; Platform and Bundles normally require annual terms.",
+              "No universal numeric amount is shown in the captured official pricing page."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current product/bundle pricing dimensions and contract terms refreshed; no numeric amount inferred from third-party app listings."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official source checked 2026-12-17. Draft only; independent review required. Official-source refresh 2026-12-30: Current product/bundle pricing dimensions and contract terms refreshed; no numeric amount inferred from third-party app listings. Profile remains in_progress; no verified promotion."
         }
       }
     },
