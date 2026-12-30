@@ -66,12 +66,14 @@
           "freePlan": "yes",
           "freePlanEvidenceRefs": [
             "expensify-pricing",
-            "rendered-source-256-2026-12-26"
+            "rendered-source-256-2026-12-26",
+            "expensify-pricing-current-2026-12-30"
           ],
           "freeTrial": "yes",
           "freeTrialEvidenceRefs": [
             "expensify-pricing",
-            "rendered-source-256-2026-12-26"
+            "rendered-source-256-2026-12-26",
+            "expensify-pricing-current-2026-12-30"
           ],
           "currency": "USD",
           "region": "United States pricing page; USD prices shown on official pricing page.",
@@ -79,7 +81,7 @@
           "billingInterval": "monthly",
           "billingUnit": "Submit is free; Collect is $5 per member/month; Control is custom pricing from $9 per active member/month.",
           "pricingPageUrl": "https://www.expensify.com/pricing",
-          "checkedAt": "2026-12-26",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -90,7 +92,9 @@
               "billingInterval": "monthly",
               "billingUnit": "Free for all members; individual expense submission and tracking.",
               "evidenceRefs": [
-                "expensify-pricing"
+                "expensify-pricing",
+                "expensify-pricing-current-2026-12-30",
+                "expensify-pricing-help-current-2026-12-30"
               ]
             },
             {
@@ -101,7 +105,9 @@
               "billingInterval": "monthly",
               "billingUnit": "Per member per month.",
               "evidenceRefs": [
-                "expensify-pricing"
+                "expensify-pricing",
+                "expensify-pricing-current-2026-12-30",
+                "expensify-pricing-help-current-2026-12-30"
               ]
             },
             {
@@ -112,7 +118,9 @@
               "billingInterval": "custom",
               "billingUnit": "Custom pricing; official page says pricing starts at $9 per active member/month. Pay-per-use and annual subscription options are described in the FAQ.",
               "evidenceRefs": [
-                "expensify-pricing"
+                "expensify-pricing",
+                "expensify-pricing-current-2026-12-30",
+                "expensify-pricing-help-current-2026-12-30"
               ]
             }
           ],
@@ -122,10 +130,85 @@
             "trialType": "unknown",
             "notes": "Official pricing FAQ says Collect and Control plans have a 30-day free trial; the Submit plan is free. The page states Submit does not require a credit card, but does not establish the card requirement for paid-plan trials.",
             "evidenceRefs": [
-              "expensify-pricing"
+              "expensify-pricing",
+              "expensify-pricing-current-2026-12-30"
             ]
           },
-          "pricingNotes": "Control's starting amount is not treated as a fixed plan price because the vendor labels it custom pricing. Free Submit and paid Collect/Control are distinct tiers. Rendered pricing page confirms Free Submit, Collect from $5/member/month, Control custom from $9/member/month and a 30-day paid-plan trial. Card requirement for the paid-plan trial is not stated; retain unknown."
+          "pricingNotes": "Control's starting amount is not treated as a fixed plan price because the vendor labels it custom pricing. Free Submit and paid Collect/Control are distinct tiers. Rendered pricing page confirms Free Submit, Collect from $5/member/month, Control custom from $9/member/month and a 30-day paid-plan trial. Card requirement for the paid-plan trial is not stated; retain unknown. Official pricing and Help Center rechecked 2026-12-30. Collect is $5 per unique member/month. Control has separate annual-commitment and pay-per-use models, with materially different included-member and active-member overage fees; qualifying Expensify Card usage may reduce rates. Submit remains free and no-card; the 30-day trial applies to paid Collect/Control and card requirement is unknown.",
+          "limits": [
+            {
+              "metric": "Pay-per-use member fee",
+              "planName": "Collect",
+              "value": 5,
+              "unit": "USD per unique member",
+              "period": "month",
+              "appliesTo": "pay_per_use",
+              "status": "available",
+              "evidenceRefs": [
+                "expensify-pricing-help-current-2026-12-30"
+              ]
+            },
+            {
+              "metric": "Pay-per-use active-member fee",
+              "planName": "Control",
+              "value": 36,
+              "unit": "USD per active member",
+              "period": "month",
+              "appliesTo": "pay_per_use",
+              "status": "available",
+              "evidenceRefs": [
+                "expensify-pricing-help-current-2026-12-30"
+              ]
+            },
+            {
+              "metric": "Annual included-member fee",
+              "planName": "Control",
+              "value": 18,
+              "unit": "USD per included member",
+              "period": "month",
+              "appliesTo": "annual_commitment",
+              "status": "available",
+              "evidenceRefs": [
+                "expensify-pricing-help-current-2026-12-30"
+              ]
+            },
+            {
+              "metric": "Annual active-member overage",
+              "planName": "Control",
+              "value": 36,
+              "unit": "USD per active member above commitment",
+              "period": "month",
+              "appliesTo": "annual_commitment",
+              "status": "available",
+              "evidenceRefs": [
+                "expensify-pricing-help-current-2026-12-30"
+              ]
+            },
+            {
+              "metric": "Control with Expensify Card",
+              "planName": "Control",
+              "value": 9,
+              "unit": "USD per included member",
+              "period": "month",
+              "appliesTo": "annual_commitment",
+              "status": "available",
+              "evidenceRefs": [
+                "expensify-pricing-help-current-2026-12-30"
+              ]
+            },
+            {
+              "metric": "Control pay-per-use with Expensify Card",
+              "planName": "Control",
+              "value": 18,
+              "unit": "USD per active member",
+              "period": "month",
+              "appliesTo": "pay_per_use",
+              "status": "available",
+              "evidenceRefs": [
+                "expensify-pricing-help-current-2026-12-30"
+              ]
+            }
+          ]
         },
         "evidence": [
           {
@@ -171,6 +254,36 @@
             ],
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "expensify-pricing-current-2026-12-30",
+            "url": "https://www.expensify.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Submit is free for all members, no credit card or company setup required.",
+              "Collect costs USD 5/member/month; Control is custom from USD 9/member/month.",
+              "Collect and Control have a 30-day free trial; trial card requirement is not stated.",
+              "Control supports pay-per-use and annual subscription options; annual member commitments and active-member overage differ."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Expensify pricing page rechecked 2026-12-30."
+          },
+          {
+            "id": "expensify-pricing-help-current-2026-12-30",
+            "url": "https://help.expensify.com/articles/new-expensify/billing-and-subscriptions/explore-plans-subscriptions-and-pricing/Understand-Expensify-Pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Collect pay-per-use is USD 5 per unique member/month.",
+              "Control annual subscription: USD 18 per included member/month plus USD 36 per active member/month above subscription size; with Expensify Card, as low as USD 9 per included member/month.",
+              "Control pay-per-use: USD 36 per active member/month; with Expensify Card, as low as USD 18 per active member/month.",
+              "Prices depend on billing currency and qualifying card usage."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Expensify Help Center pricing guide checked 2026-12-30."
           }
         ],
         "review": {
@@ -233,13 +346,15 @@
         },
         "pricing": {
           "pricingModel": "mixed",
-          "freePlan": "yes",
+          "freePlan": "limited",
           "freePlanEvidenceRefs": [
-            "bill-pricing"
+            "bill-pricing",
+            "bill-pricing-current-2026-12-30"
           ],
           "freeTrial": "yes",
           "freeTrialEvidenceRefs": [
-            "bill-pricing"
+            "bill-pricing",
+            "bill-pricing-current-2026-12-30"
           ],
           "currency": "USD",
           "region": "United States pricing page; USD amounts displayed.",
@@ -247,7 +362,7 @@
           "billingInterval": "monthly",
           "billingUnit": "BILL Spend & Expense is $0 per user/month. BILL AP & AR subscription tiers are Essentials $49, Team $65 and Corporate $89 per user/month; Enterprise is custom pricing.",
           "pricingPageUrl": "https://www.bill.com/product/pricing",
-          "checkedAt": "2026-12-29",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -256,10 +371,11 @@
               "price": 0,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Free per user/month for the software plan; card, payment and transaction terms may still apply.",
+              "billingUnit": "Free-to-use software for BILL Spend & Expense accounting partners and their clients; universal self-serve availability is not established; transaction/payment terms may apply.",
               "evidenceRefs": [
                 "bill-pricing",
-                "bill-pricing-current-2026-12-29"
+                "bill-pricing-current-2026-12-29",
+                "bill-pricing-current-2026-12-30"
               ]
             },
             {
@@ -271,7 +387,8 @@
               "billingUnit": "Per user per month.",
               "evidenceRefs": [
                 "bill-pricing",
-                "bill-pricing-current-2026-12-29"
+                "bill-pricing-current-2026-12-29",
+                "bill-pricing-current-2026-12-30"
               ]
             },
             {
@@ -283,7 +400,8 @@
               "billingUnit": "Per user per month.",
               "evidenceRefs": [
                 "bill-pricing",
-                "bill-pricing-current-2026-12-29"
+                "bill-pricing-current-2026-12-29",
+                "bill-pricing-current-2026-12-30"
               ]
             },
             {
@@ -295,7 +413,8 @@
               "billingUnit": "Per user per month.",
               "evidenceRefs": [
                 "bill-pricing",
-                "bill-pricing-current-2026-12-29"
+                "bill-pricing-current-2026-12-29",
+                "bill-pricing-current-2026-12-30"
               ]
             },
             {
@@ -307,7 +426,8 @@
               "billingUnit": "Custom pricing; contact sales.",
               "evidenceRefs": [
                 "bill-pricing",
-                "bill-pricing-current-2026-12-29"
+                "bill-pricing-current-2026-12-29",
+                "bill-pricing-current-2026-12-30"
               ]
             }
           ],
@@ -317,10 +437,11 @@
             "trialType": "unknown",
             "notes": "Official FAQ says a free trial is available in most cases for paid AP & AR subscriptions. The pricing page does not specify a universal duration or card requirement.",
             "evidenceRefs": [
-              "bill-pricing"
+              "bill-pricing",
+              "bill-pricing-current-2026-12-30"
             ]
           },
-          "pricingNotes": "BILL is a multi-product catalog identity. The free Spend & Expense software tier is distinct from paid AP & AR subscriptions. Transaction and payment fees are separate from subscription pricing and are not included in plan prices."
+          "pricingNotes": "BILL is a multi-product catalog identity. The free Spend & Expense software tier is distinct from paid AP & AR subscriptions. Transaction and payment fees are separate from subscription pricing and are not included in plan prices. Official pricing page rechecked 2026-12-30. Free Spend & Expense is explicitly described within the partner program for partners and their clients; model as limited, not universal free tier. AP & AR Essentials/Team/Corporate remain $49/$65/$89 per user/month; Enterprise custom. Paid trial is available in most cases but duration and card requirement are unspecified."
         },
         "evidence": [
           {
@@ -368,6 +489,21 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Current official pricing page. Free Spend & Expense is distinct from paid AP/AR subscriptions; payment and transaction fees are separate."
+          },
+          {
+            "id": "bill-pricing-current-2026-12-30",
+            "url": "https://www.bill.com/product/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "BILL Spend & Expense Partner is free-to-use for accounting partners and their clients; this does not establish a universal self-serve free plan for all customers.",
+              "AP & AR Essentials is USD 49/user/month, Team USD 65/user/month, Corporate USD 89/user/month, Enterprise custom.",
+              "Paid AP & AR subscriptions offer a free trial in most cases; the public page does not state a universal duration or card requirement.",
+              "Partner AP & AR subscription is a separate USD 49/month partner program; it is not the customer Essentials tier."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official BILL pricing page rechecked 2026-12-30; partner-only free product is kept distinct from AP/AR subscription plans."
           }
         ],
         "review": {
@@ -433,7 +569,8 @@
           "pricingModel": "freemium",
           "freePlan": "yes",
           "freePlanEvidenceRefs": [
-            "brex-pricing"
+            "brex-pricing",
+            "brex-pricing-current-2026-12-30"
           ],
           "freeTrial": "unknown",
           "currency": "USD",
@@ -442,7 +579,7 @@
           "billingInterval": "monthly",
           "billingUnit": "Essentials $0/user/month; Premium $12/user/month; Enterprise and Smart Card custom pricing.",
           "pricingPageUrl": "https://www.brex.com/pricing",
-          "checkedAt": "2026-12-26",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -453,7 +590,8 @@
               "billingInterval": "monthly",
               "billingUnit": "Per user per month.",
               "evidenceRefs": [
-                "brex-pricing"
+                "brex-pricing",
+                "brex-pricing-current-2026-12-30"
               ]
             },
             {
@@ -464,7 +602,8 @@
               "billingInterval": "monthly",
               "billingUnit": "Per user per month.",
               "evidenceRefs": [
-                "brex-pricing"
+                "brex-pricing",
+                "brex-pricing-current-2026-12-30"
               ]
             },
             {
@@ -475,7 +614,8 @@
               "billingInterval": "custom",
               "billingUnit": "Custom pricing; contact sales.",
               "evidenceRefs": [
-                "brex-pricing"
+                "brex-pricing",
+                "brex-pricing-current-2026-12-30"
               ]
             },
             {
@@ -486,11 +626,12 @@
               "billingInterval": "custom",
               "billingUnit": "Custom pricing for card-focused procurement offering.",
               "evidenceRefs": [
-                "brex-pricing"
+                "brex-pricing",
+                "brex-pricing-current-2026-12-30"
               ]
             }
           ],
-          "pricingNotes": "The pricing page labels Essentials as free and Premium at $12 per user/month. Enterprise and Smart Card are custom. No trial duration or trial offer inferred from the page."
+          "pricingNotes": "The pricing page labels Essentials as free and Premium at $12 per user/month. Enterprise and Smart Card are custom. No trial duration or trial offer inferred from the page. Official Brex pricing page rechecked 2026-12-30; Essentials $0/user/month and Premium $12/user/month reconfirmed. Enterprise and Smart Card remain custom; no trial inferred."
         },
         "evidence": [
           {
@@ -522,6 +663,21 @@
             ],
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "brex-pricing-current-2026-12-30",
+            "url": "https://www.brex.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Essentials is USD 0/user/month and includes one local card program, up to two entities, accounting integrations, bill pay, reimbursements, travel booking and API access.",
+              "Premium is USD 12/user/month and adds advanced expense policies, approvals, live budgets and expanded multi-entity/ERP/HRIS integrations.",
+              "Enterprise is custom pricing; Smart Card is a separate custom card-focused offering.",
+              "No free-trial duration is stated on the current pricing page."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Brex pricing page rechecked 2026-12-30."
           }
         ],
         "review": {
@@ -588,7 +744,9 @@
           "pricingModel": "mixed",
           "freePlan": "yes",
           "freePlanEvidenceRefs": [
-            "airwallex-pricing"
+            "airwallex-pricing",
+            "airwallex-pricing-current-2026-12-30",
+            "airwallex-us-blog-pricing-current-2026-12-30"
           ],
           "freeTrial": "yes",
           "currency": "USD",
@@ -597,7 +755,7 @@
           "billingInterval": "monthly",
           "billingUnit": "Explore is $0 per user/month; Grow is $12 per user/month plus a platform fee based on team size; Accelerate is custom pricing. Separate payment-processing, FX and transfer fees may apply.",
           "pricingPageUrl": "https://www.airwallex.com/en-us/pricing",
-          "checkedAt": "2026-12-26",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -609,7 +767,37 @@
               "billingUnit": "Explore USD 0/month if the business maintains a minimum USD 10,000 combined Wallet/Yield balance; otherwise USD 29/month. Includes up to 5 free Spend users; transaction fees may apply.",
               "evidenceRefs": [
                 "airwallex-pricing",
-                "airwallex-pricing-current-2026-12-26"
+                "airwallex-pricing-current-2026-12-26",
+                "airwallex-pricing-current-2026-12-30",
+                "airwallex-us-blog-pricing-current-2026-12-30"
+              ],
+              "priceOptions": [
+                {
+                  "price": 0,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per legal entity/month, with minimum USD 10,000 combined Wallet/Yield balance",
+                  "region": "United States",
+                  "countryCode": "US",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "airwallex-pricing-current-2026-12-30"
+                  ]
+                },
+                {
+                  "price": 29,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per legal entity/month without the USD 10,000 balance condition",
+                  "region": "United States",
+                  "countryCode": "US",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "airwallex-pricing-current-2026-12-30"
+                  ]
+                }
               ]
             },
             {
@@ -621,7 +809,9 @@
               "billingUnit": "Grow USD 12 per active Spend user/month plus a platform fee based on team size; up to 250 Spend users; transaction fees may apply.",
               "evidenceRefs": [
                 "airwallex-pricing",
-                "airwallex-pricing-current-2026-12-26"
+                "airwallex-pricing-current-2026-12-26",
+                "airwallex-pricing-current-2026-12-30",
+                "airwallex-us-blog-pricing-current-2026-12-30"
               ]
             },
             {
@@ -632,21 +822,25 @@
               "billingInterval": "custom",
               "billingUnit": "Custom pricing for large businesses; contact sales.",
               "evidenceRefs": [
-                "airwallex-pricing"
+                "airwallex-pricing",
+                "airwallex-pricing-current-2026-12-30",
+                "airwallex-us-blog-pricing-current-2026-12-30"
               ]
             }
           ],
-          "pricingNotes": "The US page explicitly states prices are in USD. Platform fee is additional on Grow and is not included in the $12/user/month figure. Transaction fees for FX, transfers, card acceptance and billing are separate.",
+          "pricingNotes": "The US page explicitly states prices are in USD. Platform fee is additional on Grow and is not included in the $12/user/month figure. Transaction fees for FX, transfers, card acceptance and billing are separate. Official pricing page and official US blog rechecked 2026-12-30. Pricing page: Explore $0/month only with $10,000 combined Wallet/Yield balance, otherwise $29/month, up to 5 free Spend users; Grow $12/active Spend user/month plus platform fee, up to 250 users. A recent official blog says $0 with no deposit minimum and up to 10 Spend users. Keep this source conflict explicit; do not silently choose one. One-month free trial waives Explore subscription fees only, not transaction fees.",
           "freeTrialEvidenceRefs": [
-            "airwallex-pricing-current-2026-12-26"
+            "airwallex-pricing-current-2026-12-26",
+            "airwallex-pricing-current-2026-12-30"
           ],
           "trialDetails": {
             "durationDays": 30,
             "creditCardRequired": "unknown",
             "trialType": "limited",
-            "notes": "Explore subscription fees are waived for one month for eligible customers; this is a subscription-fee trial, not a waiver of transaction fees. Minimum-balance conditions apply for ongoing $0 subscription pricing.",
+            "notes": "Official US pricing page offers one month free on Explore subscription fees. This does not waive FX, transfer, card acceptance or payment-processing fees. Pricing-page $10,000 balance/5 Spend-user condition conflicts with an official recent blog stating no minimum balance/10 Spend users; leave the Explore eligibility terms requiring confirmation.",
             "evidenceRefs": [
-              "airwallex-pricing-current-2026-12-26"
+              "airwallex-pricing-current-2026-12-26",
+              "airwallex-pricing-current-2026-12-30"
             ]
           }
         },
@@ -680,6 +874,34 @@
             ],
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "airwallex-pricing-current-2026-12-30",
+            "url": "https://www.airwallex.com/en-us/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "US monthly prices are USD. Explore is USD 0/month if a minimum USD 10,000 combined Wallet/Yield balance is maintained, otherwise USD 29/month; pricing page lists up to 5 free Spend users.",
+              "Grow is USD 12 per active Spend user/month plus a platform fee based on team size; up to 250 Spend users.",
+              "Accelerate and embedded finance/platform API use cases are custom quote.",
+              "Eligible Explore subscription fees are waived for a free one-month trial; transaction fees for FX, transfers, card acceptance and payments remain separate."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Airwallex US pricing page rechecked 2026-12-30."
+          },
+          {
+            "id": "airwallex-us-blog-pricing-current-2026-12-30",
+            "url": "https://www.airwallex.com/en-us/blog/does-airwallex-offer-a-free-business-account",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "A recent official Airwallex US blog describes Explore as USD 0/month with no account opening fee or deposit minimum and up to 10 free Spend users.",
+              "This conflicts with the current US pricing page, which states a USD 10,000 combined Wallet/Yield minimum for the USD 0 subscription and up to 5 free Spend users."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Airwallex blog crawled within the last two weeks; kept as a conflicting primary source, not silently reconciled."
           }
         ],
         "review": {
