@@ -105,9 +105,9 @@
           "billingInterval": "monthly",
           "billingUnit": "Monthly subscription or annual prepayment; annual monthly-equivalent prices are displayed. Annual subscriptions are paid upfront. A $1 14-day Basic trial precedes a paid Basic subscription; this is not a free trial.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://webinarjam.com/pricing/",
+          "pricingPageUrl": "https://webinarjam.com/plans_and_pricing/",
           "checkedAt": "2026-12-30",
-          "status": "requires_confirmation",
+          "status": "current",
           "plans": [
             {
               "name": "Starter",
@@ -137,13 +137,14 @@
             },
             {
               "name": "Professional",
-              "status": "requires_confirmation",
+              "status": "available",
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Up to 2,000 attendees and 3-hour sessions; exact current monthly/annual price was not visible in the captured official page.",
+              "billingUnit": "2,000 attendees, 4 hosts, up to 3 hours. $299/month billed monthly or $229/month equivalent billed annually ($2,748 paid upfront). Currency ISO not explicit.",
               "evidenceRefs": [
-                "webinarjam-plans-trial-current-2026-12-30"
+                "webinarjam-plans-trial-current-2026-12-30",
+                "webinarjam-pricing-current-2026-12-30"
               ],
               "priceNotes": "Plan exists on current pricing page, but price amount not captured; do not infer."
             },
@@ -161,7 +162,7 @@
               "priceNotes": "Monthly/annual options shown on official page; no ISO currency code captured."
             }
           ],
-          "pricingNotes": "Official page displays Starter $49/month monthly or $39/month equivalent annual; Basic $99 monthly or $79 annual equivalent; Enterprise $499 monthly or $379 annual equivalent. Professional plan supports 2,000 attendees, but its current price was not visible in the captured page. Annual subscriptions are paid upfront and save up to 22%. A $1 14-day Basic trial precedes a paid subscription; 30-day money-back guarantee is separate. Dollar symbols are not normalized to ISO currency. Professional price and ISO currency remain unconfirmed; do not normalize dollar symbols or infer the missing Professional amount.",
+          "pricingNotes": "Official page displays Starter $49/month monthly or $39/month equivalent annual; Basic $99 monthly or $79 annual equivalent; Enterprise $499 monthly or $379 annual equivalent. Professional plan supports 2,000 attendees, but its current price was not visible in the captured page. Annual subscriptions are paid upfront and save up to 22%. A $1 14-day Basic trial precedes a paid subscription; 30-day money-back guarantee is separate. Dollar symbols are not normalized to ISO currency. Professional plan is now captured at $299 monthly or $229 annual monthly-equivalent; ISO currency remains unconfirmed, so no numeric price is normalized.",
           "trialDetails": {
             "durationDays": 14,
             "creditCardRequired": "unknown",
@@ -177,15 +178,16 @@
         "evidence": [
           {
             "id": "webinarjam-pricing-current-2026-12-30",
-            "url": "https://webinarjam.com/pricing/",
+            "url": "https://webinarjam.com/plans_and_pricing/",
             "sourceType": "official_pricing_page",
             "checkedAt": "2026-12-30",
             "supports": [
               "Starter: 100 attendees; $49/month monthly or $39/month equivalent billed annually ($468 annual).",
               "Basic: 500 attendees; $99/month monthly or $79/month equivalent billed annually ($948 annual).",
+              "Professional: 2,000 attendees; $299/month monthly or $229/month equivalent billed annually ($2,748 annual).",
               "Enterprise: 5,000 attendees; $499/month monthly or $379/month equivalent billed annually ($4,548 annual).",
-              "Professional plan exists; exact current price not visible in the captured pricing page.",
-              "Annual billing paid upfront; no hidden fees are stated; page uses dollar symbols without ISO currency."
+              "Annual plans are paid upfront; displayed monthly price is annual total divided by 12; page advertises savings up to 22%.",
+              "Page uses dollar symbols without explicit ISO currency."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
@@ -318,11 +320,11 @@
           "region": "United States, United Kingdom, Canada, and Australia where published; otherwise global/unknown. Currency is only normalized when the official source explicitly identifies it.",
           "startingPrice": null,
           "billingInterval": "usage_based",
-          "billingUnit": "Per attendee credit; yearly credit packs.",
+          "billingUnit": "Usage-based attendee credits consumed by actual external attendees joining live/replay/on-demand; no charge for registrations/no-shows/team members. Events, recordings and team members unlimited. Earlier official capture lists €2.50/credit; confirm current rate.",
           "minimumSeats": null,
           "pricingPageUrl": "https://livestorm.co/pricing",
-          "checkedAt": "2026-12-17",
-          "status": "current",
+          "checkedAt": "2026-12-30",
+          "status": "requires_confirmation",
           "plans": [
             {
               "name": "Pro",
@@ -332,7 +334,8 @@
               "billingInterval": "usage_based",
               "billingUnit": "Per attendee, registration, ticket, or other documented usage unit.",
               "evidenceRefs": [
-                "vendor-pricing-927-2026-12-17"
+                "vendor-pricing-927-2026-12-17",
+                "official-pricing-refresh-927-2026-12-30"
               ],
               "priceNotes": "€2.50 per attendee credit; yearly credit packs."
             },
@@ -344,7 +347,8 @@
               "billingInterval": "custom",
               "billingUnit": "Custom package; request a vendor quote.",
               "evidenceRefs": [
-                "vendor-pricing-927-2026-12-17"
+                "vendor-pricing-927-2026-12-17",
+                "official-pricing-refresh-927-2026-12-30"
               ],
               "priceNotes": "Custom pricing; contact sales."
             }
@@ -371,14 +375,29 @@
             ],
             "reviewer": null,
             "notes": "Official vendor pricing source checked 2026-12-17; draft evidence only, independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-927-2026-12-30",
+            "url": "https://support.livestorm.co/article/attendee-based-pricing",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Current official Livestorm documentation says Pro and Enterprise use attendee-credit pricing based on actual attendees, not registrations.",
+              "Credits are consumed only when external attendees join live, replay or on-demand sessions; no credits for no-shows or team members.",
+              "Events, recordings and team members remain unlimited across the workspace.",
+              "Earlier official pricing page lists Pro at €2.50 per attendee credit and Enterprise as custom; current page does not restate the amount."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current attendee-meter rules refreshed; prior EUR credit rate retained as historical official capture but marked for confirmation."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official pricing source reviewed for draft enrichment only. Independent review is still required; profile is not verified."
+          "notes": "Official pricing source reviewed for draft enrichment only. Independent review is still required; profile is not verified. Official-source refresh 2026-12-30: Current attendee-meter rules refreshed; prior EUR credit rate retained as historical official capture but marked for confirmation. Profile remains in_progress; no verified promotion."
         }
       }
     },
@@ -479,7 +498,7 @@
           "billingUnit": "Package, license, or per-event pricing; quote required.",
           "minimumSeats": null,
           "pricingPageUrl": "https://get.bigmarker.com/pricing-plans",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "custom_quote",
           "plans": [
             {
@@ -490,7 +509,8 @@
               "billingInterval": "custom",
               "billingUnit": "Custom package; request a vendor quote.",
               "evidenceRefs": [
-                "vendor-pricing-928-2026-12-17"
+                "vendor-pricing-928-2026-12-17",
+                "official-pricing-refresh-928-2026-12-30"
               ],
               "priceNotes": "Request pricing; no public numeric price."
             },
@@ -502,7 +522,8 @@
               "billingInterval": "custom",
               "billingUnit": "Custom package; request a vendor quote.",
               "evidenceRefs": [
-                "vendor-pricing-928-2026-12-17"
+                "vendor-pricing-928-2026-12-17",
+                "official-pricing-refresh-928-2026-12-30"
               ],
               "priceNotes": "Request pricing; no public numeric price."
             },
@@ -514,7 +535,8 @@
               "billingInterval": "custom",
               "billingUnit": "Custom package; request a vendor quote.",
               "evidenceRefs": [
-                "vendor-pricing-928-2026-12-17"
+                "vendor-pricing-928-2026-12-17",
+                "official-pricing-refresh-928-2026-12-30"
               ],
               "priceNotes": "Request pricing; no public numeric price."
             }
@@ -534,14 +556,28 @@
             ],
             "reviewer": null,
             "notes": "Official vendor pricing source checked 2026-12-17; draft evidence only, independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-928-2026-12-30",
+            "url": "https://get.bigmarker.com/pricing-plans",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Official BigMarker pricing page lists Webcast Basic, Professional and Enterprise and directs buyers to request pricing.",
+              "Separate registration licenses and per-event packages are offered with volume pricing.",
+              "No numeric public prices are displayed."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current official pricing page rechecked; quote-led package and per-event options reconfirmed."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official pricing source reviewed for draft enrichment only. Independent review is still required; profile is not verified."
+          "notes": "Official pricing source reviewed for draft enrichment only. Independent review is still required; profile is not verified. Official-source refresh 2026-12-30: Current official pricing page rechecked; quote-led package and per-event options reconfirmed. Profile remains in_progress; no verified promotion."
         }
       }
     },
@@ -648,10 +684,10 @@
           "region": "United States, United Kingdom, Canada, and Australia where published; otherwise global/unknown. Currency is only normalized when the official source explicitly identifies it.",
           "startingPrice": null,
           "billingInterval": "monthly",
-          "billingUnit": "Per organizer per month; annual commitment/payment options.",
+          "billingUnit": "Per organizer/month; Events Pro $99 annual/$119 monthly, Pro+ $199/$239, Enterprise $299/$359; monthly option has annual commitment; unlimited events/registrations. Currency ISO not explicit.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.ringcentral.com/pricing/events",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -660,9 +696,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Per month.",
+              "billingUnit": "Per month. Current official page: per organizer/month; annual price shown with monthly-with-annual-commitment option; currency ISO not explicit.",
               "evidenceRefs": [
-                "vendor-pricing-929-2026-12-17"
+                "vendor-pricing-929-2026-12-17",
+                "official-pricing-refresh-929-2026-12-30"
               ],
               "priceNotes": "$99/month billed annually or $119 monthly; per organizer."
             },
@@ -672,9 +709,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Per month.",
+              "billingUnit": "Per month. Current official page: per organizer/month; annual price shown with monthly-with-annual-commitment option; currency ISO not explicit.",
               "evidenceRefs": [
-                "vendor-pricing-929-2026-12-17"
+                "vendor-pricing-929-2026-12-17",
+                "official-pricing-refresh-929-2026-12-30"
               ],
               "priceNotes": "$199/month billed annually or $239 monthly; per organizer."
             },
@@ -684,9 +722,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Per month.",
+              "billingUnit": "Per month. Current official page: per organizer/month; annual price shown with monthly-with-annual-commitment option; currency ISO not explicit.",
               "evidenceRefs": [
-                "vendor-pricing-929-2026-12-17"
+                "vendor-pricing-929-2026-12-17",
+                "official-pricing-refresh-929-2026-12-30"
               ],
               "priceNotes": "$299/month billed annually or $359 monthly; per organizer."
             }
@@ -709,14 +748,29 @@
             ],
             "reviewer": null,
             "notes": "Official vendor pricing source checked 2026-12-17; draft evidence only, independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-929-2026-12-30",
+            "url": "https://www.ringcentral.com/pricing/events",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Events Pro is $99/organizer/month billed annually or $119 monthly; Events Pro+ is $199 annually or $239 monthly; Events Enterprise is $299 annually or $359 monthly.",
+              "All plans include unlimited events and registrations; pricing is per organizer, with one organizer included and additional organizers charged separately.",
+              "Annual payment saves up to 16%; monthly option still has annual commitment.",
+              "Page does not explicitly identify ISO currency code."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current three-tier per-organizer rates and annual-commitment terms refreshed."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official pricing source reviewed for draft enrichment only. Independent review is still required; profile is not verified."
+          "notes": "Official pricing source reviewed for draft enrichment only. Independent review is still required; profile is not verified. Official-source refresh 2026-12-30: Current three-tier per-organizer rates and annual-commitment terms refreshed. Profile remains in_progress; no verified promotion."
         }
       }
     },
@@ -814,10 +868,10 @@
           "region": "United States, United Kingdom, Canada, and Australia where published; otherwise global/unknown. Currency is only normalized when the official source explicitly identifies it.",
           "startingPrice": null,
           "billingInterval": "annually",
-          "billingUnit": "Annual license plus attendee/exhibitor volume and optional add-ons.",
+          "billingUnit": "Annual platform license plus attendee/exhibitor volume, registration/onsite services and branding. All plans annual; no monthly or per-event price. Starter has 200 attendees/year and cannot exceed 1,000; Professional/Enterprise custom quote.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://wf.swapcard.com/pricing-plans",
-          "checkedAt": "2026-12-17",
+          "pricingPageUrl": "https://www.swapcard.com/pricing",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -828,7 +882,8 @@
               "billingInterval": "custom",
               "billingUnit": "Custom package; request a vendor quote.",
               "evidenceRefs": [
-                "vendor-pricing-930-2026-12-17"
+                "vendor-pricing-930-2026-12-17",
+                "official-pricing-refresh-930-2026-12-30"
               ],
               "priceNotes": "Custom pricing based on registrant volume and complexity."
             },
@@ -840,7 +895,8 @@
               "billingInterval": "annually",
               "billingUnit": "Per year.",
               "evidenceRefs": [
-                "vendor-pricing-930-2026-12-17"
+                "vendor-pricing-930-2026-12-17",
+                "official-pricing-refresh-930-2026-12-30"
               ],
               "priceNotes": "Self-service starting price shown as $610/year; final cost depends on attendee volume and upgrades."
             }
@@ -861,14 +917,29 @@
             ],
             "reviewer": null,
             "notes": "Official vendor pricing source checked 2026-12-17; draft evidence only, independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-930-2026-12-30",
+            "url": "https://www.swapcard.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Official Swapcard page says pricing combines annual platform license, attendee and exhibitor volume, registration/onsite services and customized branding.",
+              "All plans are annual subscriptions; no monthly subscription or per-event pricing is offered.",
+              "Starter attendee volume limit is 200/year and the Starter plan cannot be purchased above 1,000 attendees; Professional and Enterprise are custom quoted.",
+              "NGO/nonprofit discounts may be available subject to eligibility."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current pricing page refreshed; annual license and volume components clarified; $610 older self-service capture not restated in current page."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official pricing source reviewed for draft enrichment only. Independent review is still required; profile is not verified."
+          "notes": "Official pricing source reviewed for draft enrichment only. Independent review is still required; profile is not verified. Official-source refresh 2026-12-30: Current pricing page refreshed; annual license and volume components clarified; $610 older self-service capture not restated in current page. Profile remains in_progress; no verified promotion."
         }
       }
     },
