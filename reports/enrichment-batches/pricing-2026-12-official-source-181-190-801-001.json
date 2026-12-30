@@ -1616,11 +1616,11 @@
           "region": "Global enterprise BSM platform; pricing depends on selected applications, scale and implementation scope",
           "startingPrice": null,
           "billingInterval": "custom",
-          "billingUnit": "Enterprise subscription quote based on selected applications, business scale and implementation scope; Platform Standard and Platform Plus are distinct subscription variants. No public numeric platform price.",
+          "billingUnit": "Enterprise subscription quote based on selected applications, business scale and implementation scope; Platform Standard and Platform Plus are distinct subscription variants. No public numeric platform price. Specific AWS Marketplace offer: $50,000 billed annually for a 3- or 5-year term; 36-month total $150,000. Currency, exact module scope and applicability require confirmation; do not generalize as universal list price.",
           "minimumSeats": null,
-          "pricingPageUrl": null,
-          "checkedAt": "2026-12-23",
-          "status": "custom_quote",
+          "pricingPageUrl": "https://aws.amazon.com/marketplace/pp/prodview-6m4z7clvco2aa",
+          "checkedAt": "2026-12-30",
+          "status": "requires_confirmation",
           "plans": [
             {
               "name": "Platform Standard",
@@ -1647,9 +1647,21 @@
                 "d16-801-platform-tiers"
               ],
               "priceNotes": "No public numeric rate; quote required."
+            },
+            {
+              "name": "Coupa Total Spend Management Platform",
+              "status": "requires_confirmation",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "AWS Marketplace listing starts at $50,000 billed annually for 3- or 5-year terms; 36-month total $150,000; custom private offer. Additional AWS infrastructure costs may apply.",
+              "evidenceRefs": [
+                "coupa-aws-marketplace-pricing-current-2026-12-30"
+              ],
+              "priceNotes": "Marketplace-specific contract pricing; not a universal vendor list price."
             }
           ],
-          "pricingNotes": "Official Coupa sources reviewed 2026-12-23. Core Business Spend Management pricing is sales-quoted and depends on selected applications, scale and implementation. Platform Standard and Platform Plus differ by feature scope; neither has a public numeric rate. Coupa Advanced Supplier Portal is a separate supplier subscription at USD $4,800/year with a 30-day trial for qualifying suppliers; this supplier product is not treated as the enterprise BSM platform price. Additional official supplier FAQ rechecked 2026-12-25 confirms suppliers are not charged to join/use the standard Coupa Supplier Portal. This does not make the enterprise BSM platform free; retain core platform as custom_quote and keep Coupa Advanced as a separate optional supplier subscription."
+          "pricingNotes": "Official Coupa sources reviewed 2026-12-23. Core Business Spend Management pricing is sales-quoted and depends on selected applications, scale and implementation. Platform Standard and Platform Plus differ by feature scope; neither has a public numeric rate. Coupa Advanced Supplier Portal is a separate supplier subscription at USD $4,800/year with a 30-day trial for qualifying suppliers; this supplier product is not treated as the enterprise BSM platform price. Additional official supplier FAQ rechecked 2026-12-25 confirms suppliers are not charged to join/use the standard Coupa Supplier Portal. This does not make the enterprise BSM platform free; retain core platform as custom_quote and keep Coupa Advanced as a separate optional supplier subscription. AWS Marketplace (seller Coupa Software) separately displays a specific 36-month offer starting at $50,000 billed annually for 3- or 5-year terms ($150,000 total for 36 months); additional AWS infrastructure may apply. This is a marketplace-specific offer, not a universal Coupa list price. Confirm currency, implementation, module scope and contract terms directly."
         },
         "evidence": [
           {
@@ -1706,14 +1718,30 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Added to prevent conflating free supplier portal participation with paid enterprise BSM platform subscriptions or optional supplier-side paid subscriptions."
+          },
+          {
+            "id": "coupa-aws-marketplace-pricing-current-2026-12-30",
+            "url": "https://aws.amazon.com/marketplace/pp/prodview-6m4z7clvco2aa",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "AWS Marketplace identifies Coupa Software as seller of Coupa Total Spend Management Platform.",
+              "Marketplace page states pricing is based on contract duration and terms.",
+              "A 36-month offer starts at $50,000 billed annually for 3- or 5-year terms; total 36-month cost is $150,000.",
+              "Additional AWS infrastructure costs may apply.",
+              "This is a marketplace-specific offer, not a universal Coupa public list price."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Marketplace contract terms and price require direct confirmation; currency not normalized from the extracted listing."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-23",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official Coupa product site and platform documentation rechecked 2026-12-23. Platform Standard/Plus feature differences and quote-led enterprise pricing captured; separate Supplier Portal Advanced price is explicitly excluded from the core platform. Profile remains in_progress."
+          "notes": "Official Coupa product site and platform documentation rechecked 2026-12-23. Platform Standard/Plus feature differences and quote-led enterprise pricing captured; separate Supplier Portal Advanced price is explicitly excluded from the core platform. Profile remains in_progress. AWS Marketplace offer captured on 2026-12-30 and merged into this pre-existing authoritative profile; currency and applicability remain requires_confirmation. Duplicate draft in the 796–805 file was removed."
         },
         "monetization": {
           "affiliateStatus": "not_checked",
