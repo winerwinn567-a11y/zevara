@@ -51,7 +51,7 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "subscription",
+          "pricingModel": "custom_quote",
           "freePlan": "yes",
           "freePlanEvidenceRefs": [
             "d16-766-current-pricing"
@@ -66,47 +66,45 @@
           "billingInterval": "monthly",
           "billingUnit": "All-In Plan $0/station/month with POS hardware included, 2-year minimum and higher processing fees; POS Essentials $55/station/month with month-to-month flexibility; Build Your Own custom. Hardware, implementation and processing are separate.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://www.spoton.com/pricing/",
-          "checkedAt": "2026-12-23",
-          "status": "current",
+          "pricingPageUrl": "https://www.clover.com/pricing",
+          "checkedAt": "2026-12-30",
+          "status": "requires_confirmation",
           "plans": [
             {
-              "name": "All-In Plan",
-              "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "monthly",
-              "evidenceRefs": [
-                "d16-766-current-pricing"
-              ],
-              "billingUnit": "$0/station/month software and hardware; higher processing fees and a 2-year minimum term apply.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
-            },
-            {
-              "name": "POS Essentials",
-              "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "monthly",
-              "evidenceRefs": [
-                "d16-766-current-pricing"
-              ],
-              "billingUnit": "$55/station/month; hardware and implementation costs apply; processing fees are lower than All-In.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
-            },
-            {
-              "name": "Build Your Own",
-              "status": "custom_quote",
+              "name": "Starter",
               "price": null,
               "currency": null,
               "billingInterval": "custom",
+              "status": "custom_quote",
+              "billingUnit": "Hardware/software combination and monthly fee vary by business type; select the relevant industry package for a quote.",
               "evidenceRefs": [
-                "d16-766-current-pricing"
-              ],
-              "billingUnit": "Custom software, hardware and payment processing bundle for multi-unit, enterprise or high-volume operations.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+                "clover-pricing-current-2026-12-30"
+              ]
+            },
+            {
+              "name": "Standard",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "status": "custom_quote",
+              "billingUnit": "Hardware/software combination and monthly fee vary by business type; select the relevant industry package for a quote.",
+              "evidenceRefs": [
+                "clover-pricing-current-2026-12-30"
+              ]
+            },
+            {
+              "name": "Advanced",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "status": "custom_quote",
+              "billingUnit": "Hardware/software combination and monthly fee vary by business type; select the relevant industry package for a quote.",
+              "evidenceRefs": [
+                "clover-pricing-current-2026-12-30"
+              ]
             }
-          ]
+          ],
+          "pricingNotes": "Current official page does not publish universal Starter/Standard/Advanced prices; monthly software fee and payment processing rates vary by business type and hardware/software combination. New merchant offers include no monthly fee for the first 30 days. Virtual Terminal without hardware has its monthly software fee waived for 90 days, then costs $14.95/month if no other software plan is active. These fee waivers are promotions, not a general free trial; processing fees are separate. Prices/promotions apply only to eligible new merchant acquiring customers."
         },
         "evidence": [
           {
@@ -159,6 +157,22 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Existing Firecrawl batch 004 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "clover-pricing-current-2026-12-30",
+            "url": "https://www.clover.com/pricing/station-pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Official page says monthly software fee and payment processing rates vary by business type and selected hardware/software package.",
+              "Starter, Standard and Advanced software/hardware packages are offered; no universal numeric plan rate is published.",
+              "New merchant offer includes no monthly fee for the first 30 days.",
+              "Virtual Terminal without hardware has monthly software fee waived for 90 days, then costs $14.95/month if no other plan is active.",
+              "Processing fees are separate; promotions apply only to eligible new merchant acquiring customers."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
@@ -224,7 +238,7 @@
           "billingInterval": "custom",
           "billingUnit": "Aloha POS pricing varies with deployment requirements, locations, capabilities and services; contact NCR Voyix for a tailored quote. No public numeric price.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://www.ncr.com/platform/restaurant-applications/ordering-fulfillment/point-of-sale",
+          "pricingPageUrl": "https://revelsystems.com/pricing/",
           "checkedAt": "2026-12-30",
           "status": "custom_quote",
           "plans": [
@@ -241,7 +255,7 @@
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             }
           ],
-          "pricingNotes": "Current NCR Voyix Aloha POS page explicitly says pricing varies by deployment requirements, locations, capabilities and services, and directs restaurants to contact NCR Voyix for a tailored quote. No public numeric price, standard free plan or trial is stated."
+          "pricingNotes": "Current official page at revelsystems.com labels the POS offering as SkyTab, with Get Demo and tailored system selection; it advertises $0 upfront cost but does not publish a subscription rate, terminal fee, contract or processing schedule. Do not transfer third-party $99/terminal pricing to this current vendor page; $0 upfront is not a $0 subscription."
         },
         "evidence": [
           {
@@ -271,6 +285,22 @@
               "No public numeric rate, permanent free plan or trial term is published on the page."
             ],
             "notes": "Official NCR Voyix Aloha POS page checked 2026-12-30."
+          },
+          {
+            "id": "revel-systems-current-pricing-2026-12-30",
+            "url": "https://revelsystems.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Current official page at the Revel Systems domain labels the POS offering as SkyTab.",
+              "Page directs prospects to Get Demo and select a tailored system/hardware package.",
+              "Page advertises $0 upfront cost but does not publish a numeric software subscription rate.",
+              "No public terminal price, contract length or processing fee schedule is displayed.",
+              "Do not treat $0 upfront as a $0 subscription or transfer third-party $99/terminal estimates."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current brand presentation differs from legacy Revel Systems materials; no unsupported rebrand conclusion is made."
           }
         ],
         "review": {
@@ -324,11 +354,13 @@
           "pricingModel": "subscription",
           "freePlan": "unknown",
           "freePlanEvidenceRefs": [
-            "d16-768-current-pricing"
+            "d16-768-current-pricing",
+            "7shifts-pricing-current-2026-12-30"
           ],
           "freeTrial": "unknown",
           "freeTrialEvidenceRefs": [
-            "d16-768-current-pricing"
+            "d16-768-current-pricing",
+            "7shifts-pricing-current-2026-12-30"
           ],
           "currency": null,
           "region": "US / currency ISO not explicit",
@@ -336,8 +368,8 @@
           "billingInterval": "monthly",
           "billingUnit": "Simphony Essentials starts at $55/month; restrictions apply and buyers must request a callback for details. Enterprise Simphony packages are sales-quoted. $1 POS hardware options are separate hardware offers, not software subscription prices.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://www.oracle.com/a/ocom/docs/industries/food-beverage/simphony-essentials-pos-restaurants.pdf",
-          "checkedAt": "2026-12-23",
+          "pricingPageUrl": "https://www.7shifts.com/pricing/",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -364,7 +396,17 @@
               "billingUnit": "Enterprise restaurant platform bundle with POS, online ordering, payments, workforce, analytics and venue management; request a demo.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             }
-          ]
+          ],
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "no",
+            "trialType": "limited",
+            "notes": "Official pricing FAQ confirms 14-day access to Pro with no credit card; after trial, user can continue on free Comp or subscribe.",
+            "evidenceRefs": [
+              "7shifts-pricing-current-2026-12-30"
+            ]
+          },
+          "pricingNotes": "Current pricing page: Comp free for single locations up to 15 employees; Essentials $44.99/month or $39.99 annual-billed per location (up to 30 employees); Pro $89.99/$79.99 (up to 60); Premium $149.99/$134.99 (unlimited employees). 14-day Pro trial, no card; after trial users can continue on free Comp. Add-ons: Payroll $39.99/location/month + $6 per employee paid; Tip Management $49.99/location/month; Manager Log Book $14.99; Task Management $12.99; Employee Onboarding $2.99/package. New-customer Payroll promotion offers first 3 months free; payroll add-on limited to USA. Currency code not explicitly stated."
         },
         "evidence": [
           {
@@ -395,6 +437,25 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Oracle Simphony product page rechecked 2026-12-23; hardware offer separated from software pricing."
+          },
+          {
+            "id": "7shifts-pricing-current-2026-12-30",
+            "url": "https://www.7shifts.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Comp is free for single locations up to 15 employees.",
+              "Essentials is $44.99/month or $39.99 annual-billed per location, up to 30 employees.",
+              "Pro is $89.99/month or $79.99 annual-billed per location, up to 60 employees.",
+              "Premium is $149.99/month or $134.99 annual-billed per location, unlimited employees.",
+              "14-day Pro trial requires no credit card; after trial, continue on Comp or subscribe.",
+              "Payroll is $39.99/location/month plus $6 per employee paid; first three months free for new customers; payroll is USA-only.",
+              "Other add-ons include Tip Management $49.99, Manager Log Book $14.99, Task Management $12.99 and Employee Onboarding $2.99/package.",
+              "Dollar symbols are shown without explicit ISO currency code."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
@@ -448,11 +509,13 @@
           "pricingModel": "subscription",
           "freePlan": "unknown",
           "freePlanEvidenceRefs": [
-            "d16-769-current-product"
+            "d16-769-current-product",
+            "homebase-pricing-current-2026-12-30"
           ],
           "freeTrial": "unknown",
           "freeTrialEvidenceRefs": [
-            "d16-769-current-product"
+            "d16-769-current-product",
+            "homebase-pricing-current-2026-12-30"
           ],
           "currency": null,
           "region": "US; currency ISO not explicit",
@@ -460,8 +523,8 @@
           "billingInterval": "monthly",
           "billingUnit": "Basic bundle $129 recurring/month with third-party payments; Plus bundle $99 recurring/month with Epos Now Payments at 2.6% + 10¢. Zero upfront cost under the bundle terms. Dollar symbol only; ISO currency not explicit.",
           "minimumSeats": null,
-          "pricingPageUrl": null,
-          "checkedAt": "2026-12-23",
+          "pricingPageUrl": "https://www.joinhomebase.com/pricing",
+          "checkedAt": "2026-12-30",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -488,7 +551,17 @@
               "billingUnit": "$99 recurring/month with integrated Epos Now Payments at 2.6% + 10¢; zero upfront cost under the bundle terms.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             }
-          ]
+          ],
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "no",
+            "trialType": "limited",
+            "notes": "Official page advertises a 14-day free trial of All-in-One with no credit card required. Basic is a permanent free plan; the Plus 6-month free promotion requires payroll add-on.",
+            "evidenceRefs": [
+              "homebase-pricing-current-2026-12-30"
+            ]
+          },
+          "pricingNotes": "Current official page: Basic $0/location/month for one location and up to 10 employees; Essentials $30/location/month unlimited employees; Plus regular $70/location/month (currently $0 for six months with Payroll add-on); All-in-One $120/location/month. All-In-One has a 14-day free trial with no card. Payroll add-on first 6 months free then $49/month base + $6/month per employee paid (or $29/month for teams up to 5); Tip Manager $25/location/month; Task Manager $13/location/month; background checks $30 each; Hiring Assistant from $99/month. Dollar symbol has no explicit ISO currency code."
         },
         "evidence": [
           {
@@ -520,6 +593,25 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Epos Now US product page rechecked 2026-12-23; historical terms prices retained only as unverified reference, not current rates."
+          },
+          {
+            "id": "homebase-pricing-current-2026-12-30",
+            "url": "https://www.joinhomebase.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Basic is $0/location/month for one location and up to 10 employees.",
+              "Essentials is $30/location/month for unlimited employees.",
+              "Plus is regularly $70/location/month; current offer makes Plus $0 for six months when Payroll is added.",
+              "All-in-One is $120/location/month.",
+              "All-in-One has a 14-day free trial with no credit card required.",
+              "Payroll add-on is first six months free, then $49/month base plus $6/month per employee paid (or $29/month for teams up to five).",
+              "Tip Manager $25/location/month; Task Manager $13/location/month; background checks $30 each; Hiring Assistant from $99/month.",
+              "Dollar symbols are shown without explicit ISO currency code."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
@@ -577,16 +669,17 @@
           ],
           "freeTrial": "yes",
           "freeTrialEvidenceRefs": [
-            "loyverse-pricing-20261217"
+            "loyverse-pricing-20261217",
+            "deputy-pricing-current-2026-12-30"
           ],
           "currency": "USD",
           "region": "United States; official pricing page explicitly states USD",
-          "startingPrice": 0,
+          "startingPrice": 5,
           "billingInterval": "monthly",
           "billingUnit": "Core POS is free. Optional add-ons: Unlimited Sales History USD 7/month per store, Employee Management USD 25/month per store, Advanced Inventory USD 25/month per store. Annual billing saves two months; each add-on has a 14-day free trial.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://loyverse.com/en-us/pricing",
-          "checkedAt": "2026-12-23",
+          "pricingPageUrl": "https://www.deputy.com/pricing",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -637,7 +730,16 @@
               "billingUnit": "USD 25/month per store or USD 250/year per store.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             }
-          ]
+          ],
+          "pricingNotes": "Current official USD plans: Lite $5/user/month, Core $6.50/user/month, Pro $9/user/month; annual billing saves 10%, while monthly rates are $5.50/$7.25/$10. Monthly plans have minimum invoice spend USD $30 (or AUD $30/GBP £20 by region). Add-ons: Deputy Payroll $8/user/month + $49 base (US annual Core/Pro), HR $2/user/month, Messaging+ $1.95, Analytics+ $1.50. HR, Messaging+ and Analytics+ each offer separate 30-day trials; Lite/Core offer Start Free Trial CTA but duration/card terms are not stated, and Pro requires contact.",
+          "trialDetails": {
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "Official page displays Start free trial for Lite and Core; no duration/card terms stated. Pro is Contact Us. Separate HR, Messaging+ and Analytics+ add-ons offer 30-day free trials.",
+            "evidenceRefs": [
+              "deputy-pricing-current-2026-12-30"
+            ]
+          }
         },
         "evidence": [
           {
@@ -675,6 +777,24 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Existing Firecrawl batch 004 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "deputy-pricing-current-2026-12-30",
+            "url": "https://www.deputy.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Lite USD $5/user/month, Core USD $6.50/user/month and Pro USD $9/user/month; annual billing saves 10%.",
+              "Monthly billing rates are USD $5.50/$7.25/$10 per user/month.",
+              "Monthly plans have minimum monthly spend USD $30, AUD $30 or GBP £20 per invoice, depending on region.",
+              "Payroll add-on is USD $8/user/month plus $49 monthly base (US annual Core/Pro); HR $2/user/month; Messaging+ $1.95; Analytics+ $1.50.",
+              "HR, Messaging+ and Analytics+ add-ons offer separate 30-day free trials.",
+              "Lite and Core show Start Free Trial; no duration/card terms stated. Pro is Contact Us.",
+              "All listed plan prices are explicitly USD excluding applicable taxes."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
