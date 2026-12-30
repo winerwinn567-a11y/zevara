@@ -919,41 +919,28 @@
         },
         "pricing": {
           "pricingModel": "mixed",
-          "freePlan": "yes",
+          "freePlan": "no",
           "freeTrial": "yes",
           "currency": null,
           "region": "Pricing checked on official vendor page. Currency is normalized only where the official source explicitly identifies an ISO currency code.",
           "startingPrice": null,
-          "billingInterval": "unknown",
-          "billingUnit": "See individual plan entries; pricing depends on plan, users, responders, devices, or contract scope.",
+          "billingInterval": "monthly",
+          "billingUnit": "Incident Management Professional $25/user/month monthly or $21 annual equivalent; PD Reliability Platform Starter $2,800/year, Essential $12,000/year, Plus $48,000/year, Ultimate custom. Trial available; duration unknown. Currency ISO not explicit.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.pagerduty.com/pricing/",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
-            {
-              "name": "Incident Management Free",
-              "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "annually",
-              "billingUnit": "Per year",
-              "evidenceRefs": [
-                "vendor-pricing-961-2026-12-17"
-              ],
-              "priceNotes": "$0 per year; includes up to 5 users, one on-call schedule and one escalation policy. Currency is not explicitly ISO-identified."
-            },
             {
               "name": "Incident Management Professional",
               "status": "available",
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Per user or responder per month",
+              "billingUnit": "$25/user/month monthly or $21/user/month billed annually; 5 users, one on-call schedule, one escalation policy. Currency ISO not explicit.",
               "evidenceRefs": [
-                "vendor-pricing-961-2026-12-17"
-              ],
-              "priceNotes": "$21 per user per month when billed annually; monthly billing is also offered at a higher rate. Dollar symbol not ISO-normalized."
+                "official-pricing-refresh-961-2026-12-30"
+              ]
             },
             {
               "name": "PD Reliability Platform Starter",
@@ -961,11 +948,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "annually",
-              "billingUnit": "Per year",
+              "billingUnit": "$2,800/year platform fee; 10 seats, 5,000 Signal Intelligence Events and 1,000 AI Actions. Currency ISO not explicit.",
               "evidenceRefs": [
-                "vendor-pricing-961-2026-12-17"
-              ],
-              "priceNotes": "$2,800 platform fee per year, includes 10 seats and 5,000 Signal Intelligence Events; currency not ISO-normalized."
+                "official-pricing-refresh-961-2026-12-30"
+              ]
             },
             {
               "name": "PD Reliability Platform Essential",
@@ -973,11 +959,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "annually",
-              "billingUnit": "Per year",
+              "billingUnit": "$12,000/year platform fee; 25 seats, 25,000 Signal Intelligence Events and 5,000 AI Actions. Currency ISO not explicit.",
               "evidenceRefs": [
-                "vendor-pricing-961-2026-12-17"
-              ],
-              "priceNotes": "$12,000 platform fee per year, includes 20 seats; currency not ISO-normalized."
+                "official-pricing-refresh-961-2026-12-30"
+              ]
             },
             {
               "name": "PD Reliability Platform Plus",
@@ -985,11 +970,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "annually",
-              "billingUnit": "Per year",
+              "billingUnit": "$48,000/year platform fee; 50 seats, 150,000 Signal Intelligence Events and 16,000 AI Actions. Currency ISO not explicit.",
               "evidenceRefs": [
-                "vendor-pricing-961-2026-12-17"
-              ],
-              "priceNotes": "$48,000 platform fee per year, includes 50 seats; currency not ISO-normalized."
+                "official-pricing-refresh-961-2026-12-30"
+              ]
             },
             {
               "name": "PD Reliability Platform Ultimate",
@@ -997,20 +981,28 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom quote or vendor-defined billing.",
+              "billingUnit": "Custom annual pricing; 500 seats and enterprise-scale allowances.",
               "evidenceRefs": [
-                "vendor-pricing-961-2026-12-17"
-              ],
-              "priceNotes": "Custom pricing for enterprise; includes 500 seats in the listed platform configuration."
+                "official-pricing-refresh-961-2026-12-30"
+              ]
             }
           ],
           "pricingNotes": "Official vendor pricing source checked 2026-12-17. Official pricing page publishes Free and Professional Incident Management plans and PD Reliability Platform Starter, Essential, Plus and Ultimate plans. Incident Management Free includes up to 5 users and one on-call schedule; Professional lists $21/user/month billed annually. PD Reliability Platform annual platform fees are published for Starter, Essential and Plus; Ultimate is custom priced. Dollar values are not normalized to an ISO currency. Dollar-symbol prices are not converted to USD unless the official source explicitly identifies USD. All records remain in_progress pending independent review.",
           "freeTrialEvidenceRefs": [
-            "vendor-pricing-961-2026-12-17"
+            "official-pricing-refresh-961-2026-12-30"
           ],
           "freePlanEvidenceRefs": [
-            "vendor-pricing-961-2026-12-17"
-          ]
+            "official-pricing-refresh-961-2026-12-30"
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "Pricing page displays Start Free Trial for Incident Management and PD Reliability Platform tiers; duration and card requirement not stated.",
+            "evidenceRefs": [
+              "official-pricing-refresh-961-2026-12-30"
+            ]
+          }
         },
         "evidence": [
           {
@@ -1026,14 +1018,29 @@
             ],
             "reviewer": null,
             "notes": "Official vendor pricing source checked 2026-12-17; draft evidence only, independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-961-2026-12-30",
+            "url": "https://www.pagerduty.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "PD Reliability Platform Starter is $2,800/year (10 seats, 5,000 Signal Intelligence Events, 1,000 AI Actions); Essential $12,000/year (25 seats); Plus $48,000/year (50 seats); Ultimate custom (500 seats).",
+              "Incident Management Professional is $25/user/month monthly or $21/user/month billed annually (16% discount), includes 5 users, one on-call schedule and one escalation policy.",
+              "All plans show Start Free Trial; no duration or card requirement is stated on the current pricing page.",
+              "Page uses dollar symbols without explicit ISO currency code."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current pricing page refresh confirms new PD Reliability Platform tiers and separate Incident Management Professional; older Free plan no longer appears."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official source reviewed for draft enrichment only. Independent review is still required; profile is not verified."
+          "notes": "Official source reviewed for draft enrichment only. Independent review is still required; profile is not verified. Official-source refresh 2026-12-30: Current pricing page refresh confirms new PD Reliability Platform tiers and separate Incident Management Professional; older Free plan no longer appears. Profile remains in_progress; no verified promotion."
         }
       }
     },
@@ -1113,11 +1120,11 @@
           "currency": null,
           "region": "Pricing checked on official vendor page. Currency is normalized only where the official source explicitly identifies an ISO currency code.",
           "startingPrice": null,
-          "billingInterval": "unknown",
-          "billingUnit": "See individual plan entries; pricing depends on plan, users, responders, devices, or contract scope.",
+          "billingInterval": "monthly",
+          "billingUnit": "Basic free forever; Team $15 annual/$19 monthly per user + $10 On-call; Pro $25 per user + $20 On-call; standalone On-call $20/user/month; Enterprise custom. Currency ISO not explicit.",
           "minimumSeats": null,
           "pricingPageUrl": "https://incident.io/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -1126,11 +1133,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "unknown",
-              "billingUnit": "Vendor-defined billing.",
+              "billingUnit": "Free forever; core incident response, single-team on-call and status page.",
               "evidenceRefs": [
-                "vendor-pricing-962-2026-12-17"
-              ],
-              "priceNotes": "Free forever plan for incident management basics; dollar currency not applicable."
+                "official-pricing-refresh-962-2026-12-30"
+              ]
             },
             {
               "name": "Team",
@@ -1138,11 +1144,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Per user or responder per month",
+              "billingUnit": "$15/user/month billed annually or $19 monthly; On-call add-on +$10/user/month.",
               "evidenceRefs": [
-                "vendor-pricing-962-2026-12-17"
-              ],
-              "priceNotes": "$15 per user per month with annual discount; page also displays $19 per user/month without annual discount. Currency not explicitly ISO-identified."
+                "official-pricing-refresh-962-2026-12-30"
+              ]
             },
             {
               "name": "Pro",
@@ -1150,11 +1155,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Per user or responder per month",
+              "billingUnit": "$25/user/month; On-call add-on +$20/user/month.",
               "evidenceRefs": [
-                "vendor-pricing-962-2026-12-17"
-              ],
-              "priceNotes": "$25 per user per month for Incident Response; On-call add-on is separately priced. Currency not explicitly ISO-identified."
+                "official-pricing-refresh-962-2026-12-30"
+              ]
             },
             {
               "name": "Enterprise",
@@ -1162,11 +1166,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom quote or vendor-defined billing.",
+              "billingUnit": "Custom proposal for enterprise-wide deployment.",
               "evidenceRefs": [
-                "vendor-pricing-962-2026-12-17"
-              ],
-              "priceNotes": "Custom proposal for enterprise-wide deployment."
+                "official-pricing-refresh-962-2026-12-30"
+              ]
             },
             {
               "name": "On-call standalone",
@@ -1174,16 +1177,18 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Per user or responder per month",
+              "billingUnit": "$20/user/month; standalone on-call product.",
               "evidenceRefs": [
-                "vendor-pricing-962-2026-12-17"
-              ],
-              "priceNotes": "$20 per user per month for standalone On-call; currency not explicitly ISO-identified."
+                "official-pricing-refresh-962-2026-12-30"
+              ]
             }
           ],
           "pricingNotes": "Official vendor pricing source checked 2026-12-17. Official pricing page lists Basic as free forever; Team and Pro per-user monthly pricing; Enterprise custom proposal. Official page lists On-call add-on prices for Team and Pro and standalone On-call at $20/user/month. Dollar values on the page are not explicitly ISO-identified and are retained as descriptive amounts. Dollar-symbol prices are not converted to USD unless the official source explicitly identifies USD. All records remain in_progress pending independent review.",
           "freePlanEvidenceRefs": [
-            "vendor-pricing-962-2026-12-17"
+            "official-pricing-refresh-962-2026-12-30"
+          ],
+          "freeTrialEvidenceRefs": [
+            "official-pricing-refresh-962-2026-12-30"
           ]
         },
         "evidence": [
@@ -1200,14 +1205,30 @@
             ],
             "reviewer": null,
             "notes": "Official vendor pricing source checked 2026-12-17; draft evidence only, independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-962-2026-12-30",
+            "url": "https://incident.io/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Basic is free forever.",
+              "Team is $15/user/month billed annually or $19/user/month monthly; On-call add-on is +$10/user/month.",
+              "Pro is $25/user/month; On-call add-on is +$20/user/month.",
+              "Standalone On-call is $20/user/month; Enterprise is custom quote.",
+              "Page uses dollar symbols without explicit ISO currency code."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current pricing page refreshed; Basic free tier, Team/Pro prices and separate On-call add-on meters confirmed."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official source reviewed for draft enrichment only. Independent review is still required; profile is not verified."
+          "notes": "Official source reviewed for draft enrichment only. Independent review is still required; profile is not verified. Official-source refresh 2026-12-30: Current pricing page refreshed; Basic free tier, Team/Pro prices and separate On-call add-on meters confirmed. Profile remains in_progress; no verified promotion."
         }
       }
     },
@@ -1282,16 +1303,16 @@
         },
         "pricing": {
           "pricingModel": "mixed",
-          "freePlan": "unknown",
+          "freePlan": "no",
           "freeTrial": "unknown",
           "currency": null,
           "region": "Pricing checked on official vendor page. Currency is normalized only where the official source explicitly identifies an ISO currency code.",
           "startingPrice": null,
           "billingInterval": "unknown",
-          "billingUnit": "See individual plan entries; pricing depends on plan, users, responders, devices, or contract scope.",
+          "billingUnit": "Incident Response $20/user/month; On-Call $20/user/month; AI SRE custom and requires Incident Response. Additive pricing. Startup programs may discount up to 50% or allow pay-what-you-can from $1. Currency ISO not explicit.",
           "minimumSeats": null,
           "pricingPageUrl": "https://rootly.com/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -1302,7 +1323,8 @@
               "billingInterval": "monthly",
               "billingUnit": "Per user or responder per month",
               "evidenceRefs": [
-                "vendor-pricing-963-2026-12-17"
+                "vendor-pricing-963-2026-12-17",
+                "official-pricing-refresh-963-2026-12-30"
               ],
               "priceNotes": "$20 per user per month; currency not explicitly ISO-identified."
             },
@@ -1314,7 +1336,8 @@
               "billingInterval": "monthly",
               "billingUnit": "Per user or responder per month",
               "evidenceRefs": [
-                "vendor-pricing-963-2026-12-17"
+                "vendor-pricing-963-2026-12-17",
+                "official-pricing-refresh-963-2026-12-30"
               ],
               "priceNotes": "$20 per user per month; currency not explicitly ISO-identified."
             },
@@ -1326,12 +1349,19 @@
               "billingInterval": "custom",
               "billingUnit": "Custom quote or vendor-defined billing.",
               "evidenceRefs": [
-                "vendor-pricing-963-2026-12-17"
+                "vendor-pricing-963-2026-12-17",
+                "official-pricing-refresh-963-2026-12-30"
               ],
               "priceNotes": "Contact sales; requires Incident Response."
             }
           ],
-          "pricingNotes": "Official vendor pricing source checked 2026-12-17. Official pricing page lists Incident Response at $20/user/month and On-Call at $20/user/month. Official page lists AI SRE as contact-sales/custom and states it requires Incident Response. Dollar values are not explicitly ISO-identified on the reviewed page. Dollar-symbol prices are not converted to USD unless the official source explicitly identifies USD. All records remain in_progress pending independent review."
+          "pricingNotes": "Official vendor pricing source checked 2026-12-17. Official pricing page lists Incident Response at $20/user/month and On-Call at $20/user/month. Official page lists AI SRE as contact-sales/custom and states it requires Incident Response. Dollar values are not explicitly ISO-identified on the reviewed page. Dollar-symbol prices are not converted to USD unless the official source explicitly identifies USD. All records remain in_progress pending independent review.",
+          "freePlanEvidenceRefs": [
+            "official-pricing-refresh-963-2026-12-30"
+          ],
+          "freeTrialEvidenceRefs": [
+            "official-pricing-refresh-963-2026-12-30"
+          ]
         },
         "evidence": [
           {
@@ -1347,14 +1377,29 @@
             ],
             "reviewer": null,
             "notes": "Official vendor pricing source checked 2026-12-17; draft evidence only, independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-963-2026-12-30",
+            "url": "https://rootly.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Incident Response is $20/user/month; On-Call is $20/user/month; AI SRE is custom and requires Incident Response.",
+              "Prices are additive when combining Incident Response and On-Call.",
+              "Startups under 100 employees, under $50m raised and under five years old may qualify for discounts up to 50%; companies under 25 employees may pay what they can, starting at $1.",
+              "Page uses dollar symbols without explicit ISO currency code."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current Rootly pricing page refreshed; additive product pricing and startup programs captured."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official source reviewed for draft enrichment only. Independent review is still required; profile is not verified."
+          "notes": "Official source reviewed for draft enrichment only. Independent review is still required; profile is not verified. Official-source refresh 2026-12-30: Current Rootly pricing page refreshed; additive product pricing and startup programs captured. Profile remains in_progress; no verified promotion."
         }
       }
     },
@@ -1435,10 +1480,10 @@
           "region": "Pricing checked on official vendor page. Currency is normalized only where the official source explicitly identifies an ISO currency code.",
           "startingPrice": null,
           "billingInterval": "unknown",
-          "billingUnit": "See individual plan entries; pricing depends on plan, users, responders, devices, or contract scope.",
+          "billingUnit": "Free up to 10 responders; Pro $25/responder/month billed annually; Enterprise custom. Signals usage billed by alerts. 14-day full-access trial, no card.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://firehydrant.com/pricing",
-          "checkedAt": "2026-12-17",
+          "pricingPageUrl": "https://firehydrant.com/pricing/",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -1447,23 +1492,21 @@
               "price": null,
               "currency": null,
               "billingInterval": "unknown",
-              "billingUnit": "Vendor-defined billing.",
+              "billingUnit": "Up to 10 responders, 2 runbooks, one public status page and 3 integrations.",
               "evidenceRefs": [
-                "vendor-pricing-964-2026-12-17"
-              ],
-              "priceNotes": "Free plan includes up to 10 responders, 2 runbooks, Slack/Teams chatbot, one public status page and 3 integrations."
+                "official-pricing-refresh-964-2026-12-30"
+              ]
             },
             {
               "name": "Pro",
               "status": "available",
               "price": null,
               "currency": null,
-              "billingInterval": "monthly",
-              "billingUnit": "Per user or responder per month",
+              "billingInterval": "annually",
+              "billingUnit": "$25/responder/month billed annually; 14-day full-access trial, no card.",
               "evidenceRefs": [
-                "vendor-pricing-964-2026-12-17"
-              ],
-              "priceNotes": "$25 per responder per month, billed annually; currency not explicitly ISO-identified."
+                "official-pricing-refresh-964-2026-12-30"
+              ]
             },
             {
               "name": "Enterprise",
@@ -1471,28 +1514,27 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom quote or vendor-defined billing.",
+              "billingUnit": "Custom enterprise pricing; premium support, unlimited runbooks/integrations and enterprise controls.",
               "evidenceRefs": [
-                "vendor-pricing-964-2026-12-17"
-              ],
-              "priceNotes": "Custom pricing for larger organizations requiring enterprise capabilities."
+                "official-pricing-refresh-964-2026-12-30"
+              ]
             }
           ],
           "pricingNotes": "Official vendor pricing source checked 2026-12-17. Official pricing page lists Free, Pro at $25/responder/month billed annually, and custom Enterprise pricing; dollar symbol not ISO-normalized. Official page confirms a 14-day Pro trial with no credit card required. Official documentation states trial accounts convert to a limited free-forever plan if not upgraded. Dollar-symbol prices are not converted to USD unless the official source explicitly identifies USD. All records remain in_progress pending independent review.",
           "freeTrialEvidenceRefs": [
-            "vendor-pricing-964-2026-12-17"
+            "official-pricing-refresh-964-2026-12-30"
           ],
           "trialDetails": {
             "durationDays": 14,
             "creditCardRequired": "no",
             "trialType": "full_featured",
-            "notes": "Official vendor source confirms the trial duration and availability.",
+            "notes": "14-day full-access Pro trial, no credit card; unupgraded trial converts to limited free-forever plan.",
             "evidenceRefs": [
-              "vendor-pricing-964-2026-12-17"
+              "official-pricing-refresh-964-2026-12-30"
             ]
           },
           "freePlanEvidenceRefs": [
-            "vendor-pricing-964-2026-12-17"
+            "official-pricing-refresh-964-2026-12-30"
           ]
         },
         "evidence": [
@@ -1509,14 +1551,29 @@
             ],
             "reviewer": null,
             "notes": "Official vendor pricing source checked 2026-12-17; draft evidence only, independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-964-2026-12-30",
+            "url": "https://firehydrant.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Free plan supports up to 10 responders, 2 runbooks, Slack/Teams chatbot, one public status page and 3 integrations.",
+              "Pro is $25/responder/month billed annually; Enterprise is custom.",
+              "Pro includes a 14-day full-access trial with no credit card; trial accounts convert to a limited free-forever plan if not upgraded.",
+              "Signals on-call/alerting usage is charged based on number of alerts sent."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current pricing page refreshed; free and Pro tiers, 14-day no-card trial and alert-volume meter confirmed."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official source reviewed for draft enrichment only. Independent review is still required; profile is not verified."
+          "notes": "Official source reviewed for draft enrichment only. Independent review is still required; profile is not verified. Official-source refresh 2026-12-30: Current pricing page refreshed; free and Pro tiers, 14-day no-card trial and alert-volume meter confirmed. Profile remains in_progress; no verified promotion."
         }
       }
     },
@@ -1597,10 +1654,10 @@
           "region": "Pricing checked on official vendor page. Currency is normalized only where the official source explicitly identifies an ISO currency code.",
           "startingPrice": null,
           "billingInterval": "custom",
-          "billingUnit": "See individual plan entries; pricing depends on plan, users, responders, devices, or contract scope.",
+          "billingUnit": "Custom per-device subscription; only billable network/infrastructure/edge devices count, many access points/printers/UPS/cameras/IoT monitored free. Volume discounts, MSP packages, multi-currency USD/CAD/EUR/GBP/AUD. 14-day no-card trial.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.auvik.com/pricing/",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "custom_quote",
           "plans": [
             {
@@ -1611,22 +1668,24 @@
               "billingInterval": "custom",
               "billingUnit": "Custom quote or vendor-defined billing.",
               "evidenceRefs": [
-                "vendor-pricing-965-2026-12-17"
+                "vendor-pricing-965-2026-12-17",
+                "official-pricing-refresh-965-2026-12-30"
               ],
               "priceNotes": "Custom quote based on billable network, infrastructure and edge devices; volume discounts and custom enterprise pricing may apply."
             }
           ],
           "pricingNotes": "Official vendor pricing source checked 2026-12-17. Official pricing page says pricing is based on managed devices and tailored to network, infrastructure and edge-device counts; buyers request a custom quote. Official pricing FAQ states many devices such as wireless access points, printers and UPS units may be monitored without extra license cost. Official pricing page confirms a 14-day all-features free trial with no credit card required; the official support article lists available currencies as USD CAD EUR GBP and AUD. Dollar-symbol prices are not converted to USD unless the official source explicitly identifies USD. All records remain in_progress pending independent review.",
           "freeTrialEvidenceRefs": [
-            "vendor-pricing-965-2026-12-17"
+            "vendor-pricing-965-2026-12-17",
+            "official-pricing-refresh-965-2026-12-30"
           ],
           "trialDetails": {
             "durationDays": 14,
             "creditCardRequired": "no",
             "trialType": "full_featured",
-            "notes": "Official vendor source confirms the trial duration and availability.",
+            "notes": "14-day trial includes Basic and Core tiers; no credit card required.",
             "evidenceRefs": [
-              "vendor-pricing-965-2026-12-17"
+              "official-pricing-refresh-965-2026-12-30"
             ]
           }
         },
@@ -1644,14 +1703,29 @@
             ],
             "reviewer": null,
             "notes": "Official vendor pricing source checked 2026-12-17; draft evidence only, independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-965-2026-12-30",
+            "url": "https://www.auvik.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Pricing is based on billable network, infrastructure and edge devices; many discovered devices such as access points, printers, UPS, cameras and IoT may be monitored at no additional license cost.",
+              "Per-device pricing scales with billable device count; volume discounts and custom enterprise pricing are available; MSP packages are available.",
+              "Official support article lists supported currencies USD, CAD, EUR, GBP and AUD.",
+              "14-day comprehensive free trial includes Basic and Core tiers; no credit card required."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current official pricing and support sources refreshed; billable-device definitions, multi-currency and no-card trial confirmed."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official source reviewed for draft enrichment only. Independent review is still required; profile is not verified."
+          "notes": "Official source reviewed for draft enrichment only. Independent review is still required; profile is not verified. Official-source refresh 2026-12-30: Current official pricing and support sources refreshed; billable-device definitions, multi-currency and no-card trial confirmed. Profile remains in_progress; no verified promotion."
         }
       }
     }
