@@ -50,7 +50,7 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "custom_quote",
+          "pricingModel": "per_seat",
           "freePlan": "unknown",
           "freePlanEvidenceRefs": [
             "degreed-pricing-20261217"
@@ -62,11 +62,11 @@
           "currency": null,
           "region": "Custom enterprise pricing",
           "startingPrice": null,
-          "billingInterval": "monthly",
-          "billingUnit": "Degreed pricing is personalized based on company needs, budget, headcount, features and product bundle; no public numeric rate.",
+          "billingInterval": "custom",
+          "billingUnit": "Degreed Intelligence is priced per person based on workforce size; Degreed Experiences is a separate per-person add-on to Intelligence. Combined pricing is quoted based on workforce size and selected products; no numeric rate is public.",
           "minimumSeats": null,
           "pricingPageUrl": "https://degreed.com/experience/pricing/",
-          "checkedAt": "2026-12-23",
+          "checkedAt": "2026-12-30",
           "status": "custom_quote",
           "plans": [
             {
@@ -81,7 +81,8 @@
               "billingUnit": "Personalized pricing based on company needs, budget, headcount, features and bundled products.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             }
-          ]
+          ],
+          "pricingNotes": "Current official pricing page explicitly states Degreed Intelligence is priced per person based on workforce size and Degreed Experiences is priced per person as an add-on. A combined Intelligence + Experiences package is quoted based on workforce size and selected products. No public numeric rate."
         },
         "evidence": [
           {
@@ -129,6 +130,21 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Existing Firecrawl batch 004 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "degreed-pricing-current-2026-12-30",
+            "url": "https://degreed.com/experience/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Degreed Intelligence is priced per person based on workforce size.",
+              "Degreed Experiences is a per-person add-on to Degreed Intelligence.",
+              "Combined Intelligence plus Experiences is quoted based on workforce size and selected products.",
+              "No public numeric rate is displayed."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
@@ -182,71 +198,69 @@
           "pricingModel": "freemium",
           "freePlan": "yes",
           "freePlanEvidenceRefs": [
-            "google-classroom-pricing-20261217"
+            "google-classroom-pricing-20261217",
+            "google-classroom-pricing-current-2026-12-30"
           ],
           "freeTrial": "unknown",
           "freeTrialEvidenceRefs": [
             "google-classroom-pricing-20261217"
           ],
           "currency": null,
-          "region": "Region-specific; page displays dollar symbols without explicit ISO code",
+          "region": "Global/region-specific; current page requires contacting sales for paid edition prices.",
           "startingPrice": null,
           "billingInterval": "monthly",
-          "billingUnit": "Education Fundamentals is free for qualifying institutions. Education Standard $3/student/year, Teaching & Learning $4/license/month or $48/license/year, Education Plus $5/student/year. Dollar symbols only; no explicit ISO currency code.",
+          "billingUnit": "Education Fundamentals is free for qualifying institutions. Current official editions page routes Education Standard, Teaching and Learning, and Education Plus buyers to Contact for pricing; no public numeric prices are displayed. Older $3/$4/$5 figures are not shown on the current page and are not treated as current.",
           "minimumSeats": null,
           "pricingPageUrl": "https://edu.google.com/workspace-for-education/products/classroom/editions/",
-          "checkedAt": "2026-12-23",
-          "status": "current",
+          "checkedAt": "2026-12-30",
+          "status": "requires_confirmation",
           "plans": [
             {
               "name": "Education Fundamentals",
-              "status": "available",
               "price": null,
               "currency": null,
               "billingInterval": "annually",
-              "evidenceRefs": [
-                "google-classroom-pricing-20261217"
-              ],
+              "status": "available",
               "billingUnit": "No charge for qualifying institutions.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+              "evidenceRefs": [
+                "google-classroom-pricing-current-2026-12-30"
+              ]
             },
             {
               "name": "Education Standard",
-              "status": "available",
               "price": null,
               "currency": null,
-              "billingInterval": "annually",
+              "billingInterval": "custom",
+              "status": "custom_quote",
+              "billingUnit": "Contact Google for current institutional pricing; current page shows no public numeric price.",
               "evidenceRefs": [
-                "google-classroom-pricing-20261217"
-              ],
-              "billingUnit": "$3 per student/year; one staff license for every four student licenses.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+                "google-classroom-pricing-current-2026-12-30"
+              ]
             },
             {
-              "name": "Teaching and Learning Upgrade",
-              "status": "available",
+              "name": "Teaching and Learning",
               "price": null,
               "currency": null,
-              "billingInterval": "monthly",
+              "billingInterval": "custom",
+              "status": "custom_quote",
+              "billingUnit": "Contact Google for current institutional pricing; current page shows no public numeric price.",
               "evidenceRefs": [
-                "google-classroom-pricing-20261217"
-              ],
-              "billingUnit": "$4 per license/month or $48 per license/year.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+                "google-classroom-pricing-current-2026-12-30"
+              ]
             },
             {
               "name": "Education Plus",
-              "status": "available",
               "price": null,
               "currency": null,
-              "billingInterval": "annually",
+              "billingInterval": "custom",
+              "status": "custom_quote",
+              "billingUnit": "Contact Google for current institutional pricing; current page shows no public numeric price.",
               "evidenceRefs": [
-                "google-classroom-pricing-20261217"
-              ],
-              "billingUnit": "$5 per student/year; one staff license for every four student licenses.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+                "google-classroom-pricing-current-2026-12-30"
+              ]
             }
-          ]
+          ],
+          "pricingNotes": "Correction: current official Google Workspace for Education editions page says Education Fundamentals is free for qualifying institutions, while Education Standard, Teaching and Learning, and Education Plus all show Contact for pricing. Older captured $3/student/year, $4/license/month and $5/student/year figures are not shown on the current page; do not publish them as current without fresh official confirmation."
         },
         "evidence": [
           {
@@ -264,6 +278,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Google for Education Google Classroom editions page rechecked 2026-12-23. Prices are retained as text because the specific Classroom editions page does not explicitly identify an ISO currency code; separate Workspace add-on pages may display different packages/prices."
+          },
+          {
+            "id": "google-classroom-pricing-current-2026-12-30",
+            "url": "https://edu.google.com/workspace-for-education/products/classroom/editions/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Education Fundamentals is available at no charge for qualifying institutions.",
+              "Current page routes Education Standard, Teaching and Learning, and Education Plus to Contact for pricing.",
+              "Current official page does not publish numeric prices for paid editions."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Older official page captures had dollar amounts; current live page no longer displays those amounts, so prior prices are not treated as current."
           }
         ],
         "review": {
@@ -329,8 +357,8 @@
           "billingInterval": "usage_based",
           "billingUnit": "Pricing is individually tailored and based on a percentage of collections; the percentage is not publicly listed.",
           "minimumSeats": null,
-          "pricingPageUrl": null,
-          "checkedAt": "2026-12-23",
+          "pricingPageUrl": "https://www.athenahealth.com/why-choose-us/cost-value",
+          "checkedAt": "2026-12-30",
           "status": "custom_quote",
           "plans": [
             {
@@ -345,7 +373,8 @@
               "billingUnit": "Customized percentage-of-collections arrangement; exact percentage is individually quoted.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             }
-          ]
+          ],
+          "pricingNotes": "Current official Cost & Value page states athenaOne pricing corresponds to the organization's collections, with minimal upfront costs and no long-term contracts; it does not publish a numeric percentage. Prior official contact evidence describes percentage-of-collections pricing; retain the model but leave the percentage and price null pending a quote."
         },
         "evidence": [
           {
@@ -375,6 +404,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official athenahealth contact/pricing information page rechecked 2026-12-23; percentage-of-collections pricing is confirmed, but no public percentage is listed."
+          },
+          {
+            "id": "athenahealth-cost-value-current-2026-12-30",
+            "url": "https://www.athenahealth.com/why-choose-us/cost-value",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Official athenahealth page says pricing corresponds to the organization's collections.",
+              "The page emphasizes no hidden fees, minimal upfront costs and no long-term contracts.",
+              "No public numeric percentage or rate is displayed."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
@@ -441,7 +484,7 @@
           "billingUnit": "EHR Only is displayed at $499/month per provider; EHR with Practice Management at $599/month per provider. No start-up costs. Dollar symbol only; ISO currency code not explicit.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.eclinicalworks.com/products-services/pricing/",
-          "checkedAt": "2026-12-23",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -467,8 +510,20 @@
               ],
               "billingUnit": "Displayed at $599/month per provider; no start-up costs.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+            },
+            {
+              "name": "RCM as a Service",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "status": "available",
+              "billingUnit": "2.9% of practice collections; no start-up costs; patient statement and eClinicalMessenger transaction fees may apply.",
+              "evidenceRefs": [
+                "eclinicalworks-pricing-current-2026-12-30"
+              ]
             }
-          ]
+          ],
+          "pricingNotes": "Current official pricing page confirms EHR Only at $499/month per provider and EHR with Practice Management at $599/month per provider, both with no start-up costs. RCM as a Service is separately priced at 2.9% of practice collections, also with no start-up costs. Initial training is included for practices with 1–9 providers; additional implementation fees apply above 9 providers. Patient statements and eClinicalMessenger transactions may incur separate fees. Dollar symbol has no explicit ISO currency code; preserve all amounts as text."
         },
         "evidence": [
           {
@@ -516,6 +571,23 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Existing Firecrawl batch 004 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "eclinicalworks-pricing-current-2026-12-30",
+            "url": "https://www.eclinicalworks.com/products-services/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "EHR Only is $499/month per provider with no start-up costs.",
+              "EHR with Practice Management is $599/month per provider with no start-up costs.",
+              "RCM as a Service is 2.9% of practice collections with no start-up costs.",
+              "Initial training is included for practices with 1–9 providers; additional implementation fees apply for more than nine providers.",
+              "Additional fees may apply per patient statement and eClinicalMessenger transaction.",
+              "Dollar symbols are shown without explicit ISO currency code."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
@@ -580,7 +652,7 @@
           "billingUnit": "Foundation, Growth and Premium plans are all Call for Quote; no public numeric prices are displayed.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.drchrono.com/pricing/",
-          "checkedAt": "2026-12-23",
+          "checkedAt": "2026-12-30",
           "status": "custom_quote",
           "plans": [
             {
@@ -619,7 +691,8 @@
               "billingUnit": "Adds advanced AI and premium add-ons; call for quote.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             }
-          ]
+          ],
+          "pricingNotes": "Current official pricing page lists Foundation, Growth and Premium, all with Request a Quote; no public numeric base subscription price. Published add-on/overage fees include $30/provider/month for extended lab integration; $0.05 per excess text, $0.07 per faxed page and $0.10 per phone call; paper claims/statements and electronic patient statements are separately charged; card processing is 3.25% + $0.30. Free trial remains unknown."
         },
         "evidence": [
           {
@@ -656,6 +729,22 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Existing Firecrawl batch 004 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "drchrono-pricing-current-2026-12-30",
+            "url": "https://www.drchrono.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Foundation, Growth and Premium all use Request a Quote; no public numeric base subscription price is displayed.",
+              "Extended lab integration is $30 per provider/month.",
+              "Excess texts cost $0.05, faxed pages $0.07 and phone calls $0.10.",
+              "Paper claims/statements, electronic patient statements and card processing incur separate fees; card processing is 3.25% + $0.30.",
+              "No free-trial duration or trial terms are published on the current pricing page."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
