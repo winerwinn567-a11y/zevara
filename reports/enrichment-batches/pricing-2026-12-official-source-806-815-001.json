@@ -636,10 +636,10 @@
           "region": "United States pricing page; dollar and cent symbols shown without explicit ISO currency code",
           "startingPrice": null,
           "billingInterval": "monthly",
-          "billingUnit": "All-in-One: $25/month plus 2.9% + 30¢ per transaction. Gateway-only: $25/month plus 10¢ per transaction and 10¢ daily batch fee. No setup or early termination fees for the gateway.",
+          "billingUnit": "All-in-One: $25/month plus 2.9% + 30¢ per transaction. Gateway-only: $25/month plus 10¢ per transaction and 10¢ daily batch fee. No setup or early termination fees for the gateway itself. USD code not explicit in captured pricing text.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.authorize.net/sign-up/pricing.html",
-          "checkedAt": "2026-12-23",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -672,14 +672,29 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Authorize.Net pricing page rechecked 2026-12-23; All-in-One and Gateway-only rates, monthly fees and contract terms reconfirmed."
+          },
+          {
+            "id": "pricing-refresh-811-2026-12-30",
+            "url": "https://www.authorize.net/sign-up/pricing.html",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Current official US pricing page lists All-in-One at $25/month plus 2.9% + 30 cents per transaction.",
+              "Gateway-only is $25/month plus 10 cents per transaction and a 10-cent daily batch fee.",
+              "No setup fees and no early termination fees for the gateway itself.",
+              "Page uses dollar and cent symbols but does not explicitly identify an ISO currency code in the captured text; numeric currency fields remain null."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Both plans and fee structure reconfirmed; keep amount text-only until ISO currency is explicit."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-23",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official Authorize.Net pricing page rechecked 2026-12-23. Both plans' monthly and transaction fees and no-setup/no-early-termination terms reconfirmed. ISO currency remains unconfirmed. Profile remains in_progress."
+          "notes": "Official vendor source rechecked 2026-12-30; Both plans and fee structure reconfirmed; keep amount text-only until ISO currency is explicit. Profile remains in_progress pending independent field-level QA and schema validation."
         }
       }
     },
@@ -734,7 +749,7 @@
           "billingUnit": "Official pricing page describes tailored pricing based on business profile and risk category, with flat-rate or interchange-plus structures. No public numeric starting price is displayed.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.checkout.com/pricing",
-          "checkedAt": "2026-12-23",
+          "checkedAt": "2026-12-30",
           "status": "custom_quote",
           "plans": [
             {
@@ -750,7 +765,7 @@
               "priceNotes": "Where currency code is not explicit, no numeric price is stored."
             }
           ],
-          "pricingNotes": "Global merchant pricing is tailored; registered charities may qualify for free payment processing in countries where Checkout.com operates."
+          "pricingNotes": "Merchant pricing is tailored to business profile and risk category, with flat-rate or interchange-plus structures. Public page states no setup fee and no account maintenance fee. Registered charities may qualify for free payment processing in countries where Checkout.com operates; this is conditional, not a universal free plan. No public numeric starting price."
         },
         "evidence": [
           {
@@ -768,14 +783,30 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Checkout.com pricing page rechecked 2026-12-23; tailored pricing and charity eligibility reconfirmed."
+          },
+          {
+            "id": "pricing-refresh-812-2026-12-30",
+            "url": "https://www.checkout.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Official pricing is tailored to merchant business profile and risk category.",
+              "Pricing structures include fully flat-rate and interchange-plus fees.",
+              "No setup fee or account maintenance fee is stated on the public pricing page.",
+              "Registered charities may receive free payment processing in countries where Checkout.com operates.",
+              "No public numeric starting price is displayed."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Quote-led pricing reconfirmed; charity free processing is conditional and is not a universal free plan."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-23",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official Checkout.com pricing page rechecked 2026-12-23. Flat-rate/interchange-plus tailored models, no setup/account maintenance fees and charity eligibility reconfirmed. Profile remains in_progress."
+          "notes": "Official vendor source rechecked 2026-12-30; Quote-led pricing reconfirmed; charity free processing is conditional and is not a universal free plan. Profile remains in_progress pending independent field-level QA and schema validation."
         }
       }
     },
@@ -830,7 +861,7 @@
           "billingUnit": "UK online Pay as you go: domestic consumer cards 1.20% + £0.20; commercial/EEA cards 2.90% + £0.20; other cards 3.25% + £0.20; no monthly fee. UK in-person Pro: £20/month per terminal. EU card schedule differs (EEA consumer cards 1.80% + €0.25).",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.mollie.com/gb/pricing",
-          "checkedAt": "2026-12-23",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -877,14 +908,29 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Mollie UK pricing page rechecked 2026-12-23; UK GBP rates separated from EUR pricing and in-person terminal subscription."
+          },
+          {
+            "id": "pricing-refresh-813-2026-12-30",
+            "url": "https://www.mollie.com/gb/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "UK online domestic consumer cards: 1.20% + GBP £0.20; domestic commercial and European cards: 2.90% + £0.20; all other cards: 3.25% + £0.20.",
+              "UK domestic American Express: 2.50% + £0.20; other Amex cards: 2.60% + £0.20.",
+              "UK in-person Pay as you go is £0/month with transaction fees; Pro is £20/month per terminal on a one-year contract.",
+              "Standard rates have no contract or minimums; high-volume merchants may qualify for custom pricing."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "UK-specific transaction pricing reconfirmed; keep online acquiring distinct from in-person terminal subscription and EUR market rates."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-23",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official Mollie UK and EU pricing pages rechecked 2026-12-23. UK online card fees, in-person terminal plan, EUR fee schedule and currency-conversion charges reconciled. Profile remains in_progress."
+          "notes": "Official vendor source rechecked 2026-12-30; UK-specific transaction pricing reconfirmed; keep online acquiring distinct from in-person terminal subscription and EUR market rates. Profile remains in_progress pending independent field-level QA and schema validation."
         }
       }
     },
@@ -939,7 +985,7 @@
           "billingUnit": "Standard UK Direct Debit 1% + £0.20 per transaction (capped at £4); Advanced 1.25% + £0.20 (capped at £5); Pro 1.4% + £0.20 (capped at £5.60). Custom for £1m+ annual revenue or bespoke needs. No setup/monthly fees for most standard users; VAT excluded.",
           "minimumSeats": null,
           "pricingPageUrl": "https://gocardless.com/pricing",
-          "checkedAt": "2026-12-23",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -973,14 +1019,29 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official GoCardless pricing page rechecked 2026-12-23; UK rates, caps and high-volume custom threshold reconfirmed."
+          },
+          {
+            "id": "pricing-refresh-814-2026-12-30",
+            "url": "https://gocardless.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "UK Standard Direct Debit: 1% + GBP £0.20 per transaction, capped at £4.",
+              "UK Advanced: 1.25% + £0.20 capped at £5; Pro: 1.4% + £0.20 capped at £5.60.",
+              "Custom pricing is available for businesses with £1m+ annual revenue or bespoke needs.",
+              "Prices exclude VAT; page states no setup costs and no hidden fees."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "UK tiered Direct Debit fees and transaction caps reconfirmed; preserve VAT exclusion and high-volume custom threshold."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-23",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official GoCardless UK pricing page rechecked 2026-12-23. Standard/Advanced/Pro rates and caps, high-volume custom threshold and no-monthly-fee terms reconfirmed. Profile remains in_progress."
+          "notes": "Official vendor source rechecked 2026-12-30; UK tiered Direct Debit fees and transaction caps reconfirmed; preserve VAT exclusion and high-volume custom threshold. Profile remains in_progress pending independent field-level QA and schema validation."
         }
       }
     },
@@ -1035,8 +1096,8 @@
           "billingUnit": "Pay-as-you-go, no monthly commitment or setup fee. Essential: 1.5% + £0.20 for Visa/Mastercard consumer cards and 2.9% + £0.20 for commercial cards/Amex. Full: 1.3% + £0.20 and 2.9% + £0.20 respectively. Custom for high transaction volumes.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.worldpay.com/en-GB/products/worldpay-ecommerce",
-          "checkedAt": "2026-12-23",
-          "status": "current",
+          "checkedAt": "2026-12-30",
+          "status": "requires_confirmation",
           "plans": [
             {
               "name": "Essential / Full",
@@ -1051,7 +1112,7 @@
               "priceNotes": "Where currency code is not explicit, no numeric price is stored."
             }
           ],
-          "pricingNotes": "Official Worldpay UK eCommerce page rechecked 2026-12-23. Pay-as-you-go with no monthly commitment or setup fee. Essential: Visa/Mastercard consumer cards 1.5% + £0.20; commercial cards/Amex 2.9% + £0.20. Full: consumer cards 1.3% + £0.20; commercial cards/Amex 2.9% + £0.20. High-volume businesses may receive custom pricing; other charges may apply and all quotes are subject to contract."
+          "pricingNotes": "Official UK page rechecked 2026-12-30. Pay-as-you-go/no monthly commitment/no setup fees confirmed. Captured page content conflicts: one rendering lists Essential at 1.5% + £0.20 and Full at 1.3% + £0.20 for Visa/Mastercard consumer cards, while another current rendering summarizes 1.3% + £0.20 without tier distinction. Commercial cards/Amex shown at 2.9% + £0.20. Retain requires_confirmation until Worldpay clarifies the current package/rate presentation; do not promote a single consumer rate."
         },
         "evidence": [
           {
@@ -1069,14 +1130,29 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Worldpay UK eCommerce pricing page rechecked 2026-12-23; Essential/Full rates and pay-as-you-go terms reconfirmed."
+          },
+          {
+            "id": "pricing-refresh-815-2026-12-30",
+            "url": "https://www.worldpay.com/en-GB/products/worldpay-ecommerce",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Official UK eCommerce page shows pay-as-you-go pricing with no monthly commitment or setup fees.",
+              "One official page extraction shows Essential at 1.5% + £0.20 for Visa/Mastercard consumer cards and 2.9% + £0.20 for commercial cards/Amex; Full at 1.3% + £0.20 and 2.9% + £0.20 respectively.",
+              "A separate current extraction of the same official page summarizes 1.3% + £0.20 for consumer cards and 2.9% + £0.20 for commercial cards/Amex without distinguishing Essential and Full.",
+              "High-volume merchants may receive custom pricing; other charges may apply and quotes are subject to contract."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current official page extractions conflict on the Essential consumer-card rate and whether Essential remains a separate tier. Preserve both captures and set requires_confirmation; do not normalize a single rate."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-23",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official Worldpay UK eCommerce pricing page rechecked 2026-12-23. Essential/Full transaction rates, no-monthly/no-setup terms and high-volume custom pricing reconfirmed. Profile remains in_progress."
+          "notes": "Official vendor source rechecked 2026-12-30; Current official page extractions conflict on the Essential consumer-card rate and whether Essential remains a separate tier. Preserve both captures and set requires_confirmation; do not normalize a single rate. Profile remains in_progress pending independent field-level QA and schema validation."
         }
       }
     }
