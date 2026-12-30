@@ -46,39 +46,41 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "custom_quote",
-          "freePlan": "unknown",
+          "pricingModel": "subscription",
+          "freePlan": "no",
           "freePlanEvidenceRefs": [
-            "vendor-pricing-806-2026-12-17"
+            "vendor-pricing-806-2026-12-17",
+            "order-co-pricing-current-2026-12-30"
           ],
-          "freeTrial": "unknown",
+          "freeTrial": "no",
           "freeTrialEvidenceRefs": [
-            "vendor-pricing-806-2026-12-17"
+            "vendor-pricing-806-2026-12-17",
+            "order-co-pricing-current-2026-12-30"
           ],
-          "currency": null,
+          "currency": "USD",
           "region": "Global or vendor-defined region; public page reviewed",
-          "startingPrice": null,
-          "billingInterval": "custom",
+          "startingPrice": 1000,
+          "billingInterval": "monthly",
           "billingUnit": "Official Order.co information page states subscription pricing is typically $1,000–$5,000/month on an annual contract plus a one-time $2,000 implementation fee; currency code is not explicit, so no numeric price is stored.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.order.co/ai-info",
-          "checkedAt": "2026-12-23",
-          "status": "custom_quote",
+          "checkedAt": "2026-12-30",
+          "status": "current",
           "plans": [
             {
               "name": "Business subscription",
-              "status": "custom_quote",
-              "price": null,
-              "currency": null,
-              "billingInterval": "custom",
+              "price": 1000,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "status": "available",
+              "billingUnit": "USD $1,000–$5,000 flat monthly fee on an annual contract; based on business scale, not users/locations/orders. One-time USD $2,000 implementation.",
               "evidenceRefs": [
-                "vendor-pricing-806-2026-12-17"
+                "order-co-pricing-current-2026-12-30"
               ],
-              "billingUnit": "Official Order.co information page states subscription pricing is typically $1,000–$5,000/month on an annual contract plus a one-time $2,000 implementation fee; currency code is not explicit, so no numeric price is stored.",
-              "priceNotes": "Where currency code is not explicit, no numeric price is stored."
+              "priceNotes": "Starting price at lower end of official USD range."
             }
           ],
-          "pricingNotes": "Official information page describes flat subscription pricing based on business scale rather than users, locations or orders; annual contract and $2,000 implementation fee are described. Currency code is not explicit in retrieved text."
+          "pricingNotes": "Current official Order.co information page explicitly states USD $1,000–$5,000/month on an annual contract, flat fee based on business scale rather than users, locations or order volume. One-time implementation fee is USD $2,000. Unlimited users and locations, onboarding, ERP/accounting integrations and support are included; higher tiers may include cashback thresholds. No free plan or standard free trial; free demo/self-guided tour only."
         },
         "evidence": [
           {
@@ -96,6 +98,23 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Order.co information/pricing page rechecked 2026-12-23; public indicative range and implementation fee retained as text because currency is not explicit."
+          },
+          {
+            "id": "order-co-pricing-current-2026-12-30",
+            "url": "https://www.order.co/ai-info",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Official Order.co information page states USD $1,000–$5,000 per month on an annual contract.",
+              "Flat fee is based on business scale and does not increase based on users, locations or order volume.",
+              "One-time implementation fee is USD $2,000.",
+              "Unlimited users and locations, onboarding, ERP/accounting integrations and customer support are included.",
+              "Higher subscription tiers may include guaranteed cashback thresholds.",
+              "No free plan or standard free trial; free demo and self-guided product tour are available."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
@@ -157,8 +176,8 @@
           "billingInterval": "custom",
           "billingUnit": "Official Zip pages route prospects to request a demo; no public numeric price or plan table was located in the official pages reviewed.",
           "minimumSeats": null,
-          "pricingPageUrl": null,
-          "checkedAt": "2026-12-23",
+          "pricingPageUrl": "https://zip.com/request-demo",
+          "checkedAt": "2026-12-30",
           "status": "custom_quote",
           "plans": [
             {
@@ -191,6 +210,19 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Zip product/demo page rechecked 2026-12-23; no public numeric rate or trial terms."
+          },
+          {
+            "id": "zip-pricing-current-2026-12-30",
+            "url": "https://zip.com/request-demo",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Official Zip site directs prospects to Request a Demo for procurement orchestration.",
+              "Public pages reviewed do not publish numeric subscription pricing, named pricing tiers or free-trial terms."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
@@ -254,8 +286,8 @@
           "billingInterval": "custom",
           "billingUnit": "Airbase is now presented as Paylocity for Finance / Airbase by Paylocity. Official pages route prospects to Request a Demo; no Airbase-specific public numeric pricing was found.",
           "minimumSeats": null,
-          "pricingPageUrl": null,
-          "checkedAt": "2026-12-23",
+          "pricingPageUrl": "https://www.paylocity.com/products/finance/",
+          "checkedAt": "2026-12-30",
           "status": "custom_quote",
           "plans": [
             {
@@ -271,7 +303,7 @@
               "priceNotes": "Where currency code is not explicit, no numeric price is stored."
             }
           ],
-          "pricingNotes": "Paylocity product and pricing pages require demo/sales consultation; do not treat third-party pricing estimates as official."
+          "pricingNotes": "Current official Paylocity page presents Airbase capabilities under Paylocity for Finance, including Expense Management, Corporate Cards, AP Automation, Guided Procurement and Headcount Planning. The page routes prospects to Request a Demo and does not publish Airbase-specific numeric pricing. Modules can be implemented in whole or in part and added over time; onboarding is custom."
         },
         "evidence": [
           {
@@ -287,6 +319,22 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Paylocity pricing/product page rechecked 2026-12-23; Airbase-specific rates remain unpublished."
+          },
+          {
+            "id": "airbase-paylocity-pricing-current-2026-12-30",
+            "url": "https://www.paylocity.com/products/finance/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Current official site presents Airbase capabilities as Paylocity for Finance.",
+              "Modules include Expense Management, Corporate Cards, AP Automation, Guided Procurement and Headcount Planning.",
+              "Official page routes prospects to Request a Demo; no public Airbase-specific numeric price is displayed.",
+              "Paylocity for Finance can be implemented in whole or in part, and modules can be added over time.",
+              "Onboarding timelines use custom implementation plans."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
@@ -349,7 +397,7 @@
           "billingUnit": "US card processing starts at 2.89% + USD $0.29; PayPal/Venmo 3.49% + $0.49; Pay Later 4.99% + $0.49; Tap to Pay/POS 2.29% + $0.09; virtual terminal 3.39% + $0.29. International commercial transactions add 1.50%.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.paypal.com/us/business/fees",
-          "checkedAt": "2026-12-23",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -365,7 +413,7 @@
               "priceNotes": "Where currency code is not explicit, no numeric price is stored."
             }
           ],
-          "pricingNotes": "Official PayPal US fees page rechecked 2026-12-23. Card processing starts at 2.89% + USD $0.29; PayPal/Venmo 3.49% + $0.49; Pay Later 4.99% + $0.49; Tap to Pay/POS 2.29% + $0.09; Virtual Terminal 3.39% + $0.29. Invoicing cards/Apple Pay are 2.99% + $0.49; PayPal/Venmo invoices 3.49% + $0.49. International commercial transactions add 1.50%. High-volume merchants may qualify for custom rates. Fees vary by channel and payment method; no flat subscription price."
+          "pricingNotes": "Current US fees: Expanded Checkout card processing 2.89% + USD $0.29/transaction; standard credit/debit via PayPal Checkout 2.99% + USD $0.49; PayPal/Venmo 3.49% + $0.49; Pay Later 4.99% + $0.49. Card-present/QR 2.29% + $0.09; manual entry 3.49% + $0.09. International commercial transaction surcharge 1.50%; high-volume merchants may qualify for custom rates. No subscription fee is stated on the fee page; rates vary by method and US market."
         },
         "evidence": [
           {
@@ -384,6 +432,22 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official PayPal US pricing page rechecked 2026-12-23; channel-specific fees and USD fixed charges reconciled."
+          },
+          {
+            "id": "paypal-business-fees-current-2026-12-30",
+            "url": "https://www.paypal.com/us/business/fees",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Official PayPal US fees page states rates apply to US-resident PayPal accounts and fixed fees in USD.",
+              "Expanded Checkout card processing starts at 2.89% + USD $0.29 per transaction.",
+              "Standard credit/debit via PayPal Checkout is 2.99% + USD $0.49; PayPal/Venmo 3.49% + USD $0.49; Pay Later 4.99% + USD $0.49.",
+              "Card-present/QR rates include 2.29% + USD $0.09; manual entry 3.49% + USD $0.09.",
+              "International commercial transactions add 1.50%; high-volume merchants may qualify for custom rates."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
@@ -445,8 +509,8 @@
           "billingInterval": "usage_based",
           "billingUnit": "Official US page lists standard card/third-party wallet rate 2.89% + USD $0.29; foreign-issued cards and non-USD presentment each add 1%; Venmo 3.49% + $0.49; ACH 0.75% capped at $5; chargeback $15. Page last updated 2025-01-13, so current rate needs confirmation.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://www.braintreepayments.com/pricing",
-          "checkedAt": "2026-12-23",
+          "pricingPageUrl": "https://www.paypal.com/us/enterprise/paypal-braintree-fees",
+          "checkedAt": "2026-12-30",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -462,7 +526,7 @@
               "priceNotes": "Usage-based processing fee, not a flat subscription."
             }
           ],
-          "pricingNotes": "Official PayPal Braintree US pricing page checked 2026-12-23 but states last updated 2025-01-13. It lists standard card and third-party wallet transactions at 2.89% + USD $0.29, Venmo 3.49% + $0.49, ACH 0.75% capped at $5, foreign-issued cards +1%, non-USD presentment +1%, and $15 chargebacks. Verified 501(c)(3) charity rate is 2.19% + $0.29. Established merchants may qualify for custom flat or interchange-plus pricing. Because the official rate page is dated 2025, profile remains requires_confirmation until a newer rate card is confirmed."
+          "pricingNotes": "Current official US Braintree fee page still shows the published rate card last updated Jan 13, 2025: standard cards/third-party wallets 2.89% + USD $0.29; foreign-issued cards and non-USD presentment each add 1%; Venmo 3.49% + $0.49; ACH 0.75% capped at $5; chargeback $15. Rates are subject to eligibility, approval and account-specific pricing. Since the public US card is dated 2025-01-13, treat as requires_confirmation rather than a freshly changed 2026 rate."
         },
         "evidence": [
           {
@@ -497,6 +561,22 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Braintree US pricing page rechecked 2026-12-23; page itself states rate card last updated 2025-01-13, so freshness remains a limitation."
+          },
+          {
+            "id": "braintree-us-pricing-recheck-2026-12-30",
+            "url": "https://www.paypal.com/us/enterprise/paypal-braintree-fees",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Official US Braintree rate page still displays a last-updated date of January 13, 2025.",
+              "Standard card and third-party wallet rate remains 2.89% + USD $0.29 per transaction on the published page.",
+              "Foreign-issued cards and non-USD presentment each add 1%; Venmo 3.49% + USD $0.49.",
+              "ACH direct debit is 0.75%, capped at USD $5; chargeback fee USD $15.",
+              "Fees are subject to eligibility, application and PayPal approval; custom pricing may be available."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Rechecked on 2026-12-30 but published US rate card itself is dated 2025-01-13."
           }
         ],
         "review": {
