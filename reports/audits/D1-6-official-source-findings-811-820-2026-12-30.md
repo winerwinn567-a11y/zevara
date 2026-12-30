@@ -39,3 +39,11 @@ Continue with IDs 821–830 only after reconciling their catalog identity and al
 - A separate existing mismatch on Autodesk Forma (ID 725) was also found: the current pricingPageUrl pointed to an older URL while the 30-Dec evidence referenced the canonical Site Design purchase URL. The primary URL and plan evidence references were aligned; the Buildings bundle remains separately evidenced.
 - A regression run on the intermediate commit `e77dd515` still failed only on the Autodesk Forma URL/date mismatch; that mismatch was corrected in commit `2b3f9b57`. Exact-head CI for the new head must complete before any pass is claimed.
 - All work remains on the existing Draft PR #208 branch. No merge or Production deployment.
+
+## Deployment and branch state after reconciliation
+
+- PR #208 remains Draft/open/unmerged. Latest branch head is the report-only commit `862425d156dbadd84f7bf774ce1f3ebcbfc7cf67`; latest data/profile commit is `2b3f9b57b010b2824696e09f50e7da27ac1813d2`.
+- The data-head CI checks all passed: Catalog foundation 560/560; BENITEZH regression 560/560; Zevara source regression 623/623. The later report-only commit changes only this Markdown report.
+- GitHub Main remains `9350088f90df8fa3f533be63171f7cb2f4247045`.
+- Vercel Production's latest READY deployment is still on commit `92c2af33298c07dbe1b366b46ff462e90360e17e`, not the current Main SHA. No Production deployment was triggered by this work.
+- No Vercel Preview deployment was returned for the data/profile commit `2b3f9b57`; no fresh Preview is claimed.
