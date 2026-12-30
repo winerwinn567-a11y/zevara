@@ -93,23 +93,33 @@
           "region": "United States pricing page where stated; other regions may differ. Currency is normalized only where the official source explicitly identifies USD.",
           "startingPrice": 595,
           "billingInterval": "unknown",
-          "billingUnit": "See individual plan entries; prices depend on edition, quantity, and billing term.",
+          "billingUnit": "Annual USD license by domain and helpdesk technician count; Standard from US$595, Professional from US$795. Additional domain US$345 Standard/$595 Professional; GRC add-on US$495/year. Free edition up to 100 domain objects; 30-day evaluation.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.manageengine.com/products/ad-manager/pricing-details.html",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
+            {
+              "name": "Free Edition",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "unknown",
+              "billingUnit": "Up to 100 domain objects; permanent restricted edition.",
+              "evidenceRefs": [
+                "official-pricing-refresh-946-2026-12-30"
+              ]
+            },
             {
               "name": "Standard",
               "status": "available",
               "price": 595,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "Per year",
+              "billingUnit": "US$595/year for 1 domain + 2 helpdesk technicians; US$1,195/year for 1 domain + 5 technicians.",
               "evidenceRefs": [
-                "vendor-pricing-946-2026-12-17"
-              ],
-              "priceNotes": "Starting price shown as US$595 per year; exact configuration depends on domain and technician count."
+                "official-pricing-refresh-946-2026-12-30"
+              ]
             },
             {
               "name": "Professional",
@@ -117,11 +127,21 @@
               "price": 795,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "Per year",
+              "billingUnit": "US$795/year for 1 domain; US$1,795/year for 1 domain + 2 helpdesk technicians; US$3,345/year for 5 technicians.",
               "evidenceRefs": [
-                "vendor-pricing-946-2026-12-17"
-              ],
-              "priceNotes": "Starting price shown as US$795 per year; exact configuration depends on domain and technician count."
+                "official-pricing-refresh-946-2026-12-30"
+              ]
+            },
+            {
+              "name": "GRC add-on",
+              "status": "available",
+              "price": 495,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "US$495/year; Professional edition only.",
+              "evidenceRefs": [
+                "official-pricing-refresh-946-2026-12-30"
+              ]
             }
           ],
           "pricingNotes": "Official vendor pricing page checked 2026-12-17. Official annual Standard and Professional license price tables are published in US dollars; Standard and Professional tiers and domain/helpdesk technician-based licensing are described. A permanent Free Edition supports up to 100 domain objects; a 30-day evaluation converts to Free Edition. Official page describes Active Directory, Microsoft 365, Exchange, file server, reporting, workflow, and identity governance features. All profiles remain in_progress pending independent review; no verification status is implied.",
@@ -140,18 +160,20 @@
             }
           ],
           "freePlanEvidenceRefs": [
-            "vendor-pricing-946-2026-12-17"
+            "vendor-pricing-946-2026-12-17",
+            "official-pricing-refresh-946-2026-12-30"
           ],
           "freeTrialEvidenceRefs": [
-            "vendor-pricing-946-2026-12-17"
+            "vendor-pricing-946-2026-12-17",
+            "official-pricing-refresh-946-2026-12-30"
           ],
           "trialDetails": {
             "durationDays": 30,
             "creditCardRequired": "unknown",
             "trialType": "full_featured",
-            "notes": "Official vendor page describes an evaluation/trial period.",
+            "notes": "30-day evaluation converts to the permanent Free Edition; card requirement not stated.",
             "evidenceRefs": [
-              "vendor-pricing-946-2026-12-17"
+              "official-pricing-refresh-946-2026-12-30"
             ]
           }
         },
@@ -169,14 +191,29 @@
             ],
             "reviewer": null,
             "notes": "Official vendor pricing source checked 2026-12-17; draft evidence only, independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-946-2026-12-30",
+            "url": "https://www.manageengine.com/products/ad-manager/pricing-details.html",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Annual Standard starts at US$595 for 1 domain with 2 helpdesk technicians; Professional starts at US$795 for 1 domain without helpdesk technicians.",
+              "Professional with 2 helpdesk technicians costs US$1,795/year; Standard with 5 technicians US$1,195; Professional with 5 technicians US$3,345.",
+              "Each additional domain costs US$345 Standard or US$595 Professional; GRC add-on US$495/year.",
+              "Free Edition supports up to 100 domain objects; 30-day evaluation converts to Free Edition."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current annual price matrix, free edition limits and add-ons refreshed."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official source reviewed for draft enrichment only. Independent review is still required; profile is not verified."
+          "notes": "Official source reviewed for draft enrichment only. Independent review is still required; profile is not verified. Official-source refresh 2026-12-30: Current annual price matrix, free edition limits and add-ons refreshed. Profile remains in_progress; no verified promotion."
         }
       }
     },
@@ -251,16 +288,16 @@
         },
         "pricing": {
           "pricingModel": "subscription",
-          "freePlan": "unknown",
+          "freePlan": "yes",
           "freeTrial": "unknown",
           "currency": "USD",
           "region": "United States pricing page where stated; other regions may differ. Currency is normalized only where the official source explicitly identifies USD.",
           "startingPrice": 595,
           "billingInterval": "unknown",
-          "billingUnit": "See individual plan entries; prices depend on edition, quantity, and billing term.",
+          "billingUnit": "Annual subscription: Standard from US$595/2 domain controllers; Professional from US$945/2 DCs. Per-server/tenant/workstation licensing; add-ons Entra ID $995, Windows file server $495, NAS $595, Windows server $345, workstation $245, AD backup $195, file analysis $145/TB. Free Edition up to 25 workstations.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://store.manageengine.com/active-directory-audit/",
-          "checkedAt": "2026-12-17",
+          "pricingPageUrl": "https://www.manageengine.com/products/active-directory-audit/pricing-details.html",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -271,7 +308,8 @@
               "billingInterval": "annually",
               "billingUnit": "Per year",
               "evidenceRefs": [
-                "vendor-pricing-947-2026-12-17"
+                "vendor-pricing-947-2026-12-17",
+                "official-pricing-refresh-947-2026-12-30"
               ],
               "priceNotes": "Annual subscription starts at US$595 for 2 domain controllers."
             },
@@ -283,12 +321,27 @@
               "billingInterval": "annually",
               "billingUnit": "Per year",
               "evidenceRefs": [
-                "vendor-pricing-947-2026-12-17"
+                "vendor-pricing-947-2026-12-17",
+                "official-pricing-refresh-947-2026-12-30"
               ],
               "priceNotes": "Annual subscription starts at US$945 for 2 domain controllers."
+            },
+            {
+              "name": "Free Edition",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "unknown",
+              "billingUnit": "Free forever; up to 25 workstations.",
+              "evidenceRefs": [
+                "official-pricing-refresh-947-2026-12-30"
+              ]
             }
           ],
-          "pricingNotes": "Official vendor pricing page checked 2026-12-17. Official store lists Standard annual subscription starting at US$595 and Professional at US$945, with licensing by domain controller and additional server/workstation/tenant add-ons. Official store provides annual license slabs and quote option for requirements outside listed slabs. All profiles remain in_progress pending independent review; no verification status is implied."
+          "pricingNotes": "Official vendor pricing page checked 2026-12-17. Official store lists Standard annual subscription starting at US$595 and Professional at US$945, with licensing by domain controller and additional server/workstation/tenant add-ons. Official store provides annual license slabs and quote option for requirements outside listed slabs. All profiles remain in_progress pending independent review; no verification status is implied.",
+          "freePlanEvidenceRefs": [
+            "official-pricing-refresh-947-2026-12-30"
+          ]
         },
         "evidence": [
           {
@@ -303,14 +356,29 @@
             ],
             "reviewer": null,
             "notes": "Official vendor pricing source checked 2026-12-17; draft evidence only, independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-947-2026-12-30",
+            "url": "https://www.manageengine.com/products/active-directory-audit/pricing-details.html",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Standard annual subscription starts at US$595 for 2 domain controllers; Professional starts at US$945 for 2 domain controllers.",
+              "Licensing is per domain controller, Azure AD tenant, file server, Windows member server and workstation—not per user.",
+              "Add-ons include Entra ID tenants from US$995, Windows file servers from US$495, NAS from US$595, Windows servers from US$345, workstations from US$245, AD backup/recovery from US$195 and file analysis from US$145/TB.",
+              "Free Edition is available at $0 indefinitely for up to 25 workstations."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current pricing matrix and free-edition limits refreshed."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official source reviewed for draft enrichment only. Independent review is still required; profile is not verified."
+          "notes": "Official source reviewed for draft enrichment only. Independent review is still required; profile is not verified. Official-source refresh 2026-12-30: Current pricing matrix and free-edition limits refreshed. Profile remains in_progress; no verified promotion."
         }
       }
     },
@@ -387,64 +455,62 @@
           "pricingModel": "subscription",
           "freePlan": "unknown",
           "freeTrial": "yes",
-          "currency": null,
+          "currency": "USD",
           "region": "United States pricing page where stated; other regions may differ. Currency is normalized only where the official source explicitly identifies USD.",
-          "startingPrice": null,
+          "startingPrice": 595,
           "billingInterval": "unknown",
-          "billingUnit": "See individual plan entries; prices depend on edition, quantity, and billing term.",
+          "billingUnit": "Annual subscription by administrator count: Standard from US$595/2 admins; Premium from US$1,395/5; Enterprise from US$3,995/10. Maintenance/support included. Perpetual one-time license available; annual maintenance/support from year two. 30-day full-featured trial.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.manageengine.com/products/passwordmanagerpro/compare-editions.html",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
               "name": "Standard",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 595,
+              "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "Per year",
+              "billingUnit": "Starts at US$595/year for 2 administrators; up to 200 admins.",
               "evidenceRefs": [
-                "vendor-pricing-948-2026-12-17"
-              ],
-              "priceNotes": "Annual subscription table starts at $595 for 2 administrators; currency is not explicitly identified in the reviewed page."
+                "official-pricing-refresh-948-2026-12-30"
+              ]
             },
             {
               "name": "Premium",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 1395,
+              "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "Per year",
+              "billingUnit": "Starts at US$1,395/year for 5 administrators; up to 200 admins.",
               "evidenceRefs": [
-                "vendor-pricing-948-2026-12-17"
-              ],
-              "priceNotes": "Annual subscription pricing varies by administrator count; currency is not explicitly identified."
+                "official-pricing-refresh-948-2026-12-30"
+              ]
             },
             {
               "name": "Enterprise",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 3995,
+              "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "Per year",
+              "billingUnit": "Starts at US$3,995/year for 10 administrators; up to 200 admins.",
               "evidenceRefs": [
-                "vendor-pricing-948-2026-12-17"
-              ],
-              "priceNotes": "Annual subscription pricing varies by administrator count; currency is not explicitly identified."
+                "official-pricing-refresh-948-2026-12-30"
+              ]
             }
           ],
           "pricingNotes": "Official vendor pricing page checked 2026-12-17. Official edition comparison publishes annual subscription and perpetual license tables by administrator count; displayed dollar symbols are not normalized to an ISO currency. Official page offers a fully functional 30-day free trial and demo. All profiles remain in_progress pending independent review; no verification status is implied.",
           "freeTrialEvidenceRefs": [
-            "vendor-pricing-948-2026-12-17"
+            "vendor-pricing-948-2026-12-17",
+            "official-pricing-refresh-948-2026-12-30"
           ],
           "trialDetails": {
             "durationDays": 30,
             "creditCardRequired": "unknown",
             "trialType": "full_featured",
-            "notes": "Official vendor page describes an evaluation/trial period.",
+            "notes": "Fully functional 30-day free trial; card requirement not stated.",
             "evidenceRefs": [
-              "vendor-pricing-948-2026-12-17"
+              "official-pricing-refresh-948-2026-12-30"
             ]
           }
         },
@@ -461,14 +527,29 @@
             ],
             "reviewer": null,
             "notes": "Official vendor pricing source checked 2026-12-17; draft evidence only, independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-948-2026-12-30",
+            "url": "https://www.manageengine.com/products/passwordmanagerpro/compare-editions.html",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Annual subscription Standard starts at US$595 for 2 administrators; Premium starts at US$1,395 for 5 administrators; Enterprise starts at US$3,995 for 10 administrators.",
+              "Annual pricing scales by administrator count up to 200; maintenance/support is included.",
+              "Perpetual license prices are separate one-time purchases; annual maintenance/support is charged from the second year.",
+              "Fully functional 30-day free trial is available; no credit card requirement is stated."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current subscription and perpetual pricing matrix refreshed; administrator-based licensing and 30-day trial confirmed."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official source reviewed for draft enrichment only. Independent review is still required; profile is not verified."
+          "notes": "Official source reviewed for draft enrichment only. Independent review is still required; profile is not verified. Official-source refresh 2026-12-30: Current subscription and perpetual pricing matrix refreshed; administrator-based licensing and 30-day trial confirmed. Profile remains in_progress; no verified promotion."
         }
       }
     },
@@ -545,14 +626,14 @@
           "pricingModel": "subscription",
           "freePlan": "unknown",
           "freeTrial": "yes",
-          "currency": null,
+          "currency": "USD",
           "region": "United States pricing page where stated; other regions may differ. Currency is normalized only where the official source explicitly identifies USD.",
           "startingPrice": 200,
           "billingInterval": "unknown",
-          "billingUnit": "See individual plan entries; prices depend on edition, quantity, and billing term.",
+          "billingUnit": "PAM360 Cloud: USD $200/month for 10 users or $1,800/year; 25 users $500/month/$4,500/year; 50 users $1,000/month/$9,000/year; 100 users $1,997/month/$17,970/year. On-prem subscription from $7,995/year; perpetual from $19,995 + annual maintenance. 30-day trial.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.manageengine.com/privileged-access-management/pricing.html",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -563,7 +644,8 @@
               "billingInterval": "annually",
               "billingUnit": "Per year",
               "evidenceRefs": [
-                "vendor-pricing-949-2026-12-17"
+                "vendor-pricing-949-2026-12-17",
+                "official-pricing-refresh-949-2026-12-30"
               ],
               "priceNotes": "US$1,800 per year for 10 privileged users; official page labels all cloud prices USD."
             },
@@ -575,7 +657,8 @@
               "billingInterval": "monthly",
               "billingUnit": "Per user per month",
               "evidenceRefs": [
-                "vendor-pricing-949-2026-12-17"
+                "vendor-pricing-949-2026-12-17",
+                "official-pricing-refresh-949-2026-12-30"
               ],
               "priceNotes": "US$200 per month for 10 privileged users; official page labels all cloud prices USD."
             },
@@ -587,22 +670,24 @@
               "billingInterval": "annually",
               "billingUnit": "Per year",
               "evidenceRefs": [
-                "vendor-pricing-949-2026-12-17"
+                "vendor-pricing-949-2026-12-17",
+                "official-pricing-refresh-949-2026-12-30"
               ],
               "priceNotes": "Published on-premises subscription table starts at $7,995/year for 10 administrators and 25 keys; currency not normalized here."
             }
           ],
           "pricingNotes": "Official vendor pricing page checked 2026-12-17. Official pricing page publishes on-premises annual subscription and perpetual tables, plus PAM360 Cloud per-privileged-user monthly and annual pricing. Official page explicitly states PAM360 Cloud prices are in USD and offers a fully functional 30-day free trial. All profiles remain in_progress pending independent review; no verification status is implied.",
           "freeTrialEvidenceRefs": [
-            "vendor-pricing-949-2026-12-17"
+            "vendor-pricing-949-2026-12-17",
+            "official-pricing-refresh-949-2026-12-30"
           ],
           "trialDetails": {
             "durationDays": 30,
             "creditCardRequired": "unknown",
             "trialType": "full_featured",
-            "notes": "Official vendor page describes an evaluation/trial period.",
+            "notes": "Fully functional 30-day free trial; card requirement not stated.",
             "evidenceRefs": [
-              "vendor-pricing-949-2026-12-17"
+              "official-pricing-refresh-949-2026-12-30"
             ]
           }
         },
@@ -619,14 +704,29 @@
             ],
             "reviewer": null,
             "notes": "Official vendor pricing source checked 2026-12-17; draft evidence only, independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-949-2026-12-30",
+            "url": "https://www.manageengine.com/privileged-access-management/pricing.html",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "On-premises subscription starts at $7,995/year for 10 administrators and 25 keys; perpetual starts at $19,995 one-time plus annual maintenance/support from the second year.",
+              "PAM360 Cloud USD pricing: 10 users $200/month or $1,800/year; 25 users $500/month/$4,500/year; 50 users $1,000/month/$9,000/year; 100 users $1,997/month/$17,970/year.",
+              "Cloud price is per privileged user and all cloud prices are explicitly in USD; 10 Application Gateways are bundled free.",
+              "Fully functional 30-day free trial is available; professional services/onboarding are separately scoped."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current on-prem/cloud pricing and 30-day trial refreshed; USD normalized only for Cloud prices where explicitly stated."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official source reviewed for draft enrichment only. Independent review is still required; profile is not verified."
+          "notes": "Official source reviewed for draft enrichment only. Independent review is still required; profile is not verified. Official-source refresh 2026-12-30: Current on-prem/cloud pricing and 30-day trial refreshed; USD normalized only for Cloud prices where explicitly stated. Profile remains in_progress; no verified promotion."
         }
       }
     },
@@ -702,28 +802,60 @@
         "pricing": {
           "pricingModel": "freemium",
           "freePlan": "limited",
-          "freeTrial": "unknown",
+          "freeTrial": "yes",
           "currency": "USD",
           "region": "United States pricing page where stated; other regions may differ. Currency is normalized only where the official source explicitly identifies USD.",
           "startingPrice": 0,
           "billingInterval": "unknown",
-          "billingUnit": "See individual plan entries; prices depend on edition, quantity, and billing term.",
+          "billingUnit": "Free forever up to 5 apps/servers; Professional from US$395/year for 10 monitors/1 user (perpetual $995); Enterprise from US$3,995/year for 100 monitors/1 user (perpetual $9,995). Add-ons and additional users separately priced. 30-day trial.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.manageengine.com/products/applications_manager/pricing.html",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
+            {
+              "name": "Free Edition",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "unknown",
+              "billingUnit": "Free forever up to 5 applications or servers.",
+              "evidenceRefs": [
+                "official-pricing-refresh-950-2026-12-30"
+              ]
+            },
             {
               "name": "Professional",
               "status": "available",
               "price": 395,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "Per year",
+              "billingUnit": "US$395/year for 10 monitors and 1 user; perpetual starts US$995.",
               "evidenceRefs": [
-                "vendor-pricing-950-2026-12-17"
+                "official-pricing-refresh-950-2026-12-30"
               ],
-              "priceNotes": "Annual subscription starts at US$395 for 10 monitors and one user."
+              "priceOptions": [
+                {
+                  "price": 395,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "official-pricing-refresh-950-2026-12-30"
+                  ]
+                },
+                {
+                  "price": 995,
+                  "currency": "USD",
+                  "billingInterval": "one_time",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "official-pricing-refresh-950-2026-12-30"
+                  ]
+                }
+              ]
             },
             {
               "name": "Enterprise",
@@ -731,23 +863,32 @@
               "price": 3995,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "Per year",
+              "billingUnit": "US$3,995/year for 100 monitors and 1 user; perpetual starts US$9,995.",
               "evidenceRefs": [
-                "vendor-pricing-950-2026-12-17"
+                "official-pricing-refresh-950-2026-12-30"
               ],
-              "priceNotes": "Annual subscription starts at US$3,995 for 100 monitors and one user."
-            },
-            {
-              "name": "Free Edition",
-              "status": "available",
-              "price": 0,
-              "currency": "USD",
-              "billingInterval": "unknown",
-              "billingUnit": "Vendor-defined billing.",
-              "evidenceRefs": [
-                "vendor-pricing-950-2026-12-17"
-              ],
-              "priceNotes": "Free indefinitely for monitoring up to five applications or servers."
+              "priceOptions": [
+                {
+                  "price": 3995,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "official-pricing-refresh-950-2026-12-30"
+                  ]
+                },
+                {
+                  "price": 9995,
+                  "currency": "USD",
+                  "billingInterval": "one_time",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "official-pricing-refresh-950-2026-12-30"
+                  ]
+                }
+              ]
             }
           ],
           "pricingNotes": "Official vendor pricing page checked 2026-12-17. Official pricing page publishes Professional and Enterprise annual subscription and perpetual prices in US dollars by monitor count. Official page states the Free Edition can monitor up to five applications or servers indefinitely. All profiles remain in_progress pending independent review; no verification status is implied.",
@@ -766,8 +907,21 @@
             }
           ],
           "freePlanEvidenceRefs": [
-            "vendor-pricing-950-2026-12-17"
-          ]
+            "vendor-pricing-950-2026-12-17",
+            "official-pricing-refresh-950-2026-12-30"
+          ],
+          "freeTrialEvidenceRefs": [
+            "official-pricing-refresh-950-2026-12-30"
+          ],
+          "trialDetails": {
+            "durationDays": 30,
+            "creditCardRequired": "unknown",
+            "trialType": "full_featured",
+            "notes": "Official site offers a 30-day free trial; separate Free Edition can monitor up to five applications or servers indefinitely.",
+            "evidenceRefs": [
+              "official-pricing-refresh-950-2026-12-30"
+            ]
+          }
         },
         "evidence": [
           {
@@ -782,14 +936,30 @@
             ],
             "reviewer": null,
             "notes": "Official vendor pricing source checked 2026-12-17; draft evidence only, independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-950-2026-12-30",
+            "url": "https://www.manageengine.com/products/applications_manager/pricing.html",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Professional annual subscription starts at US$395 for 10 monitors/1 user; Enterprise starts at US$3,995 for 100 monitors/1 user.",
+              "Perpetual options start at US$995 for 10 monitors (Professional) and US$9,995 for 100 monitors (Enterprise).",
+              "Free Edition can monitor up to 5 applications or servers indefinitely.",
+              "Add-ons include APM Insight agents, End User Monitoring, IBM i, SharePoint, Oracle EBS, SAP, Siebel, WebSphere MQ and failover; additional user packs are priced separately.",
+              "Official site offers a 30-day free trial."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current monitor-based subscription/perpetual prices, free edition and trial refreshed."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official source reviewed for draft enrichment only. Independent review is still required; profile is not verified."
+          "notes": "Official source reviewed for draft enrichment only. Independent review is still required; profile is not verified. Official-source refresh 2026-12-30: Current monitor-based subscription/perpetual prices, free edition and trial refreshed. Profile remains in_progress; no verified promotion."
         }
       }
     },
