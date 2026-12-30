@@ -795,25 +795,35 @@
           "freeTrial": "yes",
           "currency": null,
           "region": "Global; public pricing and currency are only recorded where explicitly supported by official source.",
-          "startingPrice": null,
+          "startingPrice": 0,
           "billingInterval": "monthly",
-          "billingUnit": "14-day free trial. Entry $49/month (500 orders); Growth $199/month (1,500 orders); Plus $499/month (3,000 orders), with tier-specific overage charges. Currency code not explicit.",
+          "billingUnit": "Free up to 200 monthly orders; Entry $15/month/500 orders +$20 per 100; Growth $199/1,500 +$15 per 100; Plus $499/3,000 +$10 per 100; Unlimited $999/month with no overage. Currency ISO not explicit.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.growave.io/pricing",
-          "checkedAt": "2026-12-29",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": null,
+              "billingInterval": "monthly",
+              "evidenceRefs": [
+                "official-pricing-refresh-891-2026-12-30"
+              ],
+              "billingUnit": "Up to 200 monthly orders; limited feature set."
+            },
             {
               "name": "Entry",
               "status": "available",
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Displayed $49/month; 500 monthly orders; $20 per additional 100 orders; currency ISO not explicit.",
               "evidenceRefs": [
-                "vendor-pricing-891-2026-12-29"
+                "official-pricing-refresh-891-2026-12-30"
               ],
-              "priceNotes": "Descriptive amount only; currency not normalized."
+              "billingUnit": "$15/month; 500 orders; $20 per additional 100 orders; currency ISO not explicit."
             },
             {
               "name": "Growth",
@@ -821,11 +831,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Displayed $199/month; 1,500 monthly orders; $15 per additional 100 orders; currency ISO not explicit.",
               "evidenceRefs": [
-                "vendor-pricing-891-2026-12-29"
+                "official-pricing-refresh-891-2026-12-30"
               ],
-              "priceNotes": "Descriptive amount only; currency not normalized."
+              "billingUnit": "$199/month; 1,500 orders; $15 per additional 100 orders; currency ISO not explicit."
             },
             {
               "name": "Plus",
@@ -833,20 +842,41 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Displayed $499/month; 3,000 monthly orders; $10 per additional 100 orders; currency ISO not explicit.",
               "evidenceRefs": [
-                "vendor-pricing-891-2026-12-29"
+                "official-pricing-refresh-891-2026-12-30"
               ],
-              "priceNotes": "Descriptive amount only; currency not normalized."
+              "billingUnit": "$499/month; 3,000 orders; $10 per additional 100 orders; currency ISO not explicit."
+            },
+            {
+              "name": "Unlimited",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "evidenceRefs": [
+                "official-pricing-refresh-891-2026-12-30"
+              ],
+              "billingUnit": "$999/month; unlimited orders; no overage; currency ISO not explicit."
             }
           ],
-          "pricingNotes": "14-day free trial. Entry $49/month (500 orders); Growth $199/month (1,500 orders); Plus $499/month (3,000 orders), with tier-specific overage charges. Currency code not explicit.",
+          "pricingNotes": "Free plan up to 200 monthly orders. Entry $15/month (500 orders; $20 per extra 100), Growth $199/month (1,500; $15/100), Plus $499/month (3,000; $10/100), Unlimited $999/month (unlimited/no overage). 14-day trial for paid Entry/Growth/Plus; Unlimited trial by mutual agreement. Currency symbol not ISO-normalized.",
           "freePlanEvidenceRefs": [
-            "vendor-pricing-891-2026-12-17"
+            "vendor-pricing-891-2026-12-17",
+            "official-pricing-refresh-891-2026-12-30"
           ],
           "freeTrialEvidenceRefs": [
-            "vendor-pricing-891-2026-12-29"
-          ]
+            "vendor-pricing-891-2026-12-29",
+            "official-pricing-refresh-891-2026-12-30"
+          ],
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "14-day free trial for Entry, Growth and Plus; Unlimited trial requires mutual agreement.",
+            "evidenceRefs": [
+              "official-pricing-refresh-891-2026-12-30"
+            ]
+          }
         },
         "evidence": [
           {
@@ -898,14 +928,30 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Existing Firecrawl batch 005 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "official-pricing-refresh-891-2026-12-30",
+            "url": "https://www.growave.io/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Official Growave pricing page lists Entry $15/month with 500 monthly orders and $20 per additional 100 orders.",
+              "Growth is $199/month with 1,500 orders and $15 per additional 100; Plus is $499/month with 3,000 orders and $10 per additional 100.",
+              "Unlimited is $999/month with unlimited orders; no additional usage charges.",
+              "Official help center confirms Free plan with 200 monthly orders and a 14-day free trial for paid plans.",
+              "Currency code is not explicitly stated on the captured pricing page."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Corrected stale Entry amount from $49 to current $15; added Free and Unlimited plans and current order-volume/overage terms."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official source checked 2026-12-17. Draft only; independent review required. Official-source refresh 2026-12-30: Corrected stale Entry amount from $49 to current $15; added Free and Unlimited plans and current order-volume/overage terms. Profile remains in_progress; no verified promotion."
         }
       }
     },
@@ -958,7 +1004,7 @@
           "billingUnit": null,
           "minimumSeats": null,
           "pricingPageUrl": "https://athoscommerce.com/pricing/",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "custom_quote",
           "plans": [
             {
@@ -969,7 +1015,8 @@
               "billingInterval": "annually",
               "billingUnit": "Request pricing; standalone annual plan.",
               "evidenceRefs": [
-                "vendor-pricing-892-2026-12-17"
+                "vendor-pricing-892-2026-12-17",
+                "official-pricing-refresh-892-2026-12-30"
               ],
               "priceNotes": "Official source checked 2026-12-17; all records remain drafts pending independent review."
             },
@@ -981,7 +1028,8 @@
               "billingInterval": "annually",
               "billingUnit": "Request pricing; standalone annual plan.",
               "evidenceRefs": [
-                "vendor-pricing-892-2026-12-17"
+                "vendor-pricing-892-2026-12-17",
+                "official-pricing-refresh-892-2026-12-30"
               ],
               "priceNotes": "Official source checked 2026-12-17; all records remain drafts pending independent review."
             },
@@ -993,7 +1041,8 @@
               "billingInterval": "annually",
               "billingUnit": "Request pricing; combined discovery platform.",
               "evidenceRefs": [
-                "vendor-pricing-892-2026-12-17"
+                "vendor-pricing-892-2026-12-17",
+                "official-pricing-refresh-892-2026-12-30"
               ],
               "priceNotes": "Official source checked 2026-12-17; all records remain drafts pending independent review."
             }
@@ -1032,14 +1081,28 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Existing Firecrawl batch 005 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "official-pricing-refresh-892-2026-12-30",
+            "url": "https://athoscommerce.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Official Athos pricing page offers Onsite Discovery, Offsite Discovery and Complete Discovery as standalone annual plans.",
+              "Each product and combination is quoted to customer requirements; AI search, merchandising, recommendations, bundling and feed add-ons are separately scoped.",
+              "No public numeric price or standard self-serve plan amount is shown."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current quote-led product lineup and standalone annual term reconfirmed; no numeric amount inferred."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official source checked 2026-12-17. Draft only; independent review required. Official-source refresh 2026-12-30: Current quote-led product lineup and standalone annual term reconfirmed; no numeric amount inferred. Profile remains in_progress; no verified promotion."
         }
       }
     },
@@ -1084,15 +1147,15 @@
         "pricing": {
           "pricingModel": "unknown",
           "freePlan": "unknown",
-          "freeTrial": "unknown",
+          "freeTrial": "demo_only",
           "currency": null,
           "region": "Global; public pricing and currency are only recorded where explicitly supported by official source.",
           "startingPrice": null,
           "billingInterval": "unknown",
           "billingUnit": null,
           "minimumSeats": null,
-          "pricingPageUrl": null,
-          "checkedAt": "2026-12-17",
+          "pricingPageUrl": "https://www.ada.cx/demo/",
+          "checkedAt": "2026-12-30",
           "status": "unknown",
           "plans": [
             {
@@ -1122,14 +1185,28 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor source checked 2026-12-17. Draft only; independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-893-2026-12-30",
+            "url": "https://www.ada.cx/demo/",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Current official Ada page directs enterprise prospects to schedule an expert review and a custom demo built around their use cases.",
+              "The page offers a business case/ROI model but publishes no numeric price, billing unit or standard tier.",
+              "Pricing and contract terms are not disclosed on the official public page reviewed."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Updated current demo route; pricing remains unknown because a demo CTA alone does not establish a quote model."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official source checked 2026-12-17. Draft only; independent review required. Official-source refresh 2026-12-30: Updated current demo route; pricing remains unknown because a demo CTA alone does not establish a quote model. Profile remains in_progress; no verified promotion."
         }
       }
     },
@@ -1179,10 +1256,10 @@
           "region": "Global; public pricing and currency are only recorded where explicitly supported by official source.",
           "startingPrice": null,
           "billingInterval": "custom",
-          "billingUnit": null,
+          "billingUnit": "Platform access fee plus outcome-based usage; optional add-ons and overages may apply. Team, Professional and Enterprise require a quote. Proof of Value replaces a standard free trial.",
           "minimumSeats": null,
           "pricingPageUrl": "https://forethought.ai/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "custom_quote",
           "plans": [
             {
@@ -1193,7 +1270,8 @@
               "billingInterval": "custom",
               "billingUnit": "Get a Quote; outcome-based pricing model.",
               "evidenceRefs": [
-                "vendor-pricing-894-2026-12-17"
+                "vendor-pricing-894-2026-12-17",
+                "official-pricing-refresh-894-2026-12-30"
               ],
               "priceNotes": "Official source checked 2026-12-17; all records remain drafts pending independent review."
             },
@@ -1205,7 +1283,8 @@
               "billingInterval": "custom",
               "billingUnit": "Get a Quote; expanded channels and features.",
               "evidenceRefs": [
-                "vendor-pricing-894-2026-12-17"
+                "vendor-pricing-894-2026-12-17",
+                "official-pricing-refresh-894-2026-12-30"
               ],
               "priceNotes": "Official source checked 2026-12-17; all records remain drafts pending independent review."
             },
@@ -1217,12 +1296,22 @@
               "billingInterval": "custom",
               "billingUnit": "Get a Quote; enterprise features and controls.",
               "evidenceRefs": [
-                "vendor-pricing-894-2026-12-17"
+                "vendor-pricing-894-2026-12-17",
+                "official-pricing-refresh-894-2026-12-30"
               ],
               "priceNotes": "Official source checked 2026-12-17; all records remain drafts pending independent review."
             }
           ],
-          "pricingNotes": "Official pricing page lists Team, Professional, Enterprise and add-ons as Get a Quote. Pricing combines platform access fees with outcome-based usage; additional usage charges may apply. Forethought offers a Proof of Value instead of a traditional free trial."
+          "pricingNotes": "Official pricing page lists Team, Professional, Enterprise and add-ons as Get a Quote. Pricing combines platform access fees with outcome-based usage; additional usage charges may apply. Forethought offers a Proof of Value instead of a traditional free trial.",
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "proof_of_value",
+            "notes": "Proof of Value using customer data instead of a traditional self-serve trial.",
+            "evidenceRefs": [
+              "official-pricing-refresh-894-2026-12-30"
+            ]
+          }
         },
         "evidence": [
           {
@@ -1257,14 +1346,28 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Existing Firecrawl batch 005 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "official-pricing-refresh-894-2026-12-30",
+            "url": "https://forethought.ai/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Official pricing page lists Team, Professional and Enterprise plans, all Get a Quote; add-ons are also quote-based.",
+              "Pricing combines platform access fees and outcome-based usage charges; overages may apply based on purchased usage.",
+              "Forethought offers a Proof of Value (POV) using the customer's data instead of a traditional free trial."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current pricing tiers, blended platform/outcome meter and Proof of Value refreshed."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official source checked 2026-12-17. Draft only; independent review required. Official-source refresh 2026-12-30: Current pricing tiers, blended platform/outcome meter and Proof of Value refreshed. Profile remains in_progress; no verified promotion."
         }
       }
     },
@@ -1307,33 +1410,33 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "unknown",
+          "pricingModel": "custom_quote",
           "freePlan": "unknown",
           "freeTrial": "unknown",
           "currency": null,
           "region": "Global; public pricing and currency are only recorded where explicitly supported by official source.",
           "startingPrice": null,
-          "billingInterval": "unknown",
-          "billingUnit": null,
+          "billingInterval": "custom",
+          "billingUnit": "Enterprise Platform Access is a private offer on a 12-month contract; AWS Marketplace displays $1,000,000 but price is determined by private offer and not a public list rate. Additional AWS infrastructure may apply; currency ISO not explicit.",
           "minimumSeats": null,
-          "pricingPageUrl": null,
-          "checkedAt": "2026-12-17",
-          "status": "unknown",
+          "pricingPageUrl": "https://aws.amazon.com/marketplace/pp/prodview-pnbnafhjefhhy",
+          "checkedAt": "2026-12-30",
+          "status": "custom_quote",
           "plans": [
             {
-              "name": "Pricing not publicly confirmed",
-              "status": "unknown",
+              "name": "AWS Marketplace Platform Access (private offer)",
+              "status": "requires_confirmation",
               "price": null,
               "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "No official public price or plan details confirmed in this research pass.",
+              "billingInterval": "annually",
               "evidenceRefs": [
-                "vendor-pricing-895-2026-12-17"
+                "official-pricing-refresh-895-2026-12-30"
               ],
-              "priceNotes": "Official source checked 2026-12-17; all records remain drafts pending independent review."
+              "billingUnit": "12-month private offer; marketplace displays $1,000,000 but terms are negotiated and amount is not a universal list price.",
+              "priceNotes": "Currency ISO not explicit; additional AWS infrastructure may apply."
             }
           ],
-          "pricingNotes": "No public official pricing page or numeric plan prices confirmed in this research pass. Pricing, free plan, and trial remain unknown; do not infer custom quote without explicit official confirmation."
+          "pricingNotes": "No public rate card. AWS Marketplace offers a 12-month private-offer contract; displayed $1,000,000 amount is not a universal list price because terms are set through private offer. Additional AWS infrastructure may apply. Currency ISO not explicit."
         },
         "evidence": [
           {
@@ -1347,14 +1450,28 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor source checked 2026-12-17. Draft only; independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-895-2026-12-30",
+            "url": "https://aws.amazon.com/marketplace/pp/prodview-pnbnafhjefhhy",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Official AWS Marketplace listing for Decagon describes 12-month Platform Access sold under a private offer.",
+              "Pricing is determined by the private offer rather than a published rate; additional AWS infrastructure costs may apply.",
+              "The listing displays a $1,000,000 cost for a 12-month contract, but explicitly says price is set through a private offer; this is not a universal list price and currency ISO is not explicit."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Captured the AWS Marketplace private-offer structure only; no universal price inferred from the displayed private-offer amount."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official source checked 2026-12-17. Draft only; independent review required. Official-source refresh 2026-12-30: Captured the AWS Marketplace private-offer structure only; no universal price inferred from the displayed private-offer amount. Profile remains in_progress; no verified promotion."
         }
       }
     }
