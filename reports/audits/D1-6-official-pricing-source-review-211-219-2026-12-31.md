@@ -1,14 +1,14 @@
 # D1.6 official pricing source review — catalog IDs 211–219
 Date: 2026-12-31
 Branch: work/d1-6-missing-profiles-160-170-20261219
-Base context: PR #208 head 028b90de70f084568bdaf43381a586982a5ab116 (review artifact only).
+Base context: created on the existing PR #208 work branch as a supplementary source-review note. This file is not a profile batch and does not supersede the Notion execution tracker.
 
-## Reconciliation outcome
-The existing batch files do not contain all records named in their scope:
-- `pricing-2026-12-official-source-034.json` scope names IDs 211–215, but records only IDs 211 (6sense) and 212 (Demandbase).
-- `pricing-2026-12-official-source-035.json` scope names IDs 216–219, but records only IDs 218 (Iterable) and 219 (Customer.io).
-- ID 220 (Drip) already exists in `email-marketing-002.json`; do not duplicate it.
-This report fills the evidence-research gap for IDs 213–217, but does not create or alter canonical profile JSON.
+## Reconciliation correction — do not treat this as a new batch
+A narrow inspection of batch files 034 and 035 showed that their `scope` text overstates the records actually embedded in those two JSON files. That observation alone was not a global search and did not prove IDs 213–217 were missing from the repository.
+
+The authoritative D1.6 Notion tracker was then fetched. It records that Chili Piper (ID 213) was already refreshed in live source review batch 002 on 29 December 2026. Therefore this report must not be used to repeat ID 213 work or to claim it was missing. The repository-wide manifest reconciliation for IDs 214–217 has not yet been completed. ID 220 (Drip) is already present in `email-marketing-002.json` and remains excluded from duplication.
+
+The findings below are supplementary official-source notes only. Do not copy them into profiles or mark any ID complete until the current 911–920 execution queue and all existing manifests have been reconciled against `features/catalog.json`.
 
 ## Official source findings
 
@@ -25,10 +25,12 @@ This report fills the evidence-research gap for IDs 213–217, but does not crea
 | 219 | Customer.io | https://customer.io/pricing | Flex is free to start/pay-as-you-go, with 250 active profiles and 250 stored profiles included; unlimited seats. Email is $0.55/1,000 sends, webhooks $0.55/1,000 calls, SMS at carrier rates; active profiles beyond included quantity are priced per profile. Premium starts at $1,000/month billed yearly, with custom profile/email volume; 14-day trial. Enterprise is custom. | Keep Flex metered components distinct from Premium annual contract. Trial applies to Premium; do not label Flex as a free trial. Premium price is monthly equivalent billed yearly. |
 
 ## Decision / status
-- This is independent source research, not a completed profile batch.
+- This is supplementary source research only, not a completed profile batch.
 - No profile JSON was changed, no pricing claim was promoted to verified, and no reviewState was changed.
-- IDs 213–217 are confirmed as absent from the two declared batch record arrays at this branch head; create their missing profile records only after matching each catalog ID/name against the canonical catalog and running the profile schema validator.
-- IDs 211, 212, 218 and 219 remain in_progress and need field-level reconciliation against their existing JSON records. ID 220 remains excluded because its record already exists.
+- ID 213 was already refreshed in batch 002 per the authoritative Notion tracker; do not repeat it.
+- IDs 214–217 have not been globally reconciled in this report and must not be labelled missing until all manifests and `features/catalog.json` are checked.
+- Do not redirect work to IDs 211–220: the latest Notion execution tracker says the next D1.6 cohort is 911–920 after completed 811–910. This supplementary note does not change that queue.
+- ID 220 remains excluded because its record already exists.
 - Currency codes must be recorded only where the official page explicitly establishes them. "$" alone is not sufficient evidence of ISO currency.
 - No merge to Main and no Production deployment is authorized by this report.
 
