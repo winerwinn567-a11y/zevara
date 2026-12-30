@@ -2554,52 +2554,85 @@
           "vendorName": "WebinarJam",
           "productName": "WebinarJam",
           "productUrl": "https://webinarjam.com/plans_and_pricing/",
-          "officialHomepageUrl": "https://webinarjam.com",
+          "officialHomepageUrl": "https://webinarjam.com/",
           "lifecycleStatus": "active",
           "formerlyKnownAs": []
         },
         "pricing": {
           "pricingModel": "subscription",
           "freePlan": "no",
-          "freeTrial": "yes",
-          "currency": "USD",
-          "region": "USD official vendor display; taxes and regional checkout may vary",
-          "startingPrice": 39,
-          "billingInterval": "annually",
-          "billingUnit": "See plan-level units, usage caps and billing basis.",
+          "freeTrial": "no",
+          "currency": null,
+          "region": "Global; official page uses dollar symbols without an explicit ISO currency code.",
+          "startingPrice": null,
+          "billingInterval": "monthly",
+          "billingUnit": "Monthly subscriptions or annual prepayment; annual monthly-equivalent prices are displayed. Annual subscriptions are paid upfront. Basic has a $1 paid 14-day trial; this is not a free trial.",
           "minimumSeats": null,
           "pricingPageUrl": "https://webinarjam.com/plans_and_pricing/",
-          "checkedAt": "2026-12-21",
-          "status": "current",
+          "checkedAt": "2026-12-30",
+          "status": "requires_confirmation",
           "plans": [
             {
               "name": "Starter",
               "status": "available",
-              "price": 39,
-              "currency": "USD",
-              "billingInterval": "annually",
-              "billingUnit": "100 attendees; $39/mo annual or $49 monthly.",
-              "minimumQuantity": null,
-              "region": "USD official display",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "100 attendees, 1 host, up to 1 hour. $49/month billed monthly or $39/month equivalent billed annually ($468 paid upfront). Currency ISO not explicit.",
               "evidenceRefs": [
-                "d16-926-official"
+                "webinarjam-pricing-current-2026-12-30",
+                "webinarjam-plans-trial-current-2026-12-30"
               ]
             },
             {
               "name": "Basic",
               "status": "available",
-              "price": 79,
-              "currency": "USD",
-              "billingInterval": "annually",
-              "billingUnit": "500 attendees; $79/mo annual or $99 monthly.",
-              "minimumQuantity": null,
-              "region": "USD official display",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "500 attendees, 2 hosts, up to 2 hours. $99/month billed monthly or $79/month equivalent billed annually ($948 paid upfront). Includes EverWebinar. Currency ISO not explicit.",
               "evidenceRefs": [
-                "d16-926-official"
+                "webinarjam-pricing-current-2026-12-30",
+                "webinarjam-plans-trial-current-2026-12-30"
+              ]
+            },
+            {
+              "name": "Professional",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "2,000 attendees, 4 hosts, up to 3 hours. $299/month billed monthly or $229/month equivalent billed annually ($2,748 paid upfront). Currency ISO not explicit.",
+              "evidenceRefs": [
+                "webinarjam-pricing-current-2026-12-30",
+                "webinarjam-plans-trial-current-2026-12-30"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "5,000 attendees, 6 hosts, up to 4 hours. $499/month billed monthly or $379/month equivalent billed annually ($4,548 paid upfront). Includes EverWebinar. Currency ISO not explicit.",
+              "evidenceRefs": [
+                "webinarjam-pricing-current-2026-12-30",
+                "webinarjam-plans-trial-current-2026-12-30"
               ]
             }
           ],
-          "pricingNotes": "Starter 100 attendees $49 monthly or $39/mo billed annually; Basic 500 attendees $99 monthly or $79 annual equivalent. Page shows more tiers; current capture partial, so only verified tiers recorded. Annual saves $120/$240 respectively."
+          "pricingNotes": "Official page displays Starter $49 monthly/$39 annual equivalent; Basic $99/$79; Professional $299/$229; Enterprise $499/$379. Annual plans are paid upfront and save up to 22%. Basic trial is $1 for 14 days, followed by a paid Basic subscription; a separate 30-day money-back guarantee applies. Dollar symbols are not normalized to ISO currency.",
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "Basic trial costs $1 for the first 14 days; paid Basic subscription follows unless canceled. This is not a free trial. A separate 30-day money-back guarantee applies subject to terms.",
+            "evidenceRefs": [
+              "webinarjam-plans-trial-current-2026-12-30"
+            ]
+          },
+          "freePlanEvidenceRefs": [],
+          "freeTrialEvidenceRefs": []
         },
         "monetization": {
           "affiliateStatus": "not_checked",
@@ -2620,14 +2653,48 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor pricing page; selected claims cross-checked, full profile QA pending."
+          },
+          {
+            "id": "webinarjam-pricing-current-2026-12-30",
+            "url": "https://webinarjam.com/plans_and_pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Starter: 100 attendees; $49/month monthly or $39/month equivalent billed annually ($468 annual).",
+              "Basic: 500 attendees; $99/month monthly or $79/month equivalent billed annually ($948 annual).",
+              "Professional: 2,000 attendees; $299/month monthly or $229/month equivalent billed annually ($2,748 annual).",
+              "Enterprise: 5,000 attendees; $499/month monthly or $379/month equivalent billed annually ($4,548 annual).",
+              "Annual plans are paid upfront; displayed monthly price is annual total divided by 12; page advertises savings up to 22%.",
+              "Page uses dollar symbols without explicit ISO currency."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current official pricing page checked 2026-12-30; prices retained as text because ISO currency is not explicit."
+          },
+          {
+            "id": "webinarjam-plans-trial-current-2026-12-30",
+            "url": "https://webinarjam.com/plans_and_pricing-2/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Basic plan trial costs $1 for the first 14 days; a paid Basic subscription follows.",
+              "30-day money-back guarantee is separate from the 14-day $1 trial.",
+              "Starter supports 100 attendees, Basic 500, Professional 2,000 and Enterprise 5,000 per webinar.",
+              "Sessions last up to 1, 2, 3 and 4 hours respectively; host counts are 1, 2, 4 and 6.",
+              "EverWebinar is included with Basic, Professional and Enterprise; Starter is live-webinar focused.",
+              "Annual plans are paid upfront; displayed monthly price is annual total divided by 12."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official plans page checked 2026-12-30; paid trial and refund terms kept separate."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-21",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Selected pricing claims checked; full profile QA and schema validation pending."
+          "notes": "Existing WebinarJam profile retained in D1-6-pricing-profiles-101-120.json; latest official pricing rechecked 2026-12-30. Profile remains in_progress pending independent review; prices are text-only because ISO currency is not explicit."
         }
       }
     },
