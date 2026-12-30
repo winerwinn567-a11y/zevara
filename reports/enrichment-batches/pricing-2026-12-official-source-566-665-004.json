@@ -242,7 +242,7 @@
         },
         "pricing": {
           "pricingModel": "subscription",
-          "freePlan": "yes",
+          "freePlan": "no",
           "freePlanEvidenceRefs": [
             "fresha-pricing-20261217"
           ],
@@ -251,28 +251,59 @@
             "fresha-pricing-20261217"
           ],
           "currency": null,
-          "region": "US page",
+          "region": "Country-localized pricing; amounts differ by selected market and currency.",
           "startingPrice": null,
           "billingInterval": "monthly",
-          "billingUnit": "Core Fresha for Business supports unlimited bookings at no extra cost when bookings come from the business's own website, Instagram or Facebook; marketplace-acquired new clients can incur a one-time fee. Optional paid add-ons and payment processing fees apply.",
+          "billingUnit": "Independent is a monthly plan for one bookable team member; Team is charged per bookable team member/month; Enterprise is custom for businesses with more than 20 team members. Pricing is localized by country. A 7-day trial is available to teams without a credit card. Direct bookings from the business's own website, Instagram and Facebook have no per-booking fee; marketplace-acquired new clients and optional add-ons/communications may incur separate fees.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.fresha.com/pricing",
-          "checkedAt": "2026-12-17",
-          "status": "current",
+          "checkedAt": "2026-12-30",
+          "status": "requires_confirmation",
           "plans": [
             {
-              "name": "Fresha for Business core",
+              "name": "Independent",
               "status": "available",
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Unlimited bookings at no extra cost for clients coming through the business's own website, Instagram and Facebook; a one-time fee may apply to new clients acquired through Fresha Marketplace.",
+              "billingUnit": "Monthly subscription for one bookable team member; amount is country-localized.",
               "evidenceRefs": [
-                "fresha-pricing-20261217"
-              ],
-              "priceNotes": "The core offering is described as no extra cost for the stated booking channels, not as an unconditional free subscription."
+                "fresha-pricing-current-2026-12-30"
+              ]
+            },
+            {
+              "name": "Team",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "Monthly subscription per bookable team member; amount is country-localized.",
+              "evidenceRefs": [
+                "fresha-pricing-current-2026-12-30"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom rates for businesses with more than 20 team members.",
+              "evidenceRefs": [
+                "fresha-pricing-current-2026-12-30"
+              ]
             }
-          ]
+          ],
+          "pricingNotes": "Correction: Fresha for Business is not a universally free subscription. Current official page lists Independent and Team paid monthly subscriptions, with country-specific prices and currency selectors; Enterprise is custom for 20+ team members. Teams have a 7-day trial with no card. Direct bookings from own website, Instagram and Facebook have no per-booking fee; marketplace new-client fees and optional add-ons/communications are region- and usage-dependent. Do not publish a global starting price from a localized page.",
+          "trialDetails": {
+            "durationDays": 7,
+            "creditCardRequired": "no",
+            "trialType": "limited",
+            "notes": "Official pricing FAQ states businesses with teams receive a 7-day free trial without a credit card.",
+            "evidenceRefs": [
+              "fresha-pricing-current-2026-12-30"
+            ]
+          }
         },
         "evidence": [
           {
@@ -290,6 +321,22 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Fresha pricing page checked 2026-12-17. Core no-extra-cost statement is conditional on customer acquisition channel; fee amounts remain text because ISO currency code is not stated."
+          },
+          {
+            "id": "fresha-pricing-current-2026-12-30",
+            "url": "https://www.fresha.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Official pricing page lists paid Independent and Team monthly subscription plans; price and currency are localized by country.",
+              "Enterprise rates are custom for businesses with more than 20 team members.",
+              "Businesses with teams have a 7-day free trial with no credit card required.",
+              "Direct bookings from the business's own website, Instagram and Facebook have no per-booking fee; marketplace-acquired new clients may incur a one-time fee depending on region.",
+              "Optional add-ons and communications are separately priced or usage-based."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
