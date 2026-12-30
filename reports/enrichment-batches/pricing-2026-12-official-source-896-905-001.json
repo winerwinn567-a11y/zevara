@@ -57,17 +57,17 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "custom_quote",
+          "pricingModel": "usage_based",
           "freePlan": "unknown",
           "freeTrial": "contact_sales",
           "currency": null,
           "region": "Global; numeric prices are not normalized where the official page does not establish ISO currency and market.",
           "startingPrice": null,
-          "billingInterval": "custom",
-          "billingUnit": null,
+          "billingInterval": "usage_based",
+          "billingUnit": "Outcome-based pricing: pay only when software achieves agreed valuable outcomes. Outcome definitions, measurement and rates are scoped in customer contract.",
           "minimumSeats": null,
           "pricingPageUrl": "https://sierra.ai/product",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "custom_quote",
           "plans": [
             {
@@ -83,7 +83,7 @@
               "priceNotes": "Official vendor source checked 2026-12-17; draft pending independent review."
             }
           ],
-          "pricingNotes": "Unknowns are retained explicitly. Dollar/cent symbols are recorded descriptively only where the official source does not unambiguously establish ISO currency and market. No independent verification has been completed."
+          "pricingNotes": "Official Sierra product page explicitly states outcome-based pricing: pay only when software achieves specific valuable outcomes. No public rate card or numeric amount; contract defines outcomes and commercial terms."
         },
         "evidence": [
           {
@@ -97,14 +97,27 @@
             ],
             "reviewer": null,
             "notes": "Official vendor source checked 2026-12-17. Draft only; independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-896-2026-12-30",
+            "url": "https://sierra.ai/product",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Official Sierra product page describes outcome-based pricing: customers pay only when software achieves specific valuable outcomes.",
+              "The page does not publish numeric rates, a public rate card or a standard billing unit; outcomes are defined in customer agreements."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current official product page explicitly confirms outcome-based commercial model; no numeric price inferred."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official source checked 2026-12-17. Draft only; independent review required. Official-source refresh 2026-12-30: Current official product page explicitly confirms outcome-based commercial model; no numeric price inferred. Profile remains in_progress; no verified promotion."
         }
       }
     },
@@ -150,19 +163,42 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "unknown",
+          "pricingModel": "mixed",
           "freePlan": "unknown",
           "freeTrial": "demo_only",
           "currency": null,
           "region": "Global; numeric prices are not normalized where the official page does not establish ISO currency and market.",
           "startingPrice": null,
-          "billingInterval": "unknown",
-          "billingUnit": null,
+          "billingInterval": "annually",
+          "billingUnit": "Annual platform fee based on deployment scope plus usage based on agent work. AWS Marketplace 12-month Enterprise minimum displays $25,000; final quote depends on scope, complexity and resolution volume; additional AWS infrastructure may apply. Currency ISO not explicit.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.mavenagi.com/product/agent-platform",
-          "checkedAt": "2026-12-17",
-          "status": "unknown",
-          "plans": [],
+          "checkedAt": "2026-12-30",
+          "status": "custom_quote",
+          "plans": [
+            {
+              "name": "Enterprise custom annual platform + usage",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "evidenceRefs": [
+                "official-pricing-refresh-897-2026-12-30"
+              ],
+              "billingUnit": "Annual platform fee plus usage; custom quote."
+            },
+            {
+              "name": "AWS Marketplace Enterprise minimum (12-month)",
+              "status": "requires_confirmation",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "evidenceRefs": [
+                "official-pricing-refresh-897-2026-12-30"
+              ],
+              "billingUnit": "Marketplace displays $25,000 minimum for 12 months; final price custom, additional AWS infrastructure may apply; currency ISO not explicit."
+            }
+          ],
           "pricingNotes": "Unknowns are retained explicitly. Dollar/cent symbols are recorded descriptively only where the official source does not unambiguously establish ISO currency and market. No independent verification has been completed."
         },
         "evidence": [
@@ -177,14 +213,28 @@
             ],
             "reviewer": null,
             "notes": "Official vendor source checked 2026-12-17. Draft only; independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-897-2026-12-30",
+            "url": "https://www.mavenagi.com/product/agent-platform",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Official Maven AGI product page says pricing combines an annual platform fee based on deployment scope with usage based on how much work the agent performs; buyers request a quote.",
+              "Official AWS Marketplace listing offers a 12-month Enterprise Custom Pricing minimum at $25,000, with final price based on scope, complexity and resolution volume.",
+              "Additional AWS infrastructure costs may apply; the marketplace amount is a channel-specific minimum, not a universal vendor rate card."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Updated unknown to mixed quote/usage pricing and captured the separate AWS Marketplace minimum with currency left text-only."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official source checked 2026-12-17. Draft only; independent review required. Official-source refresh 2026-12-30: Updated unknown to mixed quote/usage pricing and captured the separate AWS Marketplace minimum with currency left text-only. Profile remains in_progress; no verified promotion."
         }
       }
     },
@@ -237,10 +287,10 @@
           "region": "Global; numeric prices are not normalized where the official page does not establish ISO currency and market.",
           "startingPrice": null,
           "billingInterval": "monthly",
-          "billingUnit": null,
+          "billingUnit": "Essentials $49/month + $0.30/min after 250; Plus $199 + $0.25/min after 1,000; Scale $299/location + $0.20/min after 1,500/location; Enterprise custom. Model API 2¢/min + tokens; Platform 9.5¢+/min. Currency ISO not explicit.",
           "minimumSeats": null,
           "pricingPageUrl": "https://poly.ai/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -249,11 +299,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "$49/month displayed; 250 minutes included, then $0.30/minute; currency/market not normalized.",
               "evidenceRefs": [
-                "vendor-pricing-898-2026-12-17"
+                "official-pricing-refresh-898-2026-12-30"
               ],
-              "priceNotes": "Official vendor source checked 2026-12-17; draft pending independent review."
+              "billingUnit": "$49/month; 250 minutes included, then $0.30/minute; 1 phone number, up to 5 concurrent calls."
             },
             {
               "name": "Plus",
@@ -261,11 +310,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "$199/month displayed; 1,000 minutes included, then $0.25/minute; currency/market not normalized.",
               "evidenceRefs": [
-                "vendor-pricing-898-2026-12-17"
+                "official-pricing-refresh-898-2026-12-30"
               ],
-              "priceNotes": "Official vendor source checked 2026-12-17; draft pending independent review."
+              "billingUnit": "$199/month; 1,000 minutes included, then $0.25/minute; 1 included number, unlimited added numbers, 10 concurrent calls."
             },
             {
               "name": "Scale",
@@ -273,11 +321,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "$299/month/location displayed; 1,500 minutes/location included, then $0.20/minute; currency/market not normalized.",
               "evidenceRefs": [
-                "vendor-pricing-898-2026-12-17"
+                "official-pricing-refresh-898-2026-12-30"
               ],
-              "priceNotes": "Official vendor source checked 2026-12-17; draft pending independent review."
+              "billingUnit": "$299/location/month; 1,500 minutes/location, then $0.20/minute; 1 number/location, up to 9 locations."
             },
             {
               "name": "Enterprise",
@@ -285,11 +332,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom contract based on call volume and concurrency.",
               "evidenceRefs": [
-                "vendor-pricing-898-2026-12-17"
+                "official-pricing-refresh-898-2026-12-30"
               ],
-              "priceNotes": "Official vendor source checked 2026-12-17; draft pending independent review."
+              "billingUnit": "Custom contracted minutes, concurrency, locations and integrations."
             },
             {
               "name": "Model API",
@@ -297,11 +343,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "usage_based",
-              "billingUnit": "2¢ per minute displayed; currency/market not normalized.",
               "evidenceRefs": [
-                "vendor-pricing-898-2026-12-17"
+                "official-pricing-refresh-898-2026-12-30"
               ],
-              "priceNotes": "Official vendor source checked 2026-12-17; draft pending independent review."
+              "billingUnit": "2¢ per minute plus text tokens; currency ISO not explicit."
             },
             {
               "name": "Platform",
@@ -309,14 +354,25 @@
               "price": null,
               "currency": null,
               "billingInterval": "usage_based",
-              "billingUnit": "9.5¢+/minute displayed; currency/market not normalized.",
               "evidenceRefs": [
-                "vendor-pricing-898-2026-12-17"
+                "official-pricing-refresh-898-2026-12-30"
               ],
-              "priceNotes": "Official vendor source checked 2026-12-17; draft pending independent review."
+              "billingUnit": "9.5¢+ per minute; platform, model and standard voice components; currency ISO not explicit."
             }
           ],
-          "pricingNotes": "Unknowns are retained explicitly. Dollar/cent symbols are recorded descriptively only where the official source does not unambiguously establish ISO currency and market. No independent verification has been completed."
+          "pricingNotes": "Essentials $49/month includes 250 minutes, then $0.30/min; Plus $199/month includes 1,000, then $0.25/min; Scale $299/location/month includes 1,500/location, then $0.20/min; Enterprise custom. Model API 2¢/min + tokens; Platform 9.5¢+/min. Try Free shown on Essentials/Plus/Scale; trial duration unknown. Currency ISO not explicit.",
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "Essentials, Plus and Scale display Try Free; duration and card requirement are not stated in captured pricing page.",
+            "evidenceRefs": [
+              "official-pricing-refresh-898-2026-12-30"
+            ]
+          },
+          "freeTrialEvidenceRefs": [
+            "official-pricing-refresh-898-2026-12-30"
+          ]
         },
         "evidence": [
           {
@@ -331,14 +387,30 @@
             ],
             "reviewer": null,
             "notes": "Official vendor source checked 2026-12-17. Draft only; independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-898-2026-12-30",
+            "url": "https://poly.ai/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Essentials $49/month includes 250 minutes then $0.30/minute; Plus $199/month includes 1,000 minutes then $0.25/minute.",
+              "Scale $299/month/location includes 1,500 minutes/location then $0.20/minute; Enterprise custom.",
+              "Model API is 2¢/minute plus text tokens; Platform is 9.5¢+/minute; $20 starting credit is offered.",
+              "Essentials, Plus and Scale show Try Free; no duration is stated.",
+              "Page uses dollar and cent symbols without explicit ISO currency code in the captured pricing page."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current self-serve and usage rates refreshed; currency left unnormalized and trial duration not inferred."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official source checked 2026-12-17. Draft only; independent review required. Official-source refresh 2026-12-30: Current self-serve and usage rates refreshed; currency left unnormalized and trial duration not inferred. Profile remains in_progress; no verified promotion."
         }
       }
     },
@@ -391,10 +463,10 @@
           "region": "Global; numeric prices are not normalized where the official page does not establish ISO currency and market.",
           "startingPrice": null,
           "billingInterval": "custom",
-          "billingUnit": null,
+          "billingUnit": "Pay-as-you-go, with commercial terms agreed to business outcomes; contract may be month-to-month or multi-year. No public numeric rate.",
           "minimumSeats": null,
           "pricingPageUrl": "https://replicant.com/request-pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "custom_quote",
           "plans": [
             {
@@ -424,14 +496,28 @@
             ],
             "reviewer": null,
             "notes": "Official vendor source checked 2026-12-17. Draft only; independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-899-2026-12-30",
+            "url": "https://replicant.com/request-pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Official Replicant pricing page describes pay-as-you-go pricing for enterprise conversational AI.",
+              "Contract terms can be month-to-month or multi-year; performance is evaluated against agreed business outcomes.",
+              "Vendor provides an in-depth ROI analysis and dedicated team; no numeric rate is published."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current official request-pricing page refreshed; usage-based/pay-as-you-go model and flexible contract terms captured."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official source checked 2026-12-17. Draft only; independent review required. Official-source refresh 2026-12-30: Current official request-pricing page refreshed; usage-based/pay-as-you-go model and flexible contract terms captured. Profile remains in_progress; no verified promotion."
         }
       }
     },
@@ -484,10 +570,10 @@
           "region": "Global; numeric prices are not normalized where the official page does not establish ISO currency and market.",
           "startingPrice": null,
           "billingInterval": "custom",
-          "billingUnit": null,
+          "billingUnit": "Direct enterprise custom quote based on deployment scope, AI Agents, conversation volume and channels; no public self-serve tier.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.observe.ai/llm-info",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "custom_quote",
           "plans": [
             {
@@ -517,14 +603,28 @@
             ],
             "reviewer": null,
             "notes": "Official vendor source checked 2026-12-17. Draft only; independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-900-2026-12-30",
+            "url": "https://www.observe.ai/llm-info",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Official Observe.AI canonical information page states it is sold direct to enterprise through its sales team.",
+              "Pricing is custom based on deployment scope, AI agents deployed, conversation volume and channels covered.",
+              "There is no public self-serve tier."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current canonical vendor page confirms direct enterprise custom pricing and quote drivers."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official source checked 2026-12-17. Draft only; independent review required. Official-source refresh 2026-12-30: Current canonical vendor page confirms direct enterprise custom pricing and quote drivers. Profile remains in_progress; no verified promotion."
         }
       }
     },
