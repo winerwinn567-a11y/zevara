@@ -1035,15 +1035,15 @@
         "pricing": {
           "pricingModel": "custom_quote",
           "freePlan": "unknown",
-          "freeTrial": "unknown",
+          "freeTrial": "yes",
           "currency": null,
           "region": "United States pricing page where stated; other regions may differ. Currency is normalized only where the official source explicitly identifies USD.",
           "startingPrice": null,
           "billingInterval": "custom",
-          "billingUnit": "See individual plan entries; prices depend on edition, quantity, and billing term.",
+          "billingUnit": "Product-specific custom quote based on selected products, technicians/endpoints and service levels; most products are subscription-based with overage pricing. Hands-on product trials available.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.connectwise.com/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "custom_quote",
           "plans": [
             {
@@ -1054,12 +1054,16 @@
               "billingInterval": "custom",
               "billingUnit": "Custom quote or vendor-defined billing.",
               "evidenceRefs": [
-                "vendor-pricing-951-2026-12-17"
+                "vendor-pricing-951-2026-12-17",
+                "official-pricing-refresh-951-2026-12-30"
               ],
               "priceNotes": "Product-specific pricing is provided after the buyer submits business details and requests a quote."
             }
           ],
-          "pricingNotes": "Official vendor pricing page checked 2026-12-17. Official pricing page directs buyers to product-specific pricing forms and sales quotes for ConnectWise solutions; no general numeric price list is published on the reviewed page. Official page identifies ScreenConnect, ConnectWise RMM, PSA, backup, quoting, and cybersecurity product groups. All profiles remain in_progress pending independent review; no verification status is implied."
+          "pricingNotes": "Official vendor pricing page checked 2026-12-17. Official pricing page directs buyers to product-specific pricing forms and sales quotes for ConnectWise solutions; no general numeric price list is published on the reviewed page. Official page identifies ScreenConnect, ConnectWise RMM, PSA, backup, quoting, and cybersecurity product groups. All profiles remain in_progress pending independent review; no verification status is implied.",
+          "freeTrialEvidenceRefs": [
+            "official-pricing-refresh-951-2026-12-30"
+          ]
         },
         "evidence": [
           {
@@ -1074,14 +1078,28 @@
             ],
             "reviewer": null,
             "notes": "Official vendor pricing source checked 2026-12-17; draft evidence only, independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-951-2026-12-30",
+            "url": "https://www.connectwise.com/llm-info",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Official ConnectWise pricing information says prices are quote-based and depend on products selected, technician/endpoint counts and service levels.",
+              "Most ConnectWise products are moving to subscription pricing with overage pricing.",
+              "Hands-on free trials are available for ConnectWise products; exact trial availability depends on product."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current canonical pricing/trial information refreshed; no universal numeric rate inferred."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official source reviewed for draft enrichment only. Independent review is still required; profile is not verified."
+          "notes": "Official source reviewed for draft enrichment only. Independent review is still required; profile is not verified. Official-source refresh 2026-12-30: Current canonical pricing/trial information refreshed; no universal numeric rate inferred. Profile remains in_progress; no verified promotion."
         }
       }
     },
@@ -1162,23 +1180,24 @@
           "region": "United States pricing page where stated; other regions may differ. Currency is normalized only where the official source explicitly identifies USD.",
           "startingPrice": null,
           "billingInterval": "unknown",
-          "billingUnit": "See individual plan entries; prices depend on edition, quantity, and billing term.",
+          "billingUnit": "Custom quote based on product/deployment model, device volume, package and capabilities. Prior Kaseya 365 Ops $129/user/month, 3-seat minimum is held for confirmation; current pricing route is quote-only.",
           "minimumSeats": 3,
           "pricingPageUrl": "https://www.kaseya.com/request/pricing/",
-          "checkedAt": "2026-12-17",
-          "status": "current",
+          "checkedAt": "2026-12-30",
+          "status": "requires_confirmation",
           "plans": [
             {
               "name": "Kaseya 365 Ops",
-              "status": "available",
+              "status": "requires_confirmation",
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
               "billingUnit": "Per user per month",
               "evidenceRefs": [
-                "vendor-pricing-952-2026-12-17"
+                "vendor-pricing-952-2026-12-17",
+                "official-pricing-refresh-952-2026-12-30"
               ],
-              "priceNotes": "Official page states $129 per user per month, minimum three licenses and one-year commitment; currency is not normalized."
+              "priceNotes": "Earlier official capture listed $129/user/month, 3-license minimum and one-year term; current official pricing route is quote-only. Confirm before publishing as current."
             },
             {
               "name": "Kaseya platform products",
@@ -1188,7 +1207,8 @@
               "billingInterval": "custom",
               "billingUnit": "Custom quote or vendor-defined billing.",
               "evidenceRefs": [
-                "vendor-pricing-952-2026-12-17"
+                "vendor-pricing-952-2026-12-17",
+                "official-pricing-refresh-952-2026-12-30"
               ],
               "priceNotes": "Kaseya pricing page directs buyers to request a customized quote for their product mix and requirements."
             }
@@ -1208,14 +1228,28 @@
             ],
             "reviewer": null,
             "notes": "Official vendor pricing source checked 2026-12-17; draft evidence only, independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-952-2026-12-30",
+            "url": "https://www.kaseya.com/products/kaseya-vsa/",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Official Kaseya VSA page says pricing depends on deployment model, device volume, packaging and required capabilities; buyers request a tailored quote.",
+              "Current public VSA page does not publish numeric rates.",
+              "Earlier official Kaseya 365 Ops capture listed $129/user/month with minimum three licenses and one-year commitment; current pricing route now directs buyers to request a quote, so this prior amount is not treated as current without reconfirmation."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current VSA quote model refreshed; earlier Kaseya 365 Ops amount retained as historical/requires_confirmation only."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official source reviewed for draft enrichment only. Independent review is still required; profile is not verified."
+          "notes": "Official source reviewed for draft enrichment only. Independent review is still required; profile is not verified. Official-source refresh 2026-12-30: Current VSA quote model refreshed; earlier Kaseya 365 Ops amount retained as historical/requires_confirmation only. Profile remains in_progress; no verified promotion."
         }
       }
     },
@@ -1296,10 +1330,10 @@
           "region": "United States pricing page where stated; other regions may differ. Currency is normalized only where the official source explicitly identifies USD.",
           "startingPrice": null,
           "billingInterval": "custom",
-          "billingUnit": "See individual plan entries; prices depend on edition, quantity, and billing term.",
+          "billingUnit": "Per-device or per-user depending on product; volume discounts, annual/multi-year contracts, no hidden fees and 24/7 support. Custom quote based on product mix and managed quantity.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.n-able.com/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "custom_quote",
           "plans": [
             {
@@ -1310,15 +1344,26 @@
               "billingInterval": "custom",
               "billingUnit": "Custom quote or vendor-defined billing.",
               "evidenceRefs": [
-                "vendor-pricing-953-2026-12-17"
+                "vendor-pricing-953-2026-12-17",
+                "official-pricing-refresh-953-2026-12-30"
               ],
               "priceNotes": "Per-device or per-user pricing varies by selected products and managed quantities; request a tailored quote."
             }
           ],
           "pricingNotes": "Official vendor pricing page checked 2026-12-17. Official pricing page states pricing is based on selected products and managed devices or users, with per-device and per-user pricing and volume-based rates. Official FAQ confirms free trial or demo is available; exact prices are quote-based because they depend on device and user counts. All profiles remain in_progress pending independent review; no verification status is implied.",
           "freeTrialEvidenceRefs": [
-            "vendor-pricing-953-2026-12-17"
-          ]
+            "vendor-pricing-953-2026-12-17",
+            "official-pricing-refresh-953-2026-12-30"
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "Official pricing FAQ confirms free trial or demo; duration and card requirements are not stated on the reviewed page.",
+            "evidenceRefs": [
+              "official-pricing-refresh-953-2026-12-30"
+            ]
+          }
         },
         "evidence": [
           {
@@ -1333,14 +1378,29 @@
             ],
             "reviewer": null,
             "notes": "Official vendor pricing source checked 2026-12-17; draft evidence only, independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-953-2026-12-30",
+            "url": "https://www.n-able.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "N-able pricing is per device or per user depending on product; endpoint management/security use per-device, Cove Data Protection per-device or per-user.",
+              "Rates vary by selected products and managed quantities; volume-based rates step down as device/user counts grow.",
+              "Annual or multi-year contracts are available; no hidden fees and 24/7 support included.",
+              "Official FAQ confirms free trial or demo; exact rates are quote-specific."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current pricing principles and free-trial route refreshed; no numeric rate inferred."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official source reviewed for draft enrichment only. Independent review is still required; profile is not verified."
+          "notes": "Official source reviewed for draft enrichment only. Independent review is still required; profile is not verified. Official-source refresh 2026-12-30: Current pricing principles and free-trial route refreshed; no numeric rate inferred. Profile remains in_progress; no verified promotion."
         }
       }
     },
@@ -1423,8 +1483,8 @@
           "billingInterval": "unknown",
           "billingUnit": "See individual plan entries; prices depend on edition, quantity, and billing term.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://www.datto.com/products/rmm/",
-          "checkedAt": "2026-12-17",
+          "pricingPageUrl": "https://www.datto.com/request/rmm-pricing/",
+          "checkedAt": "2026-12-30",
           "status": "custom_quote",
           "plans": [
             {
@@ -1435,7 +1495,8 @@
               "billingInterval": "custom",
               "billingUnit": "Custom quote or vendor-defined billing.",
               "evidenceRefs": [
-                "vendor-pricing-954-2026-12-17"
+                "vendor-pricing-954-2026-12-17",
+                "official-pricing-refresh-954-2026-12-30"
               ],
               "priceNotes": "Official product page directs buyers to request pricing; no numeric public price is listed."
             },
@@ -1447,7 +1508,8 @@
               "billingInterval": "custom",
               "billingUnit": "Custom quote or vendor-defined billing.",
               "evidenceRefs": [
-                "vendor-pricing-954-2026-12-17"
+                "vendor-pricing-954-2026-12-17",
+                "official-pricing-refresh-954-2026-12-30"
               ],
               "priceNotes": "Official product page directs buyers to request pricing; plan options and feature limits are published without numeric amounts."
             }
@@ -1467,14 +1529,27 @@
             ],
             "reviewer": null,
             "notes": "Official vendor pricing source checked 2026-12-17; draft evidence only, independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-954-2026-12-30",
+            "url": "https://www.datto.com/request/rmm-pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Official Datto RMM pricing page invites buyers to request tailored pricing based on their needs.",
+              "No numeric price or public plan rate is displayed on the official pricing route."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current Datto RMM quote form refreshed; no third-party price estimates used."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official source reviewed for draft enrichment only. Independent review is still required; profile is not verified."
+          "notes": "Official source reviewed for draft enrichment only. Independent review is still required; profile is not verified. Official-source refresh 2026-12-30: Current Datto RMM quote form refreshed; no third-party price estimates used. Profile remains in_progress; no verified promotion."
         }
       }
     },
@@ -1555,10 +1630,10 @@
           "region": "United States pricing page where stated; other regions may differ. Currency is normalized only where the official source explicitly identifies USD.",
           "startingPrice": null,
           "billingInterval": "unknown",
-          "billingUnit": "See individual plan entries; prices depend on edition, quantity, and billing term.",
+          "billingUnit": "Core $129/user/month annual or $159 monthly; Team $179 annual or $209 monthly; unlimited endpoints. 14-day full-featured trial, no card. AI features free through Jan 2027, then credit-based with no unapproved overages. Currency ISO not explicit.",
           "minimumSeats": null,
           "pricingPageUrl": "https://syncrosecure.com/pricing/",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -1567,11 +1642,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Per user per month",
+              "billingUnit": "$129/user/month billed annually or $159/user/month month-to-month; unlimited endpoints.",
               "evidenceRefs": [
-                "vendor-pricing-955-2026-12-17"
-              ],
-              "priceNotes": "Annual term is displayed at $129 per user/month and month-to-month at $159; currency not explicitly identified in page text."
+                "official-pricing-refresh-955-2026-12-30"
+              ]
             },
             {
               "name": "Team",
@@ -1579,24 +1653,24 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Per user per month",
+              "billingUnit": "$179/user/month billed annually or $209/user/month month-to-month; unlimited endpoints; adds Microsoft 365 security/identity and AI automation.",
               "evidenceRefs": [
-                "vendor-pricing-955-2026-12-17"
-              ],
-              "priceNotes": "Annual term is displayed at $179 per user/month and month-to-month at $209; currency not explicitly identified in page text."
+                "official-pricing-refresh-955-2026-12-30"
+              ]
             }
           ],
           "pricingNotes": "Official vendor pricing page checked 2026-12-17. Official pricing page publishes Core and Team per-user monthly prices for annual and month-to-month terms; dollar-symbol amounts are retained as descriptive values without ISO currency normalization. Official pricing page confirms a full-featured 14-day free trial with no credit card required and unlimited endpoints per technician. All profiles remain in_progress pending independent review; no verification status is implied.",
           "freeTrialEvidenceRefs": [
-            "vendor-pricing-955-2026-12-17"
+            "vendor-pricing-955-2026-12-17",
+            "official-pricing-refresh-955-2026-12-30"
           ],
           "trialDetails": {
             "durationDays": 14,
             "creditCardRequired": "no",
             "trialType": "full_featured",
-            "notes": "Official vendor page describes an evaluation/trial period.",
+            "notes": "Full platform access for 14 days, no credit card required.",
             "evidenceRefs": [
-              "vendor-pricing-955-2026-12-17"
+              "official-pricing-refresh-955-2026-12-30"
             ]
           }
         },
@@ -1613,14 +1687,29 @@
             ],
             "reviewer": null,
             "notes": "Official vendor pricing source checked 2026-12-17; draft evidence only, independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-955-2026-12-30",
+            "url": "https://syncrosecure.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Core plan is $129/user/month billed annually or $159/user/month month-to-month.",
+              "Team plan is $179/user/month billed annually or $209/user/month month-to-month; both include unlimited endpoints.",
+              "Full-featured 14-day free trial with no credit card required.",
+              "AI capabilities are included free through January 2027; afterward usage credits apply, with no overage charges without approval."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current MSP Core/Team prices, unlimited endpoint model and 14-day no-card trial refreshed."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official source reviewed for draft enrichment only. Independent review is still required; profile is not verified."
+          "notes": "Official source reviewed for draft enrichment only. Independent review is still required; profile is not verified. Official-source refresh 2026-12-30: Current MSP Core/Team prices, unlimited endpoint model and 14-day no-card trial refreshed. Profile remains in_progress; no verified promotion."
         }
       }
     }
