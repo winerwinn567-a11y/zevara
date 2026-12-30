@@ -1317,8 +1317,8 @@
           "billingInterval": "unknown",
           "billingUnit": "See plan entries; units differ by product.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://www.vellum.ai/pricing",
-          "checkedAt": "2026-12-17",
+          "pricingPageUrl": null,
+          "checkedAt": "2026-12-31",
           "status": "not_public",
           "plans": [
             {
@@ -1329,14 +1329,16 @@
               "billingInterval": "unknown",
               "billingUnit": "Official product docs exist, but matching public pricing for the developer platform was not confirmed.",
               "evidenceRefs": [
-                "vendor-pricing-1021-2026-12-17"
+                "vendor-pricing-1021-2026-12-17",
+                "vellum-pricing-current-2026-12-31",
+                "vellum-docs-current-2026-12-31"
               ],
               "priceNotes": null
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Official developer-platform docs confirm the AI workflow product. The current pricing page at the brand domain presents a separate assistant offer; do not import those assistant prices into the developer platform. No matching public developer-platform price established."
+          "pricingNotes": "Official developer-platform docs remain live, but the current brand-domain pricing page presents a different personal AI assistant offer. Do not import the assistant's Mighty/Super/Ultra prices into Vellum's developer platform. No matching public developer-platform pricing confirmed."
         },
         "evidence": [
           {
@@ -1377,14 +1379,39 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Existing Firecrawl batch 005 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "vellum-pricing-current-2026-12-31",
+            "url": "https://www.vellum.ai/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current brand-domain pricing page now presents a personal AI assistant with Base/Pro packages (Mighty $30/month, Super $100/month, Ultra $200/month), not the Vellum developer workflow platform documented at docs.vellum.ai.",
+              "Do not import assistant prices into the developer platform profile; current public developer-platform price remains unconfirmed."
+            ],
+            "reviewer": null,
+            "notes": "Official pricing page checked 2026-12-31; product identity mismatch remains unresolved."
+          },
+          {
+            "id": "vellum-docs-current-2026-12-31",
+            "url": "https://docs.vellum.ai/home/getting-started/overview",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current official developer documentation still describes Vellum as an end-to-end AI development platform with Workflows, Prompts, Deployments, evaluations and developer SDKs."
+            ],
+            "reviewer": null,
+            "notes": "Official docs checked 2026-12-31; developer platform scope remains distinct from the assistant pricing page."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source enrichment; independent verification required."
+          "notes": "Draft official-source enrichment; independent verification required. Official sources rechecked 2026-12-31; profile remains in_progress pending independent verification."
         },
         "trust": {
           "securityClaims": [],
@@ -1671,15 +1698,15 @@
         "pricing": {
           "pricingModel": "freemium",
           "freePlan": "yes",
-          "freeTrial": "no",
+          "freeTrial": "unknown",
           "currency": null,
           "region": "Official vendor pages checked 2026-12-17; ambiguous currency values are not normalized.",
           "startingPrice": null,
-          "billingInterval": "unknown",
+          "billingInterval": "monthly",
           "billingUnit": "See plan entries; units differ by product.",
           "minimumSeats": null,
           "pricingPageUrl": "https://crewai.com/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
@@ -1690,7 +1717,7 @@
               "billingInterval": "monthly",
               "billingUnit": "Free; visual editor, AI copilot, GitHub integration and 50 workflow executions/month.",
               "evidenceRefs": [
-                "vendor-pricing-1023-2026-12-17"
+                "official-pricing-refresh-1023-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -1700,19 +1727,18 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom pricing; SSO, RBAC, workload identity, PII redaction and deployment choices.",
+              "billingUnit": "Custom pricing; SSO, RBAC, workload identity, PII redaction, governed cloud/VPC/on-prem deployment; Request trial CTA, duration unspecified.",
               "evidenceRefs": [
-                "vendor-pricing-1023-2026-12-17"
+                "official-pricing-refresh-1023-2026-12-31"
               ],
               "priceNotes": null
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Official pricing: Basic free with 50 workflow executions/month; Enterprise custom with SSO, RBAC and private deployment.",
+          "pricingNotes": "Basic is free with 50 workflow executions/month. Enterprise custom with governance and deployment options; Request trial CTA has no published duration. CrewAI OSS framework and AMP platform are distinct; do not infer a paid framework license.",
           "freePlanEvidenceRefs": [
-            "vendor-pricing-1023-2026-12-17",
-            "vendor-product-1023-2026-12-17"
+            "official-pricing-refresh-1023-2026-12-31"
           ]
         },
         "evidence": [
@@ -1753,14 +1779,27 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Existing Firecrawl batch 005 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "official-pricing-refresh-1023-2026-12-31",
+            "url": "https://crewai.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current CrewAI pricing page: Basic Free with visual editor, AI copilot, GitHub integration and 50 workflow executions/month; Enterprise custom with SSO, RBAC, workload identity, PII redaction, private VPC/on-prem deployment and governance.",
+              "Enterprise page includes a Request trial CTA; no duration or card requirement is stated."
+            ],
+            "reviewer": null,
+            "notes": "Current official CrewAI pricing page rechecked 2026-12-31."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source enrichment; independent verification required."
+          "notes": "Draft official-source enrichment; independent verification required. Official sources rechecked 2026-12-31; profile remains in_progress pending independent verification."
         },
         "trust": {
           "securityClaims": [],
@@ -1802,7 +1841,7 @@
           "productName": "Microsoft AutoGen",
           "productUrl": "https://microsoft.github.io/autogen/",
           "officialHomepageUrl": "https://microsoft.github.io/autogen/",
-          "lifecycleStatus": "unknown",
+          "lifecycleStatus": "discontinued",
           "formerlyKnownAs": []
         },
         "overview": {
@@ -1874,8 +1913,8 @@
           "billingInterval": "unknown",
           "billingUnit": "See plan entries; units differ by product.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://github.com/microsoft/autogen",
-          "checkedAt": "2026-12-17",
+          "pricingPageUrl": null,
+          "checkedAt": "2026-12-31",
           "status": "outdated",
           "plans": [
             {
@@ -1884,19 +1923,18 @@
               "price": null,
               "currency": null,
               "billingInterval": "one_time",
-              "billingUnit": "Public archived source code; no subscription fee. Archived and no longer maintained; not recommended for production.",
+              "billingUnit": "Public archived source code; no subscription fee. No longer maintained; not recommended for production.",
               "evidenceRefs": [
-                "vendor-pricing-1024-2026-12-17"
-              ],
-              "priceNotes": null
+                "autogen-archive-refresh-2026-12-31",
+                "agent-framework-successor-2026-12-31"
+              ]
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Microsoft archived AutoGen on 2026-11-20; no longer maintained, no fixes or support, and Microsoft advises against production use. New users should start with Microsoft Agent Framework.",
+          "pricingNotes": "AutoGen is archived and no longer maintained; Microsoft provides no fixes or support and advises against production use. Microsoft Agent Framework is the direct successor and is recommended for new projects. Archived source remains free to inspect/use under its license; no current paid plan.",
           "freePlanEvidenceRefs": [
-            "vendor-pricing-1024-2026-12-17",
-            "vendor-product-1024-2026-12-17"
+            "autogen-archive-refresh-2026-12-31"
           ]
         },
         "evidence": [
@@ -1923,14 +1961,39 @@
             ],
             "reviewer": null,
             "notes": "Official product evidence; independent review required."
+          },
+          {
+            "id": "autogen-archive-refresh-2026-12-31",
+            "url": "https://github.com/microsoft/autogen",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Microsoft's official AutoGen repository is archived and no longer maintained; Microsoft provides no bug fixes, security fixes, new features or support and advises against production use.",
+              "The repository recommends Microsoft Agent Framework for new projects."
+            ],
+            "reviewer": null,
+            "notes": "Current official GitHub repository checked 2026-12-31; archived project is discontinued."
+          },
+          {
+            "id": "agent-framework-successor-2026-12-31",
+            "url": "https://learn.microsoft.com/en-us/agent-framework/user-guide/overview",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Microsoft describes Agent Framework as the direct successor to AutoGen, combining AutoGen and Semantic Kernel lessons with enterprise-ready orchestration."
+            ],
+            "reviewer": null,
+            "notes": "Current Microsoft Learn successor documentation checked 2026-12-31."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source enrichment; independent verification required."
+          "notes": "Draft official-source enrichment; independent verification required. Official sources rechecked 2026-12-31; profile remains in_progress pending independent verification."
         },
         "trust": {
           "securityClaims": [],
@@ -2050,11 +2113,11 @@
           "currency": null,
           "region": "Official vendor pages checked 2026-12-17; ambiguous currency values are not normalized.",
           "startingPrice": null,
-          "billingInterval": "unknown",
+          "billingInterval": "monthly",
           "billingUnit": "See plan entries; units differ by product.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.agno.com/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
@@ -2063,9 +2126,9 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "$0/month; unlimited usage and retention; local control plane and open-source runtime.",
+              "billingUnit": "Free $0/month; unlimited runtime/serving and local control plane; no compute/storage/retention fees charged by Agno.",
               "evidenceRefs": [
-                "vendor-pricing-1025-2026-12-17"
+                "official-pricing-refresh-1025-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -2075,9 +2138,9 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Displayed $150/month; one live AgentOS connection and 3 team seats.",
+              "billingUnit": "Displayed $150/month; one live AgentOS connection, 3 seats, RBAC and email support. Add-ons: $30/seat/month, $95/live connection/month, $300/month SAML SSO.",
               "evidenceRefs": [
-                "vendor-pricing-1025-2026-12-17"
+                "official-pricing-refresh-1025-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -2087,20 +2150,31 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom annual contract; governance, end-user identity, compliance and support SLA.",
+              "billingUnit": "Custom annual contract with governance, end-user identity, compliance and support SLA.",
               "evidenceRefs": [
-                "vendor-pricing-1025-2026-12-17"
+                "official-pricing-refresh-1025-2026-12-31"
               ],
               "priceNotes": null
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Official pricing: Free $0/month; Pro displayed $150/month with one live AgentOS connection and three seats; Enterprise custom. Currency code not explicitly identified, so Pro numeric amount remains null.",
+          "pricingNotes": "Runtime and serving agents are free/open source; Agno charges for the Control Plane. Free $0/month; Pro displayed $150/month (1 live AgentOS, 3 seats); Enterprise custom annual. Add-ons $30/seat, $95/live connection and $300 SAML SSO. Currency not ISO-qualified; free-trial duration unknown.",
           "freePlanEvidenceRefs": [
-            "vendor-pricing-1025-2026-12-17",
-            "vendor-product-1025-2026-12-17"
-          ]
+            "official-pricing-refresh-1025-2026-12-31"
+          ],
+          "freeTrialEvidenceRefs": [
+            "official-pricing-refresh-1025-2026-12-31"
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "full_featured",
+            "notes": "Official pricing page offers a free trial; duration and card requirement not stated.",
+            "evidenceRefs": [
+              "official-pricing-refresh-1025-2026-12-31"
+            ]
+          }
         },
         "evidence": [
           {
@@ -2145,14 +2219,27 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Existing Firecrawl batch 005 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "official-pricing-refresh-1025-2026-12-31",
+            "url": "https://www.agno.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current Agno pricing: Free $0/month; Pro $150/month includes one live AgentOS connection and 3 team seats; Enterprise custom annual contract. Add-ons: $30/month per extra seat, $95/month per extra live connection, $300/month SAML SSO.",
+              "Runtime and serving agents are free/open source at any scale; paid control plane features are the commercial product. Page offers a free trial but does not state duration."
+            ],
+            "reviewer": null,
+            "notes": "Current official Agno pricing page rechecked 2026-12-31; dollar symbol is not ISO-qualified."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source enrichment; independent verification required."
+          "notes": "Draft official-source enrichment; independent verification required. Official sources rechecked 2026-12-31; profile remains in_progress pending independent verification."
         },
         "trust": {
           "securityClaims": [],
