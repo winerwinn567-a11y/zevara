@@ -31,3 +31,11 @@
 ## Next
 
 Continue with IDs 821–830 only after reconciling their catalog identity and all existing manifests. Do not repeat 811–820.
+
+## Cross-cohort integrity correction discovered during CI — 30 December 2026
+
+- A full-catalog regression run exposed a pre-existing duplicate Coupa profile (ID 801): one richer record already existed in `pricing-2026-12-official-source-181-190-801-001.json`, while a second, thinner draft had been added to `pricing-2026-12-official-source-796-805-001.json`. The AWS Marketplace evidence from the newer draft was merged into the older authoritative profile, and the duplicate was removed from the 796–805 file. ID 801 now has one enrichment record; no profile data was discarded.
+- The same regression found ID 820's new evidence URL had a case-sensitive canonical URL mismatch. The evidence and pricingPageUrl were aligned to the exact official Sezzle URL.
+- A separate existing mismatch on Autodesk Forma (ID 725) was also found: the current pricingPageUrl pointed to an older URL while the 30-Dec evidence referenced the canonical Site Design purchase URL. The primary URL and plan evidence references were aligned; the Buildings bundle remains separately evidenced.
+- A regression run on the intermediate commit `e77dd515` still failed only on the Autodesk Forma URL/date mismatch; that mismatch was corrected in commit `2b3f9b57`. Exact-head CI for the new head must complete before any pass is claimed.
+- All work remains on the existing Draft PR #208 branch. No merge or Production deployment.
