@@ -1324,48 +1324,69 @@
         },
         "pricing": {
           "pricingModel": "usage_based",
-          "freePlan": "unknown",
-          "freeTrial": "unknown",
+          "freePlan": "no",
+          "freeTrial": "yes",
           "currency": null,
           "region": "Official vendor sources checked 2026-12-17. Prices are normalized only where the source explicitly identifies ISO currency.",
           "startingPrice": null,
-          "billingInterval": "unknown",
+          "billingInterval": "usage_based",
           "billingUnit": "See individual plan entries; plan units differ.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://www.ai21.com/pricing",
-          "checkedAt": "2026-12-17",
+          "pricingPageUrl": "https://www.ai21.com/pricing/",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
-              "name": "Jamba API usage",
+              "name": "Free Trial",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "one_time",
+              "billingUnit": "$10 API credits for 7 days; no credit card required.",
+              "evidenceRefs": [
+                "official-pricing-refresh-1001-2026-12-31",
+                "official-pricing-refresh-1001-2026-12-31"
+              ]
+            },
+            {
+              "name": "Pay As You Go",
               "status": "available",
               "price": null,
               "currency": null,
               "billingInterval": "usage_based",
-              "billingUnit": "Token-based API usage; current model-specific rates require confirmation on official pricing page",
+              "billingUnit": "Token-based. Jamba Mini $0.20/1M input and $0.40/1M output tokens; Jamba Large $2/1M input and $8/1M output tokens. Dollar symbols not ISO-qualified.",
               "evidenceRefs": [
-                "vendor-pricing-1001-2026-12-17",
-                "vendor-product-1001-2026-12-17"
-              ],
-              "priceNotes": "Official pricing endpoint is referenced by AI21; numeric prices were not verified from a current accessible first-party page, so no rates are inferred."
+                "official-pricing-refresh-1001-2026-12-31",
+                "official-pricing-refresh-1001-2026-12-31"
+              ]
             },
             {
-              "name": "Enterprise",
+              "name": "Custom Plan",
               "status": "custom_quote",
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Enterprise arrangements",
+              "billingUnit": "Volume discounts, premium API rate limits, private cloud hosting and dedicated support.",
               "evidenceRefs": [
-                "vendor-pricing-1001-2026-12-17",
-                "vendor-product-1001-2026-12-17"
-              ],
-              "priceNotes": "Contact AI21 for enterprise arrangements; no public quote captured."
+                "official-pricing-refresh-1001-2026-12-31"
+              ]
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Pricing and availability reflect official sources checked on 2026-12-17. Ambiguous currency symbols are not normalized. Bundled prices are not attributed to individual products. Independent review required."
+          "pricingNotes": "Pay As You Go usage-based model; new accounts receive $10 credits for 7 days with no card. Jamba Mini and Large token rates are published; cloud-hosted model usage through AWS/Azure is priced by the cloud provider. Numeric price fields remain null because currency ISO code is not explicit.",
+          "freeTrialEvidenceRefs": [
+            "official-pricing-refresh-1001-2026-12-31"
+          ],
+          "trialDetails": {
+            "durationDays": 7,
+            "creditCardRequired": "no",
+            "trialType": "credit_based",
+            "notes": "$10 API credits valid for 7 days; current pricing page supersedes older documentation that mentioned three months.",
+            "evidenceRefs": [
+              "official-pricing-refresh-1001-2026-12-31"
+            ]
+          }
         },
         "evidence": [
           {
@@ -1391,14 +1412,27 @@
             ],
             "reviewer": null,
             "notes": "Official vendor source checked 2026-12-17; draft evidence only, independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-1001-2026-12-31",
+            "url": "https://www.ai21.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "AI21 pricing page offers Pay As You Go usage-based API/SDK access, unlimited seats and a $10 credit for a 7-day free trial with no card required.",
+              "Jamba Mini: $0.20 per 1M input tokens and $0.40 per 1M output tokens. Jamba Large: $2 per 1M input tokens and $8 per 1M output tokens. Custom plans offer volume discounts, premium rate limits and private cloud hosting."
+            ],
+            "reviewer": null,
+            "notes": "Current AI21 pricing page rechecked 2026-12-31; dollar symbols are not ISO-qualified."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source enrichment. Independent verification still required; do not mark verified."
+          "notes": "Draft official-source enrichment. Independent verification still required; do not mark verified. Official sources rechecked 2026-12-31; profile remains in_progress pending independent verification."
         },
         "trust": {
           "securityClaims": [],
@@ -1509,82 +1543,91 @@
         },
         "pricing": {
           "pricingModel": "subscription",
-          "freePlan": "unknown",
+          "freePlan": "yes",
           "freeTrial": "unknown",
-          "currency": null,
-          "region": "Official vendor sources checked 2026-12-17. Prices are normalized only where the source explicitly identifies ISO currency.",
-          "startingPrice": null,
-          "billingInterval": "unknown",
+          "currency": "USD",
+          "region": "USD starting price from official FAQ; subscription page may render local currency by region.",
+          "startingPrice": 4.99,
+          "billingInterval": "monthly",
           "billingUnit": "See individual plan entries; plan units differ.",
           "minimumSeats": null,
           "pricingPageUrl": "https://poe.com/subscription_plans",
-          "checkedAt": "2026-12-17",
-          "status": "current",
+          "checkedAt": "2026-12-31",
+          "status": "requires_confirmation",
           "plans": [
             {
               "name": "10,000 points/day",
               "status": "available",
-              "price": 49.99,
-              "currency": "USD",
-              "billingInterval": "annually",
-              "billingUnit": "Annual subscription",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "Point-allocation subscription; monthly and annual options. Current local display differs by region; exact price for the user's checkout region must be confirmed.",
               "evidenceRefs": [
-                "vendor-pricing-1002-2026-12-17"
+                "official-pricing-refresh-1002-2026-12-31",
+                "official-pricing-refresh-1002-2026-12-31"
               ],
               "priceNotes": "Official page lists $49.99/year and states prices shown in US dollars."
             },
             {
               "name": "660,000 points/month",
               "status": "available",
-              "price": 199.99,
-              "currency": "USD",
-              "billingInterval": "annually",
-              "billingUnit": "Annual subscription",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "Point-allocation subscription; monthly and annual options. Current local display differs by region; exact price for the user's checkout region must be confirmed.",
               "evidenceRefs": [
-                "vendor-pricing-1002-2026-12-17"
+                "official-pricing-refresh-1002-2026-12-31",
+                "official-pricing-refresh-1002-2026-12-31"
               ],
               "priceNotes": "Official page lists $199.99/year."
             },
             {
               "name": "1.65 million points/month",
               "status": "available",
-              "price": 499.99,
-              "currency": "USD",
-              "billingInterval": "annually",
-              "billingUnit": "Annual subscription",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "Point-allocation subscription; monthly and annual options. Current local display differs by region; exact price for the user's checkout region must be confirmed.",
               "evidenceRefs": [
-                "vendor-pricing-1002-2026-12-17"
+                "official-pricing-refresh-1002-2026-12-31",
+                "official-pricing-refresh-1002-2026-12-31"
               ],
               "priceNotes": "Official page lists $499.99/year."
             },
             {
               "name": "3.3 million points/month",
               "status": "available",
-              "price": 999.99,
-              "currency": "USD",
-              "billingInterval": "annually",
-              "billingUnit": "Annual subscription",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "Point-allocation subscription; monthly and annual options. Current local display differs by region; exact price for the user's checkout region must be confirmed.",
               "evidenceRefs": [
-                "vendor-pricing-1002-2026-12-17"
+                "official-pricing-refresh-1002-2026-12-31",
+                "official-pricing-refresh-1002-2026-12-31"
               ],
               "priceNotes": "Official page lists $999.99/year."
             },
             {
               "name": "8.25 million points/month",
               "status": "available",
-              "price": 2499.99,
-              "currency": "USD",
-              "billingInterval": "annually",
-              "billingUnit": "Annual subscription",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "Point-allocation subscription; monthly and annual options. Current local display differs by region; exact price for the user's checkout region must be confirmed.",
               "evidenceRefs": [
-                "vendor-pricing-1002-2026-12-17"
+                "official-pricing-refresh-1002-2026-12-31",
+                "official-pricing-refresh-1002-2026-12-31"
               ],
               "priceNotes": "Official page lists $2,499.99/year."
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Pricing and availability reflect official sources checked on 2026-12-17. Ambiguous currency symbols are not normalized. Bundled prices are not attributed to individual products. Independent review required."
+          "pricingNotes": "Poe has a Free plan and paid monthly/annual point-allocation subscriptions. Official help center states subscriptions start at USD $4.99/month; the subscription page's captured regional rendering showed GBP despite text saying USD, so individual tier prices remain null and status requires_confirmation until locale is reconciled. Points may be daily or monthly and generally do not roll over.",
+          "freePlanEvidenceRefs": [
+            "official-pricing-refresh-1002-2026-12-31",
+            "official-pricing-refresh-1002-2026-12-31"
+          ]
         },
         "evidence": [
           {
@@ -1598,14 +1641,27 @@
             ],
             "reviewer": null,
             "notes": "Official vendor source checked 2026-12-17; draft evidence only, independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-1002-2026-12-31",
+            "url": "https://poe.com/subscription_plans",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current Poe subscription page lists monthly and annual subscriptions with point allocations that may be daily or monthly; unused points generally do not roll over unless specified.",
+              "The page text says prices are in US dollars, but the retrieved regional rendering showed GBP values; pricing may vary by region/tax/currency conversion."
+            ],
+            "reviewer": null,
+            "notes": "Current subscription page rechecked 2026-12-31; regional display conflict retained, do not normalize tier prices."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source enrichment. Independent verification still required; do not mark verified."
+          "notes": "Draft official-source enrichment. Independent verification still required; do not mark verified. Official sources rechecked 2026-12-31; profile remains in_progress pending independent verification."
         },
         "trust": {
           "securityClaims": [],
@@ -1716,29 +1772,41 @@
         },
         "pricing": {
           "pricingModel": "usage_based",
-          "freePlan": "unknown",
-          "freeTrial": "unknown",
+          "freePlan": "yes",
+          "freeTrial": "no",
           "currency": null,
           "region": "Official vendor sources checked 2026-12-17. Prices are normalized only where the source explicitly identifies ISO currency.",
           "startingPrice": null,
-          "billingInterval": "unknown",
+          "billingInterval": "usage_based",
           "billingUnit": "See individual plan entries; plan units differ.",
           "minimumSeats": null,
           "pricingPageUrl": "https://console.groq.com/docs/models",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
-              "name": "Developer API usage",
+              "name": "Free tier",
               "status": "available",
               "price": null,
               "currency": null,
               "billingInterval": "usage_based",
-              "billingUnit": "Per model token or audio unit; see model-specific pricing table",
+              "billingUnit": "Free developer tier with lower model-specific rate limits; limits vary by model.",
               "evidenceRefs": [
-                "vendor-pricing-1003-2026-12-17"
-              ],
-              "priceNotes": "Official model documentation lists per-model usage prices and developer rate limits. Displayed dollar symbols were not normalized because the official page did not explicitly identify ISO currency."
+                "official-pricing-refresh-1003-2026-12-31",
+                "official-pricing-refresh-1003-2026-12-31"
+              ]
+            },
+            {
+              "name": "Developer tier",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "Pay-as-you-go model token/audio pricing; higher rate limits, Flex and Batch processing, chat support and spend limits. Monthly arrears/progressive billing; payment method required.",
+              "evidenceRefs": [
+                "official-pricing-refresh-1003-2026-12-31",
+                "official-pricing-refresh-1003-2026-12-31"
+              ]
             },
             {
               "name": "Enterprise models",
@@ -1746,16 +1814,18 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Contact Sales",
+              "billingUnit": "Selected production models list Contact Sales for pricing and rate limits.",
               "evidenceRefs": [
-                "vendor-pricing-1003-2026-12-17"
-              ],
-              "priceNotes": "Some production models list Contact Sales for price and rate limits."
+                "official-pricing-refresh-1003-2026-12-31"
+              ]
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Pricing and availability reflect official sources checked on 2026-12-17. Ambiguous currency symbols are not normalized. Bundled prices are not attributed to individual products. Independent review required."
+          "pricingNotes": "GroqCloud has Free and Developer tiers; Developer is pay-as-you-go and billed monthly or at progressive thresholds. Rates are per model and token/audio unit; some enterprise models are sales-led. Occasional promotional credits are not a standard free trial. Dollar symbols are not ISO-qualified.",
+          "freePlanEvidenceRefs": [
+            "official-pricing-refresh-1003-2026-12-31"
+          ]
         },
         "evidence": [
           {
@@ -1769,14 +1839,27 @@
             ],
             "reviewer": null,
             "notes": "Official vendor source checked 2026-12-17; draft evidence only, independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-1003-2026-12-31",
+            "url": "https://console.groq.com/docs/models",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current Groq model table lists model-specific prices per 1M input/output tokens or audio units, with Developer-plan rate limits; some enterprise production models require sales contact.",
+              "Preview models are marked for evaluation only and may be discontinued; do not treat preview pricing as production availability."
+            ],
+            "reviewer": null,
+            "notes": "Current official model table rechecked 2026-12-31; prices remain model-specific and dollar symbols are not ISO-qualified."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source enrichment. Independent verification still required; do not mark verified."
+          "notes": "Draft official-source enrichment. Independent verification still required; do not mark verified. Official sources rechecked 2026-12-31; profile remains in_progress pending independent verification."
         },
         "trust": {
           "securityClaims": [],
@@ -1895,15 +1978,15 @@
         "pricing": {
           "pricingModel": "mixed",
           "freePlan": "yes",
-          "freeTrial": "unknown",
+          "freeTrial": "yes",
           "currency": null,
           "region": "Official vendor sources checked 2026-12-17. Prices are normalized only where the source explicitly identifies ISO currency.",
           "startingPrice": null,
-          "billingInterval": "unknown",
+          "billingInterval": "monthly",
           "billingUnit": "See individual plan entries; plan units differ.",
           "minimumSeats": null,
           "pricingPageUrl": "https://wandb.ai/site/pricing/",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
@@ -1914,7 +1997,8 @@
               "billingInterval": "monthly",
               "billingUnit": "Free cloud plan",
               "evidenceRefs": [
-                "vendor-pricing-1004-2026-12-17"
+                "vendor-pricing-1004-2026-12-17",
+                "official-pricing-refresh-1004-2026-12-31"
               ],
               "priceNotes": "Official page lists $0/month; currency not explicitly ISO-qualified. Free access is recorded as a free-plan fact; numeric zero is omitted because no ISO currency applies."
             },
@@ -1924,9 +2008,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Starts at $60/month",
+              "billingUnit": "Starts at $60/month; monthly or annual upfront billing; 30-day free trial. Dollar symbol not ISO-qualified.",
               "evidenceRefs": [
-                "vendor-pricing-1004-2026-12-17"
+                "official-pricing-refresh-1004-2026-12-31",
+                "official-pricing-refresh-1004-2026-12-31"
               ],
               "priceNotes": "Official page lists starting price $60/month and a 30-day free trial; currency not explicitly ISO-qualified."
             },
@@ -1938,7 +2023,8 @@
               "billingInterval": "custom",
               "billingUnit": "Custom plan",
               "evidenceRefs": [
-                "vendor-pricing-1004-2026-12-17"
+                "vendor-pricing-1004-2026-12-17",
+                "official-pricing-refresh-1004-2026-12-31"
               ],
               "priceNotes": "Official page identifies custom enterprise pricing."
             },
@@ -1950,7 +2036,8 @@
               "billingInterval": "unknown",
               "billingUnit": "Free for personal projects only; corporate use not allowed",
               "evidenceRefs": [
-                "vendor-pricing-1004-2026-12-17"
+                "vendor-pricing-1004-2026-12-17",
+                "official-pricing-refresh-1004-2026-12-31"
               ],
               "priceNotes": "Official page lists personal local deployment as $0/month. Free access is recorded as a free-plan fact; numeric zero is omitted because no ISO currency applies."
             }
@@ -1960,7 +2047,21 @@
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Pricing and availability reflect official sources checked on 2026-12-17. Ambiguous currency symbols are not normalized. Bundled prices are not attributed to individual products. Independent review required."
+          "pricingNotes": "Free cloud plan, Pro from $60/month with 30-day trial, Enterprise custom, and Personal self-hosted free for non-commercial personal projects only. Academic Pro license eligibility is restricted to non-commercial academic research. Weave ingestion, inference and storage are separate usage charges. Currency remains unnormalized.",
+          "freeTrialEvidenceRefs": [
+            "official-pricing-refresh-1004-2026-12-31",
+            "official-pricing-refresh-1004-2026-12-31"
+          ],
+          "trialDetails": {
+            "durationDays": 30,
+            "creditCardRequired": "unknown",
+            "trialType": "full_featured",
+            "notes": "W&B Pro trial is 30 days unless another period is designated; payment method requirement not stated in pricing page.",
+            "evidenceRefs": [
+              "official-pricing-refresh-1004-2026-12-31",
+              "official-pricing-refresh-1004-2026-12-31"
+            ]
+          }
         },
         "evidence": [
           {
@@ -1974,14 +2075,27 @@
             ],
             "reviewer": null,
             "notes": "Official vendor source checked 2026-12-17; draft evidence only, independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-1004-2026-12-31",
+            "url": "https://wandb.ai/site/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current W&B pricing: Free cloud plan; Pro starts at $60/month billed monthly or annually and includes a 30-day free trial; Enterprise custom; Personal local deployment is free for personal projects only and cannot be used for corporate work.",
+              "Eligible academic institutions can receive a free Pro license for non-commercial research, up to 100 seats and 200 GB cloud storage; Weave data ingestion, inference and storage are separately usage-billed."
+            ],
+            "reviewer": null,
+            "notes": "Current W&B pricing page rechecked 2026-12-31; dollar symbol is not ISO-qualified."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source enrichment. Independent verification still required; do not mark verified."
+          "notes": "Draft official-source enrichment. Independent verification still required; do not mark verified. Official sources rechecked 2026-12-31; profile remains in_progress pending independent verification."
         },
         "trust": {
           "securityClaims": [],
@@ -2022,7 +2136,7 @@
           "productName": "Flowise",
           "productUrl": "https://flowiseai.com/",
           "officialHomepageUrl": "https://flowiseai.com/",
-          "lifecycleStatus": "active",
+          "lifecycleStatus": "discontinued",
           "formerlyKnownAs": []
         },
         "overview": {
@@ -2094,62 +2208,22 @@
           "apiAvailability": "public_api"
         },
         "pricing": {
-          "pricingModel": "mixed",
-          "freePlan": "yes",
+          "pricingModel": "unknown",
+          "freePlan": "unknown",
           "freeTrial": "unknown",
           "currency": null,
-          "region": "Official vendor sources checked 2026-12-17. Prices are normalized only where the source explicitly identifies ISO currency.",
+          "region": null,
           "startingPrice": null,
           "billingInterval": "unknown",
-          "billingUnit": "See individual plan entries; plan units differ.",
+          "billingUnit": "Flowise official operations ended; historical cloud plan prices are not treated as currently purchasable.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://flowiseai.com/",
-          "checkedAt": "2026-12-17",
-          "status": "current",
-          "plans": [
-            {
-              "name": "Free",
-              "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "monthly",
-              "billingUnit": "2 flows/assistants, 100 predictions/month, 5 MB storage",
-              "evidenceRefs": [
-                "vendor-pricing-1005-2026-12-17"
-              ],
-              "priceNotes": "Official site lists $0/month; currency not explicitly ISO-qualified. Free access is recorded as a free-plan fact; numeric zero is omitted because no ISO currency applies."
-            },
-            {
-              "name": "Starter",
-              "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "monthly",
-              "billingUnit": "10,000 predictions/month, 1 GB storage",
-              "evidenceRefs": [
-                "vendor-pricing-1005-2026-12-17"
-              ],
-              "priceNotes": "Official site lists $35/month and first month free; currency not explicitly ISO-qualified."
-            },
-            {
-              "name": "Pro",
-              "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "monthly",
-              "billingUnit": "50,000 predictions/month, 10 GB storage, workspaces and users",
-              "evidenceRefs": [
-                "vendor-pricing-1005-2026-12-17"
-              ],
-              "priceNotes": "Official site lists $65/month; currency not explicitly ISO-qualified."
-            }
-          ],
-          "freePlanEvidenceRefs": [
-            "vendor-pricing-1005-2026-12-17"
-          ],
+          "pricingPageUrl": null,
+          "checkedAt": "2026-12-31",
+          "status": "outdated",
+          "plans": [],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Pricing and availability reflect official sources checked on 2026-12-17. Ambiguous currency symbols are not normalized. Bundled prices are not attributed to individual products. Independent review required."
+          "pricingNotes": "Flowise announced wind-down 2026-07-29, repository archive 2026-08-10 and EOL 2026-08-31. The official homepage may still show historical Free/Starter/Pro pricing, but those offers are not treated as currently purchasable. Apache 2.0 source remains forkable; community forks are separate projects."
         },
         "evidence": [
           {
@@ -2163,14 +2237,27 @@
             ],
             "reviewer": null,
             "notes": "Official vendor source checked 2026-12-17; draft evidence only, independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-1005-2026-12-31",
+            "url": "https://flowiseai.com/sunset",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Flowise announced wind-down on 2026-07-29, effective code freeze immediately; GitHub repository archived 2026-08-10; official team presence ended and end-of-life milestone was 2026-08-31.",
+              "The official announcement says the Apache 2.0 source remains visible and may be forked, but official Flowise operations and maintenance are wound down."
+            ],
+            "reviewer": null,
+            "notes": "Official Flowise sunset announcement checked 2026-12-31; service and OSS project lifecycle are distinguished."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source enrichment. Independent verification still required; do not mark verified."
+          "notes": "Draft official-source enrichment. Independent verification still required; do not mark verified. Official sources rechecked 2026-12-31; profile remains in_progress pending independent verification. Official project EOL confirmed; lifecycleStatus discontinued. Full profile remains in_progress pending catalog QA."
         },
         "trust": {
           "securityClaims": [],
