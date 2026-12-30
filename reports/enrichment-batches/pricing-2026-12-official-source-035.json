@@ -66,7 +66,7 @@
           "billingInterval": "custom",
           "billingUnit": "Quote estimate depends on enabled channels and sending volume; no public numeric price captured.",
           "pricingPageUrl": "https://iterable.com/request-a-demo/",
-          "checkedAt": "2026-12-26",
+          "checkedAt": "2026-12-30",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -112,6 +112,20 @@
             ],
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "iterable-pricing-current-2026-12-30",
+            "url": "https://iterable.com/marketing-automation/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Iterable pricing is tailored to each brand based on audience size, channels used and required features.",
+              "Buyers are directed to request a demo and receive a quote; no public numeric price is displayed on the official route.",
+              "Current product messaging describes cross-channel journeys across email, SMS, RCS, push and in-app."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Iterable marketing automation page and pricing FAQ rechecked 2026-12-30; keep free-plan/trial terms unknown."
           }
         ],
         "review": {
@@ -180,7 +194,7 @@
           "billingInterval": "usage_based",
           "billingUnit": "Flex free-to-start with metered email, webhooks, active profiles and stored-profile packs; Premium starts at $1,000/month billed yearly; Enterprise custom.",
           "pricingPageUrl": "https://customer.io/pricing/",
-          "checkedAt": "2026-12-26",
+          "checkedAt": "2026-12-30",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -225,15 +239,16 @@
             "customerio-pricing"
           ],
           "freeTrialEvidenceRefs": [
-            "customerio-pricing"
+            "customerio-pricing",
+            "customerio-pricing-current-2026-12-30"
           ],
           "trialDetails": {
             "durationDays": 14,
             "creditCardRequired": "unknown",
-            "trialType": "limited",
-            "notes": "14-day trial shown for Premium; card requirement and exact feature scope require confirmation.",
+            "trialType": "unknown",
+            "notes": "The official pricing page advertises a 14-day trial for Premium; card requirement and detailed feature scope are not stated.",
             "evidenceRefs": [
-              "customerio-pricing"
+              "customerio-pricing-current-2026-12-30"
             ]
           },
           "limits": [
@@ -284,9 +299,57 @@
               "evidenceRefs": [
                 "customerio-pricing"
               ]
+            },
+            {
+              "metric": "LLM run credits",
+              "planName": "Flex",
+              "value": 100000,
+              "unit": "credits",
+              "period": "plan",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "customerio-pricing-current-2026-12-30"
+              ]
+            },
+            {
+              "metric": "AI Agent credits",
+              "planName": "Flex",
+              "value": 100000,
+              "unit": "credits",
+              "period": "plan",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "customerio-pricing-current-2026-12-30"
+              ]
+            },
+            {
+              "metric": "User seats",
+              "planName": "Flex",
+              "value": "unlimited",
+              "unit": "seats",
+              "period": "plan",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "customerio-pricing-current-2026-12-30"
+              ]
+            },
+            {
+              "metric": "Push, in-app and Slack messaging",
+              "planName": "Flex",
+              "value": "unlimited",
+              "unit": "messaging",
+              "period": "plan",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "customerio-pricing-current-2026-12-30"
+              ]
             }
           ],
-          "pricingNotes": "Flex has several independent meters; do not reduce it to a single per-seat price. SMS is charged at carrier rates. Premium starts at $1,000/month billed yearly and offers a 14-day trial. Currency shown as USD on official pricing page. Current official pricing page rechecked 2026-12-26: Flex free-to-start with 250 profiles, usage-based; Essentials from $100/month for 5K profiles; Premium from $1,000/month; Enterprise custom. Email/webhook and active-profile usage rates are separate. Dollar ISO code not explicit; numeric fields remain null."
+          "pricingNotes": "Official Customer.io pricing page rechecked 2026-12-30. Flex is free to start/pay-as-you-go with no monthly plan fee and prepaid wallet credits; includes 250 active profiles, 250 stored profiles, 50 segments, 2 workspaces, 100k LLM run credits, 100k AI Agent credits, unlimited seats, push, in-app and Slack. Email is USD 0.55/1,000 sends; webhooks USD 0.55/1,000 calls; active profiles include 250 then USD 0.02/profile; stored-profile packs start at USD 30/month. Premium starts at USD 1,000/month billed yearly and has a 14-day trial; Enterprise is custom. Keep the distinct usage meters separate; do not compress into a per-seat rate."
         },
         "evidence": [
           {
@@ -327,6 +390,21 @@
             ],
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "customerio-pricing-current-2026-12-30",
+            "url": "https://customer.io/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Flex is free to start/pay-as-you-go and includes 250 active profiles, 250 stored profiles, 50 segments and 2 workspaces.",
+              "Flex includes 100,000 LLM run credits, 100,000 AI Agent credits, unlimited seats, push, in-app and Slack.",
+              "Flex email is USD 0.55 per 1,000 sends; webhooks USD 0.55 per 1,000 calls; active profiles include 250 then USD 0.02 per profile; stored-profile packs start at USD 30/month.",
+              "Premium starts at USD 1,000/month billed yearly and offers a 14-day trial; Enterprise is custom."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Customer.io pricing page rechecked 2026-12-30. Flex metered charges remain separate; no per-seat inference."
           }
         ],
         "review": {
