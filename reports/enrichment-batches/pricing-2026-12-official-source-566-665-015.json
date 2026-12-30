@@ -1198,8 +1198,8 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "per_unit",
-          "freePlan": "unknown",
+          "pricingModel": "subscription",
+          "freePlan": "no",
           "freePlanEvidenceRefs": [
             "boulevard-pricing-20261217"
           ],
@@ -1209,49 +1209,70 @@
           ],
           "currency": null,
           "region": "Not conclusively identified by official source",
-          "startingPrice": null,
-          "billingInterval": "monthly",
-          "billingUnit": "Subscription plan is billed separately for each location. Salon & Spa plans are Essentials, Premier, Prestige and Enterprise; Medspa plans have Aesthetics Essentials, Premier, Prestige and Enterprise. Base subscription rates are in the account order form, not public.",
+          "startingPrice": 143,
+          "billingInterval": "annually",
+          "billingUnit": "Per location/month. Essentials displays $143/month equivalent billed annually for one location and up to 5 providers (monthly option $159); Premier and Prestige display limited-time new-customer rates $234 and $328 per location/month (regularly $293 and $410). Published plans receive 10% off monthly price with annual billing; add-ons, processing and excess messages are separate. Dollar symbol without explicit ISO currency code.",
           "minimumSeats": null,
-          "pricingPageUrl": null,
-          "checkedAt": "2026-12-17",
-          "status": "custom_quote",
+          "pricingPageUrl": "https://www.joinblvd.com/pricing",
+          "checkedAt": "2026-12-30",
+          "status": "current",
           "plans": [
             {
               "name": "Essentials",
-              "status": "custom_quote",
-              "price": null,
+              "status": "available",
+              "price": 143,
               "currency": null,
-              "billingInterval": "custom",
+              "billingInterval": "annually",
+              "billingUnit": "$143/month equivalent billed annually for one location, up to 5 bookable providers; monthly option $159/month.",
               "evidenceRefs": [
-                "boulevard-pricing-20261217"
+                "boulevard-pricing-current-2026-12-30"
               ],
-              "billingUnit": "Core tools for small teams; billed per location; subscription amount appears on the account invoice.",
-              "priceNotes": "No numeric price is recorded because the official source does not publish an explicit ISO-currency amount."
+              "priceOptions": [
+                {
+                  "price": 159,
+                  "currency": null,
+                  "billingInterval": "monthly",
+                  "billingUnit": "per location/month",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "boulevard-pricing-current-2026-12-30"
+                  ]
+                },
+                {
+                  "price": 143,
+                  "currency": null,
+                  "billingInterval": "annually",
+                  "billingUnit": "per location/month equivalent billed annually",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "boulevard-pricing-current-2026-12-30"
+                  ]
+                }
+              ]
             },
             {
               "name": "Premier",
-              "status": "custom_quote",
-              "price": null,
+              "status": "available",
+              "price": 234,
               "currency": null,
-              "billingInterval": "custom",
+              "billingInterval": "monthly",
+              "billingUnit": "Limited-time new-customer rate $234/month per location (regularly $293); annual billing reduces the monthly price by 10%; provider count unlimited.",
               "evidenceRefs": [
-                "boulevard-pricing-20261217"
-              ],
-              "billingUnit": "Advanced booking, staff and operational features; billed per location.",
-              "priceNotes": "No numeric price is recorded because the official source does not publish an explicit ISO-currency amount."
+                "boulevard-pricing-current-2026-12-30"
+              ]
             },
             {
               "name": "Prestige",
-              "status": "custom_quote",
-              "price": null,
+              "status": "available",
+              "price": 328,
               "currency": null,
-              "billingInterval": "custom",
+              "billingInterval": "monthly",
+              "billingUnit": "Limited-time new-customer rate $328/month per location (regularly $410); annual billing reduces the monthly price by 10%; provider count unlimited.",
               "evidenceRefs": [
-                "boulevard-pricing-20261217"
-              ],
-              "billingUnit": "Includes Premier plus more bundled value for established, high-volume businesses.",
-              "priceNotes": "No numeric price is recorded because the official source does not publish an explicit ISO-currency amount."
+                "boulevard-pricing-current-2026-12-30"
+              ]
             },
             {
               "name": "Enterprise",
@@ -1259,13 +1280,13 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
+              "billingUnit": "Bespoke quote for larger or more complex operations.",
               "evidenceRefs": [
-                "boulevard-pricing-20261217"
-              ],
-              "billingUnit": "Fully custom plan for large or multi-location operations.",
-              "priceNotes": "No numeric price is recorded because the official source does not publish an explicit ISO-currency amount."
+                "boulevard-pricing-current-2026-12-30"
+              ]
             }
-          ]
+          ],
+          "pricingNotes": "Current official page publishes Essentials, Premier and Prestige per-location pricing. Essentials is $159/month or $143/month equivalent billed annually (one location, up to 5 providers). Premier is currently displayed at $234/month (regular $293) and Prestige at $328/month (regular $410), both limited-time new-customer offers. Annual billing reduces published monthly prices by 10%. Enterprise is individually quoted. Add-ons, payment processing, excess texts/emails and card reader are billed separately. Dollar symbol has no ISO currency code."
         },
         "evidence": [
           {
@@ -1283,6 +1304,23 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Boulevard Support Center billing article updated November 3, 2026. Pricing is per location and specific rates are account/order-form based."
+          },
+          {
+            "id": "boulevard-pricing-current-2026-12-30",
+            "url": "https://www.joinblvd.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Essentials covers one location and up to five bookable providers; current display is $143/month equivalent billed annually, with monthly option $159.",
+              "Premier is displayed at $234/month per location (regularly $293); Prestige at $328/month per location (regularly $410); marked limited-time new-customer offers.",
+              "Annual billing reduces the monthly price by 10% on published plans.",
+              "Enterprise is individually quoted; published plans charge per location.",
+              "Texts/emails beyond allowances, add-ons, payment processing and card reader are separate charges.",
+              "Dollar symbols are shown without an explicit ISO currency code."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
@@ -1345,7 +1383,7 @@
           "billingUnit": "Official page states pricing varies based on the firm's specific requirements and directs buyers to contact Yardi for pricing details or a demo.",
           "minimumSeats": null,
           "pricingPageUrl": null,
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "custom_quote",
           "plans": [
             {
@@ -1360,7 +1398,8 @@
               "billingUnit": "Pricing varies based on firm requirements; contact Yardi or request a demo.",
               "priceNotes": "No numeric price is recorded because the official source does not publish an explicit ISO-currency amount."
             }
-          ]
+          ],
+          "pricingNotes": "Current official Yardi Investment Suite page confirms pricing varies by firm-specific requirements and directs prospects to contact Yardi or request a product demo. No public numeric price, free plan or trial terms are shown."
         },
         "evidence": [
           {
@@ -1376,6 +1415,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Yardi Investment Suite page explicitly states that pricing varies by customer requirements."
+          },
+          {
+            "id": "yardi-investment-suite-pricing-current-2026-12-30",
+            "url": "https://www.yardi.com/suite/investment-suite/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Official Yardi Investment Suite page says pricing varies based on the firm's specific requirements.",
+              "Prospects are directed to contact Yardi for pricing details or arrange a product demo.",
+              "No public numeric price, free plan or trial terms are shown."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
@@ -1422,7 +1475,7 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "unknown",
+          "pricingModel": "custom_quote",
           "freePlan": "unknown",
           "freePlanEvidenceRefs": [
             "entrata-pricing-20261217"
@@ -1438,8 +1491,8 @@
           "billingUnit": "Official Entrata product page invites buyers to get a demo but does not show a numeric platform price or public rate card.",
           "minimumSeats": null,
           "pricingPageUrl": null,
-          "checkedAt": "2026-12-17",
-          "status": "unknown",
+          "checkedAt": "2026-12-30",
+          "status": "custom_quote",
           "plans": [
             {
               "name": "Entrata platform",
@@ -1453,7 +1506,8 @@
               "billingUnit": "Get a demo; public numeric subscription pricing is not displayed on the official product page.",
               "priceNotes": "No numeric price is recorded because the official source does not publish an explicit ISO-currency amount."
             }
-          ]
+          ],
+          "pricingNotes": "Current official Entrata demo route collects property type, number of properties and units, and invites prospective customers to book/watch a demo. No public numeric platform price or rate card is displayed; quote-based status is a safe commercial classification, not a claim that a specific price is published."
         },
         "evidence": [
           {
@@ -1469,6 +1523,19 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Entrata product page; no public rate card is shown, so pricing status remains unknown rather than assuming custom quote."
+          },
+          {
+            "id": "entrata-official-demo-current-2026-12-30",
+            "url": "https://www.entrata.com/demo",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Official demo form asks for property type, property count and unit count and offers a product demonstration.",
+              "The official demo route does not publish a numeric platform price or public rate card."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official demo route is evidence of sales-led evaluation; no numeric price inferred."
           }
         ],
         "review": {
