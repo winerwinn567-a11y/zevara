@@ -81,59 +81,68 @@
         },
         "pricing": {
           "pricingModel": "subscription",
-          "freePlan": "unknown",
-          "freeTrial": "unknown",
+          "freePlan": "no",
+          "freeTrial": "yes",
           "currency": null,
           "region": "Official vendor sources checked 2026-12-18; ambiguous dollar symbols are not normalized.",
           "startingPrice": null,
-          "billingInterval": "unknown",
-          "billingUnit": "See plan notes.",
+          "billingInterval": "custom",
+          "billingUnit": null,
           "minimumSeats": null,
           "pricingPageUrl": "https://spellbook.com/pricing",
-          "checkedAt": "2026-12-18",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
-              "name": "Associate",
+              "name": "Review / Associate",
               "status": "custom_quote",
               "price": null,
               "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "Custom quote based on users and scope; seven-day trial on request.",
+              "billingInterval": "custom",
+              "billingUnit": "Custom quote based on users and scope; Review and Associate are included in the Spellbook Suite, with exact package/access confirmed in the proposal.",
               "evidenceRefs": [
-                "vendor-pricing-1076-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1076-2026-12-31"
+              ]
             },
             {
-              "name": "Autonomous Contract Management",
+              "name": "Autonomous Contract Management (ACM)",
               "status": "custom_quote",
               "price": null,
               "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "Custom quote; demo required.",
+              "billingInterval": "custom",
+              "billingUnit": "Separately scoped custom quote for in-house legal teams; repository and implementation scope may affect price.",
               "evidenceRefs": [
-                "vendor-pricing-1076-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1076-2026-12-31"
+              ]
             },
             {
               "name": "Enterprise",
               "status": "custom_quote",
               "price": null,
               "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "Custom quote; contact sales.",
+              "billingInterval": "custom",
+              "billingUnit": "Custom team pricing; contact sales for scope, users, products and inclusions.",
               "evidenceRefs": [
-                "vendor-pricing-1076-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1076-2026-12-31"
+              ]
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Prices and availability recorded from official sources; currency codes are not inferred from dollar symbols.",
-          "freePlanEvidenceRefs": []
+          "pricingNotes": "Official Spellbook pricing is custom quote; user access, repository and ACM are separately scoped. Pricing FAQ advertises a seven-day trial, but exact products/features are confirmed by the vendor; larger organizations may request extended trials. No public numeric price or ISO currency is listed.",
+          "freePlanEvidenceRefs": [],
+          "freeTrialEvidenceRefs": [
+            "official-pricing-refresh-1076-2026-12-31"
+          ],
+          "trialDetails": {
+            "durationDays": 7,
+            "creditCardRequired": "unknown",
+            "trialType": "unknown",
+            "notes": "Official pricing FAQ advertises a seven-day trial. The vendor confirms which products/features are included; larger organizations may request an extended trial. Payment-card requirements are not stated.",
+            "evidenceRefs": [
+              "official-pricing-refresh-1076-2026-12-31"
+            ]
+          }
         },
         "evidence": [
           {
@@ -159,14 +168,26 @@
             ],
             "reviewer": null,
             "notes": "Independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-1076-2026-12-31",
+            "url": "https://spellbook.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official vendor source reviewed 2026-12-31."
+            ],
+            "reviewer": null,
+            "notes": "Official Spellbook pricing page says custom pricing and advertises a seven-day trial; trial scope is confirmed by the vendor."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-18",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source enrichment; independent verification required."
+          "notes": "Official source rechecked 2026-12-31; independent claim-level review remains required."
         },
         "trust": {
           "securityClaims": [],
@@ -263,97 +284,102 @@
         "pricing": {
           "pricingModel": "mixed",
           "freePlan": "yes",
-          "freeTrial": "unknown",
-          "currency": null,
-          "region": "Official vendor sources checked 2026-12-18; ambiguous dollar symbols are not normalized.",
+          "freeTrial": "yes",
+          "currency": "AUD",
+          "region": "Official page says all MoodleCloud plans are billed annually in AUD, but the current localized page renders INR values; exact AUD amounts are not exposed in the captured response and are held for confirmation.",
           "startingPrice": null,
-          "billingInterval": "unknown",
-          "billingUnit": "See plan notes.",
+          "billingInterval": "annually",
+          "billingUnit": null,
           "minimumSeats": null,
           "pricingPageUrl": "https://www.moodlecloud.com/standard-plans/",
-          "checkedAt": "2026-12-18",
-          "status": "current",
+          "checkedAt": "2026-12-31",
+          "status": "requires_confirmation",
           "plans": [
             {
               "name": "Moodle LMS self-hosted",
               "status": "available",
-              "price": null,
+              "price": 0,
               "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "No license fee; hosting and operations separate.",
+              "billingInterval": "one_time",
+              "billingUnit": "Free open-source LMS; hosting and operations are separate.",
               "evidenceRefs": [
-                "vendor-pricing-1077-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-product-refresh-1077-2026-12-31"
+              ]
             },
             {
               "name": "MoodleCloud Starter",
               "status": "available",
               "price": null,
-              "currency": null,
+              "currency": "AUD",
               "billingInterval": "annually",
-              "billingUnit": "AUD 170/year; 50 users, 2 GB.",
+              "billingUnit": "Annual plan; 50 users, 2 GB storage. Current localized display shows INR, while the page says all plans are billed in AUD; exact AUD amount held unknown.",
               "evidenceRefs": [
-                "vendor-pricing-1077-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1077-2026-12-31"
+              ]
             },
             {
               "name": "MoodleCloud Mini",
               "status": "available",
               "price": null,
-              "currency": null,
+              "currency": "AUD",
               "billingInterval": "annually",
-              "billingUnit": "AUD 270/year; 100 users, 5 GB.",
+              "billingUnit": "Annual plan; 100 users, 5 GB storage. Exact AUD amount not visible in current localized page capture.",
               "evidenceRefs": [
-                "vendor-pricing-1077-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1077-2026-12-31"
+              ]
             },
             {
               "name": "MoodleCloud Small",
               "status": "available",
               "price": null,
-              "currency": null,
+              "currency": "AUD",
               "billingInterval": "annually",
-              "billingUnit": "AUD 500/year; 200 users, 10 GB.",
+              "billingUnit": "Annual plan; 200 users, 10 GB storage. Exact AUD amount not visible in current localized page capture.",
               "evidenceRefs": [
-                "vendor-pricing-1077-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1077-2026-12-31"
+              ]
             },
             {
               "name": "MoodleCloud Medium",
               "status": "available",
               "price": null,
-              "currency": null,
+              "currency": "AUD",
               "billingInterval": "annually",
-              "billingUnit": "AUD 1,200/year; 500 users, 40 GB.",
+              "billingUnit": "Annual plan; 500 users, 40 GB storage. Exact AUD amount not visible in current localized page capture.",
               "evidenceRefs": [
-                "vendor-pricing-1077-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1077-2026-12-31"
+              ]
             },
             {
               "name": "MoodleCloud Standard",
               "status": "available",
               "price": null,
-              "currency": null,
+              "currency": "AUD",
               "billingInterval": "annually",
-              "billingUnit": "AUD 2,120/year; 750 users, 100 GB.",
+              "billingUnit": "Annual plan; 750 users, 100 GB storage. Exact AUD amount not visible in current localized page capture.",
               "evidenceRefs": [
-                "vendor-pricing-1077-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1077-2026-12-31"
+              ]
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Prices and availability recorded from official sources; currency codes are not inferred from dollar symbols.",
+          "pricingNotes": "Moodle LMS is free open-source software for self-hosting. MoodleCloud is a separate managed service with Starter (50 users/2 GB), Mini (100/5 GB), Small (200/10 GB), Medium (500/40 GB) and Standard (750/100 GB), all billed annually. Official page says charges are in AUD but currently renders localized INR price amounts; no canonical AUD amounts are visible in this capture, so all paid prices remain null and status requires confirmation. Starter trial is free and no-card; duration unknown.",
           "freePlanEvidenceRefs": [
-            "vendor-pricing-1077-2026-12-18",
-            "vendor-product-1077-2026-12-18"
-          ]
+            "official-product-refresh-1077-2026-12-31"
+          ],
+          "freeTrialEvidenceRefs": [
+            "official-pricing-refresh-1077-2026-12-31"
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "no",
+            "trialType": "unknown",
+            "notes": "MoodleCloud offers a free Starter-plan trial with no credit card required. Trial duration is not stated. This is separate from free self-hosted Moodle LMS.",
+            "evidenceRefs": [
+              "official-pricing-refresh-1077-2026-12-31"
+            ]
+          }
         },
         "evidence": [
           {
@@ -379,14 +405,38 @@
             ],
             "reviewer": null,
             "notes": "Independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-1077-2026-12-31",
+            "url": "https://www.moodlecloud.com/standard-plans/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official vendor source reviewed 2026-12-31."
+            ],
+            "reviewer": null,
+            "notes": "Official MoodleCloud page lists five annual plans, user/storage caps, no-card Starter trial, and states all plans are billed in AUD. Current localized page renders INR amounts, so canonical AUD amounts are held."
+          },
+          {
+            "id": "official-product-refresh-1077-2026-12-31",
+            "url": "https://moodle.org/",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official vendor source reviewed 2026-12-31."
+            ],
+            "reviewer": null,
+            "notes": "Official Moodle project homepage describes Moodle LMS as free open-source software; self-hosting is distinct from MoodleCloud."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-18",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source enrichment; independent verification required."
+          "notes": "Official source rechecked 2026-12-31; independent claim-level review remains required."
         },
         "trust": {
           "securityClaims": [],
@@ -481,36 +531,47 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "mixed",
-          "freePlan": "unknown",
-          "freeTrial": "unknown",
+          "pricingModel": "free",
+          "freePlan": "yes",
+          "freeTrial": "no",
           "currency": null,
           "region": "Official vendor sources checked 2026-12-18; ambiguous dollar symbols are not normalized.",
-          "startingPrice": null,
-          "billingInterval": "unknown",
-          "billingUnit": "See plan notes.",
+          "startingPrice": 0,
+          "billingInterval": "one_time",
+          "billingUnit": null,
           "minimumSeats": null,
           "pricingPageUrl": null,
-          "checkedAt": "2026-12-29",
-          "status": "requires_confirmation",
+          "checkedAt": "2026-12-31",
+          "status": "not_public",
           "plans": [
             {
-              "name": "Open edX self-hosted",
+              "name": "Open edX self-managed platform",
               "status": "available",
-              "price": null,
+              "price": 0,
               "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "No software license fee; infrastructure, hosting, maintenance and support are customer responsibilities.",
+              "billingInterval": "one_time",
+              "billingUnit": "Free open-source software with no licence fees; hosting, infrastructure, maintenance, support and customization are the operator's responsibility.",
               "evidenceRefs": [
-                "vendor-pricing-1078-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-product-refresh-1078-2026-12-31",
+                "official-free-license-refresh-1078-2026-12-31"
+              ]
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Open edX is open-source software with no software license fee. Hosting, infrastructure, implementation, maintenance and support are provided or priced separately by the chosen service provider; do not attribute provider charges to the Open edX project. No product-specific public pricing page was captured in this refresh; the free/open-source licensing statement is retained as product evidence, not mislabeled as a current pricing-page verification.",
-          "freePlanEvidenceRefs": []
+          "pricingNotes": "The Open edX platform is free open-source software with no licence fees. Official Get Started and FAQ pages distinguish self-managed deployments from managed hosting/support purchased separately from independent service providers. Do not attribute partner hosting or implementation fees to the Open edX project. No official product pricing page or timed paid-plan trial is published; temporary sandbox access is for evaluation only.",
+          "freePlanEvidenceRefs": [
+            "official-product-refresh-1078-2026-12-31",
+            "official-free-license-refresh-1078-2026-12-31"
+          ],
+          "freeTrialEvidenceRefs": [],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "unknown",
+            "notes": "Open edX offers temporary evaluation sandboxes, but the platform itself is free open-source software and no timed paid-plan trial is published. Sandbox access is not a subscription trial.",
+            "evidenceRefs": []
+          }
         },
         "evidence": [
           {
@@ -537,14 +598,38 @@
             ],
             "reviewer": null,
             "notes": "Independent review required."
+          },
+          {
+            "id": "official-product-refresh-1078-2026-12-31",
+            "url": "https://openedx.org/get-started/",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official vendor source reviewed 2026-12-31."
+            ],
+            "reviewer": null,
+            "notes": "Official Open edX Get Started page states the platform is open source, has no software licence fees, and distinguishes self-managed hosting from third-party provider support."
+          },
+          {
+            "id": "official-free-license-refresh-1078-2026-12-31",
+            "url": "https://openedx.org/faq/is-the-open-edx-platform-free-to-use/",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official vendor source reviewed 2026-12-31."
+            ],
+            "reviewer": null,
+            "notes": "Official FAQ confirms there are no licence fees for Open edX software; hosting, infrastructure, maintenance, support and customization are separate."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-18",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source enrichment; independent verification required."
+          "notes": "Official source rechecked 2026-12-31; independent claim-level review remains required."
         },
         "trust": {
           "securityClaims": [],
@@ -640,16 +725,16 @@
         },
         "pricing": {
           "pricingModel": "subscription",
-          "freePlan": "yes",
-          "freeTrial": "unknown",
+          "freePlan": "no",
+          "freeTrial": "yes",
           "currency": null,
           "region": "Official vendor sources checked 2026-12-18; ambiguous dollar symbols are not normalized.",
           "startingPrice": null,
-          "billingInterval": "unknown",
-          "billingUnit": "See plan notes.",
+          "billingInterval": "monthly",
+          "billingUnit": null,
           "minimumSeats": null,
           "pricingPageUrl": "https://www.teachfloor.com/pricing",
-          "checkedAt": "2026-12-18",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
@@ -657,69 +742,40 @@
               "status": "available",
               "price": null,
               "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "Starts at $89/month; further pricing tailored to team.",
+              "billingInterval": "monthly",
+              "billingUnit": "Starts at $89/month; up to 50 user seats, unlimited courses, 10 GB storage and 5 MB file attachments. Dollar symbol not ISO-qualified.",
               "evidenceRefs": [
-                "vendor-pricing-1079-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1079-2026-12-31"
+              ]
             },
             {
               "name": "Full Features",
               "status": "custom_quote",
               "price": null,
               "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "Custom quote.",
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing based on users and feature needs; plan-dependent seats, 200 GB storage and 250 MB file attachments.",
               "evidenceRefs": [
-                "vendor-pricing-1079-2026-12-18"
-              ],
-              "priceNotes": null
-            },
-            {
-              "name": "Studio Pay as you go",
-              "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "From $0.30/credit; 2 free credits.",
-              "evidenceRefs": [
-                "vendor-pricing-1079-2026-12-18"
-              ],
-              "priceNotes": null
-            },
-            {
-              "name": "Studio Pro",
-              "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "annually",
-              "billingUnit": "$99/month or $89/month annual; 100 credits/month.",
-              "evidenceRefs": [
-                "vendor-pricing-1079-2026-12-18"
-              ],
-              "priceNotes": null
-            },
-            {
-              "name": "Custom",
-              "status": "custom_quote",
-              "price": null,
-              "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "Custom usage and team allowances.",
-              "evidenceRefs": [
-                "vendor-pricing-1079-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1079-2026-12-31"
+              ]
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Prices and availability recorded from official sources; currency codes are not inferred from dollar symbols.",
-          "freePlanEvidenceRefs": [
-            "vendor-pricing-1079-2026-12-18",
-            "vendor-product-1079-2026-12-18"
-          ]
+          "pricingNotes": "Current official Teachfloor LMS page lists Startup from $89/month and Full Features as tailored custom pricing; Startup includes up to 50 seats, unlimited courses and 10 GB storage. A free trial is available but duration/card requirements are unstated. The page separately links Teachfloor Studio as a different product family; Studio credit/subscription prices are not mixed into the core LMS plans. Dollar symbol is not ISO-qualified.",
+          "freePlanEvidenceRefs": [],
+          "freeTrialEvidenceRefs": [
+            "official-pricing-refresh-1079-2026-12-31"
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "unknown",
+            "notes": "Official pricing FAQ confirms a free trial for Teachfloor LMS; duration and card requirements are not stated. This is not a permanent free plan.",
+            "evidenceRefs": [
+              "official-pricing-refresh-1079-2026-12-31"
+            ]
+          }
         },
         "evidence": [
           {
@@ -745,14 +801,26 @@
             ],
             "reviewer": null,
             "notes": "Independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-1079-2026-12-31",
+            "url": "https://www.teachfloor.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official vendor source reviewed 2026-12-31."
+            ],
+            "reviewer": null,
+            "notes": "Official Teachfloor LMS pricing page lists Startup from $89/month, Full Features custom, and a free trial; dollar symbol is not ISO-qualified."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-18",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source enrichment; independent verification required."
+          "notes": "Official source rechecked 2026-12-31; independent claim-level review remains required."
         },
         "trust": {
           "securityClaims": [],
@@ -848,16 +916,16 @@
         },
         "pricing": {
           "pricingModel": "subscription",
-          "freePlan": "unknown",
-          "freeTrial": "unknown",
+          "freePlan": "no",
+          "freeTrial": "yes",
           "currency": null,
           "region": "Official vendor sources checked 2026-12-18; ambiguous dollar symbols are not normalized.",
           "startingPrice": null,
-          "billingInterval": "unknown",
-          "billingUnit": "See plan notes.",
+          "billingInterval": "annually",
+          "billingUnit": null,
           "minimumSeats": null,
           "pricingPageUrl": "https://www.keepersecurity.com/pricing/business-and-enterprise.html",
-          "checkedAt": "2026-12-18",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
@@ -866,11 +934,11 @@
               "price": null,
               "currency": null,
               "billingInterval": "annually",
-              "billingUnit": "5–10 seats; annual billing; localized price varies.",
+              "billingUnit": "$2/user/month, billed annually; intended for 5–10 users. Dollar symbol not ISO-qualified.",
               "evidenceRefs": [
-                "vendor-pricing-1080-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1080-2026-12-31",
+                "official-business-prices-refresh-1080-2026-12-31"
+              ]
             },
             {
               "name": "Business",
@@ -878,41 +946,51 @@
               "price": null,
               "currency": null,
               "billingInterval": "annually",
-              "billingUnit": "Minimum 5 seats; annual billing; localized price varies.",
+              "billingUnit": "$3.75/user/month, billed annually; intended for 11+ users. Dollar symbol not ISO-qualified.",
               "evidenceRefs": [
-                "vendor-pricing-1080-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1080-2026-12-31",
+                "official-business-prices-refresh-1080-2026-12-31"
+              ]
             },
             {
               "name": "Enterprise",
               "status": "custom_quote",
               "price": null,
               "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "Custom quote; SSO, provisioning and APIs.",
+              "billingInterval": "custom",
+              "billingUnit": "Custom quote; advanced provisioning, SCIM, SSO/SAML, RBAC and developer APIs.",
               "evidenceRefs": [
-                "vendor-pricing-1080-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1080-2026-12-31"
+              ]
             },
             {
-              "name": "MSP",
+              "name": "KeeperPAM",
               "status": "custom_quote",
               "price": null,
               "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "MSP partner pricing.",
+              "billingInterval": "custom",
+              "billingUnit": "Sales-only pricing tailored to organization size, infrastructure and privileged access needs.",
               "evidenceRefs": [
-                "vendor-pricing-1080-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1080-2026-12-31"
+              ]
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Prices and availability recorded from official sources; currency codes are not inferred from dollar symbols.",
-          "freePlanEvidenceRefs": []
+          "pricingNotes": "Official Keeper pricing page confirms free trials for Business, Enterprise and KeeperPAM. Official Keeper blog (Nov 2026) lists Business Starter at $2/user/month for 5–10 users and Business at $3.75/user/month for 11+ users, billed annually. Enterprise and KeeperPAM are custom quote. Dollar symbols are not ISO-qualified in the sources; numeric price/currency fields remain null.",
+          "freePlanEvidenceRefs": [],
+          "freeTrialEvidenceRefs": [
+            "official-pricing-refresh-1080-2026-12-31"
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "unknown",
+            "notes": "Official Keeper pricing page confirms free trials for Keeper Business, Keeper Enterprise and KeeperPAM. Trial duration and card requirements are not stated.",
+            "evidenceRefs": [
+              "official-pricing-refresh-1080-2026-12-31"
+            ]
+          }
         },
         "evidence": [
           {
@@ -938,14 +1016,38 @@
             ],
             "reviewer": null,
             "notes": "Independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-1080-2026-12-31",
+            "url": "https://www.keepersecurity.com/pricing/business-and-enterprise.html",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official vendor source reviewed 2026-12-31."
+            ],
+            "reviewer": null,
+            "notes": "Official Keeper pricing page confirms free trials for Business, Enterprise and KeeperPAM; pricing is user-based and billed annually."
+          },
+          {
+            "id": "official-business-prices-refresh-1080-2026-12-31",
+            "url": "https://www.keepersecurity.com/blog/2026/11/19/what-is-keeper-security/",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official vendor source reviewed 2026-12-31."
+            ],
+            "reviewer": null,
+            "notes": "Official Keeper blog published November 2026 lists Business Starter $2/user/month and Business $3.75/user/month, billed annually; Enterprise and KeeperPAM custom quote."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-18",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source enrichment; independent verification required."
+          "notes": "Official source rechecked 2026-12-31; independent claim-level review remains required."
         },
         "trust": {
           "securityClaims": [],
