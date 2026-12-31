@@ -1,0 +1,12 @@
+# D1.6 exact-head source audit trigger — 2026-12-31
+
+This report-only marker intentionally triggers the existing catalog foundation workflow's full-catalog official-source audit and pricing evidence review-queue rebuild after the 1051–1060 refresh and its QA corrections.
+
+Latest data corrections before this trigger:
+- SiYuan, Joplin, Standard Notes, Morgen, Routine, TickTick, Warp, Zed and Lapce were refreshed in place.
+- Height (1057) was not modified because it was already marked discontinued.
+- All plan price options now have field-level evidence references; trial status fields are source-backed.
+- Lapce (1060) is marked `not_public` and its repository URL is not misrepresented as a pricing page.
+- All reviewed claims remain `in_progress`; no verified promotion or Main/Production write.
+
+Run the normal full-catalog audit and queue build on this exact branch head. Persist generated audit and queue artifacts only to `d1-6-audit-reports` as configured by the workflow. This marker does not authorize merging or Production deployment.
