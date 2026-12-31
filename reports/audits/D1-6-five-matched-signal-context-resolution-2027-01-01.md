@@ -40,3 +40,10 @@ No reviewState was advanced, no reviewer identity was added, and no profile or c
 - Conflicting Prezi price displays are explicitly held.
 - Regional Zoho differences are not merged into one universal plan.
 - PR #208 remains Draft/unmerged. No Main or Production change.
+
+## QA follow-up
+
+- Regression run `53019998187` on the intermediate data head failed because the new Trello trial evidence did not also link the existing Free-plan source to `pricing.freePlanEvidenceRefs`; the audit emitted one additional `free-plan-evidence-missing` warning for ID 75.
+- Corrected the field-level link in `trello-pricing-001.json` at commit `f37d17dc5b1df06c128c47bbd3adb451deb6484e`. No price, plan or review status was changed by this fix.
+- Catalog foundation run `53019998190` was cancelled by workflow concurrency. A new source-audit trigger was committed at `42fba96234f7bf9848cf408b7cef95ae7b4cb70c`; exact-head Actions runs were not yet visible at the latest check.
+- Vercel Preview for the current branch head is unavailable because the Vercel status check returns the Free build-rate-limit upgrade URL. No exact-head Preview exists in the deployment list. Do not report Preview READY for this head.
