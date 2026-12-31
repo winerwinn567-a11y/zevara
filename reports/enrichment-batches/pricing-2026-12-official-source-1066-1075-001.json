@@ -98,15 +98,15 @@
         "pricing": {
           "pricingModel": "freemium",
           "freePlan": "yes",
-          "freeTrial": "unknown",
+          "freeTrial": "no",
           "currency": null,
           "region": "Official vendor pages checked 2026-12-18; amounts shown with $ are not normalized without explicit ISO currency; euro amounts normalized only where explicitly shown.",
           "startingPrice": null,
-          "billingInterval": "unknown",
+          "billingInterval": "annually",
           "billingUnit": "See plan-specific entries; billing units vary by vendor.",
           "minimumSeats": null,
           "pricingPageUrl": "https://rive.app/pricing",
-          "checkedAt": "2026-12-18",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
@@ -115,56 +115,69 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "$0 per seat/month; editor, CLI and limited collaborative files; exports include a Rive splash screen.",
+              "billingUnit": "$0/seat/month; 3 collaborative files; 50 CLI publishes/pushes per month; exports include Rive splash screen.",
               "evidenceRefs": [
-                "vendor-pricing-1066-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1066-2026-12-31",
+                "official-docs-pricing-1066-2026-12-31"
+              ]
             },
             {
               "name": "Cadet",
               "status": "available",
               "price": null,
               "currency": null,
-              "billingInterval": "monthly",
-              "billingUnit": "$9 per seat/month billed annually; maximum 3 seats; 500 CLI publishes and pushes monthly.",
+              "billingInterval": "annually",
+              "billingUnit": "$108/seat/year paid upfront (equivalent $9/seat/month); monthly alternative $17/seat/month; maximum 3 seats; 500 CLI publishes/pushes per month.",
               "evidenceRefs": [
-                "vendor-pricing-1066-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1066-2026-12-31",
+                "official-docs-pricing-1066-2026-12-31"
+              ]
             },
             {
               "name": "Voyager",
               "status": "available",
               "price": null,
               "currency": null,
-              "billingInterval": "monthly",
-              "billingUnit": "$32 per seat/month billed annually; maximum 25 seats; libraries, hosted embeds and 5,000 CLI publishes per seat/month.",
+              "billingInterval": "annually",
+              "billingUnit": "$384/seat/year paid upfront (equivalent $32/seat/month); monthly alternative $49/seat/month; maximum 25 seats; 5,000 CLI publishes/pushes per seat/month; $20 monthly AI Agent credits per seat.",
               "evidenceRefs": [
-                "vendor-pricing-1066-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1066-2026-12-31",
+                "official-docs-pricing-1066-2026-12-31"
+              ]
             },
             {
               "name": "Enterprise",
               "status": "available",
               "price": null,
               "currency": null,
-              "billingInterval": "monthly",
-              "billingUnit": "$120 per seat/month displayed; for organizations with $10M+ annual revenue; SSO, SOC 2 Type II and dedicated support.",
+              "billingInterval": "annually",
+              "billingUnit": "$1,440/seat/year paid upfront (equivalent $120/seat/month); monthly price not listed in pricing docs; organizations with $10M+ annual revenue; SSO and SOC 2 Type II.",
               "evidenceRefs": [
-                "vendor-pricing-1066-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1066-2026-12-31",
+                "official-docs-pricing-1066-2026-12-31"
+              ]
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "The official page displays $ amounts but does not explicitly identify an ISO currency, so numeric price/currency fields are left null. Billing is per seat per month; the displayed prices reflect the annual-billing view. Monthly alternatives are documented separately by the vendor but not normalized here.",
+          "pricingNotes": "Official Rive pricing page currently shows annual-view equivalents of $9 Cadet, $32 Voyager and $120 Enterprise per seat/month. Official pricing docs clarify annual upfront amounts of $108, $384 and $1,440 per seat/year, and monthly alternatives of $17 and $49 for Cadet and Voyager. Dollar symbol is not ISO-qualified, so numeric price/currency fields remain null. Free tier is permanent; no timed trial stated. Enterprise eligibility is restricted to organizations with $10M+ annual revenue.",
           "freePlanEvidenceRefs": [
             "vendor-pricing-1066-2026-12-18",
-            "vendor-product-1066-2026-12-18"
-          ]
+            "vendor-product-1066-2026-12-18",
+            "official-pricing-refresh-1066-2026-12-31",
+            "official-docs-pricing-1066-2026-12-31"
+          ],
+          "freeTrialEvidenceRefs": [],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "unknown",
+            "notes": "No timed free trial stated in the official pricing source; do not infer one from a free plan or refund policy.",
+            "evidenceRefs": [
+              "official-pricing-refresh-1066-2026-12-31",
+              "official-docs-pricing-1066-2026-12-31"
+            ]
+          }
         },
         "evidence": [
           {
@@ -190,14 +203,38 @@
             ],
             "reviewer": null,
             "notes": "Primary vendor documentation; profile remains in progress pending independent review."
+          },
+          {
+            "id": "official-pricing-refresh-1066-2026-12-31",
+            "url": "https://rive.app/pricing",
+            "checkedAt": "2026-12-31",
+            "sourceType": "official_pricing_page",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current official vendor page reviewed on 2026-12-31."
+            ],
+            "reviewer": null,
+            "notes": "Official vendor source rechecked 2026-12-31; extracted details are evidence candidates pending independent claim review."
+          },
+          {
+            "id": "official-docs-pricing-1066-2026-12-31",
+            "url": "https://rive.app/docs/account-admin/pricing",
+            "checkedAt": "2026-12-31",
+            "sourceType": "official_documentation",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current official vendor page reviewed on 2026-12-31."
+            ],
+            "reviewer": null,
+            "notes": "Official Rive pricing documentation lists monthly and annual prices, seat caps and included CLI allowances."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-18",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source pricing enrichment; independent verification required."
+          "notes": "Official pricing source refreshed 2026-12-31; independent claim-level review remains required."
         },
         "trust": {
           "securityClaims": [],
@@ -308,41 +345,50 @@
         },
         "pricing": {
           "pricingModel": "freemium",
-          "freePlan": "unknown",
-          "freeTrial": "unknown",
+          "freePlan": "yes",
+          "freeTrial": "no",
           "currency": null,
           "region": "Official vendor pages checked 2026-12-18; amounts shown with $ are not normalized without explicit ISO currency; euro amounts normalized only where explicitly shown.",
           "startingPrice": null,
-          "billingInterval": "unknown",
+          "billingInterval": "annually",
           "billingUnit": "See plan-specific entries; billing units vary by vendor.",
           "minimumSeats": null,
           "pricingPageUrl": "https://lottiefiles.com/pricing",
-          "checkedAt": "2026-12-18",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
+            {
+              "name": "Free access",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "Free preview, testing and sharing; free animation library and basic edits/personalization. No full paid workspace subscription implied.",
+              "evidenceRefs": [
+                "official-pricing-refresh-1067-2026-12-31"
+              ]
+            },
             {
               "name": "Individual",
               "status": "available",
               "price": null,
               "currency": null,
-              "billingInterval": "monthly",
-              "billingUnit": "Official page displays $9.99 and $19.99 per user/month billed annually with a 50% promotion; currency is not explicitly identified.",
+              "billingInterval": "annually",
+              "billingUnit": "Current page displays promotional $9.99/user/month (50% off the displayed $19.99/user/month reference price), billed annually; 300 monthly AI credits, 1 editor, 2 GB DAM and 10 GB CDN. Dollar symbol not ISO-qualified.",
               "evidenceRefs": [
-                "vendor-pricing-1067-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1067-2026-12-31"
+              ]
             },
             {
               "name": "Team",
               "status": "available",
               "price": null,
               "currency": null,
-              "billingInterval": "monthly",
-              "billingUnit": "$24.99 per user/month billed annually as displayed; currency not explicitly identified.",
+              "billingInterval": "annually",
+              "billingUnit": "$24.99/user/month billed annually; 2+ editors, unlimited viewers, 5 GB DAM and 50 GB CDN. Dollar symbol not ISO-qualified.",
               "evidenceRefs": [
-                "vendor-pricing-1067-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1067-2026-12-31"
+              ]
             },
             {
               "name": "Team+",
@@ -350,11 +396,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Tailored to seats and usage; contact sales.",
+              "billingUnit": "Tailored to seats and usage; intended for 5–50 editors/developers; 50 GB DAM and 500 GB CDN.",
               "evidenceRefs": [
-                "vendor-pricing-1067-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1067-2026-12-31"
+              ]
             },
             {
               "name": "Enterprise",
@@ -362,20 +407,30 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Book a call for enterprise pricing and governance requirements.",
+              "billingUnit": "Book a call for enterprise pricing; governance, audit logs/API, security/compliance, legal review and dedicated customer success.",
               "evidenceRefs": [
-                "vendor-pricing-1067-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1067-2026-12-31"
+              ]
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Official pricing page shows a promotional Individual amount alongside the regular amount, plus Team and custom tiers. Dollar symbol is not an explicit ISO currency; no numeric amount normalized. Free MCP access is described as beta access, not a general free subscription plan.",
+          "pricingNotes": "Official LottieFiles pricing page lists Individual at promotional $9.99 vs $19.99 reference price per user/month billed annually, Team at $24.99/user/month billed annually, and Team+/Enterprise custom. Currency code is not explicitly identified, so numeric price/currency remain null. The FAQ confirms a limited free version for preview, testing, sharing and basic edits. MCP free beta access is not a general subscription trial. No timed paid-plan trial stated.",
           "freePlanEvidenceRefs": [
             "vendor-pricing-1067-2026-12-18",
-            "vendor-product-1067-2026-12-18"
-          ]
+            "vendor-product-1067-2026-12-18",
+            "official-pricing-refresh-1067-2026-12-31"
+          ],
+          "freeTrialEvidenceRefs": [],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "unknown",
+            "notes": "No timed free trial stated in the official pricing source; do not infer one from a free plan or refund policy.",
+            "evidenceRefs": [
+              "official-pricing-refresh-1067-2026-12-31"
+            ]
+          }
         },
         "evidence": [
           {
@@ -401,14 +456,26 @@
             ],
             "reviewer": null,
             "notes": "Primary vendor documentation; profile remains in progress pending independent review."
+          },
+          {
+            "id": "official-pricing-refresh-1067-2026-12-31",
+            "url": "https://lottiefiles.com/pricing",
+            "checkedAt": "2026-12-31",
+            "sourceType": "official_pricing_page",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current official vendor page reviewed on 2026-12-31."
+            ],
+            "reviewer": null,
+            "notes": "Official vendor source rechecked 2026-12-31; extracted details are evidence candidates pending independent claim review."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-18",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source pricing enrichment; independent verification required."
+          "notes": "Official pricing source refreshed 2026-12-31; independent claim-level review remains required."
         },
         "trust": {
           "securityClaims": [],
@@ -515,15 +582,15 @@
         "pricing": {
           "pricingModel": "mixed",
           "freePlan": "yes",
-          "freeTrial": "unknown",
-          "currency": null,
+          "freeTrial": "yes",
+          "currency": "USD",
           "region": "Official vendor pages checked 2026-12-18; amounts shown with $ are not normalized without explicit ISO currency; euro amounts normalized only where explicitly shown.",
-          "startingPrice": null,
-          "billingInterval": "unknown",
+          "startingPrice": 8,
+          "billingInterval": "monthly",
           "billingUnit": "See plan-specific entries; billing units vary by vendor.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://www.api.akaunting.com/plans",
-          "checkedAt": "2026-12-18",
+          "pricingPageUrl": "https://akaunting.com/plans",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
@@ -531,69 +598,80 @@
               "status": "available",
               "price": null,
               "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "Free open-source edition can be self-hosted; hosting and maintenance are user's responsibility.",
+              "billingInterval": "one_time",
+              "billingUnit": "Free open-source software for self-hosting; infrastructure, maintenance and optional app purchases are separate.",
               "evidenceRefs": [
-                "vendor-pricing-1068-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-product-refresh-1068-2026-12-31"
+              ]
             },
             {
               "name": "Standard Cloud",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 8,
+              "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Official page displays $12/month or $8/month billed yearly; one company, one user plus accountant, 1,000 invoices and four included apps. Currency not explicitly identified.",
+              "billingUnit": "$12/month billed monthly or $8/month equivalent billed yearly; 1 company, 1 user plus accountant, 1,000 invoices and 4 apps included.",
               "evidenceRefs": [
-                "vendor-pricing-1068-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1068-2026-12-31"
+              ]
             },
             {
               "name": "Premium Cloud",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 24,
+              "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "$36/month or $24/month billed yearly as displayed; up to 10 companies, 10 users and 10 included apps. Currency not explicitly identified.",
+              "billingUnit": "$36/month billed monthly or $24/month equivalent billed yearly; up to 10 companies/users and 10 apps included.",
               "evidenceRefs": [
-                "vendor-pricing-1068-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1068-2026-12-31"
+              ]
             },
             {
               "name": "Elite Cloud",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 56,
+              "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "$84/month or $56/month billed yearly as displayed; up to 30 companies, 30 users and 30 included apps. Currency not explicitly identified.",
+              "billingUnit": "$84/month billed monthly or $56/month equivalent billed yearly; up to 30 companies/users and 30 apps included.",
               "evidenceRefs": [
-                "vendor-pricing-1068-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1068-2026-12-31"
+              ]
             },
             {
               "name": "Ultimate Cloud",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 145,
+              "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "$218/month or $145/month billed yearly as displayed; unlimited companies, users and invoices. Currency not explicitly identified.",
+              "billingUnit": "$218/month billed monthly or $145/month equivalent billed yearly; unlimited companies/users/invoices and all 50+ apps.",
               "evidenceRefs": [
-                "vendor-pricing-1068-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1068-2026-12-31"
+              ]
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "The official plans page uses dollar symbols without explicitly naming ISO currency, so displayed amounts are preserved in notes only. Cloud plans advertise free trial but duration and card requirements were not established in the captured pricing evidence.",
+          "pricingNotes": "Official plans page lists Standard Cloud $12 monthly or $8/month billed yearly; Premium $36/$24; Elite $84/$56; Ultimate $218/$145. Official page states all prices are USD and annual billing gives four months free. Product homepage identifies a free open-source self-hosted edition; it is distinct from paid Akaunting Cloud. Trial CTA is present for all cloud tiers; duration/card terms are not stated.",
           "freePlanEvidenceRefs": [
             "vendor-pricing-1068-2026-12-18",
-            "vendor-product-1068-2026-12-18"
-          ]
+            "vendor-product-1068-2026-12-18",
+            "official-pricing-refresh-1068-2026-12-31",
+            "official-product-refresh-1068-2026-12-31"
+          ],
+          "freeTrialEvidenceRefs": [
+            "official-pricing-refresh-1068-2026-12-31",
+            "official-product-refresh-1068-2026-12-31"
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "full_featured",
+            "notes": "The official Cloud plans page has TRY IT FREE calls to action for Standard, Premium, Elite and Ultimate. Duration and card requirements are not stated in the pricing page.",
+            "evidenceRefs": [
+              "official-pricing-refresh-1068-2026-12-31",
+              "official-product-refresh-1068-2026-12-31"
+            ]
+          }
         },
         "evidence": [
           {
@@ -619,14 +697,38 @@
             ],
             "reviewer": null,
             "notes": "Primary vendor documentation; profile remains in progress pending independent review."
+          },
+          {
+            "id": "official-pricing-refresh-1068-2026-12-31",
+            "url": "https://akaunting.com/plans",
+            "checkedAt": "2026-12-31",
+            "sourceType": "official_pricing_page",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current official vendor page reviewed on 2026-12-31."
+            ],
+            "reviewer": null,
+            "notes": "Official vendor source rechecked 2026-12-31; extracted details are evidence candidates pending independent claim review."
+          },
+          {
+            "id": "official-product-refresh-1068-2026-12-31",
+            "url": "https://akaunting.com/",
+            "checkedAt": "2026-12-31",
+            "sourceType": "official_product_page",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current official vendor page reviewed on 2026-12-31."
+            ],
+            "reviewer": null,
+            "notes": "Official product homepage identifies Akaunting as free, open-source accounting software; self-hosted edition is distinct from Akaunting Cloud."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-18",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source pricing enrichment; independent verification required."
+          "notes": "Official pricing source refreshed 2026-12-31; independent claim-level review remains required."
         },
         "trust": {
           "securityClaims": [],
@@ -964,61 +1066,74 @@
         "pricing": {
           "pricingModel": "mixed",
           "freePlan": "yes",
-          "freeTrial": "unknown",
-          "currency": null,
+          "freeTrial": "yes",
+          "currency": "EUR",
           "region": "Official vendor pages checked 2026-12-18; amounts shown with $ are not normalized without explicit ISO currency; euro amounts normalized only where explicitly shown.",
-          "startingPrice": null,
-          "billingInterval": "unknown",
+          "startingPrice": 14,
+          "billingInterval": "monthly",
           "billingUnit": "See plan-specific entries; billing units vary by vendor.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://www.dolicloud.com/en-faq-pricing.php",
-          "checkedAt": "2026-12-18",
+          "pricingPageUrl": "https://www.dolicloud.com/en-pricing.php",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
-              "name": "Dolibarr open-source self-hosted",
+              "name": "Dolibarr self-hosted open-source",
               "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "Free GPL-3+ software; install on own server or local infrastructure.",
+              "price": 0,
+              "currency": "EUR",
+              "billingInterval": "one_time",
+              "billingUnit": "Free GPL-licensed ERP/CRM software; hosting and administration are separate.",
               "evidenceRefs": [
-                "vendor-pricing-1070-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-product-refresh-1070-2026-12-31"
+              ]
             },
             {
-              "name": "DoliCloud Basic (third-party hosted offer)",
+              "name": "DoliCloud Basic hosted service",
               "status": "available",
               "price": 14,
               "currency": "EUR",
               "billingInterval": "monthly",
-              "billingUnit": "€14/month/user excluding tax; third-party hosted Dolibarr offer, not a Dolibarr software licence fee; 30-day trial advertised.",
+              "billingUnit": "€14/month per internal user, net of tax; 4 GB storage, 2,000 API calls/month, 250 emails/day and support/backup. Third-party hosting, not a Dolibarr licence fee.",
               "evidenceRefs": [
-                "vendor-pricing-1070-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-hosting-pricing-refresh-1070-2026-12-31"
+              ]
             },
             {
-              "name": "DoliCloud Premium (third-party hosted offer)",
+              "name": "DoliCloud Premium hosted service",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 15,
+              "currency": "EUR",
               "billingInterval": "monthly",
-              "billingUnit": "€30/month base plus €15/month/user excluding tax; third-party hosted offer; 20 GB storage and expanded support.",
+              "billingUnit": "€30/month base plus €15/month per internal user, net of tax; 20 GB storage, 20,000 API calls/month and expanded support. Third-party hosting, not a Dolibarr licence fee.",
               "evidenceRefs": [
-                "vendor-pricing-1070-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-hosting-pricing-refresh-1070-2026-12-31"
+              ]
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Dolibarr core is free open-source software under GPL-3+. DoliCloud is a separate hosting provider listed in the Dolibarr ecosystem; its managed hosting charges are recorded separately and must not be represented as the price of the Dolibarr software itself. Basic offer is €14/user/month; Premium is €30 base plus €15/user/month.",
+          "pricingNotes": "Dolibarr itself is free open-source ERP/CRM software. DoliCloud is a separate hosted service: Basic €14/month per enabled internal user; Premium €30/month base plus €15/month per enabled internal user, net of tax. Both plans advertise a free trial of 30 days or more with no commitment. Keep DoliCloud hosting charges separate from Dolibarr software pricing.",
           "freePlanEvidenceRefs": [
             "vendor-pricing-1070-2026-12-18",
-            "vendor-product-1070-2026-12-18"
-          ]
+            "vendor-product-1070-2026-12-18",
+            "official-hosting-pricing-refresh-1070-2026-12-31",
+            "official-product-refresh-1070-2026-12-31"
+          ],
+          "freeTrialEvidenceRefs": [
+            "official-hosting-pricing-refresh-1070-2026-12-31",
+            "official-product-refresh-1070-2026-12-31"
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "full_featured",
+            "notes": "DoliCloud's hosted Basic and Premium offers advertise a free trial of 30 days or more with no commitment. This is a trial of the third-party hosting service, not a Dolibarr software trial.",
+            "evidenceRefs": [
+              "official-hosting-pricing-refresh-1070-2026-12-31",
+              "official-product-refresh-1070-2026-12-31"
+            ]
+          }
         },
         "evidence": [
           {
@@ -1044,14 +1159,38 @@
             ],
             "reviewer": null,
             "notes": "Primary vendor documentation; profile remains in progress pending independent review."
+          },
+          {
+            "id": "official-hosting-pricing-refresh-1070-2026-12-31",
+            "url": "https://www.dolicloud.com/en-pricing.php",
+            "checkedAt": "2026-12-31",
+            "sourceType": "third_party_hosted_offer",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current official vendor page reviewed on 2026-12-31."
+            ],
+            "reviewer": null,
+            "notes": "DoliCloud is a separately operated hosted service for Dolibarr ERP/CRM; these are hosting/support charges, not a Dolibarr software licence price."
+          },
+          {
+            "id": "official-product-refresh-1070-2026-12-31",
+            "url": "https://www.dolibarr.org/",
+            "checkedAt": "2026-12-31",
+            "sourceType": "official_product_page",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current official vendor page reviewed on 2026-12-31."
+            ],
+            "reviewer": null,
+            "notes": "Dolibarr project homepage identifies the ERP/CRM as free open-source software; hosting can be self-managed or purchased separately."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-18",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source pricing enrichment; independent verification required."
+          "notes": "Official pricing source refreshed 2026-12-31; independent claim-level review remains required."
         },
         "trust": {
           "securityClaims": [],
