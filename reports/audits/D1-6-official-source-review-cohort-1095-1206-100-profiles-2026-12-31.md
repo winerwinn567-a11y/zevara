@@ -261,3 +261,10 @@ All nine records remain `in_progress`; Phind/Tome lifecycle evidence is explicit
 | 1165 | Avoma | [Official pricing](https://www.avoma.com/pricing): Startup $19/recorder seat/month annual or $29 monthly; Organization $29 annual or $39 monthly; Enterprise $39 annual, minimum 10 paid seats; 14-day unrestricted Organization trial with all add-ons, no card; viewers/collaborators free. | Refreshed in place; dollar symbol not ISO-qualified; paid recorder seats separated from free viewers and add-ons. |
 
 All eight profiles remain `in_progress`; conflicting prices were not normalized or promoted to verified.
+
+
+## Schema QA correction — design/meeting cohort plan serialization
+
+- First schema run found plan rows for IDs 1156–1159 and 1162–1165 were serialized from tuple arrays without mapping their required `name` and `status` fields.
+- Rebuilt all eight plan arrays into the required object shape; retained each price, billing interval, notes and evidence reference. No pricing claim changed.
+- Correction commit: `a0ab80ec136086ac3d2a0e00d40e190beea05ea5`.
