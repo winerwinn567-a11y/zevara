@@ -65,3 +65,8 @@ Run the full-catalog official-source audit and rebuild/persist the pricing evide
 ## QA re-trigger after Jitsi source-boundary correction — 2026-12-31
 
 The evidence audit found one pre-existing current-pricing mismatch at catalog ID 1107 (Jitsi Meet): the only pricing URL was for the separate managed JaaS service, not self-hosted Jitsi Meet. The self-hosted profile is now `not_public`, with no pricingPageUrl and no numeric starting price; its free/open-source software evidence remains separate. Re-run schema, profile-pricing and profile-evidence audits, then regenerate the full-catalog source audit and review queue on this exact branch head.
+
+
+## Exact-head source audit execution request — 2026-12-31
+
+Run `audit-official-source-pages.js`, rebuild `d1-6-pricing-evidence-review-queue.json`, and persist both outputs to `d1-6-audit-reports` for the latest exact branch head. Catalog tests, BENITEZH regression, and Zevara source regression passed on the immediately preceding head; this commit intentionally requests the source audit steps after the Jitsi evidence-boundary correction.
