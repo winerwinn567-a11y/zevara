@@ -653,62 +653,66 @@
         "pricing": {
           "pricingModel": "freemium",
           "freePlan": "yes",
-          "freeTrial": "unknown",
-          "currency": null,
+          "freeTrial": "yes",
+          "currency": "USD",
           "region": "Official vendor sources checked 2026-12-18; ambiguous dollar symbols are not normalized.",
-          "startingPrice": null,
-          "billingInterval": "unknown",
+          "startingPrice": 0,
+          "billingInterval": "annually",
           "billingUnit": "See plan notes.",
           "minimumSeats": null,
           "pricingPageUrl": "https://proton.me/business/pass/pricing",
-          "checkedAt": "2026-12-18",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
               "name": "Pass Basic",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 0,
+              "currency": "USD",
               "billingInterval": "unknown",
-              "billingUnit": "Free; 1–30 users, one device.",
+              "billingUnit": "Free for 1–30 users; one device per user, one vault, unlimited logins/notes/cards and secure sharing.",
               "evidenceRefs": [
-                "vendor-pricing-1082-2026-12-18"
+                "official-pricing-refresh-1082-2026-12-31",
+                "official-trial-policy-1082-2026-12-31"
               ],
               "priceNotes": null
             },
             {
               "name": "Pass Essentials",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 1.99,
+              "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "$1.99/user/month; 3–30 users; annual total $23.88; 14-day trial.",
+              "billingUnit": "US$1.99/user/month; 3–30 users; annual total US$23.88; 14-day trial.",
               "evidenceRefs": [
-                "vendor-pricing-1082-2026-12-18"
+                "official-pricing-refresh-1082-2026-12-31",
+                "official-trial-policy-1082-2026-12-31"
               ],
               "priceNotes": null
             },
             {
               "name": "Pass Professional",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 4.99,
+              "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "$4.99/user/month; minimum 3 users; annual total $59.88; 14-day trial.",
+              "billingUnit": "US$4.99/user/month; minimum 3 users; annual total US$59.88; 14-day trial.",
               "evidenceRefs": [
-                "vendor-pricing-1082-2026-12-18"
+                "official-pricing-refresh-1082-2026-12-31",
+                "official-trial-policy-1082-2026-12-31"
               ],
               "priceNotes": null
             },
             {
               "name": "Workspace Standard",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 12.99,
+              "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "$12.99/user/month; annual total $155.88; full Proton suite.",
+              "billingUnit": "US$12.99/user/month; annual total US$155.88; bundles all Proton business products including Pass; 14-day trial.",
               "evidenceRefs": [
-                "vendor-pricing-1082-2026-12-18"
+                "official-pricing-refresh-1082-2026-12-31",
+                "official-trial-policy-1082-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -717,21 +721,38 @@
               "status": "custom_quote",
               "price": null,
               "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "Custom solution.",
+              "billingInterval": "custom",
+              "billingUnit": "Customizable solution, dedicated account manager and all Proton services.",
               "evidenceRefs": [
-                "vendor-pricing-1082-2026-12-18"
+                "official-pricing-refresh-1082-2026-12-31",
+                "official-trial-policy-1082-2026-12-31"
               ],
               "priceNotes": null
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Prices and availability recorded from official sources; currency codes are not inferred from dollar symbols.",
+          "pricingNotes": "Proton Pass for Business offers Pass Basic free for 1–30 users (one device/user), Pass Essentials $1.99/user/month (3–30 users), Pass Professional $4.99/user/month (minimum 3 users), Workspace Standard $12.99/user/month, and Enterprise custom. Paid Pass Essentials, Professional and Workspace Standard include 14-day trials. Prices shown in USD; taxes may apply. 30-day money-back guarantee is separate from trial.",
           "freePlanEvidenceRefs": [
             "vendor-pricing-1082-2026-12-18",
-            "vendor-product-1082-2026-12-18"
-          ]
+            "vendor-product-1082-2026-12-18",
+            "official-pricing-refresh-1082-2026-12-31",
+            "official-trial-policy-1082-2026-12-31"
+          ],
+          "freeTrialEvidenceRefs": [
+            "official-pricing-refresh-1082-2026-12-31",
+            "official-trial-policy-1082-2026-12-31"
+          ],
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "unknown",
+            "trialType": "full_featured",
+            "notes": "Official plan cards show 14-day trials on Essentials, Professional and Workspace Standard. The free Basic tier is not a trial; 30-day money-back guarantee is separate.",
+            "evidenceRefs": [
+              "official-pricing-refresh-1082-2026-12-31",
+              "official-trial-policy-1082-2026-12-31"
+            ]
+          }
         },
         "evidence": [
           {
@@ -757,14 +778,37 @@
             ],
             "reviewer": null,
             "notes": "Independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-1082-2026-12-31",
+            "url": "https://proton.me/business/pass/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official vendor pricing page checked 2026-12-31; plan names, price/billing units and published trial/free terms."
+            ],
+            "reviewer": null,
+            "notes": "Current official pricing source rechecked 2026-12-31; extracted details remain evidence candidates pending independent claim review."
+          },
+          {
+            "id": "official-trial-policy-1082-2026-12-31",
+            "sourceType": "official_help_documentation",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official vendor documentation corroborates product lifecycle, trial, licensing, or regional pricing terms."
+            ],
+            "reviewer": null,
+            "notes": "Supporting official documentation; independent claim-level review remains required."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-18",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source enrichment; independent verification required."
+          "notes": "Official-source pricing refresh completed 2026-12-31; independent claim-level review remains required. No verified status assigned."
         },
         "trust": {
           "securityClaims": [],
