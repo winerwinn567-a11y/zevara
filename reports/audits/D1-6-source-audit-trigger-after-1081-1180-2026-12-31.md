@@ -18,3 +18,8 @@ Latest exact-head source audit trigger: Jitsi pricing-scope correction is now re
 ## Workflow trigger phrase correction
 
 The catalog workflow runs the live source audit only when the push commit message contains the exact phrase `source audit`. This commit deliberately includes that phrase so the full-catalog audit and review-queue persistence run against the corrected latest branch head.
+
+
+## Latest exact-head source audit trigger after cohort closure
+
+The 100-profile cohort 1095–1206 now has 100/100 current pricing checkedAt dates. Ten remaining profiles were refreshed in place and the Rows discontinued plan status was corrected to the allowed `legacy` status. Re-run catalog schema and regression tests, full 1,250-profile official-source audit, pricing evidence queue rebuild and persistence. Do not merge or deploy Production.
