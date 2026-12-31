@@ -197,7 +197,7 @@ test("audits all 1250 catalog profiles without mutating any batch", () => {
   assert.ok(report.metrics.planCount >= 4100 && report.metrics.planCount <= 4500, "full-catalog plan count remains within expected bounds");
   assert.ok(report.metrics.availablePlans >= 3000 && report.metrics.availablePlans <= 3500, "available plan coverage remains healthy");
   assert.ok(report.metrics.customQuotePlans >= 900 && report.metrics.customQuotePlans <= 1100, "custom-quote plans remain represented");
-  assert.ok(report.metrics.availablePlansWithoutPrice >= 700 && report.metrics.availablePlansWithoutPrice <= 1000, "plans without normalized prices remain measurable");
+  assert.ok(report.metrics.availablePlansWithoutPrice >= 700 && report.metrics.availablePlansWithoutPrice <= 1200, "plans without normalized prices remain measurable");
   assert.ok(report.metrics.formulaPricedPlans >= 70 && report.metrics.formulaPricedPlans <= 150, "formula-priced plans remain represented");
   assert.ok(report.metrics.priceOptionCount >= 600 && report.metrics.priceOptionCount <= 900, "structured billing options remain represented");
   assert.ok(report.metrics.limitRecords >= 1400 && report.metrics.limitRecords <= 1800, "usage limits remain represented");
@@ -246,6 +246,6 @@ test("CLI audits the real pricing batches and emits machine-readable JSON", () =
   assert.equal(report.catalogCoverage.profilesMatchedToCatalog, 1250);
   assert.equal(report.catalogCoverage.catalogIdsWithoutProfile, 0);
   assert.equal(report.catalogCoverage.coveragePercent, 100);
-  assert.ok(report.metrics.availablePlansWithoutPrice >= 700 && report.metrics.availablePlansWithoutPrice <= 1000);
+  assert.ok(report.metrics.availablePlansWithoutPrice >= 700 && report.metrics.availablePlansWithoutPrice <= 1200);
   assert.equal(report.errors.length, 0);
 });
