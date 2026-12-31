@@ -153,3 +153,9 @@ The following existing profile records were updated in place. Each remains `in_p
 ## Next
 
 Continue the remaining 84 profiles from this exact cohort in ID order. Before each sub-batch, reconcile its IDs against the current queue, existing manifests, and prior capture/review reports. Do not repeat the 16 updated profiles or the excluded prior cohorts.
+
+
+## Schema QA correction — 2026-12-31
+
+- Exact-head schema validation found Rocket.Chat (1103) used unsupported plan status `discontinued` for the old Pro tier. The profile contract permits `legacy`; changed only that enum to `legacy` while preserving the source finding that Pro became unavailable for new purchases on 2026-04-29.
+- Correction commit: `ad5735b1b0db3fd5957d4a706ca0e3cf46a34a19`. Exact-head schema and regression CI must pass.
