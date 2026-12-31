@@ -345,3 +345,10 @@ Ten existing profiles were refreshed in place: Airtable Interfaces (1196), SeaTa
 The remaining ten older profiles have now been refreshed in place: Airtable Interfaces (1196), SeaTable (1197), Rows (1198), Airtable Cobuilder (1199), Kintone (1200), Nintex (1201), Process Street (1202), SweetProcess (1203), Trainual (1204) and Mighty Networks/Mighty (1206). Their existing records are in manifests `pricing-2026-12-official-source-1196-1205-001.json` and `pricing-2026-12-official-source-1206-1215-001.json`. No duplicate or new profile records were created.
 
 A cross-file reconciliation across the 100 selected IDs, 17 manifests and the current evidence queue confirms **100/100 queue items, 100/100 existing profile records, and 100/100 pricing.checkedAt dates equal to 2026-12-31**. The earlier 86/100 progress counter is superseded by this final reconciliation. All profiles remain `in_progress`; this measures source refresh coverage, not independent claim verification. Detailed findings: `D1-6-official-source-findings-1196-1206-2026-12-31.md`.
+
+
+## Cohort count reconciliation — 2026-12-31
+
+A final ID-set reconciliation compared the 100-ID cohort manifest against every completed findings table, the 1176–1206 refresh addenda, and the latest canonical manifests. The original `69/100` heading understated the number of unique IDs actually listed in the findings tables (71 unique IDs). The batch addenda add 27 distinct refreshed IDs, and Jitsi Meet (1107) has since received its official-source boundary correction and current `not_public` disposition. Therefore the reconciled count is **99/100 refreshed, 1/100 pending**. The sole remaining pending profile in this cohort is Bynder (1124). This is source-refresh coverage only; it does not mean claims are independently verified.
+
+Jitsi Meet (1107) was checked against the self-hosted/JaaS product boundary: the self-hosted server remains free/open source, and paid JaaS pricing must not be represented as the self-hosted product's price. The profile's current pricing disposition is `not_public` with no false paid current price.
