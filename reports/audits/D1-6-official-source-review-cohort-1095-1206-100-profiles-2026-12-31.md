@@ -116,7 +116,7 @@ Selection:
 | 1204 | Trainual | candidate_signals_needs_review | 10 | [official candidate](https://trainual.com/pricing) |
 | 1206 | Mighty Networks | candidate_signals_needs_review | 1 | [official candidate](https://docs.onmighty.com/for-hosts/meet-mighty/which-mighty-network-plan-is-right-for-you) |
 
-## Official-source findings and profile updates completed (52/100)
+## Official-source findings and profile updates completed (60/100)
 
 The following existing profile records were updated in place. Each remains `in_progress`; no claim was promoted to verified.
 
@@ -142,8 +142,8 @@ The following existing profile records were updated in place. Each remains `in_p
 ## Batch accounting and safeguards
 
 - 100 unique catalog IDs selected; no duplicate IDs in the cohort manifest.
-- 52 existing profile records updated in place across five existing manifests.
-- 48 selected profiles remain for source-context review.
+- 60 existing profile records updated in place across five existing manifests.
+- 40 selected profiles remain for source-context review.
 - No new catalog/profile IDs created; no `verified=true` claims or reviewer identities added.
 - Currency normalization is limited to explicit USD sources (Kit, BoldSign, Whereby, Tella). Other dollar-symbol amounts remain text-only.
 - Current/legacy, cloud/self-hosted, product-vs-add-on, subscription-vs-usage and trial-vs-refund distinctions are preserved.
@@ -245,3 +245,19 @@ All eight updated profiles remain `in_progress`; no verified claim or independen
 | 1154 | Tome | Official Tome endpoint inaccessible; independent sources ([TheProofDesk](https://theproofdesk.com/tome-app-review), [SlideSpeak](https://slidespeak.co/blog/tome-alternatives)) report the original Tome Slides product sunset in 2025 and the company pivoted to Lightfield. | Refreshed as a historical/legacy record using secondary corroboration only; similarly named current products excluded. Not independently verified. |
 
 All nine records remain `in_progress`; Phind/Tome lifecycle evidence is explicitly secondary and no verified status was assigned.
+
+
+## Additional official-source findings (IDs 1156–1165; 8 profile updates)
+
+| ID | Product | Current official-source finding | Disposition |
+|---:|---|---|---|
+| 1156 | Genially | [Official plans](https://genially.com/plans/): Free €0, Pro €6/month billed annually, Master €20/member/month, Author €40/member/month; Enterprise custom; 500/2,000/5,000/10,000 AI credits/year. | Refreshed in place; EUR prices and individual/team contexts preserved. |
+| 1157 | Powtoon | [Official pricing](https://www.powtoon.com/pricing_price_gen1/): Free; Lite $20/month billed $240/year; Professional limited-time $60/month (regular $70) billed $720/year; Business $100/month billed $1,200/year; Enterprise custom. | Refreshed in place; dollar symbol not ISO-qualified; Free signup is not a timed trial. |
+| 1158 | Restream | [Official pricing](https://restream.io/pricing/): Free; Standard $19/month; Professional $49; Business $239; Enterprise custom. Annual toggle advertises 20% savings but annual cards do not render reliably; Clips/Webinars are separate add-ons. | Refreshed in place; monthly display prices remain text-only. |
+| 1159 | Animoto | [Official pricing](https://animoto.com/pricing): Free, Basic, Professional and Professional Plus; prices not rendered in capture; annual savings up to 50%. [Official help](https://help.animoto.com/hc/en-us/articles/4409035868307-Free-Plan) confirms no free trial; premium features can be tested with a paid monthly subscription, not a trial. | Refreshed in place; numeric paid prices held for confirmation. |
+| 1162 | Otter.ai | [Official pricing](https://otter.ai/pricing) explicitly states USD: Basic free; Pro $16.99/user/month monthly or $8.49 annual equivalent; Business $30/user/month with temporary $24 offer for 3 months; Enterprise custom. | Refreshed in place; India-issued-card prices excluded from US price record. |
+| 1163 | tl;dv | [Official pricing](https://tldv.io/app/pricing/): Free; Pro displayed $18/seat/month billed annually; Business displayed $59 annual. A recent official vendor blog gives Business $29 annual/$39 monthly, conflicting with the pricing page. | Refreshed in place; Business price held for confirmation; no free plan treated as a timed trial. |
+| 1164 | Read AI | [Official pricing](https://www.read.ai/plans-pricing): USD; Free 5 meetings/month; Pro $15 annual equivalent/$19.75 monthly; Enterprise $22.50/$29.75; Enterprise+ $29.75/$39.75. Seat minimum conflicts (5 vs 10) between support and live page. | Refreshed in place; seat minimum flagged for confirmation. |
+| 1165 | Avoma | [Official pricing](https://www.avoma.com/pricing): Startup $19/recorder seat/month annual or $29 monthly; Organization $29 annual or $39 monthly; Enterprise $39 annual, minimum 10 paid seats; 14-day unrestricted Organization trial with all add-ons, no card; viewers/collaborators free. | Refreshed in place; dollar symbol not ISO-qualified; paid recorder seats separated from free viewers and add-ons. |
+
+All eight profiles remain `in_progress`; conflicting prices were not normalized or promoted to verified.
