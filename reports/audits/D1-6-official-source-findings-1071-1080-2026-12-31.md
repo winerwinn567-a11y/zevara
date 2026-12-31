@@ -36,3 +36,15 @@
 - Teachfloor Studio is not merged into the core Teachfloor LMS plans.
 - Free plan, free trial, temporary sandbox, refund guarantee and custom quote remain distinct.
 - Exact-head schema, regression and full-catalog audit must pass before acceptance.
+
+
+## Schema QA corrections — 2026-12-31
+
+The first catalog test run on the initial 1071–1080 trigger head found nine errors:
+- Free-plan rows with numeric zero and no ISO currency code (Documenso 1074, DocuSeal 1075, Moodle 1077 and Open edX 1078). These are now represented as free-plan text with `price=null` where currency is not explicit.
+- Structured no-trial states without an evidence reference (1074, 1075, 1078). The existing official evidence IDs are now attached to each `trialDetails` object.
+- Open edX's self-managed software is free, but it has no official pricing page. Its pricing profile now has no fabricated pricing-plan rows and remains `not_public`; free-software status is backed by official product/FAQ evidence.
+- Moodle's self-hosted free LMS was removed from the MoodleCloud plan table and remains supported through the product-level free-plan evidence. MoodleCloud paid amounts remain held because localized display and stated AUD billing do not expose a consistent canonical amount.
+- Free-plan status for Spellbook (no free plan), Teachfloor (no permanent free LMS plan) and Keeper (no permanent free business plan) now has field-level evidence references.
+
+No paid amount or currency was invented. Exact-head catalog tests must pass before the full source audit is rerun.
