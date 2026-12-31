@@ -116,7 +116,7 @@ Selection:
 | 1204 | Trainual | candidate_signals_needs_review | 10 | [official candidate](https://trainual.com/pricing) |
 | 1206 | Mighty Networks | candidate_signals_needs_review | 1 | [official candidate](https://docs.onmighty.com/for-hosts/meet-mighty/which-mighty-network-plan-is-right-for-you) |
 
-## Official-source findings and profile updates completed (16/100)
+## Official-source findings and profile updates completed (26/100)
 
 The following existing profile records were updated in place. Each remains `in_progress`; no claim was promoted to verified.
 
@@ -142,8 +142,8 @@ The following existing profile records were updated in place. Each remains `in_p
 ## Batch accounting and safeguards
 
 - 100 unique catalog IDs selected; no duplicate IDs in the cohort manifest.
-- 16 existing profile records updated in place across five existing manifests.
-- 84 selected profiles remain for source-context review.
+- 26 existing profile records updated in place across five existing manifests.
+- 74 selected profiles remain for source-context review.
 - No new catalog/profile IDs created; no `verified=true` claims or reviewer identities added.
 - Currency normalization is limited to explicit USD sources (Kit, BoldSign, Whereby, Tella). Other dollar-symbol amounts remain text-only.
 - Current/legacy, cloud/self-hosted, product-vs-add-on, subscription-vs-usage and trial-vs-refund distinctions are preserved.
@@ -159,3 +159,21 @@ Continue the remaining 84 profiles from this exact cohort in ID order. Before ea
 
 - Exact-head schema validation found Rocket.Chat (1103) used unsupported plan status `discontinued` for the old Pro tier. The profile contract permits `legacy`; changed only that enum to `legacy` while preserving the source finding that Pro became unavailable for new purchases on 2026-04-29.
 - Correction commit: `ad5735b1b0db3fd5957d4a706ca0e3cf46a34a19`. Exact-head schema and regression CI must pass.
+
+
+## Additional official-source findings (IDs 1114–1123; 10 more updates)
+
+| ID | Product | Current official-source finding | Disposition |
+|---:|---|---|---|
+| 1114 | Kapwing | [Current pricing](https://www.kapwing.com/pricing): Free $0, Pro $16/member/month billed annually or $24 monthly, Business $50 annually or $64 monthly, Enterprise custom; 10/1,000/4,000 monthly AI credits. | Refreshed in place; USD retained from official FAQ; no paid trial. |
+| 1115 | VEED | [Current pricing](https://www.veed.io/pricing): free start tier; paid seats billed per editor; local currency where available, otherwise USD. Enterprise-only trial for minimum 3 users; detailed paid prices not rendered. | Refreshed in place; prices remain unnormalized; trial limited to Enterprise, duration unknown. |
+| 1116 | Luma AI | [Current pricing](https://lumalabs.ai/pricing): Plus displayed $30/month or $25 annual equivalent; Pro $90/$75; Ultra $300/$250; Team/Enterprise quote. | Refreshed in place; dollar currency not ISO-qualified; earlier trial-credit claim not confirmed by current page, so free/trial status held unknown. |
+| 1117 | Playground | [Current pricing](https://playgroundai.com/design/pricing?pro_plus=1): Free 5 images/3h and 6 monthly credits; Pro displayed $15 monthly/$12 annual equivalent; Pro Plus $45/$36; 1,500/6,000 credits. | Refreshed in place; dollar currency unnormalized and playground.com vs playgroundai.com product continuity held for confirmation. |
+| 1118 | Photoroom | [Pricing](https://www.photoroom.com/pricing), [official plans help](https://help.photoroom.com/en/articles/6976012-what-are-photoroom-s-plans): Free is personal/non-commercial; Pro/Max/Ultra have 8k/25k/75k monthly credits and 1k/3k/10k exports; Pro and Max annual plans have 7-day trial; Enterprise usage-based annual balance; API separate. | Refreshed in place; current page does not render numeric self-serve amounts, so prior prices are held for confirmation. |
+| 1119 | Upscayl | [Cloud pricing](https://upscayl.org/pricing): 10-credit free trial; displayed $24.99 for 300 credits/month; page has one-time/subscription and monthly/annual selectors. [Desktop download](https://upscayl.org/download) remains free open source. | Refreshed in place; cloud price/billing mode and currency remain unnormalized; desktop vs cloud kept separate. |
+| 1120 | VistaCreate | [Plans](https://support.create.vista.com/hc/en-us/articles/6347917526940-What-plans-are-available-in-VistaCreate): Starter free; Pro USD $120/year ($10/month equivalent) or $13 monthly. [Trial](https://support.create.vista.com/hc/en-us/articles/27296771691292-Does-VistaCreate-have-a-free-trial): 14 days, payment details required, auto-renews unless cancelled. | Refreshed in place; corrected previous no-trial status to 14-day Pro trial. |
+| 1121 | Desygner / automo designer | [Current pricing](https://desygner.com/pricing/): rebranded automo designer; Free $0, Starter $190/year, Business $990/year, Scale $9,990/year per workspace; unlimited users; 20/500/2,000/20,000 monthly AI credits; USD table. | Refreshed in place; 14-day money-back guarantee is not represented as a free trial. |
+| 1122 | RelayThat | [Current pricing](https://www.relaythat.com/pricing): Pro displayed $15/month per user; Pro+ $25/month including two users; Enterprise contact. | Refreshed in place; dollar symbol remains unnormalized because ISO currency is not explicit. |
+| 1123 | Brandfolder | [Official pricing](https://brandfolder.com/pricing): Premium and Enterprise DAM packages, custom quote; no public numeric list price. | Refreshed in place; no per-seat or annual price inferred. |
+
+All ten profiles remain `in_progress`; no verified claim or independent reviewer identity was added.
