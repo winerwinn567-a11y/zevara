@@ -221,3 +221,10 @@ All nine updated profiles remain `in_progress`; no verified claim or independent
 | 1144 | ORCID | [Official membership fees](https://info.orcid.org/membership/): researcher iDs free; organization membership billed in US$; 2026 and 2027 Basic/Premium direct fees and consortia tiers published. | Refreshed in place; free individual access separated from paid organizational membership. |
 
 All eight updated profiles remain `in_progress`; no verified claim or independent reviewer identity was added.
+
+
+## Schema and pricing-audit corrections — 2026-12-31
+
+- Matter (1138) had an official App Store evidence item with an empty `supports` array; added an explicit note that the Indonesia storefront is region-specific and does not establish global web pricing. Profile pricing remains held for confirmation.
+- PDFgear (1136), Omnivore (1139) and Semantic Scholar (1141) had numeric zero prices on free plans with no ISO currency. Set those plan-level numeric price fields to null and kept the free status in descriptive text; no currency was invented.
+- Correction commit: `22c6febf899814dac0975e67a8c4eeda72eaf33e`.
