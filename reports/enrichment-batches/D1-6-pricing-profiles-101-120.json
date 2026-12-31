@@ -2720,70 +2720,80 @@
           "pricingModel": "subscription",
           "freePlan": "yes",
           "freeTrial": "no",
-          "currency": "USD",
-          "region": "USD official vendor display; taxes and regional checkout may vary",
-          "startingPrice": 1599,
+          "currency": null,
+          "region": "Official Saleor pricing page checked 2026-12-31. Prices use a dollar symbol without an explicit ISO currency code in the captured page; numeric prices and currency are kept unnormalized.",
+          "startingPrice": null,
           "billingInterval": "monthly",
           "billingUnit": "See plan-level units, usage caps and billing basis.",
           "minimumSeats": null,
           "pricingPageUrl": "https://saleor.io/pricing",
-          "checkedAt": "2026-12-21",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
               "name": "Free Sandbox",
               "status": "available",
-              "price": 0,
-              "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "Development/test sandbox; full API; no card.",
-              "minimumQuantity": null,
-              "region": "USD official display",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "Forever-free development sandbox with full Saleor API; no credit card and nothing to cancel. Development/testing only, not production Cloud.",
               "evidenceRefs": [
-                "d16-1071-official"
-              ]
+                "official-pricing-refresh-1071-2026-12-31"
+              ],
+              "priceNotes": "Free sandbox is not a timed trial."
             },
             {
               "name": "Select",
               "status": "available",
-              "price": 1599,
-              "currency": "USD",
+              "price": null,
+              "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "$1,599/mo or $15,990 annual; up to $200K monthly GMV; 0.8% overage.",
-              "minimumQuantity": null,
-              "region": "USD official display",
+              "billingUnit": "Displayed $1,599/month or $15,990 paid annually; up to $200,000 GMV monthly; 0.8% on orders exceeding included GMV. Annual includes Accelerator, Made-to-Measure and High Tide.",
               "evidenceRefs": [
-                "d16-1071-official"
-              ]
+                "official-pricing-refresh-1071-2026-12-31"
+              ],
+              "priceNotes": "Dollar symbol not ISO-qualified in captured page; amount remains text-only."
             },
             {
               "name": "Volume",
               "status": "available",
-              "price": 3999,
-              "currency": "USD",
+              "price": null,
+              "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "$3,999/mo or $39,990 annual; up to $1M monthly GMV; 0.4% overage.",
-              "minimumQuantity": null,
-              "region": "USD official display",
+              "billingUnit": "Displayed $3,999/month or $39,990 paid annually; up to $1,000,000 GMV monthly; 0.4% on orders exceeding included GMV. Annual includes Accelerator, Made-to-Measure and High Tide.",
               "evidenceRefs": [
-                "d16-1071-official"
-              ]
+                "official-pricing-refresh-1071-2026-12-31"
+              ],
+              "priceNotes": "Monthly Accelerator and Made-to-Measure options may have upfront fees credited to Cloud subscription after go-live; usage overages may apply."
             },
             {
               "name": "Enterprise",
               "status": "custom_quote",
               "price": null,
-              "currency": "USD",
+              "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Negotiated pricing.",
-              "minimumQuantity": null,
-              "region": "USD official display",
+              "billingUnit": "Negotiated enterprise pricing and contract-defined usage allowances.",
               "evidenceRefs": [
-                "d16-1071-official"
-              ]
+                "official-pricing-refresh-1071-2026-12-31"
+              ],
+              "priceNotes": "No public numeric price."
             }
           ],
-          "pricingNotes": "Free forever development sandboxes with full API, no card. Select $1,599/mo or $15,990 annual; includes up to $200K monthly GMV, then 0.8% overage. Volume $3,999/mo or $39,990 annual; up to $1M monthly GMV, then 0.4%. Enterprise negotiated. Annual includes Accelerator, Made-to-Measure and High Tide."
+          "pricingNotes": "Saleor Cloud pricing page lists forever-free development sandboxes; Select displayed $1,599/month or $15,990 annually; Volume $3,999/month or $39,990 annually; Enterprise custom. Select includes up to $200,000 monthly GMV with 0.8% overage; Volume includes up to $1,000,000 monthly GMV with 0.4% overage. Annual payment includes Accelerator, Made-to-Measure and High Tide. Dollar symbols are not ISO-qualified in captured page text, so paid numeric price and currency fields remain null. The open-source commerce core is distinct from managed Cloud.",
+          "freePlanEvidenceRefs": [
+            "official-pricing-refresh-1071-2026-12-31",
+            "official-product-refresh-1071-2026-12-31"
+          ],
+          "freeTrialEvidenceRefs": [],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "no",
+            "trialType": "unknown",
+            "notes": "The official page offers a forever-free development sandbox with no credit card; it is not a timed free trial.",
+            "evidenceRefs": [
+              "official-pricing-refresh-1071-2026-12-31"
+            ]
+          }
         },
         "monetization": {
           "affiliateStatus": "not_checked",
@@ -2804,14 +2814,38 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor pricing page; selected claims cross-checked, full profile QA pending."
+          },
+          {
+            "id": "official-pricing-refresh-1071-2026-12-31",
+            "url": "https://saleor.io/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official pricing page lists forever-free development sandboxes, Select and Volume monthly/annual prices, GMV allowances, overage rates, annual inclusions and custom Enterprise pricing."
+            ],
+            "reviewer": null,
+            "notes": "Current official pricing page checked 2026-12-31. Dollar symbol is not ISO-qualified in captured page text; no currency normalization. Independent review remains required."
+          },
+          {
+            "id": "official-product-refresh-1071-2026-12-31",
+            "url": "https://saleor.io/open-source",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official product page describes Saleor as an open-source headless commerce platform and identifies Saleor Core, Dashboard, storefront and self-hosting options."
+            ],
+            "reviewer": null,
+            "notes": "Primary product/licensing evidence; separate from Saleor Cloud subscription pricing."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-21",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Selected pricing claims checked; full profile QA and schema validation pending."
+          "notes": "Official pricing and open-source product pages refreshed 2026-12-31; independent claim-level review remains required. No verified status assigned."
         }
       }
     },
