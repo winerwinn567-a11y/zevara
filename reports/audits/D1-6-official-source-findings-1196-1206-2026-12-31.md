@@ -30,3 +30,10 @@
 ## QA
 
 Exact-head profile schema, pricing/evidence audits, BENITEZH and Zevara regression tests, full-catalog source audit and queue persistence are required. The source audit must run after this batch and persist only to `d1-6-audit-reports`.
+
+
+## Schema QA correction — 2026-12-31
+
+- Exact-head profile schema validation found one unsupported plan lifecycle value for Rows (1198): `not_available` is not in the allowed plan-status enum.
+- Changed the discontinued historical-plan row to the supported `not_public` status. The profile-level pricing status remains `not_public`; Rows remains discontinued and no historical price is presented as current.
+- Correction commit: `f09977840a868c74cf5673cd6d740401aad4b8d3`. Exact-head schema and pricing audit must pass after this correction.
