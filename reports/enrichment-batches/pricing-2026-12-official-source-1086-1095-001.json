@@ -82,26 +82,27 @@
         "pricing": {
           "pricingModel": "freemium",
           "freePlan": "yes",
-          "freeTrial": "unknown",
+          "freeTrial": "no",
           "currency": null,
           "region": "Official vendor sources checked 2026-12-18; ambiguous dollar-symbol amounts retained as text.",
-          "startingPrice": null,
-          "billingInterval": "unknown",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
           "billingUnit": "See individual plan entries; billing and usage units vary.",
           "minimumSeats": null,
           "pricingPageUrl": "https://contentsquare.com/pricing/",
-          "checkedAt": "2026-12-18",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
               "name": "Free",
               "status": "available",
-              "price": null,
+              "price": 0,
               "currency": null,
               "billingInterval": "monthly",
               "billingUnit": "$0 forever; up to 200,000 monthly sessions, one project and one month of data access.",
               "evidenceRefs": [
-                "vendor-pricing-1086-2026-12-18"
+                "official-pricing-refresh-1086-2026-12-31",
+                "official-pricing-faq-1086-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -111,21 +112,23 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "From $39/month in captured pricing display; selected session allowance affects price; currency code not explicit.",
+              "billingUnit": "Variable by session allowance and region; public display from $39/month monthly billing; annual billing discounts 20% (example $35/month equivalent for 7k sessions). Currency varies: EUR for Europe including UK, USD outside Europe.",
               "evidenceRefs": [
-                "vendor-pricing-1086-2026-12-18"
+                "official-pricing-refresh-1086-2026-12-31",
+                "official-pricing-faq-1086-2026-12-31"
               ],
               "priceNotes": null
             },
             {
               "name": "Pro",
-              "status": "custom_quote",
+              "status": "available",
               "price": null,
               "currency": null,
-              "billingInterval": "monthly",
-              "billingUnit": "Custom pricing; up to six projects and advanced journey analytics.",
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing; advanced cross-session and cross-device journey analysis.",
               "evidenceRefs": [
-                "vendor-pricing-1086-2026-12-18"
+                "official-pricing-refresh-1086-2026-12-31",
+                "official-pricing-faq-1086-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -134,21 +137,35 @@
               "status": "custom_quote",
               "price": null,
               "currency": null,
-              "billingInterval": "monthly",
-              "billingUnit": "Custom pricing; unlimited projects and enterprise controls.",
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing; unlimited projects, advanced troubleshooting and enterprise controls.",
               "evidenceRefs": [
-                "vendor-pricing-1086-2026-12-18"
+                "official-pricing-refresh-1086-2026-12-31",
+                "official-pricing-faq-1086-2026-12-31"
               ],
               "priceNotes": null
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Official page shows free tier and variable paid Growth price; currency not explicitly identified. Pro and Enterprise require sales.",
+          "pricingNotes": "Contentsquare Experience Analytics Free is $0 forever with up to 200,000 monthly sessions, one project and one month of data. Growth pricing is variable by session allowance and region: public display starts at $39/month on monthly billing; annual billing can apply a 20% discount (example $35/month equivalent for a 7k-session plan). European customers including the UK are billed in EUR; customers outside Europe are billed in USD. Pro and Enterprise are custom. A 30-day money-back guarantee is not a free trial. Do not combine Voice of Customer pricing with Experience Analytics plans.",
           "freePlanEvidenceRefs": [
             "vendor-pricing-1086-2026-12-18",
-            "vendor-product-1086-2026-12-18"
-          ]
+            "vendor-product-1086-2026-12-18",
+            "official-pricing-refresh-1086-2026-12-31",
+            "official-pricing-faq-1086-2026-12-31"
+          ],
+          "freeTrialEvidenceRefs": [],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "none",
+            "notes": "Official pricing page states a 30-day money-back guarantee for new Growth accounts, not a free trial.",
+            "evidenceRefs": [
+              "official-pricing-refresh-1086-2026-12-31",
+              "official-pricing-faq-1086-2026-12-31"
+            ]
+          }
         },
         "evidence": [
           {
@@ -174,14 +191,38 @@
             ],
             "reviewer": null,
             "notes": "Official documentation evidence; independent review remains outstanding."
+          },
+          {
+            "id": "official-pricing-refresh-1086-2026-12-31",
+            "url": "https://contentsquare.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official vendor pricing page checked 2026-12-31; plan names, price/billing units and published trial/free terms."
+            ],
+            "reviewer": null,
+            "notes": "Current official pricing source rechecked 2026-12-31; extracted details remain evidence candidates pending independent claim review."
+          },
+          {
+            "id": "official-pricing-faq-1086-2026-12-31",
+            "url": "https://support.contentsquare.com/hc/en-us/articles/37271803160849-Contentsquare-Free-and-Growth-plans",
+            "sourceType": "official_help_documentation",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official vendor documentation corroborates product lifecycle, trial, licensing, or regional pricing terms."
+            ],
+            "reviewer": null,
+            "notes": "Supporting official documentation; independent claim-level review remains required."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-18",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source enrichment; independent verification required."
+          "notes": "Official-source pricing refresh completed 2026-12-31; independent claim-level review remains required. No verified status assigned."
         },
         "trust": {
           "securityClaims": [],
@@ -275,52 +316,64 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "freemium",
-          "freePlan": "unknown",
-          "freeTrial": "unknown",
-          "currency": null,
+          "pricingModel": "mixed",
+          "freePlan": "yes",
+          "freeTrial": "yes",
+          "currency": "GBP",
           "region": "Official vendor sources checked 2026-12-18; ambiguous dollar-symbol amounts retained as text.",
           "startingPrice": null,
-          "billingInterval": "unknown",
+          "billingInterval": "annually",
           "billingUnit": "See individual plan entries; billing and usage units vary.",
           "minimumSeats": null,
           "pricingPageUrl": "https://meltano.com/pricing",
-          "checkedAt": "2026-12-18",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
+              "name": "Open source / self-managed",
+              "status": "available",
+              "price": 0,
+              "currency": null,
+              "billingInterval": "one_time",
+              "billingUnit": "Open-source software can be self-managed; hosting/infrastructure costs are separate.",
+              "evidenceRefs": [
+                "official-pricing-refresh-1087-2026-12-31"
+              ],
+              "priceNotes": null
+            },
+            {
               "name": "Try Meltano",
               "status": "available",
-              "price": null,
+              "price": 0,
               "currency": null,
-              "billingInterval": "monthly",
-              "billingUnit": "100 compute hours over 30 days; full platform access, no credit card required.",
+              "billingInterval": "one_time",
+              "billingUnit": "100 compute hours over 30 days; full managed platform, no credit card; can extend to 60 days with a demo call.",
               "evidenceRefs": [
-                "vendor-pricing-1087-2026-12-18"
+                "official-pricing-refresh-1087-2026-12-31"
               ],
               "priceNotes": null
             },
             {
               "name": "Starter",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 12000,
+              "currency": "GBP",
               "billingInterval": "annually",
-              "billingUnit": "GBP 12,000/year includes 200 compute hours/month; overage GBP 2/hour.",
+              "billingUnit": "GBP 12,000/year; 200 compute hours/month, then GBP 2.00/hour; five workspaces and unlimited users.",
               "evidenceRefs": [
-                "vendor-pricing-1087-2026-12-18"
+                "official-pricing-refresh-1087-2026-12-31"
               ],
               "priceNotes": null
             },
             {
               "name": "Growth",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 30000,
+              "currency": "GBP",
               "billingInterval": "annually",
-              "billingUnit": "GBP 30,000/year includes 2,000 compute hours/month; overage GBP 1.75/hour beyond 20% buffer.",
+              "billingUnit": "GBP 30,000/year; 2,000 compute hours/month, quarterly rollover and GBP 1.75/hour overage beyond a 20% buffer.",
               "evidenceRefs": [
-                "vendor-pricing-1087-2026-12-18"
+                "official-pricing-refresh-1087-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -329,18 +382,32 @@
               "status": "custom_quote",
               "price": null,
               "currency": null,
-              "billingInterval": "monthly",
-              "billingUnit": "Custom agreement; unlimited compute and workspaces, private-cloud options and dedicated support.",
+              "billingInterval": "custom",
+              "billingUnit": "Custom; unlimited compute/workspaces, own-cloud options, dedicated account manager and custom SLA.",
               "evidenceRefs": [
-                "vendor-pricing-1087-2026-12-18"
+                "official-pricing-refresh-1087-2026-12-31"
               ],
               "priceNotes": null
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Official pricing page explicitly displays GBP for Starter, Growth and overage rates. Try Meltano is a 30-day 100-hour evaluation, not an unlimited free plan.",
-          "freePlanEvidenceRefs": []
+          "pricingNotes": "Meltano Cloud pricing: Try Meltano provides 100 compute hours over 30 days with full platform access and no credit card; demo call can extend to 60 days. Starter costs GBP 12,000/year (200 compute hours/month, GBP 2/hour overage). Growth costs GBP 30,000/year (2,000 compute hours/month, GBP 1.75/hour overage beyond a 20% buffer). Enterprise custom. The open-source/self-managed Meltano project is separate from paid managed Cloud; trial is not a permanent free Cloud plan.",
+          "freePlanEvidenceRefs": [
+            "official-pricing-refresh-1087-2026-12-31"
+          ],
+          "freeTrialEvidenceRefs": [
+            "official-pricing-refresh-1087-2026-12-31"
+          ],
+          "trialDetails": {
+            "durationDays": 30,
+            "creditCardRequired": "no",
+            "trialType": "full_featured",
+            "notes": "100 compute hours over 30 days, no credit card; extension to 60 days requires a demo call.",
+            "evidenceRefs": [
+              "official-pricing-refresh-1087-2026-12-31"
+            ]
+          }
         },
         "evidence": [
           {
@@ -366,14 +433,26 @@
             ],
             "reviewer": null,
             "notes": "Official documentation evidence; independent review remains outstanding."
+          },
+          {
+            "id": "official-pricing-refresh-1087-2026-12-31",
+            "url": "https://meltano.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official vendor pricing page checked 2026-12-31; plan names, price/billing units and published trial/free terms."
+            ],
+            "reviewer": null,
+            "notes": "Current official pricing source rechecked 2026-12-31; extracted details remain evidence candidates pending independent claim review."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-18",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source enrichment; independent verification required."
+          "notes": "Official-source pricing refresh completed 2026-12-31; independent claim-level review remains required. No verified status assigned."
         },
         "trust": {
           "securityClaims": [],
@@ -468,27 +547,28 @@
         },
         "pricing": {
           "pricingModel": "usage_based",
-          "freePlan": "yes",
-          "freeTrial": "unknown",
+          "freePlan": "no",
+          "freeTrial": "yes",
           "currency": null,
           "region": "Official vendor sources checked 2026-12-18; ambiguous dollar-symbol amounts retained as text.",
           "startingPrice": null,
-          "billingInterval": "unknown",
+          "billingInterval": "usage_based",
           "billingUnit": "See individual plan entries; billing and usage units vary.",
           "minimumSeats": null,
           "pricingPageUrl": "https://temporal.io/pricing",
-          "checkedAt": "2026-12-18",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
-              "name": "Free credits",
+              "name": "Initial usage credits",
               "status": "available",
               "price": null,
               "currency": null,
               "billingInterval": "usage_based",
-              "billingUnit": "US$150 credits for 90 days plus US$5 usage credit every month.",
+              "billingUnit": "$150 credit for first 90 days plus $5 usage credit each month for accounts with Developer support; not a permanent free plan.",
               "evidenceRefs": [
-                "vendor-pricing-1088-2026-12-18"
+                "official-pricing-refresh-1088-2026-12-31",
+                "official-credit-policy-1088-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -498,9 +578,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "usage_based",
-              "billingUnit": "Starting at $50 per million actions; storage is separately metered. Dollar currency code not explicitly stated on pricing page.",
+              "billingUnit": "Starts at $50 per million actions; no base monthly fee; active storage $0.042/GB-hour and retained storage $0.00105/GB-hour.",
               "evidenceRefs": [
-                "vendor-pricing-1088-2026-12-18"
+                "official-pricing-refresh-1088-2026-12-31",
+                "official-credit-policy-1088-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -510,9 +591,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "usage_based",
-              "billingUnit": "Self-service action pricing down to $25 per million actions; higher-volume commitments via sales.",
+              "billingUnit": "Self-service action rates down to $25 per million; larger commitments via sales.",
               "evidenceRefs": [
-                "vendor-pricing-1088-2026-12-18"
+                "official-pricing-refresh-1088-2026-12-31",
+                "official-credit-policy-1088-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -521,10 +603,11 @@
               "status": "available",
               "price": null,
               "currency": null,
-              "billingInterval": "usage_based",
-              "billingUnit": "Starts at $500/month or 10% of usage, whichever is greater.",
+              "billingInterval": "monthly",
+              "billingUnit": "Greater of $500/month or 10% of usage; includes 2.5M actions, 2.5 GB active storage and 100 GB retained storage.",
               "evidenceRefs": [
-                "vendor-pricing-1088-2026-12-18"
+                "official-pricing-refresh-1088-2026-12-31",
+                "official-credit-policy-1088-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -533,21 +616,33 @@
               "status": "custom_quote",
               "price": null,
               "currency": null,
-              "billingInterval": "monthly",
-              "billingUnit": "Custom commitment and support terms.",
+              "billingInterval": "custom",
+              "billingUnit": "Custom contract and advanced support terms.",
               "evidenceRefs": [
-                "vendor-pricing-1088-2026-12-18"
+                "official-pricing-refresh-1088-2026-12-31",
+                "official-credit-policy-1088-2026-12-31"
               ],
               "priceNotes": null
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Official page provides usage rates and credits; amounts shown with $ are retained as text because the page does not state ISO currency.",
-          "freePlanEvidenceRefs": [
-            "vendor-pricing-1088-2026-12-18",
-            "vendor-product-1088-2026-12-18"
-          ]
+          "pricingNotes": "Temporal Cloud is pay-as-you-go with no base monthly fee or minimum. New accounts receive $150 in credits for 90 days plus $5 usage credit every month for Developer support. Actions start at displayed $50 per million, with volume discounts down to $25 per million; storage is metered separately ($0.042/GB-hour active, $0.00105/GB-hour retained). Business support is the greater of $500/month or 10% of usage; Enterprise/Mission Critical custom. Dollar currency code is not explicit on the pricing page, so numeric values remain text-only. The credit offer is not a permanent free tier.",
+          "freePlanEvidenceRefs": [],
+          "freeTrialEvidenceRefs": [
+            "official-pricing-refresh-1088-2026-12-31",
+            "official-credit-policy-1088-2026-12-31"
+          ],
+          "trialDetails": {
+            "durationDays": 90,
+            "creditCardRequired": "unknown",
+            "trialType": "full_featured",
+            "notes": "$150 initial usage credit lasts 90 days, plus $5 monthly usage credit; usage is still metered. Do not describe it as a free subscription tier.",
+            "evidenceRefs": [
+              "official-pricing-refresh-1088-2026-12-31",
+              "official-credit-policy-1088-2026-12-31"
+            ]
+          }
         },
         "evidence": [
           {
@@ -573,14 +668,38 @@
             ],
             "reviewer": null,
             "notes": "Official documentation evidence; independent review remains outstanding."
+          },
+          {
+            "id": "official-pricing-refresh-1088-2026-12-31",
+            "url": "https://temporal.io/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official vendor pricing page checked 2026-12-31; plan names, price/billing units and published trial/free terms."
+            ],
+            "reviewer": null,
+            "notes": "Current official pricing source rechecked 2026-12-31; extracted details remain evidence candidates pending independent claim review."
+          },
+          {
+            "id": "official-credit-policy-1088-2026-12-31",
+            "url": "https://temporal.io/blog/temporal-cloud-monthly-usage-credit",
+            "sourceType": "official_vendor_announcement",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official vendor documentation corroborates product lifecycle, trial, licensing, or regional pricing terms."
+            ],
+            "reviewer": null,
+            "notes": "Supporting official documentation; independent claim-level review remains required."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-18",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source enrichment; independent verification required."
+          "notes": "Official-source pricing refresh completed 2026-12-31; independent claim-level review remains required. No verified status assigned."
         },
         "trust": {
           "securityClaims": [],
@@ -676,27 +795,27 @@
         },
         "pricing": {
           "pricingModel": "mixed",
-          "freePlan": "unknown",
+          "freePlan": "yes",
           "freeTrial": "unknown",
           "currency": null,
           "region": "Official vendor sources checked 2026-12-18; ambiguous dollar-symbol amounts retained as text.",
-          "startingPrice": null,
-          "billingInterval": "unknown",
+          "startingPrice": 0,
+          "billingInterval": "one_time",
           "billingUnit": "See individual plan entries; billing and usage units vary.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.nocobase.com/pricing",
-          "checkedAt": "2026-12-18",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
               "name": "Community",
               "status": "available",
-              "price": null,
+              "price": 0,
               "currency": null,
-              "billingInterval": "monthly",
-              "billingUnit": "Free; open-source Core, open-source business apps and Studio Community Edition.",
+              "billingInterval": "one_time",
+              "billingUnit": "Free forever for production; open-source foundation and apps, no user or app limits.",
               "evidenceRefs": [
-                "vendor-pricing-1089-2026-12-18"
+                "official-pricing-refresh-1089-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -705,10 +824,10 @@
               "status": "available",
               "price": null,
               "currency": null,
-              "billingInterval": "annually",
-              "billingUnit": "$8,000 one-time perpetual self-hosted license; includes one year of upgrades and support. Currency code not explicit.",
+              "billingInterval": "one_time",
+              "billingUnit": "Displayed $8,000 one-time perpetual license; includes one year of upgrades and support; no per-seat/app fees.",
               "evidenceRefs": [
-                "vendor-pricing-1089-2026-12-18"
+                "official-pricing-refresh-1089-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -718,17 +837,29 @@
               "price": null,
               "currency": null,
               "billingInterval": "one_time",
-              "billingUnit": "Custom one-time perpetual self-hosted license.",
+              "billingUnit": "Custom one-time perpetual license; includes one year of upgrades and support; no per-seat/app fees.",
               "evidenceRefs": [
-                "vendor-pricing-1089-2026-12-18"
+                "official-pricing-refresh-1089-2026-12-31"
               ],
               "priceNotes": null
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Official page states Community is free and commercial editions are one-time perpetual licenses. Dollar currency code is not explicit; self-hosted infrastructure is paid separately.",
-          "freePlanEvidenceRefs": []
+          "pricingNotes": "NocoBase 3 Community is free forever for production, with no user or app limits. Professional is a $8,000 one-time perpetual self-hosted license including one year of upgrades/support. Enterprise is custom one-time perpetual license with one year of upgrades/support. Dollar symbol is not ISO-qualified in the captured page. Commercial licenses have no per-seat or per-app fees; infrastructure is separate. No timed free trial stated.",
+          "freePlanEvidenceRefs": [
+            "official-pricing-refresh-1089-2026-12-31"
+          ],
+          "freeTrialEvidenceRefs": [],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "unknown",
+            "notes": "No timed trial stated; Community is a permanent free production edition.",
+            "evidenceRefs": [
+              "official-pricing-refresh-1089-2026-12-31"
+            ]
+          }
         },
         "evidence": [
           {
@@ -754,14 +885,26 @@
             ],
             "reviewer": null,
             "notes": "Official documentation evidence; independent review remains outstanding."
+          },
+          {
+            "id": "official-pricing-refresh-1089-2026-12-31",
+            "url": "https://www.nocobase.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official vendor pricing page checked 2026-12-31; plan names, price/billing units and published trial/free terms."
+            ],
+            "reviewer": null,
+            "notes": "Current official pricing source rechecked 2026-12-31; extracted details remain evidence candidates pending independent claim review."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-18",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source enrichment; independent verification required."
+          "notes": "Official-source pricing refresh completed 2026-12-31; independent claim-level review remains required. No verified status assigned."
         },
         "trust": {
           "securityClaims": [],
@@ -855,40 +998,55 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "freemium",
-          "freePlan": "unknown",
-          "freeTrial": "unknown",
+          "pricingModel": "mixed",
+          "freePlan": "yes",
+          "freeTrial": "yes",
           "currency": null,
           "region": "Official vendor sources checked 2026-12-18; ambiguous dollar-symbol amounts retained as text.",
-          "startingPrice": null,
-          "billingInterval": "unknown",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
           "billingUnit": "See individual plan entries; billing and usage units vary.",
           "minimumSeats": null,
           "pricingPageUrl": "https://directus.com/pricing",
-          "checkedAt": "2026-12-18",
-          "status": "current",
+          "checkedAt": "2026-12-31",
+          "status": "requires_confirmation",
           "plans": [
             {
-              "name": "Core",
+              "name": "Core self-hosted",
               "status": "available",
-              "price": null,
+              "price": 0,
               "currency": null,
-              "billingInterval": "monthly",
-              "billingUnit": "$0/month in the public cloud pricing view; 3 user seats, 25 collections and 5 flows.",
+              "billingInterval": "one_time",
+              "billingUnit": "Free core tier; 3 seats, 25 collections and 5 flows. Qualifying organizations may apply for the full Open Innovation Grant.",
               "evidenceRefs": [
-                "vendor-pricing-1090-2026-12-18"
+                "official-pricing-refresh-1090-2026-12-31",
+                "official-license-policy-1090-2026-12-31"
               ],
               "priceNotes": null
             },
             {
-              "name": "Team",
+              "name": "Core Cloud",
               "status": "available",
               "price": null,
               "currency": null,
-              "billingInterval": "annually",
-              "billingUnit": "$499/month with annual commitment or $599 monthly; 10 SSO seats and 50 collections. Dollar currency code not explicit.",
+              "billingInterval": "monthly",
+              "billingUnit": "Public page shows $89/month billed yearly or $99 monthly; currency not ISO-qualified. Cloud hosting included.",
               "evidenceRefs": [
-                "vendor-pricing-1090-2026-12-18"
+                "official-pricing-refresh-1090-2026-12-31",
+                "official-license-policy-1090-2026-12-31"
+              ],
+              "priceNotes": null
+            },
+            {
+              "name": "Team Cloud",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "Conflicting official page displays $588/month billed yearly or $698 monthly; FAQ states $499/month annual commitment or $599 monthly. Do not normalize or publish as settled until confirmed.",
+              "evidenceRefs": [
+                "official-pricing-refresh-1090-2026-12-31",
+                "official-license-policy-1090-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -897,30 +1055,49 @@
               "status": "custom_quote",
               "price": null,
               "currency": null,
-              "billingInterval": "monthly",
-              "billingUnit": "Custom pricing, seats, collections and support.",
+              "billingInterval": "custom",
+              "billingUnit": "Custom seats, collections, flows, support and contract.",
               "evidenceRefs": [
-                "vendor-pricing-1090-2026-12-18"
+                "official-pricing-refresh-1090-2026-12-31",
+                "official-license-policy-1090-2026-12-31"
               ],
               "priceNotes": null
             },
             {
               "name": "Open Innovation Grant",
               "status": "available",
-              "price": null,
+              "price": 0,
               "currency": null,
-              "billingInterval": "usage_based",
-              "billingUnit": "Free self-hosted access for qualifying organizations under the stated revenue and employee thresholds.",
+              "billingInterval": "one_time",
+              "billingUnit": "Qualifying individuals/organizations under $5M annual revenue and fewer than 50 employees may obtain full self-hosted software at no cost; cloud hosting remains paid.",
               "evidenceRefs": [
-                "vendor-pricing-1090-2026-12-18"
+                "official-pricing-refresh-1090-2026-12-31",
+                "official-license-policy-1090-2026-12-31"
               ],
               "priceNotes": null
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Official page contains two pricing views: self-hosted and cloud. The grant is eligibility-based; Core/Team prices are shown with dollar symbols but no ISO currency.",
-          "freePlanEvidenceRefs": []
+          "pricingNotes": "Directus pricing has materially different public views and contradictory Team prices. Current page lists Core cloud $89/month billed yearly or $99 monthly and Team cloud $588/month billed yearly or $698 monthly, while its FAQ states Team $499/month with annual commitment or $599 monthly. Core self-hosted is free; eligible organizations may receive the Open Innovation Grant (full self-hosted software free; Cloud hosting $99/month). Directus Cloud offers a 14-day trial. Keep Team price unnormalized and mark requires_confirmation until vendor resolves the discrepancy. Dollar symbol not ISO-qualified.",
+          "freePlanEvidenceRefs": [
+            "official-pricing-refresh-1090-2026-12-31",
+            "official-license-policy-1090-2026-12-31"
+          ],
+          "freeTrialEvidenceRefs": [
+            "official-pricing-refresh-1090-2026-12-31",
+            "official-license-policy-1090-2026-12-31"
+          ],
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "unknown",
+            "trialType": "full_featured",
+            "notes": "Directus Cloud offers a 14-day trial; the self-hosted free Core tier and Open Innovation Grant are separate from the Cloud trial.",
+            "evidenceRefs": [
+              "official-pricing-refresh-1090-2026-12-31",
+              "official-license-policy-1090-2026-12-31"
+            ]
+          }
         },
         "evidence": [
           {
@@ -946,14 +1123,38 @@
             ],
             "reviewer": null,
             "notes": "Official documentation evidence; independent review remains outstanding."
+          },
+          {
+            "id": "official-pricing-refresh-1090-2026-12-31",
+            "url": "https://directus.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official vendor pricing page checked 2026-12-31; plan names, price/billing units and published trial/free terms."
+            ],
+            "reviewer": null,
+            "notes": "Current official pricing source rechecked 2026-12-31; extracted details remain evidence candidates pending independent claim review."
+          },
+          {
+            "id": "official-license-policy-1090-2026-12-31",
+            "url": "https://directus.com/docs/licensing/overview",
+            "sourceType": "official_licensing_documentation",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official vendor documentation corroborates product lifecycle, trial, licensing, or regional pricing terms."
+            ],
+            "reviewer": null,
+            "notes": "Supporting official documentation; independent claim-level review remains required."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-18",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source enrichment; independent verification required."
+          "notes": "Official-source pricing refresh completed 2026-12-31; independent claim-level review remains required. No verified status assigned."
         },
         "trust": {
           "securityClaims": [],
