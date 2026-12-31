@@ -116,7 +116,7 @@ Selection:
 | 1204 | Trainual | candidate_signals_needs_review | 10 | [official candidate](https://trainual.com/pricing) |
 | 1206 | Mighty Networks | candidate_signals_needs_review | 1 | [official candidate](https://docs.onmighty.com/for-hosts/meet-mighty/which-mighty-network-plan-is-right-for-you) |
 
-## Official-source findings and profile updates completed (35/100)
+## Official-source findings and profile updates completed (43/100)
 
 The following existing profile records were updated in place. Each remains `in_progress`; no claim was promoted to verified.
 
@@ -142,8 +142,8 @@ The following existing profile records were updated in place. Each remains `in_p
 ## Batch accounting and safeguards
 
 - 100 unique catalog IDs selected; no duplicate IDs in the cohort manifest.
-- 35 existing profile records updated in place across five existing manifests.
-- 65 selected profiles remain for source-context review.
+- 43 existing profile records updated in place across five existing manifests.
+- 57 selected profiles remain for source-context review.
 - No new catalog/profile IDs created; no `verified=true` claims or reviewer identities added.
 - Currency normalization is limited to explicit USD sources (Kit, BoldSign, Whereby, Tella). Other dollar-symbol amounts remain text-only.
 - Current/legacy, cloud/self-hosted, product-vs-add-on, subscription-vs-usage and trial-vs-refund distinctions are preserved.
@@ -203,3 +203,21 @@ All nine updated profiles remain `in_progress`; no verified claim or independent
 - Catalog profile schema validation rejected `billingInterval=daily` for CloudConvert Free because daily credit reset is a usage quota cadence, not a supported billing interval.
 - Changed only the plan billing interval to `usage_based`; the 10-credits/day reset remains in the plan description. No price, quota or trial claim changed.
 - Correction commit: `09d7d429277b4c84a53098371f424ba8ecc21196`.
+
+
+## Additional official-source findings (IDs 1135–1144; 8 profile updates, 1 held)
+
+| ID | Product | Current official-source finding | Disposition |
+|---:|---|---|---|
+| 1135 | DocHub | [Official pricing](https://dochub.com/pricing/): Free €0, Basic €8/month, Pro €12/month, Site License custom. [Billing support](https://help.dochub.com/knowledge-base/billing-and-subscriptions/does-it-cost-anything-to-edit): Pro trial 30 days, card required, can downgrade to Free. | Refreshed in place; EUR confirmed. |
+| 1136 | PDFgear | [Official homepage](https://www.pdfgear.com/): PDFgear desktop, web and mobile software is completely free; no paid tier or subscription listed. | Refreshed in place as free software; separate eSignGear not folded into PDFgear. |
+| 1137 | Readwise | [Official pricing](https://readwise.io/pricing): Full Readwise $9.99/month yearly; Highlights $7.99, Highlights Lite $5.59, Reader $7.99, Books Plus $3.75 monthly equivalents billed yearly; 30-day trial. [FAQ](https://docs.readwise.io/reader/docs/faqs) confirms USD and Full Readwise/Reader $12.99 monthly. | Refreshed in place; USD normalized only where official FAQ explicitly says USD. |
+| 1138 | Matter | Official web pricing endpoint inaccessible. [Indonesian App Store listing](https://apps.apple.com/id/app/matter-reading-app/id1501592184) exposes localized IDR in-app purchases, but does not establish global web pricing. | Left unchanged; local storefront amounts are not treated as global vendor pricing. |
+| 1139 | Omnivore | [Official repository](https://github.com/omnivore-app/omnivore): cloud app deprecated November 2024; project is now fully self-hosted/open source. | Refreshed in place; cloud marked legacy, self-hosted free. |
+| 1140 | ReadCube Papers | [Official pricing](https://about.readcube.com/pricing/): Essentials $10/month or $95/user/year; Plus $20/user/month or $185/year; Team $30/user/month or $295/year; Enterprise custom; 30-day Team trial, no card; academic discount 40%. | Refreshed in place; dollar amounts remain text-only because ISO currency is not explicit. |
+| 1141 | Semantic Scholar | [Official API overview](https://webflow.semanticscholar.org/product/api): public endpoints available without authentication under shared rate limits; API key optional/recommended, introductory 1 request/second; commercial/expanded API access requires separate license request. | Refreshed in place as free/open API with custom commercial licensing; no public price inferred. |
+| 1142 | OpenAlex | [Official pricing](https://openalex.org/pricing), [pricing guide](https://help.openalex.org/access/pricing/): free $1/day API budget without payment method; prepaid from $1; Member $5,000/year, Member+ $10,000/year, Partner $20,000/year starting. | Refreshed in place; data itself remains free; paid dollar amounts not ISO-normalized. |
+| 1143 | Crossref | [Official fees](https://www.crossref.org/fees): annual publisher membership USD $200–$50,000 by revenue/expenses; funder membership USD $200–$1,200; separate per-record DOI fees. Journal/article current-record fee changes from USD $1.00 through 2026-12-31 to $0.95 starting 2027-01-01; back-year fee changes $0.15 to $0.00. | Refreshed in place; membership vs DOI registration fees separated; 2027 effective date recorded. |
+| 1144 | ORCID | [Official membership fees](https://info.orcid.org/membership/): researcher iDs free; organization membership billed in US$; 2026 and 2027 Basic/Premium direct fees and consortia tiers published. | Refreshed in place; free individual access separated from paid organizational membership. |
+
+All eight updated profiles remain `in_progress`; no verified claim or independent reviewer identity was added.
