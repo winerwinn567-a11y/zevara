@@ -10,3 +10,6 @@ No claim is authorized to become verified automatically. Keep all profiles in pr
 ## Re-trigger after Jitsi evidence-scope correction
 
 The first exact-head catalog/regression run found one false current-pricing status on Jitsi Meet ID 1107 because the referenced URL was for the separate JaaS managed service. Jitsi Meet now correctly has `pricing.status=not_public` and `pricingPageUrl=null`; the free self-hosted software and separate JaaS evidence remain. Re-run all catalog/engine and regression tests, then rerun and persist the full 1,250-profile audit and queue on the latest exact branch head.
+
+
+Latest exact-head source audit trigger: Jitsi pricing-scope correction is now reflected in the manifest; run the full source audit and queue build after the passing catalog tests.
