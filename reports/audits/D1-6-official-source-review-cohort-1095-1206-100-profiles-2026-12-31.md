@@ -116,7 +116,7 @@ Selection:
 | 1204 | Trainual | candidate_signals_needs_review | 10 | [official candidate](https://trainual.com/pricing) |
 | 1206 | Mighty Networks | candidate_signals_needs_review | 1 | [official candidate](https://docs.onmighty.com/for-hosts/meet-mighty/which-mighty-network-plan-is-right-for-you) |
 
-## Official-source findings and profile updates completed (60/100)
+## Official-source findings and profile updates completed (69/100)
 
 The following existing profile records were updated in place. Each remains `in_progress`; no claim was promoted to verified.
 
@@ -142,8 +142,8 @@ The following existing profile records were updated in place. Each remains `in_p
 ## Batch accounting and safeguards
 
 - 100 unique catalog IDs selected; no duplicate IDs in the cohort manifest.
-- 60 existing profile records updated in place across five existing manifests.
-- 40 selected profiles remain for source-context review.
+- 69 existing profile records updated in place across five existing manifests.
+- 31 selected profiles remain for source-context review.
 - No new catalog/profile IDs created; no `verified=true` claims or reviewer identities added.
 - Currency normalization is limited to explicit USD sources (Kit, BoldSign, Whereby, Tella). Other dollar-symbol amounts remain text-only.
 - Current/legacy, cloud/self-hosted, product-vs-add-on, subscription-vs-usage and trial-vs-refund distinctions are preserved.
@@ -275,3 +275,20 @@ All eight profiles remain `in_progress`; conflicting prices were not normalized 
 - The first correction attempt still left the plan arrays without required `name` and `status` because the earlier serialization had already discarded the original tuple values.
 - Restored all plan objects explicitly for IDs 1156–1159 and 1162–1165, including required names/statuses, price/currency, billing interval, descriptive terms and evidence references.
 - No source findings or price interpretations changed. Corrective commit: `7e3e99a27c7e19ed083b82a9776c804654ee3828`.
+
+
+## Additional official-source findings (IDs 1166–1175; 9 profile updates)
+
+| ID | Product | Current official-source finding | Disposition |
+|---:|---|---|---|
+| 1166 | Sembly AI | [Official pricing](https://www.sembly.ai/pricing/): Free; Basic $10/month annual, Pro $20/user, MAX $30/user (min 3 seats), Enterprise custom; paid plans have 7-day trial requiring card. | Refreshed in place; prices remain text-only; seat and trial rules recorded. |
+| 1167 | Docusaurus | [Official site](https://docusaurus.io/) and [GitHub](https://github.com/facebook/docusaurus): MIT-licensed open-source static-site generator; no vendor subscription price. | Refreshed as free OSS; hosting/infrastructure kept separate. |
+| 1168 | Scalar | [Official pricing](https://scalar.com/pricing): Free; Pro $150/month or $125 annual equivalent; Business $600 or $500 annual equivalent; Enterprise custom; every new team receives a 7-day Pro-limit trial. | Refreshed in place; SDK add-ons and seat/API limits retained; currency not ISO-normalized. |
+| 1170 | Bruno | [Official pricing](https://www.usebruno.com/pricing): Open Source free; Pro $6/user/month annual; Ultimate $11; Enterprise $18; Ultimate 14-day trial, no card. | Refreshed in place; amounts remain text-only. |
+| 1171 | Hoppscotch | [Official pricing](https://hoppscotch.com/pricing): Free forever; Business $6/user/month annual; Enterprise $11/user/month annual. | Refreshed in place; no timed trial inferred. |
+| 1172 | Paw / RapidAPI for Mac | [Official pricing](https://paw.cloud/pricing): Paw rebranded RapidAPI for Mac; individual app free for personal/professional use; Teams has monthly/yearly subscription but no public numeric price. [Terms](https://paw.cloud/terms) confirm 30-day trial and Paw Classic perpetual license. | Refreshed in place; current rebrand and legacy perpetual license distinguished. |
+| 1173 | Kong | [Official pricing](https://konghq.com/pricing): open-source Gateway free; Konnect API Management Plus from $25/month plus usage; Enterprise custom annual; 30-day no-card trial. AI Management Plus is a separate module, not folded into API plan price. | Refreshed in place; dollar amounts remain text-only; product boundary preserved. |
+| 1174 | Tyk | [Official pricing](https://tyk.io/pricing/): Gateway Community free; Core/Professional/Enterprise; 48-hour Cloud access and 14-day self-managed trial. One official page variant displays Core from $2,000/month; newer official pricing FAQ says no public list price. | Refreshed in place; numeric Core price held for confirmation; AI Studio excluded. |
+| 1175 | Gravitee | [Official pricing](https://www.gravitee.io/pricing): Community Edition free Apache 2.0; Planet displayed $2,500/month; Galaxy/Universe custom. [Trial](https://www.gravitee.io/try-gravitee): 14-day Enterprise trial, no card, Cloud or self-hosted. | Refreshed in place; dollar amount remains text-only; free onboarding distinguished from free plan. |
+
+All nine profiles remain `in_progress`; conflicting Tyk price remains held for confirmation and no claims were promoted to verified.
