@@ -81,3 +81,8 @@ Nine existing profiles were refreshed in place in the 1166–1175 manifest: 1166
 ## Explicit source audit trigger after pricing-audit metric bound update
 
 The profile pricing audit test now allows up to 1,200 available plans without normalized numeric prices, reflecting the newly refreshed source-backed plans whose currency/price remains intentionally unnormalized. All other guardrails remain unchanged. Run exact-head catalog/profile schema and pricing tests, BENITEZH and Zevara regressions, full-catalog official-source audit, queue rebuild and persistence. No Main merge or Production deployment.
+
+
+## Exact-head source audit trigger after cohort IDs 1176–1185
+
+Eight existing profiles were refreshed in place: 1176, 1177, 1179, 1180, 1181, 1182, 1183 and 1185. IDs 1178 and 1184 were deliberately excluded as prior work. The full 100-profile cohort is now 77 refreshed / 23 pending. Run catalog/profile schema tests, BENITEZH and Zevara source regressions, full-catalog official-source audit, pricing evidence queue rebuild and persistence on the exact head containing this trigger. Keep all claims in_progress; no Main merge or Production deployment.
