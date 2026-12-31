@@ -118,3 +118,8 @@ Rows (1198) discontinued-plan status was normalized to the supported `not_public
 ## Exact-head source audit trigger after duplicate recovery removal
 
 The duplicate recovery manifest that caused duplicate profile IDs 1104, 1111, 1129 and 1130 was reverted/removed from the PR branch; canonical profiles remain in the existing manifest. Exact-head BENITEZH regression and Zevara source regression now pass on the post-removal head. Re-run catalog/profile schema and pricing tests, full-catalog official-source audit, pricing evidence review-queue rebuild and report persistence on this exact head. The 100-profile cohort has 99/100 source refreshes reconciled; only Bynder (1124) remains pending. No Main merge or Production deployment.
+
+
+## Exact-head source audit trigger after cohort reconciliation
+
+The 100-ID cohort count is now reconciled at 99/100; Bynder (1124) is the sole remaining pending profile. Jitsi Meet (1107) is included as refreshed after its self-hosted/JaaS pricing boundary correction. Run exact-head catalog/profile schema and pricing tests, full-catalog official-source audit, pricing evidence queue rebuild and persistence after the latest count correction. Keep all claims in_progress; no Main merge or Production deployment.
