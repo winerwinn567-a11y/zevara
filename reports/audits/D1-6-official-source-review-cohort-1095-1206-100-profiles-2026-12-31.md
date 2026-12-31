@@ -1,0 +1,155 @@
+# D1.6 non-overlapping 100-profile official-source review cohort — 2026-12-31
+
+## Scope and selection rules
+
+This is a 100-profile worklist selected from the current persisted review queue. It is a live source recheck/reconciliation cohort, **not 100 newly created profiles and not a completed 100-page capture**.
+
+Selection:
+- Base range: catalog IDs 1095–1194.
+- Added IDs: 1195–1204 and 1206.
+- Excluded prior work: Batch 006/007 IDs 1099, 1108, 1132, 1169, 1184; the 34-profile matched cohort ID 1188; Batch 008A captures 1145, 1155, 1160, 1161, 1178 and 1205.
+- The 100 selected IDs are therefore non-overlapping with those prior source-capture/review operations. The current queue's `profileBatch` references are retained below to preserve traceability.
+- No Firecrawl credits, paid service, upgrade or purchase used for this web-based source recheck.
+
+## Cohort manifest (100 profiles)
+
+| Catalog ID | Product | Current queue state | Candidate signals | Existing official-source candidate |
+|---:|---|---|---:|---|
+| 1095 | Substack | no_reachable_source | 0 | — |
+| 1096 | Kit | no_reachable_source | 0 | — |
+| 1097 | Ironclad AI | candidate_signals_needs_review | 3 | [official candidate](https://ironcladapp.com/pricing) |
+| 1098 | BoldSign | candidate_signals_needs_review | 8 | [official candidate](https://boldsign.com/blogs/boldsign-plans-billing/) |
+| 1100 | Coda | requires_confirmation | 2 | [official candidate](https://coda.io/solutions/scenario/okrs) |
+| 1101 | Outline | candidate_signals_needs_review | 13 | [official candidate](https://www.getoutline.com/pricing) |
+| 1102 | Mattermost | candidate_signals_needs_review | 2 | [official candidate](https://mattermost.com/pricing/) |
+| 1103 | Rocket.Chat | no_reachable_source | 0 | — |
+| 1104 | Zulip | candidate_signals_needs_review | 14 | [official candidate](https://docs.zulip.com/plans/) |
+| 1105 | Element | candidate_signals_needs_review | 3 | [official candidate](https://element.io/en/pricing) |
+| 1106 | Whereby | candidate_signals_needs_review | 1 | [official candidate](https://whereby.com/information/pricing) |
+| 1107 | Jitsi Meet | pricing_page_reachable_no_signals | 0 | [official candidate](https://jitsi.org/jaas/) |
+| 1109 | YouCanBook.me | requires_confirmation | 7 | [official candidate](https://youcanbook.me/pricing) |
+| 1110 | SimplyBook.me | candidate_signals_needs_review | 11 | [official candidate](https://simplybook.me/en/pricing) |
+| 1111 | TidyCal | requires_confirmation | 10 | [official candidate](https://tidycal.com/pricing) |
+| 1112 | Tella | requires_confirmation | 18 | [official candidate](https://www.tella.com/pricing) |
+| 1113 | Screen Studio | requires_confirmation | 10 | [official candidate](https://screen.studio/pricing) |
+| 1114 | Kapwing | candidate_signals_needs_review | 12 | [official candidate](https://www.kapwing.com/pricing) |
+| 1115 | VEED | requires_confirmation | 7 | [official candidate](https://www.veed.io/pricing) |
+| 1116 | Luma AI | pricing_page_reachable_no_signals | 0 | [official candidate](https://lumalabs.ai/llm-info) |
+| 1117 | Playground | requires_confirmation | 13 | [official candidate](https://playgroundai.com/design/pricing) |
+| 1118 | Photoroom | no_reachable_source | 0 | — |
+| 1119 | Upscayl | candidate_signals_needs_review | 11 | [official candidate](https://upscayl.org/pricing) |
+| 1120 | VistaCreate | no_reachable_source | 0 | — |
+| 1121 | Desygner | requires_confirmation | 7 | [official candidate](https://desygner.com/pricing/) |
+| 1122 | RelayThat | requires_confirmation | 4 | [official candidate](https://www.relaythat.com/pricing) |
+| 1123 | Brandfolder | candidate_signals_needs_review | 3 | [official candidate](https://brandfolder.com/pricing/) |
+| 1124 | Bynder | no_reachable_source | 0 | — |
+| 1125 | Canto | pricing_page_reachable_no_signals | 0 | [official candidate](https://www.canto.com/pricing/) |
+| 1126 | Cloudinary | candidate_signals_needs_review | 12 | [official candidate](https://cloudinary.com/pricing) |
+| 1127 | Imgix | candidate_signals_needs_review | 15 | [official candidate](https://www.imgix.com/pricing-v2) |
+| 1128 | Transloadit | candidate_signals_needs_review | 16 | [official candidate](https://transloadit.com/pricing/) |
+| 1129 | Filestack | requires_confirmation | 18 | [official candidate](https://www.filestack.com/pricing/) |
+| 1130 | Uploadcare | requires_confirmation | 16 | [official candidate](https://uploadcare.com/pricing/) |
+| 1131 | CloudConvert | requires_confirmation | 7 | [official candidate](https://cloudconvert.com/pricing/) |
+| 1133 | Sejda | requires_confirmation | 2 | [official candidate](https://www.sejda.com/upgrade) |
+| 1134 | Smallpdf | requires_confirmation | 0 | — |
+| 1135 | DocHub | pricing_page_reachable_no_signals | 0 | [official candidate](https://dochub.com/pricing/) |
+| 1136 | PDFgear | pricing_page_reachable_no_signals | 0 | [official candidate](https://www.pdfgear.com/pdf-converter/) |
+| 1137 | Readwise | candidate_signals_needs_review | 9 | [official candidate](https://readwise.io/pricing) |
+| 1138 | Matter | requires_confirmation | 0 | [official candidate](https://www.getmatter.com/) |
+| 1139 | Omnivore | pricing_page_reachable_no_signals | 0 | [official candidate](https://github.com/omnivore-app/omnivore) |
+| 1140 | ReadCube Papers | requires_confirmation | 11 | [official candidate](https://about.readcube.com/pricing/) |
+| 1141 | Semantic Scholar | candidate_signals_needs_review | 1 | [official candidate](https://webflow.semanticscholar.org/product/api) |
+| 1142 | OpenAlex | candidate_signals_needs_review | 11 | [official candidate](https://help.openalex.org/access/pricing/) |
+| 1143 | Crossref | candidate_signals_needs_review | 6 | [official candidate](https://www.crossref.org/fees/) |
+| 1144 | ORCID | candidate_signals_needs_review | 1 | [official candidate](https://info.orcid.org/membership/) |
+| 1146 | Desmos | pricing_page_reachable_no_signals | 0 | [official candidate](https://www.desmos.com/professional) |
+| 1147 | GeoGebra | pricing_page_reachable_no_signals | 0 | [official candidate](https://www.geogebra.org/license) |
+| 1148 | Brilliant | candidate_signals_needs_review | 8 | [official candidate](https://brilliant.org/subscribe/) |
+| 1149 | Khan Academy | candidate_signals_needs_review | 5 | [official candidate](https://www.khanmigo.ai/pricing) |
+| 1150 | Coursera | candidate_signals_needs_review | 11 | [official candidate](https://www.coursera.org/courseraplus) |
+| 1151 | Perplexity Enterprise | candidate_signals_needs_review | 10 | [official candidate](https://www.perplexity.ai/help-center/en/articles/10352986-enterprise-pricing-and-billing-frequently-asked-questions) |
+| 1152 | You.com | candidate_signals_needs_review | 7 | [official candidate](https://about.you.com/pricing) |
+| 1153 | Phind | no_reachable_source | 0 | — |
+| 1154 | Tome | no_reachable_source | 0 | — |
+| 1156 | Genially | candidate_signals_needs_review | 10 | [official candidate](https://genially.com/plans/) |
+| 1157 | Powtoon | candidate_signals_needs_review | 14 | [official candidate](https://www.powtoon.com/premium/?locale=en) |
+| 1158 | Restream | homepage_only_needs_pricing_source | 0 | — |
+| 1159 | Animoto | no_reachable_source | 0 | — |
+| 1162 | Otter.ai | candidate_signals_needs_review | 16 | [official candidate](https://otter.ai/pricing) |
+| 1163 | tl;dv | pricing_page_reachable_no_signals | 0 | [official candidate](https://tldv.io/de/blog/tldv-vs-otter/) |
+| 1164 | Read AI | candidate_signals_needs_review | 12 | [official candidate](https://www.read.ai/plans-pricing) |
+| 1165 | Avoma | candidate_signals_needs_review | 9 | [official candidate](https://www.avoma.com/pricing) |
+| 1166 | Sembly AI | candidate_signals_needs_review | 13 | [official candidate](https://www.sembly.ai/pricing/) |
+| 1167 | Docusaurus | requires_confirmation | 0 | — |
+| 1168 | Scalar | candidate_signals_needs_review | 14 | [official candidate](https://scalar.com/pricing) |
+| 1170 | Bruno | candidate_signals_needs_review | 11 | [official candidate](https://www.usebruno.com/pricing) |
+| 1171 | Hoppscotch | candidate_signals_needs_review | 8 | [official candidate](https://hoppscotch.com/blog/hoppscotch-v2026-11-0) |
+| 1172 | Paw | candidate_signals_needs_review | 2 | [official candidate](https://paw.cloud/pricing) |
+| 1173 | Kong | candidate_signals_needs_review | 1 | [official candidate](https://konghq.com/pricing) |
+| 1174 | Tyk | candidate_signals_needs_review | 9 | [official candidate](https://tyk.io/pricing/) |
+| 1175 | Gravitee | pricing_page_reachable_no_signals | 0 | [official candidate](https://www.gravitee.io/pricing) |
+| 1176 | MuleSoft | candidate_signals_needs_review | 2 | [official candidate](https://www.salesforce.com/mulesoft/pricing/) |
+| 1177 | Pipedream | candidate_signals_needs_review | 13 | [official candidate](https://pipedream.com/pricing) |
+| 1179 | Parabola | requires_confirmation | 8 | [official candidate](https://prowork.ai/pricing) |
+| 1180 | Bravo Studio | candidate_signals_needs_review | 10 | [official candidate](https://www.bravostudio.app/pricing/) |
+| 1181 | Thunkable | candidate_signals_needs_review | 8 | [official candidate](https://thunkable.com/pricing) |
+| 1182 | Plasmic | no_reachable_source | 0 | — |
+| 1183 | Builder.io Visual Copilot | candidate_signals_needs_review | 10 | [official candidate](https://www.builder.io/pricing) |
+| 1185 | Anima | candidate_signals_needs_review | 6 | [official candidate](https://www.animaapp.com/pricing) |
+| 1186 | Locofy | pricing_page_reachable_no_signals | 0 | [official candidate](https://www.locofy.ai/pricing) |
+| 1187 | Abstract | homepage_only_needs_pricing_source | 0 | — |
+| 1189 | Origami Studio | requires_confirmation | 0 | — |
+| 1190 | Lyssna | pricing_page_reachable_no_signals | 0 | [official candidate](https://www.lyssna.com/templates/how-to-test-pricing-models-for-your-product/) |
+| 1191 | Useberry | no_reachable_source | 0 | — |
+| 1192 | Optimal Workshop | candidate_signals_needs_review | 7 | [official candidate](https://www.optimalworkshop.com/pricing) |
+| 1193 | Dovetail | candidate_signals_needs_review | 5 | [official candidate](https://dovetail.com/pricing/) |
+| 1194 | Condens | candidate_signals_needs_review | 6 | [official candidate](https://condens.io/pricing/) |
+| 1195 | EnjoyHQ | candidate_signals_needs_review | 3 | [official candidate](https://www.usertesting.com/website-migration-faq) |
+| 1196 | Airtable Interfaces | candidate_signals_needs_review | 2 | [official candidate](https://airtable.com/pricing) |
+| 1197 | SeaTable | pricing_page_reachable_no_signals | 0 | [official candidate](https://seatable.com/prices/) |
+| 1198 | Rows | pricing_page_reachable_no_signals | 0 | [official candidate](https://rows.com/blog/post/rows-is-joining-superhuman) |
+| 1199 | Airtable Cobuilder | candidate_signals_needs_review | 2 | [official candidate](https://airtable.com/pricing) |
+| 1200 | Kintone | candidate_signals_needs_review | 8 | [official candidate](https://www.kintone.com/en-us/pricing/) |
+| 1201 | Nintex | candidate_signals_needs_review | 1 | [official candidate](https://www.nintex.com/platforms/cloud-automation/) |
+| 1202 | Process Street | candidate_signals_needs_review | 4 | [official candidate](https://www.process.st/pricing/) |
+| 1203 | SweetProcess | candidate_signals_needs_review | 13 | [official candidate](https://www.sweetprocess.com/sweetprocess-pricing/) |
+| 1204 | Trainual | candidate_signals_needs_review | 10 | [official candidate](https://trainual.com/pricing) |
+| 1206 | Mighty Networks | candidate_signals_needs_review | 1 | [official candidate](https://docs.onmighty.com/for-hosts/meet-mighty/which-mighty-network-plan-is-right-for-you) |
+
+## Official-source findings and profile updates completed (16/100)
+
+The following existing profile records were updated in place. Each remains `in_progress`; no claim was promoted to verified.
+
+| ID | Product | Current official-source finding | Disposition |
+|---:|---|---|---|
+| 1095 | Substack | [Pricing](https://substack.com/pricing) and [official support](https://support.substack.com/hc/en-us/articles/360037607131-How-much-does-Substack-cost): publishing free at any subscriber count; Substack keeps 10% of paid-subscription revenue; Stripe processing/Billing fees separate; writers set their own prices; custom domain displayed $50 one-time. | Preserved usage/revenue-share model; no standard reader price or currency inferred. |
+| 1096 | Kit | [USD pricing](https://kit.com/pricing?currency=USD), [Free plan](https://help.kit.com/en/articles/16627071-the-kit-free-plan), [Creator vs Pro](https://help.kit.com/en/articles/4494683-creator-vs-pro-choose-the-right-plan): Free up to 10,000 subscribers; Creator starts $39/month and Pro $79/month at 1,000 subscribers; prices scale with list size; 14-day no-card trial; annual billing saves two months. | USD normalized only because official pricing URL explicitly requests USD; starting-price and subscriber-scale caveat retained. |
+| 1097 | Ironclad AI | [Official pricing](https://ironcladapp.com/pricing) uses demo/sales quote; no public numeric list price for CLM, Ironclad AI or eSignature. | Custom quote; no free plan/trial inferred. |
+| 1098 | BoldSign | [Official pricing](https://boldsign.com/electronic-signature-pricing/?plan=webapp), [billing guide](https://boldsign.com/blogs/boldsign-plans-billing/), [USD calculator](https://boldsign.com/esignature-pricing-calculator/): Essential free; Growth $5/user/month yearly or $15 monthly; Business $15 yearly or $25 monthly; Premium $99 monthly equivalent yearly or $138 monthly; Enterprise API from $30/month; paid web plans 30-day no-card trial. | USD normalized from explicit vendor confirmation; envelope allowances, overages and API product boundary kept distinct. |
+| 1100 | Coda / Superhuman Docs | [Official billing guide](https://help.coda.io/hc/en-us/articles/39555725230989-Billing-and-pricing-basics): Coda became Superhuman Docs on 2026-07-08; Free/Pro/Business/Enterprise; only Doc Makers billed; editors/viewers free; existing Docs-only prices grandfathered; new subscribers directed to Superhuman bundle. | Standalone current numeric price not publicly stated in reviewed docs; 14-day Pack trial not misrepresented as product trial. |
+| 1101 | Outline | [Cloud pricing](https://www.getoutline.com/pricing), [billing guide](https://docs.getoutline.com/s/guide/doc/billing-7DwglK7Af5): Cloud Standard displayed $3/user/month or $30/user/year; Business $4/user/month or $40/user/year; on-premises tiers by team size; 30-day Cloud trial; Community self-hosted free. | Kept dollar amounts text-only because ISO currency is not explicit; Cloud and on-premise models separated. |
+| 1102 | Mattermost | [Subscription docs](https://docs.mattermost.com/product-overview/subscription), [trial docs](https://docs.mattermost.com/administration-guide/configure/self-hosted-account-settings), [licensing](https://docs.mattermost.com/product-overview/faq-license): Team Edition MIT; Enterprise Edition usable free without subscription features; Professional/Enterprise prepaid annual seat licenses by quote; Enterprise trial 30 days. | No public numeric price inferred; 1-hour sandbox preview kept separate from 30-day Enterprise trial. |
+| 1103 | Rocket.Chat | [Official plan docs](https://docs.rocket.chat/our-plans): Starter self-managed up to 50 users; Community basic OSS; current paid Commercial/Government/Defense plans are custom. Legacy Pro became unavailable for new purchases on 2026-04-29. | Removed legacy Pro pricing from current interpretation; no premium numeric price inferred. |
+| 1104 | Zulip | [Official plans](https://zulip.com/plans/), [self-hosting](https://zulip.com/self-hosting/): Cloud Free; Standard displayed $6.67/user/month annual or $8 monthly; Plus $10 annual or $12 monthly with 10-user minimum; self-hosted Free. | Currency code not explicit. Older self-hosted Basic/Business amounts are held for confirmation because they are not shown on the current plans page. |
+| 1105 | Element | [Official pricing](https://element.io/pricing): Community free self-hosted AGPL; Enterprise priced per seat/month by quote; Sovereign priced per deployment; Host is backend-only for hosting providers. | No numeric price or timed trial inferred. |
+| 1106 | Whereby | [Meetings pricing](https://whereby.com/information/meetings/pricing): Free; Pro USD $10.99/month; Business USD $13.99/host/month, minimum 3 hosts; prices explicitly USD excl. VAT; 14-day trial. | USD normalized; Meetings kept separate from Whereby Embedded/API. |
+| 1109 | YouCanBookMe | [Live pricing](https://youcanbook.me/pricing), [official help](https://support.youcanbook.me/hc/en-us/articles/17321826442007-YouCanBookMe-Pricing): Free/Individual/Professional/Teams; help article displays $0/$9/$13/$18 monthly; current page shows annual/two-year monthly equivalents; two-week trial. | Pricing locale/selector not established; amounts remain text-only and status requires confirmation. |
+| 1110 | SimplyBook.me | [Official pricing](https://simplybook.me/en/pricing): Free/Basic/Standard/Premium/Enterprise; booking allowances 10/100/500/2,000; displayed $ amounts and 7-day no-card trial. Prior captured page was EUR and 14 days. | Currency selector and trial-duration conflict flagged; previous EUR numeric values retained provisionally; status requires confirmation. |
+| 1111 | TidyCal | [Official pricing](https://tidycal.com/pricing), [FAQ](https://help.tidycal.com/article/153-what-is-tidycal): Free $0; Individual Lifetime $29; Agency Lifetime $79; Pro $12/month or $99/year; 1% fee on Free/lifetime paid bookings; no fee on Pro. | Lifetime purchases separated from recurring subscription; dollar currency not normalized; no timed trial inferred. |
+| 1112 | Tella | [Pricing](https://www.tella.com/pricing), [billing guide](https://www.tella.com/help/billing/understanding-your-bill): USD; Pro $29/user/month or $16 annual equivalent ($192/year); Premium $39 or $24 annual equivalent ($288/year); Enterprise custom; 7-day trial; no permanent free plan. | USD normalized; per-user credits and paid-seat definitions retained. |
+| 1113 | Screen Studio | [Official pricing](https://screen.studio/pricing): displayed $29/month or $9/month billed yearly ($108/year); all features included, annual plan adds commercial license/support; no timed trial stated. | Currency code not explicit; prices remain text-only; macOS-only product boundary retained. |
+
+## Batch accounting and safeguards
+
+- 100 unique catalog IDs selected; no duplicate IDs in the cohort manifest.
+- 16 existing profile records updated in place across five existing manifests.
+- 84 selected profiles remain for source-context review.
+- No new catalog/profile IDs created; no `verified=true` claims or reviewer identities added.
+- Currency normalization is limited to explicit USD sources (Kit, BoldSign, Whereby, Tella). Other dollar-symbol amounts remain text-only.
+- Current/legacy, cloud/self-hosted, product-vs-add-on, subscription-vs-usage and trial-vs-refund distinctions are preserved.
+- Next exact-head CI must validate all five manifests. A full-catalog audit and queue rebuild are required after these profile edits.
+- PR #208 remains Draft/unmerged; Main and Production unchanged.
+
+## Next
+
+Continue the remaining 84 profiles from this exact cohort in ID order. Before each sub-batch, reconcile its IDs against the current queue, existing manifests, and prior capture/review reports. Do not repeat the 16 updated profiles or the excluded prior cohorts.
