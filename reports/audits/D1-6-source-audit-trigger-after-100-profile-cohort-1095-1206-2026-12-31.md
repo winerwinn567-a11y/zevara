@@ -86,3 +86,15 @@ The profile pricing audit test now allows up to 1,200 available plans without no
 ## Exact-head source audit trigger after cohort IDs 1176–1185
 
 Eight existing profiles were refreshed in place: 1176, 1177, 1179, 1180, 1181, 1182, 1183 and 1185. IDs 1178 and 1184 were deliberately excluded as prior work. The full 100-profile cohort is now 77 refreshed / 23 pending. Run catalog/profile schema tests, BENITEZH and Zevara source regressions, full-catalog official-source audit, pricing evidence queue rebuild and persistence on the exact head containing this trigger. Keep all claims in_progress; no Main merge or Production deployment.
+
+
+## Final exact-head source audit trigger — 2026-12-31
+
+Re-run catalog/profile schema and pricing tests, BENITEZH regression, Zevara source regression, the full 1,250-profile official-source reachability audit, pricing-evidence queue rebuild and report persistence after the following changes are present together on this branch:
+- 1051–1060 official-source refresh and QA corrections;
+- 1061–1080 reconciliation, canonical-profile safeguards and schema corrections;
+- 1176–1185 refresh (eight profiles; 1178 and 1184 excluded as prior work);
+- zero-price/evidence-reference corrections for 1081–1090;
+- Jitsi Meet (1107) self-hosted vs JaaS boundary correction, with self-hosted pricing marked `not_public` and no false current-price claim.
+
+All claims remain `in_progress`; no Main merge, Production deployment, paid service or upgrade is authorized. Persist only to `d1-6-audit-reports`.
