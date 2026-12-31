@@ -25,3 +25,8 @@ Five existing profiles (GitKraken 1061, Fork 1062, Tower 1063, Lunacy 1064, Spli
 ## Re-trigger after Fork schema correction
 
 Fork (1062) remains `freePlan=no`, with the official source evidence ID attached to the negative determination because the profile schema requires an evidence reference for every free-plan status. Re-run exact-head catalog schema tests, BENITEZH regression, full-catalog official-source audit and pricing review-queue persistence. No merge or Production deployment.
+
+
+## Re-trigger after unknown-trial evidence schema correction
+
+Lunacy (1064) and Spline (1065) remain `freeTrial=unknown`; their official pricing evidence IDs now back those unknown determinations. Re-run exact-head catalog tests, BENITEZH regression, full-catalog official-source audit and review queue persistence. No merge or Production deployment.
