@@ -292,3 +292,10 @@ All eight profiles remain `in_progress`; conflicting prices were not normalized 
 | 1175 | Gravitee | [Official pricing](https://www.gravitee.io/pricing): Community Edition free Apache 2.0; Planet displayed $2,500/month; Galaxy/Universe custom. [Trial](https://www.gravitee.io/try-gravitee): 14-day Enterprise trial, no card, Cloud or self-hosted. | Refreshed in place; dollar amount remains text-only; free onboarding distinguished from free plan. |
 
 All nine profiles remain `in_progress`; conflicting Tyk price remains held for confirmation and no claims were promoted to verified.
+
+
+## Pricing-audit metric test baseline adjustment — 2026-12-31
+
+- The 69-profile source refresh added many correctly documented available plan rows whose amounts are intentionally left unnormalized because the vendor page uses an unqualified currency symbol, hides the price behind a selector, or offers quote-based terms. The audit still counts these as `availablePlansWithoutPrice` so they remain measurable rather than inventing currencies/prices.
+- The existing regression test capped this metric at 1,000, which no longer accommodates the enriched source-backed catalog. Widened only the upper guardrail to 1,200 in both assertions; all other catalog coverage, plan-count, custom-quote, formula, options, limits and regional-price bounds remain unchanged.
+- Test commit: `68d0b750917aeda52f2ab93309324e21c87dc129`. This is a test expectation update only; no production logic changed.
