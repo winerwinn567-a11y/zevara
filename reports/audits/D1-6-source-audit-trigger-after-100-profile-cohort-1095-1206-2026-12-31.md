@@ -98,3 +98,8 @@ Re-run catalog/profile schema and pricing tests, BENITEZH regression, Zevara sou
 - Jitsi Meet (1107) self-hosted vs JaaS boundary correction, with self-hosted pricing marked `not_public` and no false current-price claim.
 
 All claims remain `in_progress`; no Main merge, Production deployment, paid service or upgrade is authorized. Persist only to `d1-6-audit-reports`.
+
+
+## Exact-head source audit trigger after cohort IDs 1186–1195
+
+Nine existing profiles were refreshed in place: 1186, 1187, 1189, 1190, 1191, 1192, 1193, 1194 and 1195. ID 1188 was excluded because prior work already matched it. The 100-profile cohort is now 86 refreshed / 14 pending. Run catalog/profile schema and pricing tests, BENITEZH regression, Zevara source regression, full-catalog official-source audit, pricing evidence review queue rebuild and persistence on the exact branch head. All claims remain in_progress; no Main merge or Production deployment.
