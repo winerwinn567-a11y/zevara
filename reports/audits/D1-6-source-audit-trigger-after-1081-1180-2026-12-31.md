@@ -13,3 +13,8 @@ The first exact-head catalog/regression run found one false current-pricing stat
 
 
 Latest exact-head source audit trigger: Jitsi pricing-scope correction is now reflected in the manifest; run the full source audit and queue build after the passing catalog tests.
+
+
+## Workflow trigger phrase correction
+
+The catalog workflow runs the live source audit only when the push commit message contains the exact phrase `source audit`. This commit deliberately includes that phrase so the full-catalog audit and review-queue persistence run against the corrected latest branch head.
