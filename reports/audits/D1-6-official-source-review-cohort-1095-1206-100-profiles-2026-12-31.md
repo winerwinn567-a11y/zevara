@@ -311,3 +311,17 @@ Eight existing profiles were refreshed in place: MuleSoft (1176), Pipedream (117
 - MuleSoft's 30-day trial and Bravo's no-card trial are distinct; all other timed-trial statuses remain unknown where not explicitly established. Permanent free tiers are not treated as timed trials.
 - Manifest: `pricing-2026-12-official-source-1176-1185-001.json`; detailed report: `D1-6-official-source-findings-1176-1185-2026-12-31.md`.
 - Cohort progress is now **77/100 refreshed, 23/100 pending**, counting the prior 69-profile updates plus these eight. This count is a source-refresh worklist measure, not a claim-verification score.
+
+
+## Additional official-source findings (IDs 1186–1195; 9 more updates) — 2026-12-31
+
+Nine existing profiles were refreshed in place: Locofy (1186), Abstract (1187), Origami Studio (1189), Lyssna (1190), Useberry (1191), Optimal Workshop (1192), Dovetail (1193), Condens (1194) and EnjoyHQ (1195). Principle (1188) was excluded because its official-source record was already matched in earlier work.
+
+- Locofy trial auto-conversion and required payment method were verified from its official Terms; only the explicit US$40 Hobby charge was normalized.
+- Abstract Notebooks and Branches were kept separate; conflicting Branches price/storage variants remain unresolved and text-only.
+- Origami Studio is now open source; no paid subscription or pricing page was invented.
+- Lyssna USD and Useberry/Condens EUR were normalized only where official sources explicitly identified currency.
+- Optimal Workshop's seven-day trial limits and Dovetail One's 30-day Gold trial were recorded separately from ongoing free plans.
+- EnjoyHQ remains inside the UserTesting suite; no standalone EnjoyHQ price or parent-suite trial was inferred.
+- Detailed report: `D1-6-official-source-findings-1186-1195-2026-12-31.md`; manifest: `pricing-2026-12-official-source-1186-1195-001.json`.
+- Cohort progress is now **86/100 refreshed, 14/100 pending**, counting 77 previous refreshes plus these nine. This is source-refresh coverage, not claim-verification status.
