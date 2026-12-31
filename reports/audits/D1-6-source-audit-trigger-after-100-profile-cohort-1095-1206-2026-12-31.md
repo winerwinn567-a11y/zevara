@@ -76,3 +76,8 @@ All eight profiles in the 1156–1165 cohort now contain explicit required plan 
 ## Re-trigger after API developer cohort refresh (IDs 1166–1175)
 
 Nine existing profiles were refreshed in place in the 1166–1175 manifest: 1166–1168 and 1170–1175. ID 1169 Apidog remains excluded because Batch 006/007 already handled it. The 100-profile cohort now has 69 refreshed records and 31 pending. Run exact-head schema/pricing tests, BENITEZH and Zevara regressions, full-catalog official-source audit, queue rebuild and persistence. No Main merge or Production deployment.
+
+
+## Explicit source audit trigger after pricing-audit metric bound update
+
+The profile pricing audit test now allows up to 1,200 available plans without normalized numeric prices, reflecting the newly refreshed source-backed plans whose currency/price remains intentionally unnormalized. All other guardrails remain unchanged. Run exact-head catalog/profile schema and pricing tests, BENITEZH and Zevara regressions, full-catalog official-source audit, queue rebuild and persistence. No Main merge or Production deployment.
