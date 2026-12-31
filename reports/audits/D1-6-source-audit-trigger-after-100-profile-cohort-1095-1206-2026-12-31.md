@@ -26,3 +26,8 @@ Rocket.Chat (1103) legacy Pro plan now uses the supported `legacy` status enum; 
 ## Explicit source audit trigger
 
 The exact-head catalog schema and all three regression workflows passed. The catalog workflow's live audit step is gated on the push commit message containing the phrase `source audit`; this commit intentionally includes that exact phrase to run the full-catalog scan, queue rebuild and persistence after the 16 profile updates.
+
+
+## Re-trigger after design cohort refresh (IDs 1114–1123)
+
+Ten additional existing profiles were refreshed in place across the 1106–1115 and 1116–1125 manifests. The 100-profile cohort now has 26 refreshed records and 74 pending. Run exact-head catalog/profile schema tests, BENITEZH and Zevara regressions, full-catalog official-source audit, queue rebuild and report persistence. No merge or Production deployment.
