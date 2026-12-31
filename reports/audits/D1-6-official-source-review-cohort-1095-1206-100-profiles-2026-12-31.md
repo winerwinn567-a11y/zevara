@@ -325,3 +325,16 @@ Nine existing profiles were refreshed in place: Locofy (1186), Abstract (1187), 
 - EnjoyHQ remains inside the UserTesting suite; no standalone EnjoyHQ price or parent-suite trial was inferred.
 - Detailed report: `D1-6-official-source-findings-1186-1195-2026-12-31.md`; manifest: `pricing-2026-12-official-source-1186-1195-001.json`.
 - Cohort progress is now **86/100 refreshed, 14/100 pending**, counting 77 previous refreshes plus these nine. This is source-refresh coverage, not claim-verification status.
+
+
+## Additional official-source findings (IDs 1196–1206; 10 more updates) — 2026-12-31
+
+Ten existing profiles were refreshed in place: Airtable Interfaces (1196), SeaTable (1197), Rows (1198), Airtable Cobuilder (1199), Kintone (1200), Nintex (1201), Process Street (1202), SweetProcess (1203), Trainual (1204) and Mighty/Mighty Networks (1206). Podia (1205) was excluded because it was already refreshed on 2026-12-30.
+
+- Rows is confirmed discontinued after its 2026-05-31 wind-down; old plans are not current.
+- Airtable Interfaces is priced as part of Airtable plans. Cobuilder has no standalone fee; current Omni documentation and older Cobuilder FAQ are not fully mapped, so it remains requires_confirmation.
+- SeaTable EUR and Nintex USD were normalized only where the official source explicitly identifies the ISO currency. Other dollar-symbol prices remain text-only.
+- Kintone 30-day, Nintex 30-day, Process Street 14-day, SweetProcess 14-day and Mighty 14-day trials are recorded with their known card terms.
+- Mighty Networks is now marketed as Mighty; brand alias updated without changing the product category.
+- Detailed report: `D1-6-official-source-findings-1196-1206-2026-12-31.md`; manifests: `pricing-2026-12-official-source-1196-1205-001.json` and `pricing-2026-12-official-source-1206-1215-001.json`.
+- Cohort progress is now **96/100 refreshed, 4/100 pending**, counting 86 previous refreshes plus these ten. This is source-refresh coverage, not claim-verification status.
