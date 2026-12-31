@@ -51,3 +51,8 @@ Eight additional existing profiles were refreshed in place: DocHub (1135), PDFge
 ## Explicit source audit trigger after free-price/evidence schema corrections
 
 Matter evidence now has a non-empty support statement. PDFgear, Omnivore and Semantic Scholar free-plan rows no longer carry numeric zero prices without an ISO currency; free status remains descriptive and supported by official evidence. Re-run exact-head schema, pricing audit, BENITEZH/Zevara regressions, full-catalog source audit and queue persistence. No merge or Production deployment.
+
+
+## Re-trigger after education/research cohort refresh (IDs 1146–1154)
+
+Nine existing profiles were refreshed in place in the 1146–1155 manifest. Phind (1153) and Tome (1154) remain historical/legacy records based on independent secondary corroboration only; their official endpoints are inaccessible and no verified status was assigned. The 100-profile cohort now has 52 refreshed records and 48 pending. Run exact-head schema/pricing tests, BENITEZH and Zevara regressions, full-catalog official-source audit, queue rebuild and persistence. No Main merge or Production deployment.
