@@ -512,13 +512,13 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "usage_based",
+          "pricingModel": "mixed",
           "freePlan": "yes",
           "freeTrial": "yes",
           "currency": "USD",
           "region": "Official vendor pricing or documentation; currency, regional fees and taxes may vary.",
-          "startingPrice": 0,
-          "billingInterval": "usage_based",
+          "startingPrice": null,
+          "billingInterval": "unknown",
           "billingUnit": "Core product is free with no monthly subscription. 5% fee is charged to the partner on creator-sourced brand deals; 15% sourcing commission (including Stripe fees) applies to deals sourced through Passionfroot Partner Network.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.passionfroot.me/creator-pricing",
@@ -572,6 +572,54 @@
               "priceFormula": null,
               "priceNotes": null,
               "priceOptions": []
+            },
+            {
+              "name": "Partner Starter",
+              "status": "available",
+              "price": 199,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "per partner workspace/month",
+              "minimumQuantity": null,
+              "region": null,
+              "evidenceRefs": [
+                "passionfroot-partner-plans-2027-01-01"
+              ],
+              "priceFormula": null,
+              "priceNotes": "Brand/partner subscription; distinct from creator core product.",
+              "priceOptions": []
+            },
+            {
+              "name": "Partner Scale",
+              "status": "available",
+              "price": 499,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "per partner workspace/month",
+              "minimumQuantity": null,
+              "region": null,
+              "evidenceRefs": [
+                "passionfroot-partner-plans-2027-01-01"
+              ],
+              "priceFormula": null,
+              "priceNotes": "Brand/partner subscription; distinct from creator core product.",
+              "priceOptions": []
+            },
+            {
+              "name": "Partner Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "custom pricing",
+              "minimumQuantity": null,
+              "region": null,
+              "evidenceRefs": [
+                "passionfroot-partner-plans-2027-01-01"
+              ],
+              "priceFormula": null,
+              "priceNotes": "Official Help Center lists Enterprise as custom pricing.",
+              "priceOptions": []
             }
           ],
           "freePlanEvidenceRefs": [
@@ -584,14 +632,15 @@
             "durationDays": null,
             "creditCardRequired": "unknown",
             "trialType": "unknown",
-            "notes": "The official help article says brand partners need a paid plan after a free trial, but does not state trial duration or card requirements. Core creator product is free.",
+            "notes": "Free trial applies to brand/partner plans after trial onboarding; reviewed official pages do not specify duration or card requirement. Creator core product is free rather than a trial.",
             "evidenceRefs": [
-              "passionfroot-pricing"
+              "passionfroot-pricing",
+              "passionfroot-partner-plans-2027-01-01"
             ]
           },
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Official creator pricing page says creators use the core product free and the brand covers a 2% fee on every transaction; it also says 15% when Passionfroot matches a creator with a brand. The Help Center pricing article says a 5% fee is charged to partners on creator-sourced deals and a 15% fee applies to Partner Network deals, and labels its schedule 'Pricing as of Feb 2024'. These official sources conflict on the creator-sourced transaction fee (2% vs 5%); keep the fee claim requires_confirmation. The help article's USD 1,000 sponsorship / USD 850 payout is an example of a 15% deduction, not a subscription price. Brands need a paid plan after a free trial; amount and trial terms are not published in the captured sources."
+          "pricingNotes": "Passionfroot has separate creator and brand/partner pricing. Creator core product is free ($0). The current creator pricing page says brands pay a 2% fee on every transaction for direct deals and a 15% fee when Passionfroot matches the creator with a brand. The Help Center pricing article says 5% is charged to partners on creator-sourced deals and 15% on Partner Network deals; its own fee schedule is labelled 'Pricing as of Feb 2024', while a separate current FAQ still describes a 5% partner service fee. The 2% vs 5% direct-deal fee discrepancy remains unresolved and must not be collapsed into one claim. Partner workspaces have separate monthly subscription plans: Starter USD 199/month, Scale USD 499/month, Enterprise custom. Creator-side free core product and partner-side subscription/transaction fees make this a mixed model; no single starting price is representative. The Help Center says brands need a paid plan after a free trial, but trial duration and card requirement are not stated in the reviewed pages."
         },
         "evidence": [
           {
@@ -617,6 +666,20 @@
             "supports": [
               "Creator pricing page: creator product free; 2% fee on every transaction paid by the brand; 15% fee when Passionfroot matches creator with a brand. This conflicts with the Help Center's 5% creator-sourced deal fee."
             ]
+          },
+          {
+            "id": "passionfroot-partner-plans-2027-01-01",
+            "url": "https://help.passionfroot.me/en/articles/11564193-partner-settings",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2027-01-01",
+            "supports": [
+              "Partner subscription plans: Starter USD 199/month; Scale USD 499/month; Enterprise custom pricing.",
+              "Plans are billed monthly by credit card; invoice billing can be arranged by contacting Passionfroot in-app.",
+              "This is the partner/brand workspace subscription, distinct from the free creator core product."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current official Help Center article updated over a week ago; lines 38–54 list partner plans and monthly billing."
           }
         ],
         "support": {
