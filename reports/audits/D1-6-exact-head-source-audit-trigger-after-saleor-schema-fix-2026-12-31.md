@@ -1,0 +1,1 @@
+Run full catalog schema tests, BENITEZH and Zevara regressions, and the complete 1,250-profile official-source audit and evidence review-queue rebuild after the Saleor no-trial evidence reference correction. Persist outputs only to d1-6-audit-reports. No Main merge or Production deployment.
