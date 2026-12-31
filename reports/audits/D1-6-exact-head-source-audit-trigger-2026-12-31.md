@@ -1,0 +1,1 @@
+This report-only marker triggers the catalog foundation workflow's full 1,250-profile official-source audit, evidence review queue rebuild and report persistence after the canonical Saleor (1071) refresh and cross-manifest duplicate reconciliation. No Main merge or Production deployment. All claims remain in_progress pending independent review.
