@@ -56,3 +56,8 @@ Matter evidence now has a non-empty support statement. PDFgear, Omnivore and Sem
 ## Re-trigger after education/research cohort refresh (IDs 1146–1154)
 
 Nine existing profiles were refreshed in place in the 1146–1155 manifest. Phind (1153) and Tome (1154) remain historical/legacy records based on independent secondary corroboration only; their official endpoints are inaccessible and no verified status was assigned. The 100-profile cohort now has 52 refreshed records and 48 pending. Run exact-head schema/pricing tests, BENITEZH and Zevara regressions, full-catalog official-source audit, queue rebuild and persistence. No Main merge or Production deployment.
+
+
+## Re-trigger after video and meeting tools cohort refresh (IDs 1156–1165)
+
+Eight additional existing profiles were refreshed in place in the 1156–1165 manifest: 1156–1159 and 1162–1165. IDs 1160/1161 remain excluded because Batch 008A already refreshed them. The 100-profile cohort now has 60 refreshed records and 40 pending. Run exact-head schema/pricing tests, BENITEZH and Zevara regressions, full-catalog official-source audit, queue rebuild and persistence. No Main merge or Production deployment.
