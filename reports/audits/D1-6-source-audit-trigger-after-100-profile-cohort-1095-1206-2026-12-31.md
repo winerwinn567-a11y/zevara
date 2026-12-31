@@ -1,0 +1,18 @@
+# D1.6 exact-head audit trigger — 100-profile cohort (2026-12-31)
+
+The 100-profile cohort is recorded in `reports/audits/D1-6-official-source-review-cohort-1095-1206-100-profiles-2026-12-31.md`.
+
+Sixteen existing profiles were refreshed in place across five existing manifests: IDs 1095–1098, 1100–1106, 1109–1113 (with the ID set explicitly listed in the cohort report). The remaining 84 selected IDs are pending review. All 16 updated profiles remain `in_progress`; no claim was promoted to verified.
+
+Run on this exact branch head:
+1. Catalog/profile schema and engine tests.
+2. BENITEZH and retained-site source regression tests.
+3. Full-catalog D1.6 official-source audit.
+4. Rebuild pricing evidence review queue.
+5. Persist audit and queue artifacts to `d1-6-audit-reports`.
+
+Guardrails:
+- No Main merge or Main write.
+- No Production deployment.
+- No paid service, Firecrawl credit purchase, or upgrade.
+- Preserve existing profile records; do not create duplicate catalog IDs.
