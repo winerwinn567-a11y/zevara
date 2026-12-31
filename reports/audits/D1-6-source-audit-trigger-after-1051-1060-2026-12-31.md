@@ -45,3 +45,13 @@ Latest validator run identified: (1) Invoice Ninja 1069 in its canonical `D1-6-p
 ## Re-trigger after Saleor no-trial evidence correction
 
 Saleor (1071) already has `freeTrial=no`; its canonical record now has the existing official pricing evidence ID in `freeTrialEvidenceRefs` (schema requires source backing for negative trial determinations). Re-run exact-head schema, evidence audit, BENITEZH/Zevara regressions, full-catalog official-source scan and pricing review queue. Do not duplicate the Saleor profile; it remains canonical in `D1-6-pricing-profiles-101-120.json`. No merge or Production deployment.
+
+
+## Re-trigger after 1081–1090 refresh — 2026-12-31
+
+Run the full-catalog official-source audit and rebuild the per-tool pricing evidence review queue on the latest exact branch head after refreshing the following existing records in place: 1081 Dashlane, 1082 Proton Pass, 1083 Lacework/FortiCNAPP, 1084 Heap, 1085 Maze, 1086 Contentsquare, 1087 Meltano, 1088 Temporal, 1089 NocoBase and 1090 Directus.
+
+- Report: `reports/audits/D1-6-official-source-findings-1081-1090-2026-12-31.md`.
+- No new profile records were created. 1082 remains in its older batch file; it was not duplicated into the 1076–1085 file.
+- Directus (1090) is deliberately `requires_confirmation` due conflicting official Team price displays.
+- All refreshed profiles remain `in_progress`; no automatic verification or merge/deployment is authorized.
