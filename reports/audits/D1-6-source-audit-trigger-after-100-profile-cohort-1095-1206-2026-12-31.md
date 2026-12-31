@@ -36,3 +36,8 @@ Ten additional existing profiles were refreshed in place across the 1106–1115 
 ## Re-trigger after media delivery cohort refresh (IDs 1125–1134)
 
 Nine additional existing profiles were refreshed in place across the 1116–1125, 1126–1135, 007 and D1-6-pricing-profiles-101-120 manifests. ID 1124 Bynder remains unchanged because its official pricing URL was inaccessible; ID 1132 remains excluded as prior Batch 006/007 work. The 100-profile cohort now has 35 refreshed records and 65 pending. Run exact-head catalog/profile schema tests, BENITEZH and Zevara regressions, full-catalog official-source audit, queue rebuild and report persistence. No merge or Production deployment.
+
+
+## Explicit source audit trigger after CloudConvert schema correction
+
+CloudConvert (1131) Free plan now uses supported `usage_based` billing interval; its daily quota reset remains descriptive. Re-run exact-head catalog schema, BENITEZH/Zevara regressions, full-catalog source audit and queue persistence. No merge or Production deployment.
