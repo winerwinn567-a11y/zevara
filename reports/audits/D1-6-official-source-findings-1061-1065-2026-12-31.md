@@ -29,3 +29,9 @@ Reconcile IDs 1066–1075 against all manifests and `features/catalog.json`. The
 - First schema test found Fork (1062) had an empty `freePlanEvidenceRefs` array after correcting its status to no permanent free plan. The profile contract requires source evidence for both positive and negative free-plan states.
 - Restored the official pricing evidence ID as evidence for the explicit no-free-plan determination. The profile still states `freePlan=no`; free evaluation is not misclassified as a free plan.
 - Correction commit: `ef3420bedaaa5a4d8867056af2ac076409236bc9`. Exact-head schema and regression tests must pass before acceptance.
+
+
+## Schema QA correction — 2026-12-31
+
+- The first full catalog schema run identified empty `freeTrialEvidenceRefs` on Lunacy (1064) and Spline (1065). Both trial statuses remain `unknown`; no trial is inferred. Added each official pricing evidence ID to substantiate the unknown-status determination as required by the additive profile contract.
+- Correction commit: `0d50969d0086e798e455ee3d576298d2ecee6c8d`. Exact-head schema and regression tests must pass.
