@@ -196,3 +196,10 @@ All ten profiles remain `in_progress`; no verified claim or independent reviewer
 **ID 1124 (Bynder)** was not changed: its official pricing URL was inaccessible in this source capture and the existing `no_reachable_source` disposition is retained. ID 1132 remains excluded because it was already handled in Batch 006/007.
 
 All nine updated profiles remain `in_progress`; no verified claim or independent reviewer identity was added.
+
+
+## Schema QA correction — CloudConvert (1131)
+
+- Catalog profile schema validation rejected `billingInterval=daily` for CloudConvert Free because daily credit reset is a usage quota cadence, not a supported billing interval.
+- Changed only the plan billing interval to `usage_based`; the 10-credits/day reset remains in the plan description. No price, quota or trial claim changed.
+- Correction commit: `09d7d429277b4c84a53098371f424ba8ecc21196`.
