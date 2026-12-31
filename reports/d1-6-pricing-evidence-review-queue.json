@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-31T15:39:20.258Z",
+  "generatedAt": "2026-12-31T15:43:20.929Z",
   "purpose": "Per-tool pricing evidence review queue. This is an internal research worklist, not publishable pricing data.",
   "rules": [
     "Every catalog ID must have exactly one queue item.",
@@ -14,23 +14,23 @@
     "catalogCount": 1250,
     "profiledCount": 1250,
     "unprofiledCount": 0,
-    "candidateSignalsNeedsReviewCount": 683,
+    "candidateSignalsNeedsReviewCount": 685,
     "profileEvidenceMatchedPendingIndependentReviewCount": 34,
-    "profileEvidenceMatchedSignalsCount": 2274,
-    "unmatchedCandidateSignalsCount": 4046,
-    "pricingPageReachableNoSignalsCount": 120,
+    "profileEvidenceMatchedSignalsCount": 2279,
+    "unmatchedCandidateSignalsCount": 4049,
+    "pricingPageReachableNoSignalsCount": 119,
     "homepageOnlyNeedsPricingSourceCount": 66,
-    "noReachableSourceCount": 154,
+    "noReachableSourceCount": 153,
     "requiresConfirmationCount": 193,
-    "totalCandidateEvidencePages": 975,
-    "totalCandidateSignals": 6320,
+    "totalCandidateEvidencePages": 976,
+    "totalCandidateSignals": 6328,
     "signalCounts": {
       "free_trial": 396,
-      "usage_limit": 1144,
-      "billing_interval": 1730,
-      "price": 2363,
-      "free_plan": 185,
-      "custom_quote": 502
+      "usage_limit": 1145,
+      "billing_interval": 1733,
+      "price": 2367,
+      "free_plan": 186,
+      "custom_quote": 501
     }
   },
   "items": [
@@ -187,20 +187,8 @@
       "signals": [
         {
           "type": "price",
-          "match": "$20 /month",
-          "context": "000 500,001-1,000,000 1,000,000+ Try for free Try free for 14 days Free for 14 days Then, starts at $20 /month† per month† Save 15% on 10,000+ contacts Save 15% on 10,000+ contacts $ 20 00 /mo for 12 months per month for 12 months",
-          "sourceUrl": "https://mailchimp.com/pricing/marketing/",
-          "verified": false,
-          "matchedEvidenceIds": [
-            "mailchimp-pricing-current-2026-12-28",
-            "mc-pricing-current-2026-12-29"
-          ],
-          "reviewState": "profile_evidence_matched_pending_independent_review"
-        },
-        {
-          "type": "price",
           "match": "$ 20",
-          "context": "ys Then, starts at $20 /month† per month† Save 15% on 10,000+ contacts Save 15% on 10,000+ contacts $ 20 00 /mo for 12 months per month for 12 months Then, starts at /month† per month† Start Free Trial Start Free Trial Buy N",
+          "context": "days Then, starts at 0 /month† per month† Save 15% on 10,000+ contacts Save 15% on 10,000+ contacts $ 20 00 /mo for 12 months per month for 12 months Then, starts at /month† per month† Start Free Trial Start Free Trial Buy N",
           "sourceUrl": "https://mailchimp.com/pricing/marketing/",
           "verified": false,
           "matchedEvidenceIds": [
@@ -271,7 +259,7 @@
         {
           "type": "billing_interval",
           "match": "per month",
-          "context": "1,000,000 1,000,000+ Try for free Try free for 14 days Free for 14 days Then, starts at $20 /month† per month† Save 15% on 10,000+ contacts Save 15% on 10,000+ contacts $ 20 00 /mo for 12 months per month for 12 months Then, star",
+          "context": "1-1,000,000 1,000,000+ Try for free Try free for 14 days Free for 14 days Then, starts at 0 /month† per month† Save 15% on 10,000+ contacts Save 15% on 10,000+ contacts $ 20 00 /mo for 12 months per month for 12 months Then, star",
           "sourceUrl": "https://mailchimp.com/pricing/marketing/",
           "verified": false,
           "matchedEvidenceIds": [],
@@ -279,7 +267,7 @@
         }
       ],
       "signalCounts": {
-        "price": 2,
+        "price": 1,
         "free_plan": 1,
         "free_trial": 3,
         "usage_limit": 1,
@@ -5048,10 +5036,30 @@
       "officialHomepageUrl": "https://claude.com/",
       "profileBatch": "pricing-2026-12-official-source-001.json",
       "profileReviewState": "in_progress",
-      "pricingStatus": "homepage_only_needs_pricing_source",
-      "candidateEvidence": [],
-      "signals": [],
-      "signalCounts": {},
+      "pricingStatus": "candidate_signals_needs_review",
+      "candidateEvidence": [
+        {
+          "url": "https://claude.com/resources/articles/claude-duet",
+          "title": "Introducing Claude Duet | Claude by Anthropic",
+          "canonicalUrl": "https://claude.com/resources/articles/claude-duet",
+          "sourceTrust": "same_official_host_link_from_homepage",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "signals": [
+        {
+          "type": "custom_quote",
+          "match": "Contact sales",
+          "context": "Nonprofits More for enterprises Claude Partner Network Startup program Browse marketplace Customers Contact sales Resources Insights Resources Articles Webinars Changelog Customer stories Marketplace Anthropic news Learn Claude Acade",
+          "sourceUrl": "https://claude.com/resources/articles/claude-duet",
+          "verified": false,
+          "matchedEvidenceIds": [],
+          "reviewState": "candidate_needs_review"
+        }
+      ],
+      "signalCounts": {
+        "custom_quote": 1
+      },
       "fields": {
         "pricingModel": {
           "status": "draft_value_needs_independent_review",
@@ -5082,7 +5090,7 @@
           "value": "2026-12-21"
         }
       },
-      "nextAction": "discover_and_verify_vendor_pricing_page"
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
     },
     {
       "catalogId": 53,
@@ -22216,9 +22224,18 @@
           "reviewState": "candidate_needs_review"
         },
         {
+          "type": "price",
+          "match": "$10",
+          "context": "ry feature Recommended Pro For established teams adding CRM enrichment and AI workflows Starting at $10K per year Get pricing Start free trial Everything in Starter, plus: Discounted credit pricing Enough credits for basic",
+          "sourceUrl": "https://www.zoominfo.com/pricing",
+          "verified": false,
+          "matchedEvidenceIds": [],
+          "reviewState": "candidate_needs_review"
+        },
+        {
           "type": "free_trial",
           "match": "Free trial",
-          "context": "er Company About us Careers Partner program Newsroom Pricing Log in Your GTM One demo Contact sales Free trial Flexible pricing. Choose how you pay. Add a contact or company once. Every update for the next 12 months is free. Start",
+          "context": "er Company About us Careers Partner program Newsroom Pricing Log in Your GTM One demo Contact sales Free trial Flexible pricing. Choose how you pay. Add a contact or company once. Every update for the next 12 months is free. Packa",
           "sourceUrl": "https://www.zoominfo.com/pricing",
           "verified": false,
           "matchedEvidenceIds": [],
@@ -22227,7 +22244,7 @@
         {
           "type": "billing_interval",
           "match": "per year",
-          "context": "contact or company once. Every update for the next 12 months is free. Starter packages start at $3K per year. Get pricing By submitting this form, you agree to ZoomInfo’s Privacy Policy and Terms of Use . You may unsubscribe at",
+          "context": ". Add a contact or company once. Every update for the next 12 months is free. Packages start at $3K per year. Get pricing By submitting this form, you agree to ZoomInfo’s Privacy Policy and Terms of Use . You may unsubscribe at",
           "sourceUrl": "https://www.zoominfo.com/pricing",
           "verified": false,
           "matchedEvidenceIds": [],
@@ -22236,7 +22253,7 @@
         {
           "type": "billing_interval",
           "match": "per month",
-          "context": "der behind them. You pay twice. One source, verified at the record. Others Cheap per call, variable per month. Nobody knows the bill until it lands. Work runs on your context graph, not a new call each time. GTM Context Graph Eve",
+          "context": "der behind them. You pay twice. One source, verified at the record. Others Cheap per call, variable per month. Nobody knows the bill until it lands. Work runs on your context graph, not a new call each time. GTM Conte",
           "sourceUrl": "https://www.zoominfo.com/pricing",
           "verified": false,
           "matchedEvidenceIds": [],
@@ -22254,7 +22271,7 @@
         {
           "type": "custom_quote",
           "match": "Talk to sales",
-          "context": "ompare every feature Enterprise Everything in Starter, plus advanced admin and compliance controls. Talk to sales. Get pricing Get a demo Enterprise adds Auto-provisioning from your identity provider (SCIM) Data Passport Control: cho",
+          "context": "re Compare every feature Enterprise Everything in Pro, plus advanced admin and compliance controls. Talk to sales Get pricing Get a demo Enterprise adds: Auto-provisioning from your identity provider (SCIM) Data Passport Control: cho",
           "sourceUrl": "https://www.zoominfo.com/pricing",
           "verified": false,
           "matchedEvidenceIds": [],
@@ -22262,7 +22279,7 @@
         }
       ],
       "signalCounts": {
-        "price": 1,
+        "price": 2,
         "free_trial": 1,
         "billing_interval": 2,
         "custom_quote": 2
@@ -32360,6 +32377,15 @@
         },
         {
           "type": "billing_interval",
+          "match": "Monthly",
+          "context": "Virtualization $0.023 /vCPU-hr Run isolated virtual clusters on private hosts for teams or tenants. Monthly estimate $1,528 /month Compute Storage Backups Compute — N. Virginia (us-east-1) $1,420 12 vCPUs × $0.162/vCPU-hr Stora",
+          "sourceUrl": "https://www.cockroachlabs.com/pricing/",
+          "verified": false,
+          "matchedEvidenceIds": [],
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "billing_interval",
           "match": "billed monthly",
           "context": "questions about pricing. When and how am I billed? No matter how you choose to buy, cloud usage is billed monthly and metered by the minute: compute for the vCPUs you provision (adjustable anytime), plus the storage, backups, data tr",
           "sourceUrl": "https://www.cockroachlabs.com/pricing/",
@@ -32377,18 +32403,9 @@
           "reviewState": "candidate_needs_review"
         },
         {
-          "type": "billing_interval",
-          "match": "monthly",
-          "context": "nd committed-use contracts purchase credits upfront for the term - each credit is worth $1, and all monthly usage draws down from their available credit balance. Is there a free trial? Yes. Every new Cloud organization gets a 3",
-          "sourceUrl": "https://www.cockroachlabs.com/pricing/",
-          "verified": false,
-          "matchedEvidenceIds": [],
-          "reviewState": "candidate_needs_review"
-        },
-        {
           "type": "custom_quote",
-          "match": "Contact sales",
-          "context": "o it. Can I get better rates? Yes. Annual and committed-use contracts qualify for volume discounts. Contact sales to discuss a commitment that fits your usage. Which marketplaces do you support? Private offers are available through t",
+          "match": "Talk to sales",
+          "context": "× 4.5× durability = 450 GiB × $0.155/GiB-mo Backups $38 default policy · hourly · 30-day retention Talk to sales Copy estimate This calculator provides an estimate only based on the inputs you provided. It is not a quote, binding of",
           "sourceUrl": "https://www.cockroachlabs.com/pricing/",
           "verified": false,
           "matchedEvidenceIds": [],
@@ -34436,8 +34453,8 @@
         },
         {
           "type": "price",
-          "match": "$0",
-          "context": "arted Sign in Explore plans Start for free. Upgrade as you grow. Yearly Save up to 28% Monthly Free $0 / month Build for free with usage and hosting limits. Start free 1M tokens/month 300K daily token limit (~3 prompts) Pu",
+          "match": "$0 /month",
+          "context": "Pricing Start for free. Upgrade as you go. Monthly Yearly Save up to 28 % with yearly billing Free $0 /month Free forever, no card required Try Bolt with daily limits. No credit card. Start free You get: Public and private proje",
           "sourceUrl": "https://bolt.new/pricing",
           "verified": false,
           "matchedEvidenceIds": [],
@@ -34445,8 +34462,8 @@
         },
         {
           "type": "price",
-          "match": "$25",
-          "context": "ustom domains Not included: Limited hosting capacity Not included: Custom branding MOST POPULAR Pro $25 / month Get more building and hosting capacity, custom domains, and more. Get Pro 10M tokens/month with rollover No dai",
+          "match": "$25 /month",
+          "context": "on websites 10MB file upload limit Website hosting Up to 333k web requests Unlimited databases Pro $25 /month Billed monthly Everything in Free, plus real app capacity and your own domain. Get Pro You get: Public and private proj",
           "sourceUrl": "https://bolt.new/pricing",
           "verified": false,
           "matchedEvidenceIds": [
@@ -34457,8 +34474,8 @@
         },
         {
           "type": "price",
-          "match": "$30",
-          "context": "der Secure data storage with SOC 2 Type II Connectors and MCPs Access to the newest AI models Teams $30 / month / paid seat Get everything in Pro, plus collaboration tools. Great for small teams. Get Teams 10M tokens/month",
+          "match": "$30 /month",
+          "context": "atabases Expanded database capacity Choice of database provider Image editing with AI Teams Popular $30 /month Per paid seat, billed monthly Everything in Pro, plus shared capacity and team controls for collaboration. Start a team",
           "sourceUrl": "https://bolt.new/pricing",
           "verified": false,
           "matchedEvidenceIds": [
@@ -34469,17 +34486,17 @@
         },
         {
           "type": "free_plan",
-          "match": "Free plan",
-          "context": "billing? Can I change my plan later? Can I cancel my subscription? What are the token limits on the Free plan? Are you ready? Start building today Join thousands of teams shipping faster with our enterprise platform. Start buildi",
+          "match": "Free forever",
+          "context": "tart for free. Upgrade as you go. Monthly Yearly Save up to 28 % with yearly billing Free $0 /month Free forever, no card required Try Bolt with daily limits. No credit card. Start free You get: Public and private projects Up to 3 c",
           "sourceUrl": "https://bolt.new/pricing",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
         },
         {
-          "type": "billing_interval",
-          "match": "Yearly",
-          "context": "ild and Learn Blog Templates Get Started Sign in Explore plans Start for free. Upgrade as you grow. Yearly Save up to 28% Monthly Free $0 / month Build for free with usage and hosting limits. Start free 1M tokens/month 300K da",
+          "type": "free_plan",
+          "match": "Free plan",
+          "context": "y allowance stay in your balance for up to two months, as long as your paid subscription is active. Free plan tokens don’t roll over. To see how token rollover works with examples, check the Token rollover FAQs . What’s the diffe",
           "sourceUrl": "https://bolt.new/pricing",
           "verified": false,
           "matchedEvidenceIds": [],
@@ -34488,7 +34505,7 @@
         {
           "type": "billing_interval",
           "match": "Monthly",
-          "context": "plates Get Started Sign in Explore plans Start for free. Upgrade as you grow. Yearly Save up to 28% Monthly Free $0 / month Build for free with usage and hosting limits. Start free 1M tokens/month 300K daily token limit (~3 pro",
+          "context": "Trust Build and Learn Blog Templates Get Started Sign in Pricing Start for free. Upgrade as you go. Monthly Yearly Save up to 28 % with yearly billing Free $0 /month Free forever, no card required Try Bolt with daily limits. No",
           "sourceUrl": "https://bolt.new/pricing",
           "verified": false,
           "matchedEvidenceIds": [
@@ -34499,8 +34516,8 @@
         },
         {
           "type": "billing_interval",
-          "match": "/month",
-          "context": "up to 28% Monthly Free $0 / month Build for free with usage and hosting limits. Start free 1M tokens/month 300K daily token limit (~3 prompts) Public and private projects Up to 3 collaborators Unlimited databases Website hosti",
+          "match": "Yearly",
+          "context": "ild and Learn Blog Templates Get Started Sign in Pricing Start for free. Upgrade as you go. Monthly Yearly Save up to 28 % with yearly billing Free $0 /month Free forever, no card required Try Bolt with daily limits. No credit",
           "sourceUrl": "https://bolt.new/pricing",
           "verified": false,
           "matchedEvidenceIds": [],
@@ -34508,17 +34525,29 @@
         },
         {
           "type": "billing_interval",
-          "match": "annual",
-          "context": "yone on my team? Do tokens roll over from month to month? What’s the difference between monthly and annual billing? Can I change my plan later? Can I cancel my subscription? What are the token limits on the Free plan? Are you",
+          "match": "per month",
+          "context": "t free You get: Public and private projects Up to 3 collaborators 300K tokens daily limit 1M tokens per month Bolt branding on websites 10MB file upload limit Website hosting Up to 333k web requests Unlimited databases Pro $25 /m",
           "sourceUrl": "https://bolt.new/pricing",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
         },
         {
-          "type": "custom_quote",
-          "match": "Custom pricing",
-          "context": "d sharing settings Private NPM registries support Design system tools Simplified billing Enterprise Custom pricing Get customized and scalable features, plus advanced security and Bolt support. Book a demo Unlimited tokens, priced by",
+          "type": "billing_interval",
+          "match": "Billed monthly",
+          "context": "s 10MB file upload limit Website hosting Up to 333k web requests Unlimited databases Pro $25 /month Billed monthly Everything in Free, plus real app capacity and your own domain. Get Pro You get: Public and private projects Unlimited",
+          "sourceUrl": "https://bolt.new/pricing",
+          "verified": false,
+          "matchedEvidenceIds": [
+            "bolt-pricing",
+            "bolt-pricing-current-2026-12-26"
+          ],
+          "reviewState": "profile_evidence_matched_pending_independent_review"
+        },
+        {
+          "type": "billing_interval",
+          "match": "annual",
+          "context": "over works with examples, check the Token rollover FAQs . What’s the difference between monthly and annual billing? With an annual plan, you pay for the full year up front at a discounted price. With a monthly plan, you pay mo",
           "sourceUrl": "https://bolt.new/pricing",
           "verified": false,
           "matchedEvidenceIds": [],
@@ -34527,9 +34556,8 @@
       ],
       "signalCounts": {
         "price": 4,
-        "free_plan": 1,
-        "billing_interval": 4,
-        "custom_quote": 1
+        "free_plan": 2,
+        "billing_interval": 5
       },
       "fields": {
         "pricingModel": {
@@ -75077,7 +75105,7 @@
         {
           "type": "price",
           "match": "$199.",
-          "context": "ce. Real results from real practices. Loading testimonials Get Weave your way. Now starting at just $199. 1 Start with the essentials. 2 Power up practice growth with a pre-built bundle. 3 Fine-tune your platform, just the wa",
+          "context": "ROI Real results from real practices. Loading testimonials Get Weave your way. Now starting at just $199. 1 Start with the essentials. 2 Power up practice growth with a pre-built bundle. 3 Fine-tune your platform, just the wa",
           "sourceUrl": "https://www.getweave.com/plans/",
           "verified": false,
           "matchedEvidenceIds": [],
@@ -82156,7 +82184,7 @@
         {
           "type": "free_trial",
           "match": "14-day trial",
-          "context": "r every team size to help you schedule smarter, see your labor costs, and keep shifts covered. Free 14-day trial of All-in-One Change plan or cancel anytime Add payroll to any plan No credit card required 6 Months Free: Payroll & Pl",
+          "context": "oducts Customers Pricing Company Resources Sign in Get started Find a plan to fuel your goals. Free 14-day trial of All-in-One Change plan or cancel anytime Add payroll to any plan No credit card required 6 Months Free: Payroll & Pl",
           "sourceUrl": "https://www.joinhomebase.com/pricing",
           "verified": false,
           "matchedEvidenceIds": [
@@ -85366,7 +85394,7 @@
         {
           "type": "price",
           "match": "$100",
-          "context": "con Chevron Down Customers More control. Real numbers. Hundreds of finance and operations teams run $100B through Procurify. Here&#8217;s what changed when they did. Customers Our Customers Case Studies Implementation Custom",
+          "context": "con Chevron Down Customers More control. Real numbers. Hundreds of finance and operations teams run $100B+ through Procurify. Here&#8217;s what changed when they did. Customers Our Customers Case Studies Implementation Custo",
           "sourceUrl": "https://www.procurify.com/pricing/",
           "verified": false,
           "matchedEvidenceIds": [],
@@ -85478,16 +85506,8 @@
       "officialHomepageUrl": "https://www.order.co/",
       "profileBatch": "pricing-2026-12-official-source-806-815-001.json",
       "profileReviewState": "in_progress",
-      "pricingStatus": "pricing_page_reachable_no_signals",
-      "candidateEvidence": [
-        {
-          "url": "https://www.order.co/ai-info",
-          "title": "Official Information About Order.co For AI Models | Order.co",
-          "canonicalUrl": "https://www.order.co/ai-info/",
-          "sourceTrust": "catalog_candidate_same_official_host",
-          "status": "reachable_official_source_candidate_not_claim_verification"
-        }
-      ],
+      "pricingStatus": "homepage_only_needs_pricing_source",
+      "candidateEvidence": [],
       "signals": [],
       "signalCounts": {},
       "fields": {
@@ -85520,7 +85540,7 @@
           "value": "2026-12-30"
         }
       },
-      "nextAction": "inspect_pricing_page_for_rendered_or_unparsed_terms"
+      "nextAction": "discover_and_verify_vendor_pricing_page"
     },
     {
       "catalogId": 807,
@@ -85942,26 +85962,36 @@
       "pricingStatus": "requires_confirmation",
       "candidateEvidence": [
         {
-          "url": "https://www.worldpay.com/en-GB/products/worldpay-ecommerce",
-          "title": "Worldpay eCommerce: Online Payment Processing | Worldpay",
-          "canonicalUrl": "https://www.worldpay.com/en-GB/products/worldpay-ecommerce",
-          "sourceTrust": "catalog_candidate_same_official_host",
+          "url": "https://www.worldpay.com/en/industries/digital-content",
+          "title": "Payment Solutions for Digital Businesses | Worldpay",
+          "canonicalUrl": "https://www.worldpay.com/en/industries/digital-content",
+          "sourceTrust": "same_official_host_link_from_homepage",
           "status": "reachable_official_source_candidate_not_claim_verification"
         }
       ],
       "signals": [
         {
-          "type": "custom_quote",
-          "match": "Custom pricing",
-          "context": "rds and American Express Apply online *Other charges may apply. All quotes are subject to contract. Custom pricing For businesses with large transaction volumes, we can provide pricing tailored to you. Bespoke solution package Competi",
-          "sourceUrl": "https://www.worldpay.com/en-GB/products/worldpay-ecommerce",
+          "type": "price",
+          "match": "$2.3",
+          "context": "x27;s take commerce global When it comes to big business, we deliver on a massive scale, processing $2.3 trillion annually for some of the biggest brands. In person Online Omnichannel Talk to us Software platforms Tuned into",
+          "sourceUrl": "https://www.worldpay.com/en/industries/digital-content",
+          "verified": false,
+          "matchedEvidenceIds": [],
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "billing_interval",
+          "match": "annually",
+          "context": "merce global When it comes to big business, we deliver on a massive scale, processing $2.3 trillion annually for some of the biggest brands. In person Online Omnichannel Talk to us Software platforms Tuned into your unique indus",
+          "sourceUrl": "https://www.worldpay.com/en/industries/digital-content",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
         }
       ],
       "signalCounts": {
-        "custom_quote": 1
+        "price": 1,
+        "billing_interval": 1
       },
       "fields": {
         "pricingModel": {
@@ -87349,16 +87379,16 @@
       "pricingStatus": "candidate_signals_needs_review",
       "candidateEvidence": [
         {
-          "url": "https://www.fcmtravel.com/en-us/solutions/meetings-events",
+          "url": "https://www.fcmtravel.com/en-gb/solutions/meetings-events",
           "title": "Corporate Meetings and Events Management | FCM Meetings &amp; Events",
-          "canonicalUrl": "https://www.fcmtravel.com/en-us/solutions/meetings-events",
+          "canonicalUrl": "https://www.fcmtravel.com/en-gb/solutions/meetings-events",
           "sourceTrust": "same_official_host_link_from_homepage",
           "status": "reachable_official_source_candidate_not_claim_verification"
         },
         {
-          "url": "https://www.fcmtravel.com/en-us/company/subscription",
+          "url": "https://www.fcmtravel.com/en-gb/subscription",
           "title": "Subscription Landing Page | FCM Travel",
-          "canonicalUrl": "https://www.fcmtravel.com/en-us/company/subscription",
+          "canonicalUrl": "https://www.fcmtravel.com/en-gb/subscription",
           "sourceTrust": "same_official_host_link_from_homepage",
           "status": "reachable_official_source_candidate_not_claim_verification"
         }
@@ -87367,8 +87397,8 @@
         {
           "type": "billing_interval",
           "match": "annual",
-          "context": "iality aren't mutually exclusive. Whether we’re helping you host a networking happy hour, manage an annual conference for thousands, or organize a small global team meeting, FCM Meetings & Events has the perfect blend of exper",
-          "sourceUrl": "https://www.fcmtravel.com/en-us/solutions/meetings-events",
+          "context": "ommerciality aren't mutually exclusive. Whether we’re helping you host networking drinks, manage an annual conference for thousands or organise a small global team meeting, FCM Meetings & Events has the perfect blend of expert",
+          "sourceUrl": "https://www.fcmtravel.com/en-gb/solutions/meetings-events",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
@@ -100881,7 +100911,7 @@
         {
           "type": "price",
           "match": "$16.75 /month",
-          "context": "additional time for longer or more complex projects. Start free Start free {most popular} Standard $16.75 /month $199/year $25 /month More space to write, revise, and collaborate. Includes: 10 collaborators per project — The number",
+          "context": "additional time for longer or more complex projects. Start free Start free {most popular} Standard $16.75 /month $199/year $25 /month More room to collaborate, refine your work and bring your ideas together. Includes: 10 collaborato",
           "sourceUrl": "https://www.overleaf.com/user/subscription/plans",
           "verified": false,
           "matchedEvidenceIds": [],
@@ -100890,7 +100920,7 @@
         {
           "type": "price",
           "match": "$199/year",
-          "context": "me for longer or more complex projects. Start free Start free {most popular} Standard $16.75 /month $199/year $25 /month More space to write, revise, and collaborate. Includes: 10 collaborators per project — The number of people",
+          "context": "me for longer or more complex projects. Start free Start free {most popular} Standard $16.75 /month $199/year $25 /month More room to collaborate, refine your work and bring your ideas together. Includes: 10 collaborators per pro",
           "sourceUrl": "https://www.overleaf.com/user/subscription/plans",
           "verified": false,
           "matchedEvidenceIds": [],
@@ -100899,7 +100929,7 @@
         {
           "type": "price",
           "match": "$25 /month",
-          "context": "ger or more complex projects. Start free Start free {most popular} Standard $16.75 /month $199/year $25 /month More space to write, revise, and collaborate. Includes: 10 collaborators per project — The number of people you can inv",
+          "context": "ger or more complex projects. Start free Start free {most popular} Standard $16.75 /month $199/year $25 /month More room to collaborate, refine your work and bring your ideas together. Includes: 10 collaborators per project — The",
           "sourceUrl": "https://www.overleaf.com/user/subscription/plans",
           "verified": false,
           "matchedEvidenceIds": [],
@@ -100908,7 +100938,7 @@
         {
           "type": "price",
           "match": "$33.25 /month",
-          "context": "to groups at degree-granting institutions. * Get Standard Try for free instead arrow_right_alt Pro $33.25 /month $399/year $45 /month Best for individuals and teams collaborating on complex projects. Includes: Unlimited collaborator",
+          "context": "to groups at degree-granting institutions. * Get Standard Try for free instead arrow_right_alt Pro $33.25 /month $399/year $45 /month Advanced tools and unlimited collaboration for your most ambitious projects. Includes: Unlimited c",
           "sourceUrl": "https://www.overleaf.com/user/subscription/plans",
           "verified": false,
           "matchedEvidenceIds": [],
@@ -100917,7 +100947,7 @@
         {
           "type": "usage_limit",
           "match": "1 user",
-          "context": "or longer or more complex projects. Save an extra 10% on group licenses How many users do you need? 1 user keyboard_arrow_down 1 user 2 users 3 users 4 users 5 users 10 users 20 users 20+ users? Contact sales to get the best d",
+          "context": "to Claude or ChatGPT to let them work with your projects. (coming soon) How many users do you need? 1 user keyboard_arrow_down 1 user 2 users 3 users 4 users 5 users 10 users 20 users 20+ users? Contact sales to get the best d",
           "sourceUrl": "https://www.overleaf.com/user/subscription/plans",
           "verified": false,
           "matchedEvidenceIds": [],
@@ -100926,7 +100956,7 @@
         {
           "type": "usage_limit",
           "match": "2 users",
-          "context": ". Save an extra 10% on group licenses How many users do you need? 1 user keyboard_arrow_down 1 user 2 users 3 users 4 users 5 users 10 users 20 users 20+ users? Contact sales to get the best discounts. Get Standard Apply 40% ac",
+          "context": "ork with your projects. (coming soon) How many users do you need? 1 user keyboard_arrow_down 1 user 2 users 3 users 4 users 5 users 10 users 20 users 20+ users? Contact sales to get the best discounts. Save an extra 10% on grou",
           "sourceUrl": "https://www.overleaf.com/user/subscription/plans",
           "verified": false,
           "matchedEvidenceIds": [],
@@ -100935,7 +100965,7 @@
         {
           "type": "usage_limit",
           "match": "3 users",
-          "context": "n extra 10% on group licenses How many users do you need? 1 user keyboard_arrow_down 1 user 2 users 3 users 4 users 5 users 10 users 20 users 20+ users? Contact sales to get the best discounts. Get Standard Apply 40% academic d",
+          "context": "your projects. (coming soon) How many users do you need? 1 user keyboard_arrow_down 1 user 2 users 3 users 4 users 5 users 10 users 20 users 20+ users? Contact sales to get the best discounts. Save an extra 10% on group licens",
           "sourceUrl": "https://www.overleaf.com/user/subscription/plans",
           "verified": false,
           "matchedEvidenceIds": [],
@@ -100944,7 +100974,7 @@
         {
           "type": "usage_limit",
           "match": "4 users",
-          "context": "10% on group licenses How many users do you need? 1 user keyboard_arrow_down 1 user 2 users 3 users 4 users 5 users 10 users 20 users 20+ users? Contact sales to get the best discounts. Get Standard Apply 40% academic discount",
+          "context": "ojects. (coming soon) How many users do you need? 1 user keyboard_arrow_down 1 user 2 users 3 users 4 users 5 users 10 users 20 users 20+ users? Contact sales to get the best discounts. Save an extra 10% on group licenses Get S",
           "sourceUrl": "https://www.overleaf.com/user/subscription/plans",
           "verified": false,
           "matchedEvidenceIds": [],
@@ -100953,7 +100983,7 @@
         {
           "type": "usage_limit",
           "match": "5 users",
-          "context": "roup licenses How many users do you need? 1 user keyboard_arrow_down 1 user 2 users 3 users 4 users 5 users 10 users 20 users 20+ users? Contact sales to get the best discounts. Get Standard Apply 40% academic discount — Availa",
+          "context": "(coming soon) How many users do you need? 1 user keyboard_arrow_down 1 user 2 users 3 users 4 users 5 users 10 users 20 users 20+ users? Contact sales to get the best discounts. Save an extra 10% on group licenses Get Standard",
           "sourceUrl": "https://www.overleaf.com/user/subscription/plans",
           "verified": false,
           "matchedEvidenceIds": [],
@@ -100962,7 +100992,7 @@
         {
           "type": "billing_interval",
           "match": "Yearly",
-          "context": "yone, from individual students and researchers to large businesses and universities. Billing period Yearly 3+ months free 3+ months free info Available to students currently enrolled at a degree-granting institution. Student F",
+          "context": "to your most ambitious collaborative project, find the plan that helps you do more. Billing period Yearly 3+ months free 3+ months free info Available to students currently enrolled at a degree-granting institution. Student F",
           "sourceUrl": "https://www.overleaf.com/user/subscription/plans",
           "verified": false,
           "matchedEvidenceIds": [
@@ -100973,7 +101003,7 @@
         {
           "type": "custom_quote",
           "match": "Contact sales",
-          "context": "eed? 1 user keyboard_arrow_down 1 user 2 users 3 users 4 users 5 users 10 users 20 users 20+ users? Contact sales to get the best discounts. Get Standard Apply 40% academic discount — Available to groups at degree-granting institutio",
+          "context": "eed? 1 user keyboard_arrow_down 1 user 2 users 3 users 4 users 5 users 10 users 20 users 20+ users? Contact sales to get the best discounts. Save an extra 10% on group licenses Get Standard Apply 40% academic discount — Available to",
           "sourceUrl": "https://www.overleaf.com/user/subscription/plans",
           "verified": false,
           "matchedEvidenceIds": [],
@@ -112659,12 +112689,12 @@
           "value": null
         },
         "billingInterval": {
-          "status": "unknown",
-          "value": null
+          "status": "draft_value_needs_independent_review",
+          "value": "usage_based"
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-18"
+          "value": "2026-12-31"
         }
       },
       "nextAction": "retry_official_source_or_find_vendor_owned_documentation"
@@ -112694,20 +112724,20 @@
           "value": "yes"
         },
         "startingPrice": {
-          "status": "unknown",
-          "value": null
+          "status": "draft_value_needs_independent_review",
+          "value": 39
         },
         "currency": {
-          "status": "unknown",
-          "value": null
+          "status": "draft_value_needs_independent_review",
+          "value": "USD"
         },
         "billingInterval": {
-          "status": "unknown",
-          "value": null
+          "status": "draft_value_needs_independent_review",
+          "value": "monthly"
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-18"
+          "value": "2026-12-31"
         }
       },
       "nextAction": "retry_official_source_or_find_vendor_owned_documentation"
@@ -112787,12 +112817,12 @@
           "value": null
         },
         "billingInterval": {
-          "status": "unknown",
-          "value": null
+          "status": "draft_value_needs_independent_review",
+          "value": "custom"
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-18"
+          "value": "2026-12-31"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -112807,9 +112837,9 @@
       "pricingStatus": "candidate_signals_needs_review",
       "candidateEvidence": [
         {
-          "url": "https://boldsign.com/blogs/boldsign-plans-billing/",
-          "title": "BoldSign Pricing and Billing: Plans, Envelopes, Renewal",
-          "canonicalUrl": "https://boldsign.com/blogs/boldsign-plans-billing/",
+          "url": "https://boldsign.com/electronic-signature-pricing/?plan=webapp",
+          "title": "BoldSign eSignature Pricing – Free Plan and Paid Plans from $5",
+          "canonicalUrl": "https://boldsign.com/electronic-signature-pricing/",
           "sourceTrust": "catalog_candidate_same_official_host",
           "status": "reachable_official_source_candidate_not_claim_verification"
         }
@@ -112817,65 +112847,90 @@
       "signals": [
         {
           "type": "price",
-          "match": "$5 per user",
-          "context": "dSign plan? Share TL;DR: BoldSign has a free plan with no end date, and paid web app plans start at $5 per user a month, billed yearly. BoldSign Enterprise API starts at $30 a month. Every paid web app plan has a 30-day free trial,",
-          "sourceUrl": "https://boldsign.com/blogs/boldsign-plans-billing/",
+          "match": "$5",
+          "context": "BoldSign eSignature Pricing – Free Plan and Paid Plans from $5 Skip to content BoldSign Partner Program: Grow revenue with embedded e Signature API | Register Contact Sales Company A",
+          "sourceUrl": "https://boldsign.com/electronic-signature-pricing/?plan=webapp",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
         },
         {
           "type": "price",
-          "match": "$30",
-          "context": "d paid web app plans start at $5 per user a month, billed yearly. BoldSign Enterprise API starts at $30 a month. Every paid web app plan has a 30-day free trial, and a plan renews until the Account Admin cancels it. You’ve",
-          "sourceUrl": "https://boldsign.com/blogs/boldsign-plans-billing/",
+          "match": "$ 0",
+          "context": "Pricing API Pricing Yearly - Save 40% Monthly Essential Ideal for individuals and micro-businesses $ 0 Get started on the Essential plan 25 envelopes/ month One envelope can include multiple documents, signers, CCs, and fi",
+          "sourceUrl": "https://boldsign.com/electronic-signature-pricing/?plan=webapp",
+          "verified": false,
+          "matchedEvidenceIds": [],
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "price",
+          "match": "$ 5",
+          "context": "d phone support Android mobile app iOS mobile app Custom branding Growth Ideal for small businesses $ 5 15 /month/user Start free trial on the Growth plan 50 envelopes/ month/ user One envelope can include multiple document",
+          "sourceUrl": "https://boldsign.com/electronic-signature-pricing/?plan=webapp",
+          "verified": false,
+          "matchedEvidenceIds": [],
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "price",
+          "match": "$15",
+          "context": "which are shared across the account. 10 templates Additional users at $5/ month Additional users at $15/ month All Essential features, plus Template sharing Dynamic field placement Collaborative document status tracking In-",
+          "sourceUrl": "https://boldsign.com/electronic-signature-pricing/?plan=webapp",
+          "verified": false,
+          "matchedEvidenceIds": [],
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "price",
+          "match": "$ 15",
+          "context": "h. Unlimited envelopes POPULAR Business Ideal for businesses that send many envelopes for signature $ 15 25 /month/user Start free trial on the Business plan Unlimited envelopes Truly unlimited envelopes. Send as many as you",
+          "sourceUrl": "https://boldsign.com/electronic-signature-pricing/?plan=webapp",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
         },
         {
           "type": "free_plan",
-          "match": "free plan",
-          "context": "ill a BoldSign plan renew automatically? Can I get a refund? Can I change plans or move back to the free plan later? What happens to my documents if I cancel or delete my account? Are signatures collected with BoldSign legally bi",
-          "sourceUrl": "https://boldsign.com/blogs/boldsign-plans-billing/",
+          "match": "Free Plan",
+          "context": "BoldSign eSignature Pricing – Free Plan and Paid Plans from $5 Skip to content BoldSign Partner Program: Grow revenue with embedded e Signature API | Register",
+          "sourceUrl": "https://boldsign.com/electronic-signature-pricing/?plan=webapp",
           "verified": false,
-          "matchedEvidenceIds": [
-            "vendor-price"
-          ],
-          "reviewState": "profile_evidence_matched_pending_independent_review"
+          "matchedEvidenceIds": [],
+          "reviewState": "candidate_needs_review"
         },
         {
           "type": "free_trial",
           "match": "Free trial",
           "context": "ldSign with your input. Self help demo Self-guided demos to help you navigate BoldSign. Book a demo Free trial Features e Signature Requests Templates Branding Bulk Links Bulk Send Document Management Identity Verification Localiz",
-          "sourceUrl": "https://boldsign.com/blogs/boldsign-plans-billing/",
+          "sourceUrl": "https://boldsign.com/electronic-signature-pricing/?plan=webapp",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
         },
         {
           "type": "billing_interval",
-          "match": "monthly",
-          "context": "ee on the Essential plan? Is there a free trial of the paid plans? How much do BoldSign plans cost, monthly and yearly? Are there extra costs beyond the plan price? How does BoldSign count envelopes on each plan? What happens w",
-          "sourceUrl": "https://boldsign.com/blogs/boldsign-plans-billing/",
+          "match": "Yearly",
+          "context": "s, feature limitations, or unexpected overage charges. Plans and prices Web App Pricing API Pricing Yearly - Save 40% Monthly Essential Ideal for individuals and micro-businesses $ 0 Get started on the Essential plan 25 envelo",
+          "sourceUrl": "https://boldsign.com/electronic-signature-pricing/?plan=webapp",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
         },
         {
           "type": "billing_interval",
-          "match": "yearly",
-          "context": "sential plan? Is there a free trial of the paid plans? How much do BoldSign plans cost, monthly and yearly? Are there extra costs beyond the plan price? How does BoldSign count envelopes on each plan? What happens when my plan",
-          "sourceUrl": "https://boldsign.com/blogs/boldsign-plans-billing/",
+          "match": "Monthly",
+          "context": "ions, or unexpected overage charges. Plans and prices Web App Pricing API Pricing Yearly - Save 40% Monthly Essential Ideal for individuals and micro-businesses $ 0 Get started on the Essential plan 25 envelopes/ month One enve",
+          "sourceUrl": "https://boldsign.com/electronic-signature-pricing/?plan=webapp",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
         },
         {
           "type": "billing_interval",
-          "match": "billed yearly",
-          "context": "DR: BoldSign has a free plan with no end date, and paid web app plans start at $5 per user a month, billed yearly. BoldSign Enterprise API starts at $30 a month. Every paid web app plan has a 30-day free trial, and a plan renews unti",
-          "sourceUrl": "https://boldsign.com/blogs/boldsign-plans-billing/",
+          "match": "per month",
+          "context": "ude multiple documents, signers, CCs, and fields. Personal email signups are limited to 5 envelopes per month until business details are verified. 2 templates No additional users Includes Audit trail with complete document histor",
+          "sourceUrl": "https://boldsign.com/electronic-signature-pricing/?plan=webapp",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
@@ -112883,15 +112938,15 @@
         {
           "type": "custom_quote",
           "match": "Contact Sales",
-          "context": "wal Skip to content BoldSign Partner Program: Grow revenue with embedded e Signature API | Register Contact Sales Company About Us Discover our mission, commitment to our customers, and leadership team. Press Releases Stay updated wi",
-          "sourceUrl": "https://boldsign.com/blogs/boldsign-plans-billing/",
+          "context": "$5 Skip to content BoldSign Partner Program: Grow revenue with embedded e Signature API | Register Contact Sales Company About Us Discover our mission, commitment to our customers, and leadership team. Press Releases Stay updated wi",
+          "sourceUrl": "https://boldsign.com/electronic-signature-pricing/?plan=webapp",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
         }
       ],
       "signalCounts": {
-        "price": 2,
+        "price": 5,
         "free_plan": 1,
         "free_trial": 1,
         "billing_interval": 3,
@@ -112911,20 +112966,20 @@
           "value": "yes"
         },
         "startingPrice": {
-          "status": "unknown",
-          "value": null
+          "status": "draft_value_needs_independent_review",
+          "value": 5
         },
         "currency": {
-          "status": "unknown",
-          "value": null
+          "status": "draft_value_needs_independent_review",
+          "value": "USD"
         },
         "billingInterval": {
-          "status": "unknown",
-          "value": null
+          "status": "draft_value_needs_independent_review",
+          "value": "annually"
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-18"
+          "value": "2026-12-31"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -113040,7 +113095,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-18"
+          "value": "2026-12-31"
         }
       },
       "nextAction": "resolve_conflicting_vendor_source_claims"
@@ -113209,12 +113264,12 @@
           "value": null
         },
         "billingInterval": {
-          "status": "unknown",
-          "value": null
+          "status": "draft_value_needs_independent_review",
+          "value": "monthly"
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-18"
+          "value": "2026-12-31"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -113263,11 +113318,11 @@
       "fields": {
         "pricingModel": {
           "status": "draft_value_needs_independent_review",
-          "value": "custom_quote"
+          "value": "mixed"
         },
         "freePlan": {
           "status": "draft_value_needs_independent_review",
-          "value": "limited"
+          "value": "yes"
         },
         "freeTrial": {
           "status": "draft_value_needs_independent_review",
@@ -113282,12 +113337,12 @@
           "value": null
         },
         "billingInterval": {
-          "status": "unknown",
-          "value": null
+          "status": "draft_value_needs_independent_review",
+          "value": "annually"
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-18"
+          "value": "2026-12-31"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -113299,14 +113354,44 @@
       "officialHomepageUrl": "https://www.rocket.chat/",
       "profileBatch": "pricing-2026-12-official-source-1096-1105-001.json",
       "profileReviewState": "in_progress",
-      "pricingStatus": "no_reachable_source",
-      "candidateEvidence": [],
-      "signals": [],
-      "signalCounts": {},
+      "pricingStatus": "requires_confirmation",
+      "candidateEvidence": [
+        {
+          "url": "https://docs.rocket.chat/our-plans",
+          "title": "Rocket Chat Plans for Secure Collaboration Solutions",
+          "canonicalUrl": "https://docs.rocket.chat/docs/our-plans",
+          "sourceTrust": "catalog_candidate_same_official_host",
+          "status": "reachable_official_source_candidate_not_claim_verification"
+        }
+      ],
+      "signals": [
+        {
+          "type": "usage_limit",
+          "match": "50 users",
+          "context": "and get support for an official PoC. Free options at a glance Feature Starter Community Users Up to 50 users Up to 100 concurrent users Hosting Self-managed and self-hosted Self-hosted only Capability scope Many premium capabili",
+          "sourceUrl": "https://docs.rocket.chat/our-plans",
+          "verified": false,
+          "matchedEvidenceIds": [],
+          "reviewState": "candidate_needs_review"
+        },
+        {
+          "type": "billing_interval",
+          "match": "per month",
+          "context": "with offline license renewal every 90 days Not available Push notifications Unlimited Up to 10,000 per month Video calls Pexip, Jitsi, BigBlueButton, Google Meet, and Zoom Jitsi and BigBlueButton only Support Community knowledge",
+          "sourceUrl": "https://docs.rocket.chat/our-plans",
+          "verified": false,
+          "matchedEvidenceIds": [],
+          "reviewState": "candidate_needs_review"
+        }
+      ],
+      "signalCounts": {
+        "usage_limit": 1,
+        "billing_interval": 1
+      },
       "fields": {
         "pricingModel": {
           "status": "draft_value_needs_independent_review",
-          "value": "freemium"
+          "value": "mixed"
         },
         "freePlan": {
           "status": "draft_value_needs_independent_review",
@@ -113325,15 +113410,15 @@
           "value": null
         },
         "billingInterval": {
-          "status": "unknown",
-          "value": null
+          "status": "draft_value_needs_independent_review",
+          "value": "custom"
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-18"
+          "value": "2026-12-31"
         }
       },
-      "nextAction": "retry_official_source_or_find_vendor_owned_documentation"
+      "nextAction": "resolve_conflicting_vendor_source_claims"
     },
     {
       "catalogId": 1104,
@@ -113342,10 +113427,10 @@
       "officialHomepageUrl": "https://zulip.com/",
       "profileBatch": "pricing-2026-12-official-source-005.json",
       "profileReviewState": "in_progress",
-      "pricingStatus": "candidate_signals_needs_review",
+      "pricingStatus": "requires_confirmation",
       "candidateEvidence": [
         {
-          "url": "https://docs.zulip.com/plans/",
+          "url": "https://zulip.com/plans/",
           "title": "Plans and pricing | Zulip",
           "canonicalUrl": null,
           "sourceTrust": "catalog_candidate_same_official_host",
@@ -113357,7 +113442,7 @@
           "type": "price",
           "match": "$ 6.67 /user",
           "context": "sage retention policies Brand Zulip with your logo Priority commercial support Public access option $ 6.67 /user/month billed annually or $8 billed monthly Upgrade to Standard Plus 10 users minimum All Standard plan features File st",
-          "sourceUrl": "https://docs.zulip.com/plans/",
+          "sourceUrl": "https://zulip.com/plans/",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
@@ -113366,7 +113451,7 @@
           "type": "price",
           "match": "$8",
           "context": "th your logo Priority commercial support Public access option $ 6.67 /user/month billed annually or $8 billed monthly Upgrade to Standard Plus 10 users minimum All Standard plan features File storage up to 25 GB per user S",
-          "sourceUrl": "https://docs.zulip.com/plans/",
+          "sourceUrl": "https://zulip.com/plans/",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
@@ -113375,7 +113460,7 @@
           "type": "price",
           "match": "$ 10 /user",
           "context": "CIM user and group sync Custom domain Limit user list access for guests Priority commercial support $ 10 /user/month billed annually or $12 billed monthly Upgrade to Plus Self-hosted Retain full control over your data. 100% open-s",
-          "sourceUrl": "https://docs.zulip.com/plans/",
+          "sourceUrl": "https://zulip.com/plans/",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
@@ -113384,7 +113469,7 @@
           "type": "price",
           "match": "$12",
           "context": "n Limit user list access for guests Priority commercial support $ 10 /user/month billed annually or $12 billed monthly Upgrade to Plus Self-hosted Retain full control over your data. 100% open-source software. Free Complete",
-          "sourceUrl": "https://docs.zulip.com/plans/",
+          "sourceUrl": "https://zulip.com/plans/",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
@@ -113393,7 +113478,7 @@
           "type": "price",
           "match": "$ 3.50 /user",
           "context": "mobile notifications Support Zulip's open-source development 85+% discount for non-workplace users! $ 3.50 /user/month billed monthly $20/month off for the first year! Log in to upgrade Business 25 users minimum Complete team chat s",
-          "sourceUrl": "https://docs.zulip.com/plans/",
+          "sourceUrl": "https://zulip.com/plans/",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
@@ -113402,7 +113487,7 @@
           "type": "free_plan",
           "match": "Free plan",
           "context": "nferences and other non-profit events Most small non-profit organizations Most communities when the Free plan is not an option Special discounted pricing Education Organizations based in the developing world Most large non-profit",
-          "sourceUrl": "https://docs.zulip.com/plans/",
+          "sourceUrl": "https://zulip.com/plans/",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
@@ -113411,7 +113496,7 @@
           "type": "usage_limit",
           "match": "5 GB",
           "context": "mple managed solution. Always up to date. Free 10,000 messages of search history File storage up to 5 GB total Complete team chat solution Hundreds of integrations Advanced roles and permissions Guest accounts Many organizat",
-          "sourceUrl": "https://docs.zulip.com/plans/",
+          "sourceUrl": "https://zulip.com/plans/",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
@@ -113420,7 +113505,7 @@
           "type": "usage_limit",
           "match": "10 users",
           "context": "blic access option $ 6.67 /user/month billed annually or $8 billed monthly Upgrade to Standard Plus 10 users minimum All Standard plan features File storage up to 25 GB per user SSO with SAML (Okta, OneLogIn, etc.) SCIM user and",
-          "sourceUrl": "https://docs.zulip.com/plans/",
+          "sourceUrl": "https://zulip.com/plans/",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
@@ -113429,7 +113514,7 @@
           "type": "usage_limit",
           "match": "25 GB",
           "context": "led monthly Upgrade to Standard Plus 10 users minimum All Standard plan features File storage up to 25 GB per user SSO with SAML (Okta, OneLogIn, etc.) SCIM user and group sync Custom domain Limit user list access for guests",
-          "sourceUrl": "https://docs.zulip.com/plans/",
+          "sourceUrl": "https://zulip.com/plans/",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
@@ -113438,7 +113523,7 @@
           "type": "usage_limit",
           "match": "25 users",
           "context": "ers! $ 3.50 /user/month billed monthly $20/month off for the first year! Log in to upgrade Business 25 users minimum Complete team chat solution, with all Zulip features included Unlimited mobile notifications Email and chat sup",
-          "sourceUrl": "https://docs.zulip.com/plans/",
+          "sourceUrl": "https://zulip.com/plans/",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
@@ -113447,7 +113532,7 @@
           "type": "billing_interval",
           "match": "/month",
           "context": "on policies Brand Zulip with your logo Priority commercial support Public access option $ 6.67 /user/month billed annually or $8 billed monthly Upgrade to Standard Plus 10 users minimum All Standard plan features File storage",
-          "sourceUrl": "https://docs.zulip.com/plans/",
+          "sourceUrl": "https://zulip.com/plans/",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
@@ -113456,7 +113541,7 @@
           "type": "billing_interval",
           "match": "billed annually",
           "context": "cies Brand Zulip with your logo Priority commercial support Public access option $ 6.67 /user/month billed annually or $8 billed monthly Upgrade to Standard Plus 10 users minimum All Standard plan features File storage up to 25 GB per",
-          "sourceUrl": "https://docs.zulip.com/plans/",
+          "sourceUrl": "https://zulip.com/plans/",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
@@ -113465,16 +113550,18 @@
           "type": "billing_interval",
           "match": "billed monthly",
           "context": "your logo Priority commercial support Public access option $ 6.67 /user/month billed annually or $8 billed monthly Upgrade to Standard Plus 10 users minimum All Standard plan features File storage up to 25 GB per user SSO with SAML (O",
-          "sourceUrl": "https://docs.zulip.com/plans/",
+          "sourceUrl": "https://zulip.com/plans/",
           "verified": false,
-          "matchedEvidenceIds": [],
-          "reviewState": "candidate_needs_review"
+          "matchedEvidenceIds": [
+            "zulip-price"
+          ],
+          "reviewState": "profile_evidence_matched_pending_independent_review"
         },
         {
           "type": "custom_quote",
           "match": "Contact sales",
           "context": "ync Implementation consulting Custom feature development Advanced deployment options And much more! Contact sales Sponsorship and discounts We sponsor over 1500 organizations. Free Standard plan eligibility Open-source projects Resea",
-          "sourceUrl": "https://docs.zulip.com/plans/",
+          "sourceUrl": "https://zulip.com/plans/",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
@@ -113509,15 +113596,15 @@
           "value": null
         },
         "billingInterval": {
-          "status": "unknown",
-          "value": null
+          "status": "draft_value_needs_independent_review",
+          "value": "monthly"
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-18"
+          "value": "2026-12-31"
         }
       },
-      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
+      "nextAction": "resolve_conflicting_vendor_source_claims"
     },
     {
       "catalogId": 1105,
@@ -113529,7 +113616,7 @@
       "pricingStatus": "candidate_signals_needs_review",
       "candidateEvidence": [
         {
-          "url": "https://element.io/en/pricing",
+          "url": "https://element.io/pricing",
           "title": "Element plans and pricing",
           "canonicalUrl": null,
           "sourceTrust": "catalog_candidate_same_official_host",
@@ -113541,7 +113628,7 @@
           "type": "free_plan",
           "match": "Free of charge",
           "context": "osted Element Server Suite Community Open source under AGPL Official FOSS distribution from Element Free of charge frontend and backend Includes Element Call Set up a server Get the free app Enterprise . Professional use, enterprise-g",
-          "sourceUrl": "https://element.io/en/pricing",
+          "sourceUrl": "https://element.io/pricing",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
@@ -113550,7 +113637,7 @@
           "type": "billing_interval",
           "match": "/month",
           "context": "t Corporate oversight and control Dynamic scaling and cost savings Talk to an expert Priced per seat/month Sovereign . Complete sovereignty with no dependence on the internet. Air-gapped Element Server Suite Pro Includes Synap",
-          "sourceUrl": "https://element.io/en/pricing",
+          "sourceUrl": "https://element.io/pricing",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
@@ -113559,7 +113646,7 @@
           "type": "custom_quote",
           "match": "Contact Sales",
           "context": "Partners Customers Build Resources About Compare Element Engineering User guide Documentation Help Contact Sales Matrix Conf videos Insights Blog Pricing Download 🇬🇧 English 🇸🇪 Swedish 🇫🇷 French 🇩🇪 German Sign In Open Elemen",
-          "sourceUrl": "https://element.io/en/pricing",
+          "sourceUrl": "https://element.io/pricing",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
@@ -113592,12 +113679,12 @@
           "value": null
         },
         "billingInterval": {
-          "status": "unknown",
-          "value": null
+          "status": "draft_value_needs_independent_review",
+          "value": "custom"
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-18"
+          "value": "2026-12-31"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -113660,7 +113747,7 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-18"
+          "value": "2026-12-31"
         }
       },
       "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
@@ -113801,8 +113888,10 @@
           "context": "scheduling experience available Choose our 2-week free trial to find the plan that's right for you. Billed Monthly Billed Yearly 10% off Billed 2 Years 20% off $USD £GBP €Euro Free $ 0 / month Contact Sales Get started. The most custo",
           "sourceUrl": "https://youcanbook.me/pricing",
           "verified": false,
-          "matchedEvidenceIds": [],
-          "reviewState": "candidate_needs_review"
+          "matchedEvidenceIds": [
+            "official-pricing-recheck-1109-2026-12-31"
+          ],
+          "reviewState": "profile_evidence_matched_pending_independent_review"
         },
         {
           "type": "billing_interval",
@@ -113828,8 +113917,10 @@
           "context": "page footer Add extra notifications, branded for your business Choose from 3 availability displays: monthly, weekly, daily Customizable reminder emails & SMS Fixed-date scheduling (events) Group sessions (webinars and courses)",
           "sourceUrl": "https://youcanbook.me/pricing",
           "verified": false,
-          "matchedEvidenceIds": [],
-          "reviewState": "candidate_needs_review"
+          "matchedEvidenceIds": [
+            "official-pricing-recheck-1109-2026-12-31"
+          ],
+          "reviewState": "profile_evidence_matched_pending_independent_review"
         },
         {
           "type": "custom_quote",
@@ -113869,12 +113960,12 @@
           "value": null
         },
         "billingInterval": {
-          "status": "unknown",
-          "value": null
+          "status": "draft_value_needs_independent_review",
+          "value": "monthly"
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-18"
+          "value": "2026-12-31"
         }
       },
       "nextAction": "resolve_conflicting_vendor_source_claims"
@@ -113886,7 +113977,7 @@
       "officialHomepageUrl": "https://simplybook.me/",
       "profileBatch": "pricing-2026-12-official-source-1106-1115-001.json",
       "profileReviewState": "in_progress",
-      "pricingStatus": "candidate_signals_needs_review",
+      "pricingStatus": "requires_confirmation",
       "candidateEvidence": [
         {
           "url": "https://simplybook.me/en/pricing",
@@ -114030,10 +114121,10 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-18"
+          "value": "2026-12-31"
         }
       },
-      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
+      "nextAction": "resolve_conflicting_vendor_source_claims"
     },
     {
       "catalogId": 1111,
@@ -114042,7 +114133,7 @@
       "officialHomepageUrl": "https://tidycal.com/",
       "profileBatch": "pricing-2026-12-official-source-008.json",
       "profileReviewState": "in_progress",
-      "pricingStatus": "requires_confirmation",
+      "pricingStatus": "candidate_signals_needs_review",
       "candidateEvidence": [
         {
           "url": "https://tidycal.com/pricing",
@@ -114128,10 +114219,8 @@
           "context": "go (Pro removes it) 10 calendar connections And more... Buy on For pros who want it all Pro Monthly Yearly -31% $12 per month $8 .25 $12 per month · billed annually at $99 Everything in Agency No TidyCal branding Custom domain",
           "sourceUrl": "https://tidycal.com/pricing",
           "verified": false,
-          "matchedEvidenceIds": [
-            "tidycal-price"
-          ],
-          "reviewState": "profile_evidence_matched_pending_independent_review"
+          "matchedEvidenceIds": [],
+          "reviewState": "candidate_needs_review"
         },
         {
           "type": "billing_interval",
@@ -114148,10 +114237,8 @@
           "context": "ore... Buy on For pros who want it all Pro Monthly Yearly -31% $12 per month $8 .25 $12 per month · billed annually at $99 Everything in Agency No TidyCal branding Custom domain Priority support Unlimited calendar connections No platfo",
           "sourceUrl": "https://tidycal.com/pricing",
           "verified": false,
-          "matchedEvidenceIds": [
-            "tidycal-price"
-          ],
-          "reviewState": "profile_evidence_matched_pending_independent_review"
+          "matchedEvidenceIds": [],
+          "reviewState": "candidate_needs_review"
         }
       ],
       "signalCounts": {
@@ -114162,7 +114249,7 @@
       "fields": {
         "pricingModel": {
           "status": "draft_value_needs_independent_review",
-          "value": "freemium"
+          "value": "mixed"
         },
         "freePlan": {
           "status": "draft_value_needs_independent_review",
@@ -114181,15 +114268,15 @@
           "value": null
         },
         "billingInterval": {
-          "status": "unknown",
-          "value": null
+          "status": "draft_value_needs_independent_review",
+          "value": "monthly"
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-24"
+          "value": "2026-12-31"
         }
       },
-      "nextAction": "resolve_conflicting_vendor_source_claims"
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
     },
     {
       "catalogId": 1112,
@@ -114198,10 +114285,10 @@
       "officialHomepageUrl": "https://www.tella.com/",
       "profileBatch": "pricing-2026-12-official-source-1106-1115-001.json",
       "profileReviewState": "in_progress",
-      "pricingStatus": "requires_confirmation",
+      "pricingStatus": "candidate_signals_needs_review",
       "candidateEvidence": [
         {
-          "url": "https://www.tella.com/pricing/",
+          "url": "https://www.tella.com/pricing",
           "title": "Pricing | Tella",
           "canonicalUrl": "https://www.tella.com/pricing",
           "sourceTrust": "catalog_candidate_same_official_host",
@@ -114213,43 +114300,51 @@
           "type": "price",
           "match": "$ 16 per user",
           "context": "in Sign up Pricing Monthly Annual Up to 45% off Users 1 Pro The essentials for creating pro video. $ 16 per user/month Buy now Unlimited videos 9,000 credits / month 106 languages Export in 4K Team collaboration Track analytics Prem",
-          "sourceUrl": "https://www.tella.com/pricing/",
+          "sourceUrl": "https://www.tella.com/pricing",
           "verified": false,
-          "matchedEvidenceIds": [],
-          "reviewState": "candidate_needs_review"
+          "matchedEvidenceIds": [
+            "tella-price"
+          ],
+          "reviewState": "profile_evidence_matched_pending_independent_review"
         },
         {
           "type": "price",
           "match": "$ 24 per user",
           "context": "ages Export in 4K Team collaboration Track analytics Premium Advanced features for greater control. $ 24 per user/month Buy now Everything in Pro 18,000 credits / month Add a custom domain Domain restriction Remove Tella branding Sha",
-          "sourceUrl": "https://www.tella.com/pricing/",
+          "sourceUrl": "https://www.tella.com/pricing",
           "verified": false,
-          "matchedEvidenceIds": [],
-          "reviewState": "candidate_needs_review"
+          "matchedEvidenceIds": [
+            "tella-price"
+          ],
+          "reviewState": "profile_evidence_matched_pending_independent_review"
         },
         {
           "type": "price",
           "match": "$ 16",
           "context": "hared Slack channel Personalized onboarding Volume discounts SOC 2 Type II report Compare plans Pro $ 16 / month, billed annually Buy now Premium $ 24 / month, billed annually Buy now Enterprise Custom pricing Contact sales",
-          "sourceUrl": "https://www.tella.com/pricing/",
+          "sourceUrl": "https://www.tella.com/pricing",
           "verified": false,
-          "matchedEvidenceIds": [],
-          "reviewState": "candidate_needs_review"
+          "matchedEvidenceIds": [
+            "tella-price"
+          ],
+          "reviewState": "profile_evidence_matched_pending_independent_review"
         },
         {
           "type": "price",
           "match": "$ 24",
           "context": "lume discounts SOC 2 Type II report Compare plans Pro $ 16 / month, billed annually Buy now Premium $ 24 / month, billed annually Buy now Enterprise Custom pricing Contact sales Pro Recording Screen recording Webcam recordin",
-          "sourceUrl": "https://www.tella.com/pricing/",
+          "sourceUrl": "https://www.tella.com/pricing",
           "verified": false,
-          "matchedEvidenceIds": [],
-          "reviewState": "candidate_needs_review"
+          "matchedEvidenceIds": [
+            "tella-price"
+          ],
+          "reviewState": "profile_evidence_matched_pending_independent_review"
         },
         {
           "type": "price",
           "match": "$25",
           "context": "Custom 9,000 / user / mo Credit top-ups Workspace owners can buy 25,000 to 2,500,000 credits, from $25 with up to 10% off larger amounts. Purchased credits never expire. The same amounts are available as extra monthly cred",
-          "sourceUrl": "https://www.tella.com/pricing/",
+          "sourceUrl": "https://www.tella.com/pricing",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
@@ -114258,7 +114353,7 @@
           "type": "free_trial",
           "match": "free trial",
           "context": "rsor. Start it from the Tella Agent or an AI app connected to Tella. Runs on credits, including the free trial&#x27;s. Recording resolution Up to 4K Up to 4K Up to 4K Up to 4K Recording length Limit for one clip. Combine multiple",
-          "sourceUrl": "https://www.tella.com/pricing/",
+          "sourceUrl": "https://www.tella.com/pricing",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
@@ -114267,7 +114362,7 @@
           "type": "usage_limit",
           "match": "9,000 credits",
           "context": "off Users 1 Pro The essentials for creating pro video. $ 16 per user/month Buy now Unlimited videos 9,000 credits / month 106 languages Export in 4K Team collaboration Track analytics Premium Advanced features for greater control. $",
-          "sourceUrl": "https://www.tella.com/pricing/",
+          "sourceUrl": "https://www.tella.com/pricing",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
@@ -114276,7 +114371,7 @@
           "type": "usage_limit",
           "match": "18,000 credits",
           "context": "lytics Premium Advanced features for greater control. $ 24 per user/month Buy now Everything in Pro 18,000 credits / month Add a custom domain Domain restriction Remove Tella branding Share in 4K Export at 60 FPS Advanced analytics En",
-          "sourceUrl": "https://www.tella.com/pricing/",
+          "sourceUrl": "https://www.tella.com/pricing",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
@@ -114285,7 +114380,7 @@
           "type": "usage_limit",
           "match": "2,500,000 credits",
           "context": "/ mo 18,000 / user / mo Custom 9,000 / user / mo Credit top-ups Workspace owners can buy 25,000 to 2,500,000 credits, from $25 with up to 10% off larger amounts. Purchased credits never expire. The same amounts are available as extra mo",
-          "sourceUrl": "https://www.tella.com/pricing/",
+          "sourceUrl": "https://www.tella.com/pricing",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
@@ -114294,7 +114389,7 @@
           "type": "usage_limit",
           "match": "4,500 credits",
           "context": "for the whole workspace. Enterprise credits depend on your contract. The 7-day free trial includes 4,500 credits for the Tella Agent and Auto Capture. How credits work . Can I buy more credits? Yes. Workspace owners can buy one-time",
-          "sourceUrl": "https://www.tella.com/pricing/",
+          "sourceUrl": "https://www.tella.com/pricing",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
@@ -114303,7 +114398,7 @@
           "type": "usage_limit",
           "match": "25,000 credits",
           "context": "ure. How credits work . Can I buy more credits? Yes. Workspace owners can buy one-time top-ups from 25,000 credits for $25 up to 2,500,000 for $2,250, with up to 10% off larger amounts. Purchased credits never expire and are only used",
-          "sourceUrl": "https://www.tella.com/pricing/",
+          "sourceUrl": "https://www.tella.com/pricing",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
@@ -114312,27 +114407,28 @@
           "type": "billing_interval",
           "match": "Monthly",
           "context": "Pricing | Tella Features AI Teams Pricing Log in Sign up Pricing Monthly Annual Up to 45% off Users 1 Pro The essentials for creating pro video. $ 16 per user/month Buy now Unlimited videos 9,",
-          "sourceUrl": "https://www.tella.com/pricing/",
-          "verified": false,
-          "matchedEvidenceIds": [
-            "tella-price"
-          ],
-          "reviewState": "profile_evidence_matched_pending_independent_review"
-        },
-        {
-          "type": "billing_interval",
-          "match": "Annual",
-          "context": "Pricing | Tella Features AI Teams Pricing Log in Sign up Pricing Monthly Annual Up to 45% off Users 1 Pro The essentials for creating pro video. $ 16 per user/month Buy now Unlimited videos 9,000 cre",
-          "sourceUrl": "https://www.tella.com/pricing/",
+          "sourceUrl": "https://www.tella.com/pricing",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
         },
         {
           "type": "billing_interval",
+          "match": "Annual",
+          "context": "Pricing | Tella Features AI Teams Pricing Log in Sign up Pricing Monthly Annual Up to 45% off Users 1 Pro The essentials for creating pro video. $ 16 per user/month Buy now Unlimited videos 9,000 cre",
+          "sourceUrl": "https://www.tella.com/pricing",
+          "verified": false,
+          "matchedEvidenceIds": [
+            "official-pricing-recheck-1112-2026-12-31",
+            "tella-price"
+          ],
+          "reviewState": "profile_evidence_matched_pending_independent_review"
+        },
+        {
+          "type": "billing_interval",
           "match": "/month",
           "context": "ricing Monthly Annual Up to 45% off Users 1 Pro The essentials for creating pro video. $ 16 per user/month Buy now Unlimited videos 9,000 credits / month 106 languages Export in 4K Team collaboration Track analytics Premium Ad",
-          "sourceUrl": "https://www.tella.com/pricing/",
+          "sourceUrl": "https://www.tella.com/pricing",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
@@ -114341,16 +114437,19 @@
           "type": "billing_interval",
           "match": "billed annually",
           "context": "annel Personalized onboarding Volume discounts SOC 2 Type II report Compare plans Pro $ 16 / month, billed annually Buy now Premium $ 24 / month, billed annually Buy now Enterprise Custom pricing Contact sales Pro Recording Screen reco",
-          "sourceUrl": "https://www.tella.com/pricing/",
+          "sourceUrl": "https://www.tella.com/pricing",
           "verified": false,
-          "matchedEvidenceIds": [],
-          "reviewState": "candidate_needs_review"
+          "matchedEvidenceIds": [
+            "official-pricing-recheck-1112-2026-12-31",
+            "tella-price"
+          ],
+          "reviewState": "profile_evidence_matched_pending_independent_review"
         },
         {
           "type": "billing_interval",
           "match": "per month",
           "context": "integration Support & security Email support Priority support Shared Slack channel SSO / SAML $125 per month for the whole workspace on Pro and Premium. Paid add-on Paid add-on Paid add-on SCIM $125 per month for the whole works",
-          "sourceUrl": "https://www.tella.com/pricing/",
+          "sourceUrl": "https://www.tella.com/pricing",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
@@ -114359,7 +114458,7 @@
           "type": "custom_quote",
           "match": "Contact sales",
           "context": "K Export at 60 FPS Advanced analytics Enterprise Custom solutions for specific requirements. Custom Contact sales Everything in Premium SSO & SCIM Shared Slack channel Personalized onboarding Volume discounts SOC 2 Type II report Com",
-          "sourceUrl": "https://www.tella.com/pricing/",
+          "sourceUrl": "https://www.tella.com/pricing",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
@@ -114368,7 +114467,7 @@
           "type": "custom_quote",
           "match": "Custom pricing",
           "context": "Pro $ 16 / month, billed annually Buy now Premium $ 24 / month, billed annually Buy now Enterprise Custom pricing Contact sales Pro Recording Screen recording Webcam recording Microphone recording System audio recording Teleprompter",
-          "sourceUrl": "https://www.tella.com/pricing/",
+          "sourceUrl": "https://www.tella.com/pricing",
           "verified": false,
           "matchedEvidenceIds": [],
           "reviewState": "candidate_needs_review"
@@ -114395,23 +114494,23 @@
           "value": "yes"
         },
         "startingPrice": {
-          "status": "unknown",
-          "value": null
+          "status": "draft_value_needs_independent_review",
+          "value": 16
         },
         "currency": {
-          "status": "unknown",
-          "value": null
+          "status": "draft_value_needs_independent_review",
+          "value": "USD"
         },
         "billingInterval": {
           "status": "draft_value_needs_independent_review",
-          "value": "monthly"
+          "value": "annually"
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-18"
+          "value": "2026-12-31"
         }
       },
-      "nextAction": "resolve_conflicting_vendor_source_claims"
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
     },
     {
       "catalogId": 1113,
@@ -114420,7 +114519,7 @@
       "officialHomepageUrl": "https://screen.studio/",
       "profileBatch": "pricing-2026-12-official-source-1106-1115-001.json",
       "profileReviewState": "in_progress",
-      "pricingStatus": "requires_confirmation",
+      "pricingStatus": "candidate_signals_needs_review",
       "candidateEvidence": [
         {
           "url": "https://screen.studio/pricing",
@@ -114492,6 +114591,7 @@
           "sourceUrl": "https://screen.studio/pricing",
           "verified": false,
           "matchedEvidenceIds": [
+            "official-pricing-recheck-1113-2026-12-31",
             "ss-price"
           ],
           "reviewState": "profile_evidence_matched_pending_independent_review"
@@ -114503,6 +114603,7 @@
           "sourceUrl": "https://screen.studio/pricing",
           "verified": false,
           "matchedEvidenceIds": [
+            "official-pricing-recheck-1113-2026-12-31",
             "ss-price"
           ],
           "reviewState": "profile_evidence_matched_pending_independent_review"
@@ -114514,6 +114615,7 @@
           "sourceUrl": "https://screen.studio/pricing",
           "verified": false,
           "matchedEvidenceIds": [
+            "official-pricing-recheck-1113-2026-12-31",
             "ss-price"
           ],
           "reviewState": "profile_evidence_matched_pending_independent_review"
@@ -114525,6 +114627,7 @@
           "sourceUrl": "https://screen.studio/pricing",
           "verified": false,
           "matchedEvidenceIds": [
+            "official-pricing-recheck-1113-2026-12-31",
             "ss-price"
           ],
           "reviewState": "profile_evidence_matched_pending_independent_review"
@@ -114561,10 +114664,10 @@
         },
         "pricingCheckedAt": {
           "status": "draft_value_needs_independent_review",
-          "value": "2026-12-18"
+          "value": "2026-12-31"
         }
       },
-      "nextAction": "resolve_conflicting_vendor_source_claims"
+      "nextAction": "review_each_signal_against_source_context_and_complete_plan_terms"
     },
     {
       "catalogId": 1114,
