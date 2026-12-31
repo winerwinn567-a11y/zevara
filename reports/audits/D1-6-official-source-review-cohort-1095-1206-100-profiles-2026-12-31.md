@@ -338,3 +338,10 @@ Ten existing profiles were refreshed in place: Airtable Interfaces (1196), SeaTa
 - Mighty Networks is now marketed as Mighty; brand alias updated without changing the product category.
 - Detailed report: `D1-6-official-source-findings-1196-1206-2026-12-31.md`; manifests: `pricing-2026-12-official-source-1196-1205-001.json` and `pricing-2026-12-official-source-1206-1215-001.json`.
 - Cohort progress is now **96/100 refreshed, 4/100 pending**, counting 86 previous refreshes plus these ten. This is source-refresh coverage, not claim-verification status.
+
+
+## Final cohort reconciliation — 100/100 source checks current (2026-12-31)
+
+The remaining ten older profiles have now been refreshed in place: Airtable Interfaces (1196), SeaTable (1197), Rows (1198), Airtable Cobuilder (1199), Kintone (1200), Nintex (1201), Process Street (1202), SweetProcess (1203), Trainual (1204) and Mighty Networks/Mighty (1206). Their existing records are in manifests `pricing-2026-12-official-source-1196-1205-001.json` and `pricing-2026-12-official-source-1206-1215-001.json`. No duplicate or new profile records were created.
+
+A cross-file reconciliation across the 100 selected IDs, 17 manifests and the current evidence queue confirms **100/100 queue items, 100/100 existing profile records, and 100/100 pricing.checkedAt dates equal to 2026-12-31**. The earlier 86/100 progress counter is superseded by this final reconciliation. All profiles remain `in_progress`; this measures source refresh coverage, not independent claim verification. Detailed findings: `D1-6-official-source-findings-1196-1206-2026-12-31.md`.
