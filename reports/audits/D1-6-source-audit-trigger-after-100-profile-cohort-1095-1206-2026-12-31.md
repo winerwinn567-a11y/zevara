@@ -113,3 +113,8 @@ Ten existing profiles were refreshed in place: 1196–1204 and 1206. ID 1205 (Po
 ## Exact-head source audit re-trigger after Rows schema correction
 
 Rows (1198) discontinued-plan status was normalized to the supported `not_public` enum after the first exact-head schema test. Re-run catalog/profile schema and pricing tests, BENITEZH and Zevara regressions, full-catalog official-source audit, pricing evidence queue rebuild and persistence on the latest exact head. The 100-profile cohort remains 96/100 refreshed, with four pending. No Main merge or Production deployment.
+
+
+## Exact-head source audit trigger after duplicate recovery removal
+
+The duplicate recovery manifest that caused duplicate profile IDs 1104, 1111, 1129 and 1130 was reverted/removed from the PR branch; canonical profiles remain in the existing manifest. Exact-head BENITEZH regression and Zevara source regression now pass on the post-removal head. Re-run catalog/profile schema and pricing tests, full-catalog official-source audit, pricing evidence review-queue rebuild and report persistence on this exact head. The 100-profile cohort has 99/100 source refreshes reconciled; only Bynder (1124) remains pending. No Main merge or Production deployment.
