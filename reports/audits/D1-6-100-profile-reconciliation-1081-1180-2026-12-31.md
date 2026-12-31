@@ -54,3 +54,11 @@ Before refresh, 19 profiles had a pricing checkedAt earlier than 2026-12-31:
 - No claim was marked verified; page capture is not independent claim verification.
 - No Main merge, Production deployment, paid service, upgrade or new profile record.
 - Run exact-head catalog/engine tests, full-catalog source audit and queue rebuild after these data changes; only accept the refresh if all tests pass and the audit artifacts persist to `d1-6-audit-reports`.
+
+
+## Exact-head QA correction — 2026-12-31
+
+- The first CI run found one evidence-contract error for Jitsi Meet (1107): the record had a current pricing status but its URL was the JaaS product page, not a Jitsi Meet pricing page. The page itself confirms JaaS is a separate managed service.
+- Corrected Jitsi Meet to `pricing.status=not_public` and `pricingPageUrl=null`, preserving the free self-hosted software claim and the separately scoped JaaS evidence. No JaaS paid package was attributed to Jitsi Meet.
+- This removes the false current-pricing-without-matching-pricing-evidence error. No product prices or other claims were changed.
+- Correction commit: `2e3839a9b1b881e6ee7e7627bcc0762323fdbfce`. Exact-head tests must be rerun.
