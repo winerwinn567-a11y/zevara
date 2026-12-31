@@ -352,3 +352,12 @@ A cross-file reconciliation across the 100 selected IDs, 17 manifests and the cu
 A final ID-set reconciliation compared the 100-ID cohort manifest against every completed findings table, the 1176–1206 refresh addenda, and the latest canonical manifests. The original `69/100` heading understated the number of unique IDs actually listed in the findings tables (71 unique IDs). The batch addenda add 27 distinct refreshed IDs, and Jitsi Meet (1107) has since received its official-source boundary correction and current `not_public` disposition. Therefore the reconciled count is **99/100 refreshed, 1/100 pending**. The sole remaining pending profile in this cohort is Bynder (1124). This is source-refresh coverage only; it does not mean claims are independently verified.
 
 Jitsi Meet (1107) was checked against the self-hosted/JaaS product boundary: the self-hosted server remains free/open source, and paid JaaS pricing must not be represented as the self-hosted product's price. The profile's current pricing disposition is `not_public` with no false paid current price.
+
+
+## Final Bynder closure and duplicate-manifest correction — 2026-12-31
+
+- Bynder (1124), previously left as the sole pending cohort item in the narrative counter, has an official 2026-12-31 pricing-page evidence entry in its original manifest `pricing-2026-12-official-source-1116-1125-001.json`. The current official page is sales-led and publishes no numeric prices; the profile correctly remains `not_public` with the official pricing URL and no invented price. This completes the final source refresh.
+- Reconciliation of the 100 selected IDs against the queue and 17 existing manifests confirms **100/100 queue entries, 100/100 original profile records, and 100/100 pricing.checkedAt dates of 2026-12-31**. The prior 99/100 narrative counter is superseded by the Bynder record check above.
+- A duplicate recovery manifest for IDs 1104, 1111, 1129 and 1130 was removed in commit `0b238d220355ddea76c154cc7ecfe3386c7e9054`; the original records remain in their canonical manifests. The duplicate error on 4bb is superseded.
+- Exact-head tests after duplicate removal passed: Catalog foundation `53003627794`, BENITEZH push `53003627819`, BENITEZH PR `53003636684`, and Zevara source regression `53003636755`.
+- All 100 profiles remain `in_progress`; source refresh completion is not independent claim verification. No Main merge or Production deployment.
