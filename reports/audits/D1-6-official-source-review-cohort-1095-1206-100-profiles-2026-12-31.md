@@ -116,7 +116,7 @@ Selection:
 | 1204 | Trainual | candidate_signals_needs_review | 10 | [official candidate](https://trainual.com/pricing) |
 | 1206 | Mighty Networks | candidate_signals_needs_review | 1 | [official candidate](https://docs.onmighty.com/for-hosts/meet-mighty/which-mighty-network-plan-is-right-for-you) |
 
-## Official-source findings and profile updates completed (26/100)
+## Official-source findings and profile updates completed (35/100)
 
 The following existing profile records were updated in place. Each remains `in_progress`; no claim was promoted to verified.
 
@@ -142,8 +142,8 @@ The following existing profile records were updated in place. Each remains `in_p
 ## Batch accounting and safeguards
 
 - 100 unique catalog IDs selected; no duplicate IDs in the cohort manifest.
-- 26 existing profile records updated in place across five existing manifests.
-- 74 selected profiles remain for source-context review.
+- 35 existing profile records updated in place across five existing manifests.
+- 65 selected profiles remain for source-context review.
 - No new catalog/profile IDs created; no `verified=true` claims or reviewer identities added.
 - Currency normalization is limited to explicit USD sources (Kit, BoldSign, Whereby, Tella). Other dollar-symbol amounts remain text-only.
 - Current/legacy, cloud/self-hosted, product-vs-add-on, subscription-vs-usage and trial-vs-refund distinctions are preserved.
@@ -177,3 +177,22 @@ Continue the remaining 84 profiles from this exact cohort in ID order. Before ea
 | 1123 | Brandfolder | [Official pricing](https://brandfolder.com/pricing): Premium and Enterprise DAM packages, custom quote; no public numeric list price. | Refreshed in place; no per-seat or annual price inferred. |
 
 All ten profiles remain `in_progress`; no verified claim or independent reviewer identity was added.
+
+
+## Additional official-source findings (IDs 1125–1134; 9 more updates)
+
+| ID | Product | Current official-source finding | Disposition |
+|---:|---|---|---|
+| 1125 | Canto | [Official pricing](https://www.canto.com/pricing/): DAM Essentials and DAM Plus; pricing scales by team size and storage and requires a sales quote. | Refreshed in place; no numeric price inferred. |
+| 1126 | Cloudinary | [Official pricing](https://cloudinary.com/pricing): Free $0 forever (25 monthly credits, 3 users/1 account); Plus displayed $99/month or $89 annual equivalent (225 credits, 3 users/2 accounts). | Refreshed in place; remaining tiers and currency selector need confirmation; prices remain text-only. |
+| 1127 | Imgix | [Official pricing](https://www.imgix.com/pricing-v2): Starter $20.83, Basic $62.50, Midrange $125, Growth $250, Growth Plus $416.67 per month; Enterprise custom; 30-day trial, 100 credits, no card. | Refreshed in place; currency symbol not ISO-qualified, so numeric price fields remain null. |
+| 1128 | Transloadit | [Official pricing](https://transloadit.com/pricing/): Community free forever (5,120 credits/month); Lite $29/month; Pro $54/month annual or $69 monthly; Enterprise custom; usage/overage credit model. | Refreshed in place; dollar amounts remain text-only; processing credits and overage kept separate. |
+| 1129 | Filestack | [Official pricing](https://www.filestack.com/pricing/): Free forever; Start $69/month, Grow $199, Scale $379; Enterprise custom; paid plans show free-trial entry. Annual Grow/Scale figures conflict with monthly cards and remain held for confirmation. | Refreshed in place; prices not normalized; trial duration unknown. |
+| 1130 | Uploadcare | [Official pricing](https://uploadcare.com/pricing/): Free; Pro displayed $66 annual equivalent/$79 monthly; Business $166/$199; Enterprise custom; operations, AI operations, traffic and storage allowances. | Refreshed in place; usage-based model retained; currency not normalized. |
+| 1131 | CloudConvert | [Official pricing](https://cloudconvert.com/pricing): Free 10 credits/day; one-time package credits never expire; monthly subscription credits; Enterprise custom. Dynamic volume slider does not expose stable paid amounts in capture. | Refreshed in place; no per-credit price inferred; region/currency remains unconfirmed. |
+| 1133 | Sejda | [Official upgrade](https://www.sejda.com/en/upgrade): Free limited; Web Week Pass $5/user/7 days one-time; Web Monthly $7.50/user/month; Desktop+Web Annual $63/user/year; separate Desktop Week Pass $7.95. | Refreshed in place; paid week pass is not a free trial; dollar currency not ISO-qualified. |
+| 1134 | Smallpdf | [Official pricing](https://smallpdf.com/pricing): Free, Pro, Team (2+ seats), Business (20+ seats/custom); Smallpdf and Sign.com Premium bundled; prices hidden in page capture; FAQ confirms 7-day trial. | Refreshed in place; paid amounts and card requirement remain unknown. |
+
+**ID 1124 (Bynder)** was not changed: its official pricing URL was inaccessible in this source capture and the existing `no_reachable_source` disposition is retained. ID 1132 remains excluded because it was already handled in Batch 006/007.
+
+All nine updated profiles remain `in_progress`; no verified claim or independent reviewer identity was added.
