@@ -31,3 +31,8 @@ The exact-head catalog schema and all three regression workflows passed. The cat
 ## Re-trigger after design cohort refresh (IDs 1114–1123)
 
 Ten additional existing profiles were refreshed in place across the 1106–1115 and 1116–1125 manifests. The 100-profile cohort now has 26 refreshed records and 74 pending. Run exact-head catalog/profile schema tests, BENITEZH and Zevara regressions, full-catalog official-source audit, queue rebuild and report persistence. No merge or Production deployment.
+
+
+## Re-trigger after media delivery cohort refresh (IDs 1125–1134)
+
+Nine additional existing profiles were refreshed in place across the 1116–1125, 1126–1135, 007 and D1-6-pricing-profiles-101-120 manifests. ID 1124 Bynder remains unchanged because its official pricing URL was inaccessible; ID 1132 remains excluded as prior Batch 006/007 work. The 100-profile cohort now has 35 refreshed records and 65 pending. Run exact-head catalog/profile schema tests, BENITEZH and Zevara regressions, full-catalog official-source audit, queue rebuild and report persistence. No merge or Production deployment.
