@@ -61,3 +61,8 @@ Nine existing profiles were refreshed in place in the 1146–1155 manifest. Phin
 ## Re-trigger after video and meeting tools cohort refresh (IDs 1156–1165)
 
 Eight additional existing profiles were refreshed in place in the 1156–1165 manifest: 1156–1159 and 1162–1165. IDs 1160/1161 remain excluded because Batch 008A already refreshed them. The 100-profile cohort now has 60 refreshed records and 40 pending. Run exact-head schema/pricing tests, BENITEZH and Zevara regressions, full-catalog official-source audit, queue rebuild and persistence. No Main merge or Production deployment.
+
+
+## Explicit source audit trigger after plan serialization correction
+
+Eight cohort profiles now serialize plan objects with required `name` and `status` fields. Re-run exact-head schema/pricing tests, BENITEZH and Zevara regressions, full-catalog official-source audit, queue rebuild and persistence. No merge or Production deployment.
