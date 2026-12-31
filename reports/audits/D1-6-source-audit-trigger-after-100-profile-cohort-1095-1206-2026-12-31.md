@@ -16,3 +16,8 @@ Guardrails:
 - No Production deployment.
 - No paid service, Firecrawl credit purchase, or upgrade.
 - Preserve existing profile records; do not create duplicate catalog IDs.
+
+
+## Re-trigger after Rocket.Chat enum correction
+
+Rocket.Chat (1103) legacy Pro plan now uses the supported `legacy` status enum; no price or lifecycle interpretation changed. Re-run exact-head catalog schema, BENITEZH and Zevara regressions, full-catalog official-source audit and queue persistence. No Main merge or Production deployment.
