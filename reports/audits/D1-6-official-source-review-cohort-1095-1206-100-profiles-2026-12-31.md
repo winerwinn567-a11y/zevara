@@ -116,7 +116,7 @@ Selection:
 | 1204 | Trainual | candidate_signals_needs_review | 10 | [official candidate](https://trainual.com/pricing) |
 | 1206 | Mighty Networks | candidate_signals_needs_review | 1 | [official candidate](https://docs.onmighty.com/for-hosts/meet-mighty/which-mighty-network-plan-is-right-for-you) |
 
-## Official-source findings and profile updates completed (43/100)
+## Official-source findings and profile updates completed (52/100)
 
 The following existing profile records were updated in place. Each remains `in_progress`; no claim was promoted to verified.
 
@@ -142,8 +142,8 @@ The following existing profile records were updated in place. Each remains `in_p
 ## Batch accounting and safeguards
 
 - 100 unique catalog IDs selected; no duplicate IDs in the cohort manifest.
-- 43 existing profile records updated in place across five existing manifests.
-- 57 selected profiles remain for source-context review.
+- 52 existing profile records updated in place across five existing manifests.
+- 48 selected profiles remain for source-context review.
 - No new catalog/profile IDs created; no `verified=true` claims or reviewer identities added.
 - Currency normalization is limited to explicit USD sources (Kit, BoldSign, Whereby, Tella). Other dollar-symbol amounts remain text-only.
 - Current/legacy, cloud/self-hosted, product-vs-add-on, subscription-vs-usage and trial-vs-refund distinctions are preserved.
@@ -228,3 +228,20 @@ All eight updated profiles remain `in_progress`; no verified claim or independen
 - Matter (1138) had an official App Store evidence item with an empty `supports` array; added an explicit note that the Indonesia storefront is region-specific and does not establish global web pricing. Profile pricing remains held for confirmation.
 - PDFgear (1136), Omnivore (1139) and Semantic Scholar (1141) had numeric zero prices on free plans with no ISO currency. Set those plan-level numeric price fields to null and kept the free status in descriptive text; no currency was invented.
 - Correction commit: `22c6febf899814dac0975e67a8c4eeda72eaf33e`.
+
+
+## Additional official-source findings (IDs 1146–1154; 9 profile updates)
+
+| ID | Product | Current source finding | Disposition |
+|---:|---|---|---|
+| 1146 | Desmos | [Professional](https://www.desmos.com/professional): free public math tools; Professional early-access USD $8/active seat/month; new teams receive 30-day trial. | Refreshed in place; free tools and paid team workspace remain separate. |
+| 1147 | GeoGebra | [License](https://www.geogebra.org/license): free non-commercial use; commercial-purpose use requires a separate license agreement/quote. | Refreshed in place; no commercial price inferred. |
+| 1148 | Brilliant | [Subscription](https://brilliant.org/subscribe/): Individual Premium $16/month equivalent annually ($192 upfront) or $20 monthly; Family $32/month equivalent annually ($384 upfront) or $40 monthly for six seats. Eligible annual accounts may receive a card-required trial; duration varies. | Refreshed in place; replaced expired holiday promo with current page pricing; USD retained from official pricing display. |
+| 1149 | Khan Academy / Khanmigo | [Khanmigo pricing](https://www.khanmigo.ai/pricing): core Khan Academy free; Khanmigo learner/family $4/month or $44/year; teacher tools free. | Refreshed in place; free core learning distinguished from paid Khanmigo. |
+| 1150 | Coursera | [Coursera Plus](https://www.coursera.org/courseraplus/): limited USD $199 annual offer through 2027-02-02 (regular $399); $59/month after 7-day trial; annual 14-day refund window is not a trial. | Refreshed in place; trial and refund distinction retained. |
+| 1151 | Perplexity Enterprise | [Official billing FAQ](https://www.perplexity.ai/help-center/en/articles/10352986-enterprise-pricing-and-billing-frequently-asked-questions): Enterprise Pro USD $40/seat/month or $400/year; Max $325/seat/month or $3,250/year; no self-serve trial; API billed separately. | Refreshed in place; enterprise subscription separated from API usage. |
+| 1152 | You.com | [API billing](https://you.com/docs/administration/billing): $10 signup credit plus $90 after verification, no card; Web Search $5/1,000 calls, full-page extraction $1/1,000 pages; credits expire after 90 days. | Refreshed in place; free API credits are not classified as a timed trial; historical YouPro blog pricing not treated as current. |
+| 1153 | Phind | Official endpoint inaccessible; independent 2026 sources ([GetAICodingAgent](https://www.getaicodingagent.com/tools/phind), [Litmus](https://litmustools.com/review/phind/)) report the hosted developer-search service shut down on 2026-01-16. | Refreshed as a historical/legacy record using secondary corroboration only; no historical price is shown as purchasable. Not independently verified. |
+| 1154 | Tome | Official Tome endpoint inaccessible; independent sources ([TheProofDesk](https://theproofdesk.com/tome-app-review), [SlideSpeak](https://slidespeak.co/blog/tome-alternatives)) report the original Tome Slides product sunset in 2025 and the company pivoted to Lightfield. | Refreshed as a historical/legacy record using secondary corroboration only; similarly named current products excluded. Not independently verified. |
+
+All nine records remain `in_progress`; Phind/Tome lifecycle evidence is explicitly secondary and no verified status was assigned.
