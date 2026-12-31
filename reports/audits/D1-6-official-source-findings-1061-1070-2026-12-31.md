@@ -32,3 +32,12 @@ IDs 1061–1065 (GitKraken, Fork, Tower, Lunacy, Spline) already had official pr
 - DoliCloud is not Dolibarr software pricing. Keep hosted-service prices and trial separate from the free open-source product.
 - Free access, timed trial, beta access, and money-back guarantees are not interchangeable.
 - Exact-head catalog schema, regression and full source audit must pass before acceptance.
+
+
+## Exact-head QA follow-up — 2026-12-31
+
+- Initial catalog run against intermediate commit `aed4e3173af4b509d68be3c67fd3bd8bafc3e29d` stopped at duplicate catalog profile ID 1069. No record was deleted or overwritten to address that transient failure.
+- Added a regression test requiring duplicate-profile errors to identify both source filenames, and improved the error text accordingly. The test failed before the code change and passed after it.
+- On the later exact head `817a35abe042057b1d52ab14e10e01317286ac27`, Catalog foundation workflow run `52991171777` passed all catalog and engine tests, and BENITEZH regression run `52991171744` passed the full repository test suite. Zevara source regression run `52991171707` also passed.
+- The current canonical Invoice Ninja profile (ID 1069) remains in `D1-6-pricing-profiles-101-120.json`; no duplicate profile was deleted. Current catalog build passed. Full-catalog source audit and queue refresh still need to run on a post-refresh trigger head.
+- The previous Saleor (1071) trial-evidence validation warning was not reproduced on the passing exact head; its current manifest contains the trial-status evidence reference.
