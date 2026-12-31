@@ -30,3 +30,8 @@ Fork (1062) remains `freePlan=no`, with the official source evidence ID attached
 ## Re-trigger after unknown-trial evidence schema correction
 
 Lunacy (1064) and Spline (1065) remain `freeTrial=unknown`; their official pricing evidence IDs now back those unknown determinations. Re-run exact-head catalog tests, BENITEZH regression, full-catalog official-source audit and review queue persistence. No merge or Production deployment.
+
+
+## Re-trigger after duplicate-profile reconciliation
+
+The 1066–1075 manifest contained duplicate records for IDs 1069 (Invoice Ninja) and 1071 (Saleor), which already have canonical records in `D1-6-pricing-profiles-101-120.json`. The duplicate copies have been removed from the 1066–1075 manifest; the canonical records are retained. Re-run exact-head schema, BENITEZH regression, full-catalog source audit and pricing review-queue rebuild. No merge or Production deployment.
