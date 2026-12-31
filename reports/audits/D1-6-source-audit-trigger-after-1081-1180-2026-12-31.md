@@ -23,3 +23,8 @@ The catalog workflow runs the live source audit only when the push commit messag
 ## Latest exact-head source audit trigger after cohort closure
 
 The 100-profile cohort 1095–1206 now has 100/100 current pricing checkedAt dates. Ten remaining profiles were refreshed in place and the Rows discontinued plan status was corrected to the allowed `legacy` status. Re-run catalog schema and regression tests, full 1,250-profile official-source audit, pricing evidence queue rebuild and persistence. Do not merge or deploy Production.
+
+
+## Latest full source audit trigger after 100/100 cohort closure
+
+Bynder (1124) has now been checked against the current official pricing page and correctly remains not_public/custom quote. The 100-profile cohort is reconciled 100/100, and the duplicate recovery manifest for 1104/1111/1129/1130 was removed; original records are intact. Exact-head schema and regression tests passed after duplicate removal. Run the full 1,250-profile source audit, rebuild the pricing evidence review queue and persist both JSON artifacts to `d1-6-audit-reports` on this latest head.
