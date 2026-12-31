@@ -22,3 +22,10 @@
 ## Next
 
 Reconcile IDs 1066–1075 against all manifests and `features/catalog.json`. The 1066–1075 manifest already contains some records but omits IDs 1069 and 1071; locate their existing records before creating or updating anything.
+
+
+## Schema QA correction — 2026-12-31
+
+- First schema test found Fork (1062) had an empty `freePlanEvidenceRefs` array after correcting its status to no permanent free plan. The profile contract requires source evidence for both positive and negative free-plan states.
+- Restored the official pricing evidence ID as evidence for the explicit no-free-plan determination. The profile still states `freePlan=no`; free evaluation is not misclassified as a free plan.
+- Correction commit: `ef3420bedaaa5a4d8867056af2ac076409236bc9`. Exact-head schema and regression tests must pass before acceptance.
