@@ -31,3 +31,14 @@
 - ID 1061–1065 were already present in the adjacent 1056–1065 manifest and checked 2026-12-31; they were not duplicated or re-reviewed.
 - No prices were normalized to USD without explicit ISO currency evidence.
 - No profile was promoted to verified. Full-catalog audit and CI must be rerun on the new exact head; no Main merge or Production deployment.
+
+
+## Duplicate-prevention reconciliation correction — 2026-12-31
+
+The initial working pass temporarily staged IDs 1069 and 1071 in the 1066–1075 batch before a full cross-manifest check. The repository-wide check found both canonical profiles already existed in `reports/enrichment-batches/D1-6-pricing-profiles-101-120.json`. They were therefore removed from the 1066–1075 manifest; no duplicate profile records remain.
+
+- **1069 Invoice Ninja:** canonical profile already present in D1-6-pricing-profiles-101-120 and refreshed by a parallel existing source pass on 2026-12-31 (USD confirmation, annual/monthly options, free plan and refund-vs-trial distinction). We did not overwrite that canonical profile.
+- **1071 Saleor:** canonical profile already present in D1-6-pricing-profiles-101-120; refreshed in place on 2026-12-31 with current official Saleor pricing and open-source product evidence. Free development sandbox is distinguished from a timed trial. Price amounts remain text-only and currency null because the captured official pricing page uses dollar symbols without explicit ISO currency.
+- The 1066–1075 manifest now contains only IDs 1066, 1067, 1068, 1070, 1072, 1073, 1074 and 1075. Existing canonical IDs 1069 and 1071 remain in the 101–120 manifest only.
+
+This correction supersedes the earlier wording in this report that called 1069/1071 new profile additions. The exact-head schema, catalog audit, queue rebuild and CI must be rerun after the canonical Saleor refresh. No claim is promoted to verified.
