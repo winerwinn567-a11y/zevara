@@ -20,3 +20,8 @@ The previous validation exposed a required structured trialDetails object for no
 ## Re-trigger after 1061–1065 official-source refresh — 2026-12-31
 
 Five existing profiles (GitKraken 1061, Fork 1062, Tower 1063, Lunacy 1064, Spline 1065) were refreshed in place in the existing 1056–1065 manifest. New official evidence IDs end in `1061..1065-2026-12-31`. No new profile IDs were created; all remain `in_progress`. Run exact-head catalog schema tests, BENITEZH regression, full-catalog official-source audit, review-queue rebuild and persist generated audit artifacts to `d1-6-audit-reports` only. This trigger does not authorize merge or Production deployment.
+
+
+## Re-trigger after Fork schema correction
+
+Fork (1062) remains `freePlan=no`, with the official source evidence ID attached to the negative determination because the profile schema requires an evidence reference for every free-plan status. Re-run exact-head catalog schema tests, BENITEZH regression, full-catalog official-source audit and pricing review-queue persistence. No merge or Production deployment.
