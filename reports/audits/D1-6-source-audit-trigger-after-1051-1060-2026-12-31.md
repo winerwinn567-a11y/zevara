@@ -10,3 +10,8 @@ Latest data corrections before this trigger:
 - All reviewed claims remain `in_progress`; no verified promotion or Main/Production write.
 
 Run the normal full-catalog audit and queue build on this exact branch head. Persist generated audit and queue artifacts only to `d1-6-audit-reports` as configured by the workflow. This marker does not authorize merging or Production deployment.
+
+
+## Re-trigger after schema correction
+
+The previous validation exposed a required structured trialDetails object for no-trial and unknown-trial states. That contract is now satisfied for the five affected profiles. Re-run catalog schema/regression tests and the full D1.6 official-source audit on this latest exact head.
