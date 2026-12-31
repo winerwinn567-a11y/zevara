@@ -1073,28 +1073,27 @@
         "pricing": {
           "pricingModel": "mixed",
           "freePlan": "yes",
-          "freeTrial": "unknown",
+          "freeTrial": "yes",
           "currency": null,
           "region": "Official vendor pages checked 2026-12-18; amounts shown with $ are not normalized without explicit ISO currency; euro amounts normalized only where explicitly shown.",
           "startingPrice": null,
-          "billingInterval": "unknown",
-          "billingUnit": "See plan-specific entries; billing units vary by vendor.",
+          "billingInterval": "monthly",
+          "billingUnit": null,
           "minimumSeats": null,
           "pricingPageUrl": "https://medusajs.com/pricing",
-          "checkedAt": "2026-12-18",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
-              "name": "Self-hosted open-source",
+              "name": "Self-hosted Medusa Framework",
               "status": "available",
               "price": null,
               "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "Medusa is open source and can be deployed on user-managed infrastructure; hosting costs are separate.",
+              "billingInterval": "one_time",
+              "billingUnit": "Free MIT-licensed open-source commerce framework; hosting and infrastructure are separate. RBAC and SSO are enterprise-licensed features.",
               "evidenceRefs": [
-                "vendor-pricing-1072-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-docs-refresh-1072-2026-12-31"
+              ]
             },
             {
               "name": "Develop",
@@ -1102,11 +1101,11 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "From $29/month as displayed; GitHub deployments, previews and managed infrastructure. Currency not explicitly identified.",
+              "billingUnit": "From $29/month; 1 shared server, PostgreSQL, S3, storefront hosting, 1M edge requests and PR previews. Dollar symbol not ISO-qualified.",
               "evidenceRefs": [
-                "vendor-pricing-1072-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1072-2026-12-31",
+                "official-docs-refresh-1072-2026-12-31"
+              ]
             },
             {
               "name": "Launch",
@@ -1114,11 +1113,11 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "From $99/month as displayed; autoscaling, custom storefront domains, backups and managed Redis. Currency not explicitly identified.",
+              "billingUnit": "From $99/month; autoscaling across 2 shared servers, Redis, custom storefront domains and 7-day point-in-time backups. Dollar symbol not ISO-qualified.",
               "evidenceRefs": [
-                "vendor-pricing-1072-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1072-2026-12-31",
+                "official-docs-refresh-1072-2026-12-31"
+              ]
             },
             {
               "name": "Scale",
@@ -1126,11 +1125,11 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "From $299/month as displayed; background workers, RBAC, SSO, audit logs and priority cloud support. Currency not explicitly identified.",
+              "billingUnit": "From $299/month; 2 servers plus background worker, 14-day backup retention, semantic search, priority support and 3 Cloud seats included. Dollar symbol not ISO-qualified.",
               "evidenceRefs": [
-                "vendor-pricing-1072-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1072-2026-12-31",
+                "official-docs-refresh-1072-2026-12-31"
+              ]
             },
             {
               "name": "Enterprise",
@@ -1138,20 +1137,32 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom pricing with SLA, incident response, dedicated support and enterprise controls.",
+              "billingUnit": "Custom pricing; SLA-backed 99.99% uptime, 24/7 incident response, dedicated support engineer, custom DPA/SOC 2 and BYOC.",
               "evidenceRefs": [
-                "vendor-pricing-1072-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1072-2026-12-31",
+                "official-docs-refresh-1072-2026-12-31"
+              ]
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Official pricing page displays $ amounts without explicitly identifying ISO currency; numeric price and currency fields remain null. All Medusa Cloud plans advertise 0% GMV platform fee. The open-source engine can be self-hosted separately from managed Cloud infrastructure.",
+          "pricingNotes": "Medusa is free open-source software for self-hosting under MIT, except RBAC and SSO. Managed Medusa Cloud plans start at $29/month (Develop), $99/month (Launch), $299/month (Scale); Enterprise custom. Pricing page uses dollar symbols without an explicit ISO currency code, so numeric price/currency fields remain null. Cloud trial is region-limited and requires payment details; billing starts after trial. Usage beyond included compute/storage/transfer is billed separately; GMV fee is 0%.",
           "freePlanEvidenceRefs": [
-            "vendor-pricing-1072-2026-12-18",
-            "vendor-product-1072-2026-12-18"
-          ]
+            "official-pricing-refresh-1072-2026-12-31",
+            "official-docs-refresh-1072-2026-12-31"
+          ],
+          "freeTrialEvidenceRefs": [
+            "official-docs-refresh-1072-2026-12-31"
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "yes",
+            "trialType": "unknown",
+            "notes": "Medusa Cloud free trial is available only in select regions. Payment details are required at signup; no charge until the trial ends, when billing starts automatically. Trial duration is not stated in the cited official FAQ.",
+            "evidenceRefs": [
+              "official-docs-refresh-1072-2026-12-31"
+            ]
+          }
         },
         "evidence": [
           {
@@ -1177,14 +1188,38 @@
             ],
             "reviewer": null,
             "notes": "Primary vendor documentation; profile remains in progress pending independent review."
+          },
+          {
+            "id": "official-pricing-refresh-1072-2026-12-31",
+            "url": "https://medusajs.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official vendor source reviewed 2026-12-31."
+            ],
+            "reviewer": null,
+            "notes": "Official Medusa Cloud pricing page lists Develop, Launch, Scale and Enterprise tiers. Dollar symbols are not ISO-qualified."
+          },
+          {
+            "id": "official-docs-refresh-1072-2026-12-31",
+            "url": "https://docs.medusajs.com/cloud/faq",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official vendor source reviewed 2026-12-31."
+            ],
+            "reviewer": null,
+            "notes": "Official FAQ confirms Medusa Cloud trial availability only in select regions, payment details required, no charge until trial ends, and MIT-licensed free self-hosted core except RBAC/SSO."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-18",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source pricing enrichment; independent verification required."
+          "notes": "Official source rechecked 2026-12-31; independent claim-level review remains required."
         },
         "trust": {
           "securityClaims": [],
@@ -1292,73 +1327,92 @@
         "pricing": {
           "pricingModel": "mixed",
           "freePlan": "yes",
-          "freeTrial": "unknown",
-          "currency": null,
+          "freeTrial": "yes",
+          "currency": "EUR",
           "region": "Official vendor pages checked 2026-12-18; amounts shown with $ are not normalized without explicit ISO currency; euro amounts normalized only where explicitly shown.",
-          "startingPrice": null,
-          "billingInterval": "unknown",
-          "billingUnit": "See plan-specific entries; billing units vary by vendor.",
+          "startingPrice": 199,
+          "billingInterval": "monthly",
+          "billingUnit": null,
           "minimumSeats": null,
-          "pricingPageUrl": "https://vendure.io/",
-          "checkedAt": "2026-12-18",
+          "pricingPageUrl": "https://vendure.io/pricing",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
               "name": "Vendure Framework",
               "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "Free open-source framework under GPLv3; can be self-hosted.",
+              "price": 0,
+              "currency": "EUR",
+              "billingInterval": "one_time",
+              "billingUnit": "Free open-source framework under GPLv3 with plugin exception; self-hosted use available.",
               "evidenceRefs": [
-                "vendor-pricing-1073-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1073-2026-12-31"
+              ]
             },
             {
-              "name": "Paid plans (starting price)",
+              "name": "Starter",
               "status": "available",
               "price": 199,
               "currency": "EUR",
               "billingInterval": "monthly",
-              "billingUnit": "Paid plans start at €199/month; official overview states three flat monthly plans with no fee per order, GMV or user. Tier-specific price not separately confirmed in captured page.",
+              "billingUnit": "€199/month, 12-month term billed monthly, excluding VAT; no fee per order, GMV or user.",
               "evidenceRefs": [
-                "vendor-pricing-1073-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1073-2026-12-31"
+              ]
             },
             {
-              "name": "Other paid tiers",
-              "status": "unknown",
-              "price": null,
-              "currency": null,
+              "name": "Growth",
+              "status": "available",
+              "price": 599,
+              "currency": "EUR",
               "billingInterval": "monthly",
-              "billingUnit": "Additional paid framework tiers are referenced as plan families; separate tier amounts were not established from the current official source.",
+              "billingUnit": "€599/month, 12-month term billed monthly, excluding VAT; direct Vendure support.",
               "evidenceRefs": [
-                "vendor-pricing-1073-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1073-2026-12-31"
+              ]
+            },
+            {
+              "name": "Scale",
+              "status": "available",
+              "price": 2499,
+              "currency": "EUR",
+              "billingInterval": "monthly",
+              "billingUnit": "€2,499/month, 12-month term billed monthly, excluding VAT; priority support and B2B storefront.",
+              "evidenceRefs": [
+                "official-pricing-refresh-1073-2026-12-31"
+              ]
             },
             {
               "name": "Enterprise",
               "status": "custom_quote",
               "price": null,
-              "currency": null,
-              "billingInterval": "custom",
-              "billingUnit": "Enterprise commercial agreement; contact vendor for tailored terms.",
+              "currency": "EUR",
+              "billingInterval": "annually",
+              "billingUnit": "Minimum annual licence budget €60,000/year on contract, excluding VAT; tailored engineering, capabilities and SLA terms.",
               "evidenceRefs": [
-                "vendor-pricing-1073-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1073-2026-12-31",
+                "official-enterprise-refresh-1073-2026-12-31"
+              ]
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "The official homepage states three flat paid monthly plans starting at €199 and Enterprise by contract. Only the documented starting amount is normalized as EUR; no unsupported per-tier pricing is inferred. Vendure Cloud is in closed beta for paid plans, with general availability planned for Q1 2027.",
+          "pricingNotes": "Official Vendure pricing page has EUR/USD and annual/monthly selectors. EUR view lists Starter €199/month, Growth €599/month and Scale €2,499/month; 12-month term billed monthly, excluding VAT. Enterprise minimum annual licence budget is €60,000/year excluding VAT. Vendure Framework remains free/open-source. 30-day trial is available on paid plans with no card required. Cloud managed runtime remains closed beta, with GA planned Q1 2027.",
           "freePlanEvidenceRefs": [
-            "vendor-pricing-1073-2026-12-18",
-            "vendor-product-1073-2026-12-18"
-          ]
+            "official-pricing-refresh-1073-2026-12-31"
+          ],
+          "freeTrialEvidenceRefs": [
+            "official-pricing-refresh-1073-2026-12-31"
+          ],
+          "trialDetails": {
+            "durationDays": 30,
+            "creditCardRequired": "no",
+            "trialType": "full_featured",
+            "notes": "30-day trial on paid Starter/Growth/Scale tiers; no card required. The Scale page says first 30 days free.",
+            "evidenceRefs": [
+              "official-pricing-refresh-1073-2026-12-31"
+            ]
+          }
         },
         "evidence": [
           {
@@ -1384,14 +1438,38 @@
             ],
             "reviewer": null,
             "notes": "Primary vendor documentation; profile remains in progress pending independent review."
+          },
+          {
+            "id": "official-pricing-refresh-1073-2026-12-31",
+            "url": "https://vendure.io/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official vendor source reviewed 2026-12-31."
+            ],
+            "reviewer": null,
+            "notes": "Official pricing page provides EUR/USD currency selector, annual/monthly selector, 30-day no-card trial, 12-month terms, and exact EUR tier prices."
+          },
+          {
+            "id": "official-enterprise-refresh-1073-2026-12-31",
+            "url": "https://vendure.io/enterprise",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official vendor source reviewed 2026-12-31."
+            ],
+            "reviewer": null,
+            "notes": "Official enterprise page identifies a €60,000 minimum annual licence budget excluding VAT."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-18",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source pricing enrichment; independent verification required."
+          "notes": "Official source rechecked 2026-12-31; independent claim-level review remains required."
         },
         "trust": {
           "securityClaims": [],
@@ -1499,28 +1577,27 @@
         "pricing": {
           "pricingModel": "mixed",
           "freePlan": "yes",
-          "freeTrial": "unknown",
+          "freeTrial": "no",
           "currency": null,
           "region": "Official vendor pages checked 2026-12-18; amounts shown with $ are not normalized without explicit ISO currency; euro amounts normalized only where explicitly shown.",
           "startingPrice": null,
-          "billingInterval": "unknown",
-          "billingUnit": "See plan-specific entries; billing units vary by vendor.",
+          "billingInterval": "monthly",
+          "billingUnit": null,
           "minimumSeats": null,
           "pricingPageUrl": "https://documenso.com/pricing",
-          "checkedAt": "2026-12-18",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
               "name": "Hosted Free",
               "status": "available",
-              "price": null,
+              "price": 0,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "$0; 5 documents per month and up to 10 recipients per document.",
+              "billingUnit": "$0; free forever; 5 documents/month, up to 10 recipients/document, no card required.",
               "evidenceRefs": [
-                "vendor-pricing-1074-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1074-2026-12-31"
+              ]
             },
             {
               "name": "Individual",
@@ -1528,11 +1605,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "$25/month or $300 billed yearly as displayed; unlimited documents and personal API access.",
+              "billingUnit": "$25/month or $300 billed yearly (effective $25/month); unlimited signing/documents and personal API access. Dollar symbol not ISO-qualified.",
               "evidenceRefs": [
-                "vendor-pricing-1074-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1074-2026-12-31"
+              ]
             },
             {
               "name": "Teams",
@@ -1540,11 +1616,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "$40/month or $480 billed yearly as displayed; includes 5 users, extra users $8/month.",
+              "billingUnit": "$40/month or $480 billed yearly; includes 5 users, additional users $8/month; unlimited documents and automation API. Dollar symbol not ISO-qualified.",
               "evidenceRefs": [
-                "vendor-pricing-1074-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1074-2026-12-31"
+              ]
             },
             {
               "name": "Platform",
@@ -1552,23 +1627,21 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "$250/month or $3,000 billed yearly as displayed; unlimited documents, users and API access.",
+              "billingUnit": "$250/month or $3,000 billed yearly; unlimited documents/users/API, integration support and embedded signing. Dollar symbol not ISO-qualified.",
               "evidenceRefs": [
-                "vendor-pricing-1074-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1074-2026-12-31"
+              ]
             },
             {
               "name": "Self-hosted Community Edition",
               "status": "available",
-              "price": null,
+              "price": 0,
               "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "Free forever community edition; self-hosted core functionality.",
+              "billingInterval": "one_time",
+              "billingUnit": "Free self-hosted community edition.",
               "evidenceRefs": [
-                "vendor-pricing-1074-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1074-2026-12-31"
+              ]
             },
             {
               "name": "Self-hosted Business / Enterprise",
@@ -1576,20 +1649,26 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Fixed yearly Business license or tailored Enterprise pricing; contact vendor.",
+              "billingUnit": "Business uses a fixed yearly licence; Enterprise terms are tailored. Contact vendor for current terms.",
               "evidenceRefs": [
-                "vendor-pricing-1074-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1074-2026-12-31"
+              ]
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Official pricing page displays dollar symbols without explicit ISO currency; numeric price/currency fields remain null. Hosted plans are distinct from self-hosted Community, Business and Enterprise licensing. Self-hosted Community Edition is free; paid Business licensing is a fixed yearly licence and Enterprise is tailored.",
+          "pricingNotes": "Official pricing page distinguishes hosted and self-hosted offers. Hosted Free is permanent (5 documents/month, up to 10 recipients/document); Individual $25/month or $300/year; Teams $40/month or $480/year, includes 5 users with additional users $8/month; Platform $250/month or $3,000/year. Dollar symbols are not ISO-qualified, so paid numeric price/currency fields remain null. Self-hosted Community Edition is free; Business/Enterprise terms are separate.",
           "freePlanEvidenceRefs": [
-            "vendor-pricing-1074-2026-12-18",
-            "vendor-product-1074-2026-12-18"
-          ]
+            "official-pricing-refresh-1074-2026-12-31"
+          ],
+          "freeTrialEvidenceRefs": [],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "unknown",
+            "notes": "The hosted Free tier is permanent and is not a timed trial. No separate timed trial is stated on the official pricing page.",
+            "evidenceRefs": []
+          }
         },
         "evidence": [
           {
@@ -1615,14 +1694,26 @@
             ],
             "reviewer": null,
             "notes": "Primary vendor documentation; profile remains in progress pending independent review."
+          },
+          {
+            "id": "official-pricing-refresh-1074-2026-12-31",
+            "url": "https://documenso.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official vendor source reviewed 2026-12-31."
+            ],
+            "reviewer": null,
+            "notes": "Official Documenso pricing page lists hosted Free, Individual, Teams, Platform, and separate self-hosted Community/Business options."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-18",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source pricing enrichment; independent verification required."
+          "notes": "Official source rechecked 2026-12-31; independent claim-level review remains required."
         },
         "trust": {
           "securityClaims": [],
@@ -1730,28 +1821,27 @@
         "pricing": {
           "pricingModel": "mixed",
           "freePlan": "yes",
-          "freeTrial": "unknown",
+          "freeTrial": "no",
           "currency": null,
           "region": "Official vendor pages checked 2026-12-18; amounts shown with $ are not normalized without explicit ISO currency; euro amounts normalized only where explicitly shown.",
           "startingPrice": null,
-          "billingInterval": "unknown",
-          "billingUnit": "See plan-specific entries; billing units vary by vendor.",
+          "billingInterval": "monthly",
+          "billingUnit": null,
           "minimumSeats": null,
           "pricingPageUrl": "https://www.docuseal.com/pricing",
-          "checkedAt": "2026-12-18",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
               "name": "Cloud Basic",
               "status": "available",
-              "price": null,
+              "price": 0,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "$0/user/month; includes 10 signature-request emails per month.",
+              "billingUnit": "$0/user/month; 10 signature-request emails/month, multiple signers and 10 field types.",
               "evidenceRefs": [
-                "vendor-pricing-1075-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1075-2026-12-31"
+              ]
             },
             {
               "name": "Cloud Pro",
@@ -1759,44 +1849,59 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "$20/user/month as displayed; includes unlimited signature requests, teams, API and embedding.",
+              "billingUnit": "$20/user/month as displayed; unlimited signature requests, branding, reminders, teams, API and embedding. Dollar symbol not ISO-qualified.",
               "evidenceRefs": [
-                "vendor-pricing-1075-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1075-2026-12-31"
+              ]
             },
             {
               "name": "On-premises Open Source",
               "status": "available",
-              "price": null,
+              "price": 0,
               "currency": null,
-              "billingInterval": "unknown",
+              "billingInterval": "one_time",
               "billingUnit": "Free self-hosted open-source edition.",
               "evidenceRefs": [
-                "vendor-pricing-1075-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1075-2026-12-31"
+              ]
             },
             {
               "name": "On-premises Pro",
               "status": "available",
               "price": null,
               "currency": null,
-              "billingInterval": "annually",
-              "billingUnit": "$240/year per user as displayed, plus $0.20 per API or embedded signed document. Currency not explicitly identified.",
+              "billingInterval": "monthly",
+              "billingUnit": "$20/user/month as displayed; white-label, SSO, API, embedding and account manager. Dollar symbol not ISO-qualified.",
               "evidenceRefs": [
-                "vendor-pricing-1075-2026-12-18"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1075-2026-12-31"
+              ]
+            },
+            {
+              "name": "Production API / Embedded Signing",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "$0.20 per signed document in production; Sandbox is $0/document. Dollar symbol not ISO-qualified.",
+              "evidenceRefs": [
+                "official-pricing-refresh-1075-2026-12-31"
+              ]
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Official pricing page displays dollar-symbol prices without explicitly identifying ISO currency; numeric price and currency fields remain null. Cloud Pro is displayed at $20/user/month; on-premises Pro is $240/year/user and API/embedding usage is separately charged at $0.20 per completed document. Treat the usage amount as vendor-displayed currency text only.",
+          "pricingNotes": "Official DocuSeal pricing page lists Cloud Basic free ($0/user/month) and Cloud Pro $20/user/month; On-premises Open Source free and On-premises Pro $20/user/month. Production API/embedded signing costs $0.20 per signed document; sandbox usage is free. Payment processing on collected payments has a 4% fee; ID card verification is $2/verification and QeS is $2–$4/signature. Dollar symbols are not ISO-qualified; numeric price/currency fields remain null.",
           "freePlanEvidenceRefs": [
-            "vendor-pricing-1075-2026-12-18",
-            "vendor-product-1075-2026-12-18"
-          ]
+            "official-pricing-refresh-1075-2026-12-31"
+          ],
+          "freeTrialEvidenceRefs": [],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "unknown",
+            "notes": "The official pricing page provides permanent free Cloud Basic and On-premises Open Source tiers; no separate timed free trial is stated.",
+            "evidenceRefs": []
+          }
         },
         "evidence": [
           {
@@ -1822,14 +1927,26 @@
             ],
             "reviewer": null,
             "notes": "Primary vendor documentation; profile remains in progress pending independent review."
+          },
+          {
+            "id": "official-pricing-refresh-1075-2026-12-31",
+            "url": "https://www.docuseal.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official vendor source reviewed 2026-12-31."
+            ],
+            "reviewer": null,
+            "notes": "Official DocuSeal page lists Cloud Basic/Pro, On-premises Open Source/Pro and API/embedding usage fees."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-18",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source pricing enrichment; independent verification required."
+          "notes": "Official source rechecked 2026-12-31; independent claim-level review remains required."
         },
         "trust": {
           "securityClaims": [],
