@@ -21,3 +21,8 @@ Guardrails:
 ## Re-trigger after Rocket.Chat enum correction
 
 Rocket.Chat (1103) legacy Pro plan now uses the supported `legacy` status enum; no price or lifecycle interpretation changed. Re-run exact-head catalog schema, BENITEZH and Zevara regressions, full-catalog official-source audit and queue persistence. No Main merge or Production deployment.
+
+
+## Explicit source audit trigger
+
+The exact-head catalog schema and all three regression workflows passed. The catalog workflow's live audit step is gated on the push commit message containing the phrase `source audit`; this commit intentionally includes that exact phrase to run the full-catalog scan, queue rebuild and persistence after the 16 profile updates.
