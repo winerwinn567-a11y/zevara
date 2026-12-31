@@ -103,3 +103,8 @@ All claims remain `in_progress`; no Main merge, Production deployment, paid serv
 ## Exact-head source audit trigger after cohort IDs 1186–1195
 
 Nine existing profiles were refreshed in place: 1186, 1187, 1189, 1190, 1191, 1192, 1193, 1194 and 1195. ID 1188 was excluded because prior work already matched it. The 100-profile cohort is now 86 refreshed / 14 pending. Run catalog/profile schema and pricing tests, BENITEZH regression, Zevara source regression, full-catalog official-source audit, pricing evidence review queue rebuild and persistence on the exact branch head. All claims remain in_progress; no Main merge or Production deployment.
+
+
+## Exact-head source audit trigger after cohort IDs 1196–1206
+
+Ten existing profiles were refreshed in place: 1196–1204 and 1206. ID 1205 (Podia) was excluded because it was already refreshed on 2026-12-30. The 100-profile cohort is now 96 refreshed / 4 pending. Run exact-head catalog/profile schema and pricing tests, BENITEZH regression, Zevara source regression, full-catalog official-source audit, pricing evidence review queue rebuild and persistence. Keep all claims in_progress; no Main merge or Production deployment.
