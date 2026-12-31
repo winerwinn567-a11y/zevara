@@ -55,3 +55,8 @@ Run the full-catalog official-source audit and rebuild the per-tool pricing evid
 - No new profile records were created. 1082 remains in its older batch file; it was not duplicated into the 1076–1085 file.
 - Directus (1090) is deliberately `requires_confirmation` due conflicting official Team price displays.
 - All refreshed profiles remain `in_progress`; no automatic verification or merge/deployment is authorized.
+
+
+## Final exact-head re-trigger after 1081–1090 and schema QA — 2026-12-31
+
+Run the full-catalog official-source audit and rebuild/persist the pricing evidence review queue on the latest branch head. The latest data refreshes are documented in `reports/audits/D1-6-official-source-findings-1051-1060-2026-12-31.md` and `reports/audits/D1-6-official-source-findings-1081-1090-2026-12-31.md`. The second batch updates 1081–1090 in place across the existing manifests; no duplicate records were created. Schema correction aligns trial detail types with the profile contract. Keep every profile `in_progress`, do not promote claims to verified, and do not merge/deploy to Production.
