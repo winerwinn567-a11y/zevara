@@ -79,24 +79,20 @@
           "billingUnit": "Seven-day Free evaluation converts to Hobby; Hobby $40/month; Pro $80/month; Enterprise custom.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.locofy.ai/pricing",
-          "checkedAt": "2026-12-18",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
-              "name": "Free evaluation",
+              "name": "Free trial",
               "status": "available",
-              "price": 0,
-              "currency": "USD",
-              "billingInterval": "unknown",
-              "billingUnit": "Seven days of Hobby features; 2,000 LDMtokens; automatically converts to Hobby after seven days.",
-              "minimumQuantity": null,
-              "region": null,
+              "price": null,
+              "currency": null,
+              "billingInterval": "one_time",
+              "billingUnit": "Seven-day trial of Hobby features with 2,000 LDMtokens; automatically converts to paid Hobby unless cancelled. Valid payment method required under official Terms.",
               "evidenceRefs": [
-                "locofy-pricing"
+                "official-pricing-refresh-1186-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Monetary amounts remain descriptive where the official source does not explicitly identify an ISO currency code."
             },
             {
               "name": "Hobby",
@@ -104,67 +100,58 @@
               "price": 40,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "$40/month; 2,000 LDMtokens, individual use and 10 frames/project.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "US$40/month; 2,000 LDMtokens, individual use, up to 10 frames/project. Trial auto-converts to this plan.",
               "evidenceRefs": [
-                "locofy-pricing"
+                "official-pricing-refresh-1186-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": null
             },
             {
               "name": "Pro",
               "status": "available",
-              "price": 80,
-              "currency": "USD",
+              "price": null,
+              "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "$80/month; 4,000 LDMtokens, 25 frames/project and UIPro Pro account included.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Displayed $80/month; 4,000 LDMtokens, up to 25 frames/project and UIPro Pro account. Currency code not explicit on pricing capture.",
               "evidenceRefs": [
-                "locofy-pricing"
+                "official-pricing-refresh-1186-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Monetary amounts remain descriptive where the official source does not explicitly identify an ISO currency code."
             },
             {
               "name": "Enterprise",
               "status": "custom_quote",
               "price": null,
-              "currency": "USD",
+              "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom token amount and price; team collaboration, private cloud or on-premise options.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Custom token amount and pricing; shared cloud, dedicated private cloud or self-hosted/on-premise options.",
               "evidenceRefs": [
-                "locofy-pricing"
+                "official-pricing-refresh-1186-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Monetary amounts remain descriptive where the official source does not explicitly identify an ISO currency code."
             }
           ],
           "freePlanEvidenceRefs": [
-            "locofy-pricing"
+            "locofy-pricing",
+            "official-pricing-refresh-1186-2026-12-31"
           ],
           "freeTrialEvidenceRefs": [
-            "locofy-pricing"
+            "locofy-pricing",
+            "official-pricing-refresh-1186-2026-12-31"
           ],
           "trialDetails": {
             "durationDays": 7,
-            "creditCardRequired": "unknown",
-            "trialType": "limited",
-            "notes": "Free tier provides seven days of Hobby features and automatically converts to Hobby; payment requirements not established.",
+            "creditCardRequired": "yes",
+            "trialType": "full_featured",
+            "notes": "Seven-day Hobby trial requires a valid payment method and auto-converts to US$40/month unless cancelled.",
             "evidenceRefs": [
-              "locofy-pricing"
+              "official-pricing-refresh-1186-2026-12-31",
+              "official-trial-terms-1186-2026-12-31"
             ]
           },
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "This is not a perpetual free plan. Confirm auto-conversion and cancellation requirements before trial signup."
+          "pricingNotes": "Official pricing page lists Free 7-day Hobby evaluation, Hobby displayed $40/month, Pro displayed $80/month and Enterprise custom. Official Terms explicitly state US$40 is charged monthly when the 7-day trial auto-converts and a valid payment method is required. Hobby is normalized to USD; Pro remains text-only because its ISO currency was not separately established. This is a trial, not a permanent free plan."
         },
         "evidence": [
           {
@@ -176,6 +163,31 @@
               "Seven-day evaluation, Hobby $40/month, Pro $80/month and Enterprise custom pricing."
             ],
             "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
+          },
+          {
+            "id": "official-pricing-refresh-1186-2026-12-31",
+            "url": "https://www.locofy.ai/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official Locofy pricing lists the 7-day Hobby evaluation, Hobby and Pro monthly tiers, LDMtoken limits and Enterprise options.",
+              "Official Locofy Terms state a valid payment method is required and the 7-day trial auto-converts to Hobby at US$40/month unless cancelled."
+            ],
+            "reviewer": null,
+            "notes": null
+          },
+          {
+            "id": "official-trial-terms-1186-2026-12-31",
+            "url": "https://www.locofy.ai/terms-and-conditions",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official Terms specify seven-day Hobby trial, valid payment method, automatic conversion and US$40 monthly charge unless cancelled."
+            ],
             "reviewer": null,
             "notes": null
           }
@@ -204,11 +216,11 @@
           "disclosureRequired": null
         },
         "review": {
-          "reviewedAt": "2026-12-19",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Remain in_progress pending independent review and full schema validation."
+          "notes": "Official-source pricing refresh completed 2026-12-31; profile remains in_progress pending independent claim-level review. No verified status assigned."
         }
       }
     },
@@ -265,118 +277,100 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "subscription",
-          "freePlan": "limited",
+          "pricingModel": "mixed",
+          "freePlan": "yes",
           "freeTrial": "yes",
-          "currency": "USD",
+          "currency": null,
           "region": "Official vendor/project information; region, checkout currency and tax treatment may vary.",
-          "startingPrice": 29,
+          "startingPrice": null,
           "billingInterval": "annually",
           "billingUnit": "Notebooks Free; Notebooks Pro $29/contributor/month billed annually or $32 monthly; Notebooks Enterprise $49/contributor/month billed annually. Branches Pro is separately priced at $32/contributor/month annually or $40 monthly in the captured page.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.goabstract.com/pricing",
-          "checkedAt": "2026-12-18",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
               "name": "Notebooks Free",
               "status": "available",
-              "price": 0,
-              "currency": "USD",
+              "price": null,
+              "currency": null,
               "billingInterval": "unknown",
-              "billingUnit": "Free forever; up to three active notebooks, unlimited viewers and basic integrations.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Free forever; up to three active notebooks, unlimited viewers, basic integrations and 30-day retention for closed notebooks.",
               "evidenceRefs": [
-                "abstract-pricing"
+                "official-pricing-refresh-1187-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Monetary amounts remain descriptive where the official source does not explicitly identify an ISO currency code."
             },
             {
               "name": "Notebooks Pro",
               "status": "available",
-              "price": 29,
-              "currency": "USD",
+              "price": null,
+              "currency": null,
               "billingInterval": "annually",
-              "billingUnit": "$29/contributor/month billed annually or $32 monthly.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Displayed $29/contributor/month billed annually or $32/contributor/month billed monthly; advanced reviews, integrations, roles and SSO. Currency code not explicit.",
               "evidenceRefs": [
-                "abstract-pricing"
+                "official-pricing-refresh-1187-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Monetary amounts remain descriptive where the official source does not explicitly identify an ISO currency code."
             },
             {
               "name": "Notebooks Enterprise",
               "status": "available",
-              "price": 49,
-              "currency": "USD",
+              "price": null,
+              "currency": null,
               "billingInterval": "annually",
-              "billingUnit": "$49/contributor/month billed annually; enterprise support and account management.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Displayed $49/contributor/month billed annually; custom templates, priority support and account management. Currency code not explicit.",
               "evidenceRefs": [
-                "abstract-pricing"
+                "official-pricing-refresh-1187-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Monetary amounts remain descriptive where the official source does not explicitly identify an ISO currency code."
             },
             {
               "name": "Branches Pro",
               "status": "available",
-              "price": 32,
-              "currency": "USD",
+              "price": null,
+              "currency": null,
               "billingInterval": "annually",
-              "billingUnit": "$32/contributor/month billed annually or $40 monthly; design version control.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Separate Sketch design-version-control product: displayed $35/contributor/month billed annually or $44 monthly in one current pricing block; another block shows $32/$40 with a different storage allowance. Conflicting product-page variants are held for confirmation.",
               "evidenceRefs": [
-                "abstract-pricing"
+                "official-pricing-refresh-1187-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Monetary amounts remain descriptive where the official source does not explicitly identify an ISO currency code."
             },
             {
               "name": "Branches Enterprise",
               "status": "custom_quote",
               "price": null,
-              "currency": "USD",
+              "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom annual pricing.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Custom annual per-contributor pricing; organization controls, security and support.",
               "evidenceRefs": [
-                "abstract-pricing"
+                "official-pricing-refresh-1187-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Monetary amounts remain descriptive where the official source does not explicitly identify an ISO currency code."
             }
           ],
           "freePlanEvidenceRefs": [
-            "abstract-pricing"
+            "abstract-pricing",
+            "official-pricing-refresh-1187-2026-12-31"
           ],
           "freeTrialEvidenceRefs": [
-            "abstract-pricing"
+            "abstract-pricing",
+            "official-pricing-refresh-1187-2026-12-31"
           ],
           "trialDetails": {
             "durationDays": null,
             "creditCardRequired": "unknown",
-            "trialType": "unknown",
-            "notes": "Pricing page offers Try for free on paid Notebooks Pro; duration and card requirements not specified.",
+            "trialType": "full_featured",
+            "notes": "Notebooks Pro has a free-trial CTA; duration and card requirements are not stated. Branches trial/demo is arranged through sales.",
             "evidenceRefs": [
-              "abstract-pricing"
+              "official-pricing-refresh-1187-2026-12-31"
             ]
           },
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Abstract has distinct Notebooks and Branches products with separate prices; do not collapse them into one tier. Branches pricing block contains legacy and current variants; verify account-specific offer."
+          "pricingNotes": "Abstract pricing page now presents two distinct product families: Notebooks (research/review collaboration) and Branches (Sketch design version control). Notebooks Free is ongoing; Notebooks Pro has a 'Try for free' CTA but duration/card requirements are not stated. Branches has separate per-contributor pricing and conflicting displayed Pro price/storage variants ($35/$44 vs $32/$40); do not normalize until confirmed. All dollar amounts remain text-only because ISO currency is not explicit."
         },
         "evidence": [
           {
@@ -388,6 +382,18 @@
               "Notebooks and Branches product tiers, per-contributor prices, free tier and trial CTA."
             ],
             "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
+          },
+          {
+            "id": "official-pricing-refresh-1187-2026-12-31",
+            "url": "https://www.goabstract.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official Abstract pricing page lists Notebooks Free/Pro/Enterprise and separately lists Branches Pro/Enterprise with per-contributor pricing; product families and displayed price variants are kept distinct."
+            ],
             "reviewer": null,
             "notes": null
           }
@@ -416,11 +422,11 @@
           "disclosureRequired": null
         },
         "review": {
-          "reviewedAt": "2026-12-19",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Remain in_progress pending independent review and full schema validation."
+          "notes": "Official-source pricing refresh completed 2026-12-31; profile remains in_progress pending independent claim-level review. No verified status assigned."
         }
       }
     },
@@ -667,44 +673,43 @@
           "billingUnit": "Free and open source; no paid vendor subscription pricing stated.",
           "minimumSeats": null,
           "pricingPageUrl": null,
-          "checkedAt": "2026-12-18",
-          "status": "requires_confirmation",
+          "checkedAt": "2026-12-31",
+          "status": "not_public",
           "plans": [
             {
-              "name": "Open-source software",
+              "name": "Origami Studio open-source software",
               "status": "available",
-              "price": 0,
-              "currency": "USD",
-              "billingInterval": "unknown",
-              "billingUnit": "Free to download and use; project now publishes the source as open source.",
-              "minimumQuantity": null,
-              "region": null,
+              "price": null,
+              "currency": null,
+              "billingInterval": "one_time",
+              "billingUnit": "Free to download and use; official project site now labels Origami Studio open source. No paid vendor subscription or pricing page is published.",
               "evidenceRefs": [
-                "origami-open-source"
+                "official-pricing-refresh-1189-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Monetary amounts remain descriptive where the official source does not explicitly identify an ISO currency code."
             }
           ],
           "freePlanEvidenceRefs": [
-            "origami-open-source"
+            "origami-open-source",
+            "official-pricing-refresh-1189-2026-12-31"
           ],
           "freeTrialEvidenceRefs": [
-            "origami-open-source"
+            "origami-open-source",
+            "official-pricing-refresh-1189-2026-12-31"
           ],
           "trialDetails": {
             "durationDays": null,
             "creditCardRequired": "unknown",
             "trialType": "unknown",
-            "notes": "The reviewed official source does not state a free-trial offer; this is not evidence that no trial is available through other channels.",
+            "notes": "No timed trial: the product itself is free and open source.",
             "evidenceRefs": [
-              "origami-open-source"
+              "official-pricing-refresh-1189-2026-12-31",
+              "official-repository-1189-2026-12-31"
             ]
           },
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Do not infer hosted SaaS, enterprise support or commercial subscription pricing. This profile describes the open-source Origami Studio project. The attached official source documents product/free-use terms but is not a dedicated pricing source; do not publish a current price until a matching pricing source is recorded."
+          "pricingNotes": "Official Origami Studio site states the project is now open source and provides source download. Official GitHub repository is the project source. No paid pricing plan, hosted SaaS, support subscription or timed free trial is published. Keep free software status separate from third-party costs."
         },
         "evidence": [
           {
@@ -716,6 +721,30 @@
               "Official Origami Studio website announces the project is now open source and offers source download."
             ],
             "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
+          },
+          {
+            "id": "official-pricing-refresh-1189-2026-12-31",
+            "url": "https://origami.design/",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official Origami Studio website announces the project is open source and offers source download; official repository documents the source project. No paid subscription price is published."
+            ],
+            "reviewer": null,
+            "notes": null
+          },
+          {
+            "id": "official-repository-1189-2026-12-31",
+            "url": "https://github.com/facebookincubator/origami-oss",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official Origami Studio source repository documents the open-source project and source code."
+            ],
             "reviewer": null,
             "notes": null
           }
@@ -744,11 +773,11 @@
           "disclosureRequired": null
         },
         "review": {
-          "reviewedAt": "2026-12-19",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Remain in_progress pending independent review and full schema validation."
+          "notes": "Official-source pricing refresh completed 2026-12-31; profile remains in_progress pending independent claim-level review. No verified status assigned."
         }
       }
     },
@@ -815,7 +844,7 @@
           "billingUnit": "Free $0/month; Growth $166 USD/month billed annually; participant-panel recruitment is priced separately.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.lyssna.com/pricing/",
-          "checkedAt": "2026-12-18",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
@@ -824,15 +853,11 @@
               "price": 0,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "$0/month; unlimited quick studies, three seats and 15 self-recruited responses.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "US$0/month; three seats, unlimited quick studies and 15 self-recruited responses.",
               "evidenceRefs": [
-                "lyssna-pricing"
+                "official-pricing-refresh-1190-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": null
             },
             {
               "name": "Growth",
@@ -840,51 +865,46 @@
               "price": 166,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "$166 USD/month billed annually; five seats, five in-depth studies/month and unlimited self-recruited responses.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "US$166/month equivalent billed annually (US$1,990/year); alternatively US$199/month billed monthly. Five seats and five in-depth studies/month.",
               "evidenceRefs": [
-                "lyssna-pricing"
+                "official-pricing-refresh-1190-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": null
             },
             {
               "name": "Enterprise",
               "status": "custom_quote",
               "price": null,
-              "currency": "USD",
+              "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom pricing; contact sales.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Custom pricing and enterprise controls.",
               "evidenceRefs": [
-                "lyssna-pricing"
+                "official-pricing-refresh-1190-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Monetary amounts remain descriptive where the official source does not explicitly identify an ISO currency code."
             }
           ],
           "freePlanEvidenceRefs": [
-            "lyssna-pricing"
+            "lyssna-pricing",
+            "official-pricing-refresh-1190-2026-12-31"
           ],
           "freeTrialEvidenceRefs": [
-            "lyssna-pricing"
+            "lyssna-pricing",
+            "official-pricing-refresh-1190-2026-12-31"
           ],
           "trialDetails": {
             "durationDays": null,
             "creditCardRequired": "unknown",
             "trialType": "unknown",
-            "notes": "The reviewed official source does not state a free-trial offer; this is not evidence that no trial is available through other channels.",
+            "notes": "Ongoing Free tier; no separate timed trial is stated.",
             "evidenceRefs": [
-              "lyssna-pricing"
+              "official-pricing-refresh-1190-2026-12-31",
+              "official-pricing-currency-1190-2026-12-31"
             ]
           },
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Participant-panel recruitment, screeners and related respondent costs are separate from the subscription and can materially change total cost."
+          "pricingNotes": "Official Lyssna help explicitly confirms all subscription prices are USD: Growth US$199/month or US$166/month on annual billing (US$1,990/year); Free is US$0. Panel recruitment is separately charged using credits (generally USD $1 per credit; bulk discounts may apply) and is not included in subscription price. Free tier is ongoing; no separate timed trial is stated."
         },
         "evidence": [
           {
@@ -896,6 +916,30 @@
               "Free and Growth plan pricing, included seats/study limits, and separate participant panel pricing."
             ],
             "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
+          },
+          {
+            "id": "official-pricing-refresh-1190-2026-12-31",
+            "url": "https://www.lyssna.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official Lyssna pricing page lists Free, Growth and Enterprise; official help explicitly states all plan prices are USD, monthly/annual costs and separate participant-panel credit charges."
+            ],
+            "reviewer": null,
+            "notes": null
+          },
+          {
+            "id": "official-pricing-currency-1190-2026-12-31",
+            "url": "https://help.lyssna.com/en/articles/4953377-plan-and-pricing-overview",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official Lyssna help explicitly states all subscription prices are USD and gives monthly/annual Growth rates and participant-panel credit pricing."
+            ],
             "reviewer": null,
             "notes": null
           }
@@ -924,11 +968,11 @@
           "disclosureRequired": null
         },
         "review": {
-          "reviewedAt": "2026-12-19",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Remain in_progress pending independent review and full schema validation."
+          "notes": "Official-source pricing refresh completed 2026-12-31; profile remains in_progress pending independent claim-level review. No verified status assigned."
         }
       }
     },
@@ -987,7 +1031,7 @@
         "pricing": {
           "pricingModel": "freemium",
           "freePlan": "yes",
-          "freeTrial": "no",
+          "freeTrial": "unknown",
           "currency": "EUR",
           "region": "Official vendor/project information; region, checkout currency and tax treatment may vary.",
           "startingPrice": 83,
@@ -995,7 +1039,7 @@
           "billingUnit": "Free €0; Growth €83/month billed yearly; Business €659/month billed yearly; Enterprise custom.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.useberry.com/pricing/",
-          "checkedAt": "2026-12-18",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
@@ -1005,14 +1049,10 @@
               "currency": "EUR",
               "billingInterval": "unknown",
               "billingUnit": "€0; 10 responses/month, one seat, one project and three versions/project.",
-              "minimumQuantity": null,
-              "region": null,
               "evidenceRefs": [
-                "useberry-pricing"
+                "official-pricing-refresh-1191-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": null
             },
             {
               "name": "Growth",
@@ -1020,15 +1060,11 @@
               "price": 83,
               "currency": "EUR",
               "billingInterval": "annually",
-              "billingUnit": "€83/month billed yearly; 300 responses/month, one seat, five interviews/month.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "€83/month billed yearly (€996/year); 300–2,000 responses/month, customizable seats and five interviews/month.",
               "evidenceRefs": [
-                "useberry-pricing"
+                "official-pricing-refresh-1191-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": null
             },
             {
               "name": "Business",
@@ -1036,51 +1072,45 @@
               "price": 659,
               "currency": "EUR",
               "billingInterval": "annually",
-              "billingUnit": "€659/month billed yearly; 2,000 responses/month and five seats.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "€659/month billed yearly (€7,908/year); 2,000–4,000 responses/month, five included seats and expanded research features.",
               "evidenceRefs": [
-                "useberry-pricing"
+                "official-pricing-refresh-1191-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": null
             },
             {
               "name": "Enterprise",
               "status": "custom_quote",
               "price": null,
-              "currency": "EUR",
+              "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom annual pricing and enhanced support/security.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Custom annual pricing, higher response/interview volumes and enterprise security/support.",
               "evidenceRefs": [
-                "useberry-pricing"
+                "official-pricing-refresh-1191-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Monetary amounts remain descriptive where the official source does not explicitly identify an ISO currency code."
             }
           ],
           "freePlanEvidenceRefs": [
-            "useberry-pricing"
+            "useberry-pricing",
+            "official-pricing-refresh-1191-2026-12-31"
           ],
           "freeTrialEvidenceRefs": [
-            "useberry-pricing"
+            "useberry-pricing",
+            "official-pricing-refresh-1191-2026-12-31"
           ],
           "trialDetails": {
             "durationDays": null,
             "creditCardRequired": "unknown",
             "trialType": "unknown",
-            "notes": "The reviewed official source does not state a free-trial offer; this is not evidence that no trial is available through other channels.",
+            "notes": "Ongoing Free tier; current pricing page does not state a timed trial.",
             "evidenceRefs": [
-              "useberry-pricing"
+              "official-pricing-refresh-1191-2026-12-31"
             ]
           },
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Prices are displayed in EUR and annual billing. Growth and Business plans can be customized by seat and response volume; total checkout can differ."
+          "pricingNotes": "Current official Useberry pricing page explicitly displays EUR and annual billing: Free €0, Growth €83/month (€996/year), Business €659/month (€7,908/year), Enterprise custom. Growth and Business can be customized by seat/response volume. The pricing page does not establish a timed trial; permanent Free plan is separate."
         },
         "evidence": [
           {
@@ -1092,6 +1122,18 @@
               "Free, Growth, Business and Enterprise tiers, euro prices and response/interview/storage allowances."
             ],
             "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
+          },
+          {
+            "id": "official-pricing-refresh-1191-2026-12-31",
+            "url": "https://www.useberry.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official Useberry pricing page lists Free, Growth, Business and Enterprise with explicit euro amounts, annual billing and response/seat/interview allowances."
+            ],
             "reviewer": null,
             "notes": null
           }
@@ -1120,11 +1162,11 @@
           "disclosureRequired": null
         },
         "review": {
-          "reviewedAt": "2026-12-19",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Remain in_progress pending independent review and full schema validation."
+          "notes": "Official-source pricing refresh completed 2026-12-31; profile remains in_progress pending independent claim-level review. No verified status assigned."
         }
       }
     },
@@ -1183,68 +1225,63 @@
         "pricing": {
           "pricingModel": "subscription",
           "freePlan": "no",
-          "freeTrial": "no",
-          "currency": "USD",
+          "freeTrial": "yes",
+          "currency": null,
           "region": "Official vendor/project information; region, checkout currency and tax treatment may vary.",
-          "startingPrice": 199,
+          "startingPrice": null,
           "billingInterval": "annually",
           "billingUnit": "Starter $199/month billed annually; Enterprise custom. Participant recruitment is an additional pay-as-you-go or credit-bundle cost.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.optimalworkshop.com/pricing",
-          "checkedAt": "2026-12-18",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
               "name": "Starter",
               "status": "available",
-              "price": 199,
-              "currency": "USD",
+              "price": null,
+              "currency": null,
               "billingInterval": "annually",
-              "billingUnit": "$199/month billed annually; five studies/year, unlimited seats and unlimited participant responses per study.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Displayed $199/month billed annually; five studies launched/year, unlimited seats and participant responses per study; additional study bundles sold separately. Currency code not explicit.",
               "evidenceRefs": [
-                "optimal-pricing"
+                "official-pricing-refresh-1192-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Monetary amounts remain descriptive where the official source does not explicitly identify an ISO currency code."
             },
             {
               "name": "Enterprise",
               "status": "custom_quote",
               "price": null,
-              "currency": "USD",
+              "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom study bundles, security, workspaces and support.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Custom study bundles, multiple workspaces, private projects, administrator controls, usage reports, dedicated onboarding and support.",
               "evidenceRefs": [
-                "optimal-pricing"
+                "official-pricing-refresh-1192-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Monetary amounts remain descriptive where the official source does not explicitly identify an ISO currency code."
             }
           ],
           "freePlanEvidenceRefs": [
-            "optimal-pricing"
+            "optimal-pricing",
+            "official-pricing-refresh-1192-2026-12-31"
           ],
           "freeTrialEvidenceRefs": [
-            "optimal-pricing"
+            "optimal-pricing",
+            "official-pricing-refresh-1192-2026-12-31"
           ],
           "trialDetails": {
-            "durationDays": null,
+            "durationDays": 7,
             "creditCardRequired": "unknown",
-            "trialType": "unknown",
-            "notes": "The reviewed official source does not state a free-trial offer; this is not evidence that no trial is available through other channels.",
+            "trialType": "full_featured",
+            "notes": "Seven-day trial; excludes Optimal Interviews, allows up to nine invited teammates and shows results from two participants.",
             "evidenceRefs": [
-              "optimal-pricing"
+              "official-pricing-refresh-1192-2026-12-31",
+              "official-trial-terms-1192-2026-12-31"
             ]
           },
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Recruitment costs are separate: Standard Recruitment consumes one credit per participant; managed recruitment varies by requirements. No public trial stated on pricing page."
+          "pricingNotes": "Official pricing page lists Starter displayed $199/month billed annually and Enterprise custom. Official help confirms there is no permanent free plan and a seven-day trial is available; trial excludes Optimal Interviews, permits up to nine invited teammates and exposes results from two participants. Recruitment credits/add-ons are separate from the subscription. Dollar symbol is not ISO-qualified."
         },
         "evidence": [
           {
@@ -1256,6 +1293,30 @@
               "Starter $199/month billed annually, Enterprise custom, five studies/year and separate recruitment credit costs."
             ],
             "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
+          },
+          {
+            "id": "official-pricing-refresh-1192-2026-12-31",
+            "url": "https://www.optimalworkshop.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official Optimal pricing page lists Starter $199/month billed annually and Enterprise custom; official help confirms no permanent free plan and a seven-day trial with access/participant limits."
+            ],
+            "reviewer": null,
+            "notes": null
+          },
+          {
+            "id": "official-trial-terms-1192-2026-12-31",
+            "url": "https://support.optimalworkshop.com/en/articles/2626911-the-difference-between-optimal-s-paid-subscription-plans",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official help confirms no free plan, seven-day trial, no more than nine invited teammates, no Optimal Interviews during trial and two participant results visible."
+            ],
             "reviewer": null,
             "notes": null
           }
@@ -1284,11 +1345,11 @@
           "disclosureRequired": null
         },
         "review": {
-          "reviewedAt": "2026-12-19",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Remain in_progress pending independent review and full schema validation."
+          "notes": "Official-source pricing refresh completed 2026-12-31; profile remains in_progress pending independent claim-level review. No verified status assigned."
         }
       }
     },
@@ -1348,83 +1409,73 @@
           "pricingModel": "subscription",
           "freePlan": "no",
           "freeTrial": "yes",
-          "currency": "USD",
+          "currency": null,
           "region": "Official vendor/project information; region, checkout currency and tax treatment may vary.",
-          "startingPrice": 4800,
+          "startingPrice": null,
           "billingInterval": "annually",
           "billingUnit": "Dovetail One Bronze $4,800/year platform fee for five users plus $0.15 per credit; Silver and Gold custom. Gold includes a 30-day free trial.",
           "minimumSeats": null,
           "pricingPageUrl": "https://dovetail.com/pricing/",
-          "checkedAt": "2026-12-18",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
               "name": "Bronze",
               "status": "available",
-              "price": 4800,
-              "currency": "USD",
+              "price": null,
+              "currency": null,
               "billingInterval": "annually",
-              "billingUnit": "$4,800/year platform fee for five users plus credits at $0.15 each.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Displayed $4,800/year platform fee for five users plus usage credits at 15 cents each; billed annually by card. Dollar symbol not ISO-qualified.",
               "evidenceRefs": [
-                "dovetail-pricing"
+                "official-pricing-refresh-1193-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Monetary amounts remain descriptive where the official source does not explicitly identify an ISO currency code."
             },
             {
               "name": "Silver",
               "status": "custom_quote",
               "price": null,
-              "currency": "USD",
+              "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom pricing with organization-wide access and advanced workspace/security controls.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Custom annual pricing with organization-wide access, workspace context, access controls and SSO.",
               "evidenceRefs": [
-                "dovetail-pricing"
+                "official-pricing-refresh-1193-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Monetary amounts remain descriptive where the official source does not explicitly identify an ISO currency code."
             },
             {
               "name": "Gold",
               "status": "custom_quote",
               "price": null,
-              "currency": "USD",
+              "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom pricing with enterprise controls; 30-day free trial.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Custom annual pricing with enterprise security, AI redaction, custom retention/processing region and dedicated customer success.",
               "evidenceRefs": [
-                "dovetail-pricing"
+                "official-pricing-refresh-1193-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Monetary amounts remain descriptive where the official source does not explicitly identify an ISO currency code."
             }
           ],
           "freePlanEvidenceRefs": [
-            "dovetail-pricing"
+            "dovetail-pricing",
+            "official-pricing-refresh-1193-2026-12-31"
           ],
           "freeTrialEvidenceRefs": [
-            "dovetail-pricing"
+            "dovetail-pricing",
+            "official-pricing-refresh-1193-2026-12-31"
           ],
           "trialDetails": {
             "durationDays": 30,
             "creditCardRequired": "unknown",
             "trialType": "full_featured",
-            "notes": "Gold plan includes a 30-day free trial; payment requirements not stated in captured page.",
+            "notes": "Dovetail One Gold includes a 30-day trial; payment requirements are not stated.",
             "evidenceRefs": [
-              "dovetail-pricing"
+              "official-pricing-refresh-1193-2026-12-31"
             ]
           },
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Current pricing page describes Dovetail One. Bronze is a platform fee plus usage credits, not a flat per-seat price. Avoid reusing legacy Dovetail plan rates."
+          "pricingNotes": "Current product is Dovetail One. Bronze is a platform fee for five users plus usage credits (15 cents each); Silver and Gold are custom. Gold includes a 30-day free trial. Do not reuse legacy Dovetail plans or describe Bronze as a flat per-seat price. Dollar/cents notation is not ISO-qualified in the captured pricing page."
         },
         "evidence": [
           {
@@ -1436,6 +1487,18 @@
               "Dovetail One Bronze $4,800/year for five users plus $0.15/credit; Silver/Gold custom; Gold 30-day trial."
             ],
             "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
+          },
+          {
+            "id": "official-pricing-refresh-1193-2026-12-31",
+            "url": "https://dovetail.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official Dovetail pricing page lists Dovetail One Bronze platform fee plus credits, custom Silver/Gold, and a 30-day Gold trial."
+            ],
             "reviewer": null,
             "notes": null
           }
@@ -1464,11 +1527,11 @@
           "disclosureRequired": null
         },
         "review": {
-          "reviewedAt": "2026-12-19",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Remain in_progress pending independent review and full schema validation."
+          "notes": "Official-source pricing refresh completed 2026-12-31; profile remains in_progress pending independent claim-level review. No verified status assigned."
         }
       }
     },
@@ -1527,7 +1590,7 @@
         "pricing": {
           "pricingModel": "subscription",
           "freePlan": "no",
-          "freeTrial": "unknown",
+          "freeTrial": "yes",
           "currency": "EUR",
           "region": "Official vendor/project information; region, checkout currency and tax treatment may vary.",
           "startingPrice": 15,
@@ -1535,7 +1598,7 @@
           "billingUnit": "Lite €15/month or €165/year; Business €500/month or €6,000/year; Enterprise custom.",
           "minimumSeats": null,
           "pricingPageUrl": "https://condens.io/pricing/",
-          "checkedAt": "2026-12-18",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
@@ -1544,67 +1607,57 @@
               "price": 15,
               "currency": "EUR",
               "billingInterval": "monthly",
-              "billingUnit": "€15/month; annual payment €165/year; one contributor.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "€15/month or €165/year; one contributor included; additional contributor €15/month.",
               "evidenceRefs": [
-                "condens-pricing"
+                "official-pricing-refresh-1194-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": null
             },
             {
               "name": "Business",
               "status": "available",
               "price": 500,
               "currency": "EUR",
-              "billingInterval": "monthly",
-              "billingUnit": "€500/month; annual payment €6,000/year; five contributors and unlimited viewers.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingInterval": "annually",
+              "billingUnit": "€500/month billed yearly (€6,000/year); five contributors included; additional contributor €85/month.",
               "evidenceRefs": [
-                "condens-pricing"
+                "official-pricing-refresh-1194-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": null
             },
             {
               "name": "Enterprise",
               "status": "custom_quote",
               "price": null,
-              "currency": "EUR",
+              "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Contact sales for custom pricing.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Custom pricing; minimum five contributors, unlimited viewers, custom terms, SLAs and data retention.",
               "evidenceRefs": [
-                "condens-pricing"
+                "official-pricing-refresh-1194-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Monetary amounts remain descriptive where the official source does not explicitly identify an ISO currency code."
             }
           ],
           "freePlanEvidenceRefs": [
-            "condens-pricing"
+            "condens-pricing",
+            "official-pricing-refresh-1194-2026-12-31"
           ],
           "freeTrialEvidenceRefs": [
-            "condens-pricing"
+            "condens-pricing",
+            "official-pricing-refresh-1194-2026-12-31"
           ],
           "trialDetails": {
-            "durationDays": null,
+            "durationDays": 15,
             "creditCardRequired": "unknown",
-            "trialType": "unknown",
-            "notes": "The reviewed official source does not establish free-trial terms; duration and payment requirements remain unknown.",
+            "trialType": "full_featured",
+            "notes": "Official Condens page advertises a 15-day free trial; card requirements are not stated.",
             "evidenceRefs": [
-              "condens-pricing"
+              "official-pricing-refresh-1194-2026-12-31"
             ]
           },
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Pricing page lists both monthly subscription and annual payment. Business includes five contributors; extra contributor pricing is not shown in the captured page."
+          "pricingNotes": "Current official Condens pricing page offers a 15-day free trial. Lite is €15/month or €165/year; Business is €500/month billed yearly (€6,000/year); Enterprise custom. Additional contributors are €15/month for Lite and €85/month for Business. EUR is explicit; no permanent free plan."
         },
         "evidence": [
           {
@@ -1616,6 +1669,18 @@
               "Lite and Business euro prices, annual totals, contributor counts and Enterprise custom quote."
             ],
             "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
+          },
+          {
+            "id": "official-pricing-refresh-1194-2026-12-31",
+            "url": "https://condens.io/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official Condens pricing page lists Lite and Business euro prices, annual totals, contributor add-ons, Enterprise custom and a 15-day free trial."
+            ],
             "reviewer": null,
             "notes": null
           }
@@ -1644,11 +1709,11 @@
           "disclosureRequired": null
         },
         "review": {
-          "reviewedAt": "2026-12-19",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Remain in_progress pending independent review and full schema validation."
+          "notes": "Official-source pricing refresh completed 2026-12-31; profile remains in_progress pending independent claim-level review. No verified status assigned."
         }
       }
     },
@@ -1715,46 +1780,44 @@
           "billingInterval": "custom",
           "billingUnit": "No current standalone public price found; EnjoyHQ remains an accessible product within UserTesting subscriptions and commercial pricing is not publicly stated.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://www.usertesting.com/website-migration-faq",
-          "checkedAt": "2026-12-18",
+          "pricingPageUrl": null,
+          "checkedAt": "2026-12-31",
           "status": "not_public",
           "plans": [
             {
-              "name": "UserTesting suite access",
+              "name": "EnjoyHQ within UserTesting suite",
               "status": "custom_quote",
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Contact UserTesting for a quote; no standalone EnjoyHQ subscription price published in current official material.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "No current standalone EnjoyHQ public price. UserTesting's current subscription tiers are custom quote based on users, testing model, capabilities and usage; do not attribute UserTesting platform prices as a standalone EnjoyHQ fee.",
               "evidenceRefs": [
-                "enjoyhq-overview",
-                "enjoyhq-access"
+                "official-pricing-refresh-1195-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Monetary amounts remain descriptive where the official source does not explicitly identify an ISO currency code."
             }
           ],
           "freePlanEvidenceRefs": [
-            "enjoyhq-overview"
+            "enjoyhq-overview",
+            "official-pricing-refresh-1195-2026-12-31"
           ],
           "freeTrialEvidenceRefs": [
-            "enjoyhq-overview"
+            "enjoyhq-overview",
+            "official-pricing-refresh-1195-2026-12-31"
           ],
           "trialDetails": {
             "durationDays": null,
             "creditCardRequired": "unknown",
             "trialType": "unknown",
-            "notes": "The reviewed official source does not establish free-trial terms; duration and payment requirements remain unknown.",
+            "notes": "Current official sources do not establish a separate EnjoyHQ trial; UserTesting suite trial/demo terms should not be attributed to EnjoyHQ without confirmation.",
             "evidenceRefs": [
-              "enjoyhq-overview"
+              "official-pricing-refresh-1195-2026-12-31",
+              "official-user-testing-plans-1195-2026-12-31"
             ]
           },
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Do not reuse old third-party $200/month listings as current. Official UserTesting documentation confirms EnjoyHQ remains accessible in the integrated product suite; standalone purchaseability and any separate add-on fees require sales confirmation."
+          "pricingNotes": "EnjoyHQ remains an active research repository within the UserTesting product suite and shares integrated login/app-launcher access with UserTesting and UserZoom. Current UserTesting pricing is customized and trial/demo can be requested, but the official sources do not publish a standalone EnjoyHQ price or clearly state a separate EnjoyHQ trial. Keep both price and trial unknown/not public; do not reuse old third-party $200/month figures."
         },
         "evidence": [
           {
@@ -1780,6 +1843,30 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "official-pricing-refresh-1195-2026-12-31",
+            "url": "https://origami.design/",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official UserTesting knowledge base documents EnjoyHQ as an active product in the integrated suite; current UserTesting plans are custom quote and trial/demo by request, not a standalone EnjoyHQ price."
+            ],
+            "reviewer": null,
+            "notes": "This source supports product-suite availability only; it does not establish a standalone EnjoyHQ price or trial."
+          },
+          {
+            "id": "official-user-testing-plans-1195-2026-12-31",
+            "url": "https://www.usertesting.com/plans",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current UserTesting plans are customized and trial/demo can be requested; page does not publish standalone EnjoyHQ pricing."
+            ],
+            "reviewer": null,
+            "notes": "Parent-suite pricing only; not a standalone EnjoyHQ price source."
           }
         ],
         "trust": {
@@ -1806,11 +1893,11 @@
           "disclosureRequired": null
         },
         "review": {
-          "reviewedAt": "2026-12-19",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Remain in_progress pending independent review and full schema validation."
+          "notes": "Official-source pricing refresh completed 2026-12-31; profile remains in_progress pending independent claim-level review. No verified status assigned."
         }
       }
     }
