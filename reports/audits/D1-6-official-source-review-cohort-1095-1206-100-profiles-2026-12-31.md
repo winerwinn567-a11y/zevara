@@ -268,3 +268,10 @@ All eight profiles remain `in_progress`; conflicting prices were not normalized 
 - First schema run found plan rows for IDs 1156–1159 and 1162–1165 were serialized from tuple arrays without mapping their required `name` and `status` fields.
 - Rebuilt all eight plan arrays into the required object shape; retained each price, billing interval, notes and evidence reference. No pricing claim changed.
 - Correction commit: `a0ab80ec136086ac3d2a0e00d40e190beea05ea5`.
+
+
+## Plan-object serialization correction — 2026-12-31
+
+- The first correction attempt still left the plan arrays without required `name` and `status` because the earlier serialization had already discarded the original tuple values.
+- Restored all plan objects explicitly for IDs 1156–1159 and 1162–1165, including required names/statuses, price/currency, billing interval, descriptive terms and evidence references.
+- No source findings or price interpretations changed. Corrective commit: `7e3e99a27c7e19ed083b82a9776c804654ee3828`.
