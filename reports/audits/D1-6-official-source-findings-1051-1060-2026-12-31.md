@@ -51,3 +51,10 @@ Reconcile IDs 1061–1070 against every existing manifest and the catalog before
 - The first post-refresh BENITEZH audit surfaced one error for Lapce (1060): a GitHub repository URL had been stored as a current pricing page, but no official pricing page exists. The record is now correctly marked `not_public` with `pricingPageUrl=null`; the repository remains product/licensing evidence only.
 - This is a status/URL classification correction only. Lapce remains free open-source; no paid price is inferred.
 - Correction commit: `abe6e2e60ef0f5df7e54359d96a06f043f19fcd5`. Exact-head CI and full catalog audit must be rechecked.
+
+
+## Schema correction — 2026-12-31
+
+- The first schema-validation run found five records with `trialDetails=null` (1053, 1055, 1056, 1058 and 1060). The profile contract requires a structured trial-status object even when a timed trial is absent or unknown.
+- Replaced nulls with explicit objects preserving `durationDays=null`, `creditCardRequired=unknown`, `trialType=unknown`, and the evidence reference. This does not convert a no-trial or unknown status into a trial claim.
+- Correction commits: `f12b62d575285825c1835df2b79420b528576ba3` and `9335a7ebdad437caca034de2321bf47bcb0fc80e`. Exact-head schema and regression CI must pass before acceptance.
