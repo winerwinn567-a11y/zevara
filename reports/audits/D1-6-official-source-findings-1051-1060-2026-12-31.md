@@ -36,3 +36,11 @@
 ## Next
 
 Reconcile IDs 1061–1070 against every existing manifest and the catalog before refreshing. Do not duplicate prior records or assume the next ten IDs are missing.
+
+
+## QA evidence-reference correction — 2026-12-31
+
+- First BENITEZH regression run found one audit error: Joplin Cloud Teams monthly/annual price options did not each carry their own evidence reference. Added the 1052 official-source evidence ID to both options.
+- The same correction pass linked the 2026-12-31 evidence ID to the explicit trial-status field for all nine refreshed profiles, including no-trial/unknown cases, so the status itself is source-backed.
+- No prices, currencies, trial terms or lifecycle states were changed by this QA-only correction.
+- Correction commits: `b2a39a43b781262a1e025414ff19be070d46d1a7` and `4125fb9be210447f32412c5ef96c6b7bd965fb81`. Exact-head CI must be rechecked before acceptance.
