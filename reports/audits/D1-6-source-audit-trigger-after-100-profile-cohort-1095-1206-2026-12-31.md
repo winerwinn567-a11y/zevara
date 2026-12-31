@@ -46,3 +46,8 @@ CloudConvert (1131) Free plan now uses supported `usage_based` billing interval;
 ## Re-trigger after scholarly productivity cohort refresh (IDs 1135–1144)
 
 Eight additional existing profiles were refreshed in place: DocHub (1135), PDFgear (1136), Readwise (1137), Omnivore (1139), ReadCube (1140), Semantic Scholar (1141), OpenAlex (1142), Crossref (1143) and ORCID (1144). Matter (1138) was held unchanged because the official web pricing endpoint was inaccessible and the Indonesian App Store amounts are not global pricing. The 100-profile cohort now has 43 refreshed records and 57 pending. Run exact-head catalog/profile schema tests, BENITEZH and Zevara regressions, full-catalog official-source audit, queue rebuild and report persistence. No merge or Production deployment.
+
+
+## Explicit source audit trigger after free-price/evidence schema corrections
+
+Matter evidence now has a non-empty support statement. PDFgear, Omnivore and Semantic Scholar free-plan rows no longer carry numeric zero prices without an ISO currency; free status remains descriptive and supported by official evidence. Re-run exact-head schema, pricing audit, BENITEZH/Zevara regressions, full-catalog source audit and queue persistence. No merge or Production deployment.
