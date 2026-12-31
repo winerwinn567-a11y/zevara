@@ -60,3 +60,8 @@ Run the full-catalog official-source audit and rebuild the per-tool pricing evid
 ## Final exact-head re-trigger after 1081–1090 and schema QA — 2026-12-31
 
 Run the full-catalog official-source audit and rebuild/persist the pricing evidence review queue on the latest branch head. The latest data refreshes are documented in `reports/audits/D1-6-official-source-findings-1051-1060-2026-12-31.md` and `reports/audits/D1-6-official-source-findings-1081-1090-2026-12-31.md`. The second batch updates 1081–1090 in place across the existing manifests; no duplicate records were created. Schema correction aligns trial detail types with the profile contract. Keep every profile `in_progress`, do not promote claims to verified, and do not merge/deploy to Production.
+
+
+## QA re-trigger after Jitsi source-boundary correction — 2026-12-31
+
+The evidence audit found one pre-existing current-pricing mismatch at catalog ID 1107 (Jitsi Meet): the only pricing URL was for the separate managed JaaS service, not self-hosted Jitsi Meet. The self-hosted profile is now `not_public`, with no pricingPageUrl and no numeric starting price; its free/open-source software evidence remains separate. Re-run schema, profile-pricing and profile-evidence audits, then regenerate the full-catalog source audit and review queue on this exact branch head.
