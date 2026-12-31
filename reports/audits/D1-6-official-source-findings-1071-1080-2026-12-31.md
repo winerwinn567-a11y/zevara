@@ -48,3 +48,10 @@ The first catalog test run on the initial 1071–1080 trigger head found nine er
 - Free-plan status for Spellbook (no free plan), Teachfloor (no permanent free LMS plan) and Keeper (no permanent free business plan) now has field-level evidence references.
 
 No paid amount or currency was invented. Exact-head catalog tests must pass before the full source audit is rerun.
+
+
+## No-trial evidence-reference correction — 2026-12-31
+
+- The next validator run identified a schema requirement: `freeTrialEvidenceRefs` must contain a source ID even when the vendor's status is explicitly `no`.
+- Added official-source evidence references to the no-trial status for Documenso (1074), DocuSeal (1075) and Open edX (1078). Trial state remains `no`; no trial was invented.
+- No prices, currency, plan terms or lifecycle status were changed.
