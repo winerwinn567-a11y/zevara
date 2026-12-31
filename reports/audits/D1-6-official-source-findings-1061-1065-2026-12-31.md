@@ -35,3 +35,11 @@ Reconcile IDs 1066–1075 against all manifests and `features/catalog.json`. The
 
 - The first full catalog schema run identified empty `freeTrialEvidenceRefs` on Lunacy (1064) and Spline (1065). Both trial statuses remain `unknown`; no trial is inferred. Added each official pricing evidence ID to substantiate the unknown-status determination as required by the additive profile contract.
 - Correction commit: `0d50969d0086e798e455ee3d576298d2ecee6c8d`. Exact-head schema and regression tests must pass.
+
+
+## Duplicate-profile reconciliation — 2026-12-31
+
+- Exact-head QA exposed duplicate catalog-profile IDs 1069 (Invoice Ninja) and 1071 (Saleor) in `pricing-2026-12-official-source-1066-1075-001.json`.
+- Both IDs already have existing, separately enriched canonical records in `D1-6-pricing-profiles-101-120.json`. Those canonical records were retained; no second profile was created and no prior work was discarded.
+- Removed only the two duplicate records from the 1066–1075 manifest. That manifest now holds eight unique profiles (1066–1068 and 1070, 1072–1075). The catalog remains 1,250 unique IDs.
+- Correction commit: `2d66ee7738c14fcaa164007db221d5c5fb9b276c`. Exact-head schema/regression CI must pass.
