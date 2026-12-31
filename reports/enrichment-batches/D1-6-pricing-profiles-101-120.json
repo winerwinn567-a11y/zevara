@@ -3240,7 +3240,7 @@
           "formerlyKnownAs": []
         },
         "pricing": {
-          "pricingModel": "mixed",
+          "pricingModel": "freemium",
           "freePlan": "yes",
           "freeTrial": "no",
           "currency": "USD",
@@ -3250,7 +3250,7 @@
           "billingUnit": "See plan-level units, usage caps and billing basis.",
           "minimumSeats": null,
           "pricingPageUrl": "https://invoiceninja.com/pricing-plans/",
-          "checkedAt": "2026-12-21",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
@@ -3259,11 +3259,10 @@
               "price": 0,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "5 clients; unlimited invoices.",
-              "minimumQuantity": null,
-              "region": "USD official display",
+              "billingUnit": "Free forever; up to 5 clients and unlimited invoicing; no credit card required.",
               "evidenceRefs": [
-                "d16-1069-official"
+                "official-pricing-refresh-1069-2026-12-31",
+                "official-currency-confirmation-1069-2026-12-31"
               ]
             },
             {
@@ -3272,11 +3271,35 @@
               "price": 14,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "$14/mo or $140/year ($11.67/mo equivalent).",
-              "minimumQuantity": null,
-              "region": "USD official display",
+              "billingUnit": "$14/month billed monthly or $140/year billed annually (equivalent $11.67/month); unlimited clients and invoices.",
               "evidenceRefs": [
-                "d16-1069-official"
+                "official-pricing-refresh-1069-2026-12-31",
+                "official-currency-confirmation-1069-2026-12-31"
+              ],
+              "priceOptions": [
+                {
+                  "price": 14,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "status": "current",
+                  "checkedAt": "2026-12-31",
+                  "evidenceRefs": [
+                    "official-pricing-refresh-1069-2026-12-31",
+                    "official-currency-confirmation-1069-2026-12-31"
+                  ]
+                },
+                {
+                  "price": 140,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "per year",
+                  "status": "current",
+                  "checkedAt": "2026-12-31",
+                  "evidenceRefs": [
+                    "official-pricing-refresh-1069-2026-12-31",
+                    "official-currency-confirmation-1069-2026-12-31"
+                  ]
+                }
               ]
             },
             {
@@ -3285,28 +3308,41 @@
               "price": 18,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Starts $18/mo for 1–2 users; scales to 100 users.",
-              "minimumQuantity": null,
-              "region": "USD official display",
+              "billingUnit": "Starts at $18/month for 1–2 users; scales by user count up to $300/month for 51–100 users. Annual billing charges yearly upfront with two months free.",
               "evidenceRefs": [
-                "d16-1069-official"
+                "official-pricing-refresh-1069-2026-12-31",
+                "official-currency-confirmation-1069-2026-12-31"
               ]
             },
             {
               "name": "Premium Business",
-              "status": "available",
-              "price": 280,
-              "currency": "USD",
-              "billingInterval": "annually",
-              "billingUnit": "From $280/year; tailored service.",
-              "minimumQuantity": null,
-              "region": "USD official display",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom service from $280/year; includes developer concierge, priority support, design service and migration assistance.",
               "evidenceRefs": [
-                "d16-1069-official"
+                "official-pricing-refresh-1069-2026-12-31",
+                "official-currency-confirmation-1069-2026-12-31"
               ]
             }
           ],
-          "pricingNotes": "Free forever: up to 5 clients, unlimited invoicing. Ninja Pro $14/mo or $140/year ($11.67/mo annual equivalent); Enterprise starts $18/mo for 1–2 users and scales by account-user count. Premium Business custom/from $280/year. Paid plans 30-day money-back guarantee."
+          "pricingNotes": "Official pricing page lists Free forever (5 clients), Ninja Pro $14/month or $140/year, Enterprise from $18/month and scales with account-user count up to $300/month for 51–100 users, and Premium Business custom from $280/year. Official company facts page confirms standard list prices are USD. Paid plans carry a 30-day money-back guarantee; this is not a free trial.",
+          "freePlanEvidenceRefs": [
+            "official-pricing-refresh-1069-2026-12-31",
+            "official-currency-confirmation-1069-2026-12-31"
+          ],
+          "freeTrialEvidenceRefs": [],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "unknown",
+            "notes": "Paid plans include a 30-day money-back guarantee, which is a refund policy rather than a free trial. Free plan is permanent and requires no credit card.",
+            "evidenceRefs": [
+              "official-pricing-refresh-1069-2026-12-31",
+              "official-currency-confirmation-1069-2026-12-31"
+            ]
+          }
         },
         "monetization": {
           "affiliateStatus": "not_checked",
@@ -3327,14 +3363,38 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor pricing page; selected claims cross-checked, full profile QA pending."
+          },
+          {
+            "id": "official-pricing-refresh-1069-2026-12-31",
+            "url": "https://invoiceninja.com/pricing-plans/",
+            "checkedAt": "2026-12-31",
+            "sourceType": "official_pricing_page",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current official vendor page reviewed on 2026-12-31."
+            ],
+            "reviewer": null,
+            "notes": "Official vendor source rechecked 2026-12-31; extracted details are evidence candidates pending independent claim review."
+          },
+          {
+            "id": "official-currency-confirmation-1069-2026-12-31",
+            "url": "https://invoiceninja.com/invoice-ninja-facts",
+            "checkedAt": "2026-12-31",
+            "sourceType": "official_product_page",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current official vendor page reviewed on 2026-12-31."
+            ],
+            "reviewer": null,
+            "notes": "Official Invoice Ninja facts page identifies standard list prices in US dollars; pricing page provides plan tiers and annual billing."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-21",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Selected pricing claims checked; full profile QA and schema validation pending."
+          "notes": "Official pricing source refreshed 2026-12-31; independent claim-level review remains required."
         }
       }
     },
