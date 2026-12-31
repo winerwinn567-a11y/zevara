@@ -44,3 +44,10 @@ Reconcile IDs 1061–1070 against every existing manifest and the catalog before
 - The same correction pass linked the 2026-12-31 evidence ID to the explicit trial-status field for all nine refreshed profiles, including no-trial/unknown cases, so the status itself is source-backed.
 - No prices, currencies, trial terms or lifecycle states were changed by this QA-only correction.
 - Correction commits: `b2a39a43b781262a1e025414ff19be070d46d1a7` and `4125fb9be210447f32412c5ef96c6b7bd965fb81`. Exact-head CI must be rechecked before acceptance.
+
+
+## Catalog-audit correction — 2026-12-31
+
+- The first post-refresh BENITEZH audit surfaced one error for Lapce (1060): a GitHub repository URL had been stored as a current pricing page, but no official pricing page exists. The record is now correctly marked `not_public` with `pricingPageUrl=null`; the repository remains product/licensing evidence only.
+- This is a status/URL classification correction only. Lapce remains free open-source; no paid price is inferred.
+- Correction commit: `abe6e2e60ef0f5df7e54359d96a06f043f19fcd5`. Exact-head CI and full catalog audit must be rechecked.
