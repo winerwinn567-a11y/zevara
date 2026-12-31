@@ -35,3 +35,8 @@ Lunacy (1064) and Spline (1065) remain `freeTrial=unknown`; their official prici
 ## Re-trigger after duplicate-profile reconciliation
 
 The 1066–1075 manifest contained duplicate records for IDs 1069 (Invoice Ninja) and 1071 (Saleor), which already have canonical records in `D1-6-pricing-profiles-101-120.json`. The duplicate copies have been removed from the 1066–1075 manifest; the canonical records are retained. Re-run exact-head schema, BENITEZH regression, full-catalog source audit and pricing review-queue rebuild. No merge or Production deployment.
+
+
+## Re-trigger after trial-status evidence and DoliCloud source-type corrections
+
+Latest validator run identified: (1) Invoice Ninja 1069 in its canonical `D1-6-pricing-profiles-101-120.json` record and Rive 1066/LottieFiles 1067 in the 1066–1075 manifest had empty `freeTrialEvidenceRefs` arrays despite explicit no-trial determinations; added the matching official source evidence IDs. (2) Dolibarr 1070 used unsupported sourceType `third_party_hosted_offer` for DoliCloud's own hosted-pricing page; normalized the enum to `official_pricing_page` while retaining notes that DoliCloud is a separate hosted service and not a Dolibarr software licence. Re-run exact-head schema, evidence audit, BENITEZH and Zevara regressions, full source audit and queue persistence. No merge or Production deployment.
