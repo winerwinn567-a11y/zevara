@@ -42,3 +42,10 @@ The initial working pass temporarily staged IDs 1069 and 1071 in the 1066–1075
 - The 1066–1075 manifest now contains only IDs 1066, 1067, 1068, 1070, 1072, 1073, 1074 and 1075. Existing canonical IDs 1069 and 1071 remain in the 101–120 manifest only.
 
 This correction supersedes the earlier wording in this report that called 1069/1071 new profile additions. The exact-head schema, catalog audit, queue rebuild and CI must be rerun after the canonical Saleor refresh. No claim is promoted to verified.
+
+
+## Schema-validation correction — 2026-12-31
+
+- Exact-head Catalog schema validation found that the Saleor profile's explicit no-timed-trial state had an empty `freeTrialEvidenceRefs` array. The profile contract requires at least one evidence reference even when the correct value is `no`.
+- Added the official pricing-page evidence ID to `freeTrialEvidenceRefs`; the status remains `free` sandbox / `no` timed trial. No trial claim was added.
+- This was the only reported schema failure in the BENITEZH run (559/560 passed); rerun exact-head catalog, BENITEZH and Zevara regression tests after this correction.
