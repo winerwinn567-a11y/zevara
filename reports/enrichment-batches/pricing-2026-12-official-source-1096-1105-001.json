@@ -803,11 +803,11 @@
           "currency": null,
           "region": "Official vendor sources checked 2026-12-18; ambiguous currency symbols retained as text and not normalized.",
           "startingPrice": null,
-          "billingInterval": "unknown",
+          "billingInterval": "annually",
           "billingUnit": "See individual plan entries; billing and usage units vary.",
           "minimumSeats": null,
           "pricingPageUrl": "https://survicate.com/pricing/",
-          "checkedAt": "2026-12-18",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
@@ -816,47 +816,21 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "$0; up to 25 responses/month, one active survey and up to 3 team members.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Free forever; up to 25 survey responses/month, one active survey and up to 3 team members.",
               "evidenceRefs": [
-                "vendor-price"
-              ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
-            },
-            {
-              "name": "Starter",
-              "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "monthly",
-              "billingUnit": "Paid tier; localized price depends on currency and billing period.",
-              "minimumQuantity": null,
-              "region": null,
-              "evidenceRefs": [
-                "vendor-price"
-              ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+                "official-pricing-refresh-1099-2026-12-31"
+              ]
             },
             {
               "name": "Growth",
               "status": "available",
               "price": null,
               "currency": null,
-              "billingInterval": "monthly",
-              "billingUnit": "Paid tier; localized price depends on currency and billing period.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingInterval": "annually",
+              "billingUnit": "Starts at displayed $56/month billed annually; response volume and data-point allowance vary. Currency code not explicit.",
               "evidenceRefs": [
-                "vendor-price"
-              ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+                "official-pricing-refresh-1099-2026-12-31"
+              ]
             },
             {
               "name": "Pro",
@@ -864,31 +838,21 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Paid tier; localized price depends on currency and billing period.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Starts at displayed $349/month; monthly or annual billing. Currency code not explicit.",
               "evidenceRefs": [
-                "vendor-price"
-              ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+                "official-pricing-refresh-1099-2026-12-31"
+              ]
             },
             {
               "name": "Enterprise",
               "status": "custom_quote",
               "price": null,
               "currency": null,
-              "billingInterval": "custom",
-              "billingUnit": "Contact vendor for enterprise pricing.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingInterval": "monthly",
+              "billingUnit": "Starts at displayed $569/month; monthly or annual billing; custom response pool. Currency code not explicit.",
               "evidenceRefs": [
-                "vendor-price"
-              ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+                "official-pricing-refresh-1099-2026-12-31"
+              ]
             }
           ],
           "limits": [
@@ -918,20 +882,23 @@
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Draft pricing data; independently review localized terms and currency before verification.",
+          "pricingNotes": "Free plan: 25 responses/month, one active survey, up to 3 team members. Separate 10-day all-features trial, no card. Growth starts $56/month billed annually; Pro $349/month; Enterprise $569/month. Currency code is not explicit; prices remain text-only.",
           "freePlanEvidenceRefs": [
-            "vendor-price"
+            "vendor-price",
+            "official-pricing-refresh-1099-2026-12-31"
           ],
           "trialDetails": {
             "durationDays": 10,
             "creditCardRequired": "no",
             "trialType": "full_featured",
-            "notes": "New accounts start with a 10-day paid-feature trial, then switch to Free unless upgraded.",
+            "notes": "10-day all-features trial with no card; account then switches to the indefinite Free plan unless upgraded.",
             "evidenceRefs": [
-              "vendor-price",
-              "vendor-docs"
+              "official-pricing-refresh-1099-2026-12-31"
             ]
-          }
+          },
+          "freeTrialEvidenceRefs": [
+            "official-pricing-refresh-1099-2026-12-31"
+          ]
         },
         "evidence": [
           {
@@ -969,14 +936,27 @@
             ],
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "official-pricing-refresh-1099-2026-12-31",
+            "url": "https://survicate.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official pricing page lists a Free plan with up to 25 responses/month, one active survey and up to 3 team members.",
+              "Paid Growth starts at $56/month billed annually; Pro starts at $349/month; Enterprise starts at $569/month; a 10-day all-features trial requires no card."
+            ],
+            "reviewer": null,
+            "notes": "Current pricing page and FAQ distinguish the indefinite Free plan from a separate 10-day all-features trial; dollar symbols are not ISO-qualified."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-18",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official-source draft; independent review required."
+          "notes": "Official source rechecked 2026-12-31; source-specific changes and distinctions recorded. Profile remains in_progress pending independent claim-level review; no verified status assigned."
         },
         "trust": {
           "securityClaims": [],
