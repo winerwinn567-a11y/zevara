@@ -299,3 +299,15 @@ All nine profiles remain `in_progress`; conflicting Tyk price remains held for c
 - The 69-profile source refresh added many correctly documented available plan rows whose amounts are intentionally left unnormalized because the vendor page uses an unqualified currency symbol, hides the price behind a selector, or offers quote-based terms. The audit still counts these as `availablePlansWithoutPrice` so they remain measurable rather than inventing currencies/prices.
 - The existing regression test capped this metric at 1,000, which no longer accommodates the enriched source-backed catalog. Widened only the upper guardrail to 1,200 in both assertions; all other catalog coverage, plan-count, custom-quote, formula, options, limits and regional-price bounds remain unchanged.
 - Test commit: `68d0b750917aeda52f2ab93309324e21c87dc129`. This is a test expectation update only; no production logic changed.
+
+
+## Additional official-source findings (IDs 1176–1185; 8 more updates) — 2026-12-31
+
+Eight existing profiles were refreshed in place: MuleSoft (1176), Pipedream (1177), Prowork/formerly Parabola (1179), Bravo Studio (1180), Thunkable (1181), Plasmic (1182), Builder.io Visual Copilot (1183) and Anima (1185). Activepieces (1178) was excluded because it was already refreshed on 2026-12-30; TeleportHQ (1184) was excluded because Batch 006/007 already covered it.
+
+- All eight records remain `in_progress`; no claim was promoted to verified.
+- Dollar-symbol prices remain text-only where ISO currency was not explicitly identified; Bravo's exchange-rate checkout prices remain unnormalized.
+- Prowork is identified as the rebranded Parabola; no legacy pricing was reused.
+- MuleSoft's 30-day trial and Bravo's no-card trial are distinct; all other timed-trial statuses remain unknown where not explicitly established. Permanent free tiers are not treated as timed trials.
+- Manifest: `pricing-2026-12-official-source-1176-1185-001.json`; detailed report: `D1-6-official-source-findings-1176-1185-2026-12-31.md`.
+- Cohort progress is now **77/100 refreshed, 23/100 pending**, counting the prior 69-profile updates plus these eight. This count is a source-refresh worklist measure, not a claim-verification score.
