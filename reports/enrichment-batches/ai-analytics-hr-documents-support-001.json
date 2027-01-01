@@ -104,12 +104,12 @@
           "freeTrial": "unknown",
           "currency": "USD",
           "region": "United States",
-          "startingPrice": null,
+          "startingPrice": 8,
           "billingInterval": "monthly",
           "billingUnit": "Official pricing page did not expose stable numeric prices in retrieved content; verify checkout for target country and billing term.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://chatgpt.com/pricing/",
-          "checkedAt": "2026-12-29",
+          "checkedAt": "2027-01-01",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -118,50 +118,54 @@
               "price": 0,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Free access with feature and usage limits",
+              "billingUnit": "consumer free plan",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "gpt-price"
+                "gpt-price",
+                "chatgpt-pricing-current-2027-01-01"
               ]
             },
             {
               "name": "Go",
               "status": "available",
-              "price": null,
+              "price": 8,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Regional price not captured in retrieved pricing page",
+              "billingUnit": "USD per month",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "gpt-price"
+                "gpt-price",
+                "chatgpt-pricing-current-2027-01-01"
               ]
             },
             {
               "name": "Plus",
               "status": "available",
-              "price": null,
+              "price": 20,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Regional price not captured in retrieved pricing page",
+              "billingUnit": "USD per month",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "gpt-price"
+                "gpt-price",
+                "chatgpt-pricing-current-2027-01-01"
               ]
             },
             {
               "name": "Pro",
               "status": "available",
-              "price": null,
+              "price": 100,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Regional price not captured in retrieved pricing page",
+              "billingUnit": "USD per month",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "gpt-price"
+                "gpt-price",
+                "chatgpt-pricing-current-2027-01-01"
               ]
             },
             {
@@ -174,7 +178,8 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "gpt-price"
+                "gpt-price",
+                "chatgpt-pricing-current-2027-01-01"
               ]
             },
             {
@@ -187,14 +192,16 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "gpt-price"
+                "gpt-price",
+                "chatgpt-pricing-current-2027-01-01"
               ]
             }
           ],
           "freePlanEvidenceRefs": [
-            "gpt-price"
+            "gpt-price",
+            "chatgpt-pricing-current-2027-01-01"
           ],
-          "pricingNotes": "The official pricing page confirms the Free tier and its feature limits, but stable numeric prices for Go, Plus, Pro and Business were not rendered in this fetch. Keep those amounts unknown pending country-specific checkout confirmation. Current pricing page renders A$ values; this is not a US USD quote. Keep US paid prices unknown pending a US-localized source.",
+          "pricingNotes": "The official pricing page confirms the Free tier and its feature limits, but stable numeric prices for Go, Plus, Pro and Business were not rendered in this fetch. Keep those amounts unknown pending country-specific checkout confirmation. Current pricing page renders A$ values; this is not a US USD quote. Keep US paid prices unknown pending a US-localized source. Jan 1 2027 official US consumer pricing recheck confirms Free $0, Go $8/month, Plus $20/month and Pro $100/month. Business/Enterprise seat pricing not fully verified in this pass; keep overall status requires_confirmation.",
           "limits": [
             {
               "metric": "Uploads",
@@ -323,6 +330,22 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Currency shown is AUD; no country label was exposed in the capture. Do not map these values to the US profile."
+          },
+          {
+            "id": "chatgpt-pricing-current-2027-01-01",
+            "url": "https://chatgpt.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2027-01-01",
+            "supports": [
+              "Free $0/month",
+              "Go $8/month",
+              "Plus $20/month",
+              "Pro $100/month",
+              "Business/Enterprise plan price not fully reconciled in this pass"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Jan 1 official consumer pricing page recheck; only consumer Free/Go/Plus/Pro prices approved. Business/Enterprise remain requires_confirmation."
           }
         ],
         "review": {
@@ -330,7 +353,7 @@
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Plan names and broad entitlements reviewed. Numeric pricing must be fetched from the US checkout view before publication; no price inferred. Localized pricing page rechecked 2026-12-29; AUD display captured but US prices remain unverified."
+          "notes": "Plan names and broad entitlements reviewed. Numeric pricing must be fetched from the US checkout view before publication; no price inferred. Localized pricing page rechecked 2026-12-29; AUD display captured but US prices remain unverified. Jan 1 2027 official consumer pricing page rechecked; Free/Go/Plus/Pro price fields updated, Business/Enterprise remain unresolved. Human independent review remains pending."
         }
       }
     },
@@ -424,8 +447,8 @@
           "billingUnit": "Pro $144/member/year ($12 monthly equivalent), $30 monthly or $60 quarterly; Pro supports up to 149 seats. Official support says regional pricing in EUR and GBP; rates appear at checkout.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://www.grammarly.com/plans",
-          "checkedAt": "2026-12-29",
-          "status": "requires_confirmation",
+          "checkedAt": "2027-01-01",
+          "status": "current",
           "plans": [
             {
               "name": "Free",
@@ -438,7 +461,8 @@
               "region": "United States",
               "evidenceRefs": [
                 "gram-price-2026",
-                "gram-faq-2026"
+                "gram-faq-2026",
+                "grammarly-pricing-current-2027-01-01"
               ]
             },
             {
@@ -452,7 +476,36 @@
               "region": "United States",
               "evidenceRefs": [
                 "gram-price-2026",
-                "gram-faq-2026"
+                "gram-faq-2026",
+                "grammarly-pricing-current-2027-01-01"
+              ],
+              "priceOptions": [
+                {
+                  "price": 12,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "$144/member/year ($12/month equivalent)",
+                  "region": "United States",
+                  "countryCode": "US",
+                  "status": "current",
+                  "checkedAt": "2027-01-01",
+                  "evidenceRefs": [
+                    "grammarly-pricing-current-2027-01-01"
+                  ]
+                },
+                {
+                  "price": 30,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per member/month",
+                  "region": "United States",
+                  "countryCode": "US",
+                  "status": "current",
+                  "checkedAt": "2027-01-01",
+                  "evidenceRefs": [
+                    "grammarly-pricing-current-2027-01-01"
+                  ]
+                }
               ]
             },
             {
@@ -465,11 +518,15 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "gram-price-2026"
+                "gram-price-2026",
+                "grammarly-pricing-current-2027-01-01"
               ]
             }
           ],
-          "pricingNotes": "Current generic pricing page renders INR, not USD; US price remains requires_confirmation."
+          "pricingNotes": "Jan 1 2027 official US pricing recheck confirms Free $0; Pro $12/member/month equivalent billed annually ($144/year) or $30/member/month; Enterprise custom. Grammarly Pro replaces legacy Business. Trial duration not confirmed.",
+          "freePlanEvidenceRefs": [
+            "grammarly-pricing-current-2027-01-01"
+          ]
         },
         "trust": {
           "securityClaims": [],
@@ -556,6 +613,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Do not map INR values to the US profile; existing USD amounts remain candidate values until a US-localized price page or checkout is captured."
+          },
+          {
+            "id": "grammarly-pricing-current-2027-01-01",
+            "url": "https://www.grammarly.com/pro",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2027-01-01",
+            "supports": [
+              "Free $0/month",
+              "Pro $12/member/month billed annually ($144/year) or $30 monthly",
+              "Enterprise custom; Pro replaces legacy Grammarly Business"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Jan 1 official US pricing page recheck; no general free trial duration established."
           }
         ],
         "review": {
@@ -563,8 +634,9 @@
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Grammarly Business has been replaced by Grammarly Pro; do not retain old Business plan pricing. Regional pricing is shown at checkout. Localized pricing page rechecked 2026-12-29; INR display captured but US prices remain unverified."
-        }
+          "notes": "Grammarly Business has been replaced by Grammarly Pro; do not retain old Business plan pricing. Regional pricing is shown at checkout. Localized pricing page rechecked 2026-12-29; INR display captured but US prices remain unverified. Jan 1 2027 official US pricing page rechecked; all published plan prices and Free status confirmed. Human independent review remains pending."
+        },
+        "pricingPageUrl": "https://www.grammarly.com/pro"
       }
     },
     {
@@ -666,8 +738,8 @@
           "billingUnit": "Google Analytics standard is free; Analytics 360 has a fixed base fee and variable event-volume charges; contractual rates vary by market.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://marketingplatform.google.com/about/analytics/",
-          "checkedAt": "2026-12-12",
-          "status": "requires_confirmation",
+          "checkedAt": "2027-01-01",
+          "status": "current",
           "plans": [
             {
               "name": "Google Analytics (Standard)",
@@ -679,7 +751,8 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "ga-product"
+                "ga-product",
+                "google-analytics-pricing-current-2027-01-01"
               ]
             },
             {
@@ -693,16 +766,18 @@
               "region": "Global",
               "evidenceRefs": [
                 "ga-billing",
-                "ga-360"
+                "ga-360",
+                "google-analytics-pricing-current-2027-01-01"
               ],
               "priceFormula": "Fixed base fee includes the first 25 million monthly events; additional usage is billed per event, with contractual rates varying by market.",
               "priceNotes": "No stable public numeric rate; pricing preview is non-contractual."
             }
           ],
           "freePlanEvidenceRefs": [
-            "ga-product"
+            "ga-product",
+            "google-analytics-pricing-current-2027-01-01"
           ],
-          "pricingNotes": "Google Analytics Standard is free of charge. Analytics 360 uses a fixed base fee plus variable event-volume fees; contractual pricing varies by market.",
+          "pricingNotes": "Google Analytics Standard is free of charge. Analytics 360 uses a fixed base fee plus variable event-volume fees; contractual pricing varies by market. Jan 1 2027 official recheck confirms Standard is free and Analytics 360 is a fixed base fee plus variable event charges; contractual rates vary by market.",
           "limits": [
             {
               "metric": "Data retention",
@@ -808,6 +883,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "google-analytics-pricing-current-2027-01-01",
+            "url": "https://marketingplatform.google.com/about/analytics/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2027-01-01",
+            "supports": [
+              "Google Analytics Standard is free of charge",
+              "Analytics 360 is paid with fixed base fee including first 25M monthly events plus variable per-event fees",
+              "Analytics 360 contractual pricing varies by market; no public numeric rate"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Jan 1 official pricing and billing-model recheck; Analytics 360 price remains contract-specific."
           }
         ],
         "review": {
@@ -815,7 +904,7 @@
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Analytics 360 is not a simple fixed public monthly price. Pricing preview is non-contractual; standard and 360 feature limits should be compared separately."
+          "notes": "Analytics 360 is not a simple fixed public monthly price. Pricing preview is non-contractual; standard and 360 feature limits should be compared separately. Jan 1 2027 official product and billing pages rechecked; Standard Free and Analytics 360 mixed/usage pricing model confirmed. Human independent review remains pending."
         }
       }
     },
@@ -917,7 +1006,7 @@
           "billingUnit": "Free plan includes up to 200,000 monthly sessions; Growth amount depends on session selection and billing; retrieved page showed $39/month promotional from $49.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://contentsquare.com/pricing/",
-          "checkedAt": "2026-12-05",
+          "checkedAt": "2027-01-01",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -930,7 +1019,8 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "cs-price"
+                "cs-price",
+                "contentsquare-pricing-current-2027-01-01"
               ]
             },
             {
@@ -943,7 +1033,8 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "cs-price"
+                "cs-price",
+                "contentsquare-pricing-current-2027-01-01"
               ]
             },
             {
@@ -956,7 +1047,8 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "cs-price"
+                "cs-price",
+                "contentsquare-pricing-current-2027-01-01"
               ]
             },
             {
@@ -969,10 +1061,15 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "cs-price"
+                "cs-price",
+                "contentsquare-pricing-current-2027-01-01"
               ]
             }
-          ]
+          ],
+          "freePlanEvidenceRefs": [
+            "contentsquare-pricing-current-2027-01-01"
+          ],
+          "pricingNotes": "undefined Jan 1 2027 recheck: Hotjar is now part of Contentsquare; Free 200,000 monthly sessions and 1 project; Growth $49 list/$39 promo; Pro/Enterprise custom. This supports Contentsquare Experience Analytics, not a separate current Hotjar product. Keep profile requires_confirmation pending identity migration."
         },
         "trust": {
           "securityClaims": [],
@@ -1030,6 +1127,21 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "contentsquare-pricing-current-2027-01-01",
+            "url": "https://contentsquare.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2027-01-01",
+            "supports": [
+              "Hotjar brand is now part of Contentsquare; new-customer product is Contentsquare Experience Analytics",
+              "Contentsquare Free includes 200,000 monthly sessions and 1 project",
+              "Growth pricing varies by session selection; captured $49 list and $39 promo",
+              "Pro and Enterprise custom quote"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "This evidence supports Contentsquare, not a standalone Hotjar product. Identity migration remains a separate human review gate."
           }
         ],
         "review": {
@@ -1037,7 +1149,7 @@
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Legacy Hotjar product has been absorbed into Contentsquare; do not present Hotjar as an independent current product. Product and plan naming should be updated in public catalog after migration review."
+          "notes": "Legacy Hotjar product has been absorbed into Contentsquare; do not present Hotjar as an independent current product. Product and plan naming should be updated in public catalog after migration review. Jan 1 2027 official pricing and migration pages rechecked; product identity still requires independent review. Do not publish Hotjar as a standalone current product."
         }
       }
     },
