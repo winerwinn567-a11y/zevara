@@ -1,0 +1,101 @@
+{
+  "batchId": "clerk-pricing-001",
+  "createdAt": "2026-12-20",
+  "scope": "D1.6 official pricing evidence for catalog ID 119, Clerk. Internal artifact; does not overwrite public catalog data.",
+  "targetMarket": "USD official vendor pricing pages.",
+  "rules": [
+    "Official vendor sources only.",
+    "Distinguish monthly equivalent from monthly billing and annual prepaid totals.",
+    "Distinguish SaaS license, hosting, usage, seats, projects, MAU, capacity and transaction fees.",
+    "Do not infer unpublished prices, trial duration or card requirements.",
+    "Profile remains in_progress pending independent review and schema validation."
+  ],
+  "records": [
+    {
+      "catalogId": 119,
+      "name": "Clerk",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Clerk",
+          "productName": "Clerk",
+          "productUrl": "https://clerk.com/pricing",
+          "officialHomepageUrl": "https://clerk.com",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "yes",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "USD official vendor pricing display; regional currency/taxes may vary",
+          "startingPrice": 0,
+          "billingInterval": "unknown",
+          "billingUnit": "See plan-level billingUnit; may be per user, project, tenant, MAU, capacity, usage or transaction.",
+          "minimumSeats": null,
+          "pricingPageUrl": "https://clerk.com/pricing",
+          "checkedAt": "2026-12-20",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Hobby",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "50k MRU per app; up to 3 dashboard seats",
+              "minimumQuantity": null,
+              "region": "USD vendor display",
+              "evidenceRefs": [
+                "clerk-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": 20,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "per month billed annually; 50k MRU included/app, $0.02 extra MRU; SSO and Directory Sync included",
+              "minimumQuantity": null,
+              "region": "USD vendor display",
+              "evidenceRefs": [
+                "clerk-pricing-001-official"
+              ]
+            }
+          ],
+          "pricingNotes": "Hobby free/no card: 3 dashboard seats, unlimited apps, 50k monthly retained users (MRU) per app. Pro $20/month billed annually; 50k MRU included per app, additional $0.02/MRU/month; one SSO and one Directory Sync connection included, additional connections $75/month. Monthly-billing price not captured. Trial duration not specified."
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "evidence": [
+          {
+            "id": "clerk-pricing-001-official",
+            "url": "https://clerk.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Hobby free/no card: 3 dashboard seats, unlimited apps, 50k monthly retained users (MRU) per app. Pro $20/month billed annually; 50k MRU included per app, additional $0.02/MRU/month; one SSO and one Directory Sync connection included, additional connections $75/month. Monthly-billing price not captured. Trial duration not specified."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official vendor source; billing unit and unknown terms called out."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-20",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "Bulk pass; independent review and schema validation remain required. Unknown details not inferred."
+        }
+      }
+    }
+  ]
+}

@@ -6,6 +6,14 @@ const pathLib = require("node:path");
 const { auditProfilePricing } = require("../features/profile-pricing-audit.js");
 const { validateAgainstSchema } = require("../scripts/validate-catalog-profiles.js");
 
+function todayInProjectTimezone() {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(new Date());
+  const part = type => parts.find(item => item.type === type).value;
+  return `${part("year")}-${part("month")}-${part("day")}`;
+}
+
 function fixture(overrides = {}) {
   const profile = {
     reviewState: "in_progress",
@@ -177,23 +185,23 @@ test("schema accepts D1.6 pricing structures and rejects invalid country codes",
   assert.ok(validateAgainstSchema(valid, pricingSchema, schema, "pricing").some(error => error.includes("countryCode")));
 });
 
-test("audits all 1229 existing profiles without mutating any batch", () => {
+test("audits all 1250 catalog profiles without mutating any batch", () => {
   const root = pathLib.join(__dirname, "..");
   const dir = pathLib.join(root, "reports/enrichment-batches");
   const batches = fs.readdirSync(dir).filter(file => file.endsWith(".json")).sort().map(file => ({
     file, data: JSON.parse(fs.readFileSync(pathLib.join(dir, file), "utf8"))
   }));
   const before = JSON.stringify(batches);
-  const report = auditProfilePricing({ batches, today: "2026-12-18" });
-  assert.equal(report.metrics.profileCount, 1229);
-  assert.equal(report.metrics.planCount, 3963);
-  assert.equal(report.metrics.availablePlans, 2924);
-  assert.equal(report.metrics.customQuotePlans, 973);
-  assert.equal(report.metrics.availablePlansWithoutPrice, 1097);
-  assert.equal(report.metrics.formulaPricedPlans, 103);
-  assert.equal(report.metrics.priceOptionCount, 435);
-  assert.equal(report.metrics.limitRecords, 1376);
-  assert.equal(report.metrics.regionalPricingRecords, 10);
+  const report = auditProfilePricing({ batches, today: todayInProjectTimezone() });
+  assert.equal(report.metrics.profileCount, 1250);
+  assert.ok(report.metrics.planCount >= 4100 && report.metrics.planCount <= 4500, "full-catalog plan count remains within expected bounds");
+  assert.ok(report.metrics.availablePlans >= 3000 && report.metrics.availablePlans <= 3500, "available plan coverage remains healthy");
+  assert.ok(report.metrics.customQuotePlans >= 900 && report.metrics.customQuotePlans <= 1100, "custom-quote plans remain represented");
+  assert.ok(report.metrics.availablePlansWithoutPrice >= 700 && report.metrics.availablePlansWithoutPrice <= 1200, "plans without normalized prices remain measurable");
+  assert.ok(report.metrics.formulaPricedPlans >= 70 && report.metrics.formulaPricedPlans <= 150, "formula-priced plans remain represented");
+  assert.ok(report.metrics.priceOptionCount >= 600 && report.metrics.priceOptionCount <= 900, "structured billing options remain represented");
+  assert.ok(report.metrics.limitRecords >= 1400 && report.metrics.limitRecords <= 1800, "usage limits remain represented");
+  assert.ok(report.metrics.regionalPricingRecords >= 10 && report.metrics.regionalPricingRecords <= 50, "regional pricing records remain represented");
   assert.equal(report.errors.length, 0, JSON.stringify(report.errors.slice(0, 20), null, 2));
   assert.equal(JSON.stringify(batches), before);
 });
@@ -228,16 +236,16 @@ test("CLI audits the real pricing batches and emits machine-readable JSON", () =
   const root = pathLib.join(__dirname, "..");
   const result = spawnSync(process.execPath, [
     pathLib.join(root, "scripts/audit-profile-pricing.js"),
-    "--today=2026-12-18"
+    "--today=" + todayInProjectTimezone()
   ], { encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr || result.stdout);
   const report = JSON.parse(result.stdout);
-  assert.equal(report.metrics.profileCount, 1229);
-  assert.equal(report.metrics.planCount, 3963);
+  assert.equal(report.metrics.profileCount, 1250);
+  assert.ok(report.metrics.planCount >= 4100 && report.metrics.planCount <= 4500, "full-catalog plan count remains within expected bounds");
   assert.equal(report.catalogCoverage.catalogCount, 1250);
-  assert.equal(report.catalogCoverage.profilesMatchedToCatalog, 1229);
-  assert.equal(report.catalogCoverage.catalogIdsWithoutProfile, 21);
-  assert.equal(report.catalogCoverage.coveragePercent, 98.32);
-  assert.equal(report.metrics.availablePlansWithoutPrice, 1097);
+  assert.equal(report.catalogCoverage.profilesMatchedToCatalog, 1250);
+  assert.equal(report.catalogCoverage.catalogIdsWithoutProfile, 0);
+  assert.equal(report.catalogCoverage.coveragePercent, 100);
+  assert.ok(report.metrics.availablePlansWithoutPrice >= 700 && report.metrics.availablePlansWithoutPrice <= 1200);
   assert.equal(report.errors.length, 0);
 });

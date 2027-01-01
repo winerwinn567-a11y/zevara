@@ -99,11 +99,11 @@
           "currency": null,
           "region": "Official vendor pages checked 2026-12-17; paid prices are normalized only when the source explicitly identifies ISO currency.",
           "startingPrice": null,
-          "billingInterval": "unknown",
+          "billingInterval": "annually",
           "billingUnit": "See individual plan entries; billing units vary by vendor.",
           "minimumSeats": null,
           "pricingPageUrl": "https://tana.inc/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
@@ -111,10 +111,10 @@
               "status": "available",
               "price": null,
               "currency": null,
-              "billingInterval": "monthly",
-              "billingUnit": "Free forever; no credit card.",
+              "billingInterval": "unknown",
+              "billingUnit": "Free forever, no card; 1 AI agent/person, unlimited meetings (fair use), 30 days searchable meeting history and basic AI.",
               "evidenceRefs": [
-                "vendor-pricing-1046-2026-12-17"
+                "official-pricing-refresh-1046-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -124,9 +124,9 @@
               "price": null,
               "currency": null,
               "billingInterval": "annually",
-              "billingUnit": "Displayed $15 per member/month billed yearly; currency code not explicit.",
+              "billingUnit": "Displayed $15/member/month billed yearly; up to 15 members, 5 shared spaces, unlimited history, MCP and meeting prep.",
               "evidenceRefs": [
-                "vendor-pricing-1046-2026-12-17"
+                "official-pricing-refresh-1046-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -136,9 +136,9 @@
               "price": null,
               "currency": null,
               "billingInterval": "annually",
-              "billingUnit": "From displayed $30 per member/month billed yearly; currency code not explicit.",
+              "billingUnit": "From $30/member/month billed yearly; unlimited members/spaces, admin roles, multiple agents and US/EU data residency.",
               "evidenceRefs": [
-                "vendor-pricing-1046-2026-12-17"
+                "official-pricing-refresh-1046-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -148,20 +148,31 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom pricing; contact sales.",
+              "billingUnit": "Custom pricing; billed yearly or quarterly; SAML SSO, audit logs, DPA, security reviews and 14-day trial.",
               "evidenceRefs": [
-                "vendor-pricing-1046-2026-12-17"
+                "official-pricing-refresh-1046-2026-12-31"
               ],
               "priceNotes": null
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "The current official site positions Tana around meetings and team context, a shift from the older structured-notes positioning in the catalog. Free is $0; Pro is displayed at $15 per member/month billed yearly; Business starts at $30 per member/month billed yearly; Enterprise is custom. Dollar currency code is not explicitly stated in the captured page, so paid numeric prices are not normalized. The official page states a 14-day no-card trial.",
+          "pricingNotes": "Free $0; Pro $15/member/month billed yearly; Business from $30/member/month billed yearly; Enterprise custom. Pro and Business 14-day free trial, no card. Current positioning is meeting capture, team context and agents. Currency not ISO-qualified.",
           "freePlanEvidenceRefs": [
-            "vendor-pricing-1046-2026-12-17",
-            "vendor-product-1046-2026-12-17"
-          ]
+            "official-pricing-refresh-1046-2026-12-31"
+          ],
+          "freeTrialEvidenceRefs": [
+            "official-pricing-refresh-1046-2026-12-31"
+          ],
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "no",
+            "trialType": "full_featured",
+            "notes": "Official pricing page offers a 14-day trial for Pro/Business and says no credit card required.",
+            "evidenceRefs": [
+              "official-pricing-refresh-1046-2026-12-31"
+            ]
+          }
         },
         "evidence": [
           {
@@ -187,14 +198,27 @@
             ],
             "reviewer": null,
             "notes": "Official product or documentation evidence; independent review still required."
+          },
+          {
+            "id": "official-pricing-refresh-1046-2026-12-31",
+            "url": "https://tana.inc/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current official Tana pricing: Free $0 forever, no card; Pro $15/member/month billed yearly; Business from $30/member/month billed yearly; Enterprise custom, billed yearly or quarterly.",
+              "Pro and Business offer a 14-day free trial with no credit card. Free includes one AI agent/person, unlimited meetings (fair use), 30 days searchable history and basic AI."
+            ],
+            "reviewer": null,
+            "notes": "Current official Tana pricing page rechecked 2026-12-31; dollar symbol not ISO-qualified."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source pricing enrichment; independent verification required."
+          "notes": "Draft official-source pricing enrichment; independent verification required. Official source rechecked 2026-12-31; profile remains in_progress pending independent verification."
         },
         "trust": {
           "securityClaims": [],
@@ -305,14 +329,14 @@
           "pricingModel": "subscription",
           "freePlan": "no",
           "freeTrial": "yes",
-          "currency": null,
-          "region": "Official vendor pages checked 2026-12-17; paid prices are normalized only when the source explicitly identifies ISO currency.",
-          "startingPrice": null,
-          "billingInterval": "unknown",
+          "currency": "USD",
+          "region": "Official help center explicitly states USD.",
+          "startingPrice": 8.99,
+          "billingInterval": "annually",
           "billingUnit": "See individual plan entries; billing units vary by vendor.",
           "minimumSeats": null,
           "pricingPageUrl": "https://heptabase.com/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
@@ -321,11 +345,34 @@
               "price": 8.99,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "USD 107.88 billed yearly; official help center also lists $11.99 monthly.",
+              "billingUnit": "USD $8.99/month equivalent billed annually ($107.88/year); monthly option $11.99/month. 100 AI credits/month; Gemini models; unlimited notes/whiteboards.",
               "evidenceRefs": [
-                "vendor-pricing-1047-2026-12-17"
+                "official-pricing-refresh-1047-2026-12-31"
               ],
-              "priceNotes": null
+              "priceNotes": null,
+              "priceOptions": [
+                {
+                  "price": 11.99,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "status": "current",
+                  "checkedAt": "2026-12-31",
+                  "evidenceRefs": [
+                    "official-pricing-refresh-1047-2026-12-31"
+                  ]
+                },
+                {
+                  "price": 8.99,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "monthly equivalent; annual total $107.88",
+                  "status": "current",
+                  "checkedAt": "2026-12-31",
+                  "evidenceRefs": [
+                    "official-pricing-refresh-1047-2026-12-31"
+                  ]
+                }
+              ]
             },
             {
               "name": "Premium",
@@ -333,11 +380,34 @@
               "price": 17.99,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "USD 215.88 billed yearly; official help center also lists $23.99 monthly.",
+              "billingUnit": "USD $17.99/month equivalent billed annually ($215.88/year); monthly option $23.99/month. 1,800 AI credits/month; unlimited PDF uploads/parsing; Gemini/OpenAI/Anthropic models and AI tutor.",
               "evidenceRefs": [
-                "vendor-pricing-1047-2026-12-17"
+                "official-pricing-refresh-1047-2026-12-31"
               ],
-              "priceNotes": null
+              "priceNotes": null,
+              "priceOptions": [
+                {
+                  "price": 23.99,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "status": "current",
+                  "checkedAt": "2026-12-31",
+                  "evidenceRefs": [
+                    "official-pricing-refresh-1047-2026-12-31"
+                  ]
+                },
+                {
+                  "price": 17.99,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "monthly equivalent; annual total $215.88",
+                  "status": "current",
+                  "checkedAt": "2026-12-31",
+                  "evidenceRefs": [
+                    "official-pricing-refresh-1047-2026-12-31"
+                  ]
+                }
+              ]
             },
             {
               "name": "Premium+",
@@ -345,20 +415,55 @@
               "price": 53.99,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "USD 647.88 billed yearly; official help center also lists $71.99 monthly.",
+              "billingUnit": "USD $53.99/month equivalent billed annually ($647.88/year); monthly option $71.99/month. 8,100 AI credits/month; same Premium features with more AI credits.",
               "evidenceRefs": [
-                "vendor-pricing-1047-2026-12-17"
+                "official-pricing-refresh-1047-2026-12-31"
               ],
-              "priceNotes": null
+              "priceNotes": null,
+              "priceOptions": [
+                {
+                  "price": 71.99,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "status": "current",
+                  "checkedAt": "2026-12-31",
+                  "evidenceRefs": [
+                    "official-pricing-refresh-1047-2026-12-31"
+                  ]
+                },
+                {
+                  "price": 53.99,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "monthly equivalent; annual total $647.88",
+                  "status": "current",
+                  "checkedAt": "2026-12-31",
+                  "evidenceRefs": [
+                    "official-pricing-refresh-1047-2026-12-31"
+                  ]
+                }
+              ]
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Official pricing page currently shows annual-billing equivalents of USD 8.99/month for Pro, USD 17.99/month for Premium and USD 53.99/month for Premium+. Official help-center pricing (updated Nov 4, 2026) confirms USD and lists monthly rates of $11.99, $23.99 and $71.99 respectively, plus annual totals. Seven-day subscription trial.",
+          "pricingNotes": "USD pricing: Pro $11.99 monthly or $107.88/year ($8.99/month equivalent); Premium $23.99 or $215.88/year ($17.99 equivalent); Premium+ $71.99 or $647.88/year ($53.99 equivalent). Seven-day subscription trial; included AI credits vary by plan and do not roll over.",
           "freePlanEvidenceRefs": [
             "vendor-pricing-1047-2026-12-17",
             "vendor-product-1047-2026-12-17"
-          ]
+          ],
+          "freeTrialEvidenceRefs": [
+            "official-pricing-refresh-1047-2026-12-31"
+          ],
+          "trialDetails": {
+            "durationDays": 7,
+            "creditCardRequired": "unknown",
+            "trialType": "full_featured",
+            "notes": "Official help center confirms seven-day subscription trial; trial includes Premium-level AI credits and unlimited PDF parsing.",
+            "evidenceRefs": [
+              "official-pricing-refresh-1047-2026-12-31"
+            ]
+          }
         },
         "evidence": [
           {
@@ -384,14 +489,27 @@
             ],
             "reviewer": null,
             "notes": "Official product or documentation evidence; independent review still required."
+          },
+          {
+            "id": "official-pricing-refresh-1047-2026-12-31",
+            "url": "https://heptabase.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current official pricing page shows annual equivalents: Pro $8.99/month, Premium $17.99/month, Premium+ $53.99/month. Pro includes 100 AI credits/month; Premium 1,800; Premium+ 8,100.",
+              "Official help center dated 2026-11-04 explicitly identifies USD and confirms monthly rates Pro $11.99, Premium $23.99, Premium+ $71.99; annual totals $107.88, $215.88, $647.88. Seven-day trial; AI credits reset monthly and do not roll over."
+            ],
+            "reviewer": null,
+            "notes": "Current official pricing page and help center rechecked 2026-12-31; USD explicitly stated in help center."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source pricing enrichment; independent verification required."
+          "notes": "Draft official-source pricing enrichment; independent verification required. Official source rechecked 2026-12-31; profile remains in_progress pending independent verification."
         },
         "trust": {
           "securityClaims": [],
@@ -502,15 +620,15 @@
         "pricing": {
           "pricingModel": "mixed",
           "freePlan": "yes",
-          "freeTrial": "yes",
+          "freeTrial": "no",
           "currency": null,
           "region": "Official vendor pages checked 2026-12-17; paid prices are normalized only when the source explicitly identifies ISO currency.",
-          "startingPrice": null,
-          "billingInterval": "unknown",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
           "billingUnit": "See individual plan entries; billing units vary by vendor.",
           "minimumSeats": null,
           "pricingPageUrl": "https://affine.pro/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
@@ -519,9 +637,9 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Free; local editor and basic cloud tier.",
+              "billingUnit": "Free; local editor, 10 GB Cloud Basic storage, 10 MB max file, up to 3 members/workspace, 7-day version history.",
               "evidenceRefs": [
-                "vendor-pricing-1048-2026-12-17"
+                "official-pricing-refresh-1048-2026-12-31"
               ],
               "priceNotes": "Free plan; no monetary amount is charged."
             },
@@ -530,10 +648,10 @@
               "status": "available",
               "price": null,
               "currency": null,
-              "billingInterval": "monthly",
-              "billingUnit": "Displayed $6.75/month; currency code not explicit.",
+              "billingInterval": "annually",
+              "billingUnit": "Displayed $6.75/month on annual pricing toggle; 100 GB storage, 100 MB max file, up to 10 members/workspace and 30-day version history.",
               "evidenceRefs": [
-                "vendor-pricing-1048-2026-12-17"
+                "official-pricing-refresh-1048-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -542,10 +660,10 @@
               "status": "available",
               "price": null,
               "currency": null,
-              "billingInterval": "monthly",
-              "billingUnit": "Displayed $10 per seat/month; currency code not explicit.",
+              "billingInterval": "annually",
+              "billingUnit": "Displayed $10/seat/month billed annually; self-hosted Team $10/seat/month annually or $12 monthly; priority support and multi-admin roles.",
               "evidenceRefs": [
-                "vendor-pricing-1048-2026-12-17"
+                "official-pricing-refresh-1048-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -555,9 +673,9 @@
               "price": null,
               "currency": null,
               "billingInterval": "one_time",
-              "billingUnit": "Displayed $499.99 one-time lifetime personal usage; currency code not explicit.",
+              "billingUnit": "Displayed $499.99 one-time for lifetime personal usage of Pro with 1 TB storage.",
               "evidenceRefs": [
-                "vendor-pricing-1048-2026-12-17"
+                "official-pricing-refresh-1048-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -567,9 +685,9 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom contracts for self-hosted deployments and enterprise requirements.",
+              "billingUnit": "Custom pricing for 100+ seats, regulated industries, custom deployment and SLA.",
               "evidenceRefs": [
-                "vendor-pricing-1048-2026-12-17"
+                "official-pricing-refresh-1048-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -579,9 +697,9 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom OEM, white-label and embedding license.",
+              "billingUnit": "Custom OEM, white-label and embedding rights; backend/native components are EE-licensed.",
               "evidenceRefs": [
-                "vendor-pricing-1048-2026-12-17"
+                "official-pricing-refresh-1048-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -591,19 +709,18 @@
               "price": null,
               "currency": null,
               "billingInterval": "annually",
-              "billingUnit": "Displayed $8.9/month billed annually; separate AI add-on, currency code not explicit.",
+              "billingUnit": "Displayed $8.90/month billed annually; separate AI add-on, not included in base plan.",
               "evidenceRefs": [
-                "vendor-pricing-1048-2026-12-17"
+                "official-pricing-refresh-1048-2026-12-31"
               ],
               "priceNotes": null
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Official pricing page shows free Local FOSS + Cloud Basic, Pro displayed $6.75/month, Team $10/seat/month and a $499.99 Believer lifetime plan; Enterprise and commercial code licenses are custom. Currency code is not explicitly stated in captured pricing, so paid numeric prices are not normalized. AFFiNE AI is a separate add-on displayed at $8.9/month billed annually, and the AI page says Cloud users receive 10 trial experiences. Licensing differs by component and release.",
+          "pricingNotes": "Free Cloud Basic; Pro $6.75/month; Team $10/seat/month annual; Believer $499.99 one-time; Enterprise and commercial code licenses custom; AFFiNE AI add-on $8.90/month annual. Currency not ISO-qualified. Licensing varies: editor and most client code MIT, backend/native server components source-available under EE license. AI feature experiences are not a full subscription trial.",
           "freePlanEvidenceRefs": [
-            "vendor-pricing-1048-2026-12-17",
-            "vendor-product-1048-2026-12-17"
+            "official-pricing-refresh-1048-2026-12-31"
           ]
         },
         "evidence": [
@@ -630,14 +747,27 @@
             ],
             "reviewer": null,
             "notes": "Official product or documentation evidence; independent review still required."
+          },
+          {
+            "id": "official-pricing-refresh-1048-2026-12-31",
+            "url": "https://affine.pro/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current official AFFiNE pricing: Free Cloud Basic with 10 GB storage, 10 MB max file, 3 members/workspace and 7-day version history; Pro displayed $6.75/month; Team $10/seat/month billed annually (self-hosted Team $10/seat/month annual or $12 monthly); Believer $499.99 one-time; Enterprise and commercial code licenses custom.",
+              "AFFiNE AI add-on is displayed $8.90/month billed annually. Editor and most client code MIT-licensed; backend/native server components are source-available under AFFiNE EE license. No timed subscription trial is listed."
+            ],
+            "reviewer": null,
+            "notes": "Current official AFFiNE pricing page rechecked 2026-12-31; dollar symbols are not ISO-qualified."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source pricing enrichment; independent verification required."
+          "notes": "Draft official-source pricing enrichment; independent verification required. Official source rechecked 2026-12-31; profile remains in_progress pending independent verification."
         },
         "trust": {
           "securityClaims": [],
@@ -750,15 +880,15 @@
         "pricing": {
           "pricingModel": "mixed",
           "freePlan": "yes",
-          "freeTrial": "yes",
+          "freeTrial": "unknown",
           "currency": null,
           "region": "Official vendor pages checked 2026-12-17; paid prices are normalized only when the source explicitly identifies ISO currency.",
           "startingPrice": null,
-          "billingInterval": "unknown",
+          "billingInterval": "monthly",
           "billingUnit": "See individual plan entries; billing units vary by vendor.",
           "minimumSeats": null,
           "pricingPageUrl": "https://appflowy.com/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
@@ -767,9 +897,9 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "$0/month; one workspace owner, up to 100 MB storage and 7-day version history.",
+              "billingUnit": "Free $0/month; one workspace owner, 100 MB storage, 7-day version history; AI meeting notes/transcript/responses have limited feature trial only.",
               "evidenceRefs": [
-                "vendor-pricing-1049-2026-12-17"
+                "official-pricing-refresh-1049-2026-12-31"
               ],
               "priceNotes": "Free plan; no monetary amount is charged."
             },
@@ -779,9 +909,9 @@
               "price": null,
               "currency": null,
               "billingInterval": "annually",
-              "billingUnit": "Displayed $12 per member/month billed annually; currency code not explicit.",
+              "billingUnit": "$12/member/month billed annually ($144/member/year); unlimited members and guests, unlimited storage, 90-day version history.",
               "evidenceRefs": [
-                "vendor-pricing-1049-2026-12-17"
+                "official-pricing-refresh-1049-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -791,19 +921,18 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Displayed $16 per member/month billed monthly; currency code not explicit.",
+              "billingUnit": "$16/member/month billed monthly; same Pro features; unlimited members and guests.",
               "evidenceRefs": [
-                "vendor-pricing-1049-2026-12-17"
+                "official-pricing-refresh-1049-2026-12-31"
               ],
               "priceNotes": null
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Official pricing page lists Personal at $0/month and Pro at displayed $12/member/month billed annually or $16 monthly. The dollar currency code is not explicit in captured page text, so paid amounts are not normalized. Pro has per-member billing; guests are free. AI features have limited trial usage rather than an unrestricted free AI tier.",
+          "pricingNotes": "Personal free; Pro $12/member/month billed annually or $16 monthly. Paid workspaces are billed per member; guests are free. AI meeting notes/transcript/responses are limited-trial features on Personal, not a full Pro subscription trial. Dollar symbols remain text-only.",
           "freePlanEvidenceRefs": [
-            "vendor-pricing-1049-2026-12-17",
-            "vendor-product-1049-2026-12-17"
+            "official-pricing-refresh-1049-2026-12-31"
           ]
         },
         "evidence": [
@@ -830,14 +959,27 @@
             ],
             "reviewer": null,
             "notes": "Official product or documentation evidence; independent review still required."
+          },
+          {
+            "id": "official-pricing-refresh-1049-2026-12-31",
+            "url": "https://appflowy.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current AppFlowy pricing: Personal $0/month with one workspace owner, 100 MB storage, 7-day version history; Pro $12/member/month billed annually ($144/member/year) or $16/member/month billed monthly. Pro has unlimited members charged per member, unlimited storage and 90-day version history.",
+              "AI meeting notes, transcript and AI responses are labeled Limited trial features on Personal; this is not a free trial of the paid Pro subscription. Dollar symbols are not ISO-qualified."
+            ],
+            "reviewer": null,
+            "notes": "Current official AppFlowy pricing page rechecked 2026-12-31."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source pricing enrichment; independent verification required."
+          "notes": "Draft official-source pricing enrichment; independent verification required. Official source rechecked 2026-12-31; profile remains in_progress pending independent verification."
         },
         "trust": {
           "securityClaims": [],
@@ -948,48 +1090,34 @@
         "pricing": {
           "pricingModel": "free",
           "freePlan": "yes",
-          "freeTrial": "unknown",
-          "currency": null,
+          "freeTrial": "no",
+          "currency": "USD",
           "region": "Official vendor pages checked 2026-12-17; paid prices are normalized only when the source explicitly identifies ISO currency.",
-          "startingPrice": null,
+          "startingPrice": 0,
           "billingInterval": "unknown",
           "billingUnit": "See individual plan entries; billing units vary by vendor.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://logseq.com/",
-          "checkedAt": "2026-12-17",
-          "status": "unknown",
+          "pricingPageUrl": null,
+          "checkedAt": "2026-12-31",
+          "status": "requires_confirmation",
           "plans": [
             {
               "name": "Logseq core application",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 0,
+              "currency": "USD",
               "billingInterval": "one_time",
-              "billingUnit": "Open-source local application; no subscription price identified.",
+              "billingUnit": "Free open-source desktop and web app; no commercial license required for personal or company use.",
               "evidenceRefs": [
-                "vendor-pricing-1050-2026-12-17"
-              ],
-              "priceNotes": "Free plan; no monetary amount is charged."
-            },
-            {
-              "name": "Logseq Sync",
-              "status": "unknown",
-              "price": null,
-              "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "Current public pricing not confirmed; historical 2024 beta access was tied to Open Collective contributions and is not a current price claim.",
-              "evidenceRefs": [
-                "vendor-pricing-1050-2026-12-17"
-              ],
-              "priceNotes": null
+                "official-product-refresh-1050-2026-12-31"
+              ]
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Official Logseq materials establish an open-source/local-first application. No current public subscription pricing page was identified in this check. The official 2024 Sync beta article described access for active Open Collective contributors at $5 or $15 per month, but that is historical beta information and must not be treated as current pricing.",
+          "pricingNotes": "Logseq core desktop/web app is free and requires no commercial license. Official Open Collective offers voluntary Backer $5 USD/month and Sponsor $15 USD/month contributions with early access to insider builds and DB/RTC sync beta; these are supporter donations, not a current software subscription price. No dedicated paid pricing page identified.",
           "freePlanEvidenceRefs": [
-            "vendor-pricing-1050-2026-12-17",
-            "vendor-product-1050-2026-12-17"
+            "official-product-refresh-1050-2026-12-31"
           ]
         },
         "evidence": [
@@ -1016,14 +1144,27 @@
             ],
             "reviewer": null,
             "notes": "Official product or documentation evidence; independent review still required."
+          },
+          {
+            "id": "official-product-refresh-1050-2026-12-31",
+            "url": "https://opencollective.com/logseq",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official Logseq Open Collective states the desktop and web apps do not require a commercial license for personal or company use.",
+              "Voluntary monthly contributions: Backers $5 USD/month and Sponsors $15 USD/month; supporters receive early access to insider builds and exclusive access to Logseq DB/RTC sync during the beta. These are donations/supporter tiers, not a commercial software subscription."
+            ],
+            "reviewer": null,
+            "notes": "Current official Logseq Open Collective page checked 2026-12-31."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source pricing enrichment; independent verification required."
+          "notes": "Draft official-source pricing enrichment; independent verification required. Official source rechecked 2026-12-31; profile remains in_progress pending independent verification."
         },
         "trust": {
           "securityClaims": [],
@@ -1142,7 +1283,7 @@
           "billingUnit": "See individual plan entries; billing units vary by vendor.",
           "minimumSeats": null,
           "pricingPageUrl": "https://b3log.org/siyuan/en/pricing.html",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
@@ -1151,9 +1292,9 @@
               "price": null,
               "currency": null,
               "billingInterval": "one_time",
-              "billingUnit": "$0 lifetime; offline, no account required.",
+              "billingUnit": "$0 lifetime; local/offline use, no account required.",
               "evidenceRefs": [
-                "vendor-pricing-1051-2026-12-17"
+                "official-pricing-refresh-1051-2026-12-31"
               ],
               "priceNotes": "Free plan; no monetary amount is charged."
             },
@@ -1163,9 +1304,9 @@
               "price": null,
               "currency": null,
               "billingInterval": "one_time",
-              "billingUnit": "Displayed $64 lifetime; bring your own S3 or WebDAV storage; currency code not explicit.",
+              "billingUnit": "Displayed $64 lifetime; bring your own S3 or WebDAV storage; ISO currency is not explicit.",
               "evidenceRefs": [
-                "vendor-pricing-1051-2026-12-17"
+                "official-pricing-refresh-1051-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -1175,20 +1316,33 @@
               "price": null,
               "currency": null,
               "billingInterval": "one_time",
-              "billingUnit": "Displayed $148 lifetime for 8 GB cloud storage; limited-time offer; currency code not explicit.",
+              "billingUnit": "Displayed $148 lifetime for 8 GB cloud storage; page labels this a limited-time offer; ISO currency is not explicit.",
               "evidenceRefs": [
-                "vendor-pricing-1051-2026-12-17"
+                "official-pricing-refresh-1051-2026-12-31"
               ],
               "priceNotes": null
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Official pricing page states local use is free for life. Optional own-storage sync and backup is displayed $64 lifetime; SiYuan Cloud with 8 GB is displayed $148 lifetime (limited-time offer). Dollar currency code is not explicit, so paid numeric amounts are not normalized. Trial can be started in desktop app under Settings → Account.",
+          "pricingNotes": "Free local use for life. Optional own-storage sync/backup displayed at $64 lifetime; SiYuan Cloud with 8 GB displayed at $148 lifetime as a limited-time offer. Currency code is not explicit; paid numeric prices remain unnormalized. Cloud trial can be started in the desktop app; duration and card terms are not stated.",
           "freePlanEvidenceRefs": [
             "vendor-pricing-1051-2026-12-17",
-            "vendor-product-1051-2026-12-17"
-          ]
+            "vendor-product-1051-2026-12-17",
+            "official-pricing-refresh-1051-2026-12-31"
+          ],
+          "freeTrialEvidenceRefs": [
+            "official-pricing-refresh-1051-2026-12-31"
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "full_featured",
+            "notes": "Official page offers a cloud free-trial option; duration and card terms not stated.",
+            "evidenceRefs": [
+              "official-pricing-refresh-1051-2026-12-31"
+            ]
+          }
         },
         "evidence": [
           {
@@ -1214,14 +1368,26 @@
             ],
             "reviewer": null,
             "notes": "Official product or documentation evidence; independent review still required."
+          },
+          {
+            "id": "official-pricing-refresh-1051-2026-12-31",
+            "url": "https://b3log.org/siyuan/en/pricing.html",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official pricing page lists free local use, lifetime own-storage sync/backup and SiYuan Cloud lifetime offers; SiYuan Cloud includes an in-app free-trial option."
+            ],
+            "reviewer": null,
+            "notes": "Official vendor source rechecked 2026-12-31; independent claim review remains required."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source pricing enrichment; independent verification required."
+          "notes": "Official-source pricing refresh completed 2026-12-31; profile remains in_progress pending independent claim-level review. No verified status assigned."
         },
         "trust": {
           "securityClaims": [],
@@ -1335,14 +1501,14 @@
           "pricingModel": "mixed",
           "freePlan": "yes",
           "freeTrial": "yes",
-          "currency": null,
+          "currency": "EUR",
           "region": "Official vendor pages checked 2026-12-17; paid prices are normalized only when the source explicitly identifies ISO currency.",
-          "startingPrice": null,
-          "billingInterval": "unknown",
+          "startingPrice": 2.99,
+          "billingInterval": "monthly",
           "billingUnit": "See individual plan entries; billing units vary by vendor.",
           "minimumSeats": null,
           "pricingPageUrl": "https://joplinapp.org/plans/",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
@@ -1351,11 +1517,34 @@
               "price": 2.99,
               "currency": "EUR",
               "billingInterval": "monthly",
-              "billingUnit": "€2.99/month; annual billing equivalent €2.40/month (€28.69/year).",
+              "billingUnit": "€2.99/month; annual billing equivalent €2.40/month (€28.69/year). 2 GB storage; 10 MB per note/attachment.",
               "evidenceRefs": [
-                "vendor-pricing-1052-2026-12-17"
+                "official-pricing-refresh-1052-2026-12-31"
               ],
-              "priceNotes": null
+              "priceNotes": null,
+              "priceOptions": [
+                {
+                  "price": 2.99,
+                  "currency": "EUR",
+                  "billingInterval": "monthly",
+                  "status": "current",
+                  "checkedAt": "2026-12-31",
+                  "evidenceRefs": [
+                    "official-pricing-refresh-1052-2026-12-31"
+                  ]
+                },
+                {
+                  "price": 2.4,
+                  "currency": "EUR",
+                  "billingInterval": "annually",
+                  "billingUnit": "€28.69/year",
+                  "status": "current",
+                  "checkedAt": "2026-12-31",
+                  "evidenceRefs": [
+                    "official-pricing-refresh-1052-2026-12-31"
+                  ]
+                }
+              ]
             },
             {
               "name": "Joplin Cloud Pro",
@@ -1363,11 +1552,34 @@
               "price": 5.99,
               "currency": "EUR",
               "billingInterval": "monthly",
-              "billingUnit": "€5.99/month; annual billing equivalent €4.79/month (€57.48/year).",
+              "billingUnit": "€5.99/month; annual billing equivalent €4.79/month (€57.48/year). 30 GB storage; 200 MB per note/attachment.",
               "evidenceRefs": [
-                "vendor-pricing-1052-2026-12-17"
+                "official-pricing-refresh-1052-2026-12-31"
               ],
-              "priceNotes": null
+              "priceNotes": null,
+              "priceOptions": [
+                {
+                  "price": 5.99,
+                  "currency": "EUR",
+                  "billingInterval": "monthly",
+                  "status": "current",
+                  "checkedAt": "2026-12-31",
+                  "evidenceRefs": [
+                    "official-pricing-refresh-1052-2026-12-31"
+                  ]
+                },
+                {
+                  "price": 4.79,
+                  "currency": "EUR",
+                  "billingInterval": "annually",
+                  "billingUnit": "€57.48/year",
+                  "status": "current",
+                  "checkedAt": "2026-12-31",
+                  "evidenceRefs": [
+                    "official-pricing-refresh-1052-2026-12-31"
+                  ]
+                }
+              ]
             },
             {
               "name": "Joplin Cloud Pro 100 GB",
@@ -1375,11 +1587,34 @@
               "price": 9.99,
               "currency": "EUR",
               "billingInterval": "monthly",
-              "billingUnit": "€9.99/month; annual billing equivalent €7.99/month (€95.88/year).",
+              "billingUnit": "€9.99/month; annual billing equivalent €7.99/month (€95.88/year). 100 GB storage; 200 MB per note/attachment.",
               "evidenceRefs": [
-                "vendor-pricing-1052-2026-12-17"
+                "official-pricing-refresh-1052-2026-12-31"
               ],
-              "priceNotes": null
+              "priceNotes": null,
+              "priceOptions": [
+                {
+                  "price": 9.99,
+                  "currency": "EUR",
+                  "billingInterval": "monthly",
+                  "status": "current",
+                  "checkedAt": "2026-12-31",
+                  "evidenceRefs": [
+                    "official-pricing-refresh-1052-2026-12-31"
+                  ]
+                },
+                {
+                  "price": 7.99,
+                  "currency": "EUR",
+                  "billingInterval": "annually",
+                  "billingUnit": "€95.88/year",
+                  "status": "current",
+                  "checkedAt": "2026-12-31",
+                  "evidenceRefs": [
+                    "official-pricing-refresh-1052-2026-12-31"
+                  ]
+                }
+              ]
             },
             {
               "name": "Joplin Cloud Teams",
@@ -1387,21 +1622,45 @@
               "price": 7.99,
               "currency": "EUR",
               "billingInterval": "monthly",
-              "billingUnit": "Per user; minimum 2 users; annual equivalent €6.69/month (€80.28/year).",
+              "billingUnit": "€7.99/user/month; annual equivalent €6.69/user/month (€80.28/user/year); minimum 2 users.",
               "evidenceRefs": [
-                "vendor-pricing-1052-2026-12-17"
+                "official-pricing-refresh-1052-2026-12-31"
               ],
-              "priceNotes": null
+              "priceNotes": null,
+              "priceOptions": [
+                {
+                  "price": 7.99,
+                  "currency": "EUR",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per user; minimum 2 users",
+                  "status": "current",
+                  "checkedAt": "2026-12-31",
+                  "evidenceRefs": [
+                    "official-pricing-refresh-1052-2026-12-31"
+                  ]
+                },
+                {
+                  "price": 6.69,
+                  "currency": "EUR",
+                  "billingInterval": "annually",
+                  "billingUnit": "€80.28/user/year; minimum 2 users",
+                  "status": "current",
+                  "checkedAt": "2026-12-31",
+                  "evidenceRefs": [
+                    "official-pricing-refresh-1052-2026-12-31"
+                  ]
+                }
+              ]
             },
             {
               "name": "Joplin Server Business 2–10 users",
               "status": "available",
               "price": 3.33,
               "currency": "EUR",
-              "billingInterval": "monthly",
-              "billingUnit": "Per user, billed annually (€40.00/user/year).",
+              "billingInterval": "annually",
+              "billingUnit": "€40.00/user/year; self-hosted business tier.",
               "evidenceRefs": [
-                "vendor-pricing-1052-2026-12-17"
+                "official-pricing-refresh-1052-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -1410,10 +1669,10 @@
               "status": "available",
               "price": 2.92,
               "currency": "EUR",
-              "billingInterval": "monthly",
-              "billingUnit": "Per user, billed annually (€35.00/user/year).",
+              "billingInterval": "annually",
+              "billingUnit": "€35.00/user/year; self-hosted business tier.",
               "evidenceRefs": [
-                "vendor-pricing-1052-2026-12-17"
+                "official-pricing-refresh-1052-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -1422,21 +1681,34 @@
               "status": "available",
               "price": 2.5,
               "currency": "EUR",
-              "billingInterval": "monthly",
-              "billingUnit": "Per user, billed annually (€30.00/user/year).",
+              "billingInterval": "annually",
+              "billingUnit": "€30.00/user/year; self-hosted business tier.",
               "evidenceRefs": [
-                "vendor-pricing-1052-2026-12-17"
+                "official-pricing-refresh-1052-2026-12-31"
               ],
               "priceNotes": null
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Official plans page lists Joplin Cloud Basic €2.99/month (annual equivalent €2.40/month; €28.69/year), Pro €5.99/month (annual equivalent €4.79; €57.48/year), Pro 100 GB €9.99/month (annual equivalent €7.99; €95.88/year), and Teams €7.99/month per user (annual equivalent €6.69; €80.28/year; minimum 2 users). Joplin Server Business is self-hosted and priced annually per user by seat band: €3.33 (2–10), €2.92 (11–50), €2.50 (51+). 14-day trial.",
+          "pricingNotes": "Joplin app is free/open source; Joplin Cloud Basic €2.99/month (annual equivalent €2.40/month; €28.69/year), Pro €5.99 (€4.79 annual equivalent; €57.48/year), Pro 100 GB €9.99 (€7.99; €95.88/year), Teams €7.99/user (annual €6.69; €80.28/year; minimum 2 users). Joplin Server Business is self-hosted and annually priced by seat band: €3.33 (2–10), €2.92 (11–50), €2.50 (51+). 14-day free trial.",
           "freePlanEvidenceRefs": [
             "vendor-pricing-1052-2026-12-17",
-            "vendor-product-1052-2026-12-17"
-          ]
+            "vendor-product-1052-2026-12-17",
+            "official-pricing-refresh-1052-2026-12-31"
+          ],
+          "freeTrialEvidenceRefs": [
+            "official-pricing-refresh-1052-2026-12-31"
+          ],
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "unknown",
+            "trialType": "full_featured",
+            "notes": "14-day Joplin Cloud trial; cancel during trial to avoid charges.",
+            "evidenceRefs": [
+              "official-pricing-refresh-1052-2026-12-31"
+            ]
+          }
         },
         "evidence": [
           {
@@ -1462,14 +1734,26 @@
             ],
             "reviewer": null,
             "notes": "Official product or documentation evidence; independent review still required."
+          },
+          {
+            "id": "official-pricing-refresh-1052-2026-12-31",
+            "url": "https://joplinapp.org/plans/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official plans page lists current Joplin Cloud monthly and annual prices in EUR, storage/attachment limits, seat minimums, self-hosted Server Business seat bands and a 14-day trial."
+            ],
+            "reviewer": null,
+            "notes": "Official vendor source rechecked 2026-12-31; independent claim review remains required."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source pricing enrichment; independent verification required."
+          "notes": "Official-source pricing refresh completed 2026-12-31; profile remains in_progress pending independent claim-level review. No verified status assigned."
         },
         "trust": {
           "securityClaims": [],
@@ -1584,11 +1868,11 @@
           "currency": null,
           "region": "Official vendor pages checked 2026-12-17; paid prices are normalized only when the source explicitly identifies ISO currency.",
           "startingPrice": null,
-          "billingInterval": "unknown",
+          "billingInterval": "annually",
           "billingUnit": "See individual plan entries; billing units vary by vendor.",
           "minimumSeats": null,
           "pricingPageUrl": "https://standardnotes.com/plans",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
@@ -1599,7 +1883,7 @@
               "billingInterval": "annually",
               "billingUnit": "Free; end-to-end encryption, unlimited device sync, plain-text notes and offline access.",
               "evidenceRefs": [
-                "vendor-pricing-1053-2026-12-17"
+                "official-pricing-refresh-1053-2026-12-31"
               ],
               "priceNotes": "Free plan; no monetary amount is charged."
             },
@@ -1609,9 +1893,9 @@
               "price": null,
               "currency": null,
               "billingInterval": "annually",
-              "billingUnit": "Displayed $90/year; currency code not explicit.",
+              "billingUnit": "Displayed $90/year; currency code not explicit. Includes full editor, spreadsheets, web clipper and one-year note history.",
               "evidenceRefs": [
-                "vendor-pricing-1053-2026-12-17"
+                "official-pricing-refresh-1053-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -1621,20 +1905,33 @@
               "price": null,
               "currency": null,
               "billingInterval": "annually",
-              "billingUnit": "Displayed $120/year; currency code not explicit; includes 100 GB encrypted file storage and sharing for up to 5 accounts.",
+              "billingUnit": "Displayed $120/year; currency code not explicit. Includes 100 GB encrypted storage and subscription sharing for up to 5 accounts.",
               "evidenceRefs": [
-                "vendor-pricing-1053-2026-12-17"
+                "official-pricing-refresh-1053-2026-12-31"
               ],
               "priceNotes": null
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Official plans page lists Standard free, Productivity displayed $90/year and Professional displayed $120/year. Currency code is not explicitly stated in captured page text, so paid prices are not normalized. No free trial; refund windows are 14 days for Productivity and 90 days for Professional.",
+          "pricingNotes": "Standard is free. Productivity is displayed at $90/year and Professional at $120/year; ISO currency is not explicit in the page text, so numeric prices remain unnormalized. No free trial. Refund window is 14 days for Productivity and 90 days for Professional; refund periods are not trials.",
           "freePlanEvidenceRefs": [
             "vendor-pricing-1053-2026-12-17",
-            "vendor-product-1053-2026-12-17"
-          ]
+            "vendor-product-1053-2026-12-17",
+            "official-pricing-refresh-1053-2026-12-31"
+          ],
+          "freeTrialEvidenceRefs": [
+            "official-pricing-refresh-1053-2026-12-31"
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "unknown",
+            "notes": "Official source confirms no free trial; any refund window is not a trial.",
+            "evidenceRefs": [
+              "official-pricing-refresh-1053-2026-12-31"
+            ]
+          }
         },
         "evidence": [
           {
@@ -1660,14 +1957,26 @@
             ],
             "reviewer": null,
             "notes": "Official product or documentation evidence; independent review still required."
+          },
+          {
+            "id": "official-pricing-refresh-1053-2026-12-31",
+            "url": "https://standardnotes.com/plans",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official plans page lists Standard free, Productivity $90/year and Professional $120/year; confirms there is no free trial and distinguishes refund windows of 14 and 90 days."
+            ],
+            "reviewer": null,
+            "notes": "Official vendor source rechecked 2026-12-31; independent claim review remains required."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source pricing enrichment; independent verification required."
+          "notes": "Official-source pricing refresh completed 2026-12-31; profile remains in_progress pending independent claim-level review. No verified status assigned."
         },
         "trust": {
           "securityClaims": [],
@@ -1786,7 +2095,7 @@
           "billingUnit": "See individual plan entries; billing units vary by vendor.",
           "minimumSeats": 2,
           "pricingPageUrl": "https://www.morgen.so/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
@@ -1795,9 +2104,9 @@
               "price": null,
               "currency": null,
               "billingInterval": "annually",
-              "billingUnit": "Displayed 15/month billed yearly; localized currency is EUR in eurozone and USD elsewhere.",
+              "billingUnit": "Usual displayed price $15/month billed yearly; current New Year offer $12/month equivalent billed yearly when subscribed by 2027-02-14. Currency is localized and not ISO-qualified.",
               "evidenceRefs": [
-                "vendor-pricing-1054-2026-12-17"
+                "official-pricing-refresh-1054-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -1807,9 +2116,9 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Displayed 30/month billed monthly; localized currency varies by billing region.",
+              "billingUnit": "Usual displayed price $30/month; current New Year offer $24/month when subscribed by 2027-02-14. Currency is localized and not ISO-qualified.",
               "evidenceRefs": [
-                "vendor-pricing-1054-2026-12-17"
+                "official-pricing-refresh-1054-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -1819,9 +2128,9 @@
               "price": null,
               "currency": null,
               "billingInterval": "annually",
-              "billingUnit": "Displayed 10/seat/month billed yearly; minimum 2 seats; localized currency varies.",
+              "billingUnit": "$10/seat/month billed yearly; minimum 2 seats. Currency is localized and not ISO-qualified.",
               "evidenceRefs": [
-                "vendor-pricing-1054-2026-12-17"
+                "official-pricing-refresh-1054-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -1831,20 +2140,33 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Displayed 25/seat/month billed monthly; minimum 2 seats; localized currency varies.",
+              "billingUnit": "$25/seat/month billed monthly; minimum 2 seats. Currency is localized and not ISO-qualified.",
               "evidenceRefs": [
-                "vendor-pricing-1054-2026-12-17"
+                "official-pricing-refresh-1054-2026-12-31"
               ],
               "priceNotes": null
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Official pricing page states there is no permanent free plan; the 14-day full-feature trial requires no card. Morgen Pro is displayed $15/month billed yearly or $30 monthly. Teams are displayed $10/seat/month billed yearly or $25 monthly, with 2-seat minimum. Vendor says Paddle bills in EUR in eurozone and USD elsewhere and page displays local currency; price records are not normalized because exact regional currency can vary.",
+          "pricingNotes": "No permanent free plan. Full-featured 14-day trial with no card. Pro usual $15/month billed yearly or $30 monthly; New Year offer is $12/month yearly-equivalent or $24 monthly if subscribed by 2027-02-14. Teams are $10/seat/month yearly or $25 monthly, minimum 2 seats. 30-day money-back guarantee is separate from the 14-day trial. Prices are localized; ISO currency not normalized.",
           "freePlanEvidenceRefs": [
             "vendor-pricing-1054-2026-12-17",
-            "vendor-product-1054-2026-12-17"
-          ]
+            "vendor-product-1054-2026-12-17",
+            "official-pricing-refresh-1054-2026-12-31"
+          ],
+          "freeTrialEvidenceRefs": [
+            "official-pricing-refresh-1054-2026-12-31"
+          ],
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "no",
+            "trialType": "full_featured",
+            "notes": "14-day full-featured trial; no card required.",
+            "evidenceRefs": [
+              "official-pricing-refresh-1054-2026-12-31"
+            ]
+          }
         },
         "evidence": [
           {
@@ -1870,14 +2192,26 @@
             ],
             "reviewer": null,
             "notes": "Official product or documentation evidence; independent review still required."
+          },
+          {
+            "id": "official-pricing-refresh-1054-2026-12-31",
+            "url": "https://www.morgen.so/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official pricing page states 14-day no-card trial; Pro and Teams prices, monthly/annual billing, 2-seat minimum for Teams and 30-day money-back policy."
+            ],
+            "reviewer": null,
+            "notes": "Official vendor source rechecked 2026-12-31; independent claim review remains required."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source pricing enrichment; independent verification required."
+          "notes": "Official-source pricing refresh completed 2026-12-31; profile remains in_progress pending independent claim-level review. No verified status assigned."
         },
         "trust": {
           "securityClaims": [],
@@ -1992,11 +2326,11 @@
           "currency": null,
           "region": "Official vendor pages checked 2026-12-17; paid prices are normalized only when the source explicitly identifies ISO currency.",
           "startingPrice": null,
-          "billingInterval": "unknown",
+          "billingInterval": "monthly",
           "billingUnit": "See individual plan entries; billing units vary by vendor.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://www.routine.co/pricing",
-          "checkedAt": "2026-12-17",
+          "pricingPageUrl": "https://routine.co/pricing",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
@@ -2005,9 +2339,9 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Free forever; tasks, calendars, notes and 250 AI credits.",
+              "billingUnit": "Free forever; tasks, calendars, notes, AI assistant, voice commands, offline mode, 3 integrations, 3 custom databases and 250 AI credits.",
               "evidenceRefs": [
-                "vendor-pricing-1055-2026-12-17"
+                "official-pricing-refresh-1055-2026-12-31"
               ],
               "priceNotes": "Free plan; no monetary amount is charged."
             },
@@ -2017,9 +2351,9 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Displayed $5/month; currency code not explicit.",
+              "billingUnit": "Displayed $5/month; cancel anytime; currency code not explicit.",
               "evidenceRefs": [
-                "vendor-pricing-1055-2026-12-17"
+                "official-pricing-refresh-1055-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -2029,9 +2363,9 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Displayed $10/month; currency code not explicit.",
+              "billingUnit": "Displayed $10/month; cancel anytime; includes AI meeting notes, agents, automations and 7,000 AI credits.",
               "evidenceRefs": [
-                "vendor-pricing-1055-2026-12-17"
+                "official-pricing-refresh-1055-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -2041,9 +2375,9 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Displayed $15 per seat/month; currency code not explicit.",
+              "billingUnit": "Displayed $15/seat/month; cancel anytime; includes team workspace, access control, versioning and 10,000 AI credits/seat.",
               "evidenceRefs": [
-                "vendor-pricing-1055-2026-12-17"
+                "official-pricing-refresh-1055-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -2055,18 +2389,31 @@
               "billingInterval": "custom",
               "billingUnit": "Contact sales for custom enterprise terms.",
               "evidenceRefs": [
-                "vendor-pricing-1055-2026-12-17"
+                "official-pricing-refresh-1055-2026-12-31"
               ],
               "priceNotes": null
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Official pricing page lists Free, Personal displayed $5/month, Professional $10/month, Business $15/seat/month and Enterprise custom. Currency code is not explicitly stated in captured page text, so paid numeric prices are not normalized. Free includes tasks, calendars, notes and 250 AI credits; paid tiers add integrations, databases, AI capabilities and team administration.",
+          "pricingNotes": "Official page lists Free, Personal displayed $5/month, Professional $10/month, Business $15/seat/month and Enterprise custom. Currency code is not explicit, so paid numeric prices remain unnormalized. Free includes 250 AI credits; Personal 500; Professional 7,000; Business 10,000 per seat. Trial terms are not stated.",
           "freePlanEvidenceRefs": [
             "vendor-pricing-1055-2026-12-17",
-            "vendor-product-1055-2026-12-17"
-          ]
+            "vendor-product-1055-2026-12-17",
+            "official-pricing-refresh-1055-2026-12-31"
+          ],
+          "freeTrialEvidenceRefs": [
+            "official-pricing-refresh-1055-2026-12-31"
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "unknown",
+            "notes": "Official source did not state a timed free trial; duration and card terms remain unknown.",
+            "evidenceRefs": [
+              "official-pricing-refresh-1055-2026-12-31"
+            ]
+          }
         },
         "evidence": [
           {
@@ -2092,14 +2439,26 @@
             ],
             "reviewer": null,
             "notes": "Official product or documentation evidence; independent review still required."
+          },
+          {
+            "id": "official-pricing-refresh-1055-2026-12-31",
+            "url": "https://routine.co/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official Routine pricing page lists Free, Personal $5/month, Professional $10/month, Business $15/seat/month and Enterprise custom; includes AI-credit allowances and feature tiers."
+            ],
+            "reviewer": null,
+            "notes": "Official vendor source rechecked 2026-12-31; independent claim review remains required."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source pricing enrichment; independent verification required."
+          "notes": "Official-source pricing refresh completed 2026-12-31; profile remains in_progress pending independent claim-level review. No verified status assigned."
         },
         "trust": {
           "securityClaims": [],

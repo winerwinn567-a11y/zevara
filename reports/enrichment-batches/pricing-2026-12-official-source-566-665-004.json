@@ -61,7 +61,7 @@
           "billingUnit": "One Pilot free forever for up to 10 users and 3,000 records. Paid editions show Standard-user rates of $12, $30, $42 and $50 per user/month; currency code not explicit for those displayed amounts.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.vtiger.com/pricing/",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-26",
           "status": "current",
           "plans": [
             {
@@ -78,10 +78,10 @@
             {
               "name": "One Growth",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 12,
+              "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Standard user displayed at $12/user/month; single-app user not offered for this edition; annual/monthly selector is present.",
+              "billingUnit": "Standard user USD 12/user/month; local taxes extra.",
               "evidenceRefs": [
                 "vtiger-pricing-20261217"
               ],
@@ -90,53 +90,103 @@
             {
               "name": "One Professional",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 30,
+              "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Standard user displayed at $30/user/month; Single App user displayed at $20/user/month.",
+              "billingUnit": "Standard user USD 30/user/month; local taxes extra.",
               "evidenceRefs": [
                 "vtiger-pricing-20261217"
               ],
-              "priceNotes": "Dollar symbol shown without an explicit ISO currency code; page has annual/monthly selector."
+              "priceNotes": "Dollar symbol shown without an explicit ISO currency code; page has annual/monthly selector.",
+              "priceOptions": [
+                {
+                  "price": 20,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "Single App user, USD per user/month",
+                  "status": "current",
+                  "checkedAt": "2026-12-26",
+                  "evidenceRefs": [
+                    "vtiger-pricing-20261217"
+                  ]
+                }
+              ]
             },
             {
               "name": "One Enterprise",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 42,
+              "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Standard user displayed at $42/user/month; Single App user displayed at $30/user/month.",
+              "billingUnit": "Standard user USD 42/user/month; local taxes extra.",
               "evidenceRefs": [
                 "vtiger-pricing-20261217"
               ],
-              "priceNotes": "Dollar symbol shown without an explicit ISO currency code; page has annual/monthly selector."
+              "priceNotes": "Dollar symbol shown without an explicit ISO currency code; page has annual/monthly selector.",
+              "priceOptions": [
+                {
+                  "price": 30,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "Single App user, USD per user/month",
+                  "status": "current",
+                  "checkedAt": "2026-12-26",
+                  "evidenceRefs": [
+                    "vtiger-pricing-20261217"
+                  ]
+                }
+              ]
             },
             {
               "name": "One AI",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 50,
+              "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Standard user displayed at $50/user/month; Single App user displayed at $38/user/month.",
+              "billingUnit": "Standard user USD 50/user/month; local taxes extra.",
               "evidenceRefs": [
                 "vtiger-pricing-20261217"
               ],
-              "priceNotes": "Dollar symbol shown without an explicit ISO currency code; page has annual/monthly selector."
+              "priceNotes": "Dollar symbol shown without an explicit ISO currency code; page has annual/monthly selector.",
+              "priceOptions": [
+                {
+                  "price": 38,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "Single App user, USD per user/month",
+                  "status": "current",
+                  "checkedAt": "2026-12-26",
+                  "evidenceRefs": [
+                    "vtiger-pricing-20261217"
+                  ]
+                }
+              ]
             }
-          ]
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "no",
+            "trialType": "unknown",
+            "notes": "Official pricing page states free trial without credit card; no duration specified.",
+            "evidenceRefs": [
+              "vtiger-pricing-20261217"
+            ]
+          },
+          "pricingNotes": "undefined Current official page rechecked 2026-12-26: Standard-user monthly rates $12/$30/$42/$50 for Growth/Professional/Enterprise/AI; Single App rates $20/$30/$38 for Professional/Enterprise/AI. One Pilot Free is $0, max 10 users and 3,000 records. Local taxes extra; trial no card, duration unstated."
         },
         "evidence": [
           {
             "id": "vtiger-pricing-20261217",
             "url": "https://www.vtiger.com/pricing/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-17",
+            "checkedAt": "2026-12-26",
             "supports": [
-              "Official pricing page offers One Pilot free forever for up to 10 users and 3,000 records.",
-              "Paid editions list Standard-user displayed prices: One Growth $12, One Professional $30, One Enterprise $42, One AI $50 per user/month.",
-              "Single App user rates are listed for Professional ($20), Enterprise ($30), and AI ($38) per user/month.",
-              "Pricing page says free trial without credit card; no duration stated.",
-              "One Pilot lists 1,000 emails/month and 3GB storage."
+              "One Pilot free forever: up to 10 users, 3,000 records and 1,000 emails/month.",
+              "One Growth: Standard user USD 12/user/month; Single App user not offered.",
+              "One Professional: Standard user USD 30/user/month; Single App user USD 20/user/month.",
+              "One Enterprise: Standard user USD 42/user/month; Single App user USD 30/user/month.",
+              "One AI: Standard user USD 50/user/month; Single App user USD 38/user/month.",
+              "Free trial without credit card; page does not state trial duration. Local taxes are extra."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
@@ -192,7 +242,7 @@
         },
         "pricing": {
           "pricingModel": "subscription",
-          "freePlan": "yes",
+          "freePlan": "no",
           "freePlanEvidenceRefs": [
             "fresha-pricing-20261217"
           ],
@@ -201,28 +251,59 @@
             "fresha-pricing-20261217"
           ],
           "currency": null,
-          "region": "US page",
+          "region": "Country-localized pricing; amounts differ by selected market and currency.",
           "startingPrice": null,
           "billingInterval": "monthly",
-          "billingUnit": "Core Fresha for Business supports unlimited bookings at no extra cost when bookings come from the business's own website, Instagram or Facebook; marketplace-acquired new clients can incur a one-time fee. Optional paid add-ons and payment processing fees apply.",
+          "billingUnit": "Independent is a monthly plan for one bookable team member; Team is charged per bookable team member/month; Enterprise is custom for businesses with more than 20 team members. Pricing is localized by country. A 7-day trial is available to teams without a credit card. Direct bookings from the business's own website, Instagram and Facebook have no per-booking fee; marketplace-acquired new clients and optional add-ons/communications may incur separate fees.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.fresha.com/pricing",
-          "checkedAt": "2026-12-17",
-          "status": "current",
+          "checkedAt": "2026-12-30",
+          "status": "requires_confirmation",
           "plans": [
             {
-              "name": "Fresha for Business core",
+              "name": "Independent",
               "status": "available",
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Unlimited bookings at no extra cost for clients coming through the business's own website, Instagram and Facebook; a one-time fee may apply to new clients acquired through Fresha Marketplace.",
+              "billingUnit": "Monthly subscription for one bookable team member; amount is country-localized.",
               "evidenceRefs": [
-                "fresha-pricing-20261217"
-              ],
-              "priceNotes": "The core offering is described as no extra cost for the stated booking channels, not as an unconditional free subscription."
+                "fresha-pricing-current-2026-12-30"
+              ]
+            },
+            {
+              "name": "Team",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "Monthly subscription per bookable team member; amount is country-localized.",
+              "evidenceRefs": [
+                "fresha-pricing-current-2026-12-30"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom rates for businesses with more than 20 team members.",
+              "evidenceRefs": [
+                "fresha-pricing-current-2026-12-30"
+              ]
             }
-          ]
+          ],
+          "pricingNotes": "Correction: Fresha for Business is not a universally free subscription. Current official page lists Independent and Team paid monthly subscriptions, with country-specific prices and currency selectors; Enterprise is custom for 20+ team members. Teams have a 7-day trial with no card. Direct bookings from own website, Instagram and Facebook have no per-booking fee; marketplace new-client fees and optional add-ons/communications are region- and usage-dependent. Do not publish a global starting price from a localized page.",
+          "trialDetails": {
+            "durationDays": 7,
+            "creditCardRequired": "no",
+            "trialType": "limited",
+            "notes": "Official pricing FAQ states businesses with teams receive a 7-day free trial without a credit card.",
+            "evidenceRefs": [
+              "fresha-pricing-current-2026-12-30"
+            ]
+          }
         },
         "evidence": [
           {
@@ -240,6 +321,22 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Fresha pricing page checked 2026-12-17. Core no-extra-cost statement is conditional on customer acquisition channel; fee amounts remain text because ISO currency code is not stated."
+          },
+          {
+            "id": "fresha-pricing-current-2026-12-30",
+            "url": "https://www.fresha.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Official pricing page lists paid Independent and Team monthly subscription plans; price and currency are localized by country.",
+              "Enterprise rates are custom for businesses with more than 20 team members.",
+              "Businesses with teams have a 7-day free trial with no credit card required.",
+              "Direct bookings from the business's own website, Instagram and Facebook have no per-booking fee; marketplace-acquired new clients may incur a one-time fee depending on region.",
+              "Optional add-ons and communications are separately priced or usage-based."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {

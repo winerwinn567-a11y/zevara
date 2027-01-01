@@ -97,10 +97,10 @@
           "region": "USD; pricing page displays monthly-equivalent prices with annual billing selected.",
           "startingPrice": 0,
           "billingInterval": "monthly",
-          "billingUnit": "Free for individuals; Premium $65/site/month and Ultimate $249/site/month billed annually, plus $12/user/month for additional collaborators; Enterprise custom.",
+          "billingUnit": "Premium $125/site/month annual or $150 monthly; Ultimate $250/site/month annual or $300 monthly; additional collaborators $12/user/month annual or $15 monthly; Enterprise custom.",
           "status": "current",
           "pricingPageUrl": "https://www.gitbook.com/pricing",
-          "checkedAt": "2026-12-15",
+          "checkedAt": "2026-12-27",
           "plans": [
             {
               "name": "Free",
@@ -116,23 +116,71 @@
             {
               "name": "Premium",
               "status": "available",
-              "price": 65,
+              "price": 125,
               "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "$65 per site/month with annual billing selected; additional collaborators $12/user/month.",
+              "billingInterval": "annually",
+              "billingUnit": "$125/site/month billed annually or $150/site/month monthly; includes $50 AI credits (5,000 credits); additional users $12/user/month annual or $15 monthly.",
               "evidenceRefs": [
                 "416-price"
+              ],
+              "priceOptions": [
+                {
+                  "price": 125,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "per site/month, billed annually",
+                  "status": "current",
+                  "checkedAt": "2026-12-27",
+                  "evidenceRefs": [
+                    "416-price"
+                  ]
+                },
+                {
+                  "price": 150,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per site/month",
+                  "status": "current",
+                  "checkedAt": "2026-12-27",
+                  "evidenceRefs": [
+                    "416-price"
+                  ]
+                }
               ]
             },
             {
               "name": "Ultimate",
               "status": "available",
-              "price": 249,
+              "price": 250,
               "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "$249 per site/month with annual billing selected; additional collaborators $12/user/month.",
+              "billingInterval": "annually",
+              "billingUnit": "$250/site/month billed annually or $300/site/month monthly; includes $100 AI credits (10,000 credits); additional users $12/user/month annual or $15 monthly.",
               "evidenceRefs": [
                 "416-price"
+              ],
+              "priceOptions": [
+                {
+                  "price": 250,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "per site/month, billed annually",
+                  "status": "current",
+                  "checkedAt": "2026-12-27",
+                  "evidenceRefs": [
+                    "416-price"
+                  ]
+                },
+                {
+                  "price": 300,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per site/month",
+                  "status": "current",
+                  "checkedAt": "2026-12-27",
+                  "evidenceRefs": [
+                    "416-price"
+                  ]
+                }
               ]
             },
             {
@@ -183,26 +231,74 @@
               "evidenceRefs": [
                 "416-price"
               ]
+            },
+            {
+              "metric": "ai_credits",
+              "planName": "Premium",
+              "value": 5000,
+              "unit": "credits/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "416-price"
+              ]
+            },
+            {
+              "metric": "ai_credits",
+              "planName": "Ultimate",
+              "value": 10000,
+              "unit": "credits/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "416-price"
+              ]
+            },
+            {
+              "metric": "additional_collaborator_price",
+              "planName": "Premium",
+              "value": 15,
+              "unit": "USD/user/month monthly",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "416-price"
+              ]
+            },
+            {
+              "metric": "additional_collaborator_price",
+              "planName": "Ultimate",
+              "value": 15,
+              "unit": "USD/user/month monthly",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "416-price"
+              ]
             }
           ],
-          "pricingNotes": "Premium and Ultimate are per-site monthly-equivalent prices with annual billing selected; collaborator seats are charged separately at $12/user/month. Do not describe these as month-to-month rates. Enterprise is custom."
+          "pricingNotes": "Free individual plan: one user, public documentation site. Premium $125/site/month billed annually or $150 monthly, plus $12/user/month annual or $15 monthly for collaborators; includes $50 AI credits (5,000). Ultimate $250/site/month annual or $300 monthly, plus collaborators; includes $100 AI credits (10,000). Enterprise custom. Annual billing is 2 months free. Premium and Ultimate both advertise a 14-day free trial; current page does not state card requirement."
         },
         "evidence": [
           {
             "id": "416-price",
             "url": "https://www.gitbook.com/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
+            "checkedAt": "2026-12-27",
             "supports": [
-              "Free plan is available for individuals.",
-              "Premium is $65 per site/month and Ultimate is $249 per site/month with annual billing selected.",
-              "Additional collaborators cost $12 per user/month.",
-              "Enterprise pricing is customized.",
-              "Paid site plans advertise a 14-day free trial."
+              "Free individual plan for one user; published documentation site.",
+              "Premium $125/site/month annual or $150 monthly; $12/user/month annual or $15 monthly collaborator seats; $50 AI credits (5,000).",
+              "Ultimate $250/site/month annual or $300 monthly; collaborator seats same; $100 AI credits (10,000).",
+              "Annual billing gives 2 months free; paid site plans offer 14-day trial; card requirement not stated in current capture.",
+              "Enterprise custom contract/invoicing, SAML/SCIM, custom integrations and dedicated support."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official pricing page checked; displayed amounts are monthly equivalents under annual billing."
+            "notes": "Official GitBook pricing page checked 2026-12-27; updated current annual/monthly site prices and AI credit allowances."
           }
         ],
         "review": {
@@ -308,7 +404,7 @@
           "billingUnit": "Starter $0/month; Pro $250/month billed annually; Enterprise custom pricing.",
           "status": "current",
           "pricingPageUrl": "https://readme.com/pricing",
-          "checkedAt": "2026-12-15",
+          "checkedAt": "2026-12-27",
           "plans": [
             {
               "name": "Starter",
@@ -358,22 +454,23 @@
               ]
             }
           ],
-          "pricingNotes": "Pro is explicitly displayed as $250/month billed annually. Official documentation describes monthly and annual billing options generally, but the retrieved price listing only states the annual Pro rate; do not infer a monthly Pro price."
+          "pricingNotes": "Starter $0/month, one project. Pro $250/month billed annually, one project; Enterprise custom. Ask AI is a separate $150/month add-on. 14-day full Pro-feature trial, no card; trial requires business email and can be canceled before expiration. Do not infer monthly Pro list price from the annual-only public listing."
         },
         "evidence": [
           {
             "id": "417-price",
             "url": "https://readme.com/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
+            "checkedAt": "2026-12-27",
             "supports": [
-              "Starter is $0/month and includes one project.",
-              "Pro is $250/month billed annually and includes one project.",
-              "Enterprise uses custom pricing."
+              "Starter $0/month, one project.",
+              "Pro $250/month billed annually, one project; Enterprise custom.",
+              "Ask AI is a separate add-on at $150/month, not included in base Pro subscription.",
+              "14-day full Pro-feature trial, no card required; trial ends without auto-upgrade unless user subscribes."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official pricing page."
+            "notes": "Official ReadMe pricing page and documentation checked 2026-12-27; separated Ask AI add-on from base subscription."
           },
           {
             "id": "417-docs",
@@ -387,6 +484,18 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official ReadMe plans and pricing documentation."
+          },
+          {
+            "id": "417-ask-ai-addon-2026-12-27",
+            "url": "https://readme.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-27",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Ask AI add-on is $150/month and is separate from base Pro pricing."
+            ],
+            "reviewer": null,
+            "notes": "Official ReadMe pricing page checked 2026-12-27."
           }
         ],
         "review": {
@@ -488,7 +597,7 @@
           "billingUnit": "Free $0/month; Starter $150/month billed annually or $180/month billed monthly; Pro $450/month billed annually or $540/month billed monthly; Enterprise custom.",
           "status": "current",
           "pricingPageUrl": "https://www.mintlify.com/pricing",
-          "checkedAt": "2026-12-15",
+          "checkedAt": "2026-12-29",
           "plans": [
             {
               "name": "Free",
@@ -498,7 +607,8 @@
               "billingInterval": "monthly",
               "billingUnit": "$0/month; includes up to five editors.",
               "evidenceRefs": [
-                "418-price"
+                "418-price",
+                "mintlify-pricing-current-2026-12-29"
               ]
             },
             {
@@ -509,7 +619,8 @@
               "billingInterval": "monthly",
               "billingUnit": "$150/month billed annually or $180/month billed monthly; ten editors.",
               "evidenceRefs": [
-                "418-price"
+                "418-price",
+                "mintlify-pricing-current-2026-12-29"
               ]
             },
             {
@@ -520,7 +631,8 @@
               "billingInterval": "monthly",
               "billingUnit": "$450/month billed annually or $540/month billed monthly; unlimited editors.",
               "evidenceRefs": [
-                "418-price"
+                "418-price",
+                "mintlify-pricing-current-2026-12-29"
               ]
             },
             {
@@ -531,7 +643,8 @@
               "billingInterval": "custom",
               "billingUnit": "Contact sales for custom enterprise pricing.",
               "evidenceRefs": [
-                "418-price"
+                "418-price",
+                "mintlify-pricing-current-2026-12-29"
               ]
             }
           ],
@@ -559,26 +672,89 @@
               "evidenceRefs": [
                 "418-price"
               ]
+            },
+            {
+              "metric": "ai_credits",
+              "planName": "Starter",
+              "value": 5000,
+              "unit": "credits/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "418-price"
+              ]
+            },
+            {
+              "metric": "ai_credits",
+              "planName": "Pro",
+              "value": 10000,
+              "unit": "credits/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "418-price"
+              ]
+            },
+            {
+              "metric": "ai_credit_overage",
+              "planName": "Starter",
+              "value": 0.01,
+              "unit": "USD/credit",
+              "period": "usage_based",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "418-price"
+              ]
+            },
+            {
+              "metric": "ai_credit_overage",
+              "planName": "Pro",
+              "value": 0.01,
+              "unit": "USD/credit",
+              "period": "usage_based",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "418-price"
+              ]
             }
           ],
-          "pricingNotes": "Starter and Pro each publish separate annual-billed and month-to-month prices. The normalized price field stores the annual-billed monthly equivalent; the exact monthly alternative is retained in billingUnit. Enterprise is quote-only."
+          "pricingNotes": "Starter and Pro each publish separate annual-billed and month-to-month prices. The normalized price field stores the annual-billed monthly equivalent; the exact monthly alternative is retained in billingUnit. Enterprise is quote-only. Current official pricing page rechecked 2026-12-26; Free 5 editors, Starter 10 editors, Pro/Enterprise unlimited editors; Starter/Pro annual and monthly amounts reconfirmed. Enterprise remains custom. Starter includes 5,000 AI credits/month and Pro includes 10,000/month; overage credits $0.01 each, credit packs also available. Free has no AI credits. Current pricing page does not disclose a time-limited trial duration; keep trial unknown."
         },
         "evidence": [
           {
             "id": "418-price",
             "url": "https://www.mintlify.com/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
+            "checkedAt": "2026-12-27",
             "supports": [
-              "Free is $0/month and includes five editors.",
-              "Starter is $150/month billed annually or $180/month billed monthly, with ten editors.",
-              "Pro is $450/month billed annually or $540/month billed monthly, with unlimited editors.",
-              "Enterprise requires contacting sales.",
-              "MCP server is included in every listed plan."
+              "Free $0/month, 5 editors; no AI credits.",
+              "Starter $150/month annual or $180 monthly, 10 editors, 5,000 AI credits/month; overage $0.01/credit.",
+              "Pro $450/month annual or $540 monthly, unlimited editors, 10,000 AI credits/month; overage $0.01/credit.",
+              "Enterprise custom with automations, SSO/SCIM/RBAC, SLA and advanced security.",
+              "Paid plans show Try for free, but no fixed trial duration is disclosed in captured official page."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official pricing page checked; both annual and monthly prices are displayed."
+            "notes": "Official Mintlify pricing page checked 2026-12-27; included AI credits and overage rates captured."
+          },
+          {
+            "id": "mintlify-pricing-current-2026-12-29",
+            "url": "https://www.mintlify.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "Free plan: USD 0/month.",
+              "Starter: USD 150/month billed annually or USD 180/month billed monthly.",
+              "Pro: USD 450/month billed annually or USD 540/month billed monthly.",
+              "Enterprise is custom-priced; the pricing page directs buyers to contact sales."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current official Mintlify pricing page. Annual and month-to-month prices are distinguished."
           }
         ],
         "review": {
@@ -659,7 +835,7 @@
         "pricing": {
           "pricingModel": "custom_quote",
           "freePlan": "unknown",
-          "freeTrial": "unknown",
+          "freeTrial": "no",
           "currency": null,
           "region": "Vendor does not publish flat public prices; quotes depend on workspace, language, user, privacy, security, and AI requirements.",
           "startingPrice": null,
@@ -667,7 +843,7 @@
           "billingUnit": "Contact sales for a tailored quote; no public fixed plan prices.",
           "status": "custom_quote",
           "pricingPageUrl": "https://document360.com/pricing/",
-          "checkedAt": "2026-12-15",
+          "checkedAt": "2026-12-27",
           "plans": [
             {
               "name": "Document360 tailored plans",
@@ -682,22 +858,22 @@
             }
           ],
           "limits": [],
-          "pricingNotes": "Document360 explicitly explains why it does not show flat pricing. Do not estimate a starting price or imply a free tier/trial from the public pricing page."
+          "pricingNotes": "Document360 pricing is customized to workspace, team accounts, languages, privacy, security, SSO and AI requirements. No flat public price or self-serve free plan/trial is published; vendor offers a tailored quote and demo. Migration services separately scoped and quoted."
         },
         "evidence": [
           {
             "id": "419-price",
             "url": "https://document360.com/pricing/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
+            "checkedAt": "2026-12-27",
             "supports": [
-              "Document360 does not show flat public pricing.",
-              "Quotes depend on team accounts, workspaces, languages, SSO/security needs, knowledge base privacy model, and AI usage.",
+              "No flat public prices; plans are customized around workspaces, team accounts, languages, privacy, SSO/security and AI usage.",
+              "No public self-serve free plan or trial; request a demo/quote (no card required for demo request).",
               "Migration services are separately scoped and quoted."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official pricing page and FAQ."
+            "notes": "Official Document360 pricing page checked 2026-12-27; custom pricing only."
           }
         ],
         "review": {
@@ -799,7 +975,7 @@
           "billingUnit": "Knowledge Base $249/month for 30 users; AI-Knowledge Base $449/month for 100 users; Unlimited AI-Knowledge Base $799/month with unlimited users.",
           "status": "current",
           "pricingPageUrl": "https://helpjuice.com/pricing/",
-          "checkedAt": "2026-12-15",
+          "checkedAt": "2026-12-27",
           "plans": [
             {
               "name": "Knowledge Base",
@@ -909,24 +1085,24 @@
               ]
             }
           ],
-          "pricingNotes": "The pricing page lists three monthly plans. There is no free plan; the 14-day trial provides full access and does not require a credit card. Discounts for nonprofits and educational institutions are available by contacting the vendor."
+          "pricingNotes": "Monthly prices: Knowledge Base $249/month for up to 30 users and 12GB; AI-Knowledge Base $449/month for up to 100 users and 24GB; Unlimited AI-Knowledge Base $799/month with unlimited users and 38GB. No free plan. Full-access 14-day trial with no credit card; educational/nonprofit discounts on request."
         },
         "evidence": [
           {
             "id": "420-price",
             "url": "https://helpjuice.com/pricing/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
+            "checkedAt": "2026-12-27",
             "supports": [
-              "Knowledge Base costs $249/month for up to 30 users and 12 GB storage.",
-              "AI-Knowledge Base costs $449/month for up to 100 users and 24 GB storage.",
-              "Unlimited AI-Knowledge Base costs $799/month with unlimited users and 38 GB storage.",
-              "A full-access 14-day trial is available without a credit card.",
-              "There is no free plan."
+              "Knowledge Base $249/month for up to 30 users and 12GB storage.",
+              "AI-Knowledge Base $449/month for up to 100 users and 24GB storage; AI suite included.",
+              "Unlimited AI-Knowledge Base $799/month with unlimited users and 38GB storage; AI suite included.",
+              "Full-access 14-day trial with no credit card; no free plan.",
+              "Educational and nonprofit discounts available by contacting vendor."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official pricing page checked; monthly amounts and plan limits are explicitly published."
+            "notes": "Official Helpjuice pricing page checked 2026-12-27; prices and user/storage limits reconfirmed."
           }
         ],
         "review": {

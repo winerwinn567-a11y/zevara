@@ -1,0 +1,22 @@
+# D1.6 official-source reconciliation — IDs 391–400 (2026-12-27)
+
+Ten profiles checked against current official pricing pages, documentation and changelog. This is vendor-source reconciliation, not independent human approval. All remain `in_progress`.
+
+| ID | Product | Official-source findings and disposition |
+|---:|---|---|
+| 391 | Lindy | $50 introductory credits valid 7 days (not a recurring Free subscription); Team from $49.99/active user/month for 5K credits; top-ups $10/1K; eligible new workspace owners get a 7-day trial. Joining a paid workspace can add a billable seat without a separate trial. Source: https://www.lindy.ai/pricing |
+| 392 | OpenAI API | Usage-based model pricing. Standard per 1M tokens: GPT-6.3 Astra $8/$40 input/output; GPT-6.2 Sol $2/$10; GPT-6.1 Terra $1/$5; GPT-6 Luna $0.10/$0.50. GPT-Live-1.2 session $0.05/min audio, $0.07/min with video, $0.02/min standby; backend usage separate. Source: https://developers.openai.com/api/docs/pricing |
+| 393 | GitHub | Free $0; Team $4/user/month; Enterprise $21/user/month. Enterprise includes Copilot. Separate individual Copilot: Free 2,000 completions/month; Pro $10, Pro+ $39, Max $100/month with separate AI-credit pools. 30-day bundled Enterprise/Copilot/Advanced Security trial. Source: https://github.com/pricing and https://github.com/features/copilot/plans |
+| 394 | Bitbucket | Free forever up to 5 users; Standard $3.65/user/month; Premium $8/user/month; price bands depend on team size. Standard/Premium trial; duration/card terms not stated. Source: https://www.atlassian.com/software/bitbucket/pricing |
+| 395 | Azure DevOps | Basic first 5 users free then $6/user/month; Basic + Test Plans $52/user/month with 30-day trial; 1,800 hosted pipeline minutes and 2GiB Artifacts; Code Security $30/committer/month and Secret Protection $19/committer/month. Source: https://azure.microsoft.com/en-us/pricing/details/devops/azure-devops-services/ |
+| 396 | Shortcut | Free up to 10 users; Team $8.50/user/month annual equivalent or $10 monthly; Business $12 annual equivalent or $16 monthly; Enterprise custom. 14-day full-access trial, no card. Source: https://www.shortcut.com/pricing/ and https://www.shortcut.com/faq/ |
+| 397 | YouTrack | Cloud free up to 10 users, 30GB and 3 Helpdesk agents; paid starts $5.40/user/month monthly or $4.50 annual equivalent; Helpdesk 4+ agents $6/$5.50 annual equivalent. 14-day trial expands to 100 users, 50 agents and 100GB; no card. Source: https://www.jetbrains.com/youtrack/buy/ |
+| 398 | BrowserStack | Freelancer $12.50/month annual equivalent or $19 monthly, 100 Live minutes; Desktop & Mobile $39/month annual; Live Team Pro $150/month annual for selected 5-user configuration; Volume $249/month annual selected 5-user configuration. Other BrowserStack products have separate pricing. Source: https://www.browserstack.com/pricing?product=live |
+| 399 | TestMu AI | KaneAI Starter $19 monthly/$17 annual, 2K credits; Pro $99/$89, 12K credits and 100 HyperExecute minutes; Max $199/$179, 25K credits and 300 minutes. 7-day trial includes 10K credits, 500 HyperExecute minutes, 2 concurrent agents and 2 Test Manager licenses. Browser Cloud paid $29 annual/$39 monthly per parallel session. Source: https://www.testmuai.com/pricing/ |
+| 400 | Sauce Labs | Live Virtual & Real Devices $39 annual-effective/$49 monthly; Automated & Live Chrome $59/$79, All Browsers $99/$129, Virtual Devices $149/$199, Virtual & Real Devices $166/$207. Up to 25% annual discount; trial duration not public. Source: https://saucelabs.com/pricing |
+
+## Batch disposition
+- IDs 391–400: 10/10 official-source reconciliations recorded.
+- Corrections: Lindy intro credits distinguished from a recurring free plan; OpenAI API flagship and GPT-Live-1.2 rates refreshed; GitHub Copilot separated from base GitHub plans; Shortcut billing cadence made explicit; BrowserStack product-specific scope retained; TestMu AI KaneAI plans added; Sauce Labs Virtual Devices price corrected to $149/$199.
+- Static consistency check: no duplicate evidence IDs and no missing evidence references across IDs 391–400.
+- Automated CI not triggered for latest changes; batch is not CI-passed. No profile marked independently verified.

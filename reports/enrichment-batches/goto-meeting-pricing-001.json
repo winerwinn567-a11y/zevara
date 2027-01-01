@@ -1,0 +1,128 @@
+{
+  "batchId": "goto-meeting-pricing-001",
+  "createdAt": "2026-12-20",
+  "scope": "D1.6 official pricing evidence for catalog ID 196, GoTo Meeting; internal artifact, not public catalog overwrite.",
+  "targetMarket": "USD official vendor pricing display.",
+  "rules": [
+    "Official vendor source only.",
+    "Keep annual/monthly billing distinction and units explicit.",
+    "Do not infer dynamic, regional or unpublished prices.",
+    "Distinguish minimum seats/licenses and usage-based charges.",
+    "Remain in_progress pending independent review and schema validation."
+  ],
+  "records": [
+    {
+      "catalogId": 196,
+      "name": "GoTo Meeting",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "GoTo Meeting",
+          "productName": "GoTo Meeting",
+          "productUrl": "https://www.goto.com/pricing/meeting",
+          "officialHomepageUrl": "https://www.goto.com",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "per_seat",
+          "freePlan": "unknown",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "USD vendor display; regional taxes/currency and local checkout may vary",
+          "startingPrice": null,
+          "billingInterval": "annually",
+          "billingUnit": "See plan-level unit; per seat, agent, organizer, license, endpoint, message or contract as applicable.",
+          "minimumSeats": null,
+          "pricingPageUrl": "https://www.goto.com/pricing/meeting",
+          "checkedAt": "2026-12-26",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Professional",
+              "status": "unknown",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "unknown",
+              "billingUnit": "per organizer/month; 150 participants; localized price selector",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "goto-meeting-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Business",
+              "status": "unknown",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "unknown",
+              "billingUnit": "per organizer/month; 250 participants; localized price selector",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "goto-meeting-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "unknown",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "custom packages",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "goto-meeting-pricing-001-official"
+              ]
+            }
+          ],
+          "pricingNotes": "GoTo Meeting Professional and Business are priced per organizer/month with annual billing; current page uses a currency selector and does not expose numeric price in captured official content. Professional supports 150 participants; Business 250 participants; Enterprise custom packages. Do not publish an invented USD rate. Trial terms not confirmed."
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "evidence": [
+          {
+            "id": "goto-meeting-pricing-001-official",
+            "url": "https://www.goto.com/pricing/meeting",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-21",
+            "supports": [
+              "Professional and Business tiers are priced per organizer/month with annual billing, but numeric prices are dynamically selected by currency/region and not exposed in captured official page. Professional supports 150 participants; Business 250; Enterprise custom. Do not infer numeric price. Trial terms not confirmed."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official vendor page checked; unpublished or region-dependent values remain null."
+          },
+          {
+            "id": "goto-meeting-pricing-current-2026-12-26",
+            "url": "https://www.goto.com/pricing/meeting",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Professional and Business are priced per organizer/month with annual and monthly billing toggles; Professional supports 150 participants and Business 250.",
+              "Enterprise uses custom packages and sales contact.",
+              "Numeric amounts are dynamically localized by currency/region and were not exposed in this capture; do not invent a price or assume trial terms."
+            ],
+            "reviewer": null,
+            "notes": null
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-21",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "Official page confirms billing unit and participant caps but numeric prices not exposed in capture; price remains unknown pending localized checkout verification. Full profile QA pending."
+        }
+      }
+    }
+  ]
+}

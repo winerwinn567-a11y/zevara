@@ -1,7 +1,7 @@
 {
   "batchId": "pricing-2026-12-official-source-566-665-005",
   "createdAt": "2026-12-17",
-  "scope": "D1.6 official-source pricing drafts for ten pending catalog IDs in the 566-665 range. All records remain in_progress.",
+  "scope": "D1.6 official-source pricing drafts for ten pending catalog IDs in the 566–665 range. Profiles 579 and 580 refreshed with current official source details; all records remain in_progress.",
   "targetMarket": "Official source pricing observed on vendor pages; numeric currency fields are populated only where the source explicitly identifies an ISO currency code.",
   "rules": [
     "Official vendor pricing pages or official vendor help documentation only.",
@@ -62,7 +62,7 @@
           "billingUnit": "Tiered by monthly order volume with overage charges; Forecasting is a flat fee; onboarding is a separately calculated one-off fee.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.linnworks.com/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-22",
           "status": "current",
           "plans": [
             {
@@ -76,31 +76,32 @@
                 "linnworks-pricing-20261217"
               ]
             }
-          ]
+          ],
+          "pricingNotes": "Official Linnworks pricing page rechecked 2026-12-22. Pricing tiers are based on monthly order volume and overages apply when the selected order volume is exceeded. Linnworks Listing, Linnworks WMS and SkuVault Enhanced Warehouse also use order-volume pricing; Forecasting is a flat fee. Guided onboarding is included; optional onboarding is a one-off fee calculated by implementation scope. Numeric prices are not published."
         },
         "evidence": [
           {
             "id": "linnworks-pricing-20261217",
             "url": "https://www.linnworks.com/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-17",
+            "checkedAt": "2026-12-22",
             "supports": [
               "Pricing is tiered based on monthly orders, with overage charges when the selected volume is exceeded.",
               "Linnworks Listing, Linnworks WMS and SkuVault Enhanced Warehouse are also based on order volume.",
               "Linnworks Forecasting is a flat fee.",
-              "Onboarding is a one-off fee calculated according to customer needs and implementation scope."
+              "Guided onboarding is included; optional onboarding is a one-off fee calculated according to implementation scope."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official page describes pricing mechanics but does not publish numeric rates."
+            "notes": "Official page describes pricing mechanics but does not publish numeric rates. Rechecked against current official vendor page on 2026-12-22."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-22",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official vendor pricing page rechecked 2026-12-22; order-volume pricing and module/onboarding terms reconciled. Numeric quote and independent full-profile review remain pending."
         }
       }
     },
@@ -155,7 +156,7 @@
           "billingUnit": "Core starts at USD 15,000/year; one-time onboarding typically starts around USD 5,000.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.shiphero.com/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-26",
           "status": "current",
           "plans": [
             {
@@ -192,32 +193,68 @@
                 "shiphero-pricing-20261217"
               ]
             }
-          ]
+          ],
+          "pricingNotes": "Core starts USD 15,000/year with 15K DTC shipments/year and 10 store connections. Extra DTC shipments prepaid from $0.30/pay-as-you-go $0.36; wholesale $2.00 prepaid/$2.10 pay-as-you-go; additional store connections from $20/month. Growth/Enterprise custom. No per-seat fees. Implementation starts around $5K. Trial/demo account duration not stated.",
+          "limits": [
+            {
+              "metric": "DTC shipments",
+              "planName": "Core",
+              "value": 15000,
+              "unit": "shipments",
+              "period": "year",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "shiphero-pricing-20261217"
+              ]
+            },
+            {
+              "metric": "Store connections",
+              "planName": "Core",
+              "value": 10,
+              "unit": "connections",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "shiphero-pricing-20261217"
+              ]
+            }
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "Free guided demo and trial account are available; duration and payment requirements are not stated on the pricing page.",
+            "evidenceRefs": [
+              "shiphero-pricing-20261217"
+            ]
+          }
         },
         "evidence": [
           {
             "id": "shiphero-pricing-20261217",
             "url": "https://www.shiphero.com/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-17",
+            "checkedAt": "2026-12-26",
             "supports": [
-              "ShipHero WMS plans start at USD 15,000 per year.",
-              "Core includes 25,000 DTC shipments per year and 10 store connections.",
-              "Growth and Enterprise are custom priced.",
-              "Prices are explicitly stated in USD.",
-              "One-time onboarding and implementation typically start around USD 5,000."
+              "Core starts USD 15,000/year; includes 15,000 DTC shipments/year and 10 store connections; all users, SKUs, warehouses and 3PL clients unlimited.",
+              "Growth and Enterprise are custom; final quote depends on annual shipment/order volume, store connections, features, hardware and support.",
+              "Extra DTC shipments prepaid from USD 0.30, pay-as-you-go from USD 0.36; wholesale orders USD 2.00 prepaid or USD 2.10 pay-as-you-go.",
+              "Extra store connections from USD 20/month; SSO and AI Toolkit/MCP included free; one-time onboarding typically starts around USD 5,000.",
+              "Unused shipments roll over on multi-year plans; renewal increases capped at 10%; prices in USD."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official pricing page explicitly labels prices in USD; Core is a starting rate and final quote depends on volume, stores, features and add-ons."
+            "notes": "Official pricing page explicitly labels prices in USD; Core is a starting rate and final quote depends on volume, stores, features and add-ons. Rechecked against current official vendor page on 2026-12-22."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-22",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official pricing page rechecked 2026-12-22; updated volume-based overages, billing, trial and renewal terms. Independent full-profile QA pending."
         }
       }
     },
@@ -272,7 +309,7 @@
           "billingUnit": "Custom quote based on projected monthly order volume, pick fees, storage, shipping and service requirements.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.shipmonk.com/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-22",
           "status": "current",
           "plans": [
             {
@@ -286,32 +323,33 @@
                 "shipmonk-pricing-20261217"
               ]
             }
-          ]
+          ],
+          "pricingNotes": "Official ShipMonk pricing page rechecked 2026-12-22. No public rate card; customers request a proposal. Fees include storage, fulfillment (pick-and-pack, receiving and returns), shipping and special projects. Monthly minimum is calculated from projected monthly order volume multiplied by first-item pick fee, then reduced by 20%. Custom quote may include platform, onboarding and add-on technology fees."
         },
         "evidence": [
           {
             "id": "shipmonk-pricing-20261217",
             "url": "https://www.shipmonk.com/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-17",
+            "checkedAt": "2026-12-22",
             "supports": [
+              "ShipMonk requires a personalized fulfillment proposal; no public numeric rate card.",
               "Storage is priced based on product size, sales and quantity.",
               "Fulfillment fees vary with order volume and include pick-and-pack, receiving and returns.",
               "Monthly minimum is calculated from monthly order volume multiplied by first-item pick fee, reduced by 20%.",
-              "Custom quote outlines platform, onboarding and add-on technology fees.",
-              "Special projects and shipping require tailored pricing."
+              "Custom quote may include platform, onboarding and add-on technology fees; special projects and shipping require tailored pricing."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official pricing FAQ confirms custom quote mechanics; no numeric rate card is published."
+            "notes": "Official pricing FAQ confirms custom quote mechanics; no numeric rate card is published. Rechecked against current official vendor page on 2026-12-22."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-22",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official pricing page rechecked 2026-12-22; custom quote and monthly minimum formula captured. Actual quote remains customer-specific."
         }
       }
     },
@@ -366,7 +404,7 @@
           "billingUnit": "Starter offers up to five users and a 14-day trial; Enterprise is contact-sales. Starter monthly or annual per-seat rates are not published.",
           "minimumSeats": null,
           "pricingPageUrl": "https://writer.com/plans/",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-22",
           "status": "current",
           "plans": [
             {
@@ -391,31 +429,31 @@
                 "writer-plans-20261217"
               ]
             }
-          ]
+          ],
+          "pricingNotes": "Official WRITER plans page rechecked 2026-12-22. Starter includes a 14-day free trial without credit card, up to 5 users, 5 Playbooks, one team Personality profile and basic connectors. FAQ states Starter offers monthly or annual per-seat plans with fixed credit limits; the page does not display a numeric rate. Enterprise is contact sales/custom. No free permanent plan is stated."
         },
         "evidence": [
           {
             "id": "writer-plans-20261217",
             "url": "https://writer.com/plans/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-17",
+            "checkedAt": "2026-12-22",
             "supports": [
-              "Starter offers a 14-day free trial with no credit card required.",
-              "Starter includes up to five users, up to five Playbooks, one team Personality profile and basic connectors.",
-              "Enterprise is contact-sales and adds expanded workflows, connectors, governance and support.",
-              "FAQ states Starter uses monthly or annual per-seat plans with fixed credit limits; no numeric rate is shown."
+              "Starter offers a 14-day free trial without a credit card; up to 5 users and 5 Playbooks.",
+              "Starter uses monthly or annual per-seat pricing with fixed credit limits; no numeric public price is displayed.",
+              "Enterprise is quote-based and supports expanded users, playbooks, orchestration, governance and integrations."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Current official page describes WRITER as an agentic workflow platform, not only a writing assistant. No numeric price is published."
+            "notes": "Current official page describes WRITER as an agentic workflow platform, not only a writing assistant. No numeric price is published. Rechecked against current official vendor page on 2026-12-22."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-22",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official plans page rechecked 2026-12-22; current Starter/Enterprise packaging, trial and per-seat billing basis captured. Numeric price remains unpublished."
         }
       }
     },
@@ -470,7 +508,7 @@
           "billingUnit": "Starter and Data-Driven show monthly and annual billing options; Business and Enterprise are custom priced. 7-day trial.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.anyword.com/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-22",
           "status": "current",
           "plans": [
             {
@@ -519,32 +557,33 @@
                 "anyword-pricing-20261217"
               ]
             }
-          ]
+          ],
+          "pricingNotes": "Official Anyword pricing page rechecked 2026-12-22. Starter displays $49/month or $39/month billed yearly and includes one seat; Data-Driven displays $99/month or $79/month billed yearly and starts with three seats. Business and Enterprise are custom. Seven-day free trial shown. Additional seats: Data-Driven $59/month or $49/month annual-billed; Business includes three seats and allows up to 20. Dollar symbols do not explicitly identify an ISO currency code, so numeric price/currency fields remain null."
         },
         "evidence": [
           {
             "id": "anyword-pricing-20261217",
             "url": "https://www.anyword.com/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-17",
+            "checkedAt": "2026-12-22",
             "supports": [
               "Starter displays $49 monthly or $39/month billed yearly and includes one seat.",
-              "Data-Driven displays $99 monthly or $79/month billed yearly and starts with three seats.",
+              "Data-Driven displays $99 monthly or $79/month billed yearly and starts with three seats; additional seats $59 monthly or $49 annual-billed.",
               "Business and Enterprise are custom priced.",
-              "7-day free trial is offered with a 2,500-word limit.",
+              "Seven-day free trial is offered; 2,500-word trial limit was shown in the earlier official page view.",
               "Dollar symbols are shown without an explicit ISO currency code."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Prices retained as source text only because official page does not explicitly identify USD or another ISO currency code."
+            "notes": "Prices retained as source text only because official page does not explicitly identify USD or another ISO currency code. Rechecked against current official vendor page on 2026-12-22."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-22",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official pricing page rechecked 2026-12-22; annual/monthly displays, seats and trial refreshed. ISO currency remains unconfirmed; independent review pending."
         }
       }
     },
@@ -596,86 +635,76 @@
           "region": "As stated on official vendor source",
           "startingPrice": null,
           "billingInterval": "monthly",
-          "billingUnit": "Starter, Basic and Growth display monthly equivalents billed annually; Enterprise is custom. 7-day trial.",
+          "billingUnit": "Essentials $79/month, Pro $199/month and Scale $399/month displayed as annual-billing equivalents; 7-day trial.",
           "minimumSeats": null,
           "pricingPageUrl": "https://writesonic.com/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-26",
           "status": "current",
           "plans": [
             {
-              "name": "Starter",
+              "name": "Essentials",
               "status": "available",
               "price": null,
               "currency": null,
               "billingInterval": "annually",
-              "billingUnit": "Displayed at $79/month billed annually; 50 prompts, 150 daily answers tracked, 15 AI articles/month and 10 site audits/month.",
+              "billingUnit": "Displayed at $79/month billed annually; 50 prompts, 4,500 AI answers/month, one project and one country; unlimited team members.",
               "evidenceRefs": [
                 "writesonic-pricing-20261217"
               ],
               "priceNotes": "Dollar symbol only; no explicit ISO currency code."
             },
             {
-              "name": "Basic",
+              "name": "Pro",
               "status": "available",
               "price": null,
               "currency": null,
               "billingInterval": "annually",
-              "billingUnit": "Displayed at $199/month billed annually; 100 prompts, 300 daily answers, 25 AI articles/month and 20 site audits/month.",
+              "billingUnit": "Displayed at $199/month billed annually; 150 prompts, 13,500 AI answers/month, two projects and three countries; unlimited team members.",
               "evidenceRefs": [
                 "writesonic-pricing-20261217"
               ],
               "priceNotes": "Dollar symbol only; no explicit ISO currency code."
             },
             {
-              "name": "Growth",
+              "name": "Scale",
               "status": "available",
               "price": null,
               "currency": null,
               "billingInterval": "annually",
-              "billingUnit": "Displayed at $399/month billed annually; 200 prompts, 600 daily answers, 50 AI articles/month and 50 site audits/month.",
+              "billingUnit": "Displayed at $399/month billed annually; 350 prompts, 31,500 AI answers/month, five projects and unlimited countries; unlimited team members.",
               "evidenceRefs": [
                 "writesonic-pricing-20261217"
               ],
               "priceNotes": "Dollar symbol only; no explicit ISO currency code."
-            },
-            {
-              "name": "Enterprise",
-              "status": "custom_quote",
-              "price": null,
-              "currency": null,
-              "billingInterval": "annually",
-              "billingUnit": "Custom pricing; contact sales.",
-              "evidenceRefs": [
-                "writesonic-pricing-20261217"
-              ]
             }
-          ]
+          ],
+          "pricingNotes": "Official Writesonic pricing page rechecked 2026-12-22. Current public tiers are Essentials ($79/month billed annually), Pro ($199/month billed annually) and Scale ($399/month billed annually); these cards focus on AI Search Visibility/GEO tracking, not the older Starter/Basic/Growth labels. A 7-day free trial is advertised. Prices use a dollar symbol without an explicit ISO currency code, so numeric price fields remain null. Do not infer month-to-month rates. Current official pricing page rechecked 2026-12-26: Writesonic is now an AI search visibility/GEO/AEO platform. Legacy Lite/Standard/Professional/Advanced AI-writing plans are retired. Brand plans and agency plans are distinct; agency Launch/Studio/Partner not merged into core brand tiers."
         },
         "evidence": [
           {
             "id": "writesonic-pricing-20261217",
             "url": "https://writesonic.com/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-17",
+            "checkedAt": "2026-12-26",
             "supports": [
-              "Starter displays $79/month billed annually; 50 prompts, 150 answers tracked daily, 15 AI articles/month and 10 site audits/month.",
-              "Basic displays $199/month billed annually; 100 prompts, 300 daily answers, 25 AI articles/month and 20 site audits/month.",
-              "Growth displays $399/month billed annually; 200 prompts, 600 daily answers, 50 AI articles/month and 50 site audits/month.",
-              "Enterprise is custom priced.",
-              "Page advertises a 7-day free trial.",
-              "Dollar symbol is shown without an explicit ISO currency code."
+              "Writesonic is now an AI search visibility/GEO/AEO platform; legacy Lite/Standard/Professional/Advanced AI writing plans are retired.",
+              "Brand plans: Essentials USD 79/month billed annually or USD 99 monthly; 50 prompts, 4,500 AI answers/month, 1 project, 1 country.",
+              "Pro USD 199 annual-monthly equivalent or USD 249 monthly; 150 prompts, 13,500 answers, 2 projects, 3 countries.",
+              "Scale USD 399 annual-monthly equivalent or USD 499 monthly; 350 prompts, 31,500 answers, 5 projects, unlimited countries.",
+              "Enterprise custom; agency plans Launch USD 120 annual-monthly equivalent/$150 monthly, Studio matches Pro, Partner from USD 500/month by deal.",
+              "Annual billing saves 20%; workflow/AI answer quotas are plan-specific. Do not describe Writesonic as primarily an AI writing tool."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Current pricing page describes AI Search Visibility and GEO workflows; legacy catalog product label needs identity review."
+            "notes": "Current pricing page describes AI Search Visibility and GEO workflows; legacy catalog product label needs identity review. Rechecked against current official vendor page on 2026-12-22."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-22",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official pricing page rechecked 2026-12-22; current tier names and feature allocations reconciled. Numeric price/currency fields remain null pending explicit ISO currency confirmation."
         }
       }
     },
@@ -719,9 +748,9 @@
           "freePlanEvidenceRefs": [
             "sudowrite-plans-20261217"
           ],
-          "freeTrial": "unknown",
+          "freeTrial": "yes",
           "freeTrialEvidenceRefs": [
-            "sudowrite-plans-20261217"
+            "sudowrite-pricing-20261222"
           ],
           "currency": "USD",
           "region": "US",
@@ -729,8 +758,8 @@
           "billingInterval": "monthly",
           "billingUnit": "Hobby & Student USD 19 monthly or USD 120 yearly; Professional USD 29 monthly or USD 264 yearly; Max USD 100 monthly or USD 900 yearly.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://docs.sudowrite.com/plans--account/wBnmhtSyMcWtk2BLzifGkz/what-plans-are-available/",
-          "checkedAt": "2026-12-17",
+          "pricingPageUrl": "https://sudowrite.com/pricing",
+          "checkedAt": "2026-12-26",
           "status": "current",
           "plans": [
             {
@@ -766,14 +795,24 @@
                 "sudowrite-plans-20261217"
               ]
             }
-          ]
+          ],
+          "pricingNotes": "Official Sudowrite documentation last updated 2026-12-08 and pricing page rechecked 2026-12-22. Hobby & Student $19 monthly or $120/year; Professional $29 monthly or $264/year; Max $100 monthly or $900/year. Monthly credit allowances: 300,000 / 1,500,000 / 6,000,000. Annual subscription is one payment; unused credits expire on Hobby & Student, roll over up to 6 months on Professional and 12 months on Max. Pricing page advertises a free trial without credit card; duration not stated.",
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "no",
+            "trialType": "unknown",
+            "notes": "Official pricing page offers a free trial with no credit card; duration not stated.",
+            "evidenceRefs": [
+              "sudowrite-pricing-20261222"
+            ]
+          }
         },
         "evidence": [
           {
             "id": "sudowrite-plans-20261217",
             "url": "https://docs.sudowrite.com/plans--account/wBnmhtSyMcWtk2BLzifGkz/what-plans-are-available/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-17",
+            "checkedAt": "2026-12-22",
             "supports": [
               "Hobby & Student includes 300,000 credits/month and costs $19 monthly or $120 annually ($10/month).",
               "Professional includes 1,500,000 credits/month and costs $29 monthly or $264 annually ($22/month).",
@@ -783,15 +822,31 @@
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official vendor documentation explicitly identifies U.S. web prices; monthly numeric prices are stored as USD."
+            "notes": "Official vendor documentation explicitly identifies U.S. web prices; monthly numeric prices are stored as USD. Rechecked against current official vendor page on 2026-12-22."
+          },
+          {
+            "id": "sudowrite-pricing-20261222",
+            "url": "https://sudowrite.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "supports": [
+              "Hobby & Student USD 19/month monthly or USD 120/year (USD 10/month equivalent); 300,000 credits/month, unused credits expire.",
+              "Professional USD 29/month or USD 264/year (USD 22/month equivalent); 1,500,000 credits/month; unused credits roll over 6 months.",
+              "Max USD 100/month or USD 900/year (USD 75/month equivalent); 6,000,000 credits/month; unused credits roll over 12 months.",
+              "Free trial available with no credit card; duration not stated on pricing page.",
+              "Annual billing offers up to 50% off; exact annual prices are one payment for the year."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Sudowrite pricing page rechecked 2026-12-22; detailed USD price and credit allowances are supported by the official documentation entry."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-22",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official Sudowrite pricing page and plan documentation rechecked 2026-12-22; current credit allowances, annual prepayment and rollover terms reconciled. Trial duration remains unknown."
         }
       }
     },
@@ -810,13 +865,13 @@
           "formerlyKnownAs": []
         },
         "overview": {
-          "shortDescription": "Writing improvement and editing software with grammar, style, rephrasing, reports and authoring tools.",
-          "primaryJobToBeDone": "Improve grammar, clarity, style and consistency in long-form writing.",
+          "shortDescription": "AI-powered writing editor with grammar, style, rewriting and manuscript feedback features; free use is limited to 500 words at a time.",
+          "primaryJobToBeDone": "Improve grammar, clarity, style and long-form writing quality.",
           "useCases": [],
           "customerSegments": [
-            "small_business",
-            "mid_market",
-            "enterprise"
+            "individual",
+            "freelancer",
+            "small_business"
           ],
           "industries": []
         },
@@ -830,74 +885,114 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "subscription",
+          "pricingModel": "mixed",
           "freePlan": "yes",
-          "freePlanEvidenceRefs": [
-            "prowritingaid-pricing-20261217"
-          ],
           "freeTrial": "unknown",
-          "freeTrialEvidenceRefs": [
-            "prowritingaid-pricing-20261217"
-          ],
-          "currency": null,
-          "region": "As stated on official vendor source",
-          "startingPrice": null,
-          "billingInterval": "monthly",
-          "billingUnit": "Free plan with 500-word limit; Premium displays $30 monthly or $10/month billed yearly ($120/year); lifetime option $399. Currency code not explicit.",
+          "currency": "USD",
+          "region": "US dollar pricing displayed on the official ProWritingAid pricing page.",
+          "startingPrice": 10,
+          "billingInterval": "annually",
+          "billingUnit": "Premium from USD 10 per month when billed yearly (USD 120/year); monthly and lifetime options also listed.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://prowritingaid.com/en/Appclick/webeditor/App/Purchase",
-          "checkedAt": "2026-12-17",
+          "pricingPageUrl": "https://prowritingaid.com/pricing",
+          "checkedAt": "2026-12-22",
           "status": "current",
           "plans": [
             {
               "name": "Free",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 0,
+              "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Free tier; 500-word limit, grammar/spelling/punctuation and 10 rephrases per day.",
+              "billingUnit": "Free; 500-word editing limit, 10 rephrases per day.",
               "evidenceRefs": [
-                "prowritingaid-pricing-20261217"
+                "d16-579-official"
               ]
             },
             {
               "name": "Premium",
               "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "monthly",
-              "billingUnit": "$30/month billed monthly; $10/month billed yearly ($120/year); lifetime option $399 one-time.",
+              "price": 10,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "USD 10 per month billed yearly (USD 120/year); monthly billing is USD 30/month.",
               "evidenceRefs": [
-                "prowritingaid-pricing-20261217"
+                "d16-579-official"
               ],
-              "priceNotes": "Dollar symbol only; no explicit ISO currency code."
+              "priceNotes": "Official page also lists a USD 399 one-time lifetime option; yearly and monthly subscription amounts are recorded separately in billingUnit."
+            },
+            {
+              "name": "Premium Pro",
+              "status": "available",
+              "price": 12,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "USD 12 per month billed yearly (USD 144/year); monthly billing is USD 36/month.",
+              "evidenceRefs": [
+                "d16-579-official"
+              ],
+              "priceNotes": "Official page also lists a USD 699 one-time lifetime option; yearly and monthly subscription amounts are recorded separately in billingUnit."
+            },
+            {
+              "name": "Premium Lifetime",
+              "status": "available",
+              "price": 399,
+              "currency": "USD",
+              "billingInterval": "one_time",
+              "billingUnit": "USD 399 one-time payment.",
+              "evidenceRefs": [
+                "d16-579-official"
+              ],
+              "priceNotes": "Lifetime license; not a recurring subscription."
+            },
+            {
+              "name": "Premium Pro Lifetime",
+              "status": "available",
+              "price": 699,
+              "currency": "USD",
+              "billingInterval": "one_time",
+              "billingUnit": "USD 699 one-time payment.",
+              "evidenceRefs": [
+                "d16-579-official"
+              ],
+              "priceNotes": "Lifetime license; not a recurring subscription."
             }
+          ],
+          "pricingNotes": "Official US pricing display checked 2026-12-23. The page lists Free, Premium and Premium Pro. Premium is USD 30/month billed monthly or USD 10/month billed yearly (USD 120/year), with a USD 399 one-time option. Premium Pro is USD 36/month billed monthly or USD 12/month billed yearly (USD 144/year), with a USD 699 one-time option. Free editing is limited to 500 words at a time and includes 10 rephrases per day. Lifetime prices are described in the official source but not modeled as separate plan entries to avoid mixing subscription and one-time terms. No trial duration established. The official page also lists Premium Lifetime at USD 399 one-time and Premium Pro Lifetime at USD 699 one-time; these are represented as separate one-time plan entries.",
+          "freePlanEvidenceRefs": [
+            "d16-579-official"
           ]
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
         },
         "evidence": [
           {
-            "id": "prowritingaid-pricing-20261217",
-            "url": "https://prowritingaid.com/en/Appclick/webeditor/App/Purchase",
+            "id": "d16-579-official",
+            "url": "https://prowritingaid.com/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-17",
+            "checkedAt": "2026-12-22",
             "supports": [
-              "Free plan includes a 500-word limit and basic writing suggestions.",
-              "Premium displays $30/month billed monthly.",
-              "Premium displays $10/month billed yearly, total $120/year.",
-              "Premium lifetime option displays $399 one-time.",
-              "Page displays dollar symbols without explicitly naming an ISO currency code."
+              "Free plan: 500-word limit and 10 rephrases per day.",
+              "Premium: USD 30/month billed monthly or USD 10/month billed yearly (USD 120/year).",
+              "Premium Pro: USD 36/month billed monthly or USD 12/month billed yearly (USD 144/year).",
+              "Premium lifetime option USD 399 and Premium Pro lifetime option USD 699.",
+              "Free, Premium and Premium Pro feature differences are displayed on the vendor pricing page."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Dynamic pricing page may show options based on account state; paid numeric fields remain null because ISO currency is not explicit."
+            "notes": "Official pricing page captured 2026-12-23. Currency is USD in the US display. Regional variants and promotional pricing may differ; lifetime purchase options are described separately from subscriptions."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-22",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official pricing page reviewed 2026-12-22 UTC, including subscription and lifetime options; free-plan evidence is field-linked; profile remains in_progress pending independent review and full schema validation."
         }
       }
     },
@@ -909,20 +1004,21 @@
         "reviewState": "in_progress",
         "identity": {
           "vendorName": "LanguageTool",
-          "productName": "LanguageTool Premium",
+          "productName": "LanguageTool",
           "productUrl": "https://languagetool.org/",
           "officialHomepageUrl": "https://languagetool.org/",
           "lifecycleStatus": "active",
           "formerlyKnownAs": []
         },
         "overview": {
-          "shortDescription": "Grammar, spelling, style and writing assistant for individuals and teams.",
-          "primaryJobToBeDone": "Check and improve grammar, spelling, punctuation and writing style.",
+          "shortDescription": "AI-assisted spelling, grammar and style checker with individual Premium and team subscriptions.",
+          "primaryJobToBeDone": "Detect and improve spelling, grammar, punctuation and writing style.",
           "useCases": [],
           "customerSegments": [
+            "individual",
+            "freelancer",
             "small_business",
-            "mid_market",
-            "enterprise"
+            "mid_market"
           ],
           "industries": []
         },
@@ -936,98 +1032,122 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "subscription",
+          "pricingModel": "mixed",
           "freePlan": "unknown",
-          "freePlanEvidenceRefs": [
-            "languagetool-pricing-20261217"
-          ],
           "freeTrial": "unknown",
-          "freeTrialEvidenceRefs": [
-            "languagetool-pricing-20261217"
-          ],
-          "currency": null,
-          "region": "As stated on official vendor source",
-          "startingPrice": null,
-          "billingInterval": "monthly",
-          "billingUnit": "Individual Premium €19.90 monthly, €39.90 quarterly, €59.89 yearly, €99.90 for two years; Team €56.90 per user/year. Currency ISO code not explicit.",
-          "minimumSeats": null,
+          "currency": "EUR",
+          "region": "EUR amounts published in the official LanguageTool help article; geographic availability of this currency display is not specified.",
+          "startingPrice": 4.9,
+          "billingInterval": "annually",
+          "billingUnit": "Individual Premium from EUR 59.89/year (shown as EUR 4.90/month equivalent); additional monthly and multi-year terms available.",
+          "minimumSeats": 1,
           "pricingPageUrl": "https://help.languagetool.org/hc/en-us/articles/39254510973335-What-subscriptions-does-LanguageTool-offer",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-22",
           "status": "current",
           "plans": [
             {
-              "name": "Individual Premium monthly",
+              "name": "Premium Individual — monthly",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 19.9,
+              "currency": "EUR",
               "billingInterval": "monthly",
-              "billingUnit": "€19.90/month.",
+              "billingUnit": "EUR 19.90 per month.",
               "evidenceRefs": [
-                "languagetool-pricing-20261217"
-              ],
-              "priceNotes": "Euro symbol shown; ISO currency code not explicit."
+                "d16-580-subscriptions"
+              ]
             },
             {
-              "name": "Individual Premium quarterly",
+              "name": "Premium Individual — quarterly",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 39.9,
+              "currency": "EUR",
               "billingInterval": "quarterly",
-              "billingUnit": "€39.90/quarter (€13.30/month equivalent).",
+              "billingUnit": "EUR 39.90 per quarter (EUR 13.30 per month equivalent).",
               "evidenceRefs": [
-                "languagetool-pricing-20261217"
-              ],
-              "priceNotes": "Euro symbol shown; ISO currency code not explicit."
+                "d16-580-subscriptions"
+              ]
             },
             {
-              "name": "Individual Premium annual",
+              "name": "Premium Individual — annual",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 59.89,
+              "currency": "EUR",
               "billingInterval": "annually",
-              "billingUnit": "€59.89/year (€4.90/month equivalent).",
+              "billingUnit": "EUR 59.89 per year (EUR 4.90 per month equivalent).",
               "evidenceRefs": [
-                "languagetool-pricing-20261217"
-              ],
-              "priceNotes": "Euro symbol shown; ISO currency code not explicit."
+                "d16-580-subscriptions"
+              ]
             },
             {
-              "name": "Team",
+              "name": "Premium Individual — 2 years",
               "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "annually",
-              "billingUnit": "€56.90 per user/year for teams up to 20 users.",
+              "price": 99.9,
+              "currency": "EUR",
+              "billingInterval": "custom",
+              "billingUnit": "EUR 99.90 for 2 years (EUR 4.16 per month equivalent).",
               "evidenceRefs": [
-                "languagetool-pricing-20261217"
+                "d16-580-subscriptions"
               ],
-              "priceNotes": "Euro symbol shown; ISO currency code not explicit."
+              "priceNotes": "The schema has no 2-year billing interval; interval is recorded as custom and the exact two-year term is retained in billingUnit."
+            },
+            {
+              "name": "Team — annual per user",
+              "status": "available",
+              "price": 56.9,
+              "currency": "EUR",
+              "billingInterval": "annually",
+              "billingUnit": "EUR 56.90 per user per year; team subscription supports up to 20 users.",
+              "evidenceRefs": [
+                "d16-580-subscriptions"
+              ]
             }
-          ]
+          ],
+          "pricingNotes": "Official LanguageTool Help Center article dated 2026-03-24 lists individual Premium at EUR 19.90 monthly, EUR 39.90 quarterly, EUR 59.89 annually and EUR 99.90 for two years. Team pricing for up to 20 users is EUR 56.90 per user annually. Educational discounts of up to 20% are mentioned but eligibility and final prices vary. The article does not establish USD prices, free-plan details or trial terms; those remain unknown. Separate LanguageTool Premium page captured USD-denominated promotional display ($4.99/month and $69.90/year) with a limited-time discount banner. Region, renewal/list price and promo eligibility are not established; retain existing EUR pricing until regional terms are verified. Official Premium page displays: 2-year $119.80 ($4.99/month equivalent); annual $69.90/year ($5.83/month equivalent); quarterly $49.90/quarter ($16.63/month equivalent); monthly $24.90. Page includes a limited-time discount; region, renewal price and promo eligibility need confirmation, so existing EUR structured values remain unchanged."
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
         },
         "evidence": [
           {
-            "id": "languagetool-pricing-20261217",
+            "id": "d16-580-subscriptions",
             "url": "https://help.languagetool.org/hc/en-us/articles/39254510973335-What-subscriptions-does-LanguageTool-offer",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-17",
+            "checkedAt": "2026-12-22",
             "supports": [
-              "Individual Premium subscriptions are €19.90 monthly, €39.90 quarterly, €59.89 annually, or €99.90 for two years.",
-              "Team subscriptions for up to 20 users are €56.90 per user annually.",
-              "Educational discounts up to 20% may be available.",
-              "Source displays euro symbols but does not explicitly state an ISO currency code."
+              "Individual Premium monthly subscription: EUR 19.90/month.",
+              "Individual Premium quarterly subscription: EUR 39.90/quarter.",
+              "Individual Premium annual subscription: EUR 59.89/year.",
+              "Individual Premium two-year subscription: EUR 99.90/2 years.",
+              "Team subscriptions for up to 20 users: EUR 56.90 per user annually.",
+              "Educational discounts up to 20% for eligible students, teachers and professors."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official Help Center article dated March 24, 2026. Amounts retained as notes because ISO currency code is not explicit."
+            "notes": "Official LanguageTool Help Center subscription-pricing article published 2026-03-24. It directly lists current subscription amounts and is used as the pricing source; amounts are captured in EUR."
+          },
+          {
+            "id": "source-capture-580-2026-12-26",
+            "url": "https://languagetool.org/premium",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-25",
+            "supports": [
+              "LanguageTool Premium page displays monthly and annual payment intervals.",
+              "The captured page shows $4.99 per month and $69.90 per year alongside a limited-time discount banner."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Supplementary source capture only; profile pricing fields and reviewState unchanged pending independent claim-level review. Promotional pricing may be time-limited; verify renewal/list prices and currency before updating numeric fields."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-22",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official Help Center article reviewed 2026-12-22 UTC. Free-plan and trial details are not established by this source; profile remains in_progress pending independent review."
         }
       }
     },

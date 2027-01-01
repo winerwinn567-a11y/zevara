@@ -4,10 +4,18 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { auditProfileEvidence } = require("../features/profile-evidence-audit.js");
 
+function todayInProjectTimezone() {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(new Date());
+  const part = type => parts.find(item => item.type === type).value;
+  return `${part("year")}-${part("month")}-${part("day")}`;
+}
+
 function runCli() {
   const root = path.resolve(__dirname, "..");
   const todayArg = process.argv.find(arg => arg.startsWith("--today="));
-  const today = todayArg ? todayArg.slice("--today=".length) : new Date().toISOString().slice(0, 10);
+  const today = todayArg ? todayArg.slice("--today=".length) : todayInProjectTimezone();
   const catalog = JSON.parse(fs.readFileSync(path.join(root, "features/catalog.json"), "utf8"));
   const batchDir = path.join(root, "reports/enrichment-batches");
   const batches = fs.readdirSync(batchDir).filter(name => name.endsWith(".json")).sort().map(file => ({

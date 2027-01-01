@@ -106,10 +106,10 @@
           "region": "United States",
           "startingPrice": 19,
           "billingInterval": "annually",
-          "billingUnit": "Growth $19/agent/month billed annually; Pro $55; Enterprise $89. Additional AI sessions and add-ons cost extra.",
+          "billingUnit": "Growth $19, Pro $55, Enterprise $89 per agent/month billed annually; 14-day Enterprise trial. First 500 Freddy AI Agent sessions included; additional sessions and Copilot add-ons cost extra.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://www.freshworks.com/freshdesk/pricing/",
-          "checkedAt": "2026-12-05",
+          "checkedAt": "2026-12-20",
           "status": "current",
           "plans": [
             {
@@ -118,11 +118,11 @@
               "price": 19,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "$19/agent/month billed annually; first 500 AI sessions included",
+              "billingUnit": "$19/agent/month billed annually; first 500 AI Agent sessions included",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "fd-price"
+                "fd-price-2026"
               ]
             },
             {
@@ -131,11 +131,11 @@
               "price": 55,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "$55/agent/month billed annually; first 500 AI sessions included",
+              "billingUnit": "$55/agent/month billed annually; first 500 AI Agent sessions included; Copilot add-on $29/agent/month",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "fd-price"
+                "fd-price-2026"
               ]
             },
             {
@@ -144,11 +144,11 @@
               "price": 89,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "$89/agent/month billed annually; first 500 AI sessions included",
+              "billingUnit": "$89/agent/month billed annually; first 500 AI Agent sessions included; Copilot add-on $29/agent/month",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "fd-price"
+                "fd-price-2026"
               ]
             }
           ]
@@ -197,6 +197,35 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Prices are USD annual billing; add-ons and AI usage charges are additional."
+          },
+          {
+            "id": "fd-price-2026",
+            "url": "https://www.freshworks.com/freshdesk/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Growth $19/agent/month billed annually",
+              "Pro $55/agent/month billed annually",
+              "Enterprise $89/agent/month billed annually",
+              "14-day trial for Freshdesk and Freshdesk Omni with Enterprise access",
+              "First 500 Freddy AI Agent sessions included",
+              "Additional AI Agent sessions $49/100; Copilot $29/agent/month on Pro and Enterprise"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Freshdesk pricing page. Distinguish Freshdesk from Freshdesk Omni; this profile covers Freshdesk only. The official guide confirms a 14-day trial with Enterprise access; whether a payment card is required is not explicitly established in the captured source and remains unknown."
+          },
+          {
+            "id": "official-pricing-discovery-2026-12-29-29",
+            "url": "https://www.freshworks.com/freshdesk/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "Vendor-owned pricing or plans page located and live page content captured on 2026-12-29; this source-discovery record does not independently verify any specific price, billing, trial, usage, or regional claim."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "D1.6 batch 004 source discovery. Keep existing field values and reviewState unchanged until field-level comparison is completed."
           }
         ],
         "review": {
@@ -352,7 +381,7 @@
             {
               "name": "Enterprise",
               "status": "custom_quote",
-              "price": 15000,
+              "price": null,
               "currency": "USD",
               "billingInterval": "annually",
               "billingUnit": "Starts at $15,000/year; 50-seat minimum",
@@ -360,9 +389,11 @@
               "region": "United States",
               "evidenceRefs": [
                 "cal-price"
-              ]
+              ],
+              "priceNotes": "Publicly stated USD 15,000/year starting threshold with 50-seat minimum; final Enterprise package is custom-quoted. Keep threshold in billingUnit/priceNotes, not as a fixed plan price."
             }
-          ]
+          ],
+          "pricingNotes": "\n\nQA correction 2026-12-30: Publicly stated USD 15,000/year starting threshold with 50-seat minimum; final Enterprise package is custom-quoted. Keep threshold in billingUnit/priceNotes, not as a fixed plan price."
         },
         "trust": {
           "securityClaims": [],
@@ -407,6 +438,18 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Pricing page displays annual-billing seat prices and Enterprise annual minimum."
+          },
+          {
+            "id": "official-pricing-discovery-2026-12-29-30",
+            "url": "https://calendly.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "Vendor-owned pricing or plans page located and live page content captured on 2026-12-29; this source-discovery record does not independently verify any specific price, billing, trial, usage, or regional claim."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "D1.6 batch 004 source discovery. Keep existing field values and reviewState unchanged until field-level comparison is completed."
           }
         ],
         "review": {
@@ -414,7 +457,7 @@
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Calendly seat is required for users connecting calendars and hosting meetings; invitees do not need paid seats. Enterprise is a 50-seat minimum."
+          "notes": "Calendly seat is required for users connecting calendars and hosting meetings; invitees do not need paid seats. Enterprise is a 50-seat minimum. QA correction 2026-12-30: numeric minimum commitment preserved as text, not a fixed custom-quote plan price."
         }
       }
     },
@@ -616,6 +659,18 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Prices shown per user/month; confirm billing term selection before publication."
+          },
+          {
+            "id": "official-pricing-discovery-2026-12-29-31",
+            "url": "https://www.loom.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "Vendor-owned pricing or plans page located and live page content captured on 2026-12-29; this source-discovery record does not independently verify any specific price, billing, trial, usage, or regional claim."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "D1.6 batch 004 source discovery. Keep existing field values and reviewState unchanged until field-level comparison is completed."
           }
         ],
         "review": {
@@ -721,25 +776,61 @@
           "freeTrial": "yes",
           "currency": "USD",
           "region": "United States",
-          "startingPrice": 139.95,
+          "startingPrice": 139,
           "billingInterval": "monthly",
-          "billingUnit": "Current SEO Classic/SEO toolkit starting price $139.95/month according to official FAQ; Semrush One bundle starts $199.95/month. Annual discount may apply.",
+          "billingUnit": "SEO $139/month monthly or $117.33/month billed annually; Starter $199/$165.17; Pro+ $299/$248.17; Advanced $549/$455.67. Free tier is limited; seven-day trial.",
           "minimumSeats": 1,
-          "pricingPageUrl": "https://www.semrush.com/pricing/",
-          "checkedAt": "2026-12-05",
-          "status": "requires_confirmation",
+          "pricingPageUrl": "https://www.semrush.com/pricing/seo-ai-search/",
+          "checkedAt": "2026-12-29",
+          "status": "current",
           "plans": [
             {
-              "name": "SEO",
+              "name": "Free",
               "status": "available",
-              "price": 139.95,
+              "price": 0,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Current SEO toolkit starting price per month; annual billing may discount",
+              "billingUnit": "1 demo project; 10 reports/day",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "sem-faq"
+                "sem-price-current-2026-12-29"
+              ]
+            },
+            {
+              "name": "SEO",
+              "status": "available",
+              "price": 139,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$139/month monthly or $117.33/month billed annually",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "sem-faq",
+                "sem-price-current-2026-12-29"
+              ],
+              "priceOptions": [
+                {
+                  "price": 139,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "status": "current",
+                  "checkedAt": "2026-12-29",
+                  "evidenceRefs": [
+                    "sem-price-current-2026-12-29"
+                  ]
+                },
+                {
+                  "price": 117.33,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "status": "current",
+                  "checkedAt": "2026-12-29",
+                  "evidenceRefs": [
+                    "sem-price-current-2026-12-29"
+                  ]
+                }
               ]
             },
             {
@@ -748,11 +839,34 @@
               "price": 199,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Semrush One/AI visibility plan starting price per month; check exact plan bundle",
+              "billingUnit": "$199/month monthly or $165.17/month billed annually",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "sem-faq"
+                "sem-faq",
+                "sem-price-current-2026-12-29"
+              ],
+              "priceOptions": [
+                {
+                  "price": 199,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "status": "current",
+                  "checkedAt": "2026-12-29",
+                  "evidenceRefs": [
+                    "sem-price-current-2026-12-29"
+                  ]
+                },
+                {
+                  "price": 165.17,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "status": "current",
+                  "checkedAt": "2026-12-29",
+                  "evidenceRefs": [
+                    "sem-price-current-2026-12-29"
+                  ]
+                }
               ]
             },
             {
@@ -761,11 +875,34 @@
               "price": 299,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Current tier starting price per month; exact toolkit composition must be checked",
+              "billingUnit": "$299/month monthly or $248.17/month billed annually",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "sem-faq"
+                "sem-faq",
+                "sem-price-current-2026-12-29"
+              ],
+              "priceOptions": [
+                {
+                  "price": 299,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "status": "current",
+                  "checkedAt": "2026-12-29",
+                  "evidenceRefs": [
+                    "sem-price-current-2026-12-29"
+                  ]
+                },
+                {
+                  "price": 248.17,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "status": "current",
+                  "checkedAt": "2026-12-29",
+                  "evidenceRefs": [
+                    "sem-price-current-2026-12-29"
+                  ]
+                }
               ]
             },
             {
@@ -774,11 +911,34 @@
               "price": 549,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Current tier starting price per month; exact toolkit composition must be checked",
+              "billingUnit": "$549/month monthly or $455.67/month billed annually",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "sem-faq"
+                "sem-faq",
+                "sem-price-current-2026-12-29"
+              ],
+              "priceOptions": [
+                {
+                  "price": 549,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "status": "current",
+                  "checkedAt": "2026-12-29",
+                  "evidenceRefs": [
+                    "sem-price-current-2026-12-29"
+                  ]
+                },
+                {
+                  "price": 455.67,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "status": "current",
+                  "checkedAt": "2026-12-29",
+                  "evidenceRefs": [
+                    "sem-price-current-2026-12-29"
+                  ]
+                }
               ]
             },
             {
@@ -791,9 +951,23 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "sem-faq"
+                "sem-faq",
+                "sem-price-current-2026-12-29"
               ]
             }
+          ],
+          "pricingNotes": "Current SEO + AI Search plan names and prices rechecked 2026-12-29; legacy Pro/Guru/Business tiers are discontinued. Direct current pricing page rechecked 2026-12-29; it supersedes the older $139.95 FAQ amount and confirms seven-day trial.",
+          "trialDetails": {
+            "durationDays": 7,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "Current official pricing page advertises a seven-day free trial; card requirement is not stated in the captured page.",
+            "evidenceRefs": [
+              "sem-price-current-2026-12-29"
+            ]
+          },
+          "freeTrialEvidenceRefs": [
+            "sem-price-current-2026-12-29"
           ]
         },
         "trust": {
@@ -852,6 +1026,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "sem-price-current-2026-12-29",
+            "url": "https://www.semrush.com/pricing/seo-ai-search/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "Current official pricing page: SEO $139/month monthly or $117.33/month billed annually; Starter $199/month or $165.17 annually; Pro+ $299/month or $248.17 annually; Advanced $549/month or $455.67 annually.",
+              "Free plan is $0/month, includes one demo project and ten reports/day.",
+              "Official pricing page advertises a seven-day free trial; payment-card requirement is not stated in the captured page."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Direct current pricing page supersedes the older FAQ amount of $139.95; monthly and annual billing options are both captured."
           }
         ],
         "review": {
@@ -859,7 +1047,7 @@
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Semrush product and plan naming is in transition. Do not publish outdated Pro/Guru/Business plan names from old comparison articles without a fresh live checkout verification."
+          "notes": "Semrush product and plan naming is in transition. Do not publish outdated Pro/Guru/Business plan names from old comparison articles without a fresh live checkout verification. Semrush current plan family and pricing rechecked against official FAQ; independent review remains pending. Current direct pricing page confirms current plan names, monthly/annual rates, Free tier and seven-day trial; independent review remains pending."
         }
       }
     },
@@ -1043,6 +1231,9 @@
                 "ahrefs-price"
               ]
             }
+          ],
+          "freePlanEvidenceRefs": [
+            "ahrefs-price"
           ]
         },
         "trust": {
@@ -1103,6 +1294,18 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "official-pricing-discovery-2026-12-29-33",
+            "url": "https://ahrefs.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "Vendor-owned pricing or plans page located and live page content captured on 2026-12-29; this source-discovery record does not independently verify any specific price, billing, trial, usage, or regional claim."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "D1.6 batch 004 source discovery. Keep existing field values and reviewState unchanged until field-level comparison is completed."
           }
         ],
         "review": {
@@ -1268,6 +1471,9 @@
                 "zap-price"
               ]
             }
+          ],
+          "freePlanEvidenceRefs": [
+            "zap-price"
           ]
         },
         "trust": {
@@ -1419,11 +1625,11 @@
           "currency": "USD",
           "region": "United States",
           "startingPrice": 12,
-          "billingInterval": "monthly",
-          "billingUnit": "Core starts at $12/month for 10,000 credits/month; Pro $21 and Teams $38 at the same credit allowance. Higher credit tiers change price.",
+          "billingInterval": "annually",
+          "billingUnit": "At 10,000 credits/month: Core $12, Pro $21, Teams $38 per month on annual billing (25% saving shown); Free includes 1,000 credits/month; Enterprise custom. Monthly billing rates not captured.",
           "minimumSeats": 1,
-          "pricingPageUrl": "https://www.make.com/en/pricing",
-          "checkedAt": "2026-12-05",
+          "pricingPageUrl": "https://www.make.com/pricing",
+          "checkedAt": "2026-12-20",
           "status": "current",
           "plans": [
             {
@@ -1432,11 +1638,11 @@
               "price": 0,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "1,000 credits/month; 15-minute minimum interval",
+              "billingUnit": "1,000 credits/month; 15-minute minimum schedule interval; 3,500+ apps",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "make-price"
+                "make-price-2026"
               ]
             },
             {
@@ -1444,12 +1650,12 @@
               "status": "available",
               "price": 12,
               "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "$12/month at 10,000 credits/month",
+              "billingInterval": "annually",
+              "billingUnit": "$12/month at 10,000 credits/month; annual billing page displays 25% saving",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "make-price"
+                "make-price-2026"
               ]
             },
             {
@@ -1457,12 +1663,12 @@
               "status": "available",
               "price": 21,
               "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "$21/month at 10,000 credits/month",
+              "billingInterval": "annually",
+              "billingUnit": "$21/month at 10,000 credits/month; annual billing page displays 25% saving",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "make-price"
+                "make-price-2026"
               ]
             },
             {
@@ -1470,12 +1676,12 @@
               "status": "available",
               "price": 38,
               "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "$38/month at 10,000 credits/month",
+              "billingInterval": "annually",
+              "billingUnit": "$38/month at 10,000 credits/month; annual billing page displays 25% saving",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "make-price"
+                "make-price-2026"
               ]
             },
             {
@@ -1484,13 +1690,16 @@
               "price": null,
               "currency": "USD",
               "billingInterval": "custom",
-              "billingUnit": "Custom pricing and enterprise usage",
+              "billingUnit": "Custom pricing",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "make-price"
+                "make-price-2026"
               ]
             }
+          ],
+          "freePlanEvidenceRefs": [
+            "make-price-2026"
           ]
         },
         "trust": {
@@ -1536,6 +1745,23 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "The page's listed paid plan amounts are for a 10,000 credit/month configuration; price scales with credit volume."
+          },
+          {
+            "id": "make-price-2026",
+            "url": "https://www.make.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Free $0 and 1,000 credits/month",
+              "Core $12/month at 10,000 credits/month",
+              "Pro $21/month at 10,000 credits/month",
+              "Teams $38/month at 10,000 credits/month",
+              "Enterprise custom pricing",
+              "Credits consumed per module action; Free has 15-minute minimum interval"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Make pricing page currently shows 25% annual-billing savings. Structured paid prices represent the displayed 10,000-credit configuration; pricing scales with credit volume. Monthly billing equivalents not captured."
           }
         ],
         "review": {

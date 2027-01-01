@@ -71,83 +71,85 @@
           "pricingModel": "subscription",
           "freePlan": "no",
           "freeTrial": "yes",
-          "currency": "USD",
+          "currency": null,
           "region": "Official vendor pricing or documentation; regional checkout, currency and taxes may vary.",
-          "startingPrice": 2000,
+          "startingPrice": null,
           "billingInterval": "monthly",
           "billingUnit": "MuleSoft packages start at $2,000/month billed annually; buying models include prepaid credits, annual pre-commit and custom unlimited.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://www.salesforce.com/mulesoft/pricing/",
-          "checkedAt": "2026-12-18",
+          "pricingPageUrl": "https://www.mulesoft.com/pricing",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
               "name": "MuleSoft packages",
               "status": "available",
-              "price": 2000,
-              "currency": "USD",
+              "price": null,
+              "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Starting price $2,000/month billed annually; credit allocation and package features depend on selected package.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Starting at displayed $2,000/month, billed annually; package includes a Mule Credit allocation for APIs, integrations, automation and agents. Exact credit allocation/features depend on package.",
               "evidenceRefs": [
-                "pricing"
+                "official-pricing-refresh-1176-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Displayed monetary values are preserved in text because the official page does not explicitly identify an ISO currency code."
+            },
+            {
+              "name": "Pre-Purchase",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "Buy a package and credit block upfront; add credits as needed. Per-credit rate decreases as usage grows; no minimum credit purchase.",
+              "evidenceRefs": [
+                "official-pricing-refresh-1176-2026-12-31"
+              ],
+              "priceNotes": "Displayed monetary values are preserved in text because the official page does not explicitly identify an ISO currency code."
             },
             {
               "name": "Pre-Commit",
               "status": "custom_quote",
               "price": null,
-              "currency": "USD",
+              "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Annual commitment with monthly drawdown; $50,000 minimum annual commitment.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Annual baseline commitment with monthly drawdown; $50,000 minimum annual commitment.",
               "evidenceRefs": [
-                "pricing"
+                "official-pricing-refresh-1176-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Displayed monetary values are preserved in text because the official page does not explicitly identify an ISO currency code."
             },
             {
               "name": "Unlimited",
               "status": "custom_quote",
               "price": null,
-              "currency": "USD",
+              "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom fixed annual price for uncapped credits.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Custom fixed annual price for uncapped credits and full portfolio access.",
               "evidenceRefs": [
-                "pricing"
+                "official-pricing-refresh-1176-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Displayed monetary values are preserved in text because the official page does not explicitly identify an ISO currency code."
             }
           ],
           "freePlanEvidenceRefs": [
-            "pricing"
+            "pricing",
+            "official-pricing-refresh-1176-2026-12-31"
           ],
           "freeTrialEvidenceRefs": [
-            "pricing"
+            "pricing",
+            "official-pricing-refresh-1176-2026-12-31"
           ],
           "trialDetails": {
             "durationDays": 30,
             "creditCardRequired": "unknown",
             "trialType": "full_featured",
-            "notes": "30-day free trial covers the full MuleSoft portfolio; payment-card requirement not established.",
+            "notes": "Existing 30-day trial details retain their earlier supporting source; current pricing page rechecked for package starting price and shared Mule Credits.",
             "evidenceRefs": [
-              "pricing"
+              "official-pricing-refresh-1176-2026-12-31"
             ]
           },
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "The $2,000 figure is a starting package amount, not a flat all-features price. Credit allocations and usage rates vary by workload and package."
+          "pricingNotes": "Current MuleSoft pricing starts at displayed $2,000/month billed annually. Shared Mule Credits cover eligible integration, API management, automation and agent workloads; rates vary by capability and volume. Pre-Commit has a $50,000 annual minimum; Unlimited is custom. Official page advertises a 30-day full-portfolio free trial. Dollar symbols are not ISO-qualified in the captured page; no currency normalized."
         },
         "evidence": [
           {
@@ -161,6 +163,18 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "official-pricing-refresh-1176-2026-12-31",
+            "url": "https://www.mulesoft.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official pricing page states packages start at $2,000/month billed annually, describes Pre-Purchase, $50,000 annual minimum Pre-Commit and custom Unlimited; FAQ confirms 30-day full-portfolio trial."
+            ],
+            "reviewer": null,
+            "notes": "Current official vendor pricing source rechecked 2026-12-31; independent claim-level review remains required."
           }
         ],
         "trust": {
@@ -187,11 +201,11 @@
           "disclosureRequired": null
         },
         "review": {
-          "reviewedAt": "2026-12-19",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Remain in_progress pending independent review and full schema validation."
+          "notes": "Official source rechecked 2026-12-31; source-specific changes and distinctions recorded. Profile remains in_progress pending independent claim-level review; no verified status assigned."
         }
       }
     },
@@ -249,84 +263,74 @@
         "pricing": {
           "pricingModel": "freemium",
           "freePlan": "yes",
-          "freeTrial": "no",
-          "currency": "USD",
+          "freeTrial": "unknown",
+          "currency": null,
           "region": "Official vendor pricing or documentation; regional checkout, currency and taxes may vary.",
-          "startingPrice": 99,
+          "startingPrice": null,
           "billingInterval": "annually",
           "billingUnit": "Free $0; Startup $99/month billed annually or $150 monthly; Business custom annual pricing.",
           "minimumSeats": null,
           "pricingPageUrl": "https://pipedream.com/pricing",
-          "checkedAt": "2026-12-18",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
               "name": "Free",
               "status": "available",
-              "price": 0,
-              "currency": "USD",
+              "price": null,
+              "currency": null,
               "billingInterval": "unknown",
-              "billingUnit": "Free to build and test; no credit card required; 3,000+ connectors and 10,000+ prebuilt tools.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Free development and testing; no credit card required; 3,000+ connectors, 10,000+ prebuilt tools/triggers, unlimited team members. Production deployment is not included.",
               "evidenceRefs": [
-                "pricing"
+                "official-pricing-refresh-1177-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Displayed monetary values are preserved in text because the official page does not explicitly identify an ISO currency code."
             },
             {
               "name": "Startup",
               "status": "available",
-              "price": 99,
-              "currency": "USD",
+              "price": null,
+              "currency": null,
               "billingInterval": "annually",
-              "billingUnit": "$99/month billed annually or $150/month billed monthly; 100 external users included, then $2/user; 10,000 usage credits included.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Displayed $99/month billed annually or $150/month billed monthly; 100 external users included, then $2/user; 10,000 usage credits included, then displayed $0.012 per credit.",
               "evidenceRefs": [
-                "pricing"
+                "official-pricing-refresh-1177-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Displayed monetary values are preserved in text because the official page does not explicitly identify an ISO currency code."
             },
             {
               "name": "Business",
               "status": "custom_quote",
               "price": null,
-              "currency": "USD",
+              "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom annual volume pricing, enterprise security and SLAs.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Annual volume pricing with enterprise security, SLAs, SSO, SCIM, HIPAA, static egress IPs and dedicated support.",
               "evidenceRefs": [
-                "pricing"
+                "official-pricing-refresh-1177-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Displayed monetary values are preserved in text because the official page does not explicitly identify an ISO currency code."
             }
           ],
           "freePlanEvidenceRefs": [
-            "pricing"
+            "pricing",
+            "official-pricing-refresh-1177-2026-12-31"
           ],
           "freeTrialEvidenceRefs": [
-            "pricing"
+            "pricing",
+            "official-pricing-refresh-1177-2026-12-31"
           ],
           "trialDetails": {
             "durationDays": null,
             "creditCardRequired": "unknown",
             "trialType": "unknown",
-            "notes": "The reviewed official source does not state a free-trial offer; this is not evidence that no trial is available through other channels.",
+            "notes": "Current pricing page lists a Free development tier and paid Startup/Business production tiers; no timed trial is stated.",
             "evidenceRefs": [
-              "pricing"
+              "official-pricing-refresh-1177-2026-12-31"
             ]
           },
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Free plan is for development; production deployment requires Startup or Business. Startup usage credits beyond 10,000 cost $0.012 each."
+          "pricingNotes": "Pipedream separates free development/testing from production usage. Startup includes 10,000 credits and 100 external users; additional usage is metered. Business is custom annual pricing. Dollar symbol is not ISO-qualified in captured page; paid amounts remain text-only. The pricing page does not clearly establish a timed free trial, so trial status is unknown."
         },
         "evidence": [
           {
@@ -340,6 +344,18 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "official-pricing-refresh-1177-2026-12-31",
+            "url": "https://pipedream.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official pricing page lists Free development, Startup monthly/annual prices, included 100 external users and 10,000 usage credits, metered overages, and Business custom."
+            ],
+            "reviewer": null,
+            "notes": "Current official vendor pricing source rechecked 2026-12-31; independent claim-level review remains required."
           }
         ],
         "trust": {
@@ -366,11 +382,11 @@
           "disclosureRequired": null
         },
         "review": {
-          "reviewedAt": "2026-12-19",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Remain in_progress pending independent review and full schema validation."
+          "notes": "Official source rechecked 2026-12-31; source-specific changes and distinctions recorded. Profile remains in_progress pending independent claim-level review; no verified status assigned."
         }
       }
     },
@@ -428,7 +444,7 @@
         "pricing": {
           "pricingModel": "freemium",
           "freePlan": "yes",
-          "freeTrial": "no",
+          "freeTrial": "unknown",
           "currency": "USD",
           "region": "Official vendor pricing or documentation; regional checkout, currency and taxes may vary.",
           "startingPrice": 20,
@@ -436,7 +452,7 @@
           "billingUnit": "Free $0 with 1,000 credits/month; Plus $20 flat/month; Team $200 flat/month; Ultimate custom; Embed from $36,000/year.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.activepieces.com/pricing",
-          "checkedAt": "2026-12-18",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -449,7 +465,8 @@
               "minimumQuantity": null,
               "region": null,
               "evidenceRefs": [
-                "pricing"
+                "pricing",
+                "activepieces-pricing-live-capture-2026-12-30"
               ],
               "priceFormula": null,
               "priceNotes": null,
@@ -465,7 +482,8 @@
               "minimumQuantity": null,
               "region": null,
               "evidenceRefs": [
-                "pricing"
+                "pricing",
+                "activepieces-pricing-live-capture-2026-12-30"
               ],
               "priceFormula": null,
               "priceNotes": null,
@@ -481,7 +499,8 @@
               "minimumQuantity": null,
               "region": null,
               "evidenceRefs": [
-                "pricing"
+                "pricing",
+                "activepieces-pricing-live-capture-2026-12-30"
               ],
               "priceFormula": null,
               "priceNotes": null,
@@ -497,7 +516,8 @@
               "minimumQuantity": null,
               "region": null,
               "evidenceRefs": [
-                "pricing"
+                "pricing",
+                "activepieces-pricing-live-capture-2026-12-30"
               ],
               "priceFormula": null,
               "priceNotes": null,
@@ -513,7 +533,8 @@
               "minimumQuantity": null,
               "region": null,
               "evidenceRefs": [
-                "pricing"
+                "pricing",
+                "activepieces-pricing-live-capture-2026-12-30"
               ],
               "priceFormula": null,
               "priceNotes": null,
@@ -524,20 +545,22 @@
             "pricing"
           ],
           "freeTrialEvidenceRefs": [
-            "pricing"
+            "pricing",
+            "activepieces-pricing-live-capture-2026-12-30"
           ],
           "trialDetails": {
             "durationDays": null,
             "creditCardRequired": "unknown",
             "trialType": "unknown",
-            "notes": "The reviewed official source does not state a free-trial offer; this is not evidence that no trial is available through other channels.",
+            "notes": "The reviewed official pricing source does not establish a separate free trial for this product. Do not infer trial availability or absence from the missing offer.",
             "evidenceRefs": [
-              "pricing"
+              "pricing",
+              "activepieces-pricing-live-capture-2026-12-30"
             ]
           },
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Cloud or on-prem hosting is listed across tiers. Plus and Team can continue on pay-as-you-go credits; free tier pauses runs after quota exhaustion."
+          "pricingNotes": "Cloud or on-prem hosting is listed across tiers. Plus and Team can continue on pay-as-you-go credits; free tier pauses runs after quota exhaustion.\n\nBatch 008A official-page capture (2026-12-30): New capture reconfirms existing plan fields and clarifies credit quotas/overage. Keep self-hosted option distinct from hosted SaaS."
         },
         "evidence": [
           {
@@ -551,6 +574,19 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "activepieces-pricing-live-capture-2026-12-30",
+            "url": "https://www.activepieces.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Free $0 forever, 1,000 credits/month and up to five users; Plus $20 flat/month with 10,000 credits; Team $200 flat/month with 50,000 credits and 25 users.",
+              "Plus/Team overage $0.007 per credit; Ultimate custom; Embed starts at $36,000/year."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Captured from official vendor page for D1.6 Batch 008A; evidence capture is not independent verification."
           }
         ],
         "trust": {
@@ -577,11 +613,11 @@
           "disclosureRequired": null
         },
         "review": {
-          "reviewedAt": "2026-12-19",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Remain in_progress pending independent review and full schema validation."
+          "notes": "Remain in_progress pending independent review and full schema validation. Batch 008A capture added; remains in_progress pending independent review."
         }
       }
     },
@@ -592,8 +628,8 @@
         "schemaVersion": "1.0",
         "reviewState": "in_progress",
         "identity": {
-          "vendorName": "Prowork (formerly Parabola)",
-          "productName": "Prowork agent builder, formerly Parabola",
+          "vendorName": "Prowork",
+          "productName": "Prowork",
           "productUrl": "https://prowork.ai/",
           "officialHomepageUrl": "https://prowork.ai/",
           "lifecycleStatus": "active",
@@ -648,41 +684,33 @@
           "billingInterval": "unknown",
           "billingUnit": "Basic free tier includes one user and 1,000 credits/month; paid self-serve and business prices are not publicly specified in the captured official pricing content.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://prowork.ai/pricing/",
-          "checkedAt": "2026-12-18",
+          "pricingPageUrl": "https://prowork.ai/pricing",
+          "checkedAt": "2026-12-31",
           "status": "requires_confirmation",
           "plans": [
             {
               "name": "Basic",
               "status": "available",
-              "price": 0,
-              "currency": "USD",
-              "billingInterval": "unknown",
-              "billingUnit": "Free tier; one user and 1,000 credits/month.",
-              "minimumQuantity": null,
-              "region": null,
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "Free ongoing tier for one user with 1,000 credits/month and limited AI; credits are consumed by AI-assisted building and agent runs.",
               "evidenceRefs": [
-                "pricing"
+                "official-pricing-refresh-1179-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Displayed monetary values are preserved in text because the official page does not explicitly identify an ISO currency code."
             },
             {
               "name": "Paid self-serve",
-              "status": "custom_quote",
+              "status": "available",
               "price": null,
               "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "Upgrade for more credits; exact public price not shown in captured official pricing page.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "Paid upgrade required for more credits; exact public numeric price is not displayed in the current official pricing page.",
               "evidenceRefs": [
-                "pricing"
+                "official-pricing-refresh-1179-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Displayed monetary values are preserved in text because the official page does not explicitly identify an ISO currency code."
             },
             {
               "name": "Business",
@@ -690,35 +718,33 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom credit volume and services from Applied AI team; contact sales.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Custom credit volume and Applied AI team enablement, deployment support, security and governance; proof of concept starts with no-cost walk-away if value is not proven.",
               "evidenceRefs": [
-                "pricing"
+                "official-pricing-refresh-1179-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Displayed monetary values are preserved in text because the official page does not explicitly identify an ISO currency code."
             }
           ],
           "freePlanEvidenceRefs": [
-            "pricing"
+            "pricing",
+            "official-pricing-refresh-1179-2026-12-31"
           ],
           "freeTrialEvidenceRefs": [
-            "pricing"
+            "pricing",
+            "official-pricing-refresh-1179-2026-12-31"
           ],
           "trialDetails": {
             "durationDays": null,
             "creditCardRequired": "unknown",
             "trialType": "unknown",
-            "notes": "The reviewed official source does not state a free-trial offer; this is not evidence that no trial is available through other channels.",
+            "notes": "Prowork describes Basic as an indefinite free tier (1 user, 1,000 credits/month); Business proof-of-concept is no-cost if value is not proven. Neither is a time-limited subscription trial.",
             "evidenceRefs": [
-              "pricing"
+              "official-pricing-refresh-1179-2026-12-31"
             ]
           },
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Product branding has changed to Prowork (formerly Parabola). Do not treat old Parabola pricing or product positioning as current. Free self-serve tier is ongoing; business proof-of-concept terms are described as no-cost if value is not proven."
+          "pricingNotes": "Parabola has rebranded to Prowork. Basic is an ongoing free tier (one user, 1,000 credits/month), not a timed paid-plan trial. Paid self-serve prices are not displayed; Business is custom. Credit consumption depends on AI building and agent runs. Do not reuse legacy Parabola prices."
         },
         "evidence": [
           {
@@ -732,6 +758,18 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "official-pricing-refresh-1179-2026-12-31",
+            "url": "https://prowork.ai/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official Prowork page identifies the product as formerly Parabola, Basic free with one user and 1,000 credits/month, paid self-serve upgrades and custom Business/Poc terms."
+            ],
+            "reviewer": null,
+            "notes": "Current official vendor pricing source rechecked 2026-12-31; independent claim-level review remains required."
           }
         ],
         "trust": {
@@ -758,11 +796,11 @@
           "disclosureRequired": null
         },
         "review": {
-          "reviewedAt": "2026-12-19",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Remain in_progress pending independent review and full schema validation."
+          "notes": "Official source rechecked 2026-12-31; source-specific changes and distinctions recorded. Profile remains in_progress pending independent claim-level review; no verified status assigned."
         }
       }
     },
@@ -821,83 +859,73 @@
           "pricingModel": "freemium",
           "freePlan": "yes",
           "freeTrial": "yes",
-          "currency": "USD",
+          "currency": null,
           "region": "Official vendor pricing or documentation; regional checkout, currency and taxes may vary.",
-          "startingPrice": 22,
+          "startingPrice": null,
           "billingInterval": "monthly",
           "billingUnit": "Starter free; Solo $22/month billed monthly; Bravo To Go $999 per app or website as a one-time concierge service, not a subscription.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.bravostudio.app/pricing/",
-          "checkedAt": "2026-12-18",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
               "name": "Starter",
               "status": "available",
-              "price": 0,
-              "currency": "USD",
+              "price": null,
+              "currency": null,
               "billingInterval": "unknown",
-              "billingUnit": "Free forever; preview apps on phone, basic API connections, no App Store builds.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Free forever; preview on phone and basic API connections; no App Store builds.",
               "evidenceRefs": [
-                "pricing"
+                "official-pricing-refresh-1180-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Displayed monetary values are preserved in text because the official page does not explicitly identify an ISO currency code."
             },
             {
               "name": "Solo",
               "status": "available",
-              "price": 22,
-              "currency": "USD",
+              "price": null,
+              "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "$22/month billed monthly; up to 30 screens per app and unlimited native app builds.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Displayed $22/month billed monthly; up to 30 screens/app and unlimited native app builds. Vendor says prices are based on current exchange rate and exact charge is shown at checkout.",
               "evidenceRefs": [
-                "pricing"
+                "official-pricing-refresh-1180-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Displayed monetary values are preserved in text because the official page does not explicitly identify an ISO currency code."
             },
             {
               "name": "Bravo To Go",
               "status": "available",
-              "price": 999,
-              "currency": "USD",
+              "price": null,
+              "currency": null,
               "billingInterval": "one_time",
-              "billingUnit": "$999 per app or website, one-time concierge build service; not a recurring subscription.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Displayed $999 per app or website, one-time concierge build; includes app/site build and source code. Not a recurring subscription.",
               "evidenceRefs": [
-                "pricing"
+                "official-pricing-refresh-1180-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Displayed monetary values are preserved in text because the official page does not explicitly identify an ISO currency code."
             }
           ],
           "freePlanEvidenceRefs": [
-            "pricing"
+            "pricing",
+            "official-pricing-refresh-1180-2026-12-31"
           ],
           "freeTrialEvidenceRefs": [
-            "pricing"
+            "pricing",
+            "official-pricing-refresh-1180-2026-12-31"
           ],
           "trialDetails": {
             "durationDays": null,
             "creditCardRequired": "no",
             "trialType": "full_featured",
-            "notes": "Solo free trial gives access to full Solo features for a limited period; no credit card required. Current pricing page does not state duration.",
+            "notes": "Current USD pricing page shows a Solo free-trial entry point; duration and card requirements are not stated.",
             "evidenceRefs": [
-              "pricing"
+              "official-pricing-refresh-1180-2026-12-31"
             ]
           },
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Current public pricing page shows $22/month and says exact charge is shown at checkout based on current exchange rate. Legacy help-center pricing differs; prefer current pricing page."
+          "pricingNotes": "Current Bravo pricing lists free Starter, Solo at displayed $22/month and Bravo To Go at $999 per app/site one-time. The vendor states prices are based on current exchange rate and exact transaction price is shown at checkout; ISO currency is not fixed, so amounts remain text-only. Solo free trial has no credit card requirement; duration is not stated. Advanced and Business app add-ons are separate per-app services and are not folded into the core plans."
         },
         "evidence": [
           {
@@ -911,6 +939,18 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "official-pricing-refresh-1180-2026-12-31",
+            "url": "https://www.bravostudio.app/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official Bravo pricing lists free Starter, Solo monthly subscription, Bravo To Go one-time concierge build, no-card trial and exchange-rate checkout caveat."
+            ],
+            "reviewer": null,
+            "notes": "Current official vendor pricing source rechecked 2026-12-31; independent claim-level review remains required."
           }
         ],
         "trust": {
@@ -937,11 +977,11 @@
           "disclosureRequired": null
         },
         "review": {
-          "reviewedAt": "2026-12-19",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Remain in_progress pending independent review and full schema validation."
+          "notes": "Official source rechecked 2026-12-31; source-specific changes and distinctions recorded. Profile remains in_progress pending independent claim-level review; no verified status assigned."
         }
       }
     },
@@ -999,115 +1039,97 @@
         "pricing": {
           "pricingModel": "freemium",
           "freePlan": "yes",
-          "freeTrial": "no",
-          "currency": "USD",
+          "freeTrial": "unknown",
+          "currency": null,
           "region": "Official vendor pricing or documentation; regional checkout, currency and taxes may vary.",
-          "startingPrice": 18,
+          "startingPrice": null,
           "billingUnit": "Free; Accelerator $18/month billed yearly or $19 monthly; Builder $37 yearly-equivalent or $59 monthly; Advanced $99 yearly-equivalent or $189 monthly.",
           "minimumSeats": null,
           "pricingPageUrl": "https://thunkable.com/pricing",
-          "checkedAt": "2026-12-18",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
               "name": "Free",
               "status": "available",
-              "price": 0,
-              "currency": "USD",
-              "billingInterval": "annually",
-              "billingUnit": "$0; 2,000 AI tokens, three public projects and five screens per project.",
-              "minimumQuantity": null,
-              "region": null,
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "Free; 2,000 AI tokens, three public projects and five screens per project.",
               "evidenceRefs": [
-                "pricing"
+                "official-pricing-refresh-1181-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Displayed monetary values are preserved in text because the official page does not explicitly identify an ISO currency code."
             },
             {
               "name": "Accelerator",
               "status": "available",
-              "price": 18,
-              "currency": "USD",
+              "price": null,
+              "currency": null,
               "billingInterval": "annually",
-              "billingUnit": "$18/month billed yearly or $19 monthly; 20,000 AI tokens.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Displayed $18/month billed yearly or $19/month billed monthly; 20,000 AI tokens and one Google Play app publish.",
               "evidenceRefs": [
-                "pricing"
+                "official-pricing-refresh-1181-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Displayed monetary values are preserved in text because the official page does not explicitly identify an ISO currency code."
             },
             {
               "name": "Builder",
               "status": "available",
-              "price": 37,
-              "currency": "USD",
+              "price": null,
+              "currency": null,
               "billingInterval": "annually",
-              "billingUnit": "$37/month billed yearly or $59 monthly; 50,000 AI tokens.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Displayed $37/month billed yearly or $59/month billed monthly; 50,000 AI tokens and one App Store or Google Play app publish.",
               "evidenceRefs": [
-                "pricing"
+                "official-pricing-refresh-1181-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Displayed monetary values are preserved in text because the official page does not explicitly identify an ISO currency code."
             },
             {
               "name": "Advanced",
               "status": "available",
-              "price": 99,
-              "currency": "USD",
+              "price": null,
+              "currency": null,
               "billingInterval": "annually",
-              "billingUnit": "$99/month billed yearly or $189 monthly; 100,000 AI tokens.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Displayed $99/month billed yearly or $189/month billed monthly; 100,000 AI tokens and unlimited app publishing.",
               "evidenceRefs": [
-                "pricing"
+                "official-pricing-refresh-1181-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Displayed monetary values are preserved in text because the official page does not explicitly identify an ISO currency code."
             },
             {
               "name": "Enterprise",
               "status": "custom_quote",
               "price": null,
-              "currency": "USD",
+              "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom pricing.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Contact sales for custom team and education pricing.",
               "evidenceRefs": [
-                "pricing"
+                "official-pricing-refresh-1181-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Displayed monetary values are preserved in text because the official page does not explicitly identify an ISO currency code."
             }
           ],
           "freePlanEvidenceRefs": [
-            "pricing"
+            "pricing",
+            "official-pricing-refresh-1181-2026-12-31"
           ],
           "freeTrialEvidenceRefs": [
-            "pricing"
+            "pricing",
+            "official-pricing-refresh-1181-2026-12-31"
           ],
           "trialDetails": {
             "durationDays": null,
             "creditCardRequired": "unknown",
             "trialType": "unknown",
-            "notes": "The reviewed official source does not state a free-trial offer; this is not evidence that no trial is available through other channels.",
+            "notes": "The current official pricing page does not establish a timed free trial; retain unknown rather than infer one from the permanent free tier.",
             "evidenceRefs": [
-              "pricing"
+              "official-pricing-refresh-1181-2026-12-31"
             ]
           },
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Publishing entitlements vary: Accelerator publishes one app to Google Play; Builder publishes one app to App Store or Google Play; Advanced includes unlimited app publishing. Store developer fees are separate.",
+          "pricingNotes": "Current official pricing page lists Free, Accelerator, Builder, Advanced and Enterprise. Paid tiers show annual monthly-equivalent and monthly billing prices; AI token allowances and app-store publishing entitlements differ by tier. Dollar symbols are not ISO-qualified in the captured page; prices remain text-only. No timed free trial was established by the pricing page; free tier is distinct.",
           "billingInterval": "annually"
         },
         "evidence": [
@@ -1122,6 +1144,18 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "official-pricing-refresh-1181-2026-12-31",
+            "url": "https://thunkable.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official Thunkable pricing lists Free, Accelerator, Builder, Advanced and Enterprise tiers with monthly/annual rates, AI token allowances and publishing limits."
+            ],
+            "reviewer": null,
+            "notes": "Current official vendor pricing source rechecked 2026-12-31; independent claim-level review remains required."
           }
         ],
         "trust": {
@@ -1148,11 +1182,11 @@
           "disclosureRequired": null
         },
         "review": {
-          "reviewedAt": "2026-12-19",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Remain in_progress pending independent review and full schema validation."
+          "notes": "Official-source pricing refresh completed 2026-12-31; profile remains in_progress pending independent claim-level review. No verified status assigned."
         }
       }
     },
@@ -1210,116 +1244,98 @@
         "pricing": {
           "pricingModel": "freemium",
           "freePlan": "yes",
-          "freeTrial": "no",
-          "currency": "USD",
+          "freeTrial": "unknown",
+          "currency": null,
           "region": "Official vendor pricing or documentation; regional checkout, currency and taxes may vary.",
-          "startingPrice": 39,
+          "startingPrice": null,
           "billingInterval": "annually",
           "billingUnit": "Free forever; Starter $39/month billed yearly; Pro $103/month billed yearly; Scale $399/month billed yearly; Enterprise custom.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.plasmic.app/pricing",
-          "checkedAt": "2026-12-18",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
               "name": "Free",
               "status": "available",
-              "price": 0,
-              "currency": "USD",
+              "price": null,
+              "currency": null,
               "billingInterval": "unknown",
-              "billingUnit": "Free forever; three collaborators, unlimited projects and headless CMS.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Free forever; three collaborators, unlimited projects and headless CMS; Plasmic badge remains on Plasmic-hosted websites.",
               "evidenceRefs": [
-                "pricing"
+                "official-pricing-refresh-1182-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Displayed monetary values are preserved in text because the official page does not explicitly identify an ISO currency code."
             },
             {
               "name": "Starter",
               "status": "available",
-              "price": 39,
-              "currency": "USD",
+              "price": null,
+              "currency": null,
               "billingInterval": "annually",
-              "billingUnit": "$39/month billed yearly; three collaborators and remove Plasmic badge.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Displayed $39/month billed yearly; three collaborators, remove Plasmic badge and add custom favicon.",
               "evidenceRefs": [
-                "pricing"
+                "official-pricing-refresh-1182-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Displayed monetary values are preserved in text because the official page does not explicitly identify an ISO currency code."
             },
             {
               "name": "Pro",
               "status": "available",
-              "price": 103,
-              "currency": "USD",
+              "price": null,
+              "currency": null,
               "billingInterval": "annually",
-              "billingUnit": "$103/month billed yearly; four to ten collaborators and priority support.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Displayed $103/month billed yearly; 4–10 collaborators and priority support.",
               "evidenceRefs": [
-                "pricing"
+                "official-pricing-refresh-1182-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Displayed monetary values are preserved in text because the official page does not explicitly identify an ISO currency code."
             },
             {
               "name": "Scale",
               "status": "available",
-              "price": 399,
-              "currency": "USD",
+              "price": null,
+              "currency": null,
               "billingInterval": "annually",
-              "billingUnit": "$399/month billed yearly; eight to thirty collaborators and advanced growth features.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Displayed $399/month billed yearly; 8–30 collaborators, content creator mode, A/B testing and scheduled content.",
               "evidenceRefs": [
-                "pricing"
+                "official-pricing-refresh-1182-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Displayed monetary values are preserved in text because the official page does not explicitly identify an ISO currency code."
             },
             {
               "name": "Enterprise",
               "status": "custom_quote",
               "price": null,
-              "currency": "USD",
+              "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom pricing.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Custom pricing, collaborators, integrations, roles, SSO, domain capture, white-labeling and SLAs.",
               "evidenceRefs": [
-                "pricing"
+                "official-pricing-refresh-1182-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Displayed monetary values are preserved in text because the official page does not explicitly identify an ISO currency code."
             }
           ],
           "freePlanEvidenceRefs": [
-            "pricing"
+            "pricing",
+            "official-pricing-refresh-1182-2026-12-31"
           ],
           "freeTrialEvidenceRefs": [
-            "pricing"
+            "pricing",
+            "official-pricing-refresh-1182-2026-12-31"
           ],
           "trialDetails": {
             "durationDays": null,
             "creditCardRequired": "unknown",
             "trialType": "unknown",
-            "notes": "The reviewed official source does not state a free-trial offer; this is not evidence that no trial is available through other channels.",
+            "notes": "The current official pricing page does not establish a timed free trial; retain unknown rather than infer one from the permanent free tier.",
             "evidenceRefs": [
-              "pricing"
+              "official-pricing-refresh-1182-2026-12-31"
             ]
           },
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "The page offers Try for free and free forever. Annual prices are monthly equivalents; no separate fixed-duration trial was captured."
+          "pricingNotes": "Current official pricing page lists Free forever, Starter $39/month, Pro $103/month, Scale $399/month (all paid tiers billed yearly) and Enterprise custom. The page advertises a 20% yearly saving. Dollar symbols are not ISO-qualified in the captured page; prices remain text-only. A permanent free tier is distinct from a timed trial; the pricing page does not state a timed trial."
         },
         "evidence": [
           {
@@ -1333,6 +1349,18 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "official-pricing-refresh-1182-2026-12-31",
+            "url": "https://www.plasmic.app/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official Plasmic pricing lists Free forever, Starter, Pro, Scale and custom Enterprise; annual billing and collaborator limits are specified."
+            ],
+            "reviewer": null,
+            "notes": "Current official vendor pricing source rechecked 2026-12-31; independent claim-level review remains required."
           }
         ],
         "trust": {
@@ -1359,11 +1387,11 @@
           "disclosureRequired": null
         },
         "review": {
-          "reviewedAt": "2026-12-19",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Remain in_progress pending independent review and full schema validation."
+          "notes": "Official-source pricing refresh completed 2026-12-31; profile remains in_progress pending independent claim-level review. No verified status assigned."
         }
       }
     },
@@ -1421,100 +1449,86 @@
         "pricing": {
           "pricingModel": "freemium",
           "freePlan": "yes",
-          "freeTrial": "no",
-          "currency": "USD",
+          "freeTrial": "unknown",
+          "currency": null,
           "region": "Official vendor pricing or documentation; regional checkout, currency and taxes may vary.",
-          "startingPrice": 24,
+          "startingPrice": null,
           "billingInterval": "monthly",
           "billingUnit": "Free $0/user/month; Pro $24/user/month; Team $40/user/month; Enterprise custom.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.builder.io/pricing",
-          "checkedAt": "2026-12-18",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
               "name": "Free",
               "status": "available",
-              "price": 0,
-              "currency": "USD",
+              "price": null,
+              "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "$0/user/month; 60 credits/month, capped at 15/day; one included user.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Displayed $0/user/month; one included user (up to five users/space), 60 Agent credits/month with a 15/day cap.",
               "evidenceRefs": [
-                "pricing"
+                "official-pricing-refresh-1183-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Displayed monetary values are preserved in text because the official page does not explicitly identify an ISO currency code."
             },
             {
               "name": "Pro",
               "status": "available",
-              "price": 24,
-              "currency": "USD",
+              "price": null,
+              "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "$24/user/month; 500 monthly credits.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Displayed $24/user/month; one included user, up to five users/space and 500 monthly Agent credits.",
               "evidenceRefs": [
-                "pricing"
+                "official-pricing-refresh-1183-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Displayed monetary values are preserved in text because the official page does not explicitly identify an ISO currency code."
             },
             {
               "name": "Team",
               "status": "available",
-              "price": 40,
-              "currency": "USD",
+              "price": null,
+              "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "$40/user/month; 500 monthly credits and team collaboration features.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Displayed $40/user/month; one included user, up to 20 users/space and 500 monthly Agent credits.",
               "evidenceRefs": [
-                "pricing"
+                "official-pricing-refresh-1183-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Displayed monetary values are preserved in text because the official page does not explicitly identify an ISO currency code."
             },
             {
               "name": "Enterprise",
               "status": "custom_quote",
               "price": null,
-              "currency": "USD",
+              "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom seats, credits and enterprise controls.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Custom seats and Agent credits; enterprise integrations, privacy, RBAC, SSO and SLAs.",
               "evidenceRefs": [
-                "pricing"
+                "official-pricing-refresh-1183-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Displayed monetary values are preserved in text because the official page does not explicitly identify an ISO currency code."
             }
           ],
           "freePlanEvidenceRefs": [
-            "pricing"
+            "pricing",
+            "official-pricing-refresh-1183-2026-12-31"
           ],
           "freeTrialEvidenceRefs": [
-            "pricing"
+            "pricing",
+            "official-pricing-refresh-1183-2026-12-31"
           ],
           "trialDetails": {
             "durationDays": null,
             "creditCardRequired": "unknown",
             "trialType": "unknown",
-            "notes": "The reviewed official source does not state a free-trial offer; this is not evidence that no trial is available through other channels.",
+            "notes": "The current official pricing page does not establish a timed free trial; retain unknown rather than infer one from the permanent free tier.",
             "evidenceRefs": [
-              "pricing"
+              "official-pricing-refresh-1183-2026-12-31"
             ]
           },
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Builder pricing page is for Code and Content platform; it does not isolate a separate Visual Copilot-only subscription. Prices and credit limits should be attributed to the Builder platform, not to an independent product tier."
+          "pricingNotes": "Current Builder pricing page describes Code/Visual IDE plans: Free, Pro ($24/user/month), Team ($40/user/month) and Enterprise custom. Paid plans include 500 monthly Agent credits; Free includes 60/month with a 15/day cap. On-demand credits are displayed $25 per 500. Page includes both Code and Content product surfaces; this profile's plan details are for the Code/Visual IDE side, not a separate Visual Copilot-only subscription. Dollar symbol is not ISO-qualified in captured page; prices remain text-only."
         },
         "evidence": [
           {
@@ -1528,6 +1542,18 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "official-pricing-refresh-1183-2026-12-31",
+            "url": "https://www.builder.io/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official Builder pricing lists Code/Visual IDE Free, Pro, Team and Enterprise tiers, included seats and Agent credits; on-demand credit pricing is displayed separately."
+            ],
+            "reviewer": null,
+            "notes": "Current official vendor pricing source rechecked 2026-12-31; independent claim-level review remains required."
           }
         ],
         "trust": {
@@ -1554,11 +1580,11 @@
           "disclosureRequired": null
         },
         "review": {
-          "reviewedAt": "2026-12-19",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Remain in_progress pending independent review and full schema validation."
+          "notes": "Official-source pricing refresh completed 2026-12-31; profile remains in_progress pending independent claim-level review. No verified status assigned."
         }
       }
     },
@@ -1795,116 +1821,98 @@
         "pricing": {
           "pricingModel": "freemium",
           "freePlan": "yes",
-          "freeTrial": "no",
-          "currency": "USD",
+          "freeTrial": "unknown",
+          "currency": null,
           "region": "Official vendor pricing or documentation; regional checkout, currency and taxes may vary.",
-          "startingPrice": 20,
+          "startingPrice": null,
           "billingInterval": "annually",
           "billingUnit": "Free; Growth $20/seat/month billed annually; Pro $40/seat/month billed annually; Business starts at $150/month billed annually; Enterprise starts at $500/month billed annually.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.animaapp.com/pricing",
-          "checkedAt": "2026-12-18",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
               "name": "Free",
               "status": "available",
-              "price": 0,
-              "currency": "USD",
+              "price": null,
+              "currency": null,
               "billingInterval": "unknown",
-              "billingUnit": "Free; three builds, five monthly chat messages and one workspace.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Free; three builds, five monthly AI chat messages, five Figma imports/month and one workspace.",
               "evidenceRefs": [
-                "pricing"
+                "official-pricing-refresh-1185-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Displayed monetary values are preserved in text because the official page does not explicitly identify an ISO currency code."
             },
             {
               "name": "Growth",
               "status": "available",
-              "price": 20,
-              "currency": "USD",
+              "price": null,
+              "currency": null,
               "billingInterval": "annually",
-              "billingUnit": "$20/seat/month billed annually; 100 monthly chat messages and 50 builds.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Displayed $20/seat/month billed annually; 100 monthly chat messages, 50 builds/month and 10 workspaces.",
               "evidenceRefs": [
-                "pricing"
+                "official-pricing-refresh-1185-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Displayed monetary values are preserved in text because the official page does not explicitly identify an ISO currency code."
             },
             {
               "name": "Pro",
               "status": "available",
-              "price": 40,
-              "currency": "USD",
+              "price": null,
+              "currency": null,
               "billingInterval": "annually",
-              "billingUnit": "$40/seat/month billed annually; 1,000 monthly chat messages on limited-time offer.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Displayed $40/seat/month billed annually; 1,000 monthly chat messages (limited-time offer), Figma-to-code and 20 workspaces.",
               "evidenceRefs": [
-                "pricing"
+                "official-pricing-refresh-1185-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Displayed monetary values are preserved in text because the official page does not explicitly identify an ISO currency code."
             },
             {
               "name": "Business",
               "status": "available",
-              "price": 150,
-              "currency": "USD",
+              "price": null,
+              "currency": null,
               "billingInterval": "annually",
-              "billingUnit": "Starts at $150/month billed annually; includes 600 builds/month and team roles.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Starts at displayed $150/month billed annually; 2,000 monthly chat messages (limited-time offer), 600 builds/month, team roles and SSO.",
               "evidenceRefs": [
-                "pricing"
+                "official-pricing-refresh-1185-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Displayed monetary values are preserved in text because the official page does not explicitly identify an ISO currency code."
             },
             {
               "name": "Enterprise",
               "status": "available",
-              "price": 500,
-              "currency": "USD",
+              "price": null,
+              "currency": null,
               "billingInterval": "annually",
-              "billingUnit": "Starts at $500/month billed annually; SSO, MFA and enterprise controls.",
-              "minimumQuantity": null,
-              "region": null,
+              "billingUnit": "Starts at displayed $500/month billed annually; SSO, MFA and enterprise controls.",
               "evidenceRefs": [
-                "pricing"
+                "official-pricing-refresh-1185-2026-12-31"
               ],
-              "priceFormula": null,
-              "priceNotes": null,
-              "priceOptions": []
+              "priceNotes": "Displayed monetary values are preserved in text because the official page does not explicitly identify an ISO currency code."
             }
           ],
           "freePlanEvidenceRefs": [
-            "pricing"
+            "pricing",
+            "official-pricing-refresh-1185-2026-12-31"
           ],
           "freeTrialEvidenceRefs": [
-            "pricing"
+            "pricing",
+            "official-pricing-refresh-1185-2026-12-31"
           ],
           "trialDetails": {
             "durationDays": null,
             "creditCardRequired": "unknown",
             "trialType": "unknown",
-            "notes": "The reviewed official source does not state a free-trial offer; this is not evidence that no trial is available through other channels.",
+            "notes": "The current official pricing page does not establish a timed free trial; retain unknown rather than infer one from the permanent free tier.",
             "evidenceRefs": [
-              "pricing"
+              "official-pricing-refresh-1185-2026-12-31"
             ]
           },
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Some included chat-message quantities are explicitly promotional. Business and Enterprise are starting prices, not fixed totals for every team size."
+          "pricingNotes": "Current Anima pricing lists Free, Growth ($20/seat/month billed annually), Pro ($40/seat/month billed annually), Business starting at $150/month billed annually and Enterprise starting at $500/month billed annually. Dollar symbols are not ISO-qualified in the captured page; paid amounts remain text-only. Pro/Business chat-message allowances are explicitly marked limited-time offers. The free plan is ongoing; the current pricing page does not establish a timed trial."
         },
         "evidence": [
           {
@@ -1918,6 +1926,18 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "official-pricing-refresh-1185-2026-12-31",
+            "url": "https://www.animaapp.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official Anima pricing lists Free, Growth, Pro, Business and Enterprise with annual billing equivalents, seat basis, builds and chat-message allowances; some allowances are limited-time offers."
+            ],
+            "reviewer": null,
+            "notes": "Current official vendor pricing source rechecked 2026-12-31; independent claim-level review remains required."
           }
         ],
         "trust": {
@@ -1944,11 +1964,11 @@
           "disclosureRequired": null
         },
         "review": {
-          "reviewedAt": "2026-12-19",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Remain in_progress pending independent review and full schema validation."
+          "notes": "Official-source pricing refresh completed 2026-12-31; profile remains in_progress pending independent claim-level review. No verified status assigned."
         }
       }
     }

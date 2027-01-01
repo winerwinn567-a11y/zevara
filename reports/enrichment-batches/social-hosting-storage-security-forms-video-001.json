@@ -106,10 +106,10 @@
           "region": "United States",
           "startingPrice": 5,
           "billingInterval": "annually",
-          "billingUnit": "Essentials $5/month per channel billed yearly; Team $10/month per channel billed yearly. Total scales by number of connected channels.",
+          "billingUnit": "Essentials starts at $5/month per channel billed yearly; Team starts at $10/month per channel billed yearly. Cost scales with connected channels; paid plans have a 14-day trial.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://buffer.com/pricing",
-          "checkedAt": "2026-12-05",
+          "checkedAt": "2026-12-29",
           "status": "current",
           "plans": [
             {
@@ -118,11 +118,12 @@
               "price": 0,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Up to 3 channels; 10 scheduled posts/channel; 100 ideas; 1 user",
+              "billingUnit": "Up to 3 channels; 10 scheduled posts per channel; 1 user",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "buffer-price"
+                "buffer-pricing-2026",
+                "buffer-pricing-current-2026-12-29"
               ]
             },
             {
@@ -131,11 +132,36 @@
               "price": 5,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "$5/month per channel billed yearly; 14-day trial",
+              "billingUnit": "Starts at $5/month per channel billed yearly; exact price depends on number of channels",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "buffer-price"
+                "buffer-pricing-2026",
+                "buffer-pricing-current-2026-12-29"
+              ],
+              "priceOptions": [
+                {
+                  "price": 5,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per channel/month; monthly billing option",
+                  "status": "current",
+                  "checkedAt": "2026-12-29",
+                  "evidenceRefs": [
+                    "buffer-pricing-current-2026-12-29"
+                  ]
+                },
+                {
+                  "price": 60,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "annual total per channel",
+                  "status": "current",
+                  "checkedAt": "2026-12-29",
+                  "evidenceRefs": [
+                    "buffer-pricing-current-2026-12-29"
+                  ]
+                }
               ]
             },
             {
@@ -144,11 +170,36 @@
               "price": 10,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "$10/month per channel billed yearly; unlimited team members",
+              "billingUnit": "Starts at $10/month per channel billed yearly; unlimited team members; exact price depends on channel count",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "buffer-price"
+                "buffer-pricing-2026",
+                "buffer-pricing-current-2026-12-29"
+              ],
+              "priceOptions": [
+                {
+                  "price": 10,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per channel/month; monthly billing option",
+                  "status": "current",
+                  "checkedAt": "2026-12-29",
+                  "evidenceRefs": [
+                    "buffer-pricing-current-2026-12-29"
+                  ]
+                },
+                {
+                  "price": 120,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "annual total per channel",
+                  "status": "current",
+                  "checkedAt": "2026-12-29",
+                  "evidenceRefs": [
+                    "buffer-pricing-current-2026-12-29"
+                  ]
+                }
               ]
             }
           ]
@@ -194,6 +245,49 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Per-channel pricing; actual monthly total depends on number of connected social channels."
+          },
+          {
+            "id": "buffer-pricing-2026",
+            "url": "https://buffer.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Free plan available",
+              "Paid plans Essentials and Team priced per connected channel",
+              "14-day paid-plan trial",
+              "Account can revert to Free plan if payment details are not added"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Buffer pricing and help pages. Per-channel pricing requires using the vendor calculator for exact totals; do not treat $5/$10 as flat workspace prices."
+          },
+          {
+            "id": "buffer-trial-2026",
+            "url": "https://support.buffer.com/en-us/articles/information-about-free-trials-UXaCr0Y1Ht",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "One-time 14-day trial of full toolkit",
+              "Referral link may provide 30-day trial"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "One-time trial; referral-based 30-day trial is conditional and should not be presented as standard."
+          },
+          {
+            "id": "buffer-pricing-current-2026-12-29",
+            "url": "https://buffer.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "Free forever: up to 3 connected channels, 10 scheduled posts per channel and 100 ideas.",
+              "Essentials: USD 5 per channel/month; USD 60 per channel billed yearly at the one-channel display.",
+              "Team: USD 10 per channel/month; USD 120 per channel billed yearly at the one-channel display; unlimited team members.",
+              "Both paid plans show a 14-day free trial; users can revert to Free if they do not add payment details."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current official pricing page. Prices are per connected channel, not a flat workspace subscription; displayed one-channel yearly totals are $60 and $120."
           }
         ],
         "review": {
@@ -499,7 +593,7 @@
           "billingUnit": "US price not confirmed in retrieved localized page; pricing varies by individual/family/team plan and billing term.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://www.dropbox.com/plans",
-          "checkedAt": "2026-12-12",
+          "checkedAt": "2026-12-29",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -573,7 +667,7 @@
               "dropbox-price"
             ]
           },
-          "pricingNotes": "The fetched plans page shows $9.99/month Plus, $16.99/month Family and $15/user/month Standard, but the page did not explicitly label the currency/market in the extracted text. Keep these amounts unconfirmed until localized checkout confirms currency.",
+          "pricingNotes": "The fetched plans page shows $9.99/month Plus, $16.99/month Family and $15/user/month Standard, but the page did not explicitly label the currency/market in the extracted text. Keep these amounts unconfirmed until localized checkout confirms currency. Current generic plans page renders JPY, not USD; no US numeric price confirmed. Keep US paid amounts unknown.",
           "limits": [
             {
               "metric": "Storage",
@@ -656,6 +750,19 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Retrieved official pricing page was localized to Indonesia but displays USD. Confirm US region checkout before publication of final US price."
+          },
+          {
+            "id": "dropbox-price-localized-2026-12-29",
+            "url": "https://www.dropbox.com/plans",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "Current generic plans page capture renders JPY pricing (e.g. Plus ¥1,200/month and Professional ¥1,500/user/month) and displays a 30-day-trial heading.",
+              "The localized JPY display does not confirm US USD plan prices; do not map these amounts to the US profile."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Page is localized to JPY in this capture. Preserve US paid prices as unknown pending US-localized pricing evidence."
           }
         ],
         "review": {
@@ -663,7 +770,7 @@
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Source page is localized and prices may not match the United States. Leave US numeric price null until the correct locale and billing toggle are checked."
+          "notes": "Source page is localized and prices may not match the United States. Leave US numeric price null until the correct locale and billing toggle are checked. Localized pricing page rechecked 2026-12-29; JPY display captured but US prices remain unverified."
         }
       }
     },
@@ -761,64 +868,92 @@
           "freeTrial": "yes",
           "currency": "USD",
           "region": "United States",
-          "startingPrice": 3.99,
+          "startingPrice": 2.99,
           "billingInterval": "annually",
-          "billingUnit": "Individual regular price $3.99/month billed annually; current new-customer promotion $2.99. Families regular $5.99; offer $4.49.",
+          "billingUnit": "Individual $2.99/month promotional ($3.99 regular) billed yearly; Families $4.49/month promotional ($5.99 regular) billed yearly; promotion applies to eligible new direct subscribers for first year. 14-day trial, no card.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://1password.com/pricing/personal",
-          "checkedAt": "2026-12-05",
+          "checkedAt": "2026-12-29",
           "status": "current",
           "plans": [
             {
               "name": "Individual",
               "status": "available",
-              "price": 3.99,
+              "price": 2.99,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "Regular price $3.99/month billed annually; current offer $2.99 for first year",
+              "billingUnit": "Promotional $2.99/month for first year; regular $3.99/month; billed yearly; 1 user",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "1p-personal"
+                "1p-personal-2026",
+                "1p-personal-pricing-current-2026-12-29"
+              ],
+              "priceOptions": [
+                {
+                  "price": 3.99,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "regular renewal monthly equivalent billed yearly",
+                  "status": "current",
+                  "checkedAt": "2026-12-29",
+                  "evidenceRefs": [
+                    "1p-personal-pricing-current-2026-12-29"
+                  ]
+                },
+                {
+                  "price": 2.99,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "promotional monthly equivalent billed yearly; first 12 months for eligible new customers",
+                  "status": "promotional",
+                  "checkedAt": "2026-12-29",
+                  "evidenceRefs": [
+                    "1p-personal-pricing-current-2026-12-29"
+                  ],
+                  "promotionDurationMonths": 12,
+                  "promotionEligibility": "Eligible new customers only; promotional price applies for the first 12 months with annual billing, then regular renewal pricing applies."
+                }
               ]
             },
             {
               "name": "Families",
               "status": "available",
-              "price": 5.99,
+              "price": 4.49,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "Regular price $5.99/month billed annually; current offer $4.49; includes 5 users",
+              "billingUnit": "Promotional $4.49/month for first year; regular $5.99/month; billed yearly; includes 5 users",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "1p-personal"
-              ]
-            },
-            {
-              "name": "Business",
-              "status": "available",
-              "price": 8.99,
-              "currency": "USD",
-              "billingInterval": "annually",
-              "billingUnit": "$8.99/user/month billed annually",
-              "minimumQuantity": 1,
-              "region": "United States",
-              "evidenceRefs": [
-                "1p-business"
-              ]
-            },
-            {
-              "name": "Teams Starter Pack",
-              "status": "available",
-              "price": 24.95,
-              "currency": "USD",
-              "billingInterval": "annually",
-              "billingUnit": "$24.95/month billed annually for up to 10 members",
-              "minimumQuantity": 1,
-              "region": "United States",
-              "evidenceRefs": [
-                "1p-business"
+                "1p-personal-2026",
+                "1p-personal-pricing-current-2026-12-29"
+              ],
+              "priceOptions": [
+                {
+                  "price": 5.99,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "regular renewal monthly equivalent billed yearly",
+                  "status": "current",
+                  "checkedAt": "2026-12-29",
+                  "evidenceRefs": [
+                    "1p-personal-pricing-current-2026-12-29"
+                  ]
+                },
+                {
+                  "price": 4.49,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "promotional monthly equivalent billed yearly; first 12 months for eligible new customers",
+                  "status": "promotional",
+                  "checkedAt": "2026-12-29",
+                  "evidenceRefs": [
+                    "1p-personal-pricing-current-2026-12-29"
+                  ],
+                  "promotionDurationMonths": 12,
+                  "promotionEligibility": "Eligible new customers only; promotional price applies for the first 12 months with annual billing, then regular renewal pricing applies."
+                }
               ]
             }
           ]
@@ -880,6 +1015,38 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "1p-personal-2026",
+            "url": "https://1password.com/pricing/personal",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Individual regular $3.99 and promotional $2.99/month billed yearly",
+              "Families regular $5.99 and promotional $4.49/month billed yearly",
+              "Individual one user and Families five users",
+              "14-day free trial",
+              "No credit card required",
+              "Promotion applies to new direct customers for first year"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official personal/family page. Promotional and regular rates stored separately in billingUnit; displayed price field is promotional rate. Trial is 14 days without card. Does not include business/team plans."
+          },
+          {
+            "id": "1p-personal-pricing-current-2026-12-29",
+            "url": "https://1password.com/pricing/personal",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "Individual: current promotional USD 2.99/month equivalent billed yearly; regular USD 3.99/month.",
+              "Families: current promotional USD 4.49/month equivalent billed yearly; regular USD 5.99/month.",
+              "Promotion applies for the first 12 months to eligible new customers with annual billing.",
+              "14-day free trial; no credit card required; Individual includes one user and Families includes five."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current official personal pricing page and its FAQ; promotional price should not be represented as the regular renewal price."
           }
         ],
         "review": {
@@ -987,10 +1154,10 @@
           "region": "United States",
           "startingPrice": 1.65,
           "billingInterval": "annually",
-          "billingUnit": "Premium $1.65/month billed annually ($19.80/year); Families $3.99/month ($47.88/year); Teams $4/user/month annual.",
+          "billingUnit": "Premium $1.65/month ($19.80/year); Families $3.99/month ($47.88/year); Teams $4/user/month annual; Enterprise $6/user/month annual. Free personal plan always available.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://bitwarden.com/pricing/",
-          "checkedAt": "2026-12-05",
+          "checkedAt": "2026-12-29",
           "status": "current",
           "plans": [
             {
@@ -999,11 +1166,12 @@
               "price": 0,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Free personal password manager; 1 user",
+              "billingUnit": "Always-free personal password manager; unlimited passwords and devices",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "bw-plans"
+                "bw-pricing-2026",
+                "bitwarden-pricing-current-2026-12-29"
               ]
             },
             {
@@ -1012,11 +1180,12 @@
               "price": 1.65,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "$19.80/year; $1.65/month equivalent billed annually",
+              "billingUnit": "$19.80/year; $1.65/month equivalent",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "bw-price"
+                "bw-pricing-2026",
+                "bitwarden-pricing-current-2026-12-29"
               ]
             },
             {
@@ -1025,11 +1194,12 @@
               "price": 3.99,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "$47.88/year; $3.99/month equivalent; up to 6 users",
+              "billingUnit": "$47.88/year; $3.99/month equivalent; up to 6 users; free trial offered",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "bw-price"
+                "bw-pricing-2026",
+                "bitwarden-pricing-current-2026-12-29"
               ]
             },
             {
@@ -1038,11 +1208,26 @@
               "price": 4,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "$4/user/month billed annually",
+              "billingUnit": "$4/user/month billed annually; free trial offered",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "bw-price"
+                "bw-pricing-2026",
+                "bitwarden-pricing-current-2026-12-29"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "available",
+              "price": 6,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "$6/user/month billed annually; free trial offered",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "bw-pricing-2026",
+                "bitwarden-pricing-current-2026-12-29"
               ]
             }
           ]
@@ -1103,6 +1288,38 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": null
+          },
+          {
+            "id": "bw-pricing-2026",
+            "url": "https://bitwarden.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Premium $1.65/month billed annually at $19.80/year",
+              "Families $3.99/month billed annually at $47.88/year, up to 6 users",
+              "Teams $4/user/month billed annually",
+              "Enterprise $6/user/month billed annually",
+              "Always-free personal plan",
+              "Free trial CTA for Families, Teams and Enterprise"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Bitwarden pricing page. All listed paid prices are annual-billing equivalents in USD; taxes excluded. Trial length not stated in captured page and remains unknown."
+          },
+          {
+            "id": "bitwarden-pricing-current-2026-12-29",
+            "url": "https://bitwarden.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "Premium: USD 1.65/month equivalent billed annually at USD 19.80/year.",
+              "Families: USD 3.99/month equivalent billed annually at USD 47.88/year, up to six users.",
+              "Teams: USD 4/user/month billed annually; Enterprise: USD 6/user/month billed annually.",
+              "Always-free personal plan is available; page shows trial calls for Families, Teams and Enterprise but does not state trial duration."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current official pricing page. Annual billing equivalents and annual totals are displayed; no trial duration inferred."
           }
         ],
         "review": {
@@ -1205,7 +1422,7 @@
         "pricing": {
           "pricingModel": "subscription",
           "freePlan": "limited",
-          "freeTrial": "yes",
+          "freeTrial": "unknown",
           "currency": "USD",
           "region": "United States",
           "startingPrice": 28,
@@ -1213,20 +1430,34 @@
           "billingUnit": "Basic annual equivalent $28/month ($39 monthly); 100 responses/month. Confirm exact current annual checkout and response overages.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://www.typeform.com/pricing",
-          "checkedAt": "2026-12-05",
-          "status": "requires_confirmation",
+          "checkedAt": "2026-12-29",
+          "status": "current",
           "plans": [
+            {
+              "name": "Free",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "10 responses/month across all forms",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "typeform-price-current-2026-12-29"
+              ]
+            },
             {
               "name": "Basic",
               "status": "available",
               "price": 28,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "Annual equivalent $28/month; $39 monthly; 100 responses/month; 1 user",
+              "billingUnit": "$28/month billed annually or $39/month billed monthly; 100 responses/month; one user.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "typeform-price"
+                "typeform-price",
+                "typeform-price-current-2026-12-29"
               ]
             },
             {
@@ -1235,11 +1466,12 @@
               "price": 56,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "Annual equivalent $56/month; $79 monthly; 1,000 responses/month; 3 users",
+              "billingUnit": "$56/month billed annually or $79/month billed monthly; 1,000 responses/month; three users.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "typeform-price"
+                "typeform-price",
+                "typeform-price-current-2026-12-29"
               ]
             },
             {
@@ -1248,11 +1480,12 @@
               "price": 91,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "Annual equivalent $91/month; $129 monthly; 10,000 responses/month; 5 users",
+              "billingUnit": "$91/month billed annually or $129/month billed monthly; 10,000 responses/month; five users.",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "typeform-price"
+                "typeform-price",
+                "typeform-price-current-2026-12-29"
               ]
             },
             {
@@ -1265,10 +1498,74 @@
               "minimumQuantity": 6,
               "region": "United States",
               "evidenceRefs": [
-                "typeform-price"
+                "typeform-price",
+                "typeform-price-current-2026-12-29"
               ]
             }
-          ]
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "Current official pricing page says paid features enter trial mode but does not state a fixed-duration free trial; do not claim a 14-day trial.",
+            "evidenceRefs": [
+              "typeform-price-current-2026-12-29"
+            ]
+          },
+          "freeTrialEvidenceRefs": [
+            "typeform-price-current-2026-12-29"
+          ],
+          "limits": [
+            {
+              "metric": "Responses",
+              "planName": "Free",
+              "value": 10,
+              "unit": "responses",
+              "period": "monthly",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "typeform-price-current-2026-12-29"
+              ]
+            },
+            {
+              "metric": "Responses",
+              "planName": "Basic",
+              "value": 100,
+              "unit": "responses",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "typeform-price-current-2026-12-29"
+              ]
+            },
+            {
+              "metric": "Responses",
+              "planName": "Plus",
+              "value": 1000,
+              "unit": "responses",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "typeform-price-current-2026-12-29"
+              ]
+            },
+            {
+              "metric": "Responses",
+              "planName": "Business",
+              "value": 10000,
+              "unit": "responses",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "typeform-price-current-2026-12-29"
+              ]
+            }
+          ],
+          "pricingNotes": "Current plan prices and response limits rechecked 2026-12-29; paid-feature trial mode has no published fixed duration."
         },
         "trust": {
           "securityClaims": [],
@@ -1312,6 +1609,22 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Pricing page shows monthly and annual equivalents; retrieved page had overlapping offer display, confirm exact checkout price and plan selection."
+          },
+          {
+            "id": "typeform-price-current-2026-12-29",
+            "url": "https://www.typeform.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "Free plan: 10 responses/month across all forms.",
+              "Basic: $39/month or $28/month billed annually; 100 responses/month and one user.",
+              "Plus: $79/month or $56/month billed annually; 1,000 responses/month and three users.",
+              "Business: $129/month or $91/month billed annually; 10,000 responses/month and five users; Enterprise is custom.",
+              "Paid features can enter trial mode, but the current pricing page does not state a fixed-duration free trial."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Annual equivalent values are stored in plan.price; monthly prices are captured in billingUnit. Do not describe trial mode as a fixed 14-day free trial."
           }
         ],
         "review": {
@@ -1319,7 +1632,7 @@
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Pricing page contains different monthly and annual price presentations; verify live checkout and overage charges before public price comparison."
+          "notes": "Pricing page contains different monthly and annual price presentations; verify live checkout and overage charges before public price comparison. Typeform current USD prices, response limits and trial-mode wording rechecked against official pricing page; independent review remains pending."
         }
       }
     },
@@ -1419,11 +1732,11 @@
           "region": "United States",
           "startingPrice": 14.16,
           "billingInterval": "annually",
-          "billingUnit": "Pro $14.16/user/month billed annually or $16.99 monthly; retrieved page showed a limited-time 30% promotion.",
+          "billingUnit": "Pro $16.99/user/month billed monthly or $14.16 billed annually; Business $21.99 monthly or $18.33 annually. Basic: 40-minute meetings and 100 participants.",
           "minimumSeats": 1,
           "pricingPageUrl": "https://zoom.us/pricing",
-          "checkedAt": "2026-12-05",
-          "status": "requires_confirmation",
+          "checkedAt": "2026-12-29",
+          "status": "current",
           "plans": [
             {
               "name": "Basic",
@@ -1435,7 +1748,8 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "zoom-price"
+                "zoom-price",
+                "zoom-price-current-2026-12-29"
               ]
             },
             {
@@ -1448,20 +1762,78 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "zoom-price"
+                "zoom-price",
+                "zoom-price-current-2026-12-29"
+              ],
+              "priceOptions": [
+                {
+                  "price": 16.99,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per user/month",
+                  "region": "United States",
+                  "countryCode": "US",
+                  "status": "current",
+                  "checkedAt": "2026-12-29",
+                  "evidenceRefs": [
+                    "zoom-price-current-2026-12-29"
+                  ]
+                },
+                {
+                  "price": 14.16,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "per user/month billed annually",
+                  "region": "United States",
+                  "countryCode": "US",
+                  "status": "current",
+                  "checkedAt": "2026-12-29",
+                  "evidenceRefs": [
+                    "zoom-price-current-2026-12-29"
+                  ]
+                }
               ]
             },
             {
               "name": "Business",
               "status": "available",
-              "price": 12.83,
+              "price": 18.33,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "Displayed in comparison table; confirm annual billing and minimum license count",
+              "billingUnit": "$18.33/user/month billed annually; current official Zoom Workplace pricing page; verify any minimum license count at checkout",
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "zoom-price"
+                "zoom-price-2026",
+                "zoom-price-current-2026-12-29"
+              ],
+              "priceOptions": [
+                {
+                  "price": 21.99,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "billingUnit": "per user/month",
+                  "region": "United States",
+                  "countryCode": "US",
+                  "status": "current",
+                  "checkedAt": "2026-12-29",
+                  "evidenceRefs": [
+                    "zoom-price-current-2026-12-29"
+                  ]
+                },
+                {
+                  "price": 18.33,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "billingUnit": "per user/month billed annually",
+                  "region": "United States",
+                  "countryCode": "US",
+                  "status": "current",
+                  "checkedAt": "2026-12-29",
+                  "evidenceRefs": [
+                    "zoom-price-current-2026-12-29"
+                  ]
+                }
               ]
             },
             {
@@ -1474,10 +1846,12 @@
               "minimumQuantity": 1,
               "region": "United States",
               "evidenceRefs": [
-                "zoom-price"
+                "zoom-price",
+                "zoom-price-current-2026-12-29"
               ]
             }
-          ]
+          ],
+          "pricingNotes": "Current USD monthly and annual prices rechecked 2026-12-29; removed the stale 30% promotion note."
         },
         "trust": {
           "securityClaims": [],
@@ -1521,14 +1895,42 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Page shows a limited-time promotional discount on Pro. Business price is displayed in comparison table but should be verified in checkout."
+          },
+          {
+            "id": "zoom-price-2026",
+            "url": "https://zoom.us/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-21",
+            "supports": [
+              "Current official pricing page lists Workplace Pro at $14.16/user/month billed annually and Business at $18.33/user/month billed annually.",
+              "Business includes meetings for up to 300 participants; Enterprise is contact sales.",
+              "Basic is free and supports meetings up to 40 minutes and 100 participants."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Independent factual QA correction: previous $12.83 Business amount was incorrect/stale. Current official page shows $18.33/user/month annual. Monthly Pro is $16.99; Business monthly checkout price and seat minimum should be confirmed separately."
+          },
+          {
+            "id": "zoom-price-current-2026-12-29",
+            "url": "https://zoom.us/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "Basic is free, with 40-minute meetings and up to 100 participants.",
+              "Pro: $16.99/user/month billed monthly or $14.16/user/month billed annually.",
+              "Business: $21.99/user/month billed monthly or $18.33/user/month billed annually; 300 participants; Enterprise is contact sales."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current page no longer shows the old 30% promotion note; monthly and annual prices are both displayed."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-05",
+          "reviewedAt": "2026-12-21",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Zoom product family is broader than meetings; pricing shown is Zoom Workplace. Webinar, Phone and other add-ons are separate. Verify Business seat minimum and billing term."
+          "notes": "Independent factual QA on 2026-12-21 found and corrected the stale Business list price from $12.83 to $18.33/user/month billed annually using current official Zoom pricing. Business monthly price and seat minimum remain unconfirmed; retain in_progress pending further QA. Zoom current plan prices and meeting limits rechecked against official pricing page; independent review remains pending."
         }
       }
     }

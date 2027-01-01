@@ -1,0 +1,25 @@
+# D1.6 conflict review — ninth 10-profile batch
+Date: 2027-01-01
+Branch: work/d1-6-missing-profiles-160-170-20261219
+Scope: IDs 207, 209, 210, 218, 219, 222, 224, 226, 227, 228 from the refreshed conflict bucket.
+This report records official-source findings. No catalog profile fields were edited and no profile is promoted to verified.
+
+## Findings
+
+| ID | Product | Official-source findings | Reconciliation decision |
+|---:|---|---|---|
+| 207 | Outreach | Pricing is custom and combines seat-based platform access with consumption-based AI credits. | Custom quote supported; no public numeric starting price. Preserve both seat and AI-usage components. Source: https://www.outreach.ai/pricing |
+| 209 | Gong | Official sales contact page routes buyers to the sales team for product/pricing discussions; no public list price found. | Quote-led status supported; no numeric price or trial claim inferred. Source: https://www.gong.io/contact-us |
+| 210 | Clari / Salesloft | Clari and Salesloft have merged and now operate as one company under Salesloft brand; Clari Forecast retains the Clari name. Salesloft says pricing is per user and depends on package/team size; prices are not published online. | Catalog identity must be reconciled: Clari's broader product capabilities move under Salesloft; preserve Clari Forecast distinction. Candidate $1.3 is not substantiated as a price. Sources: https://www.salesloft.com/clari-salesloft-merger and https://www.salesloft.com/company/why-salesloft |
+| 218 | Iterable | Official contact-sales flow offers a pricing estimate based on selected channels and sending volume. | Custom/usage-based quote supported; no public numeric price or trial claim inferred. Source: https://iterable.com/contact-sales/ |
+| 219 | Customer.io | Flex is free to start with 250 active profiles, 250 stored profiles, 50 segments, 2 workspaces and free in-app/push/Slack; external sends and stored-profile usage are paid as you go. Premium has a 14-day trial and annual-contract pricing. | Free-to-start usage model supported, but not a free unlimited email plan. No trial for Flex; 14-day trial applies to Premium. Sources: https://customer.io/pricing and https://docs.customer.io/accounts/billing/flex-plan/ |
+| 222 | Campaign Monitor | Free 30-day trial without payment details; not a free product. Monthly plans are subscriber-count based; annual plans offer 10% discount; pay-per-campaign billing has no ongoing subscription fee. | Free-trial signal supported, permanent free-plan claim not supported. Keep monthly subscriber tiers, annual option and pay-per-campaign separate. Sources: https://help.campaignmonitor.com/s/article/free-trial, https://www.campaignmonitor.com/pricing/, and https://help.campaignmonitor.com/s/article/pay-per-campaign-chargebee |
+| 224 | AWeber | Free forever up to 500 subscribers and 3,000 sends/month. Lite starts at $15/month or $12.50/month billed annually; Plus $19.99/month billed annually. Paid plans offer 14-day trial. | Free plan and 14-day paid trial supported. Existing $12.49 annual candidate is slightly stale; current Lite annual price is $12.50/month. Keep subscriber/send tiers distinct. Sources: https://docs.aweber.com/getting-started-with-aweber/aweber-information/how-much-does-aweber-cost and https://www.aweber.com/pricing.htm |
+| 226 | Moosend | 30-day free trial, no credit card. Pro pricing is calculated by contact count and billing period; monthly, biannual (15% saving) and annual (20% saving) options. | Trial and billing options supported. The current page uses a contact-count calculator and does not expose one universal starting price in the retrieved text; keep price unknown until a defined contact tier is selected. Source: https://moosend.com/pricing/ |
+| 227 | Twilio Segment | Free up to 1,000 monthly tracked users; Team starts at $120/month with 10,000 MTUs and a 14-day trial; Business custom volume. | Free plan, usage meter and Team trial supported. $120 is a Team plan starting price, not generic platform price. Sources: https://www.twilio.com/en-us/products/connections/pricing and https://www.twilio.com/docs/segment/guides/usage-and-billing/billing |
+| 228 | RudderStack | Free Core plan includes 250K events/month. Growth begins at $265/month or $225/month billed annually for 1M events; 30-day free trial. Enterprise custom. Separate Lookout activation product has its own $0/$1,000+ plans. | Free plan, 30-day Growth trial and usage-based pricing supported. Keep Core and Lookout as distinct product lines; do not mix their starting prices. Sources: https://www.rudderstack.com/pricing/ and https://www.rudderstack.com/docs/dashboard-guides/billings-plans/plan-comparison/ |
+
+## QA notes
+- 10/10 profiles have useful official-source findings.
+- Key corrections: Clari identity is now Salesloft; Customer.io Flex is free-to-start, not a time-limited trial; Campaign Monitor's trial is not a permanent free plan; AWeber's current Lite annual effective rate is $12.50; Twilio Segment/RudderStack are usage-metered.
+- No profile was promoted to verified and no catalog data file was edited.

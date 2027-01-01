@@ -76,7 +76,7 @@
             "durationDays": 14,
             "creditCardRequired": "no",
             "trialType": "full_featured",
-            "notes": "Trial includes Basic and Pro features and 500 shared credits.",
+            "notes": "Official FAQ confirms a 14-day trial of Basic and Pro features with 500 shared credits and no card required.",
             "evidenceRefs": [
               "421-price"
             ]
@@ -84,21 +84,22 @@
           "currency": "USD",
           "region": "USD; Basic and Pro prices shown with yearly billing.",
           "startingPrice": 10,
-          "billingInterval": "monthly",
+          "billingInterval": "annually",
           "billingUnit": "Basic $10/member/month and Pro $20/member/month billed yearly; Enterprise custom.",
           "status": "current",
           "pricingPageUrl": "https://slite.com/pricing",
-          "checkedAt": "2026-12-15",
+          "checkedAt": "2026-12-29",
           "plans": [
             {
               "name": "Basic",
               "status": "available",
               "price": 10,
               "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "$10 per member/month billed yearly.",
+              "billingInterval": "annually",
+              "billingUnit": "$10/member/month equivalent billed yearly; 5GB storage/member; no Agent credits.",
               "evidenceRefs": [
-                "421-price"
+                "421-price",
+                "slite-pricing-current-2026-12-29"
               ]
             },
             {
@@ -106,10 +107,11 @@
               "status": "available",
               "price": 20,
               "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "$20 per member/month billed yearly; includes 50 monthly agent credits per seat.",
+              "billingInterval": "annually",
+              "billingUnit": "$20/member/month equivalent billed yearly; 10GB storage/member; 50 Agent credits/seat/month pooled at workspace level.",
               "evidenceRefs": [
-                "421-price"
+                "421-price",
+                "slite-pricing-current-2026-12-29"
               ]
             },
             {
@@ -120,7 +122,8 @@
               "billingInterval": "custom",
               "billingUnit": "Custom pricing and credit allowance.",
               "evidenceRefs": [
-                "421-price"
+                "421-price",
+                "slite-pricing-current-2026-12-29"
               ]
             }
           ],
@@ -148,26 +151,53 @@
               "evidenceRefs": [
                 "421-price"
               ]
+            },
+            {
+              "metric": "agent_credits",
+              "planName": "Pro",
+              "value": 50,
+              "unit": "credits/seat",
+              "period": "month",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "421-price"
+              ]
             }
           ],
-          "pricingNotes": "Basic and Pro are per-member monthly-equivalent prices billed yearly. Enterprise is custom. The 14-day trial does not require a credit card."
+          "pricingNotes": "No permanent free plan. Basic $10/member/month and Pro $20/member/month are annual-billing monthly equivalents; Enterprise custom. Pro includes 50 monthly Agent credits per seat, pooled across workspace. 14-day Basic/Pro trial, no card, includes 500 shared credits. Top-ups $10/100 credits, valid one year; unused included credits reset monthly on billing date."
         },
         "evidence": [
           {
             "id": "421-price",
             "url": "https://slite.com/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
+            "checkedAt": "2026-12-27",
             "supports": [
-              "Basic is $10 per member/month billed yearly.",
-              "Pro is $20 per member/month billed yearly.",
-              "Enterprise pricing is custom.",
-              "14-day trial includes Basic and Pro features, requires no credit card, and includes 500 shared credits.",
-              "Basic includes 5GB storage per member; Pro includes 10GB per member."
+              "Basic USD 10/member/month equivalent billed yearly; 5GB storage/member; 30 monthly AI questions per seat.",
+              "Pro USD 20/member/month equivalent billed yearly; 10GB storage/member and 50 Agent credits per seat/month pooled at workspace level.",
+              "Enterprise custom credit allowance and security controls.",
+              "14-day free trial includes Basic and Pro features and 500 shared credits; no credit card required.",
+              "Additional AI credit top-ups cost USD 10 per 100 credits and are valid for one year; monthly included credits reset on billing date."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official vendor pricing page checked on 2026-12-15."
+            "notes": "Official Slite pricing and credit FAQ checked 2026-12-27."
+          },
+          {
+            "id": "slite-pricing-current-2026-12-29",
+            "url": "https://slite.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "Basic: USD 10 per member/month billed yearly.",
+              "Pro: USD 20 per member/month billed yearly.",
+              "Enterprise: custom pricing with SSO and advanced administration.",
+              "Prices are per member; annual billing is required for the displayed public rates."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current official Slite pricing page. No month-to-month amount inferred from the annual-only public display."
           }
         ],
         "review": {
@@ -256,7 +286,7 @@
           "billingUnit": "Free $0/user/month up to 10 users; Startup $6.67/user/month and Business $12.50/user/month billed annually; Enterprise custom.",
           "status": "current",
           "pricingPageUrl": "https://slab.com/pricing/",
-          "checkedAt": "2026-12-15",
+          "checkedAt": "2026-12-29",
           "plans": [
             {
               "name": "Free",
@@ -266,7 +296,8 @@
               "billingInterval": "monthly",
               "billingUnit": "Up to 10 users; free forever.",
               "evidenceRefs": [
-                "422-price"
+                "422-price",
+                "slab-pricing-current-2026-12-29"
               ]
             },
             {
@@ -274,10 +305,11 @@
               "status": "available",
               "price": 6.67,
               "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "$6.67/user/month billed annually; unlimited users.",
+              "billingInterval": "annually",
+              "billingUnit": "$6.67/user/month equivalent billed annually; unlimited users, 3 guests/user, 25MB attachments and 365-day version history.",
               "evidenceRefs": [
-                "422-price"
+                "422-price",
+                "slab-pricing-current-2026-12-29"
               ]
             },
             {
@@ -285,10 +317,11 @@
               "status": "available",
               "price": 12.5,
               "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "$12.50/user/month billed annually; unlimited users.",
+              "billingInterval": "annually",
+              "billingUnit": "$12.50/user/month equivalent billed annually; unlimited users, 5 guests/user, 100MB attachments, unlimited version history, AI Ask, SAML SSO, SCIM and audit logs.",
               "evidenceRefs": [
-                "422-price"
+                "422-price",
+                "slab-pricing-current-2026-12-29"
               ]
             },
             {
@@ -299,7 +332,8 @@
               "billingInterval": "custom",
               "billingUnit": "Custom pricing; minimum 100 users shown.",
               "evidenceRefs": [
-                "422-price"
+                "422-price",
+                "slab-pricing-current-2026-12-29"
               ]
             }
           ],
@@ -339,26 +373,88 @@
               "evidenceRefs": [
                 "422-price"
               ]
+            },
+            {
+              "metric": "guests_per_user",
+              "planName": "Startup",
+              "value": 3,
+              "unit": "guests/user",
+              "period": "total",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "422-price"
+              ]
+            },
+            {
+              "metric": "guests_per_user",
+              "planName": "Business",
+              "value": 5,
+              "unit": "guests/user",
+              "period": "total",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "422-price"
+              ]
+            },
+            {
+              "metric": "attachment_size",
+              "planName": "Startup",
+              "value": 25,
+              "unit": "MB/file",
+              "period": "per_file",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "422-price"
+              ]
+            },
+            {
+              "metric": "attachment_size",
+              "planName": "Business",
+              "value": 100,
+              "unit": "MB/file",
+              "period": "per_file",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "422-price"
+              ]
             }
           ],
-          "pricingNotes": "Startup and Business rates are per user/month with annual billing selected. Free plan supports up to 10 users. Enterprise pricing is custom."
+          "pricingNotes": "Free forever up to 10 users; 10MB attachments and 90-day version history. Startup $6.67/user/month and Business $12.50/user/month are annual-billing monthly equivalents; both allow unlimited users. Startup allows 3 guests/user, 25MB attachments, 365-day history; Business 5 guests/user, 100MB attachments, unlimited history, AI Ask, SAML SSO, SCIM, audit logs and GraphQL API. Enterprise custom, minimum 100 users. No trial stated."
         },
         "evidence": [
           {
             "id": "422-price",
             "url": "https://slab.com/pricing/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
+            "checkedAt": "2026-12-27",
             "supports": [
-              "Free is $0 per user/month for up to 10 users.",
-              "Startup is $6.67 per user/month billed annually.",
-              "Business is $12.50 per user/month billed annually.",
-              "Enterprise pricing is custom and shows at least 100 users.",
-              "Free includes 10MB attachments and 90 days of version history."
+              "Free $0/user/month up to 10 users; 10MB attachments and 90-day version history.",
+              "Startup $6.67/user/month billed annually; unlimited users, 3 guests/user, 25MB attachments, 365-day history.",
+              "Business $12.50/user/month billed annually; unlimited users, 5 guests/user, 100MB attachments, unlimited history, AI Ask, SAML SSO, SCIM and audit logs.",
+              "Enterprise custom, minimum 100 users; free plan requires no credit card."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official vendor pricing page checked on 2026-12-15."
+            "notes": "Official Slab pricing page checked 2026-12-27; clarified annual billing and guest/attachment allowances."
+          },
+          {
+            "id": "slab-pricing-current-2026-12-29",
+            "url": "https://slab.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "Free: USD 0/month, up to 10 users.",
+              "Startup: USD 6.67/user/month billed annually.",
+              "Business: USD 12.50/user/month billed annually.",
+              "Enterprise: custom pricing."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current official Slab pricing page. Startup and Business rates are annual-billing monthly equivalents."
           }
         ],
         "review": {
@@ -440,7 +536,7 @@
           "billingUnit": "Custom platform and expertise package; vendor scopes pricing after a discovery conversation.",
           "status": "custom_quote",
           "pricingPageUrl": "https://www.getguru.com/pricing",
-          "checkedAt": "2026-12-15",
+          "checkedAt": "2026-12-27",
           "plans": [
             {
               "name": "Enterprise platform and expertise package",
@@ -455,22 +551,22 @@
             }
           ],
           "limits": [],
-          "pricingNotes": "Guru does not publish a flat per-seat or fixed public price on its current pricing page. The vendor describes a tailored package; do not infer a numeric starting price."
+          "pricingNotes": "Guru does not publish flat per-seat or fixed public prices. Platform access and AI/knowledge strategy expertise are packaged and scoped to organizational scale, knowledge complexity and AI maturity. Book a discovery call; no public starting price or self-serve free trial is stated."
         },
         "evidence": [
           {
             "id": "423-price",
             "url": "https://www.getguru.com/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
+            "checkedAt": "2026-12-27",
             "supports": [
-              "Guru pricing is tailored to organizational scale, knowledge complexity, and AI maturity.",
-              "The package includes platform access and a team of solution engineers.",
-              "The vendor invites prospects to book a call; no fixed public plan price is shown."
+              "Pricing is tailored to organizational scale, knowledge complexity and AI maturity.",
+              "Package includes platform access and a team of solution engineers/knowledge strategy expertise.",
+              "Vendor invites prospects to book a discovery call; no fixed public plan price or self-serve trial is shown."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official vendor pricing page checked on 2026-12-15."
+            "notes": "Official Guru pricing page checked 2026-12-27."
           }
         ],
         "review": {
@@ -570,7 +666,7 @@
           "billingUnit": "Free, Starter, and Business tiers are listed; Starter and Business numeric rates require confirmation from the live billing selector.",
           "status": "requires_confirmation",
           "pricingPageUrl": "https://www.nuclino.com/pricing",
-          "checkedAt": "2026-12-15",
+          "checkedAt": "2026-12-27",
           "plans": [
             {
               "name": "Free",
@@ -669,24 +765,24 @@
               ]
             }
           ],
-          "pricingNotes": "The official page lists Free, Starter, and Business and exposes a monthly/yearly billing selector, but the numeric amounts are absent from the accessible page text. Paid plan prices remain null pending direct confirmation; do not estimate them."
+          "pricingNotes": "Free up to 50 items, 3 canvases and 2GB total storage. Starter adds unlimited items/canvases, publishing, admin tools, 30-day version history and 10GB/user. Business adds Sidekick AI, audit log, team insights, advanced security, SAML SSO, custom publishing domain, unlimited version history and 20GB/user. Official page has monthly/yearly selector and up to 25% annual discount, but numeric paid prices are not rendered in the captured page; leave prices null. Starter 14-day trial, no card."
         },
         "evidence": [
           {
             "id": "424-price",
             "url": "https://www.nuclino.com/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
+            "checkedAt": "2026-12-27",
             "supports": [
-              "Free includes up to 50 items, 3 canvases, and 2GB total storage.",
-              "Starter includes unlimited items/canvases, publishing, 30-day version history, and 10GB storage per user.",
-              "Business includes Sidekick AI, audit log, team insights, advanced security, SAML SSO, and 20GB storage per user.",
-              "Starter has a 14-day free trial without a credit card.",
-              "The page exposes monthly and yearly billing selectors, but numeric plan prices are not present in the retrieved page text."
+              "Free: up to 50 items, 3 canvases and 2GB total storage.",
+              "Starter: unlimited items/canvases, admin tools, publishing, 30-day version history and 10GB storage/user.",
+              "Business: Sidekick AI, audit log, team insights, advanced security, SAML SSO, custom publishing domain, unlimited version history and 20GB/user.",
+              "Starter 14-day free trial, no credit card; annual billing up to 25% off.",
+              "Numeric paid prices not rendered in current accessible pricing page; retain null and requires_confirmation."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official vendor pricing page checked on 2026-12-15."
+            "notes": "Official Nuclino pricing page checked 2026-12-27; no numeric paid price rendered, so values remain null."
           }
         ],
         "review": {
@@ -783,11 +879,11 @@
           "currency": "EUR",
           "region": "Official pricing page displays EUR per-user prices; paid tiers shown with annual billing.",
           "startingPrice": 0,
-          "billingInterval": "monthly",
+          "billingInterval": "annually",
           "billingUnit": "Free up to 10 users; Standard €12/user/month, Pro €20/user/month, Enterprise €40/user/month billed annually; Enterprise minimum 25 paid users.",
           "status": "current",
           "pricingPageUrl": "https://fibery.com/pricing",
-          "checkedAt": "2026-12-15",
+          "checkedAt": "2026-12-27",
           "plans": [
             {
               "name": "Free",
@@ -805,7 +901,7 @@
               "status": "available",
               "price": 12,
               "currency": "EUR",
-              "billingInterval": "monthly",
+              "billingInterval": "annually",
               "billingUnit": "€12/user/month billed annually; observers and guests are free.",
               "evidenceRefs": [
                 "425-price"
@@ -816,7 +912,7 @@
               "status": "available",
               "price": 20,
               "currency": "EUR",
-              "billingInterval": "monthly",
+              "billingInterval": "annually",
               "billingUnit": "€20/user/month billed annually; observers and guests are free.",
               "evidenceRefs": [
                 "425-price"
@@ -827,7 +923,7 @@
               "status": "available",
               "price": 40,
               "currency": "EUR",
-              "billingInterval": "monthly",
+              "billingInterval": "annually",
               "billingUnit": "€40/user/month billed annually; minimum 25 paid users.",
               "evidenceRefs": [
                 "425-price"
@@ -884,25 +980,24 @@
               ]
             }
           ],
-          "pricingNotes": "Fibery prices are displayed in EUR. Standard, Pro, and Enterprise prices are per user/month with annual billing. Observers and guests are free; Enterprise requires at least 25 paid users. Do not convert EUR to USD."
+          "pricingNotes": "Free €0 for up to 10 users and 10 databases. Standard €12/user/month, Pro €20/user/month, Enterprise €40/user/month; prices are annual-billing monthly equivalents. Observers/guests free. Enterprise minimum 25 paid users. Every workspace gets a 14-day Pro trial. Startup program offers 6 months free Pro to eligible startups; 50% discounts for nonprofit/education/Ukrainian orgs and 100% discount for open-source projects."
         },
         "evidence": [
           {
             "id": "425-price",
             "url": "https://fibery.com/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
+            "checkedAt": "2026-12-27",
             "supports": [
-              "Free is €0 for up to 10 users and includes 10 databases.",
-              "Standard is €12/user/month billed annually.",
-              "Pro is €20/user/month billed annually.",
-              "Enterprise is €40/user/month billed annually with a minimum of 25 paid users.",
-              "Every workspace receives a 14-day Pro plan trial.",
-              "Observers and guests are free."
+              "Free €0 up to 10 users, 10 databases.",
+              "Standard €12/user/month billed annually; observers/guests free.",
+              "Pro €20/user/month billed annually; Enterprise €40/user/month billed annually, minimum 25 paid users.",
+              "Every workspace gets 14-day Pro trial; startup program offers 6 months free Pro for eligible startups.",
+              "50% discount for nonprofit, educational and Ukrainian organizations; 100% discount for open-source projects."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official vendor pricing page checked on 2026-12-15."
+            "notes": "Official Fibery pricing page checked 2026-12-27; confirmed annual billing and current startup/discount programs."
           }
         ],
         "review": {

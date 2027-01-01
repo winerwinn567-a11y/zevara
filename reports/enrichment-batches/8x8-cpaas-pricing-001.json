@@ -1,0 +1,166 @@
+{
+  "batchId": "8x8-cpaas-pricing-001",
+  "createdAt": "2026-12-20",
+  "scope": "D1.6 official pricing evidence for catalog ID 199, 8x8 CPaaS; internal artifact, not public catalog overwrite.",
+  "targetMarket": "USD official vendor pricing display.",
+  "rules": [
+    "Official vendor source only.",
+    "Keep annual/monthly billing distinction and units explicit.",
+    "Do not infer dynamic, regional or unpublished prices.",
+    "Distinguish minimum seats/licenses and usage-based charges.",
+    "Remain in_progress pending independent review and schema validation."
+  ],
+  "records": [
+    {
+      "catalogId": 199,
+      "name": "8x8 CPaaS",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "8x8 CPaaS",
+          "productName": "8x8 CPaaS",
+          "productUrl": "https://cpaas.8x8.com/en/pricing/sms-pricing/",
+          "officialHomepageUrl": "https://cpaas.8x8.com",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "yes",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "Official English and Indonesian pricing pages display USD; Indonesian page does not publish IDR localized plan rates. Destination-specific SMS rates require 8x8 Connect or price-list API.",
+          "startingPrice": 0,
+          "billingInterval": "usage_based",
+          "billingUnit": "See plan-level unit; per seat, agent, organizer, license, endpoint, message or contract as applicable.",
+          "minimumSeats": null,
+          "pricingPageUrl": "https://cpaas.8x8.com/en/pricing/sms-pricing/",
+          "checkedAt": "2026-12-26",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Pay as you go",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "100 free messages; destination-country rates vary",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "8x8-cpaas-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Subscription",
+              "status": "available",
+              "price": 500,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "US$500 minimum monthly spend; annual commitment; customized destination-based rates.",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "8x8-cpaas-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "unknown",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "custom omnichannel messaging quote",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "8x8-cpaas-pricing-001-official"
+              ]
+            }
+          ],
+          "pricingNotes": "8x8 CPaaS SMS currently exposes three models. Pay as you go: top up based on usage, no contract, 100 free messages through 8x8 Connect, 1 seat; SMS rates vary by destination country, message type and carrier and must be retrieved from the account portal or price-list API. Subscription: customized discounted SMS rates, billed monthly with an annual commitment, minimum spend US$500/month, 3 seats; US$500 is a minimum spend, not a flat plan fee. Enterprise: customized omnichannel pricing and unlimited seats. The Indonesian-language official pricing page also displays USD and the same US$500 minimum; it does not establish IDR pricing. No time-limited trial was confirmed.",
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "unknown",
+            "notes": "No time-limited trial terms are published on the official CPaaS SMS pricing page reviewed.",
+            "evidenceRefs": [
+              "8x8-cpaas-pricing-001-official"
+            ]
+          }
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "evidence": [
+          {
+            "id": "8x8-cpaas-pricing-001-official",
+            "url": "https://cpaas.8x8.com/en/pricing/sms-pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-25",
+            "supports": [
+              "Pay-as-you-go: top up by SMS usage with no contract; 100 free messages through 8x8 Connect; one seat; destination-specific rates apply.",
+              "Subscription: customized discounted SMS rates, billed monthly with an annual commitment; minimum spend US$500/month; three seats. US$500 is a minimum spend, not a fixed flat subscription price.",
+              "Enterprise: custom omnichannel pricing based on business requirements.",
+              "SMS calculator requires destination country; actual unit prices depend on destination, message type and carrier."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official vendor page checked; unpublished or region-dependent values remain null."
+          },
+          {
+            "id": "8x8-cpaas-rate-guide",
+            "url": "https://support.cpaas.8x8.com/hc/en-us/articles/115005112526-Where-do-I-find-SMS-pricing",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "SMS rates are obtained in 8x8 Connect by selecting destination country and subaccount or via SMS price list API"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Rates are account/country specific."
+          },
+          {
+            "id": "8x8-cpaas-indonesia-pricing-2026-12-25",
+            "url": "https://cpaas.8x8.com/id/pricing/sms-pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-25",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Indonesian-language official page confirms pay-as-you-go with 100 free messages through 8x8 Connect.",
+              "Indonesian-language official page displays subscription minimum spend of US$500/month and describes monthly billing with annual commitment.",
+              "The Indonesian page continues to display USD; it does not publish an IDR localized plan price. SMS rates depend on destination and usage."
+            ],
+            "reviewer": null,
+            "notes": "Localized-language page is useful for Indonesia-market availability context, but not evidence of IDR pricing."
+          },
+          {
+            "id": "8x8-cpaas-sms-pricing-current-2026-12-26",
+            "url": "https://cpaas.8x8.com/en/pricing/sms-pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Pay-as-you-go has no commitment and begins with 100 free messages through 8x8 Connect; rates vary by destination country, message type and carrier.",
+              "Subscription has a US$500/month minimum spend, monthly billing with an annual commitment, three seats and customized discounted rates.",
+              "Enterprise is custom; calculator requires destination country. The $500 minimum is not a fixed flat subscription price."
+            ],
+            "reviewer": null,
+            "notes": null
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-25",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "Official English and Indonesian CPaaS SMS pricing pages rechecked 2026-12-25. Corrected plan distinctions, confirmed minimum-spend semantics, 100-message starter allowance, annual commitment, seat counts, destination-dependent rates and absence of public trial terms. Independent review and schema QA remain pending."
+        }
+      }
+    }
+  ]
+}

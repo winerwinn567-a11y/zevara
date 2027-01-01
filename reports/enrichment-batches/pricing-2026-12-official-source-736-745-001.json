@@ -60,13 +60,13 @@
             "propertyware-pricing-20261217"
           ],
           "currency": null,
-          "region": "US page; currency ISO not explicit",
+          "region": "US pricing page; dollar symbol shown without explicit ISO currency code",
           "startingPrice": null,
           "billingInterval": "monthly",
-          "billingUnit": "Basic $1/unit/month with $250 monthly minimum and implementation fee of 2x monthly subscription; Plus $1.50/unit/month with $350 minimum; Premium $2/unit/month with $450 minimum. Dollar symbols only; ISO currency not explicit.",
+          "billingUnit": "Basic $1/unit/month with $250 monthly minimum; Plus $1.50/unit/month with $350 minimum; Premium $2/unit/month with $450 minimum. Initial implementation fee is 2x monthly subscription. Billable units adjusted in 50-unit increments; Enterprise/API adds $1/unit/month.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.propertyware.com/pricing/",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -76,7 +76,7 @@
               "currency": null,
               "billingInterval": "monthly",
               "evidenceRefs": [
-                "propertyware-pricing-20261217"
+                "d16-736-current-pricing"
               ],
               "billingUnit": "$1.00 per unit/month; $250 monthly minimum plus implementation fee equal to 2x monthly subscription.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
@@ -88,7 +88,7 @@
               "currency": null,
               "billingInterval": "monthly",
               "evidenceRefs": [
-                "propertyware-pricing-20261217"
+                "d16-736-current-pricing"
               ],
               "billingUnit": "$1.50 per unit/month; $350 monthly minimum plus implementation fee equal to 2x monthly subscription.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
@@ -100,12 +100,13 @@
               "currency": null,
               "billingInterval": "monthly",
               "evidenceRefs": [
-                "propertyware-pricing-20261217"
+                "d16-736-current-pricing"
               ],
               "billingUnit": "$2.00 per unit/month; $450 monthly minimum plus implementation fee equal to 2x monthly subscription.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             }
-          ]
+          ],
+          "pricingNotes": "Current official pricing: Basic $1/unit/month with $250 monthly minimum; Plus $1.50/unit/month with $350 minimum; Premium $2/unit/month with $450 minimum. Implementation fee equals 2x monthly subscription; Enterprise/API adds $1/unit/month; billable units are adjusted in 50-unit increments. Screening/payment transaction fees may apply. Dollar symbols have no explicit ISO currency code."
         },
         "evidence": [
           {
@@ -124,14 +125,67 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Propertyware pricing page. Rates and minimums are retained in notes because ISO currency is not explicit; implementation and transaction fees are separated."
+          },
+          {
+            "id": "d16-736-current-pricing",
+            "url": "https://www.propertyware.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-23",
+            "supports": [
+              "Basic is $1.00 per unit/month with a $250 monthly minimum.",
+              "Plus is $1.50 per unit/month with a $350 monthly minimum.",
+              "Premium is $2.00 per unit/month with a $450 monthly minimum.",
+              "Implementation fee is 2x the monthly subscription price.",
+              "Billable units are adjusted in increments of 50; Enterprise/API adds $1 per unit/month.",
+              "The page displays dollar symbols without explicitly stating an ISO currency code."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Propertyware pricing page rechecked 2026-12-23; per-unit rates, minimums and implementation fee captured."
+          },
+          {
+            "id": "propertyware-pricing-20261229-live-review",
+            "url": "https://www.propertyware.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "- Alexandria credits (included in billed): 0",
+              "Propertyware pricing starts at only $1, find out how affordable Propertyware rental property management software can be. See pricing or request free quote.",
+              "### Starts at $1 Per Unit, Per Month + Start Up",
+              "$250 monthly minimum plus Implementation Fee of 2X the monthly subscription price.",
+              "$350 monthly minimum plus Implementation Fee of 2X the monthly subscription price.",
+              "$450 monthly minimum plus Implementation Fee of 2X the monthly subscription price.",
+              "**PER UNIT, PER MONTH\\*\\***",
+              "**PER UNIT, PER MONTH\\*\\***"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Existing Firecrawl batch 004 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "propertyware-pricing-current-2026-12-30",
+            "url": "https://www.propertyware.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Basic is $1.00/unit/month with $250 monthly minimum plus implementation fee equal to 2x monthly subscription.",
+              "Plus is $1.50/unit/month with $350 monthly minimum plus implementation fee equal to 2x monthly subscription.",
+              "Premium is $2.00/unit/month with $450 monthly minimum plus implementation fee equal to 2x monthly subscription.",
+              "Enterprise/API adds $1 per unit/month; billable units are adjusted in increments of 50.",
+              "Screening and payment transaction fees may apply.",
+              "Dollar symbols are shown without explicit ISO currency code."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official Propertyware pricing page rechecked 2026-12-23. Per-unit tier rates, minimums, implementation fee and 50-unit billing increments reconciled; ISO currency remains unconfirmed. Profile remains in_progress."
         }
       }
     },
@@ -177,20 +231,22 @@
           "pricingModel": "freemium",
           "freePlan": "yes",
           "freePlanEvidenceRefs": [
-            "tenantcloud-pricing-20261217"
+            "d16-737-current-pricing",
+            "tenantcloud-pricing-current-2026-12-30"
           ],
           "freeTrial": "yes",
           "freeTrialEvidenceRefs": [
-            "tenantcloud-pricing-20261217"
+            "d16-737-current-pricing",
+            "tenantcloud-pricing-current-2026-12-30"
           ],
           "currency": null,
           "region": "US page; currency ISO not explicit",
           "startingPrice": null,
           "billingInterval": "monthly",
-          "billingUnit": "Free $0/month; Essentials starts at $12.42/month; Pro starts at $16.58/month; Business starts at $100/month and is custom. Business includes a 14-day trial. Dollar symbols only; ISO currency not explicit.",
+          "billingUnit": "Free $0/month; Essentials from $12.42/month; Pro from $16.58/month; Business from $100/month and custom, with a 14-day trial for property managers. Prices exclude applicable taxes. Dollar symbols only; ISO currency not explicit.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.tenantcloud.com/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -200,9 +256,9 @@
               "currency": null,
               "billingInterval": "monthly",
               "evidenceRefs": [
-                "tenantcloud-pricing-20261217"
+                "d16-737-current-pricing"
               ],
-              "billingUnit": "$0/month; rental listings, applicant screening and online rent collection.",
+              "billingUnit": "Free $0/month; listing/marketing, applicant screening and online rent collection.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             },
             {
@@ -212,9 +268,9 @@
               "currency": null,
               "billingInterval": "monthly",
               "evidenceRefs": [
-                "tenantcloud-pricing-20261217"
+                "d16-737-current-pricing"
               ],
-              "billingUnit": "Starts at $12.42/month; online leases, e-signatures, faster rent payouts and priority listing review.",
+              "billingUnit": "Essentials from $12.42/month; adds online leases, e-signatures and faster rent payouts.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             },
             {
@@ -224,9 +280,9 @@
               "currency": null,
               "billingInterval": "monthly",
               "evidenceRefs": [
-                "tenantcloud-pricing-20261217"
+                "d16-737-current-pricing"
               ],
-              "billingUnit": "Starts at $16.58/month; income verification, fraud detection, automated accounting and tax-ready reports.",
+              "billingUnit": "Pro from $16.58/month; adds income verification, fraud prevention and accounting/tax reports.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             },
             {
@@ -236,12 +292,22 @@
               "currency": null,
               "billingInterval": "monthly",
               "evidenceRefs": [
-                "tenantcloud-pricing-20261217"
+                "d16-737-current-pricing"
               ],
-              "billingUnit": "Starts at $100/month; tailored property management solution with team tools and custom workflows; 14-day trial.",
+              "billingUnit": "Business from $100/month, custom; property manager tools and 14-day trial.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             }
-          ]
+          ],
+          "pricingNotes": "Official TenantCloud pricing page rechecked 2026-12-23. Self-management plans: Free $0/month, Essentials from $12.42/month, Pro from $16.58/month. Business for property managers starts at $100/month and is tailored/custom; a 14-day trial is offered for Business. Prices exclude applicable taxes. Dollar symbol is shown without explicit ISO currency code; numeric fields remain null.",
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "Official pricing page offers a 14-day trial for the Business property-manager plan. Self-management Free plan is ongoing and does not require a trial.",
+            "evidenceRefs": [
+              "tenantcloud-pricing-current-2026-12-30"
+            ]
+          }
         },
         "evidence": [
           {
@@ -260,14 +326,65 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official TenantCloud pricing page and FAQ. Amounts remain text-only because ISO currency is not explicit; Business is a customizable plan."
+          },
+          {
+            "id": "d16-737-current-pricing",
+            "url": "https://www.tenantcloud.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-23",
+            "supports": [
+              "Free self-management plan is $0/month.",
+              "Essentials starts at $12.42/month.",
+              "Pro starts at $16.58/month.",
+              "Business property-management plan starts at $100/month and is custom-tailored.",
+              "Business plan offers a 14-day trial; prices exclude applicable taxes.",
+              "The page displays dollar symbols without an explicit ISO currency code."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official TenantCloud pricing page rechecked 2026-12-23; plan segmentation and Business trial captured; numeric fields remain text-only."
+          },
+          {
+            "id": "tenantcloud-pricing-20261229-live-review",
+            "url": "https://www.tenantcloud.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "- Alexandria credits (included in billed): 0",
+              "Start managing your rentals for free with TenantCloud. Paid plans start at $12.42/month. Compare Free, Essentials, Pro, and Business plans.",
+              "[Create Free Account](https://rental.turbotenant.com/auth/signup?tc_signup_transfer=true&utm_source=tenantcloud&utm_medium=signup_cta&utm_campaign=tc_site&utm_content=pricing_free)",
+              "Verify income and avoid fraud",
+              "[Starting at $100/month](https://www.tenantcloud.com/pricing#request-demo)",
+              "[Start 14-Day Trial](https://rental.turbotenant.com/auth/signup?tc_signup_transfer=true&utm_source=tenantcloud&utm_medium=signup_cta&utm_campaign=tc_site&utm_content=pricing)",
+              "Try for free, right from the start",
+              "[Sign Up for Free](https://rental.turbotenant.com/auth/signup?tc_signup_transfer=true&utm_source=tenantcloud&utm_medium=signup_cta&utm_campaign=tc_site&utm_content=pricing_free)"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Existing Firecrawl batch 004 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "tenantcloud-pricing-current-2026-12-30",
+            "url": "https://www.tenantcloud.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Free self-management plan is $0/month; Essentials starts at $12.42/month; Pro starts at $16.58/month.",
+              "Business property-manager plan starts at $100/month and is customized.",
+              "Business plan offers a 14-day trial; self-management Free plan is ongoing.",
+              "Prices exclude applicable taxes; dollar symbols do not establish ISO currency."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official TenantCloud pricing page rechecked 2026-12-23. Free, Essentials, Pro and Business tiers updated; 14-day trial is tied to Business/property-manager plan. ISO currency remains unconfirmed. Profile remains in_progress."
         }
       }
     },
@@ -313,11 +430,15 @@
           "pricingModel": "custom_quote",
           "freePlan": "yes",
           "freePlanEvidenceRefs": [
-            "filevine-pricing-20261217"
+            "d16-738-current-pricing",
+            "filevine-pricing-20261229-live-review",
+            "filevine-pricing-current-2026-12-30"
           ],
           "freeTrial": "yes",
           "freeTrialEvidenceRefs": [
-            "filevine-pricing-20261217"
+            "d16-738-current-pricing",
+            "filevine-pricing-20261229-live-review",
+            "filevine-pricing-current-2026-12-30"
           ],
           "currency": null,
           "region": "US legal organizations",
@@ -326,7 +447,7 @@
           "billingUnit": "Filevine packages are custom-built for each team's needs. LOIS Explore offers a free tier/trial for AI legal research and drafting, but does not include Filevine case management. No public numeric core platform price.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.filevine.com/pricing/",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "custom_quote",
           "plans": [
             {
@@ -336,7 +457,8 @@
               "currency": null,
               "billingInterval": "custom",
               "evidenceRefs": [
-                "filevine-pricing-20261217"
+                "d16-738-current-pricing",
+                "filevine-pricing-20261229-live-review"
               ],
               "billingUnit": "Custom-built package for matters, intake, depositions, signatures, documents and billing; request a demo and tailored quote.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
@@ -348,7 +470,8 @@
               "currency": null,
               "billingInterval": "monthly",
               "evidenceRefs": [
-                "filevine-pricing-20261217"
+                "d16-738-current-pricing",
+                "filevine-pricing-20261229-live-review"
               ],
               "billingUnit": "Free tier for AI legal research and drafting; no credit card required; does not include Filevine case management.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
@@ -360,12 +483,22 @@
               "currency": null,
               "billingInterval": "custom",
               "evidenceRefs": [
-                "filevine-pricing-20261217"
+                "d16-738-current-pricing",
+                "filevine-pricing-20261229-live-review"
               ],
               "billingUnit": "Paid LOIS, LOIS + MedChron, LOIS Government and LOIS Contracts packages are scoped through a sales order.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             }
-          ]
+          ],
+          "trialDetails": {
+            "creditCardRequired": "no",
+            "trialType": "limited",
+            "notes": "LOIS Explore offers a free tier/trial for AI legal research and drafting with no credit card. It does not include Filevine Case Management; no fixed duration is stated.",
+            "evidenceRefs": [
+              "filevine-pricing-current-2026-12-30"
+            ]
+          },
+          "pricingNotes": "Filevine core packages are custom-built and require a demo/quote. LOIS Explore is a free tier/trial for AI legal research and drafting with no credit card, but does not provide access to Filevine Case Management. Paid LOIS and add-ons are scoped through sales orders; no public numeric core platform price."
         },
         "evidence": [
           {
@@ -383,14 +516,62 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Filevine pricing page and Product Specifications updated November 18, 2026. Free LOIS Explore is distinguished from the paid Filevine case management platform."
+          },
+          {
+            "id": "d16-738-current-pricing",
+            "url": "https://www.filevine.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-23",
+            "supports": [
+              "Filevine packages are custom-built for each organization's needs; core platform pricing requires a demo and tailored quote.",
+              "LOIS Explore is a free tier for AI legal research and drafting with no credit card required.",
+              "LOIS Explore does not provide access to Filevine Case Management.",
+              "Paid LOIS products and add-ons are scoped through sales; no public numeric core platform rate is displayed."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Filevine pricing page rechecked 2026-12-23; free LOIS Explore is distinguished from paid Filevine case management."
+          },
+          {
+            "id": "filevine-pricing-20261229-live-review",
+            "url": "https://www.filevine.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "- Alexandria credits (included in billed): 0",
+              "Create consistent, error-free documents",
+              "### Does Filevine offer a free trial of LOIS?",
+              "Yes. We understand that choosing a Legal AI solution is a big decision. That’s why we offer a free trial of LOIS Explore so you can experience its powerful features at no cost, no credit card required.",
+              "LOIS Explore is a free tier of LOIS that lets you experience AI-powered legal research and drafting before committing to a subscription.",
+              "Note: LOIS Explore free trial does not provide access to Filevine Case Management, so some of the powerful complementary features are not accessible.",
+              "## Contact our sales team for a custom quote"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Existing Firecrawl batch 004 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "filevine-pricing-current-2026-12-30",
+            "url": "https://www.filevine.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "All Filevine core packages are custom-built for the organization's needs; sales provides a tailored quote.",
+              "LOIS Explore offers a free tier/trial for AI legal research and drafting with no credit card.",
+              "LOIS Explore does not provide access to Filevine Case Management.",
+              "Paid LOIS products and add-ons are scoped through sales orders; no public numeric core platform rate."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-29",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official Filevine pricing page rechecked 2026-12-23. Core platform remains custom quote; LOIS Explore free tier/trial and feature limitations reconfirmed. Profile remains in_progress. Latest 2026-12-29 live capture evidence is now explicitly linked to the core custom-quote, LOIS Explore free-tier, and LOIS Explore trial claims. The free offer remains scoped to LOIS Explore only, not Filevine Case Management. Profile remains in_progress pending independent review."
         }
       }
     },
@@ -433,38 +614,75 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "custom_quote",
+          "pricingModel": "per_seat",
           "freePlan": "unknown",
           "freePlanEvidenceRefs": [
-            "smokeball-pricing-20261217"
+            "d16-739-current-pricing"
           ],
           "freeTrial": "unknown",
           "freeTrialEvidenceRefs": [
-            "smokeball-pricing-20261217"
+            "d16-739-current-pricing"
           ],
           "currency": null,
           "region": "US law firms",
           "startingPrice": null,
-          "billingInterval": "monthly",
-          "billingUnit": "Smokeball provides a free, no-obligation personalized price quote based on firm size and number of users; no public numeric rates.",
+          "billingInterval": "custom",
+          "billingUnit": "Four quote-led tiers: Bill, Boost, Grow and Prosper+. Price depends on firm size/user count, selected tier, contract term and optional products; no public numeric rates.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://www.smokeball.com/get-pricing",
-          "checkedAt": "2026-12-17",
+          "pricingPageUrl": "https://www.smokeball.com/pricing",
+          "checkedAt": "2026-12-30",
           "status": "custom_quote",
           "plans": [
             {
-              "name": "Smokeball platform",
+              "name": "Bill",
               "status": "custom_quote",
               "price": null,
               "currency": null,
               "billingInterval": "custom",
+              "billingUnit": "Legal billing, time/expense tracking, online payments and trust accounting; personalized quote based on firm size and user count.",
               "evidenceRefs": [
-                "smokeball-pricing-20261217"
+                "d16-739-current-pricing"
               ],
-              "billingUnit": "Request a personalized quote based on firm size and number of users; no public numeric price.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+              "priceNotes": "No public numeric rate."
+            },
+            {
+              "name": "Boost",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Bill features plus browser-based case/matter management, tasks, calendars, Microsoft 365 integration, client portal and e-signature; personalized quote.",
+              "evidenceRefs": [
+                "d16-739-current-pricing"
+              ],
+              "priceNotes": "No public numeric rate."
+            },
+            {
+              "name": "Grow",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Boost features plus practice-area templates, advanced document automation, email management and workflows; designed for firms with three or more staff; personalized quote.",
+              "evidenceRefs": [
+                "d16-739-current-pricing"
+              ],
+              "priceNotes": "No public numeric rate."
+            },
+            {
+              "name": "Prosper+",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Grow features plus firm insights, lead management, inquiry intake, advanced matter intake, custom workflows and reporting; personalized quote.",
+              "evidenceRefs": [
+                "d16-739-current-pricing"
+              ],
+              "priceNotes": "No public numeric rate."
             }
-          ]
+          ],
+          "pricingNotes": "Current official page lists Bill, Boost, Grow and Prosper+; all use Get Pricing and require a personalized quote based on firm size/user count, selected plan, contract term and optional products. Grow is designed for firms with three or more staff. Optional products include Intake, Archie AI, AutoTime, FamilyPro and Workflows; some may carry separate fees. No public numeric rates or trial terms are shown."
         },
         "evidence": [
           {
@@ -480,14 +698,62 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Smokeball pricing page; quote is personalized by firm size and users."
+          },
+          {
+            "id": "d16-739-current-pricing",
+            "url": "https://www.smokeball.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-23",
+            "supports": [
+              "Smokeball lists four plans: Bill, Boost, Grow and Prosper+.",
+              "All four plans use a Get Pricing call to action; no public numeric rate is displayed.",
+              "Pricing depends on firm size/user count, selected plan, contract term and optional products or services.",
+              "Grow is designed for firms with three or more staff members.",
+              "Optional products include Intake, Archie AI, AutoTime, FamilyPro and Workflows; some may carry separate fees.",
+              "The pricing page does not establish free-plan or free-trial availability."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Smokeball pricing page rechecked 2026-12-23; four quote-led tiers and optional add-ons structured."
+          },
+          {
+            "id": "smokeball-pricing-20261229-live-review",
+            "url": "https://www.smokeball.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "- Alexandria credits (included in billed): 0",
+              "Smokeball pricing depends on the number of users at your firm, your selected plan, your contract term, and any optional products or services. Firms can request a personalized, no-obligation quote based on their size, workflows, and practice management needs.",
+              "There is no limit to the number of firm users or clients who can use Smokeball or access the software at the same time.",
+              "Yes. AutoTime, Smokeball’s automatic time and activity tracking feature, is included with the Prosper+ plan. Grow users can purchase AutoTime as an add-on."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Existing Firecrawl batch 004 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "smokeball-pricing-current-2026-12-30",
+            "url": "https://www.smokeball.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Smokeball lists Bill, Boost, Grow and Prosper+; all use Get Pricing rather than public numeric rates.",
+              "Pricing depends on firm size/user count, selected plan, contract term and optional products/services.",
+              "Grow is designed for firms with three or more staff.",
+              "Optional products include Intake, Archie AI, AutoTime, FamilyPro and Workflows; some may carry separate fees.",
+              "No public trial terms are established on the current page."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official Smokeball pricing page rechecked 2026-12-23. Four quote-led tiers structured separately; per-user/firmsize quote basis and optional add-ons captured. Free/trial availability remains unknown. Profile remains in_progress."
         }
       }
     },
@@ -533,11 +799,11 @@
           "pricingModel": "custom_quote",
           "freePlan": "unknown",
           "freePlanEvidenceRefs": [
-            "lawmatics-pricing-20261217"
+            "d16-740-current-pricing"
           ],
           "freeTrial": "unknown",
           "freeTrialEvidenceRefs": [
-            "lawmatics-pricing-20261217"
+            "d16-740-current-pricing"
           ],
           "currency": null,
           "region": "US law firms",
@@ -546,7 +812,7 @@
           "billingUnit": "Essential, Premium and Enterprise plans are tailored to firm needs and use Get a Demo or Contact Sales. Minimum user counts: Essential 3, Premium 3, Enterprise 5. No public numeric price.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.lawmatics.com/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2027-01-01",
           "status": "custom_quote",
           "plans": [
             {
@@ -556,7 +822,7 @@
               "currency": null,
               "billingInterval": "custom",
               "evidenceRefs": [
-                "lawmatics-pricing-20261217"
+                "d16-740-current-pricing"
               ],
               "billingUnit": "Tailored plan for firms with 3-user minimum; 500 contacts and client intake, lead management, calendaring and forms.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
@@ -568,7 +834,7 @@
               "currency": null,
               "billingInterval": "custom",
               "evidenceRefs": [
-                "lawmatics-pricing-20261217"
+                "d16-740-current-pricing"
               ],
               "billingUnit": "Tailored plan for firms with 3-user minimum; 10,000 contacts, workflow and marketing automation, SMS/MMS and analytics.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
@@ -580,12 +846,13 @@
               "currency": null,
               "billingInterval": "custom",
               "evidenceRefs": [
-                "lawmatics-pricing-20261217"
+                "d16-740-current-pricing"
               ],
               "billingUnit": "Custom enterprise plan for firms with 5-user minimum, dedicated account manager and full access to features.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             }
-          ]
+          ],
+          "pricingNotes": "Current official pricing page continues to offer Essential, Premium and Enterprise with tailor-made pricing. Essential and Premium require a 3-user minimum; Enterprise requires 5 users. Essential includes 500 contacts; Premium/Enterprise 10,000. AI add-ons may be outcome-based or per-user; Time & Billing is a separate add-on. No public numeric base subscription price."
         },
         "evidence": [
           {
@@ -602,14 +869,75 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Lawmatics pricing page; all package pricing is tailored and sales-led."
+          },
+          {
+            "id": "d16-740-current-pricing",
+            "url": "https://www.lawmatics.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-23",
+            "supports": [
+              "Lawmatics offers Essential, Premium and Enterprise plans with tailor-made pricing based on firm needs.",
+              "Essential and Premium have a 3-user minimum; Enterprise has a 5-user minimum.",
+              "Essential includes 500 contacts; Premium and Enterprise include 10,000 contacts.",
+              "The official page uses Get a Demo and Contact Sales rather than displaying a public numeric base subscription price.",
+              "AI add-ons use outcome-based or user-based pricing; Time & Billing is a separate add-on."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Lawmatics pricing page rechecked 2026-12-23; plan minimums and add-on billing models confirmed; no public base rate."
+          },
+          {
+            "id": "lawmatics-pricing-20261229-live-review",
+            "url": "https://www.lawmatics.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "- Alexandria credits (included in billed): 0",
+              "Compare Lawmatics Essential, Premium, and Enterprise plans for intake, CRM, and marketing automation, plus Merlin AI add-ons. Get a custom quote.",
+              "We offer tailor-made pricing plans for law firms of all sizes — so you pay only for what you need. Help us get to know you better for a custom quote.",
+              "Average increase per retainer"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Existing Firecrawl batch 004 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "lawmatics-pricing-current-2026-12-30",
+            "url": "https://www.lawmatics.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Essential and Premium have a 3-user minimum; Enterprise has a 5-user minimum.",
+              "Essential includes 500 contacts; Premium and Enterprise include 10,000 contacts.",
+              "All plans are tailor-made and use Get a Demo/Contact Sales rather than public numeric prices.",
+              "AI add-ons use outcome-based or user-based pricing; Time & Billing is a separate add-on."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
+          },
+          {
+            "id": "lawmatics-pricing-current-2027-01-01",
+            "url": "https://www.lawmatics.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2027-01-01",
+            "supports": [
+              "Official page states plans are tailor-made and require a custom quote; no public numeric base subscription price is displayed.",
+              "Essential includes 500 contacts; Premium and Enterprise include 10,000 contacts.",
+              "Enterprise and several add-ons explicitly use Contact Sales; Essential and Premium use Get a Demo.",
+              "Additional contacts are sold separately; AI add-ons and Time & Billing are separate charges."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Lawmatics pricing page rechecked 2027-01-01. Contact Sales is a quote workflow, not a public numeric price. No free-plan or free-trial conclusion is added."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official Lawmatics pricing page rechecked 2026-12-23. Plan minimums, contact allowances and sales-led pricing reconfirmed; add-on pricing models kept separate. Free/trial status remains unknown. Profile remains in_progress."
         }
       }
     },
@@ -652,38 +980,49 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "custom_quote",
+          "pricingModel": "per_seat",
           "freePlan": "unknown",
           "freePlanEvidenceRefs": [
-            "litify-pricing-20261217"
+            "d16-741-current-contact"
           ],
           "freeTrial": "unknown",
           "freeTrialEvidenceRefs": [
-            "litify-pricing-20261217"
+            "d16-741-current-contact"
           ],
           "currency": null,
           "region": "Enterprise legal organizations",
           "startingPrice": null,
           "billingInterval": "monthly",
-          "billingUnit": "Litify enterprise legal platform is sold through a product demonstration and sales engagement; no public numeric pricing is displayed.",
+          "billingUnit": "Vendor site is demo/contact-led with no public rate card. Salesforce AppExchange listing separately shows a starting amount of $200 per user/month, but the currency code, contract terms and whether this applies to all Litify deployments are not explicit.",
           "minimumSeats": null,
-          "pricingPageUrl": null,
-          "checkedAt": "2026-12-17",
-          "status": "custom_quote",
+          "pricingPageUrl": "https://www.litify.com/contact",
+          "checkedAt": "2026-12-30",
+          "status": "requires_confirmation",
           "plans": [
             {
-              "name": "Litify platform",
+              "name": "Litify enterprise platform",
               "status": "custom_quote",
               "price": null,
               "currency": null,
               "billingInterval": "custom",
+              "billingUnit": "Vendor quote based on legal team requirements and selected modules; no public vendor rate card.",
               "evidenceRefs": [
-                "litify-pricing-20261217"
-              ],
-              "billingUnit": "Request a demo and contact sales for enterprise legal operations pricing; no public numeric rate.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+                "litify-contact-current-2026-12-30"
+              ]
+            },
+            {
+              "name": "Salesforce AppExchange listing",
+              "status": "requires_confirmation",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "Marketplace listing displays starting at $200 per user/month; currency code and universal availability not explicit.",
+              "evidenceRefs": [
+                "litify-appexchange-pricing-current-2026-12-30"
+              ]
             }
-          ]
+          ],
+          "pricingNotes": "Current Litify vendor site is contact/demo-led and does not publish a numeric rate. Salesforce AppExchange listing displays a starting price of $200 per user/month, but it is a channel-specific marketplace listing and the currency code/contract terms are not explicit in the listing capture. Keep the amount as a candidate marketplace signal only; do not promote it to a universal USD starting price until Litify confirms."
         },
         "evidence": [
           {
@@ -699,14 +1038,56 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Litify contact/demo page; pricing is sales-led."
+          },
+          {
+            "id": "d16-741-current-contact",
+            "url": "https://www.litify.com/contact",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-23",
+            "supports": [
+              "Official Litify contact page invites prospective legal organizations to request a demo of its enterprise legal platform.",
+              "The page provides a sales contact path for organizations seeking product information.",
+              "No public numeric subscription price is displayed.",
+              "The page does not establish free-plan or free-trial availability."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Litify contact/demo page rechecked 2026-12-23; enterprise sales-led pricing reconfirmed."
+          },
+          {
+            "id": "litify-contact-current-2026-12-30",
+            "url": "https://www.litify.com/contact",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Litify's current vendor site routes prospects to a demo/contact process for its enterprise legal platform.",
+              "No numeric vendor rate card or standard trial terms are published on the contact page."
+            ],
+            "notes": "Official vendor contact page checked 2026-12-30."
+          },
+          {
+            "id": "litify-appexchange-pricing-current-2026-12-30",
+            "url": "https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3A00000DvNozUAF",
+            "sourceType": "other",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Salesforce AppExchange listing displays a starting price of $200 per user/month.",
+              "The listing mentions discounts for nonprofits.",
+              "Currency code and complete contract terms are not explicit in the captured listing; treat as channel-specific."
+            ],
+            "notes": "Official Salesforce AppExchange listing, not the vendor's own rate card; keep requires_confirmation."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official Litify contact page rechecked 2026-12-23. Enterprise platform remains demo-led with no public numeric rate; free/trial availability remains unknown. Profile remains in_progress. Added channel-specific AppExchange price signal; retained requires_confirmation due currency/contract ambiguity."
         }
       }
     },
@@ -756,16 +1137,17 @@
           ],
           "freeTrial": "yes",
           "freeTrialEvidenceRefs": [
-            "docketwise-pricing-20261217"
+            "d16-742-current-pricing",
+            "docketwise-pricing-current-2026-12-30"
           ],
           "currency": null,
           "region": "US page; currency ISO not explicit",
           "startingPrice": null,
           "billingInterval": "monthly",
-          "billingUnit": "Basic $80/user/month billed annually or $90 monthly; Pro $100 annually or $120 monthly; Advanced $120 annually or $140 monthly. 15% annual discount; nonprofit organizations receive additional 18.5% annual discount. Dollar symbols only; ISO currency not explicit.",
+          "billingUnit": "Basic $80/user/month annual or $90 monthly; Pro $100/user/month annual or $120 monthly; Advanced $120/user/month annual or $140 monthly. Annual plan discounts 15%; eligible nonprofits receive an additional 18.5% annual discount. Dollar symbols only; ISO currency not explicit.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.docketwise.com/pricing/",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -775,9 +1157,9 @@
               "currency": null,
               "billingInterval": "monthly",
               "evidenceRefs": [
-                "docketwise-pricing-20261217"
+                "d16-742-current-pricing"
               ],
-              "billingUnit": "$80/user/month billed annually or $90/user/month billed monthly.",
+              "billingUnit": "$80/user/month billed annually ($960/user/year) or $90/user/month billed monthly.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             },
             {
@@ -787,9 +1169,9 @@
               "currency": null,
               "billingInterval": "monthly",
               "evidenceRefs": [
-                "docketwise-pricing-20261217"
+                "d16-742-current-pricing"
               ],
-              "billingUnit": "$100/user/month billed annually or $120/user/month billed monthly.",
+              "billingUnit": "$100/user/month billed annually ($1,200/user/year) or $120/user/month billed monthly.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             },
             {
@@ -799,12 +1181,21 @@
               "currency": null,
               "billingInterval": "monthly",
               "evidenceRefs": [
-                "docketwise-pricing-20261217"
+                "d16-742-current-pricing"
               ],
-              "billingUnit": "$120/user/month billed annually or $140/user/month billed monthly; free data migration on annual plan.",
+              "billingUnit": "$120/user/month billed annually ($1,440/user/year) or $140/user/month billed monthly.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             }
-          ]
+          ],
+          "pricingNotes": "Current official pricing: Basic $80/user/month billed annually ($960/year) or $90 monthly; Pro $100 annual-billed ($1,200/year) or $120 monthly; Advanced $120 annual-billed ($1,440/year) or $140 monthly. Annual billing is 15% less than monthly; qualifying 501(c)(3) nonprofits get an additional 18.5% annual discount. Current page displays Try for Free on Advanced only; duration/card requirement not stated. Dollar symbols have no explicit ISO code.",
+          "trialDetails": {
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "Current pricing page shows Try for Free on Advanced only; no fixed duration or card requirement is stated. Do not generalize the trial to Basic or Pro.",
+            "evidenceRefs": [
+              "docketwise-pricing-current-2026-12-30"
+            ]
+          }
         },
         "evidence": [
           {
@@ -823,14 +1214,66 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Docketwise pricing page and Help Center updated September 15, 2026. Prices remain text-only because ISO currency is not explicit."
+          },
+          {
+            "id": "d16-742-current-pricing",
+            "url": "https://www.docketwise.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-23",
+            "supports": [
+              "Basic is $80/user/month billed annually ($960/year) or $90/user/month monthly.",
+              "Pro is $100/user/month billed annually ($1,200/year) or $120/user/month monthly.",
+              "Advanced is $120/user/month billed annually ($1,440/year) or $140/user/month monthly.",
+              "Annual billing is 15% less than monthly; qualifying 501(c)(3) nonprofits receive an additional 18.5% annual discount.",
+              "A free trial is available; duration and credit-card requirement are not stated in the captured pricing information.",
+              "Dollar symbols are shown without an explicit ISO currency code."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Docketwise pricing page and Help Center rechecked 2026-12-23. Annual and monthly rates and nonprofit discount captured; currency remains text-only."
+          },
+          {
+            "id": "docketwise-pricing-20261229-live-review",
+            "url": "https://www.docketwise.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "- Alexandria credits (included in billed): 0",
+              "Streamline your case management Docketwise. Starting at $80 for basic, $100 for pro, and $120 for advanced per month. Start your free trial now.",
+              "[Try for Free](https://app.docketwise.com/users/sign_up)",
+              "- Free Data Migration (Annual Plan)",
+              "[Try for Free](https://app.docketwise.com/users/sign_up)",
+              "- Free Data Migration (Annual Plan)",
+              "\"Clients (and my staff) love how \"user-friendly\" this software is. Definitely a great value for the money. \""
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Existing Firecrawl batch 004 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "docketwise-pricing-current-2026-12-30",
+            "url": "https://www.docketwise.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Basic is $80/user/month billed annually or $90/user/month monthly.",
+              "Pro is $100/user/month billed annually or $120/user/month monthly.",
+              "Advanced is $120/user/month billed annually or $140/user/month monthly.",
+              "Annual billing is 15% less; eligible 501(c)(3) nonprofits receive an additional 18.5% annual discount.",
+              "Current page displays Try for Free on Advanced only; duration and card requirement are not stated.",
+              "Dollar symbols are shown without explicit ISO currency code."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official Docketwise pricing page and Help Center rechecked 2026-12-23. Monthly/annual per-user rates, 15% annual savings, nonprofit discount and free-trial availability reconciled. Trial duration and ISO currency remain unknown. Profile remains in_progress."
         }
       }
     },
@@ -885,11 +1328,11 @@
           "currency": null,
           "region": "North America and Australia/New Zealand; regional packages differ",
           "startingPrice": null,
-          "billingInterval": "monthly",
+          "billingInterval": "annually",
           "billingUnit": "Foundation, Connection, Performance and Intelligence packages are offered on annual commitments and priced per user plus implementation; request pricing for a firm-specific quote.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.actionstep.com/pricing/",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "custom_quote",
           "plans": [
             {
@@ -940,7 +1383,8 @@
               "billingUnit": "Full platform with all AI, automation, integration and MCP capabilities; annual per-user pricing plus implementation.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             }
-          ]
+          ],
+          "pricingNotes": "Current official page confirms Foundation, Connection, Performance and Intelligence packages; packages vary by selected region, require annual commitment and are priced per user plus implementation. All use Request Pricing; no public license rate. A separate New Zealand implementation quote page says base implementation starts at $3,000; this is region-specific and must not be generalized to North America, UK or Australia."
         },
         "evidence": [
           {
@@ -957,14 +1401,60 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Actionstep pricing page; annual per-user pricing and regional package differences are explicit."
+          },
+          {
+            "id": "d16-743-current-pricing",
+            "url": "https://www.actionstep.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-23",
+            "supports": [
+              "Actionstep offers Foundation, Connection, Performance and Intelligence packages.",
+              "Packages are offered on an annual commitment and priced per user, plus implementation.",
+              "Package contents and features vary by region; buyers must select a location to see available features.",
+              "The official pricing page uses Get a Quote and does not display public numeric subscription rates."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Actionstep pricing page rechecked 2026-12-23; annual per-user quote model and regional package variations confirmed."
+          },
+          {
+            "id": "actionstep-pricing-20261229-live-review",
+            "url": "https://www.actionstep.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "- Alexandria credits (included in billed): 0",
+              "Packages are offered on an annual commitment and priced per user, plus implementation.",
+              "Packages are offered on an annual commitment and priced per user, plus implementation.",
+              "Packages are offered on an annual commitment and priced per user, plus implementation.",
+              "[Get a Quote](https://www.actionstep.com/contact/)"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Existing Firecrawl batch 004 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "actionstep-pricing-current-2026-12-30",
+            "url": "https://www.actionstep.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Foundation, Connection, Performance and Intelligence packages remain available; features vary by selected location/region.",
+              "Packages are offered on annual commitment and priced per user plus implementation.",
+              "All packages use Request Pricing; no public numeric subscription rate is shown.",
+              "Separate New Zealand implementation quote page states base implementation starts at $3,000; this is regional and not a global license price."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "NZ implementation amount is a separate regional fee; currency is not assumed."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official Actionstep pricing page rechecked 2026-12-23. Four annual per-user packages and implementation cost structure confirmed; numeric rates remain quote-based and region-specific. Profile remains in_progress."
         }
       }
     },
@@ -1010,20 +1500,20 @@
           "pricingModel": "per_seat",
           "freePlan": "unknown",
           "freePlanEvidenceRefs": [
-            "leap-legal-software-pricing-20261217"
+            "d16-744-current-pricing"
           ],
           "freeTrial": "unknown",
           "freeTrialEvidenceRefs": [
-            "leap-legal-software-pricing-20261217"
+            "d16-744-current-pricing"
           ],
           "currency": null,
           "region": "US law firms",
           "startingPrice": null,
           "billingInterval": "monthly",
-          "billingUnit": "LEAP uses a per-user subscription model; pricing is tailored to firm needs. A one-time implementation fee may apply and third-party integrations may require separate subscriptions. No public numeric rate.",
+          "billingUnit": "Per-user subscription, billed monthly for a set term; price depends on firm size and requirements. One-time implementation fee may apply; third-party integrations may require separate subscriptions.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.leaplegalsoftware.com/us/pricing/",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "custom_quote",
           "plans": [
             {
@@ -1033,12 +1523,13 @@
               "currency": null,
               "billingInterval": "custom",
               "evidenceRefs": [
-                "leap-legal-software-pricing-20261217"
+                "d16-744-current-pricing"
               ],
               "billingUnit": "Per-user subscription with case management, document automation, legal accounting and billing; request firm-specific pricing.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             }
-          ]
+          ],
+          "pricingNotes": "Current official US pricing page confirms one per-user subscription for case management, document automation, legal accounting, billing and legal AI. A one-time implementation fee may apply for installation, data migration and onboarding; third-party integrations may require separate subscriptions. Pricing is firm-specific and requires a quote; no public numeric rate."
         },
         "evidence": [
           {
@@ -1056,14 +1547,57 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official LEAP US pricing page; per-user subscription and possible implementation fee are explicit."
+          },
+          {
+            "id": "d16-744-current-pricing",
+            "url": "https://www.leaplegalsoftware.com/us/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-23",
+            "supports": [
+              "LEAP US offers one all-in-one subscription with case management, document automation, legal accounting, billing and legal AI.",
+              "LEAP is sold as a per-user subscription; price is based on firm needs and is provided by quote.",
+              "A one-time implementation fee may apply for installation, data migration and onboarding.",
+              "Some third-party integrations may require separate subscriptions.",
+              "The US pricing page directs firms to request pricing and does not display public numeric rates."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official LEAP US pricing page rechecked 2026-12-23; per-user quote model and implementation fee confirmed."
+          },
+          {
+            "id": "leap-legal-software-pricing-20261229-live-review",
+            "url": "https://www.leaplegalsoftware.com/us/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "- Alexandria credits (included in billed): 0"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Existing Firecrawl batch 004 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "leap-legal-software-pricing-current-2026-12-30",
+            "url": "https://www.leaplegalsoftware.com/us/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "LEAP is sold as one per-user subscription for case management, document automation, legal accounting, billing and legal AI.",
+              "A one-time implementation fee may apply for installation, data migration and onboarding.",
+              "Some third-party integrations may require separate subscriptions.",
+              "The official US page asks firms to request pricing; no public numeric rate is shown."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official LEAP US pricing page rechecked 2026-12-23. Single per-user subscription and possible implementation fee reconfirmed; numeric rate remains quote-only. Free/trial availability remains unknown. Profile remains in_progress."
         }
       }
     },
@@ -1113,17 +1647,18 @@
           ],
           "freeTrial": "yes",
           "freeTrialEvidenceRefs": [
-            "rocket-matter-pricing-20261217"
+            "d16-745-current-pricing",
+            "rocket-matter-pricing-current-2026-12-30"
           ],
           "currency": null,
           "region": "US page; currency ISO not explicit",
           "startingPrice": null,
           "billingInterval": "monthly",
-          "billingUnit": "Essentials $59/user/month, Pro $95/user/month, Premier $115/user/month and Elite $145/user/month billed annually. Free trial available. Dollar symbols only; ISO currency not explicit.",
+          "billingUnit": "Essentials $59/user/month billed annually; Pro $95; Premier $115; Elite $145. Free trial on every plan, no credit card required. CRM add-ons and website hosting carry separate charges. Dollar symbols only; ISO currency not explicit.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.rocketmatter.com/pricing/",
-          "checkedAt": "2026-12-17",
-          "status": "current",
+          "checkedAt": "2026-12-30",
+          "status": "requires_confirmation",
           "plans": [
             {
               "name": "Essentials",
@@ -1132,7 +1667,7 @@
               "currency": null,
               "billingInterval": "annually",
               "evidenceRefs": [
-                "rocket-matter-pricing-20261217"
+                "d16-745-current-pricing"
               ],
               "billingUnit": "$59 per user/month billed annually.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
@@ -1144,7 +1679,7 @@
               "currency": null,
               "billingInterval": "annually",
               "evidenceRefs": [
-                "rocket-matter-pricing-20261217"
+                "d16-745-current-pricing"
               ],
               "billingUnit": "$95 per user/month billed annually.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
@@ -1156,7 +1691,7 @@
               "currency": null,
               "billingInterval": "annually",
               "evidenceRefs": [
-                "rocket-matter-pricing-20261217"
+                "d16-745-current-pricing"
               ],
               "billingUnit": "$115 per user/month billed annually.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
@@ -1168,12 +1703,21 @@
               "currency": null,
               "billingInterval": "annually",
               "evidenceRefs": [
-                "rocket-matter-pricing-20261217"
+                "d16-745-current-pricing"
               ],
               "billingUnit": "$145 per user/month billed annually.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             }
-          ]
+          ],
+          "pricingNotes": "Current official plan table: Essentials $59/user/month billed annually; Pro $95; Premier $115; Elite $145. The same page FAQ says plans start at $49/user/month, so the starting price conflicts with the table and status remains requires_confirmation. Every plan offers a free trial without a credit card; duration not stated. CRM Core add-on is $39/user/month annual; Enterprise CRM $147/month for up to 3 users plus $399 setup. Dollar symbols have no explicit ISO code.",
+          "trialDetails": {
+            "creditCardRequired": "no",
+            "trialType": "limited",
+            "notes": "Official FAQ confirms every plan has a free trial with no credit card; no fixed duration is stated. The FAQ says plans start at $49/user/month, while the plan table starts Essentials at $59; keep price-start claim in requires_confirmation.",
+            "evidenceRefs": [
+              "rocket-matter-pricing-current-2026-12-30"
+            ]
+          }
         },
         "evidence": [
           {
@@ -1191,14 +1735,67 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Rocket Matter pricing page. Amounts remain text-only because ISO currency is not explicitly stated; add-ons and setup fees are separate."
+          },
+          {
+            "id": "d16-745-current-pricing",
+            "url": "https://www.rocketmatter.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-23",
+            "supports": [
+              "Essentials is $59/user/month billed annually.",
+              "Pro is $95/user/month billed annually.",
+              "Premier is $115/user/month billed annually.",
+              "Elite is $145/user/month billed annually.",
+              "Every plan offers a free trial without requiring a credit card.",
+              "CRM Core add-on is $39/user/month annual or $49 monthly; Enterprise CRM is $147/month for up to three users annual or $177 monthly, plus a $399 setup fee.",
+              "Dollar symbols are displayed without an explicit ISO currency code."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Rocket Matter pricing page rechecked 2026-12-23; subscription tiers, free trial and separate CRM/website add-ons captured."
+          },
+          {
+            "id": "rocket-matter-pricing-20261229-live-review",
+            "url": "https://www.rocketmatter.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "- Alexandria credits (included in billed): 0",
+              "Explore Rocket Matter plans & pricing, starting at $39 per user/month. All pricing tiers offer free data migration, client support, and more.",
+              "Productivity with pricing that’s built for consistency, not confusion. Every plan comes with unlimited support, free data migration, and the kind of customer service that wins awards.",
+              "Save with Rocket Matter annual pricing",
+              "per user/month (paid annually)",
+              "per user/month (paid annually)",
+              "per user/month (paid annually)",
+              "- Detailed User/Billing Permissions"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Existing Firecrawl batch 004 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "rocket-matter-pricing-current-2026-12-30",
+            "url": "https://www.rocketmatter.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Plan table lists Essentials $59/user/month annual-billed; Pro $95; Premier $115; Elite $145.",
+              "FAQ on the same page says plans start at $49/user/month, conflicting with the table's $59 Essentials price.",
+              "Every plan offers a free trial with no credit card required; duration not stated.",
+              "CRM Core add-on is $39/user/month annual; Enterprise CRM is $147/month for up to 3 users plus $399 setup.",
+              "Dollar symbols are shown without explicit ISO currency code."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Preserve the $49 FAQ vs $59 table discrepancy; do not normalize a single starting price."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official Rocket Matter pricing page rechecked 2026-12-23. Four per-user annual plans and no-card free trial reconfirmed; CRM and website add-ons separated. ISO currency remains unconfirmed. Profile remains in_progress."
         }
       }
     }

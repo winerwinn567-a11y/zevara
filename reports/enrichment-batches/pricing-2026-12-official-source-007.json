@@ -29,12 +29,12 @@
           "freePlan": "yes",
           "freeTrial": "unknown",
           "currency": null,
-          "region": null,
+          "region": "Official pricing page displays dollar amounts and provides a country selector; selected currency and GBP/CAD/AUD values were not captured.",
           "startingPrice": null,
           "billingInterval": "unknown",
-          "billingUnit": "Pro $7.99/month; Teams $19.99/seat/month; annual billing is advertised at 16% off. Currency code is not explicit in the captured page.",
+          "billingUnit": "Free $0/month; Pro $7.99/month; Teams $19.99/seat/month (minimum 3); annual billing advertises 16% savings; On-Premises custom (minimum 5 organization members). Currency code and annual checkout amounts not captured.",
           "pricingPageUrl": "https://typst.app/pricing/",
-          "checkedAt": "2026-12-11",
+          "checkedAt": "2026-12-30",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -43,9 +43,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "unknown",
-              "billingUnit": "Free plan; core Typst app and compiler",
+              "billingUnit": "$0/month; 200 MB storage and up to 100 files per project.",
               "evidenceRefs": [
-                "typst-price"
+                "typst-price",
+                "typst-price-live-capture-2026-12-30"
               ]
             },
             {
@@ -54,9 +55,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "unknown",
-              "billingUnit": "$7.99/month; annual billing advertised at 16% off",
+              "billingUnit": "$7.99/month; annual billing advertises 16% savings; 2 GB storage and up to 1,000 files per project.",
               "evidenceRefs": [
-                "typst-price"
+                "typst-price",
+                "typst-price-live-capture-2026-12-30"
               ]
             },
             {
@@ -65,27 +67,104 @@
               "price": null,
               "currency": null,
               "billingInterval": "unknown",
-              "billingUnit": "$19.99 per seat/month; annual billing advertised at 16% off",
+              "billingUnit": "$19.99 per seat/month; minimum 3 team members; annual billing advertises 16% savings.",
               "evidenceRefs": [
-                "typst-price"
+                "typst-price",
+                "typst-price-live-capture-2026-12-30"
               ]
             },
             {
-              "name": "Enterprise",
+              "name": "On-Premises",
               "status": "custom_quote",
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Enterprise contact/sales plan",
+              "billingUnit": "Custom pricing; starts at 5 organization members.",
               "evidenceRefs": [
-                "typst-price"
+                "typst-price",
+                "typst-price-live-capture-2026-12-30"
               ]
             }
           ],
           "freePlanEvidenceRefs": [
-            "typst-price"
+            "typst-price",
+            "typst-price-current-2026-12-25"
           ],
-          "pricingNotes": "The pricing page has a country/region selector and states prices include applicable taxes while sales tax may be added at checkout. The captured text does not establish which currency/region the dollar amounts correspond to; numeric prices remain null."
+          "pricingNotes": "Official Typst pricing page rechecked 2026-12-25 WIB (2026-12-24 UTC). Free: $0/month, 200 MB storage, up to 100 files/project. Pro: $7.99/month, 2 GB storage, up to 1,000 files/project. Teams: $19.99/seat/month, minimum 3 team members. On-Premises: custom, minimum 5 organization members. Page advertises 16% annual savings and offers a country selector, but exact annual checkout and selected currency were not captured. Keep numeric currency fields null; no regional price inferred.\n\nBatch 008A official-page capture (2026-12-30): Capture only. Preserve currency and billing normalization as unknown until locale/checkout evidence is independently reviewed.",
+          "limits": [
+            {
+              "metric": "Storage",
+              "planName": "Free",
+              "value": 200,
+              "unit": "MB",
+              "period": "included",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "typst-price-current-2026-12-25"
+              ]
+            },
+            {
+              "metric": "Files per project",
+              "planName": "Free",
+              "value": 100,
+              "unit": "files",
+              "period": "per project",
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "typst-price-current-2026-12-25"
+              ]
+            },
+            {
+              "metric": "Storage",
+              "planName": "Pro",
+              "value": 2,
+              "unit": "GB",
+              "period": "included",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "typst-price-current-2026-12-25"
+              ]
+            },
+            {
+              "metric": "Files per project",
+              "planName": "Pro",
+              "value": 1000,
+              "unit": "files",
+              "period": "per project",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "typst-price-current-2026-12-25"
+              ]
+            },
+            {
+              "metric": "Team members",
+              "planName": "Teams",
+              "value": 3,
+              "unit": "members",
+              "period": "minimum",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "typst-price-current-2026-12-25"
+              ]
+            },
+            {
+              "metric": "Organization members",
+              "planName": "On-Premises",
+              "value": 5,
+              "unit": "members",
+              "period": "minimum",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "typst-price-current-2026-12-25"
+              ]
+            }
+          ]
         },
         "evidence": [
           {
@@ -104,13 +183,44 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Currency and selected country are not explicit in the captured page; price values remain raw."
+          },
+          {
+            "id": "typst-price-current-2026-12-25",
+            "url": "https://typst.app/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-24",
+            "supports": [
+              "Free is $0/month and includes 200 MB storage and up to 100 files per project",
+              "Pro is $7.99/month and includes 2 GB storage and up to 1,000 files per project",
+              "Teams is $19.99 per seat/month and starts at 3 team members",
+              "Annual billing advertises 16% savings",
+              "On-Premises custom pricing starts at 5 organization members",
+              "Pricing page includes a country/region selector and tax information; captured dollar currency is not explicitly identified"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Typst pricing page rechecked 2026-12-25. Currency code and exact annual checkout amounts are not explicit in the captured page; numeric prices remain raw text and normalized values remain null."
+          },
+          {
+            "id": "typst-price-live-capture-2026-12-30",
+            "url": "https://typst.app/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Live capture reconfirms Typst Free $0/month, Typst Pro $7.99/month, Typst Teams $19.99/month per seat, and custom On-Premises starting at five users.",
+              "Typst Pro is billed per user; Teams per team member; page advertises annual savings but captured dollar currency and selected country remain unconfirmed.",
+              "14-day refund window is described for eligible first-time subscriptions; no separate free-trial duration is established."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Captured from official vendor page for D1.6 Batch 008A; evidence capture is not independent verification."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-11",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "method": "official_source_review",
-          "notes": "Initial capture from official pricing page. Dollar values remain raw text because the captured page does not explicitly identify ISO currency."
+          "notes": "Official pricing page rechecked 2026-12-25 WIB (2026-12-24 UTC); plan lineup, storage/file limits and minimum seats structured. Currency code and annual checkout remain unconfirmed; independent full-profile QA pending. Batch 008A capture added; remains in_progress pending independent review."
         }
       }
     },
@@ -132,22 +242,22 @@
           "pricingModel": "freemium",
           "freePlan": "yes",
           "freeTrial": "yes",
-          "currency": null,
-          "region": null,
+          "currency": "USD",
+          "region": "USD pricing displayed on Plane's official Cloud pricing page; paid rates shown as per-seat monthly equivalents with annual billing selected.",
           "startingPrice": null,
           "billingInterval": "unknown",
           "billingUnit": "Free $0 per seat/month; Pro $6 per seat/month; Business $13 per seat/month; Enterprise Grid quote on request. Currency code not explicit.",
           "pricingPageUrl": "https://plane.so/pricing",
-          "checkedAt": "2026-12-11",
+          "checkedAt": "2026-12-28",
           "status": "requires_confirmation",
           "plans": [
             {
               "name": "Free",
               "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "$0 per seat/month",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$0 per seat/month; Free Cloud plan supports up to 12 users.",
               "evidenceRefs": [
                 "plane-price"
               ]
@@ -155,10 +265,10 @@
             {
               "name": "Pro",
               "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "$6 per seat/month",
+              "price": 6,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "$6 per seat/month equivalent billed annually; 500 AI credits/seat/month; 14-day trial.",
               "evidenceRefs": [
                 "plane-price"
               ]
@@ -166,10 +276,10 @@
             {
               "name": "Business",
               "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "$13 per seat/month",
+              "price": 13,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "$13 per seat/month equivalent billed annually; 1,000 AI credits/seat/month; 14-day trial.",
               "evidenceRefs": [
                 "plane-price"
               ]
@@ -196,36 +306,61 @@
             "durationDays": 14,
             "creditCardRequired": "no",
             "trialType": "unknown",
-            "notes": "Official page offers a two-week trial of Pro/Business and states no credit card required.",
+            "notes": "Official Pro and Business pages advertise a 14-day trial without a credit card. Trial applies to paid plans; new Cloud workspaces may start on Business trial.",
             "evidenceRefs": [
               "plane-price"
             ]
           },
-          "pricingNotes": "The page compares Plane with other project management tools and presents per-seat monthly prices. Currency code and billing region are not explicit in the captured page; numeric fields remain null."
+          "pricingNotes": "Cloud Free is USD $0 per seat/month for up to 12 users. Pro is USD $6 per seat/month equivalent billed annually (25% savings) with 500 AI credits/seat/month; Business is USD $13 per seat/month equivalent billed annually (13% savings) with 1,000 AI credits/seat/month. Enterprise Grid is custom quote. Pro and Business offer a 14-day trial without a credit card. Self-hosted plans are separate from Cloud pricing.",
+          "limits": [
+            {
+              "metric": "ai_credits",
+              "planName": "Pro",
+              "value": 500,
+              "unit": "credits/seat/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "plane-price"
+              ]
+            },
+            {
+              "metric": "ai_credits",
+              "planName": "Business",
+              "value": 1000,
+              "unit": "credits/seat/month",
+              "period": "monthly",
+              "appliesTo": "plan",
+              "status": "available",
+              "evidenceRefs": [
+                "plane-price"
+              ]
+            }
+          ]
         },
         "evidence": [
           {
             "id": "plane-price",
             "url": "https://plane.so/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-11",
+            "checkedAt": "2026-12-28",
             "supports": [
-              "Free is $0 per seat/month",
-              "Pro is $6 per seat/month",
-              "Business is $13 per seat/month",
-              "Enterprise Grid is quote on request",
-              "Page offers a two-week Pro/Business trial with no credit card required"
+              "Cloud Free USD $0/seat/month; up to 12 users.",
+              "Pro USD $6/seat/month equivalent billed annually (25% savings); 500 AI credits/seat/month; 14-day trial without credit card.",
+              "Business USD $13/seat/month equivalent billed annually (13% savings); 1,000 AI credits/seat/month; 14-day trial without credit card.",
+              "Enterprise Grid is quote-based; self-hosted deployment pricing is separate from Cloud plans."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Currency code and region are not explicit; price fields remain raw strings."
+            "notes": "Official Plane Cloud pricing page checked 2026-12-28; USD currency, annual billing equivalents and trial terms reconfirmed."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-11",
+          "reviewedAt": "2026-12-28",
           "reviewer": null,
           "method": "official_source_review",
-          "notes": "Initial capture from official pricing page. Dollar values remain raw text because the captured page does not explicitly identify ISO currency."
+          "notes": "Official pricing page rechecked 2026-12-28; USD currency fields normalized. Profile remains in_progress pending independent QA."
         }
       }
     },
@@ -253,11 +388,11 @@
           "billingInterval": "monthly",
           "billingUnit": "Solo $29/month; Pro $49/month; Agency $129/month. Currency code not explicit in captured page.",
           "pricingPageUrl": "https://nusii.com/pricing/",
-          "checkedAt": "2026-12-11",
+          "checkedAt": "2026-12-30",
           "status": "requires_confirmation",
           "plans": [
             {
-              "name": "Solo",
+              "name": "Freelancer",
               "status": "available",
               "price": null,
               "currency": null,
@@ -268,7 +403,7 @@
               ]
             },
             {
-              "name": "Pro",
+              "name": "Agency",
               "status": "available",
               "price": null,
               "currency": null,
@@ -279,7 +414,7 @@
               ]
             },
             {
-              "name": "Agency",
+              "name": "Business",
               "status": "available",
               "price": null,
               "currency": null,
@@ -295,37 +430,52 @@
           ],
           "trialDetails": {
             "durationDays": 14,
-            "creditCardRequired": "unknown",
-            "trialType": "unknown",
-            "notes": "Official page advertises a 14-day free trial; card requirement is not explicit in captured text.",
+            "creditCardRequired": "yes",
+            "trialType": "full_featured",
+            "notes": "Official Nusii page confirms 14-day trial with credit card required; 60-day money-back guarantee is separate.",
             "evidenceRefs": [
               "nusii-price"
             ]
           },
-          "pricingNotes": "The page presents Solo, Pro and Agency plans with monthly prices and a 14-day free trial. Currency code, regional applicability, annual discount and plan seat limits require direct confirmation."
+          "pricingNotes": "Current official page lists Freelancer $29/month for 1 user, Agency $49/month for 3 users (additional users $19/user), and Business $129/month for 5 users (additional users $29/user). Annual billing gives two months free. The official page confirms a 14-day free trial; currency code/region remain unconfirmed because the page uses a dollar sign without explicit currency code. Keep numeric price/currency fields null until the currency and region are confirmed. Prior evidence says card required; current page does not restate card requirements, so retain the earlier trial-card status pending confirmation."
         },
         "evidence": [
           {
             "id": "nusii-price",
             "url": "https://nusii.com/pricing/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-11",
+            "checkedAt": "2026-12-26",
             "supports": [
-              "Solo plan is listed at $29/month",
-              "Pro plan is listed at $49/month",
-              "Agency plan is listed at $129/month",
-              "The page advertises a 14-day free trial"
+              "Freelancer USD-display $29/month; Agency $49/month; Business $129/month; monthly or yearly billing with two months free on annual subscription.",
+              "Every plan starts with a 14-day free trial and requires a credit card; 60-day money-back guarantee after purchase.",
+              "Core product is proposal creation, templates, online/PDF proposals, e-signatures and Stripe payments; annual billing cancel anytime."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Currency code and card requirement are not explicit; values remain raw strings."
+          },
+          {
+            "id": "nusii-pricing-current-2026-12-30",
+            "url": "https://nusii.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Freelancer is $29/month for 1 user and 5 active proposals.",
+              "Agency is $49/month for 3 included users; additional users cost $19/user.",
+              "Business is $129/month for 5 included users; additional users cost $29/user.",
+              "All plans offer a 14-day free trial; annual billing gives two months free.",
+              "Page displays dollar symbols but does not explicitly identify currency code or region."
+            ],
+            "notes": "Official Nusii pricing page checked 2026-12-30. Currency code and regional scope remain unresolved; retain requires_confirmation."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-11",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "method": "official_source_review",
-          "notes": "Initial capture from official pricing page. Dollar values remain raw text because the captured page does not explicitly identify ISO currency."
+          "notes": "Initial capture from official pricing page. Dollar values remain raw text because the captured page does not explicitly identify ISO currency. Current user allowances, extra-seat fees, annual discount and 14-day trial refreshed; currency code remains unresolved."
         }
       }
     },
@@ -346,14 +496,14 @@
         "pricing": {
           "pricingModel": "freemium",
           "freePlan": "yes",
-          "freeTrial": "unknown",
+          "freeTrial": "yes",
           "currency": null,
-          "region": null,
+          "region": "Official pricing page displays dollar amounts; ISO currency and target-market localized checkout not confirmed.",
           "startingPrice": null,
           "billingInterval": "monthly",
-          "billingUnit": "Start $69/month; Grow $199/month; Scale $379/month; Platinum Support optional $100/month or $1,199.88 billed annually. Currency code not explicit.",
+          "billingUnit": "Start $69/month; Grow $199/month or $1,079.88 billed annually ($90/month equivalent); Scale $379/month or $1,199.88 billed annually ($100/month equivalent). Dollar symbol shown; ISO currency not explicit.",
           "pricingPageUrl": "https://www.filestack.com/pricing/",
-          "checkedAt": "2026-12-11",
+          "checkedAt": "2026-12-31",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -361,11 +511,13 @@
               "status": "available",
               "price": null,
               "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "Free plan",
+              "billingInterval": "monthly",
+              "billingUnit": "Free forever; 1 GB bandwidth, 500 uploads, 1,000 transformations, 1 GB storage, one workflow and one team member.",
               "evidenceRefs": [
-                "filestack-price"
-              ]
+                "official-pricing-recheck-1129-2026-12-31"
+              ],
+              "priceNotes": null,
+              "priceOptions": []
             },
             {
               "name": "Start",
@@ -373,10 +525,12 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "$69/month",
+              "billingUnit": "Displayed $69/month; 75 GB bandwidth, 20,000 uploads, 50,000 transformations, 50 GB storage; free trial offered, duration unknown.",
               "evidenceRefs": [
-                "filestack-price"
-              ]
+                "official-pricing-recheck-1129-2026-12-31"
+              ],
+              "priceNotes": null,
+              "priceOptions": []
             },
             {
               "name": "Grow",
@@ -384,10 +538,12 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "$199/month",
+              "billingUnit": "Displayed $199/month; 200 GB bandwidth, 50,000 uploads, 150,000 transformations, 150 GB storage. Page also displays $90/month annual equivalent; billing conflict held for confirmation.",
               "evidenceRefs": [
-                "filestack-price"
-              ]
+                "official-pricing-recheck-1129-2026-12-31"
+              ],
+              "priceNotes": null,
+              "priceOptions": []
             },
             {
               "name": "Scale",
@@ -395,10 +551,12 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "$379/month",
+              "billingUnit": "Displayed $379/month; 400 GB bandwidth, 125,000 uploads, 300,000 transformations, 350 GB storage. Page also displays $100/month annual equivalent; billing conflict held for confirmation.",
               "evidenceRefs": [
-                "filestack-price"
-              ]
+                "official-pricing-recheck-1129-2026-12-31"
+              ],
+              "priceNotes": null,
+              "priceOptions": []
             },
             {
               "name": "Enterprise",
@@ -406,14 +564,18 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom solutions for large-scale operations and critical workloads",
+              "billingUnit": "Custom bandwidth, uploads, transformations, storage and support.",
               "evidenceRefs": [
-                "filestack-price"
-              ]
+                "official-pricing-recheck-1129-2026-12-31"
+              ],
+              "priceNotes": null,
+              "priceOptions": []
             }
           ],
           "freePlanEvidenceRefs": [
-            "filestack-price"
+            "filestack-price",
+            "filestack-price-current-2026-12-25",
+            "official-pricing-recheck-1129-2026-12-31"
           ],
           "limits": [
             {
@@ -513,7 +675,20 @@
               ]
             }
           ],
-          "pricingNotes": "Platinum Support is an optional add-on at $100/month or $1,199.88 billed annually. Premium add-ons such as OCR, Envelope OCR, Document Detection, Image Enhancement and Image Upscaling are not included in Free. Currency code and regional applicability are not explicit."
+          "pricingNotes": "Official pricing page lists Free forever ($0), Start displayed $69/month, Grow $199/month, Scale $379/month and Enterprise custom. Paid plans show Start Free Trial buttons; duration/card terms not stated. The same page also displays annual amounts of $90/month ($1,079.88/year) for Grow and $100/month ($1,199.88/year) for Scale, which conflict with the monthly cards and require selector/billing confirmation. Dollar currency code not explicit; all numeric amounts remain text-only.",
+          "freeTrialEvidenceRefs": [
+            "filestack-price-current-2026-12-25",
+            "official-pricing-recheck-1129-2026-12-31"
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "full_featured",
+            "notes": "Official pricing page lists Free forever ($0), Start displayed $69/month, Grow $199/month, Scale $379/month and Enterprise custom. Paid plans show Start Free Trial buttons; duration/card terms not stated. The same page also displays annual amounts of $90/month ($1,079.88/year) for Grow and $100/month ($1,199.88/year) for Scale, which conflict with the monthly cards and require selector/billing confirmation. Dollar currency code not explicit; all numeric amounts remain text-only.",
+            "evidenceRefs": [
+              "official-pricing-recheck-1129-2026-12-31"
+            ]
+          }
         },
         "evidence": [
           {
@@ -533,13 +708,43 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Currency code and region are not explicit; all dollar amounts remain raw strings."
+          },
+          {
+            "id": "filestack-price-current-2026-12-25",
+            "url": "https://www.filestack.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-24",
+            "supports": [
+              "Free is $0 forever and includes 1 GB bandwidth, 500 uploads, 1,000 transformations, 1 GB storage and one workflow.",
+              "Start is $69/month billed monthly.",
+              "Grow is $199/month billed monthly or $1,079.88 billed annually ($90/month equivalent).",
+              "Scale is $379/month billed monthly or $1,199.88 billed annually ($100/month equivalent).",
+              "Enterprise pricing is custom.",
+              "Paid Start, Grow and Scale cards display Start Free Trial; trial duration and card requirement are not stated.",
+              "The dollar symbol is displayed, but the ISO currency code is not explicit in the captured pricing page."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official pricing page rechecked 2026-12-25 WIB (2026-12-24 UTC). Dollar symbol shown; ISO currency and localized GBP/CAD/AUD checkout not confirmed."
+          },
+          {
+            "id": "official-pricing-recheck-1129-2026-12-31",
+            "url": "https://www.filestack.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official Filestack pricing page lists Free, Start, Grow, Scale and Enterprise plan limits, monthly price cards, annual price snippets and free-trial entry points."
+            ],
+            "reviewer": null,
+            "notes": "Official vendor pricing source rechecked 2026-12-31; independent claim-level review remains required."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-11",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "method": "official_source_review",
-          "notes": "Initial capture from official pricing page. Dollar values remain raw text because the captured page does not explicitly identify ISO currency."
+          "notes": "Official source context rechecked 2026-12-31. Profile remains in_progress pending independent claim-level review; no verified status assigned."
         }
       }
     }

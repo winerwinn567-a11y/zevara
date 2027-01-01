@@ -1,152 +1,16 @@
 {
   "batchId": "pricing-2026-12-official-source-566-665-001",
   "createdAt": "2026-12-17",
-  "scope": "D1.6 official pricing drafts for catalog IDs 566-665 (batch 1 of 100). Only 7 of 100 completed in this batch; Wordtune (577) and the remaining 92 IDs are pending.",
+  "scope": "D1.6 official pricing evidence for catalog IDs 566–665. Eight unique profiles are present in this batch; IDs 567 and 575 are maintained in canonical batches 006 and 015; IDs 579 and 580 are maintained in canonical batch 005.",
   "targetMarket": "United States / USD where the official page states it; otherwise currency left null.",
   "rules": [
-    "Official vendor pricing pages only for included claims.",
-    "Numeric prices only with explicit ISO currency and billing basis; otherwise price is null and the amount sits in priceNotes.",
-    "Unverified or unavailable data is recorded as such, never estimated.",
-    "All profiles remain in_progress pending independent review."
+    "Official vendor sources only for current pricing claims; distinguish product families when vendors sell multiple products.",
+    "Keep annual/monthly billing distinction, units, seat limits and usage caps explicit.",
+    "Mark material source conflicts requires_confirmation; never reuse stale indexed prices as current.",
+    "Profiles remain in_progress pending independent review and schema validation.",
+    "Do not infer regional currency, trial duration, unpublished prices or product identity."
   ],
   "records": [
-    {
-      "catalogId": 571,
-      "name": "Copy.ai",
-      "profile": {
-        "schemaVersion": "1.0",
-        "reviewState": "in_progress",
-        "identity": {
-          "vendorName": "Copy.ai",
-          "productName": "Copy.ai",
-          "productUrl": "https://www.copy.ai/",
-          "officialHomepageUrl": "https://www.copy.ai/",
-          "lifecycleStatus": "active",
-          "formerlyKnownAs": []
-        },
-        "overview": {
-          "shortDescription": "AI writing and workflow platform; official pricing page lists chat and workflow-credit plans.",
-          "primaryJobToBeDone": "Generate business and marketing content with AI.",
-          "useCases": [],
-          "customerSegments": [
-            "individual",
-            "small_business",
-            "mid_market",
-            "enterprise"
-          ],
-          "industries": []
-        },
-        "capabilities": {
-          "features": [],
-          "integrations": [],
-          "platforms": [],
-          "deploymentModels": [
-            "cloud_saas"
-          ],
-          "apiAvailability": "unknown"
-        },
-        "pricing": {
-          "pricingModel": "subscription",
-          "freePlan": "unknown",
-          "freeTrial": "unknown",
-          "currency": null,
-          "region": null,
-          "startingPrice": null,
-          "billingInterval": "monthly",
-          "billingUnit": "Chat self-serve from $29/mo (USD symbol, no ISO code shown)",
-          "minimumSeats": null,
-          "pricingPageUrl": "https://copy.ai/prices",
-          "checkedAt": "2026-12-17",
-          "status": "current",
-          "plans": [
-            {
-              "name": "Chat (self-serve)",
-              "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "monthly",
-              "billingUnit": "$29/mo billed monthly or $24/mo billed annually ($288/yr); 5 seats; unlimited chat words",
-              "evidenceRefs": [
-                "cai-price"
-              ],
-              "priceNotes": "Pricing page shows the $ symbol without an ISO currency code, so no numeric price is recorded."
-            },
-            {
-              "name": "Growth",
-              "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "annually",
-              "billingUnit": "$1,000/mo billed $12,000/yr; 75 seats; 20K workflow credits/mo",
-              "evidenceRefs": [
-                "cai-price"
-              ],
-              "priceNotes": "Currency code not shown."
-            },
-            {
-              "name": "Expansion",
-              "status": "custom_quote",
-              "price": null,
-              "currency": null,
-              "billingInterval": "annually",
-              "billingUnit": "$2,000/mo billed $24,000/yr; 150 seats; 45K workflow credits/mo; labeled Contact Accounts Team",
-              "evidenceRefs": [
-                "cai-price"
-              ],
-              "priceNotes": "Currency code not shown."
-            },
-            {
-              "name": "Scale",
-              "status": "custom_quote",
-              "price": null,
-              "currency": null,
-              "billingInterval": "annually",
-              "billingUnit": "$3,000/mo billed $36,000/yr; 200 seats; 75K workflow credits/mo; labeled Contact Accounts Team",
-              "evidenceRefs": [
-                "cai-price"
-              ],
-              "priceNotes": "Currency code not shown."
-            },
-            {
-              "name": "Enterprise",
-              "status": "custom_quote",
-              "price": null,
-              "currency": null,
-              "billingInterval": "custom",
-              "billingUnit": null,
-              "evidenceRefs": [
-                "cai-price"
-              ],
-              "priceNotes": "Custom pricing via demo request."
-            }
-          ]
-        },
-        "evidence": [
-          {
-            "id": "cai-price",
-            "url": "https://copy.ai/prices",
-            "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-17",
-            "supports": [
-              "Chat self-serve $29/mo monthly or $24/mo billed $288/yr",
-              "Growth $1,000/mo or $12,000/yr; Expansion $2,000/mo; Scale $3,000/mo; Enterprise custom",
-              "'Try for free' button; no trial length shown",
-              "No free plan shown"
-            ],
-            "evidenceLevel": "primary",
-            "reviewer": null,
-            "notes": "Currency shown as $ symbol only; no ISO code."
-          }
-        ],
-        "review": {
-          "reviewedAt": "2026-12-17",
-          "reviewer": null,
-          "nextReviewAt": null,
-          "method": "official_source_review",
-          "notes": "Pricing page read on 2026-12-17. Free plan and trial length not shown. Currency not stated."
-        }
-      }
-    },
     {
       "catalogId": 569,
       "name": "ShipBob",
@@ -233,6 +97,146 @@
           "nextReviewAt": null,
           "method": "official_source_review",
           "notes": "Pricing is custom-quote only. AU-region page used; US pricing page not yet verified. No numeric prices recorded."
+        }
+      }
+    },
+    {
+      "catalogId": 571,
+      "name": "Copy.ai",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Copy.ai",
+          "productName": "Copy.ai",
+          "productUrl": "https://www.copy.ai/",
+          "officialHomepageUrl": "https://www.copy.ai/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "AI writing and workflow platform; official pricing page lists chat and workflow-credit plans.",
+          "primaryJobToBeDone": "Generate business and marketing content with AI.",
+          "useCases": [],
+          "customerSegments": [
+            "individual",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": []
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "subscription",
+          "freePlan": "unknown",
+          "freeTrial": "unknown",
+          "currency": null,
+          "region": null,
+          "startingPrice": null,
+          "billingInterval": "monthly",
+          "billingUnit": "Chat self-serve from $29/mo (USD symbol, no ISO code shown)",
+          "minimumSeats": null,
+          "pricingPageUrl": "https://copy.ai/prices",
+          "checkedAt": "2026-12-26",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Chat (self-serve)",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "$29/mo billed monthly or $24/mo billed annually ($288/yr); 5 seats; unlimited chat words",
+              "evidenceRefs": [
+                "cai-price"
+              ],
+              "priceNotes": "Pricing page shows the $ symbol without an ISO currency code, so no numeric price is recorded."
+            },
+            {
+              "name": "Growth",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$1,000/mo billed $12,000/yr; 75 seats; 20K workflow credits/mo",
+              "evidenceRefs": [
+                "cai-price"
+              ],
+              "priceNotes": "Currency code not shown."
+            },
+            {
+              "name": "Expansion",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$2,000/mo billed $24,000/yr; 150 seats; 45K workflow credits/mo; labeled Contact Accounts Team",
+              "evidenceRefs": [
+                "cai-price"
+              ],
+              "priceNotes": "Currency code not shown."
+            },
+            {
+              "name": "Scale",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "annually",
+              "billingUnit": "$3,000/mo billed $36,000/yr; 200 seats; 75K workflow credits/mo; labeled Contact Accounts Team",
+              "evidenceRefs": [
+                "cai-price"
+              ],
+              "priceNotes": "Currency code not shown."
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": null,
+              "evidenceRefs": [
+                "cai-price"
+              ],
+              "priceNotes": "Custom pricing via demo request."
+            }
+          ],
+          "pricingNotes": "undefined Current official page rechecked 2026-12-26: Chat $29 monthly/$24 annual; Growth $1,000/mo annual; Expansion $2,000/mo annual; Scale $3,000/mo annual; Enterprise custom. Agency Launch/Studio/Partner are a separate pricing family. Dollar currency code is not explicitly stated in the page, so numeric currency fields remain null."
+        },
+        "evidence": [
+          {
+            "id": "cai-price",
+            "url": "https://copy.ai/prices",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "supports": [
+              "Chat self-serve: 5 seats, unlimited chat words, USD 29/month monthly or USD 24/month billed annually (USD 288/year).",
+              "Growth: 75 seats, 20K workflow credits/month, USD 1,000/month billed annually (USD 12,000/year).",
+              "Expansion: 150 seats, 45K workflow credits/month, USD 2,000/month billed annually (USD 24,000/year); Contact Accounts Team.",
+              "Scale: 200 seats, 75K workflow credits/month, USD 3,000/month billed annually (USD 36,000/year); Contact Accounts Team.",
+              "Enterprise custom; API access, bulk workflow runs, 20+ integrations, unlimited customizable workflows and enterprise security.",
+              "Separate agency Launch/Studio/Partner plans exist; do not merge them into the self-serve core plan lineup."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Currency shown as $ symbol only; no ISO code."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-17",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "Pricing page read on 2026-12-17. Free plan and trial length not shown. Currency not stated."
         }
       }
     },
@@ -394,7 +398,7 @@
           "billingUnit": "Starter $55/mo billed yearly (currency not stated on page)",
           "minimumSeats": 1,
           "pricingPageUrl": "https://www.frase.io/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-26",
           "status": "current",
           "plans": [
             {
@@ -445,21 +449,30 @@
               ],
               "priceNotes": "Custom pricing."
             }
-          ]
+          ],
+          "trialDetails": {
+            "durationDays": 7,
+            "creditCardRequired": "no",
+            "trialType": "full_featured",
+            "notes": "Official pricing page confirms a 7-day free trial with no credit card required.",
+            "evidenceRefs": [
+              "fr-price"
+            ]
+          },
+          "pricingNotes": "undefined Current official page rechecked 2026-12-26; 7-day no-card trial, annual billing saves 20%, Starter/Professional/Scale include 10/40/100 AI-researched articles and 50/250/1,000 site-audit pages monthly."
         },
         "evidence": [
           {
             "id": "fr-price",
             "url": "https://www.frase.io/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-17",
+            "checkedAt": "2026-12-26",
             "supports": [
-              "Starter $55/mo annual or $69/mo monthly",
-              "Professional $127/mo annual or $159/mo monthly",
-              "Scale $359/mo annual or $449/mo monthly",
-              "Enterprise custom",
-              "7-day free trial, no credit card required",
-              "Extra seats $29/mo on Professional and Scale"
+              "Starter USD 55/month billed yearly (USD 660/year) or USD 69 monthly; 1 seat, 10 AI-researched articles and 50 site-audit pages/month.",
+              "Professional USD 127/month billed yearly (USD 1,524/year) or USD 159 monthly; 3 seats, 40 articles and 250 audit pages/month.",
+              "Scale USD 359/month billed yearly (USD 4,308/year) or USD 449 monthly; 5 seats, 100 articles and 1,000 audit pages/month.",
+              "Enterprise custom; 500 AI visibility questions/day, white-label reporting, SSO/SAML and custom volume.",
+              "7-day free trial, no credit card required; prices in USD and annual billing saves 20%."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
@@ -683,6 +696,36 @@
               ],
               "priceNotes": "No price displayed."
             }
+          ],
+          "freePlanEvidenceRefs": [
+            "source-capture-605-2026-12-26"
+          ],
+          "freeTrialEvidenceRefs": [
+            "source-capture-605-2026-12-26"
+          ],
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "no",
+            "trialType": "unknown",
+            "notes": "Capsule CRM signup page displays a free 14-day trial with no card required; Free plan is available for up to 2 users.",
+            "evidenceRefs": [
+              "source-capture-605-2026-12-26"
+            ]
+          },
+          "pricingNotes": "Official Capsule signup flow confirms Free plan up to 2 users and a free 14-day trial with no card required.",
+          "limits": [
+            {
+              "metric": "Users",
+              "planName": "Free",
+              "value": 2,
+              "unit": "users",
+              "period": null,
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "source-capture-605-2026-12-26"
+              ]
+            }
           ]
         },
         "evidence": [
@@ -700,6 +743,19 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Currency selector shows USD; no paid price amounts displayed."
+          },
+          {
+            "id": "source-capture-605-2026-12-26",
+            "url": "https://capsulecrm.com/signup/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-25",
+            "supports": [
+              "Capsule CRM signup flow displays a Free plan with a maximum of 2 users.",
+              "The signup page advertises a free 14-day trial with no card required."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Supplementary source capture only; profile pricing fields and reviewState unchanged pending independent claim-level review. Signup/plan selection page; trial and free-plan details require independent check before linking to profile claims."
           }
         ],
         "review": {
@@ -794,7 +850,8 @@
               ],
               "priceNotes": "Contact sales for pricing."
             }
-          ]
+          ],
+          "pricingNotes": "Official packages page confirms displayed prices are U.S. dollars, per endpoint annually, for 5–100 workstations; final purchase price is agreed through an authorized partner and may vary."
         },
         "evidence": [
           {
@@ -812,6 +869,19 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Package names Control and Core also appear in the comparison table without explanation."
+          },
+          {
+            "id": "source-capture-621-2026-12-26",
+            "url": "https://www.sentinelone.com/platform-packages/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-25",
+            "supports": [
+              "SentinelOne platform packages page displays annual options at $179.99/year and $229.99/year.",
+              "The page directs enterprise buyers to contact sales for pricing."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Supplementary source capture only; profile pricing fields and reviewState unchanged pending independent claim-level review. Package/price excerpt; exact plan names, region and currency code require field-level review."
           }
         ],
         "review": {
@@ -820,6 +890,126 @@
           "nextReviewAt": null,
           "method": "official_source_review",
           "notes": "Public per-endpoint prices recorded in USD. Enterprise tier custom. Partner pricing may differ."
+        }
+      }
+    },
+    {
+      "catalogId": 581,
+      "name": "DeepL Write",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "DeepL",
+          "productName": "DeepL Write",
+          "productUrl": "https://www.deepl.com/en/write",
+          "officialHomepageUrl": "https://www.deepl.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "overview": {
+          "shortDescription": "AI writing assistant for improving clarity, tone and correctness; Write Pro is offered as an add-on to eligible DeepL Pro subscriptions.",
+          "primaryJobToBeDone": "Improve and refine written communication with AI assistance.",
+          "useCases": [],
+          "customerSegments": [
+            "individual",
+            "small_business",
+            "mid_market",
+            "enterprise"
+          ],
+          "industries": []
+        },
+        "capabilities": {
+          "features": [],
+          "integrations": [],
+          "platforms": [],
+          "deploymentModels": [
+            "cloud_saas"
+          ],
+          "apiAvailability": "unknown"
+        },
+        "pricing": {
+          "pricingModel": "per_seat",
+          "freePlan": "unknown",
+          "freeTrial": "yes",
+          "currency": "USD",
+          "region": "US pricing display on official DeepL Pro page; other regional add-on prices not captured.",
+          "startingPrice": 7.49,
+          "billingInterval": "annually",
+          "billingUnit": "USD 7.49 per user/month, billed annually; add-on price only, base DeepL Pro subscription is separate.",
+          "minimumSeats": null,
+          "pricingPageUrl": "https://www.deepl.com/en/pro",
+          "checkedAt": "2026-12-22",
+          "status": "current",
+          "plans": [
+            {
+              "name": "DeepL Write Pro add-on",
+              "status": "available",
+              "price": 7.49,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "Per user/month, billed annually; requires an eligible DeepL Pro Individual or Team subscription.",
+              "evidenceRefs": [
+                "d16-581-write-pro"
+              ]
+            }
+          ],
+          "pricingNotes": "The official pricing page lists DeepL Write Pro as an annual add-on at USD 7.49 per user/month, attachable to DeepL Pro Individual or Team. This is not the total cost of a standalone DeepL Write subscription: the underlying DeepL Pro subscription is separate. Business includes Write Pro, while Enterprise terms are custom. Do not copy the separate DeepL Translator subscription prices into this product profile. No separate Write-only monthly price or standalone trial was established from the captured official source.",
+          "freeTrialEvidenceRefs": [
+            "source-capture-581-2026-12-26"
+          ],
+          "trialDetails": {
+            "durationDays": null,
+            "creditCardRequired": "unknown",
+            "trialType": "unknown",
+            "notes": "DeepL official documentation states a one-time trial per customer is available for selected Translator and Voice plans. Business trials may be sales-configured and activate after terms are accepted; no standard duration or card requirement is stated.",
+            "evidenceRefs": [
+              "source-capture-581-2026-12-26"
+            ]
+          }
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "evidence": [
+          {
+            "id": "d16-581-write-pro",
+            "url": "https://www.deepl.com/en/pro",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-22",
+            "supports": [
+              "DeepL Write Pro is listed as an annual add-on at USD 7.49 per user/month.",
+              "The add-on can be added to DeepL Pro Individual or Team subscriptions.",
+              "DeepL Business includes Write Pro; Enterprise is custom priced.",
+              "The listed add-on amount is not the total cost of the underlying DeepL Pro subscription."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official US pricing display. Captured amount applies to Write Pro add-on only; base subscription is billed separately."
+          },
+          {
+            "id": "source-capture-581-2026-12-26",
+            "url": "https://support.deepl.com/hc/en-us/articles/360019924499-About-DeepL-plans",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-25",
+            "supports": [
+              "DeepL official documentation describes separate Translator, Write and Voice subscription plans.",
+              "The article says the DeepL pricing page reflects current plan offerings and that some customers may remain on legacy plans."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Supplementary source capture only; profile pricing fields and reviewState unchanged pending independent claim-level review. Plan taxonomy and source-navigation evidence; numeric prices must come from the linked current pricing page."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-22",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "Pricing boundary checked against official DeepL Pro pricing page; profile remains in_progress pending full schema/regional and independent review."
         }
       }
     }

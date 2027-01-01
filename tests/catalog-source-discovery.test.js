@@ -128,3 +128,19 @@ test("pricing gap report assigns a disposition to every live catalog ID", () => 
   assert.equal(report.summary.profiledCount + report.summary.notStartedCount, catalog.length);
   assert.equal(report.items.every(item => item.pricingReviewState && item.fields && item.nextAction), true);
 });
+
+
+test("reports both source batch filenames when duplicate profile IDs are found", () => {
+  assert.throws(() => buildCatalogSourceDiscoveryQueue({
+    catalog: [{ id: 1069, name: "Invoice Ninja" }],
+    batches: [
+      { file: "first-profile.json", data: { records: [{ catalogId: 1069, profile: {} }] } },
+      { file: "second-profile.json", data: { records: [{ catalogId: 1069, profile: {} }] } }
+    ]
+  }), error => {
+    assert.match(error.message, /1069/);
+    assert.match(error.message, /first-profile\.json/);
+    assert.match(error.message, /second-profile\.json/);
+    return true;
+  });
+});

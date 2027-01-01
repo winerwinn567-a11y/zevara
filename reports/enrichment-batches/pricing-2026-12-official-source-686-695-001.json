@@ -50,7 +50,7 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "custom_quote",
+          "pricingModel": "per_seat",
           "freePlan": "unknown",
           "freePlanEvidenceRefs": [
             "degreed-pricing-20261217"
@@ -62,11 +62,11 @@
           "currency": null,
           "region": "Custom enterprise pricing",
           "startingPrice": null,
-          "billingInterval": "monthly",
-          "billingUnit": "Degreed pricing is personalized based on company needs, budget, headcount, features and product bundle; no public numeric rate.",
+          "billingInterval": "custom",
+          "billingUnit": "Degreed Intelligence is priced per person based on workforce size; Degreed Experiences is a separate per-person add-on to Intelligence. Combined pricing is quoted based on workforce size and selected products; no numeric rate is public.",
           "minimumSeats": null,
           "pricingPageUrl": "https://degreed.com/experience/pricing/",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "custom_quote",
           "plans": [
             {
@@ -81,7 +81,8 @@
               "billingUnit": "Personalized pricing based on company needs, budget, headcount, features and bundled products.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             }
-          ]
+          ],
+          "pricingNotes": "Current official pricing page explicitly states Degreed Intelligence is priced per person based on workforce size and Degreed Experiences is priced per person as an add-on. A combined Intelligence + Experiences package is quoted based on workforce size and selected products. No public numeric rate."
         },
         "evidence": [
           {
@@ -98,14 +99,60 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Degreed pricing page; pricing is personalized and sales-led."
+          },
+          {
+            "id": "d16-686-pricing-current",
+            "url": "https://degreed.com/experience/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-23",
+            "supports": [
+              "Degreed pricing is personalized and flexible based on workforce size and selected products.",
+              "Degreed Intelligence is the foundation; Experiences and other add-ons can be added.",
+              "No public numeric price is displayed."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Degreed pricing page rechecked 2026-12-23; custom pricing remains based on workforce size and product selection."
+          },
+          {
+            "id": "degreed-pricing-20261229-live-review",
+            "url": "https://degreed.com/experience/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "- Alexandria credits (included in billed): 0",
+              "Priced per person, based on your workforce size",
+              "- Work with agents in plain language through Ask Maestro, in Degreed or in tools like Copilot and Claude.",
+              "Priced per person, added to Degreed Intelligence",
+              "We'll build a quote around your workforce size and the products you choose.",
+              "Bring Degreed into the AI tools your people already use, like Copilot, ChatGPT, and Claude."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Existing Firecrawl batch 004 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "degreed-pricing-current-2026-12-30",
+            "url": "https://degreed.com/experience/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Degreed Intelligence is priced per person based on workforce size.",
+              "Degreed Experiences is a per-person add-on to Degreed Intelligence.",
+              "Combined Intelligence plus Experiences is quoted based on workforce size and selected products.",
+              "No public numeric rate is displayed."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official pricing page rechecked 2026-12-23; numeric prices and currency are represented only as explicitly supported. Profile remains in_progress pending independent review."
         }
       }
     },
@@ -151,96 +198,108 @@
           "pricingModel": "freemium",
           "freePlan": "yes",
           "freePlanEvidenceRefs": [
-            "google-classroom-pricing-20261217"
+            "google-classroom-pricing-20261217",
+            "google-classroom-pricing-current-2026-12-30"
           ],
           "freeTrial": "unknown",
           "freeTrialEvidenceRefs": [
             "google-classroom-pricing-20261217"
           ],
           "currency": null,
-          "region": "Region-specific; page displays dollar symbols without explicit ISO code",
+          "region": "Global/region-specific; current page requires contacting sales for paid edition prices.",
           "startingPrice": null,
           "billingInterval": "monthly",
-          "billingUnit": "Education Fundamentals is free for qualifying institutions. Education Standard $3/student/year, Teaching & Learning $4/license/month or $48/license/year, Education Plus $5/student/year. Dollar symbols only; no explicit ISO currency code.",
+          "billingUnit": "Education Fundamentals is free for qualifying institutions. Current official editions page routes Education Standard, Teaching and Learning, and Education Plus buyers to Contact for pricing; no public numeric prices are displayed. Older $3/$4/$5 figures are not shown on the current page and are not treated as current.",
           "minimumSeats": null,
           "pricingPageUrl": "https://edu.google.com/workspace-for-education/products/classroom/editions/",
-          "checkedAt": "2026-12-17",
-          "status": "current",
+          "checkedAt": "2026-12-30",
+          "status": "requires_confirmation",
           "plans": [
             {
               "name": "Education Fundamentals",
-              "status": "available",
               "price": null,
               "currency": null,
               "billingInterval": "annually",
-              "evidenceRefs": [
-                "google-classroom-pricing-20261217"
-              ],
+              "status": "available",
               "billingUnit": "No charge for qualifying institutions.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+              "evidenceRefs": [
+                "google-classroom-pricing-current-2026-12-30"
+              ]
             },
             {
               "name": "Education Standard",
-              "status": "available",
               "price": null,
               "currency": null,
-              "billingInterval": "annually",
+              "billingInterval": "custom",
+              "status": "custom_quote",
+              "billingUnit": "Contact Google for current institutional pricing; current page shows no public numeric price.",
               "evidenceRefs": [
-                "google-classroom-pricing-20261217"
-              ],
-              "billingUnit": "$3 per student/year; one staff license for every four student licenses.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+                "google-classroom-pricing-current-2026-12-30"
+              ]
             },
             {
-              "name": "Teaching and Learning Upgrade",
-              "status": "available",
+              "name": "Teaching and Learning",
               "price": null,
               "currency": null,
-              "billingInterval": "monthly",
+              "billingInterval": "custom",
+              "status": "custom_quote",
+              "billingUnit": "Contact Google for current institutional pricing; current page shows no public numeric price.",
               "evidenceRefs": [
-                "google-classroom-pricing-20261217"
-              ],
-              "billingUnit": "$4 per license/month or $48 per license/year.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+                "google-classroom-pricing-current-2026-12-30"
+              ]
             },
             {
               "name": "Education Plus",
-              "status": "available",
               "price": null,
               "currency": null,
-              "billingInterval": "annually",
+              "billingInterval": "custom",
+              "status": "custom_quote",
+              "billingUnit": "Contact Google for current institutional pricing; current page shows no public numeric price.",
               "evidenceRefs": [
-                "google-classroom-pricing-20261217"
-              ],
-              "billingUnit": "$5 per student/year; one staff license for every four student licenses.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+                "google-classroom-pricing-current-2026-12-30"
+              ]
             }
-          ]
+          ],
+          "pricingNotes": "Correction: current official Google Workspace for Education editions page says Education Fundamentals is free for qualifying institutions, while Education Standard, Teaching and Learning, and Education Plus all show Contact for pricing. Older captured $3/student/year, $4/license/month and $5/student/year figures are not shown on the current page; do not publish them as current without fresh official confirmation."
         },
         "evidence": [
           {
             "id": "google-classroom-pricing-20261217",
             "url": "https://edu.google.com/workspace-for-education/products/classroom/editions/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-17",
+            "checkedAt": "2026-12-23",
             "supports": [
-              "Education Fundamentals is available at no charge for qualifying institutions.",
+              "Education Fundamentals, which includes Google Classroom, is available at no charge for qualifying institutions.",
               "Education Standard is displayed at $3 per student/year and includes one staff license per four student licenses.",
-              "Teaching and Learning is displayed at $4 per license/month or $48 per license/year.",
+              "Teaching and Learning is displayed at $4 per license/month or $48 per license/year on the Google Classroom editions page.",
               "Education Plus is displayed at $5 per student/year and includes one staff license per four student licenses.",
-              "The official page shows dollar symbols without explicitly stating an ISO currency code."
+              "The Classroom editions page displays dollar symbols without explicitly stating an ISO currency code."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official Google for Education editions page. Numeric amounts remain text-only because the page does not explicitly identify an ISO currency code."
+            "notes": "Official Google for Education Google Classroom editions page rechecked 2026-12-23. Prices are retained as text because the specific Classroom editions page does not explicitly identify an ISO currency code; separate Workspace add-on pages may display different packages/prices."
+          },
+          {
+            "id": "google-classroom-pricing-current-2026-12-30",
+            "url": "https://edu.google.com/workspace-for-education/products/classroom/editions/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Education Fundamentals is available at no charge for qualifying institutions.",
+              "Current page routes Education Standard, Teaching and Learning, and Education Plus to Contact for pricing.",
+              "Current official page does not publish numeric prices for paid editions."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Older official page captures had dollar amounts; current live page no longer displays those amounts, so prior prices are not treated as current."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official Google Classroom editions page rechecked 2026-12-23. Free eligibility and three paid education editions retained as shown on the product-specific page; ISO currency remains unconfirmed."
         }
       }
     },
@@ -283,7 +342,7 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "unknown",
+          "pricingModel": "usage_based",
           "freePlan": "unknown",
           "freePlanEvidenceRefs": [
             "athenahealth-pricing-20261217"
@@ -295,26 +354,27 @@
           "currency": null,
           "region": "US practices",
           "startingPrice": null,
-          "billingInterval": "monthly",
-          "billingUnit": "athenaOne pricing is tailored to practice size, specialty, services and revenue cycle needs; no public numeric rate card is displayed.",
+          "billingInterval": "usage_based",
+          "billingUnit": "Pricing is individually tailored and based on a percentage of collections; the percentage is not publicly listed.",
           "minimumSeats": null,
-          "pricingPageUrl": null,
-          "checkedAt": "2026-12-17",
-          "status": "unknown",
+          "pricingPageUrl": "https://www.athenahealth.com/why-choose-us/cost-value",
+          "checkedAt": "2026-12-30",
+          "status": "custom_quote",
           "plans": [
             {
               "name": "athenaOne",
-              "status": "unknown",
+              "status": "custom_quote",
               "price": null,
               "currency": null,
-              "billingInterval": "custom",
+              "billingInterval": "usage_based",
               "evidenceRefs": [
                 "athenahealth-pricing-20261217"
               ],
-              "billingUnit": "Customized quote based on practice configuration, services, specialty and revenue cycle requirements.",
+              "billingUnit": "Customized percentage-of-collections arrangement; exact percentage is individually quoted.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             }
-          ]
+          ],
+          "pricingNotes": "Current official Cost & Value page states athenaOne pricing corresponds to the organization's collections, with minimal upfront costs and no long-term contracts; it does not publish a numeric percentage. Prior official contact evidence describes percentage-of-collections pricing; retain the model but leave the percentage and price null pending a quote."
         },
         "evidence": [
           {
@@ -330,14 +390,42 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official athenahealth product site; a dedicated pricing URL could not be verified, so pricing remains unknown rather than assuming a quote model."
+          },
+          {
+            "id": "d16-688-pricing-current",
+            "url": "https://www.athenahealth.com/about/contact-us",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-23",
+            "supports": [
+              "athenahealth states that pricing is individualized and based on a percentage of collections.",
+              "The percentage and final price are customized to each organization's requirements.",
+              "No public numeric rate is displayed."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official athenahealth contact/pricing information page rechecked 2026-12-23; percentage-of-collections pricing is confirmed, but no public percentage is listed."
+          },
+          {
+            "id": "athenahealth-cost-value-current-2026-12-30",
+            "url": "https://www.athenahealth.com/why-choose-us/cost-value",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Official athenahealth page says pricing corresponds to the organization's collections.",
+              "The page emphasizes no hidden fees, minimal upfront costs and no long-term contracts.",
+              "No public numeric percentage or rate is displayed."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official athenahealth pricing information rechecked 2026-12-23. Pricing model corrected to percentage of collections with individually tailored rate; exact percentage is not public. Profile remains in_progress."
         }
       }
     },
@@ -396,7 +484,7 @@
           "billingUnit": "EHR Only is displayed at $499/month per provider; EHR with Practice Management at $599/month per provider. No start-up costs. Dollar symbol only; ISO currency code not explicit.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.eclinicalworks.com/products-services/pricing/",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -422,8 +510,20 @@
               ],
               "billingUnit": "Displayed at $599/month per provider; no start-up costs.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+            },
+            {
+              "name": "RCM as a Service",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "status": "available",
+              "billingUnit": "2.9% of practice collections; no start-up costs; patient statement and eClinicalMessenger transaction fees may apply.",
+              "evidenceRefs": [
+                "eclinicalworks-pricing-current-2026-12-30"
+              ]
             }
-          ]
+          ],
+          "pricingNotes": "Current official pricing page confirms EHR Only at $499/month per provider and EHR with Practice Management at $599/month per provider, both with no start-up costs. RCM as a Service is separately priced at 2.9% of practice collections, also with no start-up costs. Initial training is included for practices with 1–9 providers; additional implementation fees apply above 9 providers. Patient statements and eClinicalMessenger transactions may incur separate fees. Dollar symbol has no explicit ISO currency code; preserve all amounts as text."
         },
         "evidence": [
           {
@@ -440,14 +540,62 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official eClinicalWorks pricing page. Amounts remain text-only because ISO currency is not explicitly stated."
+          },
+          {
+            "id": "d16-689-pricing-current",
+            "url": "https://www.eclinicalworks.com/products-services/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-23",
+            "supports": [
+              "EHR Only is displayed at $499/month per provider with no start-up costs.",
+              "EHR with Practice Management is displayed at $599/month per provider with no start-up costs.",
+              "The page displays dollar symbols without explicitly stating an ISO currency code."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official eClinicalWorks pricing page rechecked 2026-12-23; prices retained as source text because ISO currency is not explicit."
+          },
+          {
+            "id": "eclinicalworks-pricing-20261229-live-review",
+            "url": "https://www.eclinicalworks.com/products-services/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "- Alexandria credits (included in billed): 0",
+              "Making the switch may seem daunting, but thousands of providers switch to eClinicalWorks every year. And we’ll migrate data from your existing EHR to eClinicalWorks for free.",
+              "- Unlimited Free Webinars/Videos",
+              "- Unlimited Free Webinars/Videos",
+              "- Unlimited Free Webinars/Videos",
+              "_With more than **850,000 users and 180,000 physicians,** eCW is leading the industry with products for your practice, including Revenue Cycle Management, your patients, and your community for population health management._"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Existing Firecrawl batch 004 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "eclinicalworks-pricing-current-2026-12-30",
+            "url": "https://www.eclinicalworks.com/products-services/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "EHR Only is $499/month per provider with no start-up costs.",
+              "EHR with Practice Management is $599/month per provider with no start-up costs.",
+              "RCM as a Service is 2.9% of practice collections with no start-up costs.",
+              "Initial training is included for practices with 1–9 providers; additional implementation fees apply for more than nine providers.",
+              "Additional fees may apply per patient statement and eClinicalMessenger transaction.",
+              "Dollar symbols are shown without explicit ISO currency code."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official pricing page rechecked 2026-12-23; numeric prices and currency are represented only as explicitly supported. Profile remains in_progress pending independent review."
         }
       }
     },
@@ -492,9 +640,7 @@
         "pricing": {
           "pricingModel": "custom_quote",
           "freePlan": "unknown",
-          "freePlanEvidenceRefs": [
-            "drchrono-pricing-20261217"
-          ],
+          "freePlanEvidenceRefs": [],
           "freeTrial": "unknown",
           "freeTrialEvidenceRefs": [
             "drchrono-pricing-20261217"
@@ -506,7 +652,7 @@
           "billingUnit": "Foundation, Growth and Premium plans are all Call for Quote; no public numeric prices are displayed.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.drchrono.com/pricing/",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "custom_quote",
           "plans": [
             {
@@ -545,31 +691,68 @@
               "billingUnit": "Adds advanced AI and premium add-ons; call for quote.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             }
-          ]
+          ],
+          "pricingNotes": "Current official pricing page lists Foundation, Growth and Premium, all with Request a Quote; no public numeric base subscription price. Published add-on/overage fees include $30/provider/month for extended lab integration; $0.05 per excess text, $0.07 per faxed page and $0.10 per phone call; paper claims/statements and electronic patient statements are separately charged; card processing is 3.25% + $0.30. Free trial remains unknown."
         },
         "evidence": [
           {
             "id": "drchrono-pricing-20261217",
             "url": "https://www.drchrono.com/pricing/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-17",
+            "checkedAt": "2026-12-23",
             "supports": [
               "Official DrChrono pricing page lists Foundation, Growth and Premium plans.",
-              "All three plans use a Request a Quote call to action.",
-              "The official pricing page includes EHR, patient engagement, practice management, billing and revenue cycle capabilities.",
-              "No public numeric price is displayed."
+              "All three plans use a Request a Quote call to action; pricing is tailored to practice size, provider count and selected features.",
+              "No public numeric subscription price is displayed.",
+              "Published add-on/overage fees include $30 per provider/month for extended lab integration, $0.05 per excess text, $0.07 per faxed page and $0.10 per phone call; payment processing is 3.25% + $0.30.",
+              "The official pricing page does not state whether a separate free trial is offered; trial status remains unknown."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official DrChrono pricing page; all plans are quote-based."
+            "notes": "Official DrChrono pricing page rechecked 2026-12-23. Base plans are quote-based; published add-on and overage fees are separate from base subscription price. Free-trial availability is not stated on the current pricing page."
+          },
+          {
+            "id": "drchrono-pricing-20261229-live-review",
+            "url": "https://www.drchrono.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "- Alexandria credits (included in billed): 0",
+              "[Request A Quote](https://www.drchrono.com/request-a-quote/ \"Request A Quote\")",
+              "Credit Card Processing & Storage",
+              "Practice Group User Profiles & Permissions",
+              "Credit Card Processing & Storage",
+              "Practice Group User Profiles & Permissions",
+              "Credit Card Processing & Storage",
+              "Practice Group User Profiles & Permissions"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Existing Firecrawl batch 004 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "drchrono-pricing-current-2026-12-30",
+            "url": "https://www.drchrono.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Foundation, Growth and Premium all use Request a Quote; no public numeric base subscription price is displayed.",
+              "Extended lab integration is $30 per provider/month.",
+              "Excess texts cost $0.05, faxed pages $0.07 and phone calls $0.10.",
+              "Paper claims/statements, electronic patient statements and card processing incur separate fees; card processing is 3.25% + $0.30.",
+              "No free-trial duration or trial terms are published on the current pricing page."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official DrChrono pricing page rechecked 2026-12-23. Base plans remain quote-based; explicitly published overage/add-on charges are distinguished from base subscription price. Free-plan and trial availability remain unknown. Free-trial availability remains unknown because the official pricing page does not state it."
         }
       }
     },
@@ -619,7 +802,8 @@
           ],
           "freeTrial": "yes",
           "freeTrialEvidenceRefs": [
-            "simplepractice-pricing-20261217"
+            "simplepractice-pricing-20261217",
+            "simplepractice-pricing-current-2026-12-30"
           ],
           "currency": null,
           "region": "US page; currency ISO not explicit",
@@ -628,7 +812,7 @@
           "billingUnit": "Starter $49/month, Essential $79/month and Plus $99/month at standard pricing; 30-day free trial. Group practices with 6+ practitioners can request custom pricing. Dollar symbols only.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.simplepractice.com/pricing/",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -638,7 +822,8 @@
               "currency": null,
               "billingInterval": "monthly",
               "evidenceRefs": [
-                "simplepractice-pricing-20261217"
+                "simplepractice-pricing-20261217",
+                "simplepractice-live-pricing-2026-12-29"
               ],
               "billingUnit": "Standard price $49/month; 30-day free trial.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
@@ -650,7 +835,8 @@
               "currency": null,
               "billingInterval": "monthly",
               "evidenceRefs": [
-                "simplepractice-pricing-20261217"
+                "simplepractice-pricing-20261217",
+                "simplepractice-live-pricing-2026-12-29"
               ],
               "billingUnit": "Standard price $79/month; 30-day free trial.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
@@ -662,7 +848,8 @@
               "currency": null,
               "billingInterval": "monthly",
               "evidenceRefs": [
-                "simplepractice-pricing-20261217"
+                "simplepractice-pricing-20261217",
+                "simplepractice-live-pricing-2026-12-29"
               ],
               "billingUnit": "Standard price $99/month; supports additional clinicians and group practice.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
@@ -679,32 +866,106 @@
               "billingUnit": "Custom pricing for groups with 6 or more practitioners.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             }
-          ]
+          ],
+          "pricingNotes": "Standard monthly prices remain Starter $49, Essential $79 and Plus $99; current offer gives 50% off the first 3 months if a customer converts within the first 7 days of the trial. Trial starts on Plus, lasts up to 30 days and requires no credit card. Additional Plus clinicians start at $74/clinician/month; groups with 6+ practitioners can request custom pricing. Dollar symbol is not an explicit ISO code.",
+          "trialDetails": {
+            "durationDays": 30,
+            "creditCardRequired": "no",
+            "trialType": "limited",
+            "notes": "The trial begins on Plus; convert to a paid plan within 7 days to receive 50% off for 3 months, or continue the trial to 30 days and choose a plan later at standard pricing.",
+            "evidenceRefs": [
+              "simplepractice-pricing-current-2026-12-30"
+            ]
+          }
         },
         "evidence": [
           {
             "id": "simplepractice-pricing-20261217",
             "url": "https://www.simplepractice.com/pricing/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-17",
+            "checkedAt": "2026-12-22",
             "supports": [
-              "Official pricing page standard prices: Starter $49/month, Essential $79/month and Plus $99/month.",
-              "The 30-day free trial begins on the Plus plan; no credit card required.",
-              "Group practices with six or more practitioners can request custom pricing.",
-              "Additional clinicians on Plus are priced by practice size, from $69 to $74 per clinician/month.",
-              "Dollar symbols are shown without an explicit ISO currency code."
+              "Standard monthly prices: Starter $49, Essential $79 and Plus $99.",
+              "A 30-day free trial is offered; choose a paid plan after the trial.",
+              "Eligible new customers may receive 50% off for the first 3 months when subscribing within the first 7 days of the trial.",
+              "Plus additional clinicians are $69–$74 per clinician/month depending on practice size; groups with 6+ practitioners can request custom pricing.",
+              "Dollar symbols are displayed without explicit ISO currency code."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official SimplePractice pricing page and official Support FAQ updated October 1, 2026. Standard rates are recorded in notes; promotional discounts are not treated as standard prices."
+          },
+          {
+            "id": "simplepractice-plan-details-20261222",
+            "url": "https://support.simplepractice.com/hc/en-us/articles/115005956266-Subscription-plan-and-pricing-FAQs",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-22",
+            "supports": [
+              "Starter starts at $49/month, Essential $79/month and Plus $99/month standard pricing.",
+              "Eligible new customers may receive 50% off monthly bill for 3 months after subscribing within the first 7 days of trial."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official SimplePractice Support FAQ updated October 1, 2026; rechecked 2026-12-22."
+          },
+          {
+            "id": "simplepractice-live-pricing-2026-12-29",
+            "url": "https://www.simplepractice.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "The official pricing page states the free trial lasts 30 days.",
+              "The official pricing page explicitly says no credit card is required.",
+              "The trial begins on the Plus plan; users who convert to a paid plan within the first 7 days receive 50% off for 3 months.",
+              "If the user does not convert within the first 7 days, the trial can continue to 30 days and standard pricing applies.",
+              "The page displays standard monthly prices of $49 for Starter, $79 for Essential and $99 for Plus; promotional prices are shown separately."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Live official pricing page captured 2026-12-29. Promotion is separated from standard recurring prices; dollar symbols remain text-only because ISO currency is not explicit."
+          },
+          {
+            "id": "simplepractice-pricing-20261229-live-review",
+            "url": "https://www.simplepractice.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "- Alexandria credits (included in billed): 0",
+              "See our EHR pricing to learn what EHR plan best suits your needs. Discover why 275,000+ practitioners trust us with a FREE trial, no credit card needed.",
+              "##### Get free credentialing when you sign up for SimplePractice",
+              "# Start for free, then get   50% off 3 months",
+              "Your 30-day free trial begins on our Plus plan. Convert to a paid plan in the first 7 days to get **50% off 3 months**, or continue your trial and choose a plan later at standard pricing. No credit card required.¹",
+              "**Need more time?** Your free trial keeps going to 30 days. When your trial ends, choose a plan at standard pricing.",
+              "[Start free trial](https://www.simplepractice.com/sign-up/?p=BNTOALL50OFF3MO7DTTPP)",
+              "**Need more time?** Your free trial keeps going to 30 days. When your trial ends, choose a plan at standard pricing."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Existing Firecrawl batch 004 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "simplepractice-pricing-current-2026-12-30",
+            "url": "https://www.simplepractice.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Standard monthly prices: Starter $49, Essential $79 and Plus $99.",
+              "The 30-day trial begins on Plus; no credit card is required.",
+              "Convert to a paid plan within the first 7 days to receive 50% off for 3 months; otherwise continue the trial and select a plan at standard pricing.",
+              "Additional clinicians on Plus start at $74/month; groups with 6+ practitioners can request custom pricing.",
+              "Dollar symbols are shown without an explicit ISO currency code."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-22",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official pricing page and Support FAQ rechecked 2026-12-22; standard rates, 30-day trial, time-limited discount and group-practice add-on pricing reconciled. ISO currency remains unconfirmed; independent review pending."
         }
       }
     },
@@ -754,7 +1015,8 @@
           ],
           "freeTrial": "yes",
           "freeTrialEvidenceRefs": [
-            "therapynotes-pricing-20261217"
+            "therapynotes-pricing-20261217",
+            "therapynotes-pricing-current-2026-12-30"
           ],
           "currency": null,
           "region": "US page; currency ISO not explicit",
@@ -763,7 +1025,7 @@
           "billingUnit": "Solo $69/month for one user; Group $89/month for first clinician plus $60/month per additional clinician; Enterprise 20+ users at $89/month for first clinician plus $60 per additional clinician. 30-day free trial. Dollar symbols only.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.therapynotes.com/pricing/",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -802,32 +1064,78 @@
               "billingUnit": "20+ users; $89/month for the first clinician plus $60/month per additional clinician; designated account manager.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             }
-          ]
+          ],
+          "pricingNotes": "Current official rates: Solo $69/month; Group $89/month for the first clinician plus $60/month per additional clinician; Enterprise (20+ users) uses the same clinician rates and includes a designated account manager. Every plan has a 30-day free trial without a credit card, signup fee or long-term contract. Add-ons include Premium Telehealth $15/month/clinician, TherapyFuel $40/month/clinician, ePrescribe $65/month/prescriber, plus claims/ERA/eligibility and card-processing fees. Dollar symbols only; ISO currency not explicit.",
+          "trialDetails": {
+            "durationDays": 30,
+            "creditCardRequired": "no",
+            "trialType": "limited",
+            "notes": "Every standard plan starts with a 30-day free trial; no credit card, signup fee or long-term contract.",
+            "evidenceRefs": [
+              "therapynotes-pricing-current-2026-12-30"
+            ]
+          }
         },
         "evidence": [
           {
             "id": "therapynotes-pricing-20261217",
             "url": "https://www.therapynotes.com/pricing/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-17",
+            "checkedAt": "2026-12-22",
             "supports": [
-              "Solo is $69/month for one user.",
-              "Group is $89/month for the first clinician and $60/month per additional clinician.",
-              "Enterprise is for 20+ users, with $89/month for the first clinician and $60/month per additional clinician.",
-              "Every plan includes a free 30-day trial with no credit card required.",
-              "Dollar symbols are shown without an explicit ISO currency code."
+              "Solo $69/month for one user.",
+              "Group $89/month for first clinician and $60/month per additional clinician; non-clinical staff free.",
+              "Enterprise for 20+ users with the same clinician rates and a designated account manager.",
+              "Every plan has a 30-day free trial without credit card; no signup fee and no long-term contract.",
+              "Add-ons: Premium Telehealth +$15/month/clinician; TherapyFuel +$40/month/clinician; claims $0.25; ERA $0.09; eligibility $0.14; card processing 3.1%+$0.30; ePrescribe +$65/month/prescriber.",
+              "Dollar symbols shown without explicit ISO currency code."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official TherapyNotes pricing page. Amounts remain text-only because ISO currency is not explicitly stated."
+          },
+          {
+            "id": "therapynotes-pricing-20261229-live-review",
+            "url": "https://www.therapynotes.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "- Alexandria credits (included in billed): 0",
+              "We believe in keeping our software affordable. Every TherapyNotes® pricing plan starts with a free 30-day trial. No credit card required, no signup fee, and no long-term contract.",
+              "Get started with a free 30-day trial.",
+              "Add users as you go. No signup fee.",
+              "No long-term contract. No credit card required.",
+              "[Start My Free Trial](https://www.therapynotes.com/about/signup/) [Schedule a Demo](https://blog.therapynotes.com/schedule/)",
+              "$60/mo per additional clinician",
+              "$60/mo per additional clinician"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Existing Firecrawl batch 004 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "therapynotes-pricing-current-2026-12-30",
+            "url": "https://www.therapynotes.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Solo is $69/month for one user.",
+              "Group is $89/month for the first clinician plus $60/month per additional clinician; non-clinical staff are free.",
+              "Enterprise supports 20+ users at the same clinician rates and includes a designated account manager.",
+              "Every plan has a 30-day free trial with no credit card, signup fee or long-term contract.",
+              "Dollar symbols are shown without an explicit ISO currency code."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-22",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official pricing page and Help Center article rechecked 2026-12-22; subscription rates, clinician billing, trial terms and key add-ons refreshed. ISO currency remains unconfirmed; independent review pending."
         }
       }
     },
@@ -873,11 +1181,14 @@
           "pricingModel": "freemium",
           "freePlan": "yes",
           "freePlanEvidenceRefs": [
-            "practice-better-pricing-20261217"
+            "practice-better-pricing-20261217",
+            "practicebetter-pricing-current-2026-12-30"
           ],
           "freeTrial": "yes",
           "freeTrialEvidenceRefs": [
-            "practice-better-pricing-20261217"
+            "practice-better-pricing-20261217",
+            "practice-better-plans-20261222",
+            "practicebetter-trial-current-2026-12-30"
           ],
           "currency": "USD",
           "region": "USD explicitly stated",
@@ -886,20 +1197,20 @@
           "billingUnit": "Sprout is free. Starter USD 35/month, Professional USD 69/month, Plus USD 99/month and Team USD 155/month. Prices explicitly labelled USD/month; annual billing rates are lower. Paid plans have 14-day trials; Team has a 30-day trial.",
           "minimumSeats": null,
           "pricingPageUrl": "https://practicebetter.io/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
               "name": "Sprout",
               "status": "available",
-              "price": null,
-              "currency": null,
+              "price": 0,
+              "currency": "USD",
               "billingInterval": "monthly",
               "evidenceRefs": [
-                "practice-better-pricing-20261217"
+                "practice-better-pricing-20261217",
+                "practice-better-plans-20261222"
               ],
-              "billingUnit": "Free plan for students and new practitioners.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+              "billingUnit": "Free forever; up to 3 clients, one practitioner, 100 MB storage."
             },
             {
               "name": "Starter",
@@ -908,10 +1219,10 @@
               "currency": "USD",
               "billingInterval": "monthly",
               "evidenceRefs": [
-                "practice-better-pricing-20261217"
+                "practice-better-pricing-20261217",
+                "practice-better-plans-20261222"
               ],
-              "billingUnit": "USD 35/month billed monthly; USD 25/month billed annually.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+              "billingUnit": "USD $35/month billed monthly or $25/month billed annually; one practitioner, 10 clients and 1 GB storage."
             },
             {
               "name": "Professional",
@@ -920,10 +1231,10 @@
               "currency": "USD",
               "billingInterval": "monthly",
               "evidenceRefs": [
-                "practice-better-pricing-20261217"
+                "practice-better-pricing-20261217",
+                "practice-better-plans-20261222"
               ],
-              "billingUnit": "USD 69/month billed monthly; USD 59/month billed annually.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+              "billingUnit": "USD $69/month billed monthly or $59/month billed annually; one practitioner, up to 300 clients and 5 GB storage."
             },
             {
               "name": "Plus",
@@ -932,10 +1243,10 @@
               "currency": "USD",
               "billingInterval": "monthly",
               "evidenceRefs": [
-                "practice-better-pricing-20261217"
+                "practice-better-pricing-20261217",
+                "practice-better-plans-20261222"
               ],
-              "billingUnit": "USD 99/month billed monthly; USD 89/month billed annually.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+              "billingUnit": "USD $99/month billed monthly or $89/month billed annually; one practitioner, unlimited clients and storage."
             },
             {
               "name": "Team",
@@ -944,39 +1255,113 @@
               "currency": "USD",
               "billingInterval": "monthly",
               "evidenceRefs": [
-                "practice-better-pricing-20261217"
+                "practice-better-pricing-20261217",
+                "practice-better-plans-20261222"
               ],
-              "billingUnit": "USD 155/month for two practitioners; USD 145/month billed annually; additional practitioners USD 50/month each.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+              "billingUnit": "USD $155/month billed monthly or $145/month billed annually for two practitioners; additional practitioners $50/month each; 30-day trial."
             }
-          ]
+          ],
+          "pricingNotes": "Current official pricing confirms USD: Sprout free forever; Starter $35/month or $25 annual-billed; Professional $69/month or $59 annual-billed; Plus $99/month or $89 annual-billed; Team $155/month or $145 annual-billed for two practitioners, then $50/month per additional practitioner. Starter/Professional/Plus trials last 14 days; Team trial lasts 30 days. Team may be customized for 10+ practitioners.",
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "Starter, Professional and Plus have 14-day trials; Team has a 30-day trial. Sprout is free forever and does not need a trial.",
+            "evidenceRefs": [
+              "practicebetter-pricing-current-2026-12-30",
+              "practicebetter-trial-current-2026-12-30"
+            ]
+          }
         },
         "evidence": [
           {
             "id": "practice-better-pricing-20261217",
             "url": "https://practicebetter.io/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-17",
+            "checkedAt": "2026-12-22",
             "supports": [
-              "Official pricing page explicitly labels prices as USD/month.",
-              "Sprout is a free plan.",
-              "Starter is USD 35/month billed monthly or USD 25/month billed annually.",
-              "Professional is USD 69/month billed monthly or USD 59/month billed annually.",
-              "Plus is USD 99/month billed monthly or USD 89/month billed annually.",
-              "Team is USD 155/month billed monthly or USD 145/month billed annually for two practitioners; additional practitioners are USD 50/month each.",
-              "Paid plans include 14-day trials; Team includes a 30-day trial."
+              "Sprout is free forever; up to 3 clients and one practitioner.",
+              "Starter USD $35/month monthly or $25/month annual; one practitioner, 10 clients and 1 GB storage.",
+              "Professional USD $69/month monthly or $59/month annual; one practitioner, 300 clients and 5 GB storage.",
+              "Plus USD $99/month monthly or $89/month annual; one practitioner, unlimited clients and storage.",
+              "Team USD $155/month monthly or $145/month annual for two practitioners; additional practitioners $50/month each.",
+              "Paid plans include 14-day trials; Team includes 30-day trial; Sprout is free forever.",
+              "Add-ons include Connector Hub $49, Nutrition Planning $15/month, AI Charting Assistant from $10, EPCS $49/month + $99 setup and PDMP $5/month + $399 setup."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Practice Better pricing page explicitly states USD/month. Monthly and annual rates are distinguished; paid trials vary by plan."
+          },
+          {
+            "id": "practice-better-plans-20261222",
+            "url": "https://help.practicebetter.io/hc/en-us/articles/41860197371291-Practice-Better-Pricing-Plans-and-Features-Comparison",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-22",
+            "supports": [
+              "Starter $35/month or $25 annual-billed; Professional $69/month or $59 annual-billed; Plus $99/month or $89 annual-billed; Team $155/month or $145 annual-billed.",
+              "Sprout free forever for 3 clients.",
+              "Paid plans have 14-day trials; Team has 30-day trial.",
+              "Team additional practitioner licenses cost $50/month each."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Practice Better Help Center pricing comparison rechecked 2026-12-22."
+          },
+          {
+            "id": "practice-better-pricing-20261229-live-review",
+            "url": "https://practicebetter.io/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "- Alexandria credits (included in billed): 0",
+              "Compare Practice Better's EHR & practice management plans, starting at $35/month. Try for free, cancel anytime.",
+              "SMS text reminders (750/month)",
+              "Broadcast messaging (10,000/month)",
+              "2 practitioner licenses (up to 200 @ $50 per practitioner)",
+              "SMS text reminders (2,000/month)",
+              "Broadcast messaging (30,000/month)",
+              "Just starting out? The free Sprout plan is ideal for students and those who are just getting started. [Try the Sprout plan](https://practicebetter.io/pricing/sprout)"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Existing Firecrawl batch 004 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "practicebetter-pricing-current-2026-12-30",
+            "url": "https://practicebetter.io/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Sprout is free forever.",
+              "Starter USD $35/month or $25/month billed annually; Professional USD $69/$59; Plus USD $99/$89; Team USD $155/$145 for two practitioners.",
+              "Additional Team practitioners start at USD $50/month each.",
+              "Official page explicitly labels plan amounts USD/month."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
+          },
+          {
+            "id": "practicebetter-trial-current-2026-12-30",
+            "url": "https://practicebetter.io/free-trial",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Starter, Professional and Plus paid plans have 14-day trials.",
+              "Team has a 30-day trial.",
+              "Sprout is free forever and does not require a trial."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-22",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official pricing page and Help Center comparison rechecked 2026-12-22; USD billing toggles, client limits, free Sprout, paid trial lengths, team add-ons and e-prescribing fees reconciled."
         }
       }
     },
@@ -1019,38 +1404,37 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "custom_quote",
-          "freePlan": "no",
-          "freePlanEvidenceRefs": [
-            "tebra-pricing-20261217"
-          ],
-          "freeTrial": "no",
+          "pricingModel": "per_seat",
+          "freePlan": "unknown",
+          "freePlanEvidenceRefs": [],
+          "freeTrial": "unknown",
           "freeTrialEvidenceRefs": [
-            "tebra-pricing-20261217"
+            "d16-694-pricing-current"
           ],
           "currency": null,
-          "region": "US practices",
+          "region": "US independent-practice pricing page; dollar symbol shown without explicit ISO currency code",
           "startingPrice": null,
           "billingInterval": "monthly",
-          "billingUnit": "Tebra uses bundled platform pricing tailored to specialty, provider count and configuration. No self-serve free trial; request a personalized quote or demo.",
+          "billingUnit": "Published ranges $49–$799 per provider/month depending on specialty, claim volume, selected single solution or bundle. Exact price depends on practice configuration.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://www.tebra.com/pricing",
-          "checkedAt": "2026-12-17",
-          "status": "custom_quote",
+          "pricingPageUrl": "https://www.tebra.com/pricing/overview",
+          "checkedAt": "2026-12-30",
+          "status": "current",
           "plans": [
             {
-              "name": "Tebra platform",
-              "status": "custom_quote",
+              "name": "Tebra platform and single-solution pricing",
+              "status": "available",
               "price": null,
               "currency": null,
-              "billingInterval": "custom",
+              "billingInterval": "monthly",
+              "billingUnit": "Official page shows $49–$799 per provider/month across single solutions and bundles. Physician Practice Essentials $599/month standard or $349 low-volume; Physician Practice Automation $799/month standard or $399 low-volume; Non-Physician bundles $399/$449 standard and $199/$249 low-volume; Therapist bundles $225/$299. Single solutions start at $49–$199 depending on product and provider type.",
               "evidenceRefs": [
-                "tebra-pricing-20261217"
+                "d16-694-pricing-current"
               ],
-              "billingUnit": "Customized pricing based on EHR, billing, telehealth, patient engagement, provider count and selected add-ons.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+              "priceNotes": "The page displays $ without an explicit ISO currency code, so amounts remain text-only; exact quotes vary by provider type, claims volume and configuration."
             }
-          ]
+          ],
+          "pricingNotes": "Current official page confirms $49–$799 per provider/month depending on solution, specialty, provider count, claims volume and bundle. Physician Essentials $599/month standard or from $349 low-volume; Physician Automation $799 standard or from $399 low-volume; Non-Physician bundles $399/$449 standard or from $199/$249 low-volume; Therapist bundles $225/$299. Single solutions start at $49–$199 depending on solution/provider type. AI add-ons: Note Assist $99/provider/month, Voice Assistant $149/provider/month, Billing Assistant $99/provider/month. Subscription-based, not percentage-of-collections; low-volume threshold is 100 or fewer claims/month. Dollar symbol has no explicit ISO currency code."
         },
         "evidence": [
           {
@@ -1067,14 +1451,68 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Tebra FAQ and pricing page; no public numeric price or self-serve free trial."
+          },
+          {
+            "id": "d16-694-pricing-current",
+            "url": "https://www.tebra.com/pricing/overview",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-23",
+            "supports": [
+              "Tebra publishes pricing from $49 to $799 per provider/month depending on product, specialty, provider count and claim volume.",
+              "Practice Essentials and Practice Automation bundles are available with provider-type and low-volume price bands.",
+              "Single solutions include Patient Experience + Marketing, EHR Starter and Billing Starter.",
+              "Optional AI add-ons start at $99 per provider/month.",
+              "Exact pricing is tailored to practice configuration; the page displays $ without an explicit ISO currency code.",
+              "The official pricing page does not state trial availability; trial status remains unknown."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Tebra pricing overview rechecked 2026-12-23. Dollar amounts are retained in text because ISO currency is not explicitly stated."
+          },
+          {
+            "id": "tebra-pricing-20261229-live-review",
+            "url": "https://www.tebra.com/pricing/overview",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "- Alexandria credits (included in billed): 0",
+              "- Tebra pricing ranges from $49 to $799 per provider, per month, depending on whether you use a single solution or a full platform bundle, and how your practice is set up.",
+              "- Optional AI add-ons are available for documentation, patient calls, and billing workflows, with pricing starting at $99 per provider, per month.",
+              "- Tebra uses subscription-based pricing, not a percentage of collections, so your monthly cost stays predictable and doesn’t increase as your revenue grows.",
+              "- Tebra offers low-volume pricing for practices submitting 100 or fewer claims per month.",
+              "| **Physician** | Standard | $599 / month | $799 / month |",
+              "| **Physician** | Low volume | Starting at $349 / month | Starting at $399 / month |",
+              "| **Non-Physician** | Standard | $399 / month | $449 / month |"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Existing Firecrawl batch 004 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "tebra-pricing-current-2026-12-30",
+            "url": "https://www.tebra.com/pricing/overview",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Published pricing ranges from $49 to $799 per provider/month, depending on single solution, bundle, provider type and claims volume.",
+              "Physician Essentials $599/month standard or from $349 low-volume; Physician Automation $799 standard or from $399 low-volume.",
+              "Non-Physician bundles $399/$449 standard or from $199/$249 low-volume; Therapist bundles $225/$299.",
+              "Single solutions start at $49–$199 per provider/month depending on product and provider type.",
+              "AI Note Assist $99/provider/month; AI Voice Assistant $149/provider/month; AI Billing Assistant $99/provider/month.",
+              "Low-volume pricing applies to practices submitting 100 or fewer claims/month; subscription is not percentage-of-collections.",
+              "Dollar symbols are shown without an explicit ISO currency code."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official Tebra pricing overview rechecked 2026-12-23. Replaced unsupported claim that all prices are custom-only with public per-provider monthly price bands and configuration caveats. Profile remains in_progress. Free-plan and trial availability are left unknown because the current pricing overview does not state them."
         }
       }
     },
@@ -1118,10 +1556,8 @@
         },
         "pricing": {
           "pricingModel": "per_seat",
-          "freePlan": "no",
-          "freePlanEvidenceRefs": [
-            "advancedmd-pricing-20261217"
-          ],
+          "freePlan": "unknown",
+          "freePlanEvidenceRefs": [],
           "freeTrial": "unknown",
           "freeTrialEvidenceRefs": [
             "advancedmd-pricing-20261217"
@@ -1133,8 +1569,8 @@
           "billingUnit": "Published per-provider/month ranges: Medical Specialties $429–$1,070, Mental Health $130–$399, Physical Medicine $399, Addiction Medicine $399, MedSpa $278; RCM 4–8% of collections. Dollar symbols only; ISO currency not explicit.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.advancedmd.com/software-pricing/",
-          "checkedAt": "2026-12-17",
-          "status": "current",
+          "checkedAt": "2026-12-30",
+          "status": "requires_confirmation",
           "plans": [
             {
               "name": "Medical Specialties",
@@ -1143,7 +1579,8 @@
               "currency": null,
               "billingInterval": "monthly",
               "evidenceRefs": [
-                "advancedmd-pricing-20261217"
+                "advancedmd-pricing-20261217",
+                "advancedmd-live-pricing-2026-12-29"
               ],
               "billingUnit": "$429–$1,070 per provider/month; specialty and bundle dependent.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
@@ -1155,7 +1592,8 @@
               "currency": null,
               "billingInterval": "monthly",
               "evidenceRefs": [
-                "advancedmd-pricing-20261217"
+                "advancedmd-pricing-20261217",
+                "advancedmd-live-pricing-2026-12-29"
               ],
               "billingUnit": "$130–$399 per provider/month.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
@@ -1167,7 +1605,8 @@
               "currency": null,
               "billingInterval": "monthly",
               "evidenceRefs": [
-                "advancedmd-pricing-20261217"
+                "advancedmd-pricing-20261217",
+                "advancedmd-live-pricing-2026-12-29"
               ],
               "billingUnit": "$399 per provider/month.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
@@ -1179,7 +1618,8 @@
               "currency": null,
               "billingInterval": "monthly",
               "evidenceRefs": [
-                "advancedmd-pricing-20261217"
+                "advancedmd-pricing-20261217",
+                "advancedmd-live-pricing-2026-12-29"
               ],
               "billingUnit": "$399 per provider/month.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
@@ -1191,9 +1631,10 @@
               "currency": null,
               "billingInterval": "monthly",
               "evidenceRefs": [
-                "advancedmd-pricing-20261217"
+                "advancedmd-pricing-20261217",
+                "advancedmd-live-pricing-2026-12-29"
               ],
-              "billingUnit": "$278 per provider/month.",
+              "billingUnit": "$278 per provider/month; current official page rechecked 2026-12-29.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             },
             {
@@ -1207,35 +1648,128 @@
               ],
               "billingUnit": "4–8% of collections, depending on services and agreement.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+            },
+            {
+              "name": "Billing Services",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "USD currency not explicitly stated; page displays $229–$1,070 per provider/month depending on service configuration.",
+              "evidenceRefs": [
+                "advancedmd-live-pricing-2026-12-29"
+              ],
+              "priceNotes": "Dollar symbols only; ISO currency not explicit."
+            },
+            {
+              "name": "Encounter-based Practice Management",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "$0.87–$1.74 per submitted claim; dollar symbol only, ISO currency not explicit.",
+              "evidenceRefs": [
+                "advancedmd-live-pricing-2026-12-29"
+              ],
+              "priceNotes": "Per-claim amount is usage-based, not a monthly subscription."
+            },
+            {
+              "name": "Encounter-based Practice Management + EHR",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "usage_based",
+              "billingUnit": "$1.08–$2.17 per submitted claim when practice management is bundled with EHR; dollar symbol only, ISO currency not explicit.",
+              "evidenceRefs": [
+                "advancedmd-live-pricing-2026-12-29"
+              ],
+              "priceNotes": "Per-claim amount is usage-based, not a monthly subscription."
             }
-          ]
+          ],
+          "pricingNotes": "Current official pricing breakdown: Medical Specialties $429–$1,070/provider/month; Mental Health $130–$399; Physical Medicine $399; Addiction Medicine $399; MedSpa $278; RCM 4–8% of collections; Billing Services $229–$1,070/provider/month. Encounter pricing: Practice Management $0.87–$1.74/claim; Practice Management + EHR $1.08–$2.17/claim. Bundles can save up to 40%; prices vary by specialty and configuration. Official page's FAQ elsewhere displays MedSpa $279, while the pricing table displays $278; keep requires_confirmation for that item. Dollar symbols have no explicit ISO currency code."
         },
         "evidence": [
           {
             "id": "advancedmd-pricing-20261217",
             "url": "https://www.advancedmd.com/software-pricing/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-17",
+            "checkedAt": "2026-12-23",
             "supports": [
               "AdvancedMD pricing is based on per-provider/per-month licensing.",
               "Medical specialties range from $429 to $1,070/provider/month.",
               "Mental health ranges from $130 to $399/provider/month.",
               "Physical medicine and addiction medicine are displayed at $399/provider/month.",
-              "MedSpa is displayed at $278/provider/month.",
+              "MedSpa is displayed at $279/provider/month.",
               "Revenue cycle management is displayed at 4–8% of collections.",
-              "The official page uses dollar symbols without explicitly stating an ISO currency code."
+              "The official page uses dollar symbols without explicitly stating an ISO currency code.",
+              "The official pricing page does not state trial availability; trial status remains unknown."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official AdvancedMD pricing page. Published dollar ranges remain text-only because ISO currency is not explicitly stated; RCM is percentage-of-collections pricing."
+            "notes": "Official AdvancedMD pricing page rechecked 2026-12-23; pricing bands and MedSpa rate updated. Dollar ranges remain text-only because ISO currency is not explicit."
+          },
+          {
+            "id": "advancedmd-live-pricing-2026-12-29",
+            "url": "https://www.advancedmd.com/software-pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "Medical Specialties pricing is $429–$1,070 per provider/month.",
+              "Mental Health pricing is $130–$399 per provider/month.",
+              "Physical Medicine and Addiction Medicine are each displayed at $399 per provider/month.",
+              "MedSpa is displayed at $278 per provider/month.",
+              "Billing Services pricing is $229–$1,070 per provider/month.",
+              "Practice Management encounter pricing is $0.87–$1.74 per claim.",
+              "Practice Management bundled with EHR encounter pricing is $1.08–$2.17 per claim.",
+              "The page displays dollar symbols without explicitly identifying an ISO currency code."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official AdvancedMD pricing page captured 2026-12-29. Per-provider monthly fees are kept separate from per-claim usage pricing; 4–8% RCM fee from prior evidence was not reconfirmed in this capture."
+          },
+          {
+            "id": "advancedmd-pricing-20261229-live-review",
+            "url": "https://www.advancedmd.com/software-pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "- Alexandria credits (included in billed): 0",
+              "- Get an instant quote you can print and share",
+              "[Explore Services & Pricing](https://www.advancedmd.com/revenue-cycle-management/price-quote/)",
+              "Pricing is based on per provider/per month. A provider is defined as a mid-level clinician or higher.",
+              "| Medical Specialties | $429-$1,070/provider per month |",
+              "| Mental Health | $130-$399/provider per month |",
+              "| Physical Medicine | $399/provider per month |",
+              "| Addiction Medicine | $399/provider per month |"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Existing Firecrawl batch 004 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "advancedmd-pricing-current-2026-12-30",
+            "url": "https://www.advancedmd.com/software-pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Pricing is per provider/month: Medical Specialties $429–$1,070; Mental Health $130–$399; Physical Medicine $399; Addiction Medicine $399; MedSpa $278.",
+              "RCM Services are 4–8% of collections; Billing Services $229–$1,070/provider/month.",
+              "Practice Management encounter pricing $0.87–$1.74/claim; Practice Management plus EHR $1.08–$2.17/claim.",
+              "Bundled software can save up to 40%.",
+              "The pricing table shows MedSpa $278 while a separate FAQ answer says $279; preserve the conflict.",
+              "Dollar symbols are shown without explicit ISO currency code."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official AdvancedMD pricing page rechecked 2026-12-23; current specialty pricing bands and MedSpa amount refreshed. ISO currency remains unconfirmed; profile remains in_progress. Free-plan availability remains unknown because the official pricing page does not establish a free tier."
         }
       }
     }

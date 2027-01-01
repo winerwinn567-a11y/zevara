@@ -1,0 +1,22 @@
+# D1.6 official-source reconciliation — IDs 481–490 (2026-12-27)
+
+Ten profiles checked against current official pricing pages, support articles and billing documentation. This is vendor-source reconciliation, not independent human approval. All remain `in_progress`.
+
+| ID | Product | Official-source findings and disposition |
+|---:|---|---|
+| 481 | Redpanda | Community free/self-managed. Serverless usage-based example: $0.10/cluster-hour, $0.0015/partition-hour, $0.045/GB written, $0.04/GB read, $0.09/GB-month retention. Dedicated/BYOC configuration or quote. Source: https://www.redpanda.com/data-streaming/price-estimator |
+| 482 | Formstack | Forms $83/month annual or $99 monthly (1 builder, 25 forms, 1,000 submissions/form, 2GB); Suite $250 annual/$299 monthly (3 builders, 100 forms, 5,000 submissions/form, 10GB, 250 document deliveries, unlimited eSignatures); Salesforce/Enterprise custom. Annual saves 2 months. Source: https://www.formstack.com/pricing |
+| 483 | Paperform | Free forever: 30 submissions/month, 3 signed docs, 5K automation credits, 100MB. Pro $49/month billed annually; Business $124/month annual; Enterprise custom. All paid plans 7-day trial, no card. Source: https://paperform.co/pricing/ |
+| 484 | Fillout | Free $0: 1,000 responses/month, unlimited forms/seats. Starter $15/month or $180/year (2K responses); Pro $40/$480 (5K); Business $75/$900 (unlimited responses). Annual saves 20%; no per-seat charge. Source: https://www.fillout.com/pricing |
+| 485 | Tally | Free forever with unlimited forms/responses under fair use. Pro current live page $24/month vs Help Center $29/month/$290 annual; Business live $74 vs Help Center $89/$890 annual. Paid prices left null/requires_confirmation due official source conflict. Sources: https://tally.so/pricing and https://tally.so/help/plans-and-pricing |
+| 486 | Wufoo | Free 5 forms/100 entries/1 user. Starter $16.25/month annual ($195/year), 10 forms/1K entries; Professional $33.25 ($399/year), unlimited forms/5K entries/5 users; Advanced $83.25 ($999/year), 25K entries/20 users; Ultimate $210.25 ($2,523/year), 200K entries/60 users. Annual saves 25%. Source: https://www.wufoo.com/pricing/ |
+| 487 | FormAssembly | Collect 1 admin/1 standard user/12K responses/year/600 docs; Automate 1 admin/5 standard/60K responses/3K docs; Enterprise 5 admins/10 standard/unlimited; Gov Cloud 5 admins/10 standard/tiered responses/1K docs. No public list prices; custom quote, add-on packs/overages. Source: https://www.formassembly.com/pricing/ |
+| 488 | Cognito Forms | Individual Free 1 user/100 entries/100MB; Pro $19 annual/$24 monthly (2K entries/1GB); Team $49/$62 (5 users/10K entries/10GB); Business $99/$129 (10 users/25K/50GB); Enterprise $149/$199 (20 users/unlimited entries/100GB). Paid trial CTA, no card; duration not stated. Source: https://www.cognitoforms.com/pricing |
+| 489 | Productboard Spark | Included in all Productboard plans. Free 50 credits/month; Plus $25 monthly/$19 annual per maker (250 credits); Business $75/$59 (500); Enterprise custom (1,500 base + 800/maker). Credits pooled across workspace; 14-day trial includes 500 credits/maker. Source: https://support.productboard.com/hc/en-us/articles/48438638045459-Spark-pricing-and-billing-FAQ |
+| 490 | Canny | Free up to 25 tracked users, unlimited feedback, max 5 owner/manager admins. Pro $99 monthly/$79 annual for 100 tracked users, scales by tracked-user increments; Business custom for 5,000+ tracked users. Autopilot credits uncapped on current plans; legacy Starter/Growth grandfathered. Source: https://help.canny.io/en/articles/9131812-canny-s-billing-plans |
+
+## Batch disposition
+- IDs 481–490: 10/10 official-source reconciliations recorded.
+- Corrections: Redpanda current Serverless consumption meters; Formstack Forms/Suite prices and quotas; Paperform 7-day no-card trial; Fillout annual/monthly tiers; Tally price conflict preserved as requires_confirmation; Wufoo current annual prices and entry limits; FormAssembly usage quotas and quote-only status; Cognito current price/entry/storage tiers; Productboard Spark included credits and pooled billing; Canny tracked-user pricing.
+- Static consistency check: no duplicate evidence IDs and no missing evidence references.
+- Latest changes not CI-passed; automated CI did not trigger. No profile independently verified.

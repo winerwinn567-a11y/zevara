@@ -95,14 +95,14 @@
           "pricingModel": "mixed",
           "freePlan": "yes",
           "freeTrial": "no",
-          "currency": null,
-          "region": "Official vendor sources checked 2026-12-17; currencies normalized only where official evidence explicitly identifies USD.",
-          "startingPrice": null,
-          "billingInterval": "unknown",
+          "currency": "USD",
+          "region": "Langfuse Cloud official pricing; USD explicitly defined by Cloud Credit.",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
           "billingUnit": "See individual plan entries; product tiers and usage units differ.",
           "minimumSeats": null,
           "pricingPageUrl": "https://langfuse.com/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
@@ -111,11 +111,10 @@
               "price": 0,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Free cloud tier; 50,000 units/month, 30-day history and 2 users.",
+              "billingUnit": "Free cloud tier; 50k units/month, 30 days data access, 2 users; no credit card.",
               "evidenceRefs": [
-                "vendor-pricing-1006-2026-12-17"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1006-2026-12-31"
+              ]
             },
             {
               "name": "Core",
@@ -123,11 +122,10 @@
               "price": 29,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "$29/month; 100,000 units included and 90-day history. Langfuse credits are explicitly stated as equivalent to one US dollar.",
+              "billingUnit": "100k units/month included, additional $8/100k units; 90 days data access; unlimited users.",
               "evidenceRefs": [
-                "vendor-pricing-1006-2026-12-17"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1006-2026-12-31"
+              ]
             },
             {
               "name": "Pro",
@@ -135,23 +133,10 @@
               "price": 199,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "$199/month; 100,000 units included and 3-year history. Langfuse credits are explicitly stated as equivalent to one US dollar.",
+              "billingUnit": "100k units/month included, additional $8/100k units; 3 years data access; unlimited history and high rate limits.",
               "evidenceRefs": [
-                "vendor-pricing-1006-2026-12-17"
-              ],
-              "priceNotes": null
-            },
-            {
-              "name": "Teams add-on",
-              "status": "available",
-              "price": 300,
-              "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "Optional $300/month add-on. Langfuse credits are explicitly stated as equivalent to one US dollar.",
-              "evidenceRefs": [
-                "vendor-pricing-1006-2026-12-17"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1006-2026-12-31"
+              ]
             },
             {
               "name": "Enterprise",
@@ -159,28 +144,48 @@
               "price": 2499,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Enterprise tier displayed at $2,499/month; Langfuse credits are explicitly stated as equivalent to one US dollar.",
+              "billingUnit": "$2,499/month; enterprise support, audit logs, SCIM API and SLA.",
               "evidenceRefs": [
-                "vendor-pricing-1006-2026-12-17"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1006-2026-12-31"
+              ]
             },
             {
-              "name": "Open-source self-hosted",
+              "name": "Teams add-on",
+              "status": "available",
+              "price": 300,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "Optional $300/month add-on for enterprise SSO, SSO enforcement, RBAC and dedicated Slack support.",
+              "evidenceRefs": [
+                "official-pricing-refresh-1006-2026-12-31"
+              ]
+            },
+            {
+              "name": "Open Source self-hosted",
               "status": "available",
               "price": null,
               "currency": null,
               "billingInterval": "unknown",
-              "billingUnit": "Self-hosted open-source edition; infrastructure and operating costs are separate.",
+              "billingUnit": "Free self-hosted core platform under MIT license; infrastructure and operations are separate.",
               "evidenceRefs": [
-                "vendor-pricing-1006-2026-12-17"
-              ],
-              "priceNotes": null
+                "official-selfhost-refresh-1006-2026-12-31"
+              ]
+            },
+            {
+              "name": "Self-hosted Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing; additional management APIs, RBAC, retention policies, audit logs and support.",
+              "evidenceRefs": [
+                "official-selfhost-refresh-1006-2026-12-31"
+              ]
             }
           ],
           "freePlanEvidenceRefs": [
-            "vendor-pricing-1006-2026-12-17",
-            "vendor-product-1006-2026-12-17"
+            "official-pricing-refresh-1006-2026-12-31",
+            "official-selfhost-refresh-1006-2026-12-31"
           ],
           "limits": [
             {
@@ -192,7 +197,8 @@
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "vendor-pricing-1006-2026-12-17"
+                "vendor-pricing-1006-2026-12-17",
+                "official-pricing-refresh-1006-2026-12-31"
               ]
             },
             {
@@ -204,7 +210,8 @@
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "vendor-pricing-1006-2026-12-17"
+                "vendor-pricing-1006-2026-12-17",
+                "official-pricing-refresh-1006-2026-12-31"
               ]
             },
             {
@@ -216,12 +223,13 @@
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "vendor-pricing-1006-2026-12-17"
+                "vendor-pricing-1006-2026-12-17",
+                "official-pricing-refresh-1006-2026-12-31"
               ]
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Pricing tiers include cloud and self-hosted availability. Langfuse documents that one credit equals one US dollar, allowing explicit USD normalization."
+          "pricingNotes": "Cloud: Hobby free, Core $29/mo, Pro $199/mo, Enterprise $2,499/mo, optional Teams add-on $300/mo; usage is metered per unit with graduated overage rates. Self-hosted OSS is free under MIT; self-hosted Enterprise custom. Currency normalized to USD because one Cloud Credit is explicitly defined as US$1."
         },
         "evidence": [
           {
@@ -247,14 +255,39 @@
             ],
             "reviewer": null,
             "notes": "Official product source; draft evidence only, independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-1006-2026-12-31",
+            "url": "https://langfuse.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current Langfuse Cloud plans: Hobby free (50k units/month, 30-day data access, 2 users); Core $29/month (100k units, 90-day access); Pro $199/month (100k units, 3-year access); Enterprise $2,499/month; optional Teams add-on $300/month.",
+              "Additional usage is $8/100k units initially, with graduated lower volume rates. Official page defines one Langfuse Cloud Credit as one US dollar, supporting USD normalization."
+            ],
+            "reviewer": null,
+            "notes": "Current Langfuse pricing page rechecked 2026-12-31; one credit explicitly equals USD 1."
+          },
+          {
+            "id": "official-selfhost-refresh-1006-2026-12-31",
+            "url": "https://langfuse.com/pricing-self-host",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Langfuse OSS self-hosted includes core platform features free under MIT; self-hosted Enterprise is custom pricing with added management APIs, RBAC, retention, audit logs and support."
+            ],
+            "reviewer": null,
+            "notes": "Current official self-hosted pricing rechecked 2026-12-31."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source enrichment. Independent verification still required; do not mark verified."
+          "notes": "Draft official-source enrichment. Independent verification still required; do not mark verified. Official sources rechecked 2026-12-31; profile remains in_progress pending independent verification."
         },
         "trust": {
           "securityClaims": [],
@@ -362,37 +395,37 @@
         "pricing": {
           "pricingModel": "free",
           "freePlan": "yes",
-          "freeTrial": "unknown",
+          "freeTrial": "no",
           "currency": null,
           "region": "Official vendor sources checked 2026-12-17; currencies normalized only where official evidence explicitly identifies USD.",
           "startingPrice": null,
           "billingInterval": "unknown",
           "billingUnit": "See individual plan entries; product tiers and usage units differ.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://phoenix.arize.com/",
-          "checkedAt": "2026-12-17",
+          "pricingPageUrl": "https://arize.com/compare/",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
-              "name": "Phoenix open source / self-hosted",
+              "name": "Phoenix OSS self-hosted",
               "status": "available",
               "price": null,
               "currency": null,
               "billingInterval": "unknown",
-              "billingUnit": "Free and open-source Phoenix project; self-hosted infrastructure costs are separate.",
+              "billingUnit": "Free open-source software; all Phoenix features are free to self-host with no seat fees, usage caps or license key. Infrastructure is user-managed.",
               "evidenceRefs": [
-                "vendor-pricing-1007-2026-12-17"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1007-2026-12-31",
+                "official-docs-refresh-1007-2026-12-31"
+              ]
             }
           ],
           "freePlanEvidenceRefs": [
-            "vendor-pricing-1007-2026-12-17",
-            "vendor-product-1007-2026-12-17"
+            "official-pricing-refresh-1007-2026-12-31",
+            "official-docs-refresh-1007-2026-12-31"
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Phoenix is distinct from the commercial Arize AX product. This profile records Phoenix only; no standalone paid Phoenix price was found in the official sources checked."
+          "pricingNotes": "Phoenix is free open-source and self-hosted, with no seat fees, usage caps or license key. Arize AX is a separate commercial managed SaaS/self-hosted product; its AX Free/Pro/Enterprise prices are not attributed to Phoenix."
         },
         "evidence": [
           {
@@ -418,14 +451,39 @@
             ],
             "reviewer": null,
             "notes": "Official product source; draft evidence only, independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-1007-2026-12-31",
+            "url": "https://arize.com/compare/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Arize comparison page explicitly distinguishes Phoenix (free and self-hosted, no feature gates/usage caps) from Arize AX (commercial managed SaaS or self-hosted product).",
+              "AX is a separate product; its free/pro/enterprise prices must not be attributed to Phoenix."
+            ],
+            "reviewer": null,
+            "notes": "Current Arize product/pricing comparison rechecked 2026-12-31."
+          },
+          {
+            "id": "official-docs-refresh-1007-2026-12-31",
+            "url": "https://arize.com/docs/phoenix",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Phoenix docs say all features are free to self-host with no seat fees, usage limits or license key; infrastructure is user-managed."
+            ],
+            "reviewer": null,
+            "notes": "Current official Phoenix docs rechecked 2026-12-31."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source enrichment. Independent verification still required; do not mark verified."
+          "notes": "Draft official-source enrichment. Independent verification still required; do not mark verified. Official sources rechecked 2026-12-31; profile remains in_progress pending independent verification."
         },
         "trust": {
           "securityClaims": [],
@@ -531,15 +589,15 @@
         "pricing": {
           "pricingModel": "mixed",
           "freePlan": "yes",
-          "freeTrial": "unknown",
+          "freeTrial": "no",
           "currency": null,
           "region": "Official vendor sources checked 2026-12-17; currencies normalized only where official evidence explicitly identifies USD.",
           "startingPrice": null,
-          "billingInterval": "unknown",
+          "billingInterval": "monthly",
           "billingUnit": "See individual plan entries; product tiers and usage units differ.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.braintrust.dev/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
@@ -548,9 +606,9 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Displayed as $0/month; currency code not explicit in source.",
+              "billingUnit": "Free $0/month; 1 GB processed data, 10k scores, 14-day retention; overages $4/GB and $2.50/1k scores. No card required.",
               "evidenceRefs": [
-                "vendor-pricing-1008-2026-12-17"
+                "official-pricing-refresh-1008-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -560,9 +618,9 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Displayed as $249/month; currency code not explicit in source. Usage and data overages may apply.",
+              "billingUnit": "$249/month; 5 GB processed data, 50k scores, 30-day retention; overages $3/GB, $1.50/1k scores and $0.50/GB/month retention.",
               "evidenceRefs": [
-                "vendor-pricing-1008-2026-12-17"
+                "official-pricing-refresh-1008-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -574,18 +632,17 @@
               "billingInterval": "custom",
               "billingUnit": "Custom enterprise pricing; contact sales.",
               "evidenceRefs": [
-                "vendor-pricing-1008-2026-12-17"
+                "official-pricing-refresh-1008-2026-12-31"
               ],
               "priceNotes": null
             }
           ],
           "freePlanEvidenceRefs": [
-            "vendor-pricing-1008-2026-12-17",
-            "vendor-product-1008-2026-12-17"
+            "official-pricing-refresh-1008-2026-12-31"
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "The official page displays dollar-denominated amounts but does not explicitly identify an ISO currency in the evidence captured; numeric prices are therefore left null."
+          "pricingNotes": "Starter free and Pro $249/month; Enterprise custom. Usage charges are separate for processed data, scores and retention. Dollar-symbol prices remain unnormalized because the page does not explicitly identify ISO currency. Qualifying startups may receive 6–12 months free on Pro; this is a program, not a standard trial."
         },
         "evidence": [
           {
@@ -611,14 +668,27 @@
             ],
             "reviewer": null,
             "notes": "Official product source; draft evidence only, independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-1008-2026-12-31",
+            "url": "https://www.braintrust.dev/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current Braintrust pricing: Starter $0/month, 1 GB processed data, 10k scores and 14-day retention; Pro $249/month, 5 GB data, 50k scores and 30-day retention; Enterprise custom.",
+              "Overages: Starter $4/GB and $2.50/1k scores; Pro $3/GB, $1.50/1k scores and $0.50/GB/month retention. Unlimited users, projects and datasets; no card for Starter."
+            ],
+            "reviewer": null,
+            "notes": "Current Braintrust pricing page rechecked 2026-12-31; dollar symbol is not ISO-qualified."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source enrichment. Independent verification still required; do not mark verified."
+          "notes": "Draft official-source enrichment. Independent verification still required; do not mark verified. Official sources rechecked 2026-12-31; profile remains in_progress pending independent verification."
         },
         "trust": {
           "securityClaims": [],
@@ -660,7 +730,7 @@
           "productName": "Humanloop",
           "productUrl": "https://humanloop.com/",
           "officialHomepageUrl": "https://humanloop.com/",
-          "lifecycleStatus": "active",
+          "lifecycleStatus": "discontinued",
           "formerlyKnownAs": []
         },
         "overview": {
@@ -722,87 +792,22 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "free_trial",
+          "pricingModel": "unknown",
           "freePlan": "unknown",
-          "freeTrial": "yes",
+          "freeTrial": "no",
           "currency": null,
-          "region": "Official vendor sources checked 2026-12-17; currencies normalized only where official evidence explicitly identifies USD.",
+          "region": null,
           "startingPrice": null,
           "billingInterval": "unknown",
-          "billingUnit": "See individual plan entries; product tiers and usage units differ.",
+          "billingUnit": "Humanloop platform was sunset; billing stopped 2025-07-30 and service ended 2025-09-08.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://humanloop.com/pricing",
-          "checkedAt": "2026-12-17",
-          "status": "current",
-          "plans": [
-            {
-              "name": "Free trial",
-              "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "Trial includes 2 members, 50 evaluation runs and 10,000 logs per month; model provider usage is billed separately.",
-              "evidenceRefs": [
-                "vendor-pricing-1009-2026-12-17"
-              ],
-              "priceNotes": null
-            },
-            {
-              "name": "Enterprise",
-              "status": "custom_quote",
-              "price": null,
-              "currency": null,
-              "billingInterval": "custom",
-              "billingUnit": "Custom enterprise plan; private deployment and sales-led contracting.",
-              "evidenceRefs": [
-                "vendor-pricing-1009-2026-12-17"
-              ],
-              "priceNotes": null
-            }
-          ],
-          "freeTrialEvidenceRefs": [
-            "vendor-pricing-1009-2026-12-17"
-          ],
-          "limits": [
-            {
-              "metric": "Members",
-              "planName": "Free trial",
-              "value": 2,
-              "unit": "members",
-              "period": "trial",
-              "appliesTo": "free_trial",
-              "status": "available",
-              "evidenceRefs": [
-                "vendor-pricing-1009-2026-12-17"
-              ]
-            },
-            {
-              "metric": "Evaluation runs",
-              "planName": "Free trial",
-              "value": 50,
-              "unit": "runs",
-              "period": "trial",
-              "appliesTo": "free_trial",
-              "status": "available",
-              "evidenceRefs": [
-                "vendor-pricing-1009-2026-12-17"
-              ]
-            },
-            {
-              "metric": "Logs",
-              "planName": "Free trial",
-              "value": 10000,
-              "unit": "logs",
-              "period": "per month",
-              "appliesTo": "free_trial",
-              "status": "available",
-              "evidenceRefs": [
-                "vendor-pricing-1009-2026-12-17"
-              ]
-            }
-          ],
+          "pricingPageUrl": null,
+          "checkedAt": "2026-12-31",
+          "status": "outdated",
+          "plans": [],
+          "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Official trial details are limited by member, evaluation-run and log-volume caps. Users provide their own model API key and pay model providers separately."
+          "pricingNotes": "Humanloop is discontinued. Official migration guide states billing stopped 2025-07-30 and platform sunset/data deletion on 2025-09-08. Historical trial limits are not currently purchasable; do not publish them as active pricing."
         },
         "evidence": [
           {
@@ -828,14 +833,27 @@
             ],
             "reviewer": null,
             "notes": "Official product source; draft evidence only, independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-1009-2026-12-31",
+            "url": "https://humanloop.com/docs/guides/migrating-from-humanloop",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Humanloop's official migration guide says the platform was sunset on 2025-09-08; billing stopped 2025-07-30; accounts and associated data were scheduled for permanent deletion on 2025-09-08.",
+              "The guide directs users to export data and recommends alternatives including Langfuse and Braintrust."
+            ],
+            "reviewer": null,
+            "notes": "Official Humanloop migration guide confirms service sunset; no current pricing is applicable."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source enrichment. Independent verification still required; do not mark verified."
+          "notes": "Draft official-source enrichment. Independent verification still required; do not mark verified. Official sources rechecked 2026-12-31; profile remains in_progress pending independent verification. Official platform sunset confirmed; lifecycleStatus discontinued. Full profile remains in_progress pending catalog QA."
         },
         "trust": {
           "securityClaims": [],
@@ -950,8 +968,8 @@
           "billingInterval": "unknown",
           "billingUnit": "See individual plan entries; product tiers and usage units differ.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://www.promptfoo.dev/pricing",
-          "checkedAt": "2026-12-17",
+          "pricingPageUrl": "https://www.promptfoo.dev/pricing/",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
@@ -962,7 +980,7 @@
               "billingInterval": "unknown",
               "billingUnit": "Community edition is free forever and open source; up to 10,000 red-team probes/month as stated on official pricing page.",
               "evidenceRefs": [
-                "vendor-pricing-1010-2026-12-17"
+                "official-pricing-refresh-1010-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -974,7 +992,7 @@
               "billingInterval": "custom",
               "billingUnit": "Custom enterprise pricing.",
               "evidenceRefs": [
-                "vendor-pricing-1010-2026-12-17"
+                "official-pricing-refresh-1010-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -986,14 +1004,13 @@
               "billingInterval": "custom",
               "billingUnit": "Custom on-premise deployment pricing.",
               "evidenceRefs": [
-                "vendor-pricing-1010-2026-12-17"
+                "official-pricing-refresh-1010-2026-12-31"
               ],
               "priceNotes": null
             }
           ],
           "freePlanEvidenceRefs": [
-            "vendor-pricing-1010-2026-12-17",
-            "vendor-product-1010-2026-12-17"
+            "official-pricing-refresh-1010-2026-12-31"
           ],
           "limits": [
             {
@@ -1005,12 +1022,13 @@
               "appliesTo": "free_plan",
               "status": "available",
               "evidenceRefs": [
-                "vendor-pricing-1010-2026-12-17"
+                "vendor-pricing-1010-2026-12-17",
+                "official-pricing-refresh-1010-2026-12-31"
               ]
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Community features are available locally and self-hosted. Enterprise and on-premise pricing are custom; no public numeric amount found."
+          "pricingNotes": "Community is free and open source, runnable locally or self-hosted. Enterprise and On-Premise are custom. The official pricing page states 10,000 red-team probes/month for signed-out usage; no paid numeric price or trial is published."
         },
         "evidence": [
           {
@@ -1036,14 +1054,27 @@
             ],
             "reviewer": null,
             "notes": "Official product source; draft evidence only, independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-1010-2026-12-31",
+            "url": "https://www.promptfoo.dev/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current Promptfoo pricing: Community is free and open source with core evaluation, supported model providers, red-teaming, local/self-hosted use and vulnerability scanning; Enterprise and On-Premise are custom pricing.",
+              "Signed-out users receive a monthly red-team probe limit; the official pricing page currently states 10,000 probes/month in its FAQ."
+            ],
+            "reviewer": null,
+            "notes": "Current official pricing page rechecked 2026-12-31."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source enrichment. Independent verification still required; do not mark verified."
+          "notes": "Draft official-source enrichment. Independent verification still required; do not mark verified. Official sources rechecked 2026-12-31; profile remains in_progress pending independent verification."
         },
         "trust": {
           "securityClaims": [],
@@ -1155,118 +1186,126 @@
           "currency": null,
           "region": "Official vendor sources checked 2026-12-17; currencies normalized only where official evidence explicitly identifies USD.",
           "startingPrice": null,
-          "billingInterval": "unknown",
+          "billingInterval": "monthly",
           "billingUnit": "See individual plan entries; product tiers and usage units differ.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.confident-ai.com/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
-              "name": "Free",
+              "name": "DeepEval Open Source",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "unknown",
+              "billingUnit": "Apache 2.0 open-source framework, free to use for any purpose.",
+              "evidenceRefs": [
+                "official-product-refresh-1011-2026-12-31"
+              ]
+            },
+            {
+              "name": "Confident AI Free",
               "status": "available",
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Official page displays $0; ISO currency not explicitly identified. Includes 2 seats, 1 project, 5 test runs/week and 1GB observability data/month.",
+              "billingUnit": "Free forever; 2 seats, 1 project, 5 test runs/week, 1 GB observability data/month.",
               "evidenceRefs": [
-                "vendor-pricing-1011-2026-12-17"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1011-2026-12-31",
+                "official-product-refresh-1011-2026-12-31"
+              ]
             },
             {
-              "name": "Starter",
+              "name": "Confident AI Starter",
               "status": "available",
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Displayed as $200/month; currency code not explicit in source.",
+              "billingUnit": "Displayed $200/month per organization; 5 projects, 5 GB observability data/month, 7,500 evaluations/month; overages $1/GB and $1/1,000 evaluations.",
               "evidenceRefs": [
-                "vendor-pricing-1011-2026-12-17"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1011-2026-12-31"
+              ]
             },
             {
-              "name": "Team",
+              "name": "Confident AI Team",
               "status": "available",
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Displayed as $2,000/month; currency code not explicit in source.",
+              "billingUnit": "Displayed $2,000/month per organization; unlimited projects, 75 GB observability data/month, 75,000 evaluations/month.",
               "evidenceRefs": [
-                "vendor-pricing-1011-2026-12-17"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1011-2026-12-31"
+              ]
             },
             {
-              "name": "Team++",
+              "name": "Confident AI Enterprise",
               "status": "custom_quote",
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom contracting; contact sales.",
+              "billingUnit": "Custom pricing, data volume, evaluation volume, retention and deployment.",
               "evidenceRefs": [
-                "vendor-pricing-1011-2026-12-17"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1011-2026-12-31"
+              ]
             }
           ],
           "freePlanEvidenceRefs": [
-            "vendor-pricing-1011-2026-12-17",
-            "vendor-product-1011-2026-12-17"
+            "official-pricing-refresh-1011-2026-12-31",
+            "official-product-refresh-1011-2026-12-31"
           ],
           "limits": [
             {
               "metric": "Seats",
-              "planName": "Free",
+              "planName": "Confident AI Free",
               "value": 2,
               "unit": "seats",
               "period": "plan",
               "appliesTo": "free_plan",
               "status": "available",
               "evidenceRefs": [
-                "vendor-pricing-1011-2026-12-17"
+                "official-pricing-refresh-1011-2026-12-31"
               ]
             },
             {
               "metric": "Projects",
-              "planName": "Free",
+              "planName": "Confident AI Free",
               "value": 1,
               "unit": "project",
               "period": "plan",
               "appliesTo": "free_plan",
               "status": "available",
               "evidenceRefs": [
-                "vendor-pricing-1011-2026-12-17"
+                "official-pricing-refresh-1011-2026-12-31"
               ]
             },
             {
               "metric": "Test runs",
-              "planName": "Free",
+              "planName": "Confident AI Free",
               "value": 5,
               "unit": "runs",
               "period": "per week",
               "appliesTo": "free_plan",
               "status": "available",
               "evidenceRefs": [
-                "vendor-pricing-1011-2026-12-17"
+                "official-pricing-refresh-1011-2026-12-31"
               ]
             },
             {
               "metric": "Observability data",
-              "planName": "Free",
+              "planName": "Confident AI Free",
               "value": 1,
               "unit": "GB",
               "period": "per month",
               "appliesTo": "free_plan",
               "status": "available",
               "evidenceRefs": [
-                "vendor-pricing-1011-2026-12-17"
+                "official-pricing-refresh-1011-2026-12-31"
               ]
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Official pricing displays dollar amounts, but the retrieved source did not explicitly identify ISO currency; paid prices are not normalized. DeepEval and Confident AI are treated as product/framework and hosted platform pricing as shown by vendor."
+          "pricingNotes": "DeepEval itself is Apache 2.0 open-source and free. Confident AI is a separate hosted platform with Free, Starter ($200/month), Team ($2,000/month) and Enterprise custom; usage overages are separate. Dollar symbols remain text-only because ISO currency is not explicit."
         },
         "evidence": [
           {
@@ -1292,14 +1331,39 @@
             ],
             "reviewer": null,
             "notes": "Official product source; draft evidence only, independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-1011-2026-12-31",
+            "url": "https://www.confident-ai.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Confident AI Free is $0 forever: 2 seats, 1 project, 5 test runs/week, 1 GB observability data/month. Starter $200/month: 5 projects, 5 GB data/month, 7,500 evaluations/month. Team $2,000/month: unlimited projects, 75 GB data/month, 75,000 evaluations/month. Enterprise custom.",
+              "Usage overages start at $1/GB for observability data and $1/1,000 evaluations. Starter/Team billed per organization per month; annual discount available by sales."
+            ],
+            "reviewer": null,
+            "notes": "Current Confident AI pricing page rechecked 2026-12-31; dollar symbols not ISO-qualified."
+          },
+          {
+            "id": "official-product-refresh-1011-2026-12-31",
+            "url": "https://www.confident-ai.com/frameworks/deepeval",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "DeepEval is fully open source under Apache 2.0 and free to use; Confident AI is a separate hosted platform with its own free and paid plans."
+            ],
+            "reviewer": null,
+            "notes": "Current official DeepEval product page rechecked 2026-12-31."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source enrichment. Independent verification still required; do not mark verified."
+          "notes": "Draft official-source enrichment. Independent verification still required; do not mark verified. Official sources rechecked 2026-12-31; profile remains in_progress pending independent verification."
         },
         "trust": {
           "securityClaims": [],
@@ -1413,9 +1477,9 @@
           "billingInterval": "unknown",
           "billingUnit": "See individual plan entries; product tiers and usage units differ.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://docs.ragas.io/",
-          "checkedAt": "2026-12-17",
-          "status": "current",
+          "pricingPageUrl": null,
+          "checkedAt": "2026-12-31",
+          "status": "requires_confirmation",
           "plans": [
             {
               "name": "Open-source library",
@@ -1423,20 +1487,20 @@
               "price": null,
               "currency": null,
               "billingInterval": "unknown",
-              "billingUnit": "Open-source software library; no standalone commercial subscription pricing published in official documentation.",
+              "billingUnit": "Open-source Ragas evaluation library; install and run in your own environment. Model-provider and infrastructure costs are separate.",
               "evidenceRefs": [
-                "vendor-pricing-1012-2026-12-17"
-              ],
-              "priceNotes": null
+                "official-product-refresh-1012-2026-12-31",
+                "official-docs-refresh-1012-2026-12-31"
+              ]
             }
           ],
           "freePlanEvidenceRefs": [
-            "vendor-pricing-1012-2026-12-17",
-            "vendor-product-1012-2026-12-17"
+            "official-product-refresh-1012-2026-12-31",
+            "official-docs-refresh-1012-2026-12-31"
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Official documentation and project repository identify Ragas as an open-source library. No separately priced hosted subscription was established from the official sources checked."
+          "pricingNotes": "Ragas is an open-source library installed locally; model-provider and infrastructure costs are separate. No dedicated hosted pricing page or paid Ragas subscription was identified in current official sources; pricing status remains requires_confirmation."
         },
         "evidence": [
           {
@@ -1462,14 +1526,38 @@
             ],
             "reviewer": null,
             "notes": "Official product source; draft evidence only, independent review required."
+          },
+          {
+            "id": "official-product-refresh-1012-2026-12-31",
+            "url": "https://www.ragas.io/",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Ragas is described by its official homepage as an open-source library for evaluating and improving AI applications; the project is installable as a package and no separately priced hosted subscription is presented on the current official homepage."
+            ],
+            "reviewer": null,
+            "notes": "Current official Ragas homepage rechecked 2026-12-31; no separate SaaS price identified."
+          },
+          {
+            "id": "official-docs-refresh-1012-2026-12-31",
+            "url": "https://docs.ragas.io/en/latest/getstarted/quickstart/",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official quickstart installs Ragas locally with pip/uv and uses the customer's own model-provider API key; Ragas library itself has no subscription fee."
+            ],
+            "reviewer": null,
+            "notes": "Current official Ragas documentation rechecked 2026-12-31."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source enrichment. Independent verification still required; do not mark verified."
+          "notes": "Draft official-source enrichment. Independent verification still required; do not mark verified. Official sources rechecked 2026-12-31; profile remains in_progress pending independent verification."
         },
         "trust": {
           "securityClaims": [],
@@ -1582,11 +1670,11 @@
           "currency": null,
           "region": "Official vendor sources checked 2026-12-17; currencies normalized only where official evidence explicitly identifies USD.",
           "startingPrice": null,
-          "billingInterval": "unknown",
+          "billingInterval": "annually",
           "billingUnit": "See individual plan entries; product tiers and usage units differ.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.litellm.ai/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
@@ -1595,35 +1683,41 @@
               "price": null,
               "currency": null,
               "billingInterval": "unknown",
-              "billingUnit": "Free open-source gateway, self-hosted; infrastructure and model-provider costs are separate.",
+              "billingUnit": "Free forever, self-hosted; 100+ providers, virtual keys, budgets, spend tracking and rate limits. Infrastructure/model-provider costs are separate.",
               "evidenceRefs": [
-                "vendor-pricing-1013-2026-12-17"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1013-2026-12-31"
+              ]
             },
             {
               "name": "Enterprise",
               "status": "custom_quote",
               "price": null,
               "currency": null,
-              "billingInterval": "custom",
-              "billingUnit": "Annual enterprise contract; custom pricing based on gateway request capacity, deployment and support. Official page mentions a 30-day enterprise trial.",
+              "billingInterval": "annually",
+              "billingUnit": "Annual contract sized to annual gateway request capacity, deployment and support; never per token. Includes governance, SSO/SCIM, audit logs, multi-region and SLA.",
               "evidenceRefs": [
-                "vendor-pricing-1013-2026-12-17"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1013-2026-12-31"
+              ]
             }
           ],
           "freePlanEvidenceRefs": [
-            "vendor-pricing-1013-2026-12-17",
-            "vendor-product-1013-2026-12-17"
+            "official-pricing-refresh-1013-2026-12-31"
           ],
           "freeTrialEvidenceRefs": [
-            "vendor-pricing-1013-2026-12-17"
+            "official-pricing-refresh-1013-2026-12-31"
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Enterprise pricing is quote-based and capacity/deployment/support-dependent; it is not a per-token LiteLLM subscription price."
+          "pricingNotes": "LiteLLM OSS gateway is free to self-host. Enterprise is annual, custom by gateway request capacity/deployment/support, never per token. Instant 30-day Enterprise trial key; no card requirement stated.",
+          "trialDetails": {
+            "durationDays": 30,
+            "creditCardRequired": "unknown",
+            "trialType": "full_featured",
+            "notes": "Instant 30-day Enterprise trial key emailed by LiteLLM; payment method requirement not stated.",
+            "evidenceRefs": [
+              "official-pricing-refresh-1013-2026-12-31"
+            ]
+          }
         },
         "evidence": [
           {
@@ -1649,14 +1743,27 @@
             ],
             "reviewer": null,
             "notes": "Official product source; draft evidence only, independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-1013-2026-12-31",
+            "url": "https://www.litellm.ai/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "LiteLLM Open Source gateway is free forever to self-host with no license fee. Enterprise is annual and custom-sized to gateway request capacity, deployment architecture and support; never priced per token.",
+              "Official pricing FAQ offers an instant 30-day Enterprise trial key; no credit card requirement is stated on the pricing page."
+            ],
+            "reviewer": null,
+            "notes": "Current LiteLLM pricing page rechecked 2026-12-31."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source enrichment. Independent verification still required; do not mark verified."
+          "notes": "Draft official-source enrichment. Independent verification still required; do not mark verified. Official sources rechecked 2026-12-31; profile remains in_progress pending independent verification."
         },
         "trust": {
           "securityClaims": [],
@@ -1763,14 +1870,14 @@
           "pricingModel": "usage_based",
           "freePlan": "yes",
           "freeTrial": "no",
-          "currency": null,
-          "region": "Official vendor sources checked 2026-12-17; currencies normalized only where official evidence explicitly identifies USD.",
-          "startingPrice": null,
-          "billingInterval": "unknown",
+          "currency": "USD",
+          "region": "Official pricing page explicitly states USD.",
+          "startingPrice": 0,
+          "billingInterval": "monthly",
           "billingUnit": "See individual plan entries; product tiers and usage units differ.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.firecrawl.dev/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
@@ -1779,9 +1886,9 @@
               "price": 0,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "1,000 credits/month. Official pricing page explicitly identifies prices as USD.",
+              "billingUnit": "1,000 credits/month, refreshed monthly; no card; 500 searches or 1,000 pages scraped.",
               "evidenceRefs": [
-                "vendor-pricing-1014-2026-12-17"
+                "official-pricing-refresh-1014-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -1791,11 +1898,36 @@
               "price": 19,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "5,000 credits/month; annual billing shows an effective $16/month. Official pricing page explicitly identifies prices as USD.",
+              "billingUnit": "5,000 credits/month; $19/month billed monthly or $16/month billed annually.",
               "evidenceRefs": [
-                "vendor-pricing-1014-2026-12-17"
+                "official-pricing-refresh-1014-2026-12-31"
               ],
-              "priceNotes": null
+              "priceNotes": null,
+              "priceOptions": [
+                {
+                  "price": 19,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "status": "current",
+                  "checkedAt": "2026-12-31",
+                  "region": "US",
+                  "evidenceRefs": [
+                    "official-pricing-refresh-1014-2026-12-31"
+                  ]
+                },
+                {
+                  "price": 16,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "status": "current",
+                  "checkedAt": "2026-12-31",
+                  "region": "US",
+                  "billingUnit": "monthly equivalent billed yearly",
+                  "evidenceRefs": [
+                    "official-pricing-refresh-1014-2026-12-31"
+                  ]
+                }
+              ]
             },
             {
               "name": "Standard",
@@ -1803,11 +1935,36 @@
               "price": 99,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "100,000 credits/month; annual billing shows an effective $83/month. Official pricing page explicitly identifies prices as USD.",
+              "billingUnit": "100,000 credits/month; $99/month billed monthly or $83/month billed annually.",
               "evidenceRefs": [
-                "vendor-pricing-1014-2026-12-17"
+                "official-pricing-refresh-1014-2026-12-31"
               ],
-              "priceNotes": null
+              "priceNotes": null,
+              "priceOptions": [
+                {
+                  "price": 99,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "status": "current",
+                  "checkedAt": "2026-12-31",
+                  "region": "US",
+                  "evidenceRefs": [
+                    "official-pricing-refresh-1014-2026-12-31"
+                  ]
+                },
+                {
+                  "price": 83,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "status": "current",
+                  "checkedAt": "2026-12-31",
+                  "region": "US",
+                  "billingUnit": "monthly equivalent billed yearly",
+                  "evidenceRefs": [
+                    "official-pricing-refresh-1014-2026-12-31"
+                  ]
+                }
+              ]
             },
             {
               "name": "Growth",
@@ -1815,11 +1972,36 @@
               "price": 399,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "500,000 credits/month; annual billing shows an effective $333/month. Official pricing page explicitly identifies prices as USD.",
+              "billingUnit": "500,000 credits/month; $399/month billed monthly or $333/month billed annually.",
               "evidenceRefs": [
-                "vendor-pricing-1014-2026-12-17"
+                "official-pricing-refresh-1014-2026-12-31"
               ],
-              "priceNotes": null
+              "priceNotes": null,
+              "priceOptions": [
+                {
+                  "price": 399,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "status": "current",
+                  "checkedAt": "2026-12-31",
+                  "region": "US",
+                  "evidenceRefs": [
+                    "official-pricing-refresh-1014-2026-12-31"
+                  ]
+                },
+                {
+                  "price": 333,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "status": "current",
+                  "checkedAt": "2026-12-31",
+                  "region": "US",
+                  "billingUnit": "monthly equivalent billed yearly",
+                  "evidenceRefs": [
+                    "official-pricing-refresh-1014-2026-12-31"
+                  ]
+                }
+              ]
             },
             {
               "name": "Scale",
@@ -1827,11 +2009,36 @@
               "price": 749,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "1,000,000 credits/month; annual billing shows an effective $599/month. Official pricing page explicitly identifies prices as USD.",
+              "billingUnit": "1,000,000 credits/month; $749/month billed monthly or $599/month billed annually.",
               "evidenceRefs": [
-                "vendor-pricing-1014-2026-12-17"
+                "official-pricing-refresh-1014-2026-12-31"
               ],
-              "priceNotes": null
+              "priceNotes": null,
+              "priceOptions": [
+                {
+                  "price": 749,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "status": "current",
+                  "checkedAt": "2026-12-31",
+                  "region": "US",
+                  "evidenceRefs": [
+                    "official-pricing-refresh-1014-2026-12-31"
+                  ]
+                },
+                {
+                  "price": 599,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "status": "current",
+                  "checkedAt": "2026-12-31",
+                  "region": "US",
+                  "billingUnit": "monthly equivalent billed yearly",
+                  "evidenceRefs": [
+                    "official-pricing-refresh-1014-2026-12-31"
+                  ]
+                }
+              ]
             },
             {
               "name": "Enterprise",
@@ -1841,14 +2048,13 @@
               "billingInterval": "custom",
               "billingUnit": "Custom enterprise pricing.",
               "evidenceRefs": [
-                "vendor-pricing-1014-2026-12-17"
+                "official-pricing-refresh-1014-2026-12-31"
               ],
               "priceNotes": null
             }
           ],
           "freePlanEvidenceRefs": [
-            "vendor-pricing-1014-2026-12-17",
-            "vendor-product-1014-2026-12-17"
+            "official-pricing-refresh-1014-2026-12-31"
           ],
           "limits": [
             {
@@ -1860,7 +2066,7 @@
               "appliesTo": "free_plan",
               "status": "available",
               "evidenceRefs": [
-                "vendor-pricing-1014-2026-12-17"
+                "official-pricing-refresh-1014-2026-12-31"
               ]
             },
             {
@@ -1872,7 +2078,7 @@
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "vendor-pricing-1014-2026-12-17"
+                "official-pricing-refresh-1014-2026-12-31"
               ]
             },
             {
@@ -1884,7 +2090,7 @@
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "vendor-pricing-1014-2026-12-17"
+                "official-pricing-refresh-1014-2026-12-31"
               ]
             },
             {
@@ -1896,7 +2102,7 @@
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "vendor-pricing-1014-2026-12-17"
+                "official-pricing-refresh-1014-2026-12-31"
               ]
             },
             {
@@ -1908,12 +2114,12 @@
               "appliesTo": "plan",
               "status": "available",
               "evidenceRefs": [
-                "vendor-pricing-1014-2026-12-17"
+                "official-pricing-refresh-1014-2026-12-31"
               ]
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Credit consumption varies by endpoint: scrape/crawl/map, search and browser interaction consume different credit amounts. USD explicitly confirmed by vendor."
+          "pricingNotes": "Current USD pricing effective 2026-12-21. Free 1k credits/mo; Hobby 5k ($19 monthly/$16 annual equivalent), Standard 100k ($99/$83), Growth 500k ($399/$333), Scale 1M ($749/$599), Enterprise custom. 1 credit per basic scrape/crawl/Map page; Search 2 credits/10 results; Interact 2–7 credits/min; 5 daily Agent runs free. Paid plan pay-as-you-go credits available."
         },
         "evidence": [
           {
@@ -1939,14 +2145,27 @@
             ],
             "reviewer": null,
             "notes": "Official product source; draft evidence only, independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-1014-2026-12-31",
+            "url": "https://www.firecrawl.dev/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current official pricing page effective 2026-12-21 explicitly states prices in USD. Free 1,000 credits/month; Hobby 5,000 credits $19/month or $16/month billed yearly; Standard 100,000 credits $99/month or $83 yearly; Growth 500,000 credits $399/month or $333 yearly; Scale 1,000,000 credits $749/month or $599 yearly; Enterprise custom.",
+              "1 credit = 1 basic scrape/crawl page or Map call; Search costs 2 credits per 10 results; Interact costs 2–7 credits per browser minute; 5 daily Agent runs free. Pay-as-you-go extra credits available."
+            ],
+            "reviewer": null,
+            "notes": "Current official Firecrawl pricing page effective 2026-12-21; USD explicitly stated."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source enrichment. Independent verification still required; do not mark verified."
+          "notes": "Draft official-source enrichment. Independent verification still required; do not mark verified. Official sources rechecked 2026-12-31; profile remains in_progress pending independent verification."
         },
         "trust": {
           "securityClaims": [],
@@ -2056,11 +2275,11 @@
           "currency": null,
           "region": "Official vendor sources checked 2026-12-17; currencies normalized only where official evidence explicitly identifies USD.",
           "startingPrice": null,
-          "billingInterval": "unknown",
+          "billingInterval": "usage_based",
           "billingUnit": "See individual plan entries; product tiers and usage units differ.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://exa.ai/pricing",
-          "checkedAt": "2026-12-17",
+          "pricingPageUrl": "https://exa.ai/pricing/",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
@@ -2069,11 +2288,11 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Free tier includes $10 in monthly credits plus a $10 bonus, with no card required; currency code not explicit in captured source.",
+              "billingUnit": "Free $10 credits/month plus $10 bonus; no payment method; 10 Search QPS, up to 100 results/search, 50 Agent concurrency.",
               "evidenceRefs": [
-                "vendor-pricing-1015-2026-12-17"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1015-2026-12-31",
+                "official-changelog-refresh-1015-2026-12-31"
+              ]
             },
             {
               "name": "Developer pay-as-you-go",
@@ -2081,23 +2300,22 @@
               "price": null,
               "currency": null,
               "billingInterval": "usage_based",
-              "billingUnit": "Search starts at $4 per 1,000 requests; currency code not explicit in captured source.",
+              "billingUnit": "Search from $4/1,000 requests; Lite $4/1k, Auto $7/1k, Deep $12/1k; Contents $1/1k pages; Monitors $2/1k; Agent $0.012–$1/run; Websets $0.10/ACU + $5/1k searches.",
               "evidenceRefs": [
-                "vendor-pricing-1015-2026-12-17"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1015-2026-12-31",
+                "official-changelog-refresh-1015-2026-12-31"
+              ]
             },
             {
               "name": "Growth",
               "status": "available",
               "price": null,
               "currency": null,
-              "billingInterval": "annually",
-              "billingUnit": "$1,000/month billed annually as prepaid credits; currency code not explicit in captured source.",
+              "billingInterval": "monthly",
+              "billingUnit": "$1,000/month or $10,000/year; 50 Search QPS, zero data retention, DPA, MSA and priority support.",
               "evidenceRefs": [
-                "vendor-pricing-1015-2026-12-17"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1015-2026-12-31"
+              ]
             },
             {
               "name": "Enterprise",
@@ -2107,14 +2325,13 @@
               "billingInterval": "custom",
               "billingUnit": "Custom enterprise pricing.",
               "evidenceRefs": [
-                "vendor-pricing-1015-2026-12-17"
-              ],
-              "priceNotes": null
+                "official-pricing-refresh-1015-2026-12-31"
+              ]
             }
           ],
           "freePlanEvidenceRefs": [
-            "vendor-pricing-1015-2026-12-17",
-            "vendor-product-1015-2026-12-17"
+            "official-pricing-refresh-1015-2026-12-31",
+            "official-changelog-refresh-1015-2026-12-31"
           ],
           "limits": [
             {
@@ -2126,7 +2343,8 @@
               "appliesTo": "free_plan",
               "status": "available",
               "evidenceRefs": [
-                "vendor-pricing-1015-2026-12-17"
+                "official-pricing-refresh-1015-2026-12-31",
+                "official-changelog-refresh-1015-2026-12-31"
               ]
             },
             {
@@ -2138,12 +2356,13 @@
               "appliesTo": "free_plan",
               "status": "available",
               "evidenceRefs": [
-                "vendor-pricing-1015-2026-12-17"
+                "official-pricing-refresh-1015-2026-12-31",
+                "official-changelog-refresh-1015-2026-12-31"
               ]
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Pricing page displays dollar-denominated credit and usage amounts, but the source evidence captured did not explicitly identify an ISO currency; numeric prices remain null. Per-product usage rates vary."
+          "pricingNotes": "Starter has $10 credits/month plus $10 bonus without payment method. Developer is pay-as-you-go; Search from $4/1k. Growth $1k/month or $10k/year. Product-specific endpoint rates vary; dollar symbols remain text-only pending ISO currency."
         },
         "evidence": [
           {
@@ -2169,14 +2388,39 @@
             ],
             "reviewer": null,
             "notes": "Official product source; draft evidence only, independent review required."
+          },
+          {
+            "id": "official-pricing-refresh-1015-2026-12-31",
+            "url": "https://exa.ai/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current official pricing: Starter free with $10 credits/month plus $10 bonus and no payment method; Developer pay-as-you-go with Search from $4/1,000 requests; Growth $1,000/month or $10,000/year; Enterprise custom.",
+              "Endpoint rates: Lite Search $4/1k, Auto Search $7/1k, Deep Search $12/1k, Contents $1/1k pages, Monitors $2/1k requests, Answer $5/1k requests; Agent $0.012–$1/run; Websets $0.10/ACU + $5/1k searches."
+            ],
+            "reviewer": null,
+            "notes": "Current official Exa pricing page rechecked 2026-12-31; dollar symbols are not ISO-qualified."
+          },
+          {
+            "id": "official-changelog-refresh-1015-2026-12-31",
+            "url": "https://exa.ai/docs/changelog",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official changelog says 2026-03-03 pricing update includes first 10 search results with contents and applies automatically; 2026-02-02 changelog describes keyless MCP free tier at 3 QPS and 150 calls/day."
+            ],
+            "reviewer": null,
+            "notes": "Current official Exa changelog rechecked 2026-12-31."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source enrichment. Independent verification still required; do not mark verified."
+          "notes": "Draft official-source enrichment. Independent verification still required; do not mark verified. Official sources rechecked 2026-12-31; profile remains in_progress pending independent verification."
         },
         "trust": {
           "securityClaims": [],

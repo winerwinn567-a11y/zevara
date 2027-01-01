@@ -56,7 +56,7 @@
           "apiAvailability": "public_api"
         },
         "pricing": {
-          "pricingModel": "mixed",
+          "pricingModel": "usage_based",
           "freePlan": "no",
           "freeTrial": "yes",
           "freeTrialEvidenceRefs": [
@@ -66,7 +66,7 @@
           "region": "USD prices. Trial API keys are free but rate-limited and non-production; Production API is pay-as-you-go; Model Vault is priced per dedicated instance.",
           "startingPrice": 0,
           "billingInterval": "usage_based",
-          "billingUnit": "Trial API free for evaluation; Production API billed by model tokens; Model Vault instances from $3/hour or $2,000/month.",
+          "billingUnit": "Trial API key is free for evaluation; Production API is pay-as-you-go by model and token type; Model Vault is metered by GPU instance-hour or contract commitment.",
           "status": "current",
           "plans": [
             {
@@ -89,59 +89,7 @@
               "currency": "USD",
               "billingInterval": "usage_based",
               "billingUnit": "Billed monthly by model-specific input/output tokens; production keys require approval and are charged in arrears.",
-              "priceFormula": "Model-specific token pricing; legacy Command examples $1.00/1M input and $2.00/1M output; current production model rates vary by model.",
-              "priceOptions": [],
-              "evidenceRefs": [
-                "cohere-pricing"
-              ]
-            },
-            {
-              "name": "Model Vault Embed 5 Fast Small",
-              "status": "available",
-              "price": 2000,
-              "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "Dedicated managed instance; $3/hour or $2,000/month for a small performance tier.",
-              "priceFormula": null,
-              "priceOptions": [],
-              "evidenceRefs": [
-                "cohere-pricing"
-              ]
-            },
-            {
-              "name": "Model Vault Embed 5 Fast Medium",
-              "status": "available",
-              "price": 3250,
-              "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "Dedicated managed instance; $5/hour or $3,250/month for a medium performance tier.",
-              "priceFormula": null,
-              "priceOptions": [],
-              "evidenceRefs": [
-                "cohere-pricing"
-              ]
-            },
-            {
-              "name": "Model Vault Rerank 4 Pro Large",
-              "status": "available",
-              "price": 6500,
-              "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "Dedicated managed instance; $10/hour or $6,500/month for a large performance tier.",
-              "priceFormula": null,
-              "priceOptions": [],
-              "evidenceRefs": [
-                "cohere-pricing"
-              ]
-            },
-            {
-              "name": "Model Vault Parse 5 XL",
-              "status": "available",
-              "price": 4300,
-              "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "Dedicated managed instance; $7/hour or $4,300/month for XL performance tier.",
-              "priceFormula": null,
+              "priceFormula": "Model-specific token pricing; consult live Cohere pricing table for current input/output rates. No universal API subscription fee.",
               "priceOptions": [],
               "evidenceRefs": [
                 "cohere-pricing"
@@ -159,62 +107,373 @@
               "evidenceRefs": [
                 "cohere-pricing"
               ]
+            },
+            {
+              "name": "Model Vault GPU L4 24GB",
+              "status": "available",
+              "price": 3,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "USD 3/GPU-hour on-demand list rate; promotional rate USD 1/GPU-hour through 2027-03-31; dedicated instance pricing; availability not guaranteed.",
+              "priceFormula": null,
+              "priceOptions": [
+                {
+                  "price": 3,
+                  "currency": "USD",
+                  "billingInterval": "usage_based",
+                  "status": "current",
+                  "checkedAt": "2026-12-27",
+                  "evidenceRefs": [
+                    "cohere-pricing-current-2026-12-27"
+                  ]
+                },
+                {
+                  "price": 1,
+                  "currency": "USD",
+                  "billingInterval": "usage_based",
+                  "status": "requires_confirmation",
+                  "checkedAt": "2026-12-27",
+                  "promotionDurationMonths": null,
+                  "promotionEligibility": "Promotional hourly price through 2027-03-31; GPU availability and confidential compute eligibility vary.",
+                  "evidenceRefs": [
+                    "cohere-pricing-current-2026-12-27"
+                  ]
+                }
+              ],
+              "evidenceRefs": [
+                "cohere-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "name": "Model Vault GPU A100 40GB",
+              "status": "available",
+              "price": 3.25,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "USD 3.25/GPU-hour on-demand list rate; promotional rate USD 2.25/GPU-hour through 2027-03-31; dedicated instance pricing; availability not guaranteed.",
+              "priceFormula": null,
+              "priceOptions": [
+                {
+                  "price": 3.25,
+                  "currency": "USD",
+                  "billingInterval": "usage_based",
+                  "status": "current",
+                  "checkedAt": "2026-12-27",
+                  "evidenceRefs": [
+                    "cohere-pricing-current-2026-12-27"
+                  ]
+                },
+                {
+                  "price": 2.25,
+                  "currency": "USD",
+                  "billingInterval": "usage_based",
+                  "status": "requires_confirmation",
+                  "checkedAt": "2026-12-27",
+                  "promotionDurationMonths": null,
+                  "promotionEligibility": "Promotional hourly price through 2027-03-31; GPU availability and confidential compute eligibility vary.",
+                  "evidenceRefs": [
+                    "cohere-pricing-current-2026-12-27"
+                  ]
+                }
+              ],
+              "evidenceRefs": [
+                "cohere-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "name": "Model Vault GPU A100 80GB",
+              "status": "available",
+              "price": 3.5,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "USD 3.5/GPU-hour on-demand list rate; promotional rate USD 2.25/GPU-hour through 2027-03-31; dedicated instance pricing; availability not guaranteed.",
+              "priceFormula": null,
+              "priceOptions": [
+                {
+                  "price": 3.5,
+                  "currency": "USD",
+                  "billingInterval": "usage_based",
+                  "status": "current",
+                  "checkedAt": "2026-12-27",
+                  "evidenceRefs": [
+                    "cohere-pricing-current-2026-12-27"
+                  ]
+                },
+                {
+                  "price": 2.25,
+                  "currency": "USD",
+                  "billingInterval": "usage_based",
+                  "status": "requires_confirmation",
+                  "checkedAt": "2026-12-27",
+                  "promotionDurationMonths": null,
+                  "promotionEligibility": "Promotional hourly price through 2027-03-31; GPU availability and confidential compute eligibility vary.",
+                  "evidenceRefs": [
+                    "cohere-pricing-current-2026-12-27"
+                  ]
+                }
+              ],
+              "evidenceRefs": [
+                "cohere-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "name": "Model Vault GPU MI300X 192GB",
+              "status": "available",
+              "price": 6,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "USD 6/GPU-hour on-demand list rate; promotional rate USD 4/GPU-hour through 2027-03-31; dedicated instance pricing; availability not guaranteed.",
+              "priceFormula": null,
+              "priceOptions": [
+                {
+                  "price": 6,
+                  "currency": "USD",
+                  "billingInterval": "usage_based",
+                  "status": "current",
+                  "checkedAt": "2026-12-27",
+                  "evidenceRefs": [
+                    "cohere-pricing-current-2026-12-27"
+                  ]
+                },
+                {
+                  "price": 4,
+                  "currency": "USD",
+                  "billingInterval": "usage_based",
+                  "status": "requires_confirmation",
+                  "checkedAt": "2026-12-27",
+                  "promotionDurationMonths": null,
+                  "promotionEligibility": "Promotional hourly price through 2027-03-31; GPU availability and confidential compute eligibility vary.",
+                  "evidenceRefs": [
+                    "cohere-pricing-current-2026-12-27"
+                  ]
+                }
+              ],
+              "evidenceRefs": [
+                "cohere-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "name": "Model Vault GPU H100 80GB",
+              "status": "available",
+              "price": 6.25,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "USD 6.25/GPU-hour on-demand list rate; promotional rate USD 4.25/GPU-hour through 2027-03-31; dedicated instance pricing; availability not guaranteed.",
+              "priceFormula": null,
+              "priceOptions": [
+                {
+                  "price": 6.25,
+                  "currency": "USD",
+                  "billingInterval": "usage_based",
+                  "status": "current",
+                  "checkedAt": "2026-12-27",
+                  "evidenceRefs": [
+                    "cohere-pricing-current-2026-12-27"
+                  ]
+                },
+                {
+                  "price": 4.25,
+                  "currency": "USD",
+                  "billingInterval": "usage_based",
+                  "status": "requires_confirmation",
+                  "checkedAt": "2026-12-27",
+                  "promotionDurationMonths": null,
+                  "promotionEligibility": "Promotional hourly price through 2027-03-31; GPU availability and confidential compute eligibility vary.",
+                  "evidenceRefs": [
+                    "cohere-pricing-current-2026-12-27"
+                  ]
+                }
+              ],
+              "evidenceRefs": [
+                "cohere-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "name": "Model Vault GPU H200 141GB",
+              "status": "available",
+              "price": 7.25,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "USD 7.25/GPU-hour on-demand list rate; promotional rate USD 5.5/GPU-hour through 2027-03-31; dedicated instance pricing; availability not guaranteed.",
+              "priceFormula": null,
+              "priceOptions": [
+                {
+                  "price": 7.25,
+                  "currency": "USD",
+                  "billingInterval": "usage_based",
+                  "status": "current",
+                  "checkedAt": "2026-12-27",
+                  "evidenceRefs": [
+                    "cohere-pricing-current-2026-12-27"
+                  ]
+                },
+                {
+                  "price": 5.5,
+                  "currency": "USD",
+                  "billingInterval": "usage_based",
+                  "status": "requires_confirmation",
+                  "checkedAt": "2026-12-27",
+                  "promotionDurationMonths": null,
+                  "promotionEligibility": "Promotional hourly price through 2027-03-31; GPU availability and confidential compute eligibility vary.",
+                  "evidenceRefs": [
+                    "cohere-pricing-current-2026-12-27"
+                  ]
+                }
+              ],
+              "evidenceRefs": [
+                "cohere-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "name": "Model Vault GPU H100 80GB Encrypted",
+              "status": "available",
+              "price": 9,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "USD 9/GPU-hour on-demand list rate; promotional rate USD 4.25/GPU-hour through 2027-03-31; dedicated instance pricing; availability not guaranteed.",
+              "priceFormula": null,
+              "priceOptions": [
+                {
+                  "price": 9,
+                  "currency": "USD",
+                  "billingInterval": "usage_based",
+                  "status": "current",
+                  "checkedAt": "2026-12-27",
+                  "evidenceRefs": [
+                    "cohere-pricing-current-2026-12-27"
+                  ]
+                },
+                {
+                  "price": 4.25,
+                  "currency": "USD",
+                  "billingInterval": "usage_based",
+                  "status": "requires_confirmation",
+                  "checkedAt": "2026-12-27",
+                  "promotionDurationMonths": null,
+                  "promotionEligibility": "Promotional hourly price through 2027-03-31; GPU availability and confidential compute eligibility vary.",
+                  "evidenceRefs": [
+                    "cohere-pricing-current-2026-12-27"
+                  ]
+                }
+              ],
+              "evidenceRefs": [
+                "cohere-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "name": "Model Vault GPU B200 192GB",
+              "status": "available",
+              "price": 9.75,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "USD 9.75/GPU-hour on-demand list rate; promotional rate USD 8/GPU-hour through 2027-03-31; dedicated instance pricing; availability not guaranteed.",
+              "priceFormula": null,
+              "priceOptions": [
+                {
+                  "price": 9.75,
+                  "currency": "USD",
+                  "billingInterval": "usage_based",
+                  "status": "current",
+                  "checkedAt": "2026-12-27",
+                  "evidenceRefs": [
+                    "cohere-pricing-current-2026-12-27"
+                  ]
+                },
+                {
+                  "price": 8,
+                  "currency": "USD",
+                  "billingInterval": "usage_based",
+                  "status": "requires_confirmation",
+                  "checkedAt": "2026-12-27",
+                  "promotionDurationMonths": null,
+                  "promotionEligibility": "Promotional hourly price through 2027-03-31; GPU availability and confidential compute eligibility vary.",
+                  "evidenceRefs": [
+                    "cohere-pricing-current-2026-12-27"
+                  ]
+                }
+              ],
+              "evidenceRefs": [
+                "cohere-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "name": "Model Vault GPU B200 192GB Encrypted",
+              "status": "available",
+              "price": 12,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "USD 12/GPU-hour on-demand list rate; promotional rate USD 8/GPU-hour through 2027-03-31; dedicated instance pricing; availability not guaranteed.",
+              "priceFormula": null,
+              "priceOptions": [
+                {
+                  "price": 12,
+                  "currency": "USD",
+                  "billingInterval": "usage_based",
+                  "status": "current",
+                  "checkedAt": "2026-12-27",
+                  "evidenceRefs": [
+                    "cohere-pricing-current-2026-12-27"
+                  ]
+                },
+                {
+                  "price": 8,
+                  "currency": "USD",
+                  "billingInterval": "usage_based",
+                  "status": "requires_confirmation",
+                  "checkedAt": "2026-12-27",
+                  "promotionDurationMonths": null,
+                  "promotionEligibility": "Promotional hourly price through 2027-03-31; GPU availability and confidential compute eligibility vary.",
+                  "evidenceRefs": [
+                    "cohere-pricing-current-2026-12-27"
+                  ]
+                }
+              ],
+              "evidenceRefs": [
+                "cohere-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "name": "Model Vault GPU GB200 192GB",
+              "status": "available",
+              "price": 12.5,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "USD 12.5/GPU-hour on-demand list rate; promotional rate USD 10/GPU-hour through 2027-03-31; dedicated instance pricing; availability not guaranteed.",
+              "priceFormula": null,
+              "priceOptions": [
+                {
+                  "price": 12.5,
+                  "currency": "USD",
+                  "billingInterval": "usage_based",
+                  "status": "current",
+                  "checkedAt": "2026-12-27",
+                  "evidenceRefs": [
+                    "cohere-pricing-current-2026-12-27"
+                  ]
+                },
+                {
+                  "price": 10,
+                  "currency": "USD",
+                  "billingInterval": "usage_based",
+                  "status": "requires_confirmation",
+                  "checkedAt": "2026-12-27",
+                  "promotionDurationMonths": null,
+                  "promotionEligibility": "Promotional hourly price through 2027-03-31; GPU availability and confidential compute eligibility vary.",
+                  "evidenceRefs": [
+                    "cohere-pricing-current-2026-12-27"
+                  ]
+                }
+              ],
+              "evidenceRefs": [
+                "cohere-pricing-current-2026-12-27"
+              ]
             }
           ],
-          "limits": [
-            {
-              "metric": "model_vault_small_hourly",
-              "planName": "Model Vault Embed 5 Fast Small",
-              "value": 3,
-              "unit": "USD/hour",
-              "period": "hourly",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "cohere-pricing"
-              ]
-            },
-            {
-              "metric": "model_vault_medium_hourly",
-              "planName": "Model Vault Embed 5 Fast Medium",
-              "value": 5,
-              "unit": "USD/hour",
-              "period": "hourly",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "cohere-pricing"
-              ]
-            },
-            {
-              "metric": "model_vault_large_hourly",
-              "planName": "Model Vault Rerank 4 Pro Large",
-              "value": 10,
-              "unit": "USD/hour",
-              "period": "hourly",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "cohere-pricing"
-              ]
-            },
-            {
-              "metric": "model_vault_xl_hourly",
-              "planName": "Model Vault Parse 5 XL",
-              "value": 7,
-              "unit": "USD/hour",
-              "period": "hourly",
-              "appliesTo": "plan",
-              "status": "available",
-              "evidenceRefs": [
-                "cohere-pricing"
-              ]
-            }
-          ],
+          "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Cohere Trial API keys are free but rate-limited and not allowed for production/commercial use. Production API keys are billed pay-as-you-go by model token; most current rates are model-specific, and the public pricing page lists legacy Command examples only. Model Vault is dedicated managed hosting priced by model/performance tier: Embed 5 Fast Small $3/hour or $2,000/month; Medium $5/hour or $3,250/month; Rerank 4 Pro Large $10/hour or $6,500/month; Parse 5 XL $7/hour or $4,300/month. Private deployments and model customization are custom-priced.",
+          "pricingNotes": "Cohere Trial API keys are automatically created and free for evaluation, but rate-limited and not permitted for production or commercial use. Production API keys are pay-as-you-go by model and token type; exact rates vary by model and should be taken from the live table, not legacy Command examples. Model Vault is dedicated managed hosting priced by GPU type and replicas. Current on-demand list hourly rates per GPU: L4 24GB $3; A100 40GB $3.25; A100 80GB $3.50; MI300X 192GB $6; H100 80GB $6.25; H200 141GB $7.25; encrypted H100 80GB $9; B200 192GB $9.75; encrypted B200 192GB $12; GB200 192GB $12.50. Promotional hourly rates through 2027-03-31: $1, $2.25, $2.25, $4, $4.25, $5.50, $4.25, $8, $8, $10 respectively. Availability and GPU pricing may vary; monthly/annual commitments available. North, Compass, private deployment and model customization are custom-priced. Promotional GPU hourly rates are retained as requires_confirmation because the official capture gives an end date but not the full promotion duration/start date; they are not promoted as confirmed discounts.",
           "pricingPageUrl": "https://cohere.com/pricing",
-          "checkedAt": "2026-12-14"
+          "checkedAt": "2026-12-27"
         },
         "evidence": [
           {
@@ -228,13 +487,30 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official pricing page or official developer documentation checked 2026-12-14."
+          },
+          {
+            "id": "cohere-pricing-current-2026-12-27",
+            "url": "https://cohere.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-27",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Trial API keys are created automatically and free for evaluation; rate-limited and not permitted for production or commercial use.",
+              "Production API keys are pay-as-you-go by model and token type; exact prices are model-specific and should be checked in the live pricing table.",
+              "Model Vault on-demand hourly list rates per GPU: L4 24GB $3; A100 40GB $3.25; A100 80GB $3.50; MI300X 192GB $6; H100 80GB $6.25; H200 141GB $7.25; encrypted H100 80GB $9; B200 192GB $9.75; encrypted B200 192GB $12; GB200 192GB $12.50.",
+              "Promotional GPU hourly rates through 2027-03-31: L4 $1; A100 40GB $2.25; A100 80GB $2.25; MI300X $4; H100 $4.25; H200 $5.50; encrypted H100 $4.25; B200 $8; encrypted B200 $8; GB200 $10.",
+              "Model Vault price depends on GPU type and replica count; monthly and annual commitments are available; GPU availability not guaranteed.",
+              "North, Compass, private deployments and custom model work are quote-based."
+            ],
+            "reviewer": null,
+            "notes": "Official Cohere pricing page checked 2026-12-27; replaced legacy model-specific instance price table with current GPU/hour model and time-limited promotions."
           }
         ],
         "review": {
           "reviewedAt": "2026-12-14",
           "reviewer": null,
           "method": "official_source_review",
-          "notes": "Trial keys are not production access. Do not apply legacy Command token rates to current models. Model Vault price depends on model and performance tier."
+          "notes": "Trial keys are not production access. Do not apply legacy Command token rates to current models. Model Vault price depends on model and performance tier. Promotional rate options held as requires_confirmation on 2026-12-28 because full promotion duration is not stated."
         }
       }
     },
@@ -422,9 +698,9 @@
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "GroqCloud has a free rate-limited tier and Developer pay-as-you-go; no fixed monthly subscription. Public pricing is now in the official supported-model and rate-limit documentation because groq.com/pricing redirects to the homepage. Example current rates per 1M tokens: GPT OSS 120B $0.33 input/$0.71 output; GPT OSS 20B $0.17/$0.36; Qwen 3.8 27B preview $0.80/$4.00. Free sample limits for GPT OSS 120B: 30 requests/min, 1,000/day, 8,000 tokens/min, 200,000/day. Developer sample limits: 1,000 requests/min and 250,000 tokens/min; exact limits vary by model and organization. Batch/Flex discounts and audio/tool endpoints have separate rates.",
+          "pricingNotes": "GroqCloud has a free rate-limited tier and Developer pay-as-you-go; no fixed monthly subscription. Current official model catalog prices per 1M tokens: GPT OSS 120B $0.33 input/$0.71 output (cached input $0.17); GPT OSS 20B $0.17/$0.36; Qwen 3.8 27B preview $0.80/$4.00. Free limits are model-specific; GPT OSS 120B example 30 RPM, 1,000 RPD, 8K TPM and 200K TPD. Developer limits vary by model and organization. Enterprise commitments negotiated.",
           "pricingPageUrl": "https://console.groq.com/docs/models",
-          "checkedAt": "2026-12-14"
+          "checkedAt": "2026-12-27"
         },
         "evidence": [
           {
@@ -450,6 +726,22 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official pricing page or official developer documentation checked 2026-12-14."
+          },
+          {
+            "id": "groq-model-pricing-current-2026-12-27",
+            "url": "https://console.groq.com/docs/models",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-27",
+            "evidenceLevel": "primary",
+            "supports": [
+              "GroqCloud model prices are usage-based per 1M input/output tokens and vary by model.",
+              "GPT OSS 120B: USD 0.33/1M input, USD 0.17/1M cached input, USD 0.71/1M output.",
+              "Qwen 3.8 27B preview: USD 0.80/1M input and USD 4.00/1M output.",
+              "Free GPT OSS 120B sample limits: 30 RPM, 1,000 RPD, 8K TPM and 200K TPD; rate limits vary by model and organization.",
+              "No universal subscription fee; enterprise throughput/commitments are negotiated."
+            ],
+            "reviewer": null,
+            "notes": "Official Groq model catalog and model-specific rate-limit docs checked 2026-12-27."
           }
         ],
         "review": {
@@ -530,7 +822,7 @@
               "currency": "USD",
               "billingInterval": "usage_based",
               "billingUnit": "Pay per 1M input/output tokens by model; cached input and batch API have separate discounted rates.",
-              "priceFormula": "Model-specific prices per 1M tokens; e.g. GLM-5.3 $1.26 input/$3.96 output; DeepSeek V4.1 Flash $0.30/$1.20; Kimi K3.1 Pro $2/$10.",
+              "priceFormula": "Current model-specific rates per 1M tokens; examples: GLM-5.3 $1.26 input/$0.234 cached/$3.96 output; Kimi K3.1 Pro $2/$0.20 cached/$10; DeepSeek V4.1 Flash 1214 $0.24/$0.0048 cached/$0.96; DeepSeek V4.1 Flash 1017 $0.30/$0.006/$1.20.",
               "priceOptions": [],
               "evidenceRefs": [
                 "together-pricing"
@@ -664,9 +956,9 @@
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Together AI is primarily usage-based. Serverless inference is priced per model/token; examples per 1M tokens include GLM-5.3 $1.26 input/$3.96 output, DeepSeek V4.1 Flash $0.30/$1.20, Kimi K3.1 Pro $2/$10. Provisioned Throughput is $0.05 per PTU/minute (selected model example). Dedicated inference GPU rates: H100 $5.49/hr, H200 $5.99, B200 $9.29, B300 $11.49. GPU clusters: H100 preemptible $2/hr, on-demand $3.99/hr, reserved 3–30 days $3.69/hr, 31–90 days $3.45/hr; availability is live and can be sold out. A promotion on 31–90 day H100 reservations applies only for a limited date window and is not used as list pricing.",
+          "pricingNotes": "Together AI is usage-based. Serverless inference billed per 1M tokens with separate input/cached/output rates; current examples: GLM-5.3 $1.26/$0.234/$3.96; Kimi K3.1 Pro $2/$0.20/$10; DeepSeek V4.1 Flash 1214 $0.24/$0.0048/$0.96; DeepSeek V4.1 Flash 1017 $0.30/$0.006/$1.20. Dedicated inference GPU rates: H100 $5.49/hr, H200 $5.99, B200 $9.29, B300 $11.49. GPU clusters are capacity-sensitive; H100 preemptible $2/hr, on-demand $3.99, reserved 3–30 days $3.69 and 31–90 days $3.45. Provisioned Throughput PTUs billed per minute; no universal fixed subscription.",
           "pricingPageUrl": "https://www.together.ai/pricing",
-          "checkedAt": "2026-12-14"
+          "checkedAt": "2026-12-27"
         },
         "evidence": [
           {
@@ -680,6 +972,22 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official pricing page or official developer documentation checked 2026-12-14."
+          },
+          {
+            "id": "together-ai-pricing-current-2026-12-27",
+            "url": "https://www.together.ai/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-27",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Serverless inference per 1M tokens; current examples: GLM-5.3 input $1.26, cached $0.234, output $3.96; Kimi K3.1 Pro $2/$0.20/$10.",
+              "DeepSeek V4.1 Flash 1214 input $0.24, cached $0.0048, output $0.96; DeepSeek V4.1 Flash 1017 $0.30/$0.006/$1.20.",
+              "Dedicated inference GPU rates per GPU-hour: H100 $5.49, H200 $5.99, B200 $9.29, B300 $11.49.",
+              "GPU cluster rates are live capacity-dependent: H100 preemptible $2/hr, on-demand $3.99/hr, reserved $3.69/$3.45 by term; H200/B200/B300 rates differ and may be sold out.",
+              "Provisioned throughput, dedicated endpoints and enterprise reserved capacity are separate usage/contract products."
+            ],
+            "reviewer": null,
+            "notes": "Official Together AI pricing page checked 2026-12-27; live capacity availability is not guaranteed."
           }
         ],
         "review": {
@@ -855,9 +1163,9 @@
             }
           ],
           "regionalPricing": [],
-          "pricingNotes": "Fireworks AI has no fixed subscription tier in the captured pricing page. Serverless is pay-per-token, starting at $0.05 per 1M input tokens for the lowest-priced highlighted model; model rates vary widely. Cached input is billed at half price or less; Spot can be 50% below standard; Flex and Priority have separate rates. Reserved Throughput reserves dollars per minute and provides a 99.9% uptime SLA at serverless model rates. Private cloud/on-prem deployment and enterprise support are custom. Serverless Training API has separate per-token training rates.",
+          "pricingNotes": "Fireworks Platform serverless inference is pay-per-token with no commitment, from $0.05/1M input tokens; cached input is 50% off or less. Reserved Throughput reserves dollars/minute at serverless rates with throughput SLA and 99.9% uptime terms. Dedicated GPU rate card (USD/hour): H100 80GB $8; H200 141GB $8; B200 180GB $13; B300 288GB $15; GB300 288GB $20. Region-restricted deployments are 1.5x; idle deployments scale to zero after one hour by default. Training API and Nexus Pro ($8/month) / Team ($10/seat/month) are separate products; do not mix Nexus subscriptions into inference API pricing. Sovereign private cloud is contract-priced.",
           "pricingPageUrl": "https://fireworks.ai/pricing",
-          "checkedAt": "2026-12-14"
+          "checkedAt": "2026-12-27"
         },
         "evidence": [
           {
@@ -871,6 +1179,22 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official pricing page or official developer documentation checked 2026-12-14."
+          },
+          {
+            "id": "fireworks-pricing-current-2026-12-27",
+            "url": "https://fireworks.ai/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-27",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Serverless inference pay-per-token from USD 0.05/1M input tokens; cached input billed at half price or less; no commitment.",
+              "Reserved Throughput is reserved dollars per minute at serverless rates, with SLA and 99.9% uptime terms.",
+              "Dedicated GPU rates per hour: H100 80GB $8, H200 141GB $8, B200 180GB $13, B300 288GB $15, GB300 288GB $20.",
+              "Region-restricted deployments cost 1.5x; idle deployments scale to zero after one hour by default.",
+              "Serverless Training API is separately token-metered; Nexus Pro $8/month and Team $10/seat/month are separate coding products, not inference subscriptions."
+            ],
+            "reviewer": null,
+            "notes": "Official Fireworks pricing page checked 2026-12-27; separated Platform inference from Nexus subscription products."
           }
         ],
         "review": {
@@ -953,7 +1277,8 @@
               "priceFormula": "Model-specific pricing; examples FLUX 1.1 Pro $0.04/output image, FLUX Dev $0.025/image, FLUX Schnell $3/1,000 images, Ideogram v3 Quality $0.09/image, Wan 2.1 480p video $0.09/output second.",
               "priceOptions": [],
               "evidenceRefs": [
-                "replicate-pricing"
+                "replicate-pricing",
+                "replicate-pricing-current-2026-12-29"
               ]
             },
             {
@@ -966,7 +1291,8 @@
               "priceFormula": "Hardware time continues while private model instances are online, including idle and setup time.",
               "priceOptions": [],
               "evidenceRefs": [
-                "replicate-pricing"
+                "replicate-pricing",
+                "replicate-pricing-current-2026-12-29"
               ]
             },
             {
@@ -979,7 +1305,8 @@
               "priceFormula": null,
               "priceOptions": [],
               "evidenceRefs": [
-                "replicate-pricing"
+                "replicate-pricing",
+                "replicate-pricing-current-2026-12-29"
               ]
             },
             {
@@ -992,7 +1319,8 @@
               "priceFormula": null,
               "priceOptions": [],
               "evidenceRefs": [
-                "replicate-pricing"
+                "replicate-pricing",
+                "replicate-pricing-current-2026-12-29"
               ]
             },
             {
@@ -1005,7 +1333,8 @@
               "priceFormula": null,
               "priceOptions": [],
               "evidenceRefs": [
-                "replicate-pricing"
+                "replicate-pricing",
+                "replicate-pricing-current-2026-12-29"
               ]
             },
             {
@@ -1018,7 +1347,8 @@
               "priceFormula": null,
               "priceOptions": [],
               "evidenceRefs": [
-                "replicate-pricing"
+                "replicate-pricing",
+                "replicate-pricing-current-2026-12-29"
               ]
             },
             {
@@ -1031,7 +1361,8 @@
               "priceFormula": null,
               "priceOptions": [],
               "evidenceRefs": [
-                "replicate-pricing"
+                "replicate-pricing",
+                "replicate-pricing-current-2026-12-29"
               ]
             },
             {
@@ -1044,7 +1375,8 @@
               "priceFormula": null,
               "priceOptions": [],
               "evidenceRefs": [
-                "replicate-pricing"
+                "replicate-pricing",
+                "replicate-pricing-current-2026-12-29"
               ]
             }
           ],
@@ -1149,7 +1481,7 @@
           "regionalPricing": [],
           "pricingNotes": "Replicate has no monthly subscription: public models are billed by hardware time or model output; private models are billed for setup, idle and active time while online (except fast-boot fine-tunes). Hardware rates: CPU $0.000100/sec ($0.36/hr); T4 $0.000225/sec ($0.81/hr); L40S $0.000975/sec ($3.51/hr); A100 $0.001400/sec ($5.04/hr); H100/H200 $0.001525/sec ($5.49/hr). Example model rates: FLUX 1.1 Pro $0.04/image; FLUX Dev $0.025/image; FLUX Schnell $3/1,000 images; Ideogram v3 Quality $0.09/image; Wan 2.1 480p $0.09/output video second. Additional multi-GPU instances are priced separately; committed-spend contracts may apply.",
           "pricingPageUrl": "https://replicate.com/pricing",
-          "checkedAt": "2026-12-14"
+          "checkedAt": "2026-12-29"
         },
         "evidence": [
           {
@@ -1163,6 +1495,35 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official pricing page or official developer documentation checked 2026-12-14."
+          },
+          {
+            "id": "replicate-pricing-current-2026-12-26",
+            "url": "https://replicate.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Replicate public models are billed by hardware time or model-specific input/output; users pay only for processing time.",
+              "Examples: FLUX 1.1 Pro USD 0.04/output image, FLUX Dev USD 0.025/image, FLUX Schnell USD 3/1,000 images; DeepSeek R1 USD 0.01/1,000 output tokens and USD 3.75/1M input tokens.",
+              "Private models on dedicated hardware are billed for startup, idle and active time; hardware CPU/GPU rates are separately listed."
+            ],
+            "reviewer": null,
+            "notes": null
+          },
+          {
+            "id": "replicate-pricing-current-2026-12-29",
+            "url": "https://replicate.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "Replicate has no monthly subscription; public models are billed by processing time or model-specific input/output units.",
+              "CPU: USD 0.000100/second (USD 0.36/hour); NVIDIA T4: USD 0.000225/second (USD 0.81/hour); L40S: USD 0.000975/second (USD 3.51/hour).",
+              "A100 80GB: USD 0.001400/second (USD 5.04/hour); H100 and H200: USD 0.001525/second (USD 5.49/hour).",
+              "Examples: FLUX 1.1 Pro USD 0.04/output image; FLUX Dev USD 0.025/image; FLUX Schnell USD 3/1,000 images; Wan 2.1 480p USD 0.09/output video second."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current official pricing page. Public model prices are model-specific; private deployments have setup, idle and active time billing."
           }
         ],
         "review": {

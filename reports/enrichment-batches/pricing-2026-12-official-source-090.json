@@ -81,29 +81,30 @@
         },
         "pricing": {
           "pricingModel": "mixed",
-          "freePlan": "no",
+          "freePlan": "unknown",
           "freeTrial": "yes",
           "trialDetails": {
             "durationDays": 14,
             "creditCardRequired": "no",
             "trialType": "limited",
+            "notes": "14-day trial, no credit card, includes 10,000 AI credits.",
             "evidenceRefs": [
-              "496-price"
+              "chameleon-pricing-current-2026-12-30"
             ]
           },
           "currency": "USD",
           "region": "Official Chameleon plans page lists USD starting rates by monthly tracked users and billing cycle.",
-          "startingPrice": 279,
+          "startingPrice": 750,
           "billingInterval": "monthly",
-          "billingUnit": "Startup from $279 for 2,000 MTUs; Pro from $750/month for 5,000 MTUs; Growth from $1,250/month for 5,000 MTUs billed annually; Enterprise custom.",
+          "billingUnit": "Pro from USD 750/month for 5,000 MTUs; Growth from USD 1,750/month billed annually for 5,000 MTUs.",
           "plans": [
             {
               "name": "Startup",
-              "status": "available",
-              "price": 279,
-              "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "Starts at $279 for 2,000 MTUs; 10 live experiences, customization, targeting and email support.",
+              "status": "requires_confirmation",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Startup is mentioned in the vendor Help Center but is not shown with a public numeric price on the current plans page; do not use the older USD 279 amount without current confirmation.",
               "evidenceRefs": [
                 "496-price"
               ]
@@ -114,7 +115,7 @@
               "price": 750,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "From $750/month for 5,000 MTUs; up to 20 live experiences, Copilot, themes, custom CSS, A/B testing and goals.",
+              "billingUnit": "From USD 750/month for 5,000 MTUs; monthly Pro pricing.",
               "evidenceRefs": [
                 "496-price"
               ]
@@ -122,12 +123,13 @@
             {
               "name": "Growth",
               "status": "available",
-              "price": 1250,
+              "price": 1750,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "From $1,250/month for 5,000 MTUs, billed annually; unlimited live experiences, Ranger agent, governance, interactive demos, HelpBar and dedicated customer success.",
+              "billingUnit": "From USD 1,750/month for 5,000 MTUs, billed annually.",
               "evidenceRefs": [
-                "496-price"
+                "496-price",
+                "rendered-source-496-2026-12-26"
               ]
             },
             {
@@ -143,8 +145,23 @@
             }
           ],
           "pricingPageUrl": "https://www.chameleon.io/plans",
-          "checkedAt": "2026-12-15",
-          "status": "current"
+          "checkedAt": "2026-12-30",
+          "status": "current",
+          "limits": [
+            {
+              "metric": "AI credits",
+              "planName": "Trial",
+              "value": 10000,
+              "unit": "credits",
+              "period": null,
+              "appliesTo": "free_trial",
+              "status": "available",
+              "evidenceRefs": [
+                "rendered-source-496-2026-12-26"
+              ]
+            }
+          ],
+          "pricingNotes": "Current official plans page shows Pro from USD 750/month for 5,000 MTUs and Growth from USD 1,750/month for 5,000 MTUs billed annually; Enterprise custom. Startup is referenced in Help Center but its numeric price is not shown on the current public rate card, so the former USD 279 value is held for confirmation. Trial is 14 days, no card, 10,000 AI credits. Pricing is based on monthly tracked users."
         },
         "evidence": [
           {
@@ -160,6 +177,35 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Chameleon plans page; USD starting prices vary with monthly tracked users and plan billing cycle."
+          },
+          {
+            "id": "rendered-source-496-2026-12-26",
+            "url": "https://www.chameleon.io/plans",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-25",
+            "supports": [
+              "Chameleon trial includes 10,000 AI credits and lasts 14 days with no credit card required.",
+              "Startup pricing starts at $279/month for 2,000 monthly tracked users; Pro is $750/month; Growth is $1,750/month billed annually.",
+              "Pricing is based on monthly tracked users (MTUs)."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "JavaScript-rendered official page capture; added as current source evidence. Claim-level independent review remains pending; profile reviewState unchanged."
+          },
+          {
+            "id": "chameleon-pricing-current-2026-12-30",
+            "url": "https://www.chameleon.io/plans",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Pro starts at USD 750/month for 5,000 monthly tracked users.",
+              "Growth starts at USD 1,750/month for 5,000 monthly tracked users, billed annually.",
+              "Enterprise is custom.",
+              "14-day trial without credit card; 10,000 AI credits included."
+            ],
+            "reviewer": null,
+            "notes": "Current public pricing page checked 2026-12-30; Startup is not displayed with a numeric price."
           }
         ],
         "review": {
@@ -240,43 +286,88 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "mixed",
+          "pricingModel": "subscription",
           "freePlan": "unknown",
           "freeTrial": "yes",
           "trialDetails": {
             "durationDays": 14,
             "creditCardRequired": "no",
-            "trialType": "limited",
+            "trialType": "full_featured",
+            "notes": "Essentials or Studio trial for 14 days, no credit card required.",
             "evidenceRefs": [
-              "497-price"
+              "userflow-pricing-current-2026-12-30"
             ]
           },
           "currency": "USD",
           "region": "Official Userflow pricing page uses an interactive MAU pricing calculator; exact selected plan prices were not exposed in the page text captured for this review.",
-          "startingPrice": null,
-          "billingInterval": "custom",
-          "billingUnit": "Essentials and Studio are priced dynamically based on MAUs starting at 1,000; Enterprise is custom and billed annually. Additional MAUs start at $40/month per 1,000 and reduce to $10/month at scale; annual billing saves 20%.",
+          "startingPrice": 300,
+          "billingInterval": "monthly",
+          "billingUnit": "Essentials USD 300/month or USD 240/month billed annually; Studio USD 500/month or USD 400/month billed annually; each includes 1,000 MAUs.",
           "plans": [
             {
               "name": "Essentials",
-              "status": "custom_quote",
-              "price": null,
+              "status": "available",
+              "price": 300,
               "currency": "USD",
-              "billingInterval": "custom",
-              "billingUnit": "Interactive MAU-based price selector; 1,000 MAUs included, unlimited seats and experiences, MCP, Zapier/Slack and 2 environments.",
+              "billingInterval": "monthly",
+              "billingUnit": "USD 300/month monthly or USD 240/month equivalent billed annually; 1,000 MAUs included; unlimited seats and experiences.",
               "evidenceRefs": [
                 "497-price"
+              ],
+              "priceOptions": [
+                {
+                  "price": 300,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "userflow-pricing-current-2026-12-30"
+                  ]
+                },
+                {
+                  "price": 240,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "userflow-pricing-current-2026-12-30"
+                  ]
+                }
               ]
             },
             {
               "name": "Studio",
-              "status": "custom_quote",
-              "price": null,
+              "status": "available",
+              "price": 500,
               "currency": "USD",
-              "billingInterval": "custom",
-              "billingUnit": "Interactive MAU-based price selector; adds adoption agent with 500 AI credits/month, all integrations, custom CSS, custom event trackers, 3 environments and dedicated customer success.",
+              "billingInterval": "monthly",
+              "billingUnit": "USD 500/month monthly or USD 400/month equivalent billed annually; 1,000 MAUs included; unlimited seats and experiences; includes Adoption Agent.",
               "evidenceRefs": [
                 "497-price"
+              ],
+              "priceOptions": [
+                {
+                  "price": 500,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "userflow-pricing-current-2026-12-30"
+                  ]
+                },
+                {
+                  "price": 400,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "userflow-pricing-current-2026-12-30"
+                  ]
+                }
               ]
             },
             {
@@ -285,15 +376,16 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom MAUs and AI credits, custom products/environments, security review, contract, priority support and SLA.",
+              "billingUnit": "Custom MAUs, products, environments and security/contract requirements.",
               "evidenceRefs": [
                 "497-price"
               ]
             }
           ],
           "pricingPageUrl": "https://www.userflow.com/pricing",
-          "checkedAt": "2026-12-15",
-          "status": "current"
+          "checkedAt": "2026-12-30",
+          "status": "current",
+          "pricingNotes": "Essentials is USD 300/month or USD 240/month billed annually; Studio is USD 500/month or USD 400/month billed annually. Both include 1,000 MAUs, unlimited seats and experiences. Extra MAUs start at USD 40/month per 1,000 and drop to USD 10 at scale; annual billing saves 20%. Studio includes 500 Adoption Agent AI credits/month. 14-day trial for Essentials or Studio, no card."
         },
         "evidence": [
           {
@@ -309,6 +401,22 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Userflow pricing page; numeric slider output was not captured, so plan prices remain null rather than estimated."
+          },
+          {
+            "id": "userflow-pricing-current-2026-12-30",
+            "url": "https://www.userflow.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Essentials USD 300/month or USD 240/month billed annually; 1,000 MAUs included.",
+              "Studio USD 500/month or USD 400/month billed annually; 1,000 MAUs included and Adoption Agent.",
+              "Unlimited seats and experiences on all plans.",
+              "Additional MAUs start at USD 40/month per 1,000 and decrease to USD 10 at scale.",
+              "14-day free trial for Essentials or Studio without a credit card."
+            ],
+            "reviewer": null,
+            "notes": "Current official FAQ/pricing page and official pricing explainer corroborate the public list prices and usage basis."
           }
         ],
         "review": {
@@ -462,8 +570,9 @@
             }
           ],
           "pricingPageUrl": "https://www.zoho.com/sign/pricing.html",
-          "checkedAt": "2026-12-15",
-          "status": "current"
+          "checkedAt": "2026-12-30",
+          "status": "current",
+          "pricingNotes": "undefined Rechecked on 2026-12-30: current USD page still shows Free (one user, five envelopes/month), Standard USD 10, Professional USD 16 and Enterprise USD 22 per user/month billed annually; 14-day free Enterprise trial without a card. Local taxes may apply; integrations/API consume Zoho Sign credits."
         },
         "evidence": [
           {
@@ -480,6 +589,21 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Zoho Sign global pricing page; USD prices. The separate API pay-as-you-go amount is documented as a billing basis, not added as a subscription plan."
+          },
+          {
+            "id": "zoho-sign-pricing-current-2026-12-30",
+            "url": "https://www.zoho.com/sign/pricing.html",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Free USD 0, one user and five envelopes/month.",
+              "Standard USD 10/user/month, Professional USD 16/user/month and Enterprise USD 22/user/month billed annually.",
+              "14-day free Enterprise trial without credit card.",
+              "Integrations and API consume Zoho Sign credits; local taxes may apply."
+            ],
+            "reviewer": null,
+            "notes": "Current official Zoho Sign pricing page checked 2026-12-30."
           }
         ],
         "review": {
@@ -629,7 +753,7 @@
             }
           ],
           "pricingPageUrl": "https://papersign.com/pricing/",
-          "checkedAt": "2026-12-15",
+          "checkedAt": "2026-12-26",
           "status": "current"
         },
         "evidence": [
@@ -637,7 +761,7 @@
             "id": "500-price",
             "url": "https://papersign.com/pricing/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
+            "checkedAt": "2026-12-26",
             "supports": [
               "Free includes 3 signed documents per month with unlimited users.",
               "Pro costs $24/user/month or $240/user/year ($20/user/month billed annually); unlimited signed documents and 10 API signed documents per seat/month.",

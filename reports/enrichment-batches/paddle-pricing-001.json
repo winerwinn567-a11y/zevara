@@ -1,0 +1,117 @@
+{
+  "batchId": "paddle-pricing-001",
+  "createdAt": "2026-12-20",
+  "scope": "D1.6 official pricing evidence for catalog ID 137, Paddle. Internal artifact; does not overwrite public catalog data.",
+  "targetMarket": "USD official vendor pricing pages.",
+  "rules": [
+    "Official vendor sources only.",
+    "Distinguish monthly equivalent from monthly billing and annual prepaid totals.",
+    "Distinguish SaaS license, hosting, usage, seats, projects, MAU, capacity and transaction fees.",
+    "Do not infer unpublished prices, trial duration or card requirements.",
+    "Profile remains in_progress pending independent review and schema validation."
+  ],
+  "records": [
+    {
+      "catalogId": 137,
+      "name": "Paddle",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Paddle",
+          "productName": "Paddle",
+          "productUrl": "https://www.paddle.com/pricing",
+          "officialHomepageUrl": "https://www.paddle.com",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "usage_based",
+          "freePlan": "unknown",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "USD official vendor pricing display; regional currency/taxes may vary",
+          "startingPrice": null,
+          "billingInterval": "usage_based",
+          "billingUnit": "See plan-level billingUnit; may be per user, project, tenant, MAU, capacity, usage or transaction.",
+          "minimumSeats": null,
+          "pricingPageUrl": "https://www.paddle.com/pricing",
+          "checkedAt": "2026-12-21",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Pay as you go",
+              "status": "available",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "5% + $0.50 per Paddle Checkout transaction; no monthly fee, migration fee or hidden platform fees. Under-$10 transactions and bank-transfer invoicing have separate terms; custom rates available for high-volume/low-value sellers.",
+              "minimumQuantity": null,
+              "region": "USD vendor display",
+              "evidenceRefs": [
+                "paddle-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Custom",
+              "status": "custom_quote",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "high-volume or complex billing requirements",
+              "minimumQuantity": null,
+              "region": "USD vendor display",
+              "evidenceRefs": [
+                "paddle-pricing-001-official"
+              ]
+            }
+          ],
+          "pricingNotes": "Paddle Merchant of Record public pay-as-you-go rate is 5% + $0.50 per Checkout transaction, with no monthly or migration fee. It includes payments, billing/subscriptions, tax compliance, fraud, chargebacks and buyer support. Under-$10 transactions may have bespoke pricing; bank-transfer invoicing has a separate fee. Custom pricing is available for high-volume/complex businesses. This is transaction pricing, not a monthly SaaS subscription."
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "evidence": [
+          {
+            "id": "paddle-pricing-001-official",
+            "url": "https://www.paddle.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-21",
+            "supports": [
+              "Pay-as-you-go: 5% + $0.50 per Checkout transaction",
+              "No monthly, migration or hidden platform fees",
+              "Custom pricing for high-volume/complex needs and low-value transactions",
+              "Included payments, checkout, billing, tax compliance, fraud, chargebacks and buyer support"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official vendor source; billing unit and unknown terms called out."
+          },
+          {
+            "id": "paddle-fee-terms-2026",
+            "url": "https://www.paddle.com/legal/terms-10-2026",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-21",
+            "supports": [
+              "Paddle Checkout discount 5% of sale price plus $0.50",
+              "Paddle Invoicing paid by bank transfer 3.5% of sale price"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current master services agreement separates Checkout and bank-transfer invoicing fees."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-21",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "Corrected Pay as you go from custom_quote to publicly available usage-based transaction pricing. Under-$10 and invoicing exceptions retained. Full profile QA remains pending."
+        }
+      }
+    }
+  ]
+}

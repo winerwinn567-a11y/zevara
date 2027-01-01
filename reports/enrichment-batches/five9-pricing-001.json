@@ -1,0 +1,141 @@
+{
+  "batchId": "five9-pricing-001",
+  "createdAt": "2026-12-20",
+  "scope": "D1.6 official pricing evidence for catalog ID 180, Five9; internal artifact, not public catalog overwrite.",
+  "targetMarket": "USD official vendor pricing display.",
+  "rules": [
+    "Official vendor source only.",
+    "Keep annual/monthly billing distinction and units explicit.",
+    "Do not infer dynamic, regional or unpublished prices.",
+    "Distinguish minimum seats/licenses and usage-based charges.",
+    "Remain in_progress pending independent review and schema validation."
+  ],
+  "records": [
+    {
+      "catalogId": 180,
+      "name": "Five9",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Five9",
+          "productName": "Five9",
+          "productUrl": "https://www.five9.com/pricing",
+          "officialHomepageUrl": "https://www.five9.com",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "unknown",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "USD vendor display; regional taxes/currency and local checkout may vary",
+          "startingPrice": 119,
+          "billingInterval": "unknown",
+          "billingUnit": "See plan-level unit; per seat, agent, organizer, license, endpoint, message or contract as applicable.",
+          "minimumSeats": null,
+          "pricingPageUrl": "https://www.five9.com/pricing",
+          "checkedAt": "2026-12-26",
+          "status": "requires_confirmation",
+          "plans": [
+            {
+              "name": "Digital",
+              "status": "available",
+              "price": 119,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$119 per concurrent user/seat/month; minimum 50 seats; usage-based charges may apply.",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "five9-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Core",
+              "status": "available",
+              "price": 159,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "$159 per concurrent user/seat/month; minimum 50 seats; usage-based charges may apply.",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "five9-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Plus",
+              "status": "unknown",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "contact sales; usage may apply",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "five9-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Other bundles",
+              "status": "unknown",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "contract options include named agents or pay per use",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "five9-pricing-001-official"
+              ]
+            }
+          ],
+          "pricingNotes": "Digital $119/month per concurrent user and Core $159/month per concurrent user, both with 50-seat minimum. Plus contact sales/custom. Pricing can alternatively be quoted by concurrent users, named agents or pay-per-use; usage charges (including SMS/MMS) may apply. Bundled AI includes 3,000 minutes per seat plus usage. Workforce engagement seats may be named-basis. Trial not publicly specified."
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "evidence": [
+          {
+            "id": "five9-pricing-001-official",
+            "url": "https://www.five9.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-21",
+            "supports": [
+              "Digital bundle $119/concurrent seat/month USD; Core $159/concurrent seat/month. Plus and higher bundles custom quote. Minimum 50 seats. AI bundle includes 3,000 minutes per bundled seat plus usage; SMS/MMS usage charges and other usage-based pricing may apply. Seat basis can be concurrent, named agent or pay-per-use depending contract. Trial not publicly specified."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official vendor page checked; unpublished or region-dependent values remain null."
+          },
+          {
+            "id": "five9-pricing-current-2026-12-26",
+            "url": "https://www.five9.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Digital bundle USD 119 per concurrent user/seat/month; Core USD 159 per concurrent user/seat/month.",
+              "Prices are per concurrent user and require a minimum 50 seats; named-agent or pay-per-use contracts are alternative models.",
+              "Plus and higher bundles require sales quote; usage-based charges may apply."
+            ],
+            "reviewer": null,
+            "notes": null
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-21",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "Current official page confirms $119/$159 per concurrent user and 50-seat minimum; corrected ambiguous seat terminology and retained usage caveats. Full profile QA pending."
+        }
+      }
+    }
+  ]
+}

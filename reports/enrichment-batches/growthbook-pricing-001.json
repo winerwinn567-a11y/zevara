@@ -1,0 +1,114 @@
+{
+  "batchId": "growthbook-pricing-001",
+  "createdAt": "2026-12-20",
+  "scope": "D1.6 official pricing evidence for catalog ID 117, GrowthBook. Internal artifact; does not overwrite public catalog data.",
+  "targetMarket": "USD official vendor pricing pages.",
+  "rules": [
+    "Official vendor sources only.",
+    "Distinguish monthly equivalent from monthly billing and annual prepaid totals.",
+    "Distinguish SaaS license, hosting, usage, seats, projects, MAU, capacity and transaction fees.",
+    "Do not infer unpublished prices, trial duration or card requirements.",
+    "Profile remains in_progress pending independent review and schema validation."
+  ],
+  "records": [
+    {
+      "catalogId": 117,
+      "name": "GrowthBook",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "GrowthBook",
+          "productName": "GrowthBook",
+          "productUrl": "https://www.growthbook.io/pricing",
+          "officialHomepageUrl": "https://www.growthbook.io",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "per_seat",
+          "freePlan": "yes",
+          "freeTrial": "unknown",
+          "currency": "USD",
+          "region": "USD official vendor pricing display; regional currency/taxes may vary",
+          "startingPrice": 0,
+          "billingInterval": "unknown",
+          "billingUnit": "See plan-level billingUnit; may be per user, project, tenant, MAU, capacity, usage or transaction.",
+          "minimumSeats": null,
+          "pricingPageUrl": "https://www.growthbook.io/pricing",
+          "checkedAt": "2026-12-20",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Starter",
+              "status": "available",
+              "price": 0,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "free; up to 3 users and 1 project",
+              "minimumQuantity": null,
+              "region": "USD vendor display",
+              "evidenceRefs": [
+                "growthbook-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Pro",
+              "status": "available",
+              "price": 40,
+              "currency": "USD",
+              "billingInterval": "monthly",
+              "billingUnit": "per seat; up to 30 users and 3 projects",
+              "minimumQuantity": null,
+              "region": "USD vendor display",
+              "evidenceRefs": [
+                "growthbook-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "custom licensing",
+              "minimumQuantity": null,
+              "region": "USD vendor display",
+              "evidenceRefs": [
+                "growthbook-pricing-001-official"
+              ]
+            }
+          ],
+          "pricingNotes": "Cloud Starter free/no card: up to 3 users, 1 project, unlimited feature flags, experiments and traffic. Cloud Pro $40/seat/month, up to 30 users and 3 projects, unlimited flags/experiments/traffic. Enterprise custom. Self-hosted offering exists; infrastructure cost separate. Trial not specified."
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "evidence": [
+          {
+            "id": "growthbook-pricing-001-official",
+            "url": "https://www.growthbook.io/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Cloud Starter free/no card: up to 3 users, 1 project, unlimited feature flags, experiments and traffic. Cloud Pro $40/seat/month, up to 30 users and 3 projects, unlimited flags/experiments/traffic. Enterprise custom. Self-hosted offering exists; infrastructure cost separate. Trial not specified."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official vendor source; billing unit and unknown terms called out."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-20",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "Bulk pass; independent review and schema validation remain required. Unknown details not inferred."
+        }
+      }
+    }
+  ]
+}

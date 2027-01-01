@@ -1,0 +1,132 @@
+{
+  "batchId": "qlik-cloud-analytics-pricing-001",
+  "createdAt": "2026-12-20",
+  "scope": "D1.6 pricing evidence for catalog ID 102, Qlik Cloud Analytics. Internal artifact only; do not replace public catalog record.",
+  "targetMarket": "USD official vendor pricing pages.",
+  "rules": [
+    "Official vendor sources only.",
+    "Distinguish annual billing from monthly equivalent.",
+    "Do not infer trial duration, card requirement or missing monthly rates.",
+    "Capacity/seat/account billing units must be explicit.",
+    "Profile remains in_progress pending independent review and schema validation."
+  ],
+  "records": [
+    {
+      "catalogId": 102,
+      "name": "Qlik Cloud Analytics",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Qlik",
+          "productName": "Qlik Cloud Analytics",
+          "productUrl": "https://www.qlik.com/us/da/pricing",
+          "officialHomepageUrl": "https://www.qlik.com/",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "mixed",
+          "freePlan": "no",
+          "freeTrial": "yes",
+          "currency": "USD",
+          "region": "United States USD selector",
+          "startingPrice": 300,
+          "billingInterval": "annually",
+          "billingUnit": "Monthly equivalent, billed annually. Starter $300/month for 10 users and 10GB; Standard $825/month for 25GB; Premium $2,750/month for 50GB. Standard/Premium based on data capacity, not seat count.",
+          "minimumSeats": 10,
+          "pricingPageUrl": "https://www.qlik.com/us/da/pricing",
+          "checkedAt": "2026-12-20",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Starter",
+              "status": "available",
+              "price": 300,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "Per tenant/month equivalent; $300/month billed annually includes 10 users and 10GB Data for Analysis; additional individual users purchasable, data capacity fixed.",
+              "minimumQuantity": 10,
+              "region": "United States",
+              "evidenceRefs": [
+                "qlik-analytics-pricing-2026"
+              ]
+            },
+            {
+              "name": "Standard",
+              "status": "available",
+              "price": 825,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "Per tenant/month equivalent; $825/month billed annually includes 25GB Data for Analysis; unlimited users; add capacity in 25GB packs.",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "qlik-analytics-pricing-2026"
+              ]
+            },
+            {
+              "name": "Premium",
+              "status": "available",
+              "price": 2750,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "Per tenant/month equivalent; $2,750/month billed annually includes 50GB Data for Analysis; add capacity in 25GB or 250GB packs.",
+              "minimumQuantity": 1,
+              "region": "United States",
+              "evidenceRefs": [
+                "qlik-analytics-pricing-2026"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "custom_quote",
+              "price": null,
+              "currency": "USD",
+              "billingInterval": "custom",
+              "billingUnit": "Quote-based; starts at 250GB Data for Analysis and multi-region/large app capabilities.",
+              "minimumQuantity": 1,
+              "region": "Global",
+              "evidenceRefs": [
+                "qlik-analytics-pricing-2026"
+              ]
+            }
+          ],
+          "pricingNotes": "Capacity-based, not per-seat from Standard up. Starter $300/month annual billing for 10 users and 10GB; extra users available but no additional data packs. Standard $825/month annual for 25GB, unlimited users, 25GB data packs. Premium $2,750/month annual for 50GB, 25GB or 250GB packs. Enterprise quote, starts 250GB. Overages do not cut off service; alerts and additional charges/capacity packs apply if subscribed capacity exceeded. Qlik trial is available, duration and card requirement not stated in pricing page. Currency selector is USD; regional/currency variations possible."
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "evidence": [
+          {
+            "id": "qlik-analytics-pricing-2026",
+            "url": "https://www.qlik.com/us/da/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-20",
+            "supports": [
+              "Starter $300/month billed annually for 10 users and 10GB",
+              "Standard $825/month billed annually for 25GB and unlimited users",
+              "Premium $2,750/month billed annually for 50GB",
+              "Enterprise quote, starts at 250GB",
+              "Capacity-based model, data packs and overage behavior",
+              "Free trial CTA available; duration/card requirement not stated"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official USD pricing page; monthly equivalent but annual billing commitment. Data capacity, not per-seat pricing."
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-20",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "New D1.6 pricing evidence. Independent review and schema validation required."
+        }
+      }
+    }
+  ]
+}

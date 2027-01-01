@@ -92,7 +92,7 @@
               "price": 0,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Free forever; 2 users, 5 deployments, 500 Prefect Serverless minutes/month, 7-day run retention.",
+              "billingUnit": "Free forever: 2 users, up to 5 deployments, 500 minutes Prefect Serverless compute/month, 7-day run retention.",
               "evidenceRefs": [
                 "476-pricing"
               ]
@@ -103,7 +103,7 @@
               "price": 100,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "3 users, up to 20 deployments, 75 hours Prefect Serverless/month; bring-your-own compute supported.",
+              "billingUnit": "$100/month; 3 users, up to 20 deployments, 75 hours Prefect Serverless/month, bring-your-own compute, webhooks, 1,250 API requests/minute.",
               "evidenceRefs": [
                 "476-pricing"
               ]
@@ -114,7 +114,7 @@
               "price": 100,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "$100 per user/month; 4–8 users, up to 100 deployments, 225 hours Prefect Serverless/month, service accounts and 24-hour audit log.",
+              "billingUnit": "$100/user/month; 4–8 users, up to 100 deployments, 225 hours Prefect Serverless/month, service accounts and 24-hour audit log.",
               "priceNotes": "Price is per user per month, not a flat workspace price.",
               "evidenceRefs": [
                 "476-pricing"
@@ -133,23 +133,25 @@
             }
           ],
           "pricingPageUrl": "https://www.prefect.io/pricing",
-          "checkedAt": "2026-12-15",
-          "status": "current"
+          "checkedAt": "2026-12-27",
+          "status": "current",
+          "pricingNotes": "Hobby free forever: 2 users, up to 5 deployments, 500 minutes Prefect Serverless compute/month, 7-day run retention. Starter $100/month: 3 users, up to 20 deployments, 75 hours Prefect Serverless/month, bring-your-own compute, webhooks and 1,250 API requests/minute. Team $100/user/month: 4–8 users, up to 100 deployments, 225 hours Prefect Serverless/month, service accounts and 24-hour audit log. Enterprise custom."
         },
         "evidence": [
           {
             "id": "476-pricing",
             "url": "https://www.prefect.io/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
+            "checkedAt": "2026-12-27",
             "supports": [
-              "Hobby is free forever and includes 2 users, up to 5 deployments and 500 minutes of Prefect Serverless.",
-              "Starter is listed at $100/month and Team at $100/user/month; their deployment and compute allowances differ.",
-              "Enterprise is custom and adds SSO, RBAC/ACLs, SCIM, IP allowlisting and PrivateLink."
+              "Hobby free forever: 2 users, up to 5 deployments, 500 minutes Prefect Serverless/month, 7-day run retention.",
+              "Starter $100/month: 3 users, up to 20 deployments, 75 hours Prefect Serverless/month, bring-your-own compute, webhooks, 1,250 API requests/minute.",
+              "Team $100/user/month: 4–8 users, up to 100 deployments, 225 hours Prefect Serverless/month, service accounts and 24-hour audit log.",
+              "Enterprise custom with governance, security and support for larger teams."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official Prefect Cloud pricing page; Serverless allowances are included usage, not a guarantee that all customer infrastructure costs are zero."
+            "notes": "Official Prefect Cloud pricing page checked 2026-12-27; current Hobby/Starter/Team limits and prices captured."
           }
         ],
         "review": {
@@ -231,24 +233,26 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "mixed",
+          "pricingModel": "usage_based",
           "freePlan": "no",
           "freeTrial": "yes",
           "freeTrialEvidenceRefs": [
-            "477-pricing"
+            "477-pricing",
+            "dagster-pricing-current-2026-12-28"
           ],
           "trialDetails": {
             "durationDays": 30,
             "creditCardRequired": "unknown",
             "trialType": "full_featured",
             "evidenceRefs": [
-              "477-pricing"
+              "477-pricing",
+              "dagster-pricing-current-2026-12-28"
             ]
           },
           "currency": "USD",
           "region": "Official Dagster pricing page displays USD base subscriptions and usage rates.",
           "startingPrice": 10,
-          "billingInterval": "monthly",
+          "billingInterval": "usage_based",
           "billingUnit": "Solo $10/month plus $0.040/credit; Starter $100/month plus $0.035/credit; serverless compute $0.010/minute; Hybrid compute has no compute charge.",
           "plans": [
             {
@@ -257,10 +261,11 @@
               "price": 10,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "1 user, 1 code location, 1 deployment; pay-as-you-go $0.040/credit and serverless compute $0.010/minute.",
+              "billingUnit": "$10/month base fee + $0.040 per Dagster credit; Serverless compute $0.010/minute; Hybrid compute no extra charge.",
               "priceFormula": "Monthly base subscription plus $0.040 per credit; if using Serverless, add $0.010 per compute minute. Hybrid compute has no compute charge.",
               "evidenceRefs": [
-                "477-pricing"
+                "477-pricing",
+                "dagster-pricing-current-2026-12-28"
               ]
             },
             {
@@ -269,10 +274,11 @@
               "price": 100,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Up to 3 users, 5 code locations, 1 deployment; pay-as-you-go $0.035/credit and serverless compute $0.010/minute.",
+              "billingUnit": "$100/month base fee + $0.035 per credit; Serverless compute $0.010/minute; Hybrid compute no extra charge.",
               "priceFormula": "Monthly base subscription plus $0.035 per credit; if using Serverless, add $0.010 per compute minute. Hybrid compute has no compute charge.",
               "evidenceRefs": [
-                "477-pricing"
+                "477-pricing",
+                "dagster-pricing-current-2026-12-28"
               ]
             },
             {
@@ -281,37 +287,55 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Contact sales for enterprise-scale deployments, custom serverless compute, security and support terms.",
+              "billingUnit": "Existing Pro plan is not affected by May 1, 2026 Solo/Starter pay-as-you-go change; annual plan/contract pricing by quote.",
               "evidenceRefs": [
-                "477-pricing"
+                "477-pricing",
+                "dagster-pricing-current-2026-12-28"
               ]
             }
           ],
           "pricingPageUrl": "https://dagster.io/pricing",
-          "checkedAt": "2026-12-15",
-          "status": "current"
+          "checkedAt": "2026-12-28",
+          "status": "current",
+          "pricingNotes": "Dagster+ Solo (effective May 1, 2026): $10/month base + $0.040/credit; Serverless compute $0.010/minute, no charge for Hybrid. Starter: $100/month base + $0.035/credit; Serverless $0.010/minute, Hybrid no compute charge. Pro pricing is not affected by this change and remains contract/annual quote-based. Credits billed on actual consumption; annual options may be available by sales."
         },
         "evidence": [
           {
             "id": "477-pricing",
-            "url": "https://dagster.io/pricing",
+            "url": "https://support.dagster.io/articles/3171123463-dagster-solo-and-starter-pricing-updates-may-2026",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
+            "checkedAt": "2026-12-27",
             "supports": [
-              "Solo is $10/month and Starter is $100/month.",
-              "Solo usage is $0.040 per credit and Starter usage is $0.035 per credit; Serverless compute is $0.010/minute while Hybrid has no compute charge.",
-              "Dagster offers a 30-day free trial; Pro pricing is by contacting sales."
+              "Solo $10/month base fee plus $0.040 per credit, effective May 1, 2026.",
+              "Starter $100/month base fee plus $0.035 per credit, effective May 1, 2026.",
+              "Dagster+ Serverless compute $0.010/minute for Solo/Starter; no charge when using Hybrid.",
+              "Pro plan is not affected by the May 2026 Solo/Starter pay-as-you-go update."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official Dagster pricing page and FAQ; usage charges are additional to the monthly base subscription."
+            "notes": "Official Dagster+ pricing update article last updated April 10, 2026; effective May 1, 2026."
+          },
+          {
+            "id": "dagster-pricing-current-2026-12-28",
+            "url": "https://dagster.io/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-28",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Solo plan USD 10/month plus USD 0.040 per credit; Serverless compute USD 0.010/minute; Hybrid compute has no additional compute charge.",
+              "Starter plan USD 100/month plus USD 0.035 per credit; Serverless compute USD 0.010/minute; Hybrid compute has no additional compute charge.",
+              "Pro plan is contact-sales/custom pricing.",
+              "Solo and Starter include a 30-day free trial."
+            ],
+            "reviewer": null,
+            "notes": "Official Dagster pricing page rechecked 2026-12-28; plan prices, credit meters, compute charges and 30-day trial confirmed."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-15",
+          "reviewedAt": "2026-12-28",
           "reviewer": null,
           "method": "official_source_review",
-          "notes": "Draft; validate the current credit metering definition and whether trial access requires a payment method before publication."
+          "notes": "Official Dagster pricing page rechecked 2026-12-28; Solo/Starter base prices and per-credit/compute meters, Pro custom quote and 30-day trial confirmed. Profile remains in_progress pending independent review."
         }
       }
     },
@@ -401,7 +425,7 @@
               "price": 0.35,
               "currency": "USD",
               "billingInterval": "usage_based",
-              "billingUnit": "Deployment starting rate of $0.35/hour; workers and optional services billed separately.",
+              "billingUnit": "Deployments start at $0.35/hour; flexible scale-to-zero compute and hibernating deployments.",
               "evidenceRefs": [
                 "478-pricing"
               ]
@@ -412,7 +436,7 @@
               "price": 0.42,
               "currency": "USD",
               "billingInterval": "usage_based",
-              "billingUnit": "Deployment starting rate of $0.42/hour; includes observability, dedicated-cluster networking options, high availability and 24x5 support.",
+              "billingUnit": "Deployments start at $0.42/hour; adds observability/data quality, dedicated clusters, HA and 24x5 support.",
               "evidenceRefs": [
                 "478-pricing"
               ]
@@ -423,7 +447,7 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Quote-based enterprise plan with 24x7 support and one-hour SLA.",
+              "billingUnit": "Custom quote based on deployment, security, support and private cloud requirements.",
               "evidenceRefs": [
                 "478-pricing"
               ]
@@ -434,7 +458,7 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Quote-based plan with custom RBAC, SCIM provisioning and enterprise controls.",
+              "billingUnit": "Custom quote based on deployment, security, support and private cloud requirements.",
               "evidenceRefs": [
                 "478-pricing"
               ]
@@ -445,7 +469,7 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Quote-based plan with cross-region disaster recovery and 24x7 support with 30-minute SLA.",
+              "billingUnit": "Custom quote based on deployment, security, support and private cloud requirements.",
               "evidenceRefs": [
                 "478-pricing"
               ]
@@ -456,31 +480,33 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Private deployment in the customer's environment; contact Astronomer for commercial terms.",
+              "billingUnit": "Custom quote based on deployment, security, support and private cloud requirements.",
               "evidenceRefs": [
                 "478-pricing"
               ]
             }
           ],
           "pricingPageUrl": "https://www.astronomer.io/pricing/",
-          "checkedAt": "2026-12-15",
-          "status": "current"
+          "checkedAt": "2026-12-27",
+          "status": "current",
+          "pricingNotes": "Astro is usage-based. Developer deployments start at $0.35/hour; Team deployments start at $0.42/hour and add end-to-end observability/data quality, dedicated clusters, HA and 24x5 support. Business custom adds SSO enforcement, CI/CD enforcement, 90-day audit logs and 24x7 support. Enterprise and Enterprise Business Critical custom; Private Cloud custom deployment. Annual/monthly billing toggle; hourly deployment pricing means monthly total varies by active hours and cluster size."
         },
         "evidence": [
           {
             "id": "478-pricing",
             "url": "https://www.astronomer.io/pricing/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
+            "checkedAt": "2026-12-27",
             "supports": [
-              "Astro Developer deployments start at $0.35/hour and Team deployments start at $0.42/hour.",
-              "Workers start at $0.13/hour and dedicated single-tenant clusters start at $2.40/hour.",
-              "Astro bills deployments and workers separately; Observe, dedicated clusters, networking and AI token use may add costs.",
-              "Business, Enterprise and Enterprise Business Critical plans require a quote."
+              "Developer deployments start at USD 0.35/hour; flexible scale-to-zero compute and hibernating deployments.",
+              "Team deployments start at USD 0.42/hour; adds observability/data quality, dedicated clusters, HA and 24x5 support.",
+              "Business, Enterprise and Enterprise Business Critical are custom quote; SSO, audit retention and support SLAs vary by tier.",
+              "Astro Private Cloud is custom quote; no fixed public price.",
+              "Usage-based hourly deployment pricing; actual monthly cost varies with cluster size and active hours."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official Astronomer Astro pricing page; hourly figures are starting rates, not a representative total monthly bill."
+            "notes": "Official Astronomer pricing page checked 2026-12-27; replaced stale fixed monthly plan assumptions with hourly deployment rates."
           }
         ],
         "review": {
@@ -566,13 +592,14 @@
           "pricingModel": "mixed",
           "freePlan": "yes",
           "freePlanEvidenceRefs": [
-            "479-pricing"
+            "479-pricing",
+            "kestra-pricing-current-2026-12-28"
           ],
           "freeTrial": "unknown",
           "currency": null,
           "region": "The official page describes open-source, usage-based Cloud and instance-based Enterprise models but publishes no monetary Cloud or Enterprise rates.",
           "startingPrice": 0,
-          "billingInterval": "custom",
+          "billingInterval": "usage_based",
           "billingUnit": "Kestra Core is Apache 2.0 open source; Kestra Cloud is usage-based; Enterprise is instance-based and quote-led.",
           "plans": [
             {
@@ -581,20 +608,22 @@
               "price": 0,
               "currency": "USD",
               "billingInterval": "unknown",
-              "billingUnit": "Apache 2.0 open-source software; unlimited flows and executions. Hosting and infrastructure costs are paid separately by the operator.",
+              "billingUnit": "Apache 2.0 open source, self-hosted; unlimited flows/executions, hosting/infrastructure paid separately.",
               "evidenceRefs": [
-                "479-pricing"
+                "479-pricing",
+                "kestra-pricing-current-2026-12-28"
               ]
             },
             {
               "name": "Kestra Cloud",
-              "status": "custom_quote",
+              "status": "available",
               "price": null,
               "currency": null,
               "billingInterval": "usage_based",
-              "billingUnit": "Managed hosting with usage-based billing; monetary rates are not publicly listed on the official pricing page.",
+              "billingUnit": "Managed usage-based billing: task runs plus compute seconds for scripts on Kestra task runners; monthly allowance included; public unit prices not shown.",
               "evidenceRefs": [
-                "479-pricing"
+                "479-pricing",
+                "kestra-pricing-current-2026-12-28"
               ]
             },
             {
@@ -603,37 +632,65 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Instance-based subscription for self-hosted, hybrid or air-gapped deployments; contact sales for pricing.",
+              "billingUnit": "Annual instance-based subscription sized by instances, environments, worker groups and support level; unlimited executions/flows/tasks/assets.",
               "evidenceRefs": [
-                "479-pricing"
+                "479-pricing",
+                "kestra-pricing-current-2026-12-28"
               ]
             }
           ],
           "pricingPageUrl": "https://kestra.io/pricing",
-          "checkedAt": "2026-12-15",
-          "status": "current"
+          "checkedAt": "2026-12-28",
+          "status": "current",
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "unknown",
+            "trialType": "full_featured",
+            "notes": "Kestra Cloud offers 14-day free trial on own flows; extended for teams sharing feedback. Enterprise starts with guided trial. Kestra Core needs no trial because open source.",
+            "evidenceRefs": [
+              "479-pricing",
+              "kestra-pricing-current-2026-12-28"
+            ]
+          },
+          "pricingNotes": "Kestra Core Apache 2.0 open source, self-hosted, free with unlimited flows/executions. Kestra Cloud is managed, usage-based: cost mainly task runs; scripts on Kestra task runner add compute billed per second; monthly allowances included, exact public unit prices not shown. Enterprise is self-hosted/hybrid/air-gapped, annual instance-based subscription sized by instances, environments, worker groups and support; unlimited executions/flows/tasks/apps/assets. Cloud 14-day trial on own flows; Enterprise guided trial."
         },
         "evidence": [
           {
             "id": "479-pricing",
-            "url": "https://kestra.io/pricing",
+            "url": "https://kestra.io/pricing.html",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
+            "checkedAt": "2026-12-27",
             "supports": [
-              "Kestra Core is Apache 2.0 open source with no limits on flows or executions.",
-              "Kestra Cloud is managed and usage-based; the page does not publish a monetary rate.",
-              "Kestra Enterprise is instance-based, self-hosted/hybrid/air-gapped and sold through sales."
+              "Kestra Core Apache 2.0 open source, self-hosted, unlimited flows/executions.",
+              "Kestra Cloud managed and usage-based; billed by task runs and compute seconds for scripts on Kestra task runner; monthly allowance included.",
+              "Kestra Enterprise annual instance-based subscription sized by instances, environments, worker groups and support; unlimited executions/flows/tasks/apps/assets.",
+              "Kestra Cloud 14-day free trial on own flows; extended for teams sharing feedback; Enterprise guided trial; Core needs no trial."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official Kestra pricing page; open-source software price does not include hosting or infrastructure."
+            "notes": "Official Kestra pricing page checked 2026-12-27; corrected Cloud usage-based and Enterprise instance-based models."
+          },
+          {
+            "id": "kestra-pricing-current-2026-12-28",
+            "url": "https://kestra.io/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-28",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Kestra Core is Apache 2.0 open source and self-hosted with no limits on flows or executions.",
+              "Kestra Cloud is managed and usage-based; cost is driven mainly by task runs, plus compute seconds for scripts running on Kestra task runners; monthly allowances are included.",
+              "Kestra Enterprise is instance-based and quote-led, sized by instances, environments, worker groups and support.",
+              "Kestra Cloud offers a 14-day free trial; Enterprise starts with a guided trial; Core requires no trial."
+            ],
+            "reviewer": null,
+            "notes": "Official Kestra pricing page rechecked 2026-12-28; Core, Cloud and Enterprise commercial models and trial terms confirmed."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-15",
+          "reviewedAt": "2026-12-28",
           "reviewer": null,
           "method": "official_source_review",
-          "notes": "Draft; request a quote to establish Cloud usage meters, minimum commitments, Enterprise instance sizing and support add-ons."
+          "notes": "Official Kestra pricing page rechecked 2026-12-28; open-source Core, usage-based Cloud, instance-based Enterprise and 14-day Cloud trial confirmed. Public Cloud unit rates remain unpublished. Profile remains in_progress pending independent review."
         }
       }
     },
@@ -678,28 +735,28 @@
               "name": "Basic tier",
               "description": "Starts at $0/month for entry-level serverless use cases.",
               "evidenceRefs": [
-                "480-pricing"
+                "480-confluent-pricing-current-2026-12-27"
               ]
             },
             {
               "name": "Standard tier",
               "description": "Published starting estimate is approximately $385/month; actual spend depends on usage and cluster configuration.",
               "evidenceRefs": [
-                "480-pricing"
+                "480-confluent-pricing-current-2026-12-27"
               ]
             },
             {
               "name": "Enterprise tier",
               "description": "Published starting estimate is approximately $895/month; designed for mission-critical and higher-throughput workloads.",
               "evidenceRefs": [
-                "480-pricing"
+                "480-confluent-pricing-current-2026-12-27"
               ]
             },
             {
               "name": "Additional metered components",
               "description": "Connect, Flink, Tableflow, Stream Governance, storage, throughput and region-specific resources can add charges.",
               "evidenceRefs": [
-                "480-pricing"
+                "480-confluent-pricing-current-2026-12-27"
               ]
             }
           ],
@@ -718,69 +775,83 @@
           "pricingModel": "usage_based",
           "freePlan": "yes",
           "freePlanEvidenceRefs": [
-            "480-pricing"
+            "480-confluent-pricing-current-2026-12-27"
           ],
           "freeTrial": "unknown",
           "currency": "USD",
           "region": "Official Confluent pricing page states USD prices; prices vary by cloud region and actual usage.",
           "startingPrice": 0,
-          "billingInterval": "monthly",
+          "billingInterval": "usage_based",
           "billingUnit": "Basic starts at $0/month; Standard starts at approximately $385/month; Enterprise starts at approximately $895/month. Additional components are usage-metered.",
           "plans": [
             {
               "name": "Basic",
               "status": "available",
-              "price": 0,
+              "price": 0.14,
               "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "Starting at $0/month; serverless managed Kafka cluster with usage charges depending on resource consumption.",
+              "billingInterval": "usage_based",
+              "billingUnit": "eCKU $0.14/hour; ingress/egress $0.05/GB; storage $0.08/GB-month pre-replication; estimated monthly starting cost $0 at 70% utilization.",
               "evidenceRefs": [
-                "480-pricing"
+                "480-confluent-pricing-current-2026-12-27"
               ]
             },
             {
               "name": "Standard",
               "status": "available",
-              "price": 385,
+              "price": 0.75,
               "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "Starting estimate of approximately $385/month; final charges depend on cluster size, throughput, storage, region and add-on services.",
+              "billingInterval": "usage_based",
+              "billingUnit": "eCKU $0.75/hour; ingress/egress $0.035–0.050/GB; storage $0.08/GB-month pre-replication; estimated monthly starting cost $385 at 70% utilization.",
               "priceNotes": "Official page uses an approximate starting amount; do not present as a fixed subscription or guaranteed bill.",
               "evidenceRefs": [
-                "480-pricing"
+                "480-confluent-pricing-current-2026-12-27"
               ]
             },
             {
               "name": "Enterprise",
               "status": "available",
-              "price": 895,
+              "price": null,
               "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "Starting estimate of approximately $895/month; actual cost varies with workload, region, throughput and enterprise requirements.",
+              "billingInterval": "usage_based",
+              "billingUnit": "eCKU $1.75–$2.25/hour; ingress/egress $0.020–0.050/GB; storage $0.08/GB-month pre-replication; estimated monthly starting cost $895 at 70% utilization.",
               "priceNotes": "Official page uses an approximate starting amount; do not present as a fixed subscription or guaranteed bill.",
               "evidenceRefs": [
-                "480-pricing"
+                "480-confluent-pricing-current-2026-12-27"
+              ]
+            },
+            {
+              "name": "Freight",
+              "status": "available",
+              "price": 2.25,
+              "currency": "USD",
+              "billingInterval": "usage_based",
+              "billingUnit": "$2.25/eCKU-hour (minimum 2 eCKUs); ingress/egress $0.014–$0.030/GB; storage $0.03/GB-month; estimated $2,300/month at 70% utilization.",
+              "evidenceRefs": [
+                "480-confluent-pricing-current-2026-12-27"
               ]
             }
           ],
           "pricingPageUrl": "https://www.confluent.io/pricing/",
-          "checkedAt": "2026-12-15",
-          "status": "current"
+          "checkedAt": "2026-12-27",
+          "status": "current",
+          "pricingNotes": "Confluent Cloud consumption-based, hourly metering with monthly-in-arrears invoices; pay-as-you-go or annual commitments for volume discounts. Basic eCKU first free then $0.14/eCKU-hour, ingress/egress $0.05/GB, storage $0.08/GB-month; estimated $0/month at 70% utilization. Standard $0.75/eCKU-hour, ingress/egress $0.035–$0.050/GB, storage $0.08/GB-month; estimated $385/month. Enterprise $1.75–$2.25/eCKU-hour, ingress/egress $0.020–$0.050/GB, storage $0.08/GB-month; estimated $895/month. Freight $2.25/eCKU-hour (2 eCKU minimum), ingress/egress $0.014–$0.030/GB, storage $0.03/GB-month; estimated $2,300/month. Estimates assume 70% utilization; actual spend depends on data transfer, storage, compute, connectors, ksqlDB, Flink, security add-ons and region. Prices shown pre-replication."
         },
         "evidence": [
           {
-            "id": "480-pricing",
+            "id": "480-confluent-pricing-current-2026-12-27",
             "url": "https://www.confluent.io/pricing/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
+            "checkedAt": "2026-12-27",
             "supports": [
-              "Confluent Cloud Basic starts at $0/month, Standard at approximately $385/month and Enterprise at approximately $895/month.",
-              "Confluent Cloud prices vary by cloud region and are stated in US dollars unless specified otherwise.",
-              "Connect is billed by throughput and task-hour, Flink by CFU/minute, Tableflow by topic-hour and data processed, and Stream Governance by environment-hour."
+              "Basic: first eCKU free, then $0.14/eCKU-hour; ingress/egress $0.05/GB; storage $0.08/GB-month; estimated starting $0/month.",
+              "Standard: $0.75/eCKU-hour; ingress/egress $0.035–$0.050/GB; storage $0.08/GB-month; estimated starting $385/month.",
+              "Enterprise: $1.75–$2.25/eCKU-hour; ingress/egress $0.020–$0.050/GB; storage $0.08/GB-month; estimated starting $895/month.",
+              "Freight: $2.25/eCKU-hour with 2-eCKU minimum; ingress/egress $0.014–$0.030/GB; storage $0.03/GB-month; estimated starting $2,300/month.",
+              "Hourly metering, monthly invoicing; pay-as-you-go or annual commitment; estimated costs assume 70% utilization; prices pre-replication."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official Confluent pricing page; starting amounts are estimates and total costs depend on cluster configuration and metered services."
+            "notes": "Official Confluent pricing page and billing documentation checked 2026-12-27; current eCKU and data-transfer rates captured."
           }
         ],
         "review": {

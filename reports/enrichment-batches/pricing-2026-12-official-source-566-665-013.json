@@ -279,7 +279,8 @@
           "pricingModel": "freemium",
           "freePlan": "yes",
           "freePlanEvidenceRefs": [
-            "affinity-pricing-20261217"
+            "affinity-pricing-20261217",
+            "rendered-source-599-2026-12-26"
           ],
           "freeTrial": "unknown",
           "freeTrialEvidenceRefs": [
@@ -319,7 +320,8 @@
               "billingUnit": "Requires a paid Canva plan; this is a Canva subscription entitlement, not a separate Affinity price.",
               "priceNotes": "Displayed amounts remain text-only because the source does not explicitly state an ISO currency code."
             }
-          ]
+          ],
+          "pricingNotes": "Official Affinity help page says Affinity apps are free for all Canva account holders, including Canva Free; Canva AI features require a paid Canva plan."
         },
         "evidence": [
           {
@@ -335,6 +337,19 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          },
+          {
+            "id": "rendered-source-599-2026-12-26",
+            "url": "https://www.affinity.studio/help/free-affinity-access/",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-25",
+            "supports": [
+              "Affinity apps are free for everyone with a Canva account, including users on Canva Free.",
+              "Canva AI features inside Affinity require a paid Canva plan."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "JavaScript-rendered official source capture; added as current source evidence. Claim-level independent review remains pending; profile reviewState unchanged."
           }
         ],
         "review": {
@@ -394,11 +409,11 @@
           "currency": "USD",
           "region": "US / USD explicitly stated",
           "startingPrice": 8,
-          "billingInterval": "monthly",
-          "billingUnit": "Lite USD 8/user/month, Core USD 11/user/month and Premium USD 14/user/month; 5-user minimum. Custom starts at 50 users. Dedicated IP server add-on costs USD 40/month. Payments explicitly charged in USD.",
+          "billingInterval": "annually",
+          "billingUnit": "USD 8/user/month billed annually or USD 10 monthly (Lite); USD 11/$14 (Core); USD 14/$18 (Premium). Five-user minimum. Dedicated IP server add-on USD 40/month for Core and Premium.",
           "minimumSeats": 5,
           "pricingPageUrl": "https://nordlayer.com/pricing/",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -406,36 +421,102 @@
               "status": "available",
               "price": 8,
               "currency": "USD",
-              "billingInterval": "monthly",
+              "billingInterval": "annually",
               "evidenceRefs": [
                 "nordlayer-pricing-20261217"
               ],
-              "billingUnit": "USD 8/user/month; 5-user minimum.",
-              "priceNotes": "Displayed amounts remain text-only because the source does not explicitly state an ISO currency code."
+              "billingUnit": "USD 8/user/month billed annually or USD 10/user/month billed monthly; 5-user minimum. No dedicated IP; shared gateways.",
+              "priceNotes": "The official pricing page explicitly labels the amount in USD and shows both monthly and annual billing selectors; price is per user/month with a 5-user minimum.",
+              "priceOptions": [
+                {
+                  "price": 10,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "nordlayer-pricing-current-2026-12-30"
+                  ]
+                },
+                {
+                  "price": 8,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "nordlayer-pricing-current-2026-12-30"
+                  ]
+                }
+              ]
             },
             {
               "name": "Core",
               "status": "available",
               "price": 11,
               "currency": "USD",
-              "billingInterval": "monthly",
+              "billingInterval": "annually",
               "evidenceRefs": [
                 "nordlayer-pricing-20261217"
               ],
-              "billingUnit": "USD 11/user/month; 5-user minimum; dedicated IP server add-on required at USD 40/month.",
-              "priceNotes": "Displayed amounts remain text-only because the source does not explicitly state an ISO currency code."
+              "billingUnit": "USD 11/user/month billed annually or USD 14/user/month billed monthly; 5-user minimum. Dedicated IP server add-on required at USD 40/month.",
+              "priceNotes": "The official pricing page explicitly labels the amount in USD and shows both monthly and annual billing selectors; price is per user/month with a 5-user minimum.",
+              "priceOptions": [
+                {
+                  "price": 14,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "nordlayer-pricing-current-2026-12-30"
+                  ]
+                },
+                {
+                  "price": 11,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "nordlayer-pricing-current-2026-12-30"
+                  ]
+                }
+              ]
             },
             {
               "name": "Premium",
               "status": "available",
               "price": 14,
               "currency": "USD",
-              "billingInterval": "monthly",
+              "billingInterval": "annually",
               "evidenceRefs": [
                 "nordlayer-pricing-20261217"
               ],
-              "billingUnit": "USD 14/user/month; 5-user minimum; dedicated IP server add-on required at USD 40/month.",
-              "priceNotes": "Displayed amounts remain text-only because the source does not explicitly state an ISO currency code."
+              "billingUnit": "USD 14/user/month billed annually or USD 18/user/month billed monthly; 5-user minimum. Dedicated IP server add-on required at USD 40/month.",
+              "priceNotes": "The official pricing page explicitly labels the amount in USD and shows both monthly and annual billing selectors; price is per user/month with a 5-user minimum.",
+              "priceOptions": [
+                {
+                  "price": 18,
+                  "currency": "USD",
+                  "billingInterval": "monthly",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "nordlayer-pricing-current-2026-12-30"
+                  ]
+                },
+                {
+                  "price": 14,
+                  "currency": "USD",
+                  "billingInterval": "annually",
+                  "status": "current",
+                  "checkedAt": "2026-12-30",
+                  "evidenceRefs": [
+                    "nordlayer-pricing-current-2026-12-30"
+                  ]
+                }
+              ]
             },
             {
               "name": "Custom",
@@ -449,7 +530,8 @@
               "billingUnit": "Custom pricing for teams with 50+ users.",
               "priceNotes": "Displayed amounts remain text-only because the source does not explicitly state an ISO currency code."
             }
-          ]
+          ],
+          "pricingNotes": "Current official page has monthly and annual selectors: Lite USD 10 monthly or USD 8/user/month annual; Core USD 14 monthly or USD 11 annual; Premium USD 18 monthly or USD 14 annual. All require 5 users. Dedicated IP server is a separate USD 40/month add-on required for Core and Premium. Custom offer for 50+ users. The 14-day money-back guarantee is not a free trial; freeTrial remains unknown."
         },
         "evidence": [
           {
@@ -468,6 +550,22 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          },
+          {
+            "id": "nordlayer-pricing-current-2026-12-30",
+            "url": "https://nordlayer.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Lite is USD 10/user/month monthly or USD 8/user/month billed annually; 5-user minimum.",
+              "Core is USD 14 monthly or USD 11 annually; 5-user minimum; dedicated IP server add-on USD 40/month required.",
+              "Premium is USD 18 monthly or USD 14 annually; 5-user minimum; dedicated IP server add-on USD 40/month required.",
+              "Custom is available for organizations with 50+ users.",
+              "Page advertises a 14-day money-back guarantee, not a free trial."
+            ],
+            "reviewer": null,
+            "notes": "Current official NordLayer pricing page checked 2026-12-30; currency USD is explicitly shown."
           }
         ],
         "review": {
@@ -531,7 +629,7 @@
           "billingUnit": "Tech-Touch, Hybrid-Touch and High-Touch plans are available through Request Pricing; no public numeric price is shown.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.vitally.io/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -570,7 +668,8 @@
               "billingUnit": "Request pricing; designed for one-to-one customer success.",
               "priceNotes": "Displayed amounts remain text-only because the source does not explicitly state an ISO currency code."
             }
-          ]
+          ],
+          "pricingNotes": "Current official pricing page still lists Tech-Touch, Hybrid-Touch and High-Touch packages with Request Pricing calls to action; no public numeric rates or trial duration are shown. Core features, unlimited automations, observer seats, SSO and integration library are included across plans."
         },
         "evidence": [
           {
@@ -587,6 +686,20 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          },
+          {
+            "id": "vitally-pricing-current-2026-12-30",
+            "url": "https://www.vitally.io/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Tech-Touch, Hybrid-Touch and High-Touch plans are available.",
+              "Each plan uses a Request Pricing call to action; no public numeric price is displayed.",
+              "All plans include core features, unlimited automations, observer seats, SSO, integration library and unlimited docs."
+            ],
+            "reviewer": null,
+            "notes": "Current official Vitally pricing page checked 2026-12-30."
           }
         ],
         "review": {
@@ -650,7 +763,7 @@
           "billingUnit": "Flexible pricing is presented with guided onboarding and dedicated support; no public numeric plan rates are shown on the official page.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.custify.com/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -665,7 +778,8 @@
               "billingUnit": "Flexible pricing; contact sales for a package based on customer success requirements.",
               "priceNotes": "Displayed amounts remain text-only because the source does not explicitly state an ISO currency code."
             }
-          ]
+          ],
+          "pricingNotes": "Official pricing remains flexible/customized; the current page highlights guided implementation, onboarding and dedicated support but publishes no numeric plan rates, free-plan terms or trial duration."
         },
         "evidence": [
           {
@@ -681,6 +795,19 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          },
+          {
+            "id": "custify-pricing-current-2026-12-30",
+            "url": "https://www.custify.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Official page describes flexible pricing and guided implementation/onboarding.",
+              "No public numeric plan rates, free plan or trial duration are stated on the current pricing page."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
@@ -744,7 +871,7 @@
           "billingUnit": "Single-account Call Tracking $40/mo, Plus $60/mo, Pro $100/mo, Elite $160/mo; agency plans Plus $500/mo, Pro $800/mo and Elite $1,250/mo. 14-day trial. Dollar symbols only; ISO code not explicit.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.whatconverts.com/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -831,7 +958,8 @@
               "billingUnit": "$1,250/month; unlimited accounts and $400/month free usage credit.",
               "priceNotes": "Displayed amounts remain text-only because the source does not explicitly state an ISO currency code."
             }
-          ]
+          ],
+          "pricingNotes": "Current official pricing page lists single-account Call Tracking $40/month, Plus $60/month, Pro $100/month and Elite $160/month; agency Plus $500/month, Pro $800/month and Elite $1,250/month. Single-account plans include $30/month usage credit; agency credits are $250/$300/$400 by tier. 14-day free trial; annual billing advertises 20% savings. Dollar symbols shown without ISO currency code."
         },
         "evidence": [
           {
@@ -849,6 +977,35 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          },
+          {
+            "id": "whatconverts-pricing-current-2026-12-30",
+            "url": "https://www.whatconverts.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Single-account monthly rates: Call Tracking $40, Plus $60, Pro $100 and Elite $160.",
+              "Agency monthly rates: Plus $500, Pro $800 and Elite $1,250.",
+              "Single-account plans include $30/month usage credit; agency tiers include $250/$300/$400 monthly usage credits.",
+              "Annual billing advertises 20% savings."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
+          },
+          {
+            "id": "whatconverts-trial-current-2026-12-30",
+            "url": "https://www.whatconverts.com/help/docs/getting-started/try-whatconverts-for-free/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Official help page confirms a 14-day free trial with full feature access and included usage credit.",
+              "The trial can be extended to 30 days by booking a free onboarding call.",
+              "No card requirement is established by this page."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Separate official trial documentation; no unsupported card requirement inferred."
           }
         ],
         "review": {
@@ -901,7 +1058,7 @@
           "freePlanEvidenceRefs": [
             "callrail-pricing-20261217"
           ],
-          "freeTrial": "unknown",
+          "freeTrial": "yes",
           "freeTrialEvidenceRefs": [
             "callrail-pricing-20261217"
           ],
@@ -909,37 +1066,67 @@
           "region": "Not conclusively identified by source",
           "startingPrice": null,
           "billingInterval": "monthly",
-          "billingUnit": "Pricing matrix lists Compare, Lead Tracking, Lead Tracking Complete, Lead Conversion and Lead Conversion Complete packages; base prices are not exposed in accessible page text. Usage add-ons include local numbers $3 each, local minutes $0.05–$0.06 each and SMS $0.03 each.",
+          "billingUnit": "Lead Engagement plans start at $50/month plus usage, with 5 numbers and 250 local minutes included; annual billing saves up to 10%. Dollar symbol shown without an explicit ISO currency code.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.callrail.com/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
-              "name": "CallRail package family",
-              "status": "unknown",
-              "price": null,
-              "currency": null,
-              "billingInterval": "monthly",
-              "evidenceRefs": [
-                "callrail-pricing-20261217"
-              ],
-              "billingUnit": "Plan tiers and included usage are shown, but base monthly prices are not exposed in accessible pricing text. Usage add-ons are charged separately.",
-              "priceNotes": "Displayed amounts remain text-only because the source does not explicitly state an ISO currency code."
-            },
-            {
-              "name": "Usage add-ons",
+              "name": "Lead Tracking",
               "status": "available",
               "price": null,
               "currency": null,
-              "billingInterval": "usage_based",
+              "billingInterval": "monthly",
+              "billingUnit": "$50/month plus additional usage; includes 5 numbers and 250 local minutes.",
               "evidenceRefs": [
-                "callrail-pricing-20261217"
-              ],
-              "billingUnit": "Local numbers $3 each, local minutes $0.05–$0.06, toll-free numbers $5 each, SMS $0.03 each; dollar symbol only, no ISO currency code.",
-              "priceNotes": "Displayed amounts remain text-only because the source does not explicitly state an ISO currency code."
+                "callrail-pricing-current-2026-12-30"
+              ]
+            },
+            {
+              "name": "Lead Tracking Complete",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "$95/month plus additional usage; includes Lead Tracking plus form tracking and attribution.",
+              "evidenceRefs": [
+                "callrail-pricing-current-2026-12-30"
+              ]
+            },
+            {
+              "name": "Lead Conversion",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "$150/month plus additional usage; adds conversation intelligence, summaries and sentiment analysis.",
+              "evidenceRefs": [
+                "callrail-pricing-current-2026-12-30"
+              ]
+            },
+            {
+              "name": "Lead Conversion Complete",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "$195/month plus additional usage; includes form tracking and conversation intelligence.",
+              "evidenceRefs": [
+                "callrail-pricing-current-2026-12-30"
+              ]
             }
-          ]
+          ],
+          "pricingNotes": "Current official Lead Engagement pricing: Lead Tracking $50/month, Lead Tracking Complete $95/month, Lead Conversion $150/month and Lead Conversion Complete $195/month. Each starts with 5 numbers and 250 local minutes; additional usage is billed separately. Annual billing advertises up to 10% savings. The page shows dollar symbols but does not state an ISO currency code. 14-day trial is advertised.",
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "Official pricing page advertises a 14-day trial; card requirement not stated in the captured page.",
+            "evidenceRefs": [
+              "callrail-pricing-current-2026-12-30"
+            ]
+          }
         },
         "evidence": [
           {
@@ -956,6 +1143,22 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          },
+          {
+            "id": "callrail-pricing-current-2026-12-30",
+            "url": "https://www.callrail.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Lead Tracking starts at $50/month plus usage; Lead Tracking Complete $95/month; Lead Conversion $150/month; Lead Conversion Complete $195/month.",
+              "Each package starts with 5 numbers and 250 minutes; additional usage applies.",
+              "Annual billing advertises up to 10% savings.",
+              "Each paid package offers a 14-day trial.",
+              "Dollar symbols are displayed without an explicit ISO currency code."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {

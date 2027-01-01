@@ -1,0 +1,21 @@
+# D1.6 official-source reconciliation — IDs 261–270 (2026-12-27)
+
+Ten profiles reviewed against current official vendor pricing pages and support documentation. This is official-source reconciliation, not independent human approval. All profiles remain `in_progress`.
+
+| ID | Product | Official-source conclusion | Safe disposition |
+|---:|---|---|---|
+| 261 | Wise Business | US account registration is free; USD 31 one-time setup fee unlocks account details in 22 currencies. Sending/conversion fees vary and start from 0.23%; domestic receiving in listed currencies and same-currency card spending are free. Source: https://wise.com/us/pricing/business | Kept one-time setup fee separate from recurring SaaS pricing. US pricing only; fees vary by currency and registered address. |
+| 262 | Payoneer | Transaction-based pricing; no monthly subscription in typical cases. USD 29.95 annual account fee may apply if receipts are below USD 6,000-equivalent over any 12 consecutive months. Local-currency receiving is free; non-local currency receiving 1% (minimum USD 1 equivalent); card receipts up to 3.99% + USD 0.49; US ACH receipts 1%. Source: https://www.payoneer.com/pricing/ | Kept profile `requires_confirmation`; transaction fees depend on corridors, payment methods and region. Annual account fee is conditional, not a universal subscription. |
+| 263 | Mercury | Core banking essentials $0; Plus USD 35/month or USD 29.90/month equivalent billed annually; Pro USD 350/month or USD 299/month equivalent billed annually; Enterprise custom. Eligible organizations that never paid for Plus/Pro may receive a 30-day Plus trial. Source: https://support.mercury.com/hc/en-us/articles/28769703794580-Mercury-pricing-plans | Corrected Pro monthly vs annual-equivalent confusion; retained US-business eligibility and account-specific fee caveats. |
+| 264 | Ironclad | Official pricing route is custom quote based on product selection, implementation partners, integrations and support; no public numeric price. Source: https://ironcladapp.com/pricing | Keep quote-only; do not infer free product plan from free learning resources. |
+| 265 | Juro | Custom pricing based on contract volume and integration complexity; unlimited users, workflows and templates. Quotes can be in USD, GBP or EUR. Source: https://juro.com/pricing | Keep quote-only; no currency chosen absent customer quote. |
+| 266 | Contractbook | 14-day full-featured trial with no credit card; after trial, Essential becomes a limited Free plan. Centralize displayed at $399/month equivalent and Accelerate $599/month equivalent, both billed annually. Currency code is not explicit in captured page. Source: https://contractbook.com/pricing | Downgraded to `requires_confirmation`; removed numeric price/currency normalization and retained dollar display only as text. |
+| 267 | SpotDraft | Custom pricing based on contract volume and/or users; in-house implementation, migration, training and support included. Source: https://www.spotdraft.com/pricing | Keep custom quote; no public fixed rate or trial claim. |
+| 268 | Agiloft | Official CLM page is a contact-sales/get-pricing route; no public numeric list price. Agiloft Astra is a separate product and must not be merged into CLM. Source: https://www.agiloft.com/pricing | Keep quote-only and separate product lines. |
+| 269 | Icertis | Enterprise contract intelligence offering directs buyers to contact sales; no public numeric rate card. Source: https://www.icertis.com/contact-us/ | Keep quote-only; no third-party pricing inferred. |
+| 270 | Clio | Plans start at USD 49/user/month; Starter, Core, Signature and Elite; 7-day free trial without a credit card. Higher-tier prices require firm-specific quote. Source: https://www.clio.com/pricing/ | Corrected trial details and retained quote requirement for tiers above the published starting price. |
+
+## Batch disposition
+- IDs 261–270: 10/10 official-source reconciliation completed.
+- Structured corrections: Wise one-time setup vs transaction fees; Payoneer conditional annual fee and corridor-dependent charges; Mercury Plus/Pro monthly and annual-equivalent prices; Contractbook currency ambiguity; Clio 7-day no-card trial.
+- No profile marked verified; all claims remain subject to independent review.

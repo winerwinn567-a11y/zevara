@@ -548,7 +548,8 @@
           "pricingModel": "subscription",
           "freePlan": "yes",
           "freePlanEvidenceRefs": [
-            "bitrix24-pricing-20261217"
+            "bitrix24-pricing-20261217",
+            "rendered-source-616-2026-12-26"
           ],
           "freeTrial": "yes",
           "freeTrialEvidenceRefs": [
@@ -624,7 +625,22 @@
               "billingUnit": "Starts at USD 579 per organization/month or USD 399/month billed annually; Enterprise tiers scale by user count.",
               "priceNotes": "Amount is retained in billingUnit unless an explicit ISO currency code is stated in the source."
             }
-          ]
+          ],
+          "limits": [
+            {
+              "metric": "users",
+              "planName": "Free",
+              "value": "unlimited",
+              "unit": "users",
+              "period": null,
+              "appliesTo": "free_plan",
+              "status": "available",
+              "evidenceRefs": [
+                "rendered-source-616-2026-12-26"
+              ]
+            }
+          ],
+          "pricingNotes": "Official Bitrix24 product page confirms a free-forever plan with unlimited users and flat-fee rather than per-user paid pricing."
         },
         "evidence": [
           {
@@ -643,6 +659,19 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Bitrix24 pricing page explicitly states US dollars. Prices are organization-level flat rates with included user limits; Enterprise pricing varies by user tier."
+          },
+          {
+            "id": "rendered-source-616-2026-12-26",
+            "url": "https://www.bitrix24.com/tools/tasks_and_projects/project-management.php",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-25",
+            "supports": [
+              "Bitrix24 states its Free plan is free forever and supports unlimited users.",
+              "The page states Bitrix24 uses flat-fee pricing rather than per-user pricing on paid plans."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "JavaScript-rendered official source capture; added as current source evidence. Claim-level independent review remains pending; profile reviewState unchanged."
           }
         ],
         "review": {

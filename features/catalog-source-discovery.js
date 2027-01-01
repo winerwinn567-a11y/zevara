@@ -35,7 +35,11 @@ function buildCatalogSourceDiscoveryQueue({ catalog, batches } = {}) {
     const records = batch && batch.data && Array.isArray(batch.data.records) ? batch.data.records : [];
     for (const record of records) {
       if (!record || !Number.isInteger(record.catalogId)) continue;
-      if (profiles.has(record.catalogId)) throw new Error("duplicate profile for catalog ID " + record.catalogId);
+      if (profiles.has(record.catalogId)) {
+        const previousFile = profiles.get(record.catalogId).file || "<unknown batch>";
+        const currentFile = batch.file || "<unknown batch>";
+        throw new Error("duplicate profile for catalog ID " + record.catalogId + " in " + previousFile + " and " + currentFile);
+      }
       profiles.set(record.catalogId, { file: batch.file || null, profile: record.profile || null });
     }
   }

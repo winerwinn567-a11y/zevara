@@ -1,0 +1,321 @@
+{
+  "reportId": "D1-6-independent-qa-batch-001-081-100",
+  "createdAt": "2026-12-21",
+  "scope": "Selected-claim independent cross-check for catalog IDs 170-203. This is not full profile QA or completion approval.",
+  "targetCatalogIds": [
+    170,
+    173,
+    174,
+    175,
+    176,
+    178,
+    180,
+    182,
+    183,
+    184,
+    186,
+    187,
+    188,
+    192,
+    196,
+    198,
+    199,
+    200,
+    202,
+    203
+  ],
+  "method": "Checked selected pricing, billing basis, seat/project/usage limits, trial and product-family claims against official vendor pricing pages or official support documentation. Numeric prices not exposed in official capture remain unknown. Public USD list prices are not assumed to be regional checkout prices.",
+  "summary": {
+    "checkedProfiles": 20,
+    "selectedClaimsCrosschecked": 20,
+    "profileCorrections": 12,
+    "correctedCatalogIds": [
+      170,
+      173,
+      174,
+      176,
+      178,
+      180,
+      182,
+      183,
+      186,
+      187,
+      188,
+      198,
+      199,
+      200,
+      202,
+      203
+    ],
+    "completedProfiles": 0,
+    "profilesRemainInProgress": 20,
+    "ciStatus": "not_verified_for_latest_commit"
+  },
+  "findings": [
+    {
+      "catalogId": 170,
+      "name": "Wistia",
+      "officialSources": [
+        "https://wistia.com/pricing"
+      ],
+      "checked": [
+        "Free $0: 25GB storage, 1 user, 3,000+ lifetime credits; no card.",
+        "Business $79/month annual; Business + Signals $329/month annual; paid trials no card.",
+        "Enterprise custom; starts at 1TB storage and 12,500+ monthly credits.",
+        "Separate Webinars product starts $429+/month annual."
+      ],
+      "result": "Confirmed pricing and trial; added separate Webinars product to avoid conflating it with Signals."
+    },
+    {
+      "catalogId": 173,
+      "name": "ElevenLabs",
+      "officialSources": [
+        "https://elevenlabs.io/pricing"
+      ],
+      "checked": [
+        "Starter $6/$60 annual, Creator $22/$220, Pro $99/$990, Scale $299/$2,990, Business $990/$9,900; monthly/annual respectively.",
+        "11 Full workspace seats plus 20 Basic seats on plans through Business; more Full seats require Enterprise.",
+        "Credits shared across products; paid unused credits roll over up to 2 months, capped at 2x quota; first-month $1/$11 offers are one-time."
+      ],
+      "result": "Confirmed full tier set, seats, rollover and promotional-vs-list price distinction."
+    },
+    {
+      "catalogId": 174,
+      "name": "Murf AI",
+      "officialSources": [
+        "https://murf.ai/pricing"
+      ],
+      "checked": [
+        "Studio Free 10 projects, 10 voice minutes, 1 editor, no downloads/commercial rights, no card.",
+        "Creator $19/month ($228 annual), 100 projects and 24 voice hours/year; Business $66/month ($792 annual), 500 projects and 96 hours/year.",
+        "API, Dub and Studio are separate pricing tabs; Business trial is 10 minutes."
+      ],
+      "result": "Confirmed Studio tier limits and clarified product family/trial distinction."
+    },
+    {
+      "catalogId": 175,
+      "name": "Krisp",
+      "officialSources": [
+        "https://krisp.ai/pricing/"
+      ],
+      "checked": [
+        "7-day free trial, no card; Core $16 monthly or $8/user/month billed annually."
+      ],
+      "result": "Core and trial claims consistent. Additional team tiers not reliably captured; remain unknown."
+    },
+    {
+      "catalogId": 176,
+      "name": "Otter",
+      "officialSources": [
+        "https://otter.ai/pricing"
+      ],
+      "checked": [
+        "Basic 300 transcription minutes/month and 3 lifetime imports.",
+        "Pro $8.49/user/month annual or $16.99 monthly; Business list $30, current promotion $24 for first 3 months.",
+        "Enterprise custom."
+      ],
+      "result": "Clarified Business list price versus temporary promotion."
+    },
+    {
+      "catalogId": 178,
+      "name": "Fathom",
+      "officialSources": [
+        "https://www.fathom.ai/pricing"
+      ],
+      "checked": [
+        "Team $15 annual equivalent/$19 monthly, 2-seat minimum; Business $25/$34, 2-seat minimum.",
+        "Enterprise contact sales; no public numeric rate verified.",
+        "Free individual plan offers unlimited recordings and transcriptions."
+      ],
+      "result": "Corrected Enterprise numeric amount to custom/contact sales; retained the publicly displayed Team/Business rates."
+    },
+    {
+      "catalogId": 180,
+      "name": "Five9",
+      "officialSources": [
+        "https://www.five9.com/pricing"
+      ],
+      "checked": [
+        "Digital $119/month and Core $159/month per concurrent user; minimum 50 seats.",
+        "Plus contact sales; usage charges may apply, including SMS/MMS.",
+        "AI bundle includes 3,000 minutes per bundled seat plus usage; alternate named-agent/pay-per-use contracts possible."
+      ],
+      "result": "Clarified concurrent-seat unit, minimum seat requirement and usage caveats."
+    },
+    {
+      "catalogId": 182,
+      "name": "LiveAgent",
+      "officialSources": [
+        "https://www.liveagent.com/pricing/",
+        "https://support.liveagent.com/369705-LiveAgent-pricing-page"
+      ],
+      "checked": [
+        "Starter $15 annual/$19 monthly per agent; Team $29/$35; Business $49/$59.",
+        "Enterprise $3,199 annual/$3,999 monthly flat fee includes 80 agents; extra agents $39/$49.",
+        "30-day trial no card; AI uses customer's own provider with no LiveAgent AI fee."
+      ],
+      "result": "Confirmed price pairs, agent caps and flat Enterprise billing basis."
+    },
+    {
+      "catalogId": 183,
+      "name": "Front",
+      "officialSources": [
+        "https://front.com/pricing"
+      ],
+      "checked": [
+        "Starter $25/seat/month annual up to 10; Professional $65 up to 50; Enterprise $105 annual display.",
+        "Annual page states 24% savings.",
+        "AI add-ons on Starter/Professional; AI Copilot, QA and CSAT included in Enterprise."
+      ],
+      "result": "Confirmed seat caps and AI tier distinctions; trial duration/card terms remain unknown."
+    },
+    {
+      "catalogId": 184,
+      "name": "Kustomer",
+      "officialSources": [
+        "https://www.kustomer.com/pricing/"
+      ],
+      "checked": [
+        "No public numeric list price verified; vendor uses sales-led assessment and tailored quote."
+      ],
+      "result": "Custom/unknown price retained; no unsupported seat rate or contract duration inferred."
+    },
+    {
+      "catalogId": 186,
+      "name": "Zoho Desk",
+      "officialSources": [
+        "https://www.zoho.com/desk/pricing-comparison.html",
+        "https://www.zoho.com/desk/express/"
+      ],
+      "checked": [
+        "Free up to 3 users; Express $7 annual/$9 monthly, max 5 users; Standard $14/$20; Professional $23/$35; Enterprise $40/$50; Ultimate $50/$55 per agent/month.",
+        "Standard and above unlimited users; Enterprise 50 free light agents, Ultimate 100; additional light agents $6/month.",
+        "Express trial without card; local taxes may apply."
+      ],
+      "result": "Corrected missing public Professional/Enterprise pricing, added Ultimate tier and monthly prices/light-agent allowances."
+    },
+    {
+      "catalogId": 187,
+      "name": "HubSpot Service Hub",
+      "officialSources": [
+        "https://www.hubspot.com/pricing/service/"
+      ],
+      "checked": [
+        "Free up to 2 users; Starter starts $7/seat/month annual or $20 monthly.",
+        "Professional $90 annual/$100 monthly per seat plus mandatory $1,500 onboarding; Enterprise $150 per seat plus mandatory $3,500 onboarding.",
+        "14-day Customer Agent access only with at least one paid Service seat."
+      ],
+      "result": "Clarified annual/monthly billing, mandatory onboarding and eligibility for 14-day Customer Agent."
+    },
+    {
+      "catalogId": 188,
+      "name": "Freshservice",
+      "officialSources": [
+        "https://www.freshworks.com/freshservice/pricing/",
+        "https://support.freshservice.com/support/solutions/articles/50000009477-understanding-freddy-copilot-pricing"
+      ],
+      "checked": [
+        "Starter $19, Growth $49, Pro $99 per agent/month billed annually; Enterprise custom.",
+        "Freddy AI Copilot add-on $29/agent/month annual or $35 monthly for existing monthly subscriptions.",
+        "Official regional Copilot amounts: EUR €29/€35, GBP £23/£28, AUD A$45/A$54, INR ₹2,399/₹2,879."
+      ],
+      "result": "Clarified add-on billing frequency and regional published amounts; separated IT Teams from Business Teams product."
+    },
+    {
+      "catalogId": 192,
+      "name": "NinjaOne",
+      "officialSources": [
+        "https://www.ninjaone.com/faq/"
+      ],
+      "checked": [
+        "Vendor confirms pricing is customized by agent/endpoint count and selected functionality; no public list price."
+      ],
+      "result": "Custom quote retained; trial details remain unverified in current pricing capture."
+    },
+    {
+      "catalogId": 196,
+      "name": "GoTo Meeting",
+      "officialSources": [
+        "https://www.goto.com/pricing/meeting"
+      ],
+      "checked": [
+        "Professional is per organizer/month with 150 participants; Business 250 participants; Enterprise custom.",
+        "Currency selector present; numeric amounts not exposed in captured official page."
+      ],
+      "result": "Numeric prices remain unknown rather than inferred; trial terms not confirmed."
+    },
+    {
+      "catalogId": 198,
+      "name": "Dialpad",
+      "officialSources": [
+        "https://www.dialpad.com/products/phone-system/",
+        "https://www.dialpad.com/llm-info/"
+      ],
+      "checked": [
+        "Dialpad Connect Standard $15 annual/$27 monthly; Pro $25 annual/$35 monthly; Enterprise custom.",
+        "14-day free trial.",
+        "Dialpad Support is separate: Essentials $89/$109, Advanced $119/$145, Premium $149/$179 annual/monthly."
+      ],
+      "result": "Corrected annual/monthly prices and separated Connect from Support and Sell product families."
+    },
+    {
+      "catalogId": 199,
+      "name": "8x8 CPaaS",
+      "officialSources": [
+        "https://cpaas.8x8.com/en/pricing/sms-pricing/"
+      ],
+      "checked": [
+        "Pay-as-you-go top-up, no contract, 100 free messages through 8x8 Connect, one seat.",
+        "Subscription customized rates, annual commitment and US$500 minimum monthly spend; three seats.",
+        "Enterprise custom omnichannel pricing; destination-dependent rates."
+      ],
+      "result": "Clarified $500 as minimum monthly spend, not flat subscription price; preserved country-specific SMS rates."
+    },
+    {
+      "catalogId": 200,
+      "name": "Aircall",
+      "officialSources": [
+        "https://aircall.io/pricing/"
+      ],
+      "checked": [
+        "Essentials $30/license/month, Professional $50; both annual commitment and minimum 3 licenses.",
+        "Enterprise custom, minimum 25 licenses.",
+        "AI Voice Agents included in Essentials/Professional; 50 monthly minutes included, new accounts get 100 starter minutes; standalone AI Voice Agents starts $99/month."
+      ],
+      "result": "Corrected product boundary: AI Voice Agents are bundled as well as separately available."
+    },
+    {
+      "catalogId": 202,
+      "name": "Acuity Scheduling",
+      "officialSources": [
+        "https://www.acuityscheduling.com/pricing"
+      ],
+      "checked": [
+        "Starter $16/month annual or $20 monthly; one calendar.",
+        "7-day free trial without credit card; USD before taxes.",
+        "Higher-tier numeric prices not fully captured in official content."
+      ],
+      "result": "Updated Starter price and trial; retained higher tier amounts as unknown."
+    },
+    {
+      "catalogId": 203,
+      "name": "SavvyCal",
+      "officialSources": [
+        "https://savvycal.com/pricing",
+        "https://docs.savvycal.com/plans-and-pricing"
+      ],
+      "checked": [
+        "Basic $10/user/month annual ($120/year) or $12 monthly; Premium $16.67 annual equivalent ($200/year) or $20 monthly.",
+        "Free links cannot accept bookings; workflows can be created but do not run.",
+        "Every meeting host requires paid seat; 30-day money-back guarantee, no self-serve free trial."
+      ],
+      "result": "Corrected Premium annual equivalent and clarified Free limitations and paid-seat rule."
+    }
+  ],
+  "limitations": [
+    "Selected-claim verification is not a full review of all features, security, support, regional checkout prices, add-ons, contracts, API limits or product scope.",
+    "Krisp team tiers, Kustomer/NinjaOne custom quote details, GoTo Meeting localized numeric rates, and Acuity higher-tier numeric prices remain unknown where not captured.",
+    "All 20 profiles remain in_progress; none is marked completed.",
+    "Latest-commit CI has not been verified."
+  ]
+}

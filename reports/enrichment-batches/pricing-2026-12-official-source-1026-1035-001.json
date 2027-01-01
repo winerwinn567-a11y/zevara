@@ -99,17 +99,17 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "subscription",
+          "pricingModel": "freemium",
           "freePlan": "yes",
           "freeTrial": "no",
           "currency": null,
           "region": "Official vendor pages checked 2026-12-17; dollar symbols without an explicit ISO currency are not normalized.",
           "startingPrice": null,
-          "billingInterval": "unknown",
+          "billingInterval": "monthly",
           "billingUnit": "See plan entries; billing units differ by product.",
           "minimumSeats": null,
           "pricingPageUrl": "https://mastra.ai/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
@@ -118,9 +118,9 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "$0/month; unlimited agents, users and deployments; 100K observability events and 10 GB shared egress.",
+              "billingUnit": "Free $0/workspace/month; unlimited agents, users and deployments; 100K observability events, 10 GB shared egress and 5 connections.",
               "evidenceRefs": [
-                "vendor-pricing-1026-2026-12-17"
+                "official-pricing-refresh-1026-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -130,9 +130,9 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Displayed $25/month per workspace; 1 small dedicated project, 250K observability events and 25 GB shared egress.",
+              "billingUnit": "Displayed $25/workspace/month; 1 small dedicated project, 250K observability events, 25 GB egress and 10 connections.",
               "evidenceRefs": [
-                "vendor-pricing-1026-2026-12-17"
+                "official-pricing-refresh-1026-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -142,9 +142,9 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Displayed $250/month per workspace; 3 projects, 10M observability events and 50 GB shared egress.",
+              "billingUnit": "Displayed $250/workspace/month; 3 projects, 10M observability events, 50 GB egress and 50 connections.",
               "evidenceRefs": [
-                "vendor-pricing-1026-2026-12-17"
+                "official-pricing-refresh-1026-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -156,17 +156,16 @@
               "billingInterval": "custom",
               "billingUnit": "Custom pricing; RBAC, SSO, audit logs and dedicated support.",
               "evidenceRefs": [
-                "vendor-pricing-1026-2026-12-17"
+                "official-pricing-refresh-1026-2026-12-31"
               ],
               "priceNotes": null
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Official pricing lists Free $0/month, Starter $25/month per workspace, Team $250/month per workspace, and Enterprise custom. Currency code is not explicitly stated, so numeric prices are not normalized. Additional project sizes and usage overages are separately priced.",
+          "pricingNotes": "Free $0, Starter $25/workspace/month, Team $250/workspace/month, Enterprise custom. Additional compute, connections, egress and observability events are separately metered. Dollar symbol not ISO-qualified; paid numeric fields remain null.",
           "freePlanEvidenceRefs": [
-            "vendor-pricing-1026-2026-12-17",
-            "vendor-product-1026-2026-12-17"
+            "official-pricing-refresh-1026-2026-12-31"
           ]
         },
         "evidence": [
@@ -193,14 +192,27 @@
             ],
             "reviewer": null,
             "notes": "Official product documentation; independent review still required."
+          },
+          {
+            "id": "official-pricing-refresh-1026-2026-12-31",
+            "url": "https://mastra.ai/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current Mastra pricing: Free $0/workspace/month (100K observability events, 10 GB egress, 5 connections); Starter $25/workspace/month (250K events, 25 GB egress, 10 connections); Team $250/workspace/month (10M events, 50 GB egress, 50 connections); Enterprise custom.",
+              "Additional usage: memory/vCPU $0.25 per GB-hour or vCPU-hour; extra connections $0.50, egress $0.10/GB, observability $10/100K events; prices per workspace/month."
+            ],
+            "reviewer": null,
+            "notes": "Current official Mastra pricing page rechecked 2026-12-31; dollar symbol not ISO-qualified."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source pricing enrichment; independent verification required."
+          "notes": "Draft official-source pricing enrichment; independent verification required. Official sources rechecked 2026-12-31; profile remains in_progress pending independent verification."
         },
         "trust": {
           "securityClaims": [],
@@ -319,11 +331,11 @@
           "currency": null,
           "region": "Official vendor pages checked 2026-12-17; dollar symbols without an explicit ISO currency are not normalized.",
           "startingPrice": null,
-          "billingInterval": "unknown",
+          "billingInterval": "monthly",
           "billingUnit": "See plan entries; billing units differ by product.",
           "minimumSeats": null,
           "pricingPageUrl": "https://docs.letta.com/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
@@ -332,9 +344,9 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Displayed $0/month; up to 3 stateful agents, 5 MiB per memory repository; bring your own model API keys.",
+              "billingUnit": "Free $0/month; up to 3 stateful agents, 5 MiB per memory repository; bring your own model API keys/external coding plan.",
               "evidenceRefs": [
-                "vendor-pricing-1027-2026-12-17"
+                "official-pricing-refresh-1027-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -344,9 +356,9 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Displayed $20/month and includes $20 monthly credits; up to 20 stateful agents and remote sandboxes.",
+              "billingUnit": "Displayed $20/month, includes $20 monthly credits for models and remote sandboxes; up to 20 agents.",
               "evidenceRefs": [
-                "vendor-pricing-1027-2026-12-17"
+                "official-pricing-refresh-1027-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -356,9 +368,9 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Displayed $20/seat/month; adds team members, shared agents and access controls.",
+              "billingUnit": "Displayed $20/seat/month; shared agents and access permissions.",
               "evidenceRefs": [
-                "vendor-pricing-1027-2026-12-17"
+                "official-pricing-refresh-1027-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -370,17 +382,16 @@
               "billingInterval": "custom",
               "billingUnit": "Custom volume pricing, RBAC, SAML/OIDC SSO and dedicated support.",
               "evidenceRefs": [
-                "vendor-pricing-1027-2026-12-17"
+                "official-pricing-refresh-1027-2026-12-31"
               ],
               "priceNotes": null
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Official pricing lists Free $0/month, Pro $20/month with $20 monthly credits, Teams Pro $20/seat/month, and Enterprise custom. The pricing page uses dollar symbols without an explicit ISO currency code; numeric amounts are not normalized. Cloud sandbox runtime is separately metered at displayed hourly rates.",
+          "pricingNotes": "Free $0/month (3 stateful agents, BYO keys); Pro $20/month with $20 credits; Teams Pro $20/seat/month; Enterprise custom. Sandbox/model usage is charged against credits. Dollar symbols remain text-only.",
           "freePlanEvidenceRefs": [
-            "vendor-pricing-1027-2026-12-17",
-            "vendor-product-1027-2026-12-17"
+            "official-pricing-refresh-1027-2026-12-31"
           ]
         },
         "evidence": [
@@ -407,14 +418,27 @@
             ],
             "reviewer": null,
             "notes": "Official product documentation; independent review still required."
+          },
+          {
+            "id": "official-pricing-refresh-1027-2026-12-31",
+            "url": "https://docs.letta.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current Letta pricing: Free $0/month up to 3 stateful agents, 5 MiB per repository, BYO model keys; Pro $20/month includes $20 model/sandbox credits and up to 20 agents; Teams Pro $20/seat/month with shared agents and permissions; Enterprise custom.",
+              "Additional credits can be purchased; remote sandboxes are charged against credits. Dollar symbols are not ISO-qualified."
+            ],
+            "reviewer": null,
+            "notes": "Current official Letta pricing docs rechecked 2026-12-31."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source pricing enrichment; independent verification required."
+          "notes": "Draft official-source pricing enrichment; independent verification required. Official sources rechecked 2026-12-31; profile remains in_progress pending independent verification."
         },
         "trust": {
           "securityClaims": [],
@@ -528,17 +552,17 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "subscription",
+          "pricingModel": "usage_based",
           "freePlan": "yes",
           "freeTrial": "no",
           "currency": null,
           "region": "Official vendor pages checked 2026-12-17; dollar symbols without an explicit ISO currency are not normalized.",
           "startingPrice": null,
-          "billingInterval": "unknown",
+          "billingInterval": "monthly",
           "billingUnit": "See plan entries; billing units differ by product.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.getzep.com/pricing/",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
@@ -547,9 +571,9 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "10,000 credits/month; 2 projects, 1 Context MCP Server seat and 5 custom entity/edge types.",
+              "billingUnit": "10,000 credits/month, no rollover or auto-top-up; 2 projects, 1 Context MCP Server seat, 5 custom entity/edge types; variable rate limits.",
               "evidenceRefs": [
-                "vendor-pricing-1028-2026-12-17"
+                "official-pricing-refresh-1028-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -559,9 +583,9 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Displayed $125/month; 50,000 credits/month; 5 projects and 5 Context MCP Server seats.",
+              "billingUnit": "Displayed $125/month; 50,000 credits/month; 5 projects/5 MCP seats; overage $25 per 10k credits; auto top-up 10k credits at $25; 30-day rollover.",
               "evidenceRefs": [
-                "vendor-pricing-1028-2026-12-17"
+                "official-pricing-refresh-1028-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -571,9 +595,9 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Displayed $375/month; 200,000 credits/month; 10 projects and 15 Context MCP Server seats.",
+              "billingUnit": "Displayed $375/month; 200,000 credits/month; 10 projects/15 MCP seats; overage $75 per 40k credits; auto top-up 40k at $75; 60-day rollover.",
               "evidenceRefs": [
-                "vendor-pricing-1028-2026-12-17"
+                "official-pricing-refresh-1028-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -583,19 +607,18 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom credits and negotiated rates; cloud or VPC deployment, SSO/SCIM and SLA.",
+              "billingUnit": "Custom credits/rates, guaranteed limits, Cloud+BYOK or VPC deployment, SSO/SCIM and SLA.",
               "evidenceRefs": [
-                "vendor-pricing-1028-2026-12-17"
+                "official-pricing-refresh-1028-2026-12-31"
               ],
               "priceNotes": null
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Official pricing lists Free with 10,000 credits/month, Flex displayed $125/month with 50,000 credits, Flex Plus displayed $375/month with 200,000 credits, and Enterprise custom. Dollar symbol is not explicitly ISO-coded; numeric prices are not normalized. Overage and auto-top-up rates are credit-based.",
+          "pricingNotes": "Free 10k credits/mo, no rollover. Flex $125/mo with 50k credits; Flex Plus $375/mo with 200k; Enterprise custom. Credit usage based on episode size; memory/retrieval/storage/users unmetered. Agent Skills promo is free only until Jan 4, 2027. Currency not ISO-qualified.",
           "freePlanEvidenceRefs": [
-            "vendor-pricing-1028-2026-12-17",
-            "vendor-product-1028-2026-12-17"
+            "official-pricing-refresh-1028-2026-12-31"
           ]
         },
         "evidence": [
@@ -622,14 +645,27 @@
             ],
             "reviewer": null,
             "notes": "Official product documentation; independent review still required."
+          },
+          {
+            "id": "official-pricing-refresh-1028-2026-12-31",
+            "url": "https://www.getzep.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current Zep pricing: Free 10,000 credits/month, no rollover/auto-top-up, 2 projects, 1 Context MCP seat and 5 custom entity/edge types. Flex $125/month includes 50,000 credits, overage $25/10k, auto top-up 10k at $25; Flex Plus $375/month includes 200,000 credits, overage $75/40k, auto top-up 40k at $75; Enterprise custom.",
+              "Each Episode up to 350 bytes costs 1 credit, each additional 350 bytes another credit; webhook invocation costs 1/8 credit; memory, retrieval, storage and users are unmetered. Agent Skills is temporarily free until 2027-01-04."
+            ],
+            "reviewer": null,
+            "notes": "Current official Zep pricing page rechecked 2026-12-31; dollar symbols not ISO-qualified."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source pricing enrichment; independent verification required."
+          "notes": "Draft official-source pricing enrichment; independent verification required. Official sources rechecked 2026-12-31; profile remains in_progress pending independent verification."
         },
         "trust": {
           "securityClaims": [],
@@ -749,11 +785,11 @@
           "currency": null,
           "region": "Official vendor pages checked 2026-12-17; dollar symbols without an explicit ISO currency are not normalized.",
           "startingPrice": null,
-          "billingInterval": "unknown",
+          "billingInterval": "monthly",
           "billingUnit": "See plan entries; billing units differ by product.",
           "minimumSeats": null,
           "pricingPageUrl": "https://mem0.ai/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
@@ -762,9 +798,9 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "First 30 days: 10,000 adds and 1,000 retrievals/month with model calls on Mem0; with own LLM key: 50,000 adds and 10,000 retrievals/month.",
+              "billingUnit": "First 30 days: 10,000 adds and 1,000 retrievals/month with model calls included; with own LLM key: 50,000 adds and 10,000 retrievals/month; usage above limits billed with a monthly cap.",
               "evidenceRefs": [
-                "vendor-pricing-1029-2026-12-17"
+                "official-pricing-refresh-1029-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -774,19 +810,18 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom limits, graph memory, user profiles, advanced analytics, private Slack support, SSO, audit logs, SLA and on-prem deployment.",
+              "billingUnit": "Custom limits, graph memory, user profiles, memory consolidation, advanced analytics, private Slack support, SSO, audit logs, SLA and on-prem deployment.",
               "evidenceRefs": [
-                "vendor-pricing-1029-2026-12-17"
+                "official-pricing-refresh-1029-2026-12-31"
               ],
               "priceNotes": null
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Official pricing currently lists Free and Custom plans. Free includes 10,000 adds and 1,000 retrievals/month during the first 30 days with model calls included; using your own LLM key allows 50,000 adds and 10,000 retrievals/month. Usage above limits is metered with a user-set monthly cap. Custom pricing is negotiated.",
+          "pricingNotes": "Free and Custom plans. Free first 30 days include 10k adds and 1k retrievals with model calls; BYO LLM key increases to 50k adds and 10k retrievals/month. Usage above limits is metered with a user-set monthly cap. No separate timed free trial or public paid amount.",
           "freePlanEvidenceRefs": [
-            "vendor-pricing-1029-2026-12-17",
-            "vendor-product-1029-2026-12-17"
+            "official-pricing-refresh-1029-2026-12-31"
           ]
         },
         "evidence": [
@@ -813,14 +848,27 @@
             ],
             "reviewer": null,
             "notes": "Official product documentation; independent review still required."
+          },
+          {
+            "id": "official-pricing-refresh-1029-2026-12-31",
+            "url": "https://mem0.ai/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current Mem0 pricing: Free and Custom plans. Free first 30 days includes 10,000 adds and 1,000 retrievals/month with model calls on Mem0; with own LLM key, 50,000 adds and 10,000 retrievals/month. Usage beyond limits is billed based on usage with a monthly cap set by user.",
+              "Custom plan adds graph memory, user profiles, memory consolidation, advanced analytics, private Slack support, SSO, audit logs, SLA and on-prem deployment."
+            ],
+            "reviewer": null,
+            "notes": "Current official Mem0 pricing page rechecked 2026-12-31."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source pricing enrichment; independent verification required."
+          "notes": "Draft official-source pricing enrichment; independent verification required. Official sources rechecked 2026-12-31; profile remains in_progress pending independent verification."
         },
         "trust": {
           "securityClaims": [],
@@ -934,17 +982,17 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "mixed",
+          "pricingModel": "usage_based",
           "freePlan": "yes",
           "freeTrial": "no",
           "currency": null,
           "region": "Official vendor pages checked 2026-12-17; dollar symbols without an explicit ISO currency are not normalized.",
           "startingPrice": null,
-          "billingInterval": "unknown",
+          "billingInterval": "monthly",
           "billingUnit": "See plan entries; billing units differ by product.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.cognee.ai/pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-31",
           "status": "current",
           "plans": [
             {
@@ -953,9 +1001,12 @@
               "price": null,
               "currency": null,
               "billingInterval": "one_time",
-              "billingUnit": "Open-source SDK/engine can be self-hosted without a Cognee subscription; infrastructure and model-provider costs are separate.",
+              "billingUnit": "Open-source SDK/engine can be self-hosted; infrastructure and model-provider costs are separate.",
               "evidenceRefs": [
-                "vendor-pricing-1030-2026-12-17"
+                "official-pricing-refresh-1030-2026-12-31",
+                "official-cloud-docs-refresh-1030-2026-12-31",
+                "vendor-pricing-1030-2026-12-17",
+                "vendor-product-1030-2026-12-17"
               ],
               "priceNotes": null
             },
@@ -965,9 +1016,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "usage_based",
-              "billingUnit": "Starts free with 100M tokens and one workspace; then displayed $0.10 per 1M tokens; extra workspaces displayed $5/month.",
+              "billingUnit": "Free $0/month; $10 free usage to start, then $0.10 per 1M tokens; unlimited users and API calls.",
               "evidenceRefs": [
-                "vendor-pricing-1030-2026-12-17"
+                "official-pricing-refresh-1030-2026-12-31",
+                "official-cloud-docs-refresh-1030-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -977,9 +1029,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Displayed $99/month plus token usage; adds auto-ontology, ontology editor and priority support.",
+              "billingUnit": "Displayed $99/month; $10 free usage to start, then $0.10 per 1M tokens; auto-ontology and ontology editor.",
               "evidenceRefs": [
-                "vendor-pricing-1030-2026-12-17"
+                "official-pricing-refresh-1030-2026-12-31",
+                "official-cloud-docs-refresh-1030-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -989,9 +1042,10 @@
               "price": null,
               "currency": null,
               "billingInterval": "monthly",
-              "billingUnit": "Displayed $499/month; includes $250 monthly usage credit, EU data residency, SSO and 20 workspaces.",
+              "billingUnit": "Displayed $499/month; $250 free usage each month, then $0.10 per 1M tokens; EU data residency, SSO and 20 workspaces.",
               "evidenceRefs": [
-                "vendor-pricing-1030-2026-12-17"
+                "official-pricing-refresh-1030-2026-12-31",
+                "official-cloud-docs-refresh-1030-2026-12-31"
               ],
               "priceNotes": null
             },
@@ -1001,19 +1055,22 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom engagement for private cloud, dedicated support engineer, SLA and architecture reviews.",
+              "billingUnit": "Custom engagement for private cloud, dedicated support, SLA and architecture reviews.",
               "evidenceRefs": [
-                "vendor-pricing-1030-2026-12-17"
+                "official-pricing-refresh-1030-2026-12-31",
+                "official-cloud-docs-refresh-1030-2026-12-31",
+                "vendor-pricing-1030-2026-12-17",
+                "vendor-product-1030-2026-12-17"
               ],
               "priceNotes": null
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Official pricing and FAQ: open-source engine is free to self-host; Cloud Standard starts free with 100M tokens/one workspace then displayed $0.10 per 1M tokens; Premium displayed $99/month plus usage; Business displayed $499/month with monthly usage credit; Enterprise/BYOC is custom. Dollar symbols are not explicitly ISO-coded; numeric prices are not normalized.",
+          "pricingNotes": "Cloud Standard $0/month plus $10 starting usage credit then $0.10/1M tokens; Premium $99/month plus $10 starting credit; Business $499/month with $250 monthly usage credit. Extra workspace $5/month; Premium Ontology $99/month. Open-source self-hosted is free; Enterprise/BYOC custom. Dollar symbols not ISO-qualified.",
           "freePlanEvidenceRefs": [
-            "vendor-pricing-1030-2026-12-17",
-            "vendor-product-1030-2026-12-17"
+            "official-pricing-refresh-1030-2026-12-31",
+            "official-cloud-docs-refresh-1030-2026-12-31"
           ]
         },
         "evidence": [
@@ -1040,14 +1097,39 @@
             ],
             "reviewer": null,
             "notes": "Official product documentation; independent review still required."
+          },
+          {
+            "id": "official-pricing-refresh-1030-2026-12-31",
+            "url": "https://www.cognee.ai/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Current Cognee Cloud pricing: Standard $0/month with $10 free usage to start, then $0.10 per 1M tokens; Premium $99/month with $10 free usage to start then $0.10/1M tokens; Business $499/month with $250 free usage every month then $0.10/1M tokens. Standard includes unlimited users/API calls; Business includes 20 workspaces, EU data residency, SSO and directory sync.",
+              "Current Cognee Cloud docs say token usage costs $0.10 per 1M tokens; each additional workspace $5/month; optional Premium Ontology $99/month."
+            ],
+            "reviewer": null,
+            "notes": "Current official Cognee pricing and Cloud docs rechecked 2026-12-31; dollar symbol not ISO-qualified."
+          },
+          {
+            "id": "official-cloud-docs-refresh-1030-2026-12-31",
+            "url": "https://docs.cognee.ai/cognee-cloud/overview",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Cognee Cloud bills $0.10 per 1M tokens, gives $10 free starting credit per workspace, charges $5/month for each additional workspace, and offers optional Premium Ontology at $99/month."
+            ],
+            "reviewer": null,
+            "notes": "Current official Cognee Cloud documentation rechecked 2026-12-31."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source pricing enrichment; independent verification required."
+          "notes": "Draft official-source pricing enrichment; independent verification required. Official sources rechecked 2026-12-31; profile remains in_progress pending independent verification."
         },
         "trust": {
           "securityClaims": [],
@@ -1169,8 +1251,8 @@
           "billingInterval": "unknown",
           "billingUnit": "See plan entries; billing units differ by product.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://github.com/stanfordnlp/dspy",
-          "checkedAt": "2026-12-17",
+          "pricingPageUrl": null,
+          "checkedAt": "2026-12-31",
           "status": "not_public",
           "plans": [
             {
@@ -1181,17 +1263,19 @@
               "billingInterval": "one_time",
               "billingUnit": "MIT-licensed framework; no DSPy subscription fee. Model provider usage and compute are separate.",
               "evidenceRefs": [
-                "vendor-pricing-1031-2026-12-17"
+                "vendor-pricing-1031-2026-12-17",
+                "official-product-refresh-1031-2026-12-31"
               ],
               "priceNotes": null
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "DSPy is an MIT-licensed open-source framework distributed as the dspy Python package. No paid DSPy framework plan or official hosted subscription pricing was identified. Model API and compute costs are billed by the chosen provider.",
+          "pricingNotes": "DSPy is an MIT-licensed open-source framework distributed as the dspy Python package. No paid DSPy framework plan or official hosted subscription pricing was identified. Model API and compute costs are billed by the chosen provider. Official source rechecked 2026-12-31; no dedicated paid pricing page or vendor subscription was identified.",
           "freePlanEvidenceRefs": [
             "vendor-pricing-1031-2026-12-17",
-            "vendor-product-1031-2026-12-17"
+            "vendor-product-1031-2026-12-17",
+            "official-product-refresh-1031-2026-12-31"
           ]
         },
         "evidence": [
@@ -1218,14 +1302,27 @@
             ],
             "reviewer": null,
             "notes": "Official product documentation; independent review still required."
+          },
+          {
+            "id": "official-product-refresh-1031-2026-12-31",
+            "url": "https://github.com/stanfordnlp/dspy",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official DSPy repository remains MIT-licensed and distributes the dspy Python package; no paid DSPy framework subscription or managed plan is published.",
+              "LLM provider inference, compute and hosting costs are separate and billed by the chosen provider."
+            ],
+            "reviewer": null,
+            "notes": "Current official repository and license checked 2026-12-31."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source pricing enrichment; independent verification required."
+          "notes": "Draft official-source pricing enrichment; independent verification required. Official project sources rechecked 2026-12-31; profile remains in_progress pending independent verification."
         },
         "trust": {
           "securityClaims": [],
@@ -1347,8 +1444,8 @@
           "billingInterval": "unknown",
           "billingUnit": "See plan entries; billing units differ by product.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://github.com/jxnl/instructor",
-          "checkedAt": "2026-12-17",
+          "pricingPageUrl": null,
+          "checkedAt": "2026-12-31",
           "status": "not_public",
           "plans": [
             {
@@ -1359,17 +1456,19 @@
               "billingInterval": "one_time",
               "billingUnit": "Core Python library is available as open-source software without a subscription fee; model-provider usage is separate.",
               "evidenceRefs": [
-                "vendor-pricing-1032-2026-12-17"
+                "vendor-pricing-1032-2026-12-17",
+                "official-product-refresh-1032-2026-12-31"
               ],
               "priceNotes": null
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Instructor is an open-source library; no official paid pricing plan for the core library was identified. Model API charges are billed by the selected LLM provider. Do not conflate the library with separate cloud or third-party hosting offerings.",
+          "pricingNotes": "Instructor is an open-source library; no official paid pricing plan for the core library was identified. Model API charges are billed by the selected LLM provider. Do not conflate the library with separate cloud or third-party hosting offerings. Official source rechecked 2026-12-31; no dedicated paid pricing page or vendor subscription was identified.",
           "freePlanEvidenceRefs": [
             "vendor-pricing-1032-2026-12-17",
-            "vendor-product-1032-2026-12-17"
+            "vendor-product-1032-2026-12-17",
+            "official-product-refresh-1032-2026-12-31"
           ]
         },
         "evidence": [
@@ -1396,14 +1495,27 @@
             ],
             "reviewer": null,
             "notes": "Official product documentation; independent review still required."
+          },
+          {
+            "id": "official-product-refresh-1032-2026-12-31",
+            "url": "https://www.useinstructor.com/",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official Instructor site says the Python library is open-source and free to use under MIT license.",
+              "No official paid subscription for the core Instructor library is published; model-provider usage is billed separately."
+            ],
+            "reviewer": null,
+            "notes": "Current official Instructor site checked 2026-12-31."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source pricing enrichment; independent verification required."
+          "notes": "Draft official-source pricing enrichment; independent verification required. Official project sources rechecked 2026-12-31; profile remains in_progress pending independent verification."
         },
         "trust": {
           "securityClaims": [],
@@ -1525,8 +1637,8 @@
           "billingInterval": "unknown",
           "billingUnit": "See plan entries; billing units differ by product.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://github.com/dottxt-ai/outlines",
-          "checkedAt": "2026-12-17",
+          "pricingPageUrl": null,
+          "checkedAt": "2026-12-31",
           "status": "not_public",
           "plans": [
             {
@@ -1537,17 +1649,19 @@
               "billingInterval": "one_time",
               "billingUnit": "Apache-2.0 licensed framework; no Outlines subscription fee. Third-party model API or compute charges are separate.",
               "evidenceRefs": [
-                "vendor-pricing-1033-2026-12-17"
+                "vendor-pricing-1033-2026-12-17",
+                "official-product-refresh-1033-2026-12-31"
               ],
               "priceNotes": null
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "Outlines is an Apache-2.0 open-source framework. No paid Outlines framework plan was identified. The .txt API is a separate commercial/early-access service and is not included in this Outlines profile.",
+          "pricingNotes": "Outlines is an Apache-2.0 open-source framework. No paid Outlines framework plan was identified. The .txt API is a separate commercial/early-access service and is not included in this Outlines profile. Official source rechecked 2026-12-31; no dedicated paid pricing page or vendor subscription was identified.",
           "freePlanEvidenceRefs": [
             "vendor-pricing-1033-2026-12-17",
-            "vendor-product-1033-2026-12-17"
+            "vendor-product-1033-2026-12-17",
+            "official-product-refresh-1033-2026-12-31"
           ]
         },
         "evidence": [
@@ -1574,14 +1688,27 @@
             ],
             "reviewer": null,
             "notes": "Official product documentation; independent review still required."
+          },
+          {
+            "id": "official-product-refresh-1033-2026-12-31",
+            "url": "https://github.com/dottxt-ai/outlines",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official Outlines repository describes structured generation framework and its open-source project; no paid Outlines framework subscription is published.",
+              "The .txt API is a separate commercial/early-access service and is not included in the Outlines library profile."
+            ],
+            "reviewer": null,
+            "notes": "Current official repository checked 2026-12-31."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source pricing enrichment; independent verification required."
+          "notes": "Draft official-source pricing enrichment; independent verification required. Official project sources rechecked 2026-12-31; profile remains in_progress pending independent verification."
         },
         "trust": {
           "securityClaims": [],
@@ -1703,8 +1830,8 @@
           "billingInterval": "unknown",
           "billingUnit": "See plan entries; billing units differ by product.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://github.com/vllm-project/vllm",
-          "checkedAt": "2026-12-17",
+          "pricingPageUrl": null,
+          "checkedAt": "2026-12-31",
           "status": "not_public",
           "plans": [
             {
@@ -1715,17 +1842,19 @@
               "billingInterval": "one_time",
               "billingUnit": "Apache-2.0 licensed engine; no vLLM subscription fee. GPU hardware, cloud compute and managed-hosting charges are separate.",
               "evidenceRefs": [
-                "vendor-pricing-1034-2026-12-17"
+                "vendor-pricing-1034-2026-12-17",
+                "official-product-refresh-1034-2026-12-31"
               ],
               "priceNotes": null
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "vLLM is an Apache-2.0 open-source project. The project itself does not publish a paid subscription plan. Hardware, cloud GPU instances and third-party managed inference services are billed separately by their providers.",
+          "pricingNotes": "vLLM is an Apache-2.0 open-source project. The project itself does not publish a paid subscription plan. Hardware, cloud GPU instances and third-party managed inference services are billed separately by their providers. Official source rechecked 2026-12-31; no dedicated paid pricing page or vendor subscription was identified.",
           "freePlanEvidenceRefs": [
             "vendor-pricing-1034-2026-12-17",
-            "vendor-product-1034-2026-12-17"
+            "vendor-product-1034-2026-12-17",
+            "official-product-refresh-1034-2026-12-31"
           ]
         },
         "evidence": [
@@ -1752,14 +1881,27 @@
             ],
             "reviewer": null,
             "notes": "Official product documentation; independent review still required."
+          },
+          {
+            "id": "official-product-refresh-1034-2026-12-31",
+            "url": "https://github.com/vllm-project/vllm",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official vLLM repository describes an open-source inference engine; no vLLM subscription plan is published.",
+              "GPU hardware, cloud compute and third-party managed inference services are billed separately by providers."
+            ],
+            "reviewer": null,
+            "notes": "Current official repository checked 2026-12-31."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source pricing enrichment; independent verification required."
+          "notes": "Draft official-source pricing enrichment; independent verification required. Official project sources rechecked 2026-12-31; profile remains in_progress pending independent verification."
         },
         "trust": {
           "securityClaims": [],
@@ -1881,8 +2023,8 @@
           "billingInterval": "unknown",
           "billingUnit": "See plan entries; billing units differ by product.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://github.com/sgl-project/sglang",
-          "checkedAt": "2026-12-17",
+          "pricingPageUrl": null,
+          "checkedAt": "2026-12-31",
           "status": "not_public",
           "plans": [
             {
@@ -1893,17 +2035,19 @@
               "billingInterval": "one_time",
               "billingUnit": "Apache-2.0 licensed framework; no SGLang subscription fee. Hardware, cloud compute and managed-hosting charges are separate.",
               "evidenceRefs": [
-                "vendor-pricing-1035-2026-12-17"
+                "vendor-pricing-1035-2026-12-17",
+                "official-product-refresh-1035-2026-12-31"
               ],
               "priceNotes": null
             }
           ],
           "limits": [],
           "regionalPricing": [],
-          "pricingNotes": "SGLang is an Apache-2.0 open-source framework hosted by the LMSYS non-profit organization. No paid SGLang subscription plan was identified. Hardware, cloud compute and third-party managed deployment costs are separate.",
+          "pricingNotes": "SGLang is an Apache-2.0 open-source framework hosted by the LMSYS non-profit organization. No paid SGLang subscription plan was identified. Hardware, cloud compute and third-party managed deployment costs are separate. Official source rechecked 2026-12-31; no dedicated paid pricing page or vendor subscription was identified.",
           "freePlanEvidenceRefs": [
             "vendor-pricing-1035-2026-12-17",
-            "vendor-product-1035-2026-12-17"
+            "vendor-product-1035-2026-12-17",
+            "official-product-refresh-1035-2026-12-31"
           ]
         },
         "evidence": [
@@ -1930,14 +2074,27 @@
             ],
             "reviewer": null,
             "notes": "Official product documentation; independent review still required."
+          },
+          {
+            "id": "official-product-refresh-1035-2026-12-31",
+            "url": "https://github.com/sgl-project/sglang",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-31",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Official SGLang repository describes an open-source inference framework for LLMs and multimodal models; no SGLang subscription plan is published.",
+              "Hardware, cloud compute and managed hosting are separate provider costs."
+            ],
+            "reviewer": null,
+            "notes": "Current official repository checked 2026-12-31."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-31",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Draft official-source pricing enrichment; independent verification required."
+          "notes": "Draft official-source pricing enrichment; independent verification required. Official project sources rechecked 2026-12-31; profile remains in_progress pending independent verification."
         },
         "trust": {
           "securityClaims": [],

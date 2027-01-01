@@ -1,0 +1,156 @@
+{
+  "batchId": "front-pricing-001",
+  "createdAt": "2026-12-20",
+  "scope": "D1.6 official pricing evidence for catalog ID 183, Front; internal artifact, not public catalog overwrite.",
+  "targetMarket": "USD official vendor pricing display.",
+  "rules": [
+    "Official vendor source only.",
+    "Keep annual/monthly billing distinction and units explicit.",
+    "Do not infer dynamic, regional or unpublished prices.",
+    "Distinguish minimum seats/licenses and usage-based charges.",
+    "Remain in_progress pending independent review and schema validation."
+  ],
+  "records": [
+    {
+      "catalogId": 183,
+      "name": "Front",
+      "profile": {
+        "schemaVersion": "1.0",
+        "reviewState": "in_progress",
+        "identity": {
+          "vendorName": "Front",
+          "productName": "Front",
+          "productUrl": "https://front.com/pricing",
+          "officialHomepageUrl": "https://front.com",
+          "lifecycleStatus": "active",
+          "formerlyKnownAs": []
+        },
+        "pricing": {
+          "pricingModel": "per_seat",
+          "freePlan": "unknown",
+          "freeTrial": "yes",
+          "currency": "USD",
+          "region": "USD vendor display; regional taxes/currency and local checkout may vary",
+          "startingPrice": 25,
+          "billingInterval": "annually",
+          "billingUnit": "See plan-level unit; per seat, agent, organizer, license, endpoint, message or contract as applicable.",
+          "minimumSeats": null,
+          "pricingPageUrl": "https://front.com/pricing",
+          "checkedAt": "2026-12-26",
+          "status": "current",
+          "plans": [
+            {
+              "name": "Starter",
+              "status": "available",
+              "price": 25,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "per seat/month; max 10 seats",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "front-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Professional",
+              "status": "available",
+              "price": 65,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "per seat/month; max 50 seats",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "front-pricing-001-official"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "status": "available",
+              "price": 105,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "per seat/month; advanced AI included",
+              "minimumQuantity": null,
+              "region": "USD official vendor display; verify localized checkout",
+              "evidenceRefs": [
+                "front-pricing-001-official"
+              ]
+            }
+          ],
+          "pricingNotes": "USD annual prices: Starter $25/seat/month (up to 10 seats), Professional $65/seat/month (up to 50 seats), Enterprise $105/seat/month. Front's official pricing page labels Starter with a free-trial CTA; no fixed duration or card requirement confirmed. Professional/Enterprise demo CTAs are not trials. Confirm exact monthly billing amounts and trial conditions at checkout.",
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "no",
+            "trialType": "full_featured",
+            "notes": "14-day Professional-plan trial; limited to 15 teammates, 5 workspaces, 30 channels, 10 recipients per individual message and 5,000 messages. Sequences, guest invitations, auto-reply and forwarding rules are locked. Enterprise trial requires contacting Front.",
+            "evidenceRefs": [
+              "front-trial-current-2026-12-25"
+            ]
+          }
+        },
+        "monetization": {
+          "affiliateStatus": "not_checked",
+          "approvedTrackingUrl": null,
+          "approvalCheckedAt": null,
+          "disclosureRequired": true
+        },
+        "evidence": [
+          {
+            "id": "front-pricing-001-official",
+            "url": "https://front.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-25",
+            "supports": [
+              "Annual billing: Starter USD 25/seat/month up to 10 seats; Professional USD 65/seat/month up to 50 seats; Enterprise USD 105/seat/month.",
+              "Annual pricing page advertises 24% savings; Enterprise includes AI Copilot, QA and CSAT; selected AI tools are paid add-ons on Starter/Professional.",
+              "Official FAQ confirms a 14-day Professional-plan trial without credit card; Enterprise trial requires contacting Front."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official vendor page checked; unpublished or region-dependent values remain null."
+          },
+          {
+            "id": "front-trial-current-2026-12-25",
+            "url": "https://help.front.com/en/articles/2178",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-25",
+            "evidenceLevel": "primary",
+            "supports": [
+              "14-day trial gives Professional access with limitations: 15 teammates, 5 workspaces, 30 channels, 10-recipient per-message limit and 5,000 messages.",
+              "Sequences, guest invitations, auto-reply and forwarding rules are locked during the trial.",
+              "No credit card is required to start, continue or complete the trial; Enterprise trial can be requested from Front."
+            ],
+            "reviewer": null,
+            "notes": "Official Help Center article edited 2026-12-14."
+          },
+          {
+            "id": "front-pricing-current-2026-12-26",
+            "url": "https://front.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-26",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Annual billing: Starter USD 25/seat/month (up to 10 seats), Professional USD 65/seat/month (up to 50 seats), Enterprise USD 105/seat/month.",
+              "Front offers a 14-day Professional-plan trial without a credit card; trial access is limited to 15 teammates, 5 workspaces, 30 channels and 5,000 messages.",
+              "AI Copilot and Smart QA are USD 20/seat/month add-ons; Smart CSAT is USD 10/seat/month; Autopilot starts at USD 0.05/conversation.",
+              "Starter USD $25/seat/month billed annually, up to 10 seats; Professional $65/seat/month up to 50 seats; Enterprise $105/seat/month.",
+              "Starter includes single-channel support; Professional adds omnichannel, automation and SSO/SCIM; Enterprise adds advanced AI and custom roles.",
+              "Starter displays Try for Free; pricing page does not state trial duration or card requirement."
+            ],
+            "reviewer": null,
+            "notes": ""
+          }
+        ],
+        "review": {
+          "reviewedAt": "2026-12-25",
+          "reviewer": null,
+          "nextReviewAt": null,
+          "method": "official_source_review",
+          "notes": "Official Front pricing page and Help Center trial article refreshed 2026-12-25. Confirmed 14-day no-card Professional trial and trial constraints. Independent review and complete profile QA pending."
+        }
+      }
+    }
+  ]
+}

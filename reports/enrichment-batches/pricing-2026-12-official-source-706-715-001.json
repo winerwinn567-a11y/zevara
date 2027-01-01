@@ -50,22 +50,23 @@
         },
         "pricing": {
           "pricingModel": "subscription",
-          "freePlan": "no",
+          "freePlan": "unknown",
           "freePlanEvidenceRefs": [
-            "healthie-pricing-20261217"
+            "d16-706-current-pricing"
           ],
           "freeTrial": "yes",
           "freeTrialEvidenceRefs": [
-            "healthie-pricing-20261217"
+            "d16-706-current-pricing",
+            "healthie-pricing-current-2026-12-30"
           ],
           "currency": null,
           "region": "US page; currency ISO not explicit",
           "startingPrice": null,
           "billingInterval": "monthly",
-          "billingUnit": "Essentials $49.99/month or $45/month annually; Plus $129.99/month or $115 annually; Group $149.99/month or $135 annually. Enterprise custom. 14-day free trial. Dollar symbols only.",
+          "billingUnit": "Essentials $49.99/month or $45/month annually; Plus $129.99/month or $115 annually; Group $149.99/month or $135 annually; Enterprise custom. Additional provider seats $50/month. 14-day free trial. Dollar symbols only; ISO currency not explicit.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.gethealthie.com/healthie-pricing",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -75,7 +76,7 @@
               "currency": null,
               "billingInterval": "monthly",
               "evidenceRefs": [
-                "healthie-pricing-20261217"
+                "d16-706-current-pricing"
               ],
               "billingUnit": "$49.99/month billed monthly or $45/month billed annually; up to 250 active clients.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
@@ -87,7 +88,7 @@
               "currency": null,
               "billingInterval": "monthly",
               "evidenceRefs": [
-                "healthie-pricing-20261217"
+                "d16-706-current-pricing"
               ],
               "billingUnit": "$129.99/month billed monthly or $115/month billed annually; unlimited clients.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
@@ -99,7 +100,7 @@
               "currency": null,
               "billingInterval": "monthly",
               "evidenceRefs": [
-                "healthie-pricing-20261217"
+                "d16-706-current-pricing"
               ],
               "billingUnit": "$149.99/month billed monthly or $135/month billed annually; includes one provider seat and one support seat.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
@@ -111,12 +112,22 @@
               "currency": null,
               "billingInterval": "custom",
               "evidenceRefs": [
-                "healthie-pricing-20261217"
+                "d16-706-current-pricing"
               ],
               "billingUnit": "Custom enterprise pricing; API, white labeling, premium integrations and dedicated support.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             }
-          ]
+          ],
+          "pricingNotes": "Current official pricing: Essentials $49.99/month or $45/month annual-billed; Plus $129.99/month or $115 annual-billed; Group $149.99+/month or $135 annual-billed, including one provider and one support seat; additional provider licenses $50/month. Enterprise custom. 14-day trial with no credit card required. Dollar symbols have no explicit ISO currency code.",
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "no",
+            "trialType": "limited",
+            "notes": "Official pricing and help pages confirm a 14-day free trial with no credit card required. Team plan trial duration is not separately stated on the current page; do not infer a longer duration.",
+            "evidenceRefs": [
+              "healthie-pricing-current-2026-12-30"
+            ]
+          }
         },
         "evidence": [
           {
@@ -135,14 +146,67 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Healthie pricing page and official Help Center pricing article. Amounts remain text-only because ISO currency is not explicitly stated."
+          },
+          {
+            "id": "d16-706-current-pricing",
+            "url": "https://www.gethealthie.com/healthie-pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-23",
+            "supports": [
+              "Essentials is $49.99/month billed monthly or $45/month billed annually.",
+              "Plus is $129.99/month billed monthly or $115/month billed annually.",
+              "Group is $149.99/month billed monthly or $135/month billed annually and includes one provider and one support member seat.",
+              "Additional provider licenses cost $50/month.",
+              "Healthie offers a 14-day free trial and says no credit card is required.",
+              "Enterprise pricing is customized; dollar symbols are shown without explicit ISO currency code."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Healthie pricing page rechecked 2026-12-23; numeric amounts retained as text because ISO currency is not explicit."
+          },
+          {
+            "id": "healthie-pricing-20261229-live-review",
+            "url": "https://www.gethealthie.com/healthie-pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "- Alexandria credits (included in billed): 0",
+              "# Start a 14-day Free Trial",
+              "[Start Free Trial](https://secure.gethealthie.com/users/sign_up/provider) [See a Demo](https://www.gethealthie.com/see-a-demo)",
+              "[Monthly](https://www.gethealthie.com/healthie-pricing#w-tabs-0-data-w-pane-0) [Yearly — Save 10%](https://www.gethealthie.com/healthie-pricing#w-tabs-0-data-w-pane-1)",
+              "[Start Plus Trial](https://secure.gethealthie.com/users/sign_up/provider?placement=pricing-plus)",
+              "[Start Group Trial](https://secure.gethealthie.com/users/sign_up/provider?placement=pricing-group)",
+              "- Free support account for each provider added",
+              "[Start Plus Trial](https://secure.gethealthie.com/users/sign_up/provider?placement=pricing-plus)"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Existing Firecrawl batch 004 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "healthie-pricing-current-2026-12-30",
+            "url": "https://www.gethealthie.com/healthie-pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Essentials is $49.99/month or $45/month billed annually.",
+              "Plus is $129.99/month or $115/month billed annually.",
+              "Group is $149.99+/month or $135/month billed annually; additional provider licenses $50/month.",
+              "Enterprise pricing is custom.",
+              "Official page advertises a 14-day free trial with no credit card required.",
+              "Dollar symbols are shown without explicit ISO currency code."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official pricing page and Help Center rechecked 2026-12-23. Current monthly/annual rates and trial terms reconciled; free-plan availability remains unknown. Profile remains in_progress."
         }
       }
     },
@@ -185,22 +249,23 @@
         },
         "pricing": {
           "pricingModel": "subscription",
-          "freePlan": "no",
+          "freePlan": "unknown",
           "freePlanEvidenceRefs": [
-            "intakeq-pricing-20261217"
+            "d16-707-current-pricing"
           ],
           "freeTrial": "yes",
           "freeTrialEvidenceRefs": [
-            "intakeq-pricing-20261217"
+            "d16-707-current-pricing",
+            "intakeq-pricing-current-2026-12-30"
           ],
           "currency": null,
           "region": "US page; currency ISO not explicit",
           "startingPrice": null,
           "billingInterval": "monthly",
-          "billingUnit": "Forms Only $54.90/month; Practice Management $84.90/month; low-volume Forms $29.90/month; low-volume Practice Management $59.90/month. 14-day free trial. Dollar symbols only.",
+          "billingUnit": "Forms Only $54.90/month; Practice Management $84.90/month. Full-featured free trial; no credit card required. Older low-volume prices are not shown on the current pricing page and their availability is unconfirmed.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://nutrition.intakeq.com/pricing",
-          "checkedAt": "2026-12-17",
+          "pricingPageUrl": "https://forms.intakeq.com/pricing",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -210,7 +275,7 @@
               "currency": null,
               "billingInterval": "monthly",
               "evidenceRefs": [
-                "intakeq-pricing-20261217"
+                "d16-707-current-pricing"
               ],
               "billingUnit": "$54.90/month; unlimited form templates, e-signatures, secure document sharing and HIPAA BAA.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
@@ -222,36 +287,45 @@
               "currency": null,
               "billingInterval": "monthly",
               "evidenceRefs": [
-                "intakeq-pricing-20261217"
+                "d16-707-current-pricing"
               ],
               "billingUnit": "$84.90/month; adds scheduling, reminders, booking, client portal, payments, claims and telehealth.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             },
             {
               "name": "Forms Only — Low Volume",
-              "status": "available",
+              "status": "unknown",
               "price": null,
               "currency": null,
-              "billingInterval": "monthly",
+              "billingInterval": "unknown",
               "evidenceRefs": [
                 "intakeq-pricing-20261217"
               ],
-              "billingUnit": "$29.90/month; up to 10 form submissions/month.",
+              "billingUnit": "Low-volume offer appeared in an earlier official pricing capture but is not listed on the current pricing page; availability and current rate are unconfirmed.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             },
             {
               "name": "Practice Management — Low Volume",
-              "status": "available",
+              "status": "unknown",
               "price": null,
               "currency": null,
-              "billingInterval": "monthly",
+              "billingInterval": "unknown",
               "evidenceRefs": [
                 "intakeq-pricing-20261217"
               ],
-              "billingUnit": "$59.90/month; 25 appointments and 25 client form submissions per 30-day period per practitioner.",
+              "billingUnit": "Low-volume offer appeared in an earlier official pricing capture but is not listed on the current pricing page; availability and current rate are unconfirmed.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             }
-          ]
+          ],
+          "pricingNotes": "Current official pricing page lists Forms Only at $54.90/month with additional practitioner seats $20 each, and Practice Management at $84.90/month with additional practitioner seats $30 each. Both offer a free trial with no credit card; no fixed duration is stated on the current page. No contract, cancel anytime. Older low-volume plans are not listed on the current page and remain unconfirmed. Dollar symbol has no explicit ISO currency code.",
+          "trialDetails": {
+            "creditCardRequired": "no",
+            "trialType": "limited",
+            "notes": "Current official pricing page offers a full free trial without a credit card; no fixed trial duration is stated on the current page.",
+            "evidenceRefs": [
+              "intakeq-pricing-current-2026-12-30"
+            ]
+          }
         },
         "evidence": [
           {
@@ -270,14 +344,66 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official IntakeQ pricing page. Amounts remain text-only because ISO currency is not explicitly stated."
+          },
+          {
+            "id": "d16-707-current-pricing",
+            "url": "https://intakeq.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-23",
+            "supports": [
+              "Forms Only is listed at $54.90/month.",
+              "Practice Management is listed at $84.90/month.",
+              "The official page offers a free trial and states no credit card is required.",
+              "The current pricing page does not explicitly identify an ISO currency code.",
+              "Previously captured low-volume options are not listed on this current page; current availability is unconfirmed."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official IntakeQ pricing page rechecked 2026-12-23. Older low-volume options were not carried forward as current without confirmation."
+          },
+          {
+            "id": "intakeq-pricing-20261229-live-review",
+            "url": "https://intakeq.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "- Alexandria credits (included in billed): 0",
+              "## Unbeatable value and risk-free",
+              "- $20 Per Additional Practitioner",
+              "[FREE TRIALNo credit card required](https://intakeq.com/start)",
+              "- $30 Per Additional Practitioner",
+              "[FREE TRIALNo credit card required](https://intakeq.com/start)",
+              "###### 10 Form Submissions/month",
+              "- $10 Per Additional Practitioner"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Existing Firecrawl batch 004 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "intakeq-pricing-current-2026-12-30",
+            "url": "https://forms.intakeq.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Forms Only costs $54.90/month; additional practitioner seats are $20.",
+              "Practice Management costs $84.90/month; additional practitioner seats are $30.",
+              "Both plans offer a free trial with no credit card required.",
+              "No contract and cancel anytime; taxes may be added where required.",
+              "Current page does not state a fixed trial duration or ISO currency code.",
+              "Older low-volume offers are not listed on the current page."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official IntakeQ pricing page rechecked 2026-12-23. Current plans and trial terms updated; older low-volume entries are retained as unknown pending confirmation. Profile remains in_progress."
         }
       }
     },
@@ -335,7 +461,7 @@
           "billingUnit": "DrFirst e-prescribing and medication management solutions are sold through healthcare organizations and provider workflows; no public numeric pricing is displayed.",
           "minimumSeats": null,
           "pricingPageUrl": null,
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "custom_quote",
           "plans": [
             {
@@ -350,7 +476,8 @@
               "billingUnit": "Request a demo or contact sales for organizational pricing; no public numeric rate.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             }
-          ]
+          ],
+          "pricingNotes": "DrFirst sells organizational e-prescribing, medication management and patient-engagement solutions through healthcare workflows and sales/demo channels. The /price-transparency page describes patient-specific prescription benefit information, not DrFirst software subscription pricing. No public numeric subscription price, free plan or trial is shown."
         },
         "evidence": [
           {
@@ -366,14 +493,42 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official DrFirst product site; no public rate card is shown."
+          },
+          {
+            "id": "drfirst-price-transparency-product-page-2026-12-30",
+            "url": "https://drfirst.com/price-transparency",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "DrFirst Price Transparency is a patient-specific prescription benefits product embedded in EHR prescribing workflows.",
+              "The page describes coverage and medication-cost functionality, not DrFirst subscription pricing.",
+              "No numeric software subscription price, permanent free plan or trial term is published on this page."
+            ],
+            "notes": "Official DrFirst page checked 2026-12-30; distinguish drug-price transparency product from software subscription price."
+          },
+          {
+            "id": "drfirst-price-transparency-product-page-current-2026-12-30",
+            "url": "https://drfirst.com/price-transparency",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "DrFirst Price Transparency is real-time, patient-specific prescription-benefit information embedded in prescribing workflows.",
+              "The page describes a product capability, not DrFirst subscription pricing.",
+              "No numeric software subscription price or public trial is stated."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Not a pricing page; do not cite as evidence of a price."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required. Clarified that Price Transparency page is a product description, not a subscription price list."
         }
       }
     },
@@ -418,20 +573,23 @@
           "pricingModel": "freemium",
           "freePlan": "yes",
           "freePlanEvidenceRefs": [
-            "doxy-me-pricing-20261217"
+            "d16-709-current-pricing",
+            "doxyme-pricing-current-2026-12-30"
           ],
           "freeTrial": "yes",
           "freeTrialEvidenceRefs": [
-            "doxy-me-pricing-20261217"
+            "d16-709-current-pricing",
+            "doxyme-live-pricing-2026-12-29",
+            "doxyme-pricing-current-2026-12-30"
           ],
           "currency": null,
           "region": "US/global; currency ISO not explicit for subscription price",
           "startingPrice": null,
           "billingInterval": "monthly",
-          "billingUnit": "Free plan costs $0. Premium is $35/user/month billed monthly or $29/user/month billed annually. Interpreter App is $0.99/minute. Dollar symbols only; subscription currency ISO not explicit.",
+          "billingUnit": "Free plan $0. Premium $35/user/month monthly or $29/user/month annual-billed ($348/user/year). Interpreter App $0.99/minute; Stripe processing 2.9% + $0.30 USD per transaction. Subscription dollar symbol is not explicitly ISO-coded.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://doxy.me/site/en/pricing",
-          "checkedAt": "2026-12-17",
+          "pricingPageUrl": "https://doxy.me/site/en/media/doxy-me-pricing",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -439,11 +597,12 @@
               "status": "available",
               "price": null,
               "currency": null,
-              "billingInterval": "monthly",
+              "billingInterval": "unknown",
               "evidenceRefs": [
-                "doxy-me-pricing-20261217"
+                "d16-709-current-pricing",
+                "doxyme-live-pricing-2026-12-29"
               ],
-              "billingUnit": "Free plan with secure telehealth video calls and a business associate agreement.",
+              "billingUnit": "Free plan at $0 with no subscription charge or trial deadline.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             },
             {
@@ -453,12 +612,23 @@
               "currency": null,
               "billingInterval": "monthly",
               "evidenceRefs": [
-                "doxy-me-pricing-20261217"
+                "d16-709-current-pricing",
+                "doxyme-live-pricing-2026-12-29"
               ],
-              "billingUnit": "$35/user/month billed monthly or $29/user/month billed annually; includes clinical and workflow apps, team management and clinic tools.",
+              "billingUnit": "$35 per user/month billed monthly or $348 per user/year billed annually ($29/month equivalent).",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             }
-          ]
+          ],
+          "pricingNotes": "Free plan is $0 with no subscription charge or trial deadline. Premium is $35/user/month monthly or $29/user/month equivalent billed annually ($348/user/year). Interpreter App is $0.99/minute; Stripe payment processing is 2.9% + $0.30 USD/transaction. Official article displays a 30-day free-trial CTA but does not say which plan it applies to or card requirement. Subscription dollar amounts do not explicitly state an ISO currency code.",
+          "trialDetails": {
+            "durationDays": 30,
+            "creditCardRequired": "unknown",
+            "trialType": "limited",
+            "notes": "Current official pricing article has a Start your free 30-day trial CTA but does not identify which plan the trial applies to or state whether a card is required. Free plan itself has no trial deadline.",
+            "evidenceRefs": [
+              "doxyme-pricing-current-2026-12-30"
+            ]
+          }
         },
         "evidence": [
           {
@@ -476,14 +646,82 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Doxy.me pricing page and official pricing explainer dated October 16, 2026. Free and Premium plans are distinguished; subscription amounts remain text-only without explicit ISO currency."
+          },
+          {
+            "id": "d16-709-current-pricing",
+            "url": "https://doxy.me/site/en/media/doxy-me-pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-23",
+            "supports": [
+              "Doxy.me Free costs $0 and has no trial deadline.",
+              "Doxy.me Premium costs $35 per user/month monthly or $348 per user/year billed annually ($29/month equivalent).",
+              "Business Associate Agreement is included at no extra cost on Free and Premium.",
+              "Interpreter App is $0.99/minute; Stripe payment processing is 2.9% + $0.30 USD per transaction.",
+              "Subscription dollar amounts do not explicitly state an ISO currency code."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Doxy.me pricing explainer checked 2026-12-23; separate Free plan distinguished from any time-limited trial."
+          },
+          {
+            "id": "doxyme-live-pricing-2026-12-29",
+            "url": "https://doxy.me/site/en/media/doxy-me-pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "Doxy.me Free plan costs $0 and has no subscription charge.",
+              "Doxy.me Premium costs $35 per user/month with monthly billing or $29 per user/month billed annually.",
+              "The page displays a Start your free 30-day trial call to action.",
+              "Interpreter App costs $0.99 per minute.",
+              "Stripe processing is 2.9% plus $0.30 USD per transaction.",
+              "The captured page does not specify which plan the 30-day trial covers or whether a payment card is required."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Doxy.me pricing page captured 2026-12-29. A time-limited trial is distinguished from the separate Free plan; trial plan scope and card requirement remain unknown."
+          },
+          {
+            "id": "doxy-me-pricing-20261229-live-review",
+            "url": "https://doxy.me/site/en/media/doxy-me-pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "- Alexandria credits (included in billed): 0",
+              "Doxy.me pricing explained: compare Free and Premium plans, see how seat billing works, and check what your practice will pay, no sales call needed.",
+              "Compare Free and Premium pricing, understand seat billing, and check what your practice will pay.",
+              "[Start your free 30-day trial](https://doxy.me/v2/provider-selector/?accountType=free)",
+              "Doxy.me’s Free plan costs $0. The Premium plan costs $35 per user per month with monthly billing, or $29 per user per month with annual billing. Your total depends on your plan type and how many people are on it.",
+              "A Business Associate Agreement (BAA) is available at no extra cost on the Free and Premium plans.",
+              "Standard Stripe processing fees of 2.9% + $0.30 USD per transaction, with no additional doxy.me transaction charge",
+              "Monthly and annual subscriptions are subject to applicable taxes."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Existing Firecrawl batch 004 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "doxyme-pricing-current-2026-12-30",
+            "url": "https://doxy.me/site/en/media/doxy-me-pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Free plan costs $0 and has no subscription charge or trial deadline.",
+              "Premium is $35/user/month monthly or $29/user/month annual-billed ($348/year).",
+              "The page displays a Start your free 30-day trial CTA but does not identify which plan it applies to or card requirement.",
+              "Interpreter App is $0.99/minute; Stripe processing is 2.9% + $0.30 USD/transaction.",
+              "Subscription dollar amounts do not explicitly state ISO currency code."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official Doxy.me pricing explainers rechecked 2026-12-23. Annual price expressed as $348/year, separate from the monthly-equivalent amount; free plan is not misclassified as a free trial. Profile remains in_progress."
         }
       }
     },
@@ -525,38 +763,63 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "unknown",
+          "pricingModel": "subscription",
           "freePlan": "unknown",
           "freePlanEvidenceRefs": [
-            "ohmd-pricing-20261217"
+            "d16-710-current-pricing"
           ],
           "freeTrial": "unknown",
           "freeTrialEvidenceRefs": [
-            "ohmd-pricing-20261217"
+            "d16-710-current-pricing"
           ],
           "currency": null,
           "region": "Not stated",
           "startingPrice": null,
           "billingInterval": "monthly",
-          "billingUnit": "Official OhMD product site describes patient communication, text messaging and telehealth solutions but does not publish a numeric pricing rate on the accessible page.",
+          "billingUnit": "Communicate starts at $300/month; Automate + AI starts at $500/month; Enterprise is custom. Minimums apply; calling usage billed separately. Dollar symbols only, ISO currency not explicit.",
           "minimumSeats": null,
-          "pricingPageUrl": null,
-          "checkedAt": "2026-12-17",
-          "status": "unknown",
+          "pricingPageUrl": "https://www.ohmd.com/pricing",
+          "checkedAt": "2026-12-30",
+          "status": "current",
           "plans": [
             {
-              "name": "OhMD patient communication platform",
-              "status": "unknown",
+              "name": "Communicate",
+              "status": "available",
               "price": null,
               "currency": null,
-              "billingInterval": "unknown",
+              "billingInterval": "monthly",
+              "billingUnit": "Starts at $300/month for messaging, calling and compliance features; calling usage billed separately; minimums apply.",
               "evidenceRefs": [
-                "ohmd-pricing-20261217"
+                "d16-710-current-pricing"
               ],
-              "billingUnit": "Contact vendor for pricing; no public numeric rate is shown on the accessible official product page.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+              "priceNotes": "Dollar symbol shown without explicit ISO currency code."
+            },
+            {
+              "name": "Automate + AI",
+              "status": "available",
+              "price": null,
+              "currency": null,
+              "billingInterval": "monthly",
+              "billingUnit": "Starts at $500/month for workflow, routing, AI calling, scheduling and integration capabilities; calling usage billed separately; minimums apply.",
+              "evidenceRefs": [
+                "d16-710-current-pricing"
+              ],
+              "priceNotes": "Dollar symbol shown without explicit ISO currency code."
+            },
+            {
+              "name": "Enterprise & scale",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Custom pricing for larger organizations; volume discounts, advanced administration, support and multi-location terms; minimums apply.",
+              "evidenceRefs": [
+                "d16-710-current-pricing"
+              ],
+              "priceNotes": "No public numeric Enterprise rate."
             }
-          ]
+          ],
+          "pricingNotes": "Current official pricing: Communicate starts at $300/month; Automate + AI starts at $500/month; Enterprise & Scale is custom. Calling usage is billed separately and minimums apply. The current page does not state a free plan or trial. Dollar symbols are shown without explicit ISO currency code."
         },
         "evidence": [
           {
@@ -572,14 +835,63 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official OhMD product site; pricing remains unknown until a dedicated official pricing page is confirmed."
+          },
+          {
+            "id": "d16-710-current-pricing",
+            "url": "https://www.ohmd.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-23",
+            "supports": [
+              "Communicate starts at $300/month for messaging, calling and compliance features.",
+              "Automate + AI starts at $500/month for workflow, routing, AI calling, scheduling and integration capabilities.",
+              "Enterprise pricing is custom and may include volume discounts and dedicated support.",
+              "Minimums apply and calling usage is billed separately.",
+              "The page displays dollar symbols without an explicit ISO currency code; it does not state free-plan or trial availability."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official OhMD pricing page rechecked 2026-12-23; starting amounts retained as source text because ISO currency is not explicit."
+          },
+          {
+            "id": "ohmd-pricing-20261229-live-review",
+            "url": "https://www.ohmd.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "- Alexandria credits (included in billed): 0",
+              "Starting at price per month",
+              "Starting at price per month",
+              "Advanced Developer Tools & Workflow Orchestration",
+              "[Neurology](https://www.ohmd.com/specialties/neurology)"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Existing Firecrawl batch 004 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "ohmd-pricing-current-2026-12-30",
+            "url": "https://www.ohmd.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Communicate starts at $300/month.",
+              "Automate + AI starts at $500/month.",
+              "Enterprise & Scale uses custom pricing and volume discounts.",
+              "Minimums apply and calling usage is billed separately.",
+              "No free plan or trial terms are stated on the current pricing page.",
+              "Dollar symbols are shown without explicit ISO currency code."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official OhMD pricing page rechecked 2026-12-23. Two public starting tiers and custom Enterprise tier added; calling usage and minimums kept separate. Free/trial status remains unknown. Profile remains in_progress."
         }
       }
     },
@@ -636,8 +948,8 @@
           "billingInterval": "monthly",
           "billingUnit": "Abridge clinical AI platform is sold to health systems and healthcare organizations through enterprise engagement; no public numeric price is displayed.",
           "minimumSeats": null,
-          "pricingPageUrl": null,
-          "checkedAt": "2026-12-17",
+          "pricingPageUrl": "https://www.abridge.com/",
+          "checkedAt": "2026-12-30",
           "status": "custom_quote",
           "plans": [
             {
@@ -652,7 +964,8 @@
               "billingUnit": "Contact Abridge for health-system or enterprise pricing; no public numeric rate.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             }
-          ]
+          ],
+          "pricingNotes": "Current Abridge site positions the platform as enterprise-grade clinical AI for health systems, payers and life-sciences organizations and routes prospects to Contact Us. No current public US rate card, numeric subscription price, self-serve free plan or trial term is disclosed. Do not treat app-store download pricing or partner-funded clinician access as a universal free plan."
         },
         "evidence": [
           {
@@ -668,14 +981,28 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Abridge product site; enterprise pricing is not publicly listed."
+          },
+          {
+            "id": "abridge-enterprise-homepage-current-2026-12-30",
+            "url": "https://www.abridge.com/",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Abridge markets an enterprise clinical AI platform for health systems, payers and life sciences organizations.",
+              "The current public site routes prospects to Contact Us; no numeric rate card or standard subscription amount is published.",
+              "The page does not establish a permanent free plan or standard trial."
+            ],
+            "notes": "Official Abridge homepage checked 2026-12-30."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required. Current enterprise positioning and contact-led commercial path reconfirmed; free/trial remains unknown."
         }
       }
     },
@@ -732,8 +1059,8 @@
           "billingInterval": "monthly",
           "billingUnit": "Suki AI Assistant pricing is provided through a sales/demo process for health systems and provider groups; no public numeric price is displayed.",
           "minimumSeats": null,
-          "pricingPageUrl": null,
-          "checkedAt": "2026-12-17",
+          "pricingPageUrl": "https://www.suki.ai/",
+          "checkedAt": "2026-12-30",
           "status": "custom_quote",
           "plans": [
             {
@@ -748,7 +1075,8 @@
               "billingUnit": "Request a demo or contact sales for organization-specific pricing; no public numeric rate.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             }
-          ]
+          ],
+          "pricingNotes": "Current official Suki site presents Suki as an AI clinical assistant and directs prospective healthcare organizations to contact sales/request a demo. No public numeric rate card, standard self-serve free plan or trial terms are disclosed. Ignore third-party $299/$399 estimates as non-official and not current vendor list prices."
         },
         "evidence": [
           {
@@ -764,14 +1092,28 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Suki product site; enterprise pricing is sales-led and not publicly listed."
+          },
+          {
+            "id": "suki-official-homepage-current-2026-12-30",
+            "url": "https://www.suki.ai/",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "Suki's current official site is sales/demo-led for the clinical assistant platform.",
+              "No public numeric price, permanent free plan or self-serve trial term is published on the current official page.",
+              "Third-party estimates are not a current official vendor rate card and are excluded from profile price fields."
+            ],
+            "notes": "Official Suki homepage checked 2026-12-30."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required. Current official site rechecked; no third-party price estimates promoted."
         }
       }
     },
@@ -813,38 +1155,66 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "custom_quote",
-          "freePlan": "no",
+          "pricingModel": "per_seat",
+          "freePlan": "unknown",
           "freePlanEvidenceRefs": [
-            "servicetitan-pricing-20261217"
+            "d16-713-current-pricing"
           ],
           "freeTrial": "unknown",
           "freeTrialEvidenceRefs": [
-            "servicetitan-pricing-20261217"
+            "d16-713-current-pricing"
           ],
           "currency": null,
-          "region": "US home services businesses",
+          "region": "Per-technician pricing; quote required",
           "startingPrice": null,
-          "billingInterval": "monthly",
-          "billingUnit": "ServiceTitan offers custom pricing based on business size, trade, features and implementation needs; no public numeric price is displayed.",
+          "billingInterval": "custom",
+          "billingUnit": "Per-technician pricing; Starter, Essentials and The Works packages are quote-based; no public numeric rate.",
           "minimumSeats": null,
-          "pricingPageUrl": "https://www.servicetitan.com/pricing",
-          "checkedAt": "2026-12-17",
+          "pricingPageUrl": "https://www.servicetitan.com/pricing-page-1",
+          "checkedAt": "2026-12-30",
           "status": "custom_quote",
           "plans": [
             {
-              "name": "ServiceTitan platform",
+              "name": "Starter",
               "status": "custom_quote",
               "price": null,
               "currency": null,
               "billingInterval": "custom",
+              "billingUnit": "Per-technician quote; core dispatching, scheduling, call booking, invoicing and pricebook.",
               "evidenceRefs": [
-                "servicetitan-pricing-20261217"
+                "d16-713-current-pricing",
+                "servicetitan-package-pricing-current-2026-12-30"
               ],
-              "billingUnit": "Customized quote based on business size, trade, selected products and implementation.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+              "priceNotes": "No public numeric rate."
+            },
+            {
+              "name": "Essentials",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Per-technician quote; adds mobile estimates, payroll management and advanced reporting.",
+              "evidenceRefs": [
+                "d16-713-current-pricing",
+                "servicetitan-package-pricing-current-2026-12-30"
+              ],
+              "priceNotes": "No public numeric rate."
+            },
+            {
+              "name": "The Works",
+              "status": "custom_quote",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Per-technician quote; full platform, configurable payroll, advanced reporting and office/field automation.",
+              "evidenceRefs": [
+                "d16-713-current-pricing",
+                "servicetitan-package-pricing-current-2026-12-30"
+              ],
+              "priceNotes": "No public numeric rate."
             }
-          ]
+          ],
+          "pricingNotes": "Current ServiceTitan package page confirms per-technician pricing and three packages: Starter (core dispatching/scheduling/call booking/invoicing/pricebook), Essentials (adds mobile estimates, payroll management and advanced reporting), and The Works (full suite with configurable payroll, advanced reporting and automation). Every package uses Request Pricing; no numeric price is published. Free plan/trial not established."
         },
         "evidence": [
           {
@@ -860,14 +1230,59 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official ServiceTitan pricing page; pricing is customized."
+          },
+          {
+            "id": "d16-713-current-pricing",
+            "url": "https://www.servicetitan.com/pricing-page-1",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-23",
+            "supports": [
+              "ServiceTitan publishes Starter, Essentials and The Works package tiers.",
+              "Pricing is per technician and each package uses a Request Pricing sales path.",
+              "No public numeric subscription price is displayed.",
+              "The page describes package features but does not state free-plan or free-trial availability."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official ServiceTitan package pricing page rechecked 2026-12-23; per-technician basis and three quote-led packages recorded."
+          },
+          {
+            "id": "servicetitan-pricing-20261229-live-review",
+            "url": "https://www.servicetitan.com/pricing-page-1",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "- Alexandria credits (included in billed): 0",
+              "Our user-friendly dispatch board makes fleet and tech management as simple as a drag-and-drop.",
+              "- +15% average yearly increase in revenue",
+              "## See the Value of ServiceTitan with a Free Demo"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Existing Firecrawl batch 004 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "servicetitan-package-pricing-current-2026-12-30",
+            "url": "https://www.servicetitan.com/pricing-page-1",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "supports": [
+              "ServiceTitan explicitly describes per-technician pricing.",
+              "Starter, Essentials and The Works are the current package names and feature levels.",
+              "Each package routes to Request Pricing; no numeric per-technician rate is published.",
+              "The public page does not establish free-plan or free-trial terms."
+            ],
+            "notes": "Current official ServiceTitan package page checked 2026-12-30."
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-30",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official ServiceTitan package pricing page rechecked 2026-12-23. Three package tiers and per-technician quote model structured; free/trial status remains unknown. Profile remains in_progress. Current package names, per-technician basis and quote-only rates rechecked."
         }
       }
     },
@@ -910,13 +1325,14 @@
         },
         "pricing": {
           "pricingModel": "subscription",
-          "freePlan": "no",
+          "freePlan": "unknown",
           "freePlanEvidenceRefs": [
-            "jobber-pricing-20261217"
+            "d16-714-current-pricing"
           ],
           "freeTrial": "yes",
           "freeTrialEvidenceRefs": [
-            "jobber-pricing-20261217"
+            "d16-714-current-pricing",
+            "jobber-pricing-current-2026-12-30"
           ],
           "currency": "USD",
           "region": "US / USD explicitly stated",
@@ -925,7 +1341,7 @@
           "billingUnit": "Core USD 29/month, Connect USD 99/month, Grow USD 149/month and Plus USD 399/month with annual prepaid billing. All prices explicitly in USD; 14-day free trial. Additional users USD 29/month.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.getjobber.com/pricing/",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
@@ -935,9 +1351,10 @@
               "currency": "USD",
               "billingInterval": "annually",
               "evidenceRefs": [
-                "jobber-pricing-20261217"
+                "d16-714-current-pricing",
+                "jobber-live-pricing-2026-12-29"
               ],
-              "billingUnit": "USD 29/month billed annually; includes 1 user.",
+              "billingUnit": "USD 29/month equivalent, billed annually; 1 user included. New customers may receive USD 22/month for the first 12 months with annual prepayment, then renew at USD 29/month; offer ends 2026-12-31.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             },
             {
@@ -947,9 +1364,10 @@
               "currency": "USD",
               "billingInterval": "annually",
               "evidenceRefs": [
-                "jobber-pricing-20261217"
+                "d16-714-current-pricing",
+                "jobber-live-pricing-2026-12-29"
               ],
-              "billingUnit": "USD 99/month billed annually; includes 5 users.",
+              "billingUnit": "USD 99/month equivalent, billed annually; 5 users included. New customers may receive USD 75/month for the first 12 months with annual prepayment, then renew at USD 99/month; offer ends 2026-12-31.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             },
             {
@@ -959,9 +1377,10 @@
               "currency": "USD",
               "billingInterval": "annually",
               "evidenceRefs": [
-                "jobber-pricing-20261217"
+                "d16-714-current-pricing",
+                "jobber-live-pricing-2026-12-29"
               ],
-              "billingUnit": "USD 149/month billed annually; includes 15 users.",
+              "billingUnit": "USD 149/month equivalent, billed annually; 15 users included. New customers may receive USD 112/month for the first 12 months with annual prepayment, then renew at USD 149/month; offer ends 2026-12-31.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             },
             {
@@ -971,12 +1390,22 @@
               "currency": "USD",
               "billingInterval": "annually",
               "evidenceRefs": [
-                "jobber-pricing-20261217"
+                "d16-714-current-pricing"
               ],
-              "billingUnit": "USD 399/month billed annually; includes 15 users and expanded onboarding/support.",
+              "billingUnit": "USD 399/month equivalent, billed annually; 15 users included.",
               "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
             }
-          ]
+          ],
+          "pricingNotes": "Standard annual-prepaid rates are USD $29 Core, $99 Connect, $149 Grow and $399 Plus per month equivalent; additional users are $29/month. Current new-customer annual-prepaid offer (expires Dec 31, 2026 at 11:59 p.m. PT) reduces Core to $22, Connect to $75 and Grow to $112/month for the first 12 months, then renews at standard rates. 14-day Plus trial, no card; 16+ user pricing adds $29/user/month or sales discussion.",
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "no",
+            "trialType": "limited",
+            "notes": "Official FAQ confirms 14 days of full Plus-plan access, excluding paid add-ons, with no credit card required.",
+            "evidenceRefs": [
+              "jobber-pricing-current-2026-12-30"
+            ]
+          }
         },
         "evidence": [
           {
@@ -996,14 +1425,82 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Jobber pricing page and FAQ explicitly state USD. Annual-prepaid equivalent monthly rates are stored; billing options vary."
+          },
+          {
+            "id": "d16-714-current-pricing",
+            "url": "https://www.getjobber.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-23",
+            "supports": [
+              "Jobber standard annual-prepaid prices are USD $29/month Core, $99/month Connect, $149/month Grow and $399/month Plus.",
+              "Core includes one user, Connect five users, Grow and Plus fifteen users.",
+              "Additional users cost USD $29/month.",
+              "New customers may receive a limited-time 12-month prepaid offer: Core $22/month, Connect $75/month and Grow $112/month; offer ends 2026-12-31 and renews at standard rates.",
+              "Jobber offers a free trial with no credit card required; all prices are in USD."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Jobber pricing page rechecked 2026-12-23. Standard annual rates are distinguished from temporary new-customer promotion."
+          },
+          {
+            "id": "jobber-live-pricing-2026-12-29",
+            "url": "https://www.getjobber.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "All listed Jobber plan prices are in USD and the displayed pricing is annual prepaid.",
+              "Core is USD $22/month for the first 12 months, then renews at $29/month.",
+              "Connect is USD $75/month for the first 12 months, then renews at $99/month.",
+              "Grow is USD $112/month for the first 12 months, then renews at $149/month.",
+              "The limited-time offer is for new customers only and requires subscription before December 31, 2026 at 11:59 p.m. PT.",
+              "The page states no credit card is required for the free trial."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Jobber pricing page captured 2026-12-29. Promotional first-year rates are distinguished from renewal list prices and are not stored as standard recurring rates."
+          },
+          {
+            "id": "jobber-pricing-20261229-live-review",
+            "url": "https://www.getjobber.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "- Alexandria credits (included in billed): 0",
+              "### Jobber Pricing: Plans Starting at $29/Month | Free Trial",
+              "Jobber plans from $29 to $529/mo (billed annually). Built for solo contractors to 15+ person teams and multi-location businesses. No hidden fees. Try free.",
+              "# Try Jobber for free now. Pick a plan later.",
+              "Put Jobber to work for you. No credit card required.",
+              "1 userFor 12 months, then $149/mo · billed annually",
+              "[Start Free Trial](https://www.getjobber.com/sign-up/)",
+              "- Customize quotes with rich visuals and reviews"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Existing Firecrawl batch 004 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "jobber-pricing-current-2026-12-30",
+            "url": "https://www.getjobber.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Standard annual-prepaid rates are USD $29/month Core, $99 Connect, $149 Grow and $399 Plus.",
+              "Current new-customer annual-prepaid offer reduces Core to $22, Connect to $75 and Grow to $112/month for the first 12 months; offer ends December 31, 2026 at 11:59 p.m. PT.",
+              "14-day full Plus-plan trial excludes paid add-ons and requires no credit card.",
+              "Additional users cost USD $29/month; 16+ users may require sales discussion.",
+              "All prices are explicitly in USD."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official Jobber pricing page rechecked 2026-12-23. Standard rates, 12-month prepaid promotion, included users and additional-user pricing reconciled. Profile remains in_progress."
         }
       }
     },
@@ -1046,61 +1543,72 @@
         },
         "pricing": {
           "pricingModel": "subscription",
-          "freePlan": "no",
+          "freePlan": "unknown",
           "freePlanEvidenceRefs": [
-            "housecall-pro-pricing-20261217"
+            "d16-715-current-pricing"
           ],
           "freeTrial": "yes",
           "freeTrialEvidenceRefs": [
-            "housecall-pro-pricing-20261217"
+            "d16-715-current-pricing",
+            "housecall-pro-pricing-current-2026-12-30"
           ],
-          "currency": null,
-          "region": "US page; currency ISO not explicit",
-          "startingPrice": null,
-          "billingInterval": "monthly",
-          "billingUnit": "Basic $79/month, Essentials $189/month and Max $329/month at standard list prices; annual discounts and temporary promotions may apply. 14-day free trial. Dollar symbols only; ISO currency not explicit.",
+          "currency": "USD",
+          "region": "United States; official pricing page explicitly states USD",
+          "startingPrice": 59,
+          "billingInterval": "annually",
+          "billingUnit": "Basic USD $59/month billed annually or $79 monthly; Essentials $149/month annually or $189 monthly; MAX $299/month annually or $329 monthly. 14-day free trial, no credit card required. Additional users $35/month on MAX.",
           "minimumSeats": null,
           "pricingPageUrl": "https://www.housecallpro.com/pricing/",
-          "checkedAt": "2026-12-17",
+          "checkedAt": "2026-12-30",
           "status": "current",
           "plans": [
             {
               "name": "Basic",
               "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "monthly",
+              "price": 59,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "USD $59/month equivalent billed annually or $79 billed monthly; 1 user included.",
               "evidenceRefs": [
-                "housecall-pro-pricing-20261217"
+                "d16-715-current-pricing"
               ],
-              "billingUnit": "Standard list price $79/month; 1 user included.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+              "priceNotes": "Standard pricing; exclude limited-time promotions."
             },
             {
               "name": "Essentials",
               "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "monthly",
+              "price": 149,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "USD $149/month equivalent billed annually or $189 billed monthly; up to 5 users included.",
               "evidenceRefs": [
-                "housecall-pro-pricing-20261217"
+                "d16-715-current-pricing"
               ],
-              "billingUnit": "Standard list price $189/month; 5 users included.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+              "priceNotes": "Standard pricing; exclude limited-time promotions."
             },
             {
-              "name": "Max",
+              "name": "MAX",
               "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "monthly",
+              "price": 299,
+              "currency": "USD",
+              "billingInterval": "annually",
+              "billingUnit": "USD $299/month equivalent billed annually or $329 billed monthly; up to 8 users included; additional users $35/month.",
               "evidenceRefs": [
-                "housecall-pro-pricing-20261217"
+                "d16-715-current-pricing"
               ],
-              "billingUnit": "Standard list price $329/month; 8 users included and $35/month per additional user.",
-              "priceNotes": "No numeric price is stored unless the official source explicitly identifies an ISO currency code."
+              "priceNotes": "Standard pricing; exclude limited-time promotions."
             }
-          ]
+          ],
+          "pricingNotes": "Official Housecall Pro pricing page and pricing FAQ rechecked 2026-12-23. Basic USD $59/month billed annually or $79 monthly; Essentials $149 annually or $189 monthly; MAX $299 annually or $329 monthly. Basic includes one user, Essentials five, MAX eight; additional MAX users $35/month. All prices are USD and exclude sales tax. All plans offer a 14-day free trial without a credit card. Time-limited promotional discounts may be shown at checkout and are not treated as standard prices.",
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "no",
+            "trialType": "limited",
+            "notes": "Official pricing page confirms 14-day free trial, no credit card required and cancel anytime.",
+            "evidenceRefs": [
+              "housecall-pro-pricing-current-2026-12-30"
+            ]
+          }
         },
         "evidence": [
           {
@@ -1118,14 +1626,66 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Housecall Pro pricing page. Standard list prices are kept in notes because ISO currency is not explicit and promotional pricing changes."
+          },
+          {
+            "id": "d16-715-current-pricing",
+            "url": "https://www.housecallpro.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-23",
+            "supports": [
+              "Basic is USD $59/month billed annually or $79/month billed monthly, with one user included.",
+              "Essentials is USD $149/month billed annually or $189/month billed monthly, with up to five users.",
+              "MAX is USD $299/month billed annually or $329/month billed monthly, with up to eight users.",
+              "Additional MAX users cost USD $35/month.",
+              "Housecall Pro offers a 14-day free trial with no credit card required.",
+              "All listed prices are in USD and exclude applicable sales tax."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Official Housecall Pro pricing page rechecked 2026-12-23; standard rates separated from time-limited promotional discounts."
+          },
+          {
+            "id": "housecall-pro-pricing-20261229-live-review",
+            "url": "https://www.housecallpro.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "- Alexandria credits (included in billed): 0",
+              "### Housecall Pro Pricing & Plans | Try Free for 14 Days",
+              "Compare Housecall Pro plans and pricing for your crew. Try it free for 14 days, no credit card needed and no long-term contracts. See which plan fits you.",
+              "Try 14 days free. No credit card required. Cancel anytime.",
+              "Billing cycle:Save with annual",
+              "8 users included\\*$35/mo per additional userAdditional users available for an extra fee",
+              "- Sales proposal tool ($40/mo value)",
+              "- ![](https://www.housecallpro.com/wp-content/uploads/2025/04/mobile-7.webp)Free mobile app for iOS and Android"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Existing Firecrawl batch 004 capture; candidate evidence only, not independent claim verification."
+          },
+          {
+            "id": "housecall-pro-pricing-current-2026-12-30",
+            "url": "https://www.housecallpro.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "supports": [
+              "Basic is USD $59/month billed annually or $79 monthly; one user included.",
+              "Essentials is USD $149/month billed annually or $189 monthly; up to five users included.",
+              "MAX is USD $299/month billed annually or $329 monthly; up to eight users; additional users cost USD $35/month.",
+              "14-day free trial, no credit card required; cancel anytime.",
+              "All listed prices are USD and exclude applicable sales tax."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": null
           }
         ],
         "review": {
-          "reviewedAt": "2026-12-17",
+          "reviewedAt": "2026-12-23",
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official vendor pricing source checked 2026-12-17. Draft only; independent review required."
+          "notes": "Official Housecall Pro pricing page rechecked 2026-12-23. USD annual/monthly rates, included seats, add-on user price and 14-day trial reconciled. Free plan availability remains unknown. Profile remains in_progress."
         }
       }
     }

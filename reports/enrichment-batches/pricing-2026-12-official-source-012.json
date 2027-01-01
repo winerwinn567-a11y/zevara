@@ -14,139 +14,6 @@
   ],
   "records": [
     {
-      "catalogId": 70,
-      "name": "Squarespace",
-      "profile": {
-        "schemaVersion": "1.0",
-        "reviewState": "in_progress",
-        "identity": {
-          "vendorName": "Squarespace",
-          "productName": "Squarespace",
-          "productUrl": "https://www.squarespace.com/",
-          "officialHomepageUrl": "https://www.squarespace.com/",
-          "lifecycleStatus": "active",
-          "formerlyKnownAs": []
-        },
-        "pricing": {
-          "pricingModel": "subscription",
-          "freePlan": "no",
-          "freeTrial": "yes",
-          "currency": null,
-          "region": null,
-          "startingPrice": null,
-          "billingInterval": "unknown",
-          "billingUnit": "Basic $19/month annual-billing equivalent or $25 billed monthly; Core $29 annual equivalent or $39 monthly; Plus $49 annual equivalent or $65 monthly; Advanced $99 annual equivalent or $139 monthly. Currency code not explicit in captured page text.",
-          "pricingPageUrl": "https://www.squarespace.com/pricing",
-          "checkedAt": "2026-12-12",
-          "status": "requires_confirmation",
-          "plans": [
-            {
-              "name": "Basic",
-              "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "$19/month annual-billing equivalent; $25/month billed monthly.",
-              "evidenceRefs": [
-                "squarespace-pricing"
-              ]
-            },
-            {
-              "name": "Core",
-              "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "$29/month annual-billing equivalent; $39/month billed monthly.",
-              "evidenceRefs": [
-                "squarespace-pricing"
-              ]
-            },
-            {
-              "name": "Plus",
-              "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "$49/month annual-billing equivalent; $65/month billed monthly.",
-              "evidenceRefs": [
-                "squarespace-pricing"
-              ]
-            },
-            {
-              "name": "Advanced",
-              "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "$99/month annual-billing equivalent; $139/month billed monthly.",
-              "evidenceRefs": [
-                "squarespace-pricing"
-              ]
-            }
-          ],
-          "freeTrialEvidenceRefs": [
-            "squarespace-pricing",
-            "squarespace-trial-faq"
-          ],
-          "trialDetails": {
-            "durationDays": 14,
-            "creditCardRequired": "no",
-            "trialType": "limited",
-            "notes": "Official FAQ says every Squarespace website starts with a 14-day free trial and no credit card is required.",
-            "evidenceRefs": [
-              "squarespace-trial-faq"
-            ]
-          },
-          "pricingNotes": "Official page offers annual and monthly billing. Numeric prices remain null because the captured page text does not explicitly state an ISO currency code. Official FAQ states there is no free plan and the trial lasts 14 days with no credit card."
-        },
-        "evidence": [
-          {
-            "id": "squarespace-pricing",
-            "url": "https://www.squarespace.com/pricing",
-            "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-12",
-            "supports": [
-              "Basic is shown at $19/month annual equivalent or $25/month billed monthly",
-              "Core is shown at $29/month annual equivalent or $39/month billed monthly",
-              "Plus is shown at $49/month annual equivalent or $65/month billed monthly",
-              "Advanced is shown at $99/month annual equivalent or $139/month billed monthly",
-              "The page offers annual and monthly billing"
-            ],
-            "evidenceLevel": "primary",
-            "reviewer": null,
-            "notes": "Official Squarespace pricing page. Currency code is not explicit in captured text; values remain raw text."
-          },
-          {
-            "id": "squarespace-trial-faq",
-            "url": "https://www.squarespace.com/pricing?price=free",
-            "sourceType": "official_documentation",
-            "checkedAt": "2026-12-12",
-            "supports": [
-              "Squarespace does not offer a free plan",
-              "Every website starts with a 14-day free trial",
-              "No credit card is required to start the free trial"
-            ],
-            "evidenceLevel": "primary",
-            "reviewer": null,
-            "notes": "Official Squarespace FAQ."
-          }
-        ],
-        "monetization": {
-          "affiliateStatus": "not_checked",
-          "approvedTrackingUrl": null,
-          "approvalCheckedAt": null,
-          "disclosureRequired": true
-        },
-        "review": {
-          "reviewedAt": "2026-12-12",
-          "reviewer": null,
-          "method": "official_source_review",
-          "notes": "Trial terms are explicit; pricing currency remains unconfirmed."
-        }
-      }
-    },
-    {
       "catalogId": 71,
       "name": "Discord",
       "profile": {
@@ -198,7 +65,7 @@
               ]
             }
           ],
-          "pricingNotes": "The official Discord blog states US prices at time of publication. Discord support states local pricing varies by location and payment method, with Indonesia among supported localized-pricing markets. Verify current checkout price for each region before publication; the older localized-pricing table is not treated as current local pricing."
+          "pricingNotes": "The official Discord blog states US prices at time of publication. Discord support states local pricing varies by location and payment method, with Indonesia among supported localized-pricing markets. Verify current checkout price for each region before publication; the older localized-pricing table is not treated as current local pricing. Current /nitro page rechecked 2026-12-28; it lists benefits but no numeric rates. Existing $2.99/$9.99 values are not reconfirmed by this page; keep pricing requires_confirmation."
         },
         "evidence": [
           {
@@ -227,6 +94,19 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official support documentation. Do not reuse the historical localized-price table as a current price source."
+          },
+          {
+            "id": "discord-nitro-page-2026-12-28",
+            "url": "https://discord.com/nitro",
+            "sourceType": "official_product_page",
+            "checkedAt": "2026-12-28",
+            "supports": [
+              "Current Nitro page is a benefits/product overview and does not expose current numeric subscription prices in the captured page.",
+              "Existing $2.99/$9.99 US claims remain supported only by the previously captured pricing/support evidence and were not reconfirmed from this page."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current product page checked 2026-12-28; do not treat it as fresh numeric pricing evidence."
           }
         ],
         "monetization": {
@@ -239,7 +119,7 @@
           "reviewedAt": "2026-12-12",
           "reviewer": null,
           "method": "official_source_review",
-          "notes": "USD reference pricing captured; current localized prices require checkout confirmation."
+          "notes": "USD reference pricing captured; current localized prices require checkout confirmation. 2026-12-28: current Nitro product page is not a numeric pricing source; previous price claims remain pending fresh pricing evidence."
         }
       }
     },
@@ -262,12 +142,12 @@
           "freePlan": "unknown",
           "freeTrial": "yes",
           "currency": "USD",
-          "region": null,
+          "region": "United States",
           "startingPrice": 25,
           "billingInterval": "monthly",
           "billingUnit": "Starter Suite starts at $25 USD/user/month billed monthly or annually; Pro Suite starts at $100 USD/user/month billed annually and requires a contract. Enterprise and Unlimited are listed in the plan FAQ but price is not stated in captured page text.",
-          "pricingPageUrl": "https://www.salesforce.com/crm/pricing/",
-          "checkedAt": "2026-12-12",
+          "pricingPageUrl": "https://www.salesforce.com/crm/pricing/?bc=DB",
+          "checkedAt": "2026-12-28",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -276,9 +156,10 @@
               "price": 25,
               "currency": "USD",
               "billingInterval": "monthly",
-              "billingUnit": "Starting at $25 USD per user/month; billed monthly or annually; transaction fees apply.",
+              "billingUnit": "Starting at $25 USD/user/month; billed monthly or annually; transaction fees may apply.",
               "evidenceRefs": [
-                "salesforce-crm-pricing"
+                "salesforce-crm-pricing",
+                "salesforce-crm-pricing-2026-12-28"
               ]
             },
             {
@@ -287,9 +168,10 @@
               "price": 100,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "Starting at $100 USD per user/month; billed annually; contract required; transaction fees apply.",
+              "billingUnit": "Starting at $100 USD/user/month billed annually; contract required; transaction fees may apply.",
               "evidenceRefs": [
-                "salesforce-crm-pricing"
+                "salesforce-crm-pricing",
+                "salesforce-crm-pricing-2026-12-28"
               ]
             },
             {
@@ -300,7 +182,8 @@
               "billingInterval": "unknown",
               "billingUnit": "Listed as a Salesforce CRM plan in the official FAQ; price not stated in captured source.",
               "evidenceRefs": [
-                "salesforce-crm-pricing"
+                "salesforce-crm-pricing",
+                "salesforce-crm-pricing-2026-12-28"
               ]
             },
             {
@@ -311,23 +194,70 @@
               "billingInterval": "unknown",
               "billingUnit": "Listed as a Salesforce CRM plan in the official FAQ; price not stated in captured source.",
               "evidenceRefs": [
-                "salesforce-crm-pricing"
+                "salesforce-crm-pricing",
+                "salesforce-crm-pricing-2026-12-28"
               ]
             }
           ],
           "freeTrialEvidenceRefs": [
-            "salesforce-crm-pricing"
+            "salesforce-crm-pricing",
+            "salesforce-crm-pricing-2026-12-28"
           ],
           "trialDetails": {
             "durationDays": 30,
-            "creditCardRequired": "unknown",
-            "trialType": "limited",
-            "notes": "Official FAQ says a free 30-day trial is available; card requirement is not stated in the captured text.",
+            "creditCardRequired": "no",
+            "trialType": "full_featured",
+            "notes": "Official page states 30-day free trial and explicitly says no credit card required.",
             "evidenceRefs": [
-              "salesforce-crm-pricing"
+              "salesforce-crm-pricing",
+              "salesforce-crm-pricing-2026-12-28"
             ]
           },
-          "pricingNotes": "The official page has a currency converter and explicitly labels displayed USD prices. Starting price may vary by product configuration and transaction fees apply. Enterprise and Unlimited are named but not priced in the captured CRM pricing page."
+          "pricingNotes": "Current official page reconfirms Starter Suite $25 USD/month, £20/month and AU$35/month; Pro Suite $100 USD/month, £80/month and AU$140/month (Pro billed annually, contract required). Canada CAD pricing not captured. Enterprise/Unlimited public prices not shown.",
+          "regionalPricing": [
+            {
+              "region": "United States",
+              "countryCode": "US",
+              "currency": "USD",
+              "startingPrice": 25,
+              "billingInterval": "monthly",
+              "billingUnit": "Starter Suite $25/user/month monthly or annual; Pro Suite $100/user/month billed annually.",
+              "status": "current",
+              "pricingPageUrl": "https://www.salesforce.com/crm/pricing/?bc=DB",
+              "checkedAt": "2026-12-28",
+              "evidenceRefs": [
+                "salesforce-crm-pricing-2026-12-28"
+              ]
+            },
+            {
+              "region": "United Kingdom",
+              "countryCode": "GB",
+              "currency": "GBP",
+              "startingPrice": 20,
+              "billingInterval": "monthly",
+              "billingUnit": "Starter Suite £20/user/month monthly or annual; Pro Suite £80/user/month billed annually.",
+              "status": "current",
+              "pricingPageUrl": "https://www.salesforce.com/crm/pricing/?bc=DB",
+              "checkedAt": "2026-12-28",
+              "evidenceRefs": [
+                "salesforce-crm-pricing-2026-12-28"
+              ]
+            },
+            {
+              "region": "Australia",
+              "countryCode": "AU",
+              "currency": "AUD",
+              "startingPrice": 35,
+              "billingInterval": "monthly",
+              "billingUnit": "Starter Suite AU$35/user/month monthly or annual; Pro Suite AU$140/user/month billed annually.",
+              "status": "current",
+              "pricingPageUrl": "https://www.salesforce.com/crm/pricing/?bc=DB",
+              "checkedAt": "2026-12-28",
+              "evidenceRefs": [
+                "salesforce-crm-pricing-2026-12-28"
+              ]
+            }
+          ]
         },
         "evidence": [
           {
@@ -345,124 +275,21 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Official Salesforce CRM pricing page. Enterprise and Unlimited pricing not stated in captured content."
-          }
-        ],
-        "monetization": {
-          "affiliateStatus": "not_checked",
-          "approvedTrackingUrl": null,
-          "approvalCheckedAt": null,
-          "disclosureRequired": true
-        },
-        "review": {
-          "reviewedAt": "2026-12-12",
-          "reviewer": null,
-          "method": "official_source_review",
-          "notes": "Starter and Pro prices are explicitly USD; Enterprise and Unlimited remain unknown."
-        }
-      }
-    },
-    {
-      "catalogId": 78,
-      "name": "Close",
-      "profile": {
-        "schemaVersion": "1.0",
-        "reviewState": "in_progress",
-        "identity": {
-          "vendorName": "Close",
-          "productName": "Close CRM",
-          "productUrl": "https://close.com/",
-          "officialHomepageUrl": "https://close.com/",
-          "lifecycleStatus": "active",
-          "formerlyKnownAs": []
-        },
-        "pricing": {
-          "pricingModel": "subscription",
-          "freePlan": "no",
-          "freeTrial": "yes",
-          "currency": null,
-          "region": null,
-          "startingPrice": null,
-          "billingInterval": "unknown",
-          "billingUnit": "Solo $9/month annual or $19/month monthly; Essentials $35/user/month annual or $49 monthly; Growth $99/user/month annual or $109 monthly; Scale $139/user/month annual or $149 monthly. Currency code not explicit in captured page text.",
-          "pricingPageUrl": "https://close.com/pricing",
-          "checkedAt": "2026-12-12",
-          "status": "requires_confirmation",
-          "plans": [
-            {
-              "name": "Solo",
-              "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "1 user only; $9/month billed annually or $19/month billed monthly.",
-              "evidenceRefs": [
-                "close-pricing"
-              ]
-            },
-            {
-              "name": "Essentials",
-              "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "$35/user/month billed annually or $49/user/month billed monthly.",
-              "evidenceRefs": [
-                "close-pricing"
-              ]
-            },
-            {
-              "name": "Growth",
-              "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "$99/user/month billed annually or $109/user/month billed monthly.",
-              "evidenceRefs": [
-                "close-pricing"
-              ]
-            },
-            {
-              "name": "Scale",
-              "status": "available",
-              "price": null,
-              "currency": null,
-              "billingInterval": "unknown",
-              "billingUnit": "$139/user/month billed annually or $149/user/month billed monthly.",
-              "evidenceRefs": [
-                "close-pricing"
-              ]
-            }
-          ],
-          "freeTrialEvidenceRefs": [
-            "close-pricing"
-          ],
-          "trialDetails": {
-            "durationDays": 14,
-            "creditCardRequired": "no",
-            "trialType": "limited",
-            "notes": "Official pricing page states a 14-day free trial with no credit card required.",
-            "evidenceRefs": [
-              "close-pricing"
-            ]
           },
-          "pricingNotes": "Official FAQ states Close has no free plan and offers a 14-day trial with no credit card. Dollar values are displayed without an ISO currency code in the captured text; numeric price fields remain null. Calling, SMS and some AI usage are charged separately."
-        },
-        "evidence": [
           {
-            "id": "close-pricing",
-            "url": "https://close.com/pricing",
+            "id": "salesforce-crm-pricing-2026-12-28",
+            "url": "https://www.salesforce.com/crm/pricing/?bc=DB",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-12",
+            "checkedAt": "2026-12-28",
             "supports": [
-              "Close offers Solo, Essentials, Growth and Scale plans",
-              "Annual equivalents are $9, $35, $99 and $139 per month respectively",
-              "Monthly prices are $19, $49, $109 and $149 respectively",
-              "Close has no free plan and offers a 14-day free trial with no credit card required",
-              "Calling, SMS and some AI usage charges are separate"
+              "Starter Suite: $25 USD/user/month, £20 GBP/user/month and AU$35 AUD/user/month; billed monthly or annually.",
+              "Pro Suite: $100 USD/user/month, £80 GBP/user/month and AU$140 AUD/user/month; billed annually and contract required.",
+              "Salesforce CRM offers a 30-day free trial with no credit card required.",
+              "Enterprise and Unlimited are listed as CRM tiers, but this page does not display their public starting prices."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official Close pricing page; currency code is not explicit in captured page text."
+            "notes": "Live official CRM pricing page rechecked 2026-12-28. Canada-specific CAD amount was not exposed in the captured currency list."
           }
         ],
         "monetization": {
@@ -475,7 +302,7 @@
           "reviewedAt": "2026-12-12",
           "reviewer": null,
           "method": "official_source_review",
-          "notes": "Trial and plan structure are explicit; numeric prices remain null until currency is confirmed."
+          "notes": "Starter and Pro prices are explicitly USD; Enterprise and Unlimited remain unknown. Official pricing page rechecked 2026-12-28. Updated 30-day no-card trial and US/UK/AU regional prices; Canada remains unknown."
         }
       }
     },

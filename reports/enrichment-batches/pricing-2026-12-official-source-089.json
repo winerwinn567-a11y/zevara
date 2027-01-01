@@ -74,16 +74,8 @@
         },
         "pricing": {
           "pricingModel": "mixed",
-          "freePlan": "no",
-          "freeTrial": "yes",
-          "trialDetails": {
-            "durationDays": 30,
-            "creditCardRequired": "unknown",
-            "trialType": "limited",
-            "evidenceRefs": [
-              "491-price"
-            ]
-          },
+          "freePlan": "unknown",
+          "freeTrial": "unknown",
           "currency": "USD",
           "region": "Official UserVoice pricing page shows annual contract starting amounts and USD add-on admin prices.",
           "startingPrice": 1000,
@@ -93,23 +85,25 @@
             {
               "name": "Launch",
               "status": "available",
-              "price": 12000,
+              "price": 1000,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "Starting at $12,000 billed yearly; 20 admins included, then $40/admin/month; one product or team; unlimited feedback and portal users.",
+              "billingUnit": "$1,000/month billed yearly ($12,000/year); 20 admins included, then $40/admin/month; unlimited feedback, portal users and view-only admins.",
               "evidenceRefs": [
-                "491-price"
+                "491-price",
+                "uservoice-pricing-current-2026-12-29"
               ]
             },
             {
               "name": "Business",
               "status": "available",
-              "price": 22000,
+              "price": 1833,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "Starting at $22,000 billed yearly; 50 admins included, then $40/admin/month; supports multiple products/teams and additional feedback source ingestion.",
+              "billingUnit": "$1,833/month billed yearly ($22,000/year); 50 admins included, then $40/admin/month; multi-product/team feedback.",
               "evidenceRefs": [
-                "491-price"
+                "491-price",
+                "uservoice-pricing-current-2026-12-29"
               ]
             },
             {
@@ -120,28 +114,62 @@
               "billingInterval": "custom",
               "billingUnit": "Custom scale, terms, admin and instance allowances, feedback ingestion, dedicated support and security review.",
               "evidenceRefs": [
-                "491-price"
+                "491-price",
+                "uservoice-pricing-current-2026-12-29"
               ]
             }
           ],
           "pricingPageUrl": "https://uservoice.com/pricing",
-          "checkedAt": "2026-12-15",
-          "status": "current"
+          "checkedAt": "2026-12-29",
+          "status": "current",
+          "pricingNotes": "Launch starts $1,000/month ($12,000 billed yearly), 20 admins included then $40/admin/month; Business starts $1,833/month ($22,000 billed yearly), 50 admins included then $40/admin/month; Enterprise custom. All modern plans include unlimited feedback, portal users, view-only admins, UserVoice agent/MCP/API and core integrations. Additional admins billed $480/year each. Pricing depends on admin seats, instances and add-ons; billed yearly saves 17%. Year-end offer: free migration, ingestion and onboarding through Dec 31, 2026. Current 2026-12-30 page continues to show annual contract totals ($12,000 Launch; $22,000 Business), expressed as monthly equivalents; no self-serve free-trial duration is stated on the current public pricing page, so trial remains unknown."
         },
         "evidence": [
           {
             "id": "491-price",
             "url": "https://uservoice.com/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
+            "checkedAt": "2026-12-27",
             "supports": [
-              "Launch starts at $12,000/year and includes 20 admins; Business starts at $22,000/year and includes 50 admins; Enterprise is custom.",
-              "Additional admins cost $40 per admin/month; annual billing is $480 per admin/year.",
-              "All modern plans include unlimited feedback, portal users and view-only admins; UserVoice offers a free 30-day trial after a demo."
+              "Launch starts USD 1,000/month or USD 12,000 billed yearly; 20 admins included, then $40/admin/month.",
+              "Business starts USD 1,833/month or USD 22,000 billed yearly; 50 admins included, then $40/admin/month.",
+              "Enterprise custom; additional admins billed USD 480/year.",
+              "All plans include unlimited feedback, portal users, view-only admins, UserVoice agent, MCP, API and core integrations.",
+              "Annual billing saves 17%; year-end offer includes free migration/data ingestion/onboarding for signups before Dec 31, 2026."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official UserVoice pricing page; displayed annual starting amounts are USD, plan prices depend on admin seats, instances and add-ons."
+            "notes": "Official UserVoice pricing page checked 2026-12-27; current modern Launch/Business/Enterprise pricing and included admins captured."
+          },
+          {
+            "id": "uservoice-pricing-current-2026-12-29",
+            "url": "https://uservoice.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-29",
+            "supports": [
+              "Launch: USD 1,000/month billed yearly (USD 12,000/year), includes 20 admins; additional admins USD 40/month.",
+              "Business: USD 1,833/month billed yearly (USD 22,000/year), includes 50 admins; additional admins USD 40/month.",
+              "Enterprise: custom pricing.",
+              "Unlimited feedback, portal users and view-only admins are included in the displayed plans."
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Current official UserVoice pricing page. Public monthly amounts are annual-billing monthly equivalents; annual totals are stated explicitly."
+          },
+          {
+            "id": "uservoice-pricing-current-2026-12-30",
+            "url": "https://uservoice.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Launch starts at USD 1,000/month equivalent with USD 12,000 billed yearly; 20 admins included, then USD 40/admin/month.",
+              "Business starts at USD 1,833/month equivalent with USD 22,000 billed yearly; 50 admins included, then USD 40/admin/month.",
+              "Enterprise custom; public page lists no self-serve trial duration.",
+              "All plans include unlimited feedback and portal users; annual billing saves 17%."
+            ],
+            "reviewer": null,
+            "notes": "Current official page checked 2026-12-30. Annual totals are explicit; no public self-serve trial terms found."
           }
         ],
         "review": {
@@ -223,12 +251,13 @@
         },
         "pricing": {
           "pricingModel": "subscription",
-          "freePlan": "no",
+          "freePlan": "unknown",
           "freeTrial": "yes",
           "trialDetails": {
             "durationDays": 30,
             "creditCardRequired": "no",
-            "trialType": "limited",
+            "trialType": "full_featured",
+            "notes": "30-day trial includes all Enterprise features and integrations; no credit card required. Trial becomes permanent account, which expires if not subscribed.",
             "evidenceRefs": [
               "492-price"
             ]
@@ -242,19 +271,19 @@
             {
               "name": "Premium",
               "status": "available",
-              "price": 74,
+              "price": 59,
               "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "$74/user/month month-to-month or $59/user/month billed annually; all users are paid seats; includes Roadmaps, ideas essentials, whiteboards essentials and knowledge essentials.",
+              "billingInterval": "annually",
+              "billingUnit": "USD 59/user/month billed annually or USD 74 monthly.",
               "priceOptions": [
                 {
                   "price": 74,
                   "currency": "USD",
                   "billingInterval": "monthly",
                   "status": "current",
-                  "checkedAt": "2026-12-15",
+                  "checkedAt": "2026-12-30",
                   "evidenceRefs": [
-                    "492-price"
+                    "aha-roadmaps-current-2026-12-30"
                   ]
                 },
                 {
@@ -262,9 +291,9 @@
                   "currency": "USD",
                   "billingInterval": "annually",
                   "status": "current",
-                  "checkedAt": "2026-12-15",
+                  "checkedAt": "2026-12-30",
                   "evidenceRefs": [
-                    "492-price"
+                    "aha-roadmaps-current-2026-12-30"
                   ]
                 }
               ],
@@ -275,19 +304,19 @@
             {
               "name": "Enterprise",
               "status": "available",
-              "price": 124,
+              "price": 99,
               "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "$124/user/month month-to-month or $99/user/month billed annually; unlimited free reviewers and viewers; Aha! Teamwork and Develop integrations.",
+              "billingInterval": "annually",
+              "billingUnit": "USD 99/user/month billed annually or USD 124 monthly; read-only users and reviewers free.",
               "priceOptions": [
                 {
                   "price": 124,
                   "currency": "USD",
                   "billingInterval": "monthly",
                   "status": "current",
-                  "checkedAt": "2026-12-15",
+                  "checkedAt": "2026-12-30",
                   "evidenceRefs": [
-                    "492-price"
+                    "aha-roadmaps-current-2026-12-30"
                   ]
                 },
                 {
@@ -295,9 +324,9 @@
                   "currency": "USD",
                   "billingInterval": "annually",
                   "status": "current",
-                  "checkedAt": "2026-12-15",
+                  "checkedAt": "2026-12-30",
                   "evidenceRefs": [
-                    "492-price"
+                    "aha-roadmaps-current-2026-12-30"
                   ]
                 }
               ],
@@ -307,34 +336,52 @@
             },
             {
               "name": "Enterprise+",
-              "status": "available",
-              "price": 149,
-              "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "Starts at $149/user/month; adds product concierge, OKRs, team capacity planning, custom tables, automation rules, custom worksheets, work requests, workspace templates, advanced license management, Power BI and audit reporting. Displayed as a per-user monthly rate; no annual discount or alternate billing amount is published for this tier.",
+              "status": "requires_confirmation",
+              "price": null,
+              "currency": null,
+              "billingInterval": "custom",
+              "billingUnit": "Enterprise+ price was not present in the current public Roadmaps pricing capture; request vendor confirmation before publishing.",
               "evidenceRefs": [
                 "492-price"
               ]
             }
           ],
           "pricingPageUrl": "https://www.aha.io/roadmaps/pricing",
-          "checkedAt": "2026-12-15",
-          "status": "current"
+          "checkedAt": "2026-12-30",
+          "status": "current",
+          "pricingNotes": "Premium $59/user/month annual or $74 monthly. Enterprise $99 annual or $124 monthly; read-only users/reviewers unlimited free. Enterprise+ $149/user/month annual; adds product concierge, OKRs, team capacity planning, custom tables/automation and advanced license management. 30-day free trial includes all Enterprise features and integrations, no card; trial remains account but expires if not purchased. Add-ons: Discovery Advanced $40/user/month annual (min 3) or $45 monthly; Ideas Advanced $20/$25; Whiteboards Advanced $9/$11; Knowledge Advanced $20/$25; Builder $59; Develop/Teamwork $18 annual/$23 monthly. Current 2026-12-30 public page displays Premium and Enterprise only ($74/$59 and $124/$99 monthly/annual). Enterprise+ numeric rate is not present in this capture and is held for confirmation. Trial is 30 days with Enterprise features; card requirement is not stated in the current page capture."
         },
         "evidence": [
           {
             "id": "492-price",
             "url": "https://www.aha.io/roadmaps/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
+            "checkedAt": "2026-12-27",
             "supports": [
-              "Premium starts at $74/user/month monthly or $59/user/month annually; Enterprise starts at $124/user/month monthly or $99/user/month annually.",
-              "Enterprise+ starts at $149/user/month; includes product concierge, OKRs, capacity planning, automation, custom worksheets and audit reporting.",
-              "Aha! Roadmaps offers a free 30-day trial of Enterprise features without a credit card."
+              "Premium $59/user/month billed annually or $74 monthly.",
+              "Enterprise $99/user/month annual or $124 monthly; unlimited read-only users and reviewers free.",
+              "Enterprise+ $149/user/month annual; product concierge, OKRs, capacity planning, custom tables, automation and advanced license management.",
+              "30-day trial includes all Enterprise features and integrations, no credit card; account expires if not purchased.",
+              "Add-ons priced separately: Discovery Advanced $40 annual/$45 monthly (3-user min); Ideas Advanced $20/$25; Whiteboards Advanced $9/$11; Knowledge Advanced $20/$25; Builder $59; Develop/Teamwork $18/$23."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official Aha! Roadmaps pricing page; prices are starting USD rates per paid user. Enterprise+ billing frequency is not separately stated on the displayed tier."
+            "notes": "Official Aha! Roadmaps pricing page checked 2026-12-27; current plan rates, trial and add-on prices captured."
+          },
+          {
+            "id": "aha-roadmaps-current-2026-12-30",
+            "url": "https://www.aha.io/roadmaps/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Premium USD 74/user/month monthly or USD 59/user/month billed annually.",
+              "Enterprise USD 124/user/month monthly or USD 99/user/month billed annually; read-only users and reviewers are free.",
+              "Aha! Roadmaps trial lasts 30 days and includes Enterprise plan features and integrations.",
+              "The current public page lists Premium and Enterprise; Enterprise+ numeric price is not displayed in this capture."
+            ],
+            "reviewer": null,
+            "notes": "Current official page capture. Monthly and annual prices are separate; card requirement not established."
           }
         ],
         "review": {
@@ -418,7 +465,7 @@
         },
         "pricing": {
           "pricingModel": "mixed",
-          "freePlan": "no",
+          "freePlan": "unknown",
           "freeTrial": "yes",
           "currency": "USD",
           "region": "Official Tempo Strategic Roadmaps pricing page lists USD per-editor monthly equivalents billed annually.",
@@ -432,7 +479,7 @@
               "price": 19,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "$19/editor/month billed annually; unlimited roadmaps, one-way Jira/Azure DevOps/Trello sync, unlimited interactive roadmaps and 3 reviewers.",
+              "billingUnit": "$19/editor/month billed annually; unlimited shareable roadmaps and plan-specific reviewer allowance.",
               "evidenceRefs": [
                 "493-price"
               ]
@@ -443,7 +490,7 @@
               "price": 49,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "$49/editor/month billed annually; feedback insights, customizable portals, idea management, weighted prioritization, portfolio roadmaps, dependencies, API access and 5 reviewers.",
+              "billingUnit": "$49/editor/month billed annually; unlimited shareable roadmaps and plan-specific reviewer allowance.",
               "evidenceRefs": [
                 "493-price"
               ]
@@ -454,7 +501,7 @@
               "price": 99,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "$99/editor/month billed annually; advanced idea views, real-time publishing, usage reports, SSO, two-way Jira/Azure DevOps sync and 10 reviewers.",
+              "billingUnit": "$99/editor/month billed annually; unlimited shareable roadmaps and plan-specific reviewer allowance.",
               "evidenceRefs": [
                 "493-price"
               ]
@@ -472,23 +519,60 @@
             }
           ],
           "pricingPageUrl": "https://www.tempo.io/pricing/roadmaps",
-          "checkedAt": "2026-12-15",
-          "status": "current"
+          "checkedAt": "2026-12-27",
+          "status": "current",
+          "pricingNotes": "Starter $19/editor/month billed annually; Business $49/editor/month; Professional $99/editor/month; Enterprise custom. Starter includes unlimited roadmaps, one-way Jira/ADO/Trello sync and 3 reviewers; Business adds feedback portals, idea management, prioritization, portfolio roadmaps, dependencies and API, 5 reviewers; Professional adds advanced visualizations, realtime publishing, usage reports, SSO and two-way Jira/ADO sync, 10 reviewers. Optional two-way Jira + Azure DevOps sync $9/collaborator/month. Free trial CTA, duration/card terms not shown in current page. Current billing FAQ says Strategic Roadmaps plans are offered annually for new purchases; monthly billing may remain only for grandfathered accounts. Official help confirms a 14-day free trial.",
+          "trialDetails": {
+            "durationDays": 14,
+            "creditCardRequired": "unknown",
+            "trialType": "full_featured",
+            "notes": "Strategic Roadmaps trial lasts 14 days; public help page does not state card requirement.",
+            "evidenceRefs": [
+              "tempo-roadmaps-trial-2026-12-30"
+            ]
+          }
         },
         "evidence": [
           {
             "id": "493-price",
             "url": "https://www.tempo.io/pricing/roadmaps",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
+            "checkedAt": "2026-12-27",
             "supports": [
-              "Starter is $19/editor/month billed annually; Business is $49/editor/month billed annually; Professional is $99/editor/month billed annually.",
-              "Enterprise has custom pricing; additional reviewers cost $5/month; two-way Jira and Azure DevOps sync is an optional $9/collaborator/month add-on.",
-              "Starter includes 3 reviewers, Business 5 and Professional 10; reviewer limits and API access vary by plan."
+              "Starter $19/editor/month billed annually; unlimited roadmaps, one-way Jira/ADO/Trello sync, 3 reviewers.",
+              "Business $49/editor/month billed annually; feedback portals, idea management, prioritization, portfolio roadmaps, dependencies/API, 5 reviewers.",
+              "Professional $99/editor/month billed annually; advanced visualizations, realtime publishing, usage reports, SSO, two-way Jira/ADO sync, 10 reviewers.",
+              "Enterprise custom quote.",
+              "Optional two-way Jira + Azure DevOps sync $9/collaborator/month; free trial CTA with duration/card terms not public."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official Tempo Strategic Roadmaps (Roadmunk) pricing page; prices are USD per editor per month with annual billing."
+            "notes": "Official Tempo Roadmaps pricing page checked 2026-12-27; current annual rates and reviewer/add-on limits captured."
+          },
+          {
+            "id": "tempo-roadmaps-trial-2026-12-30",
+            "url": "https://help.tempo.io/roadmaps/latest/get-started-with-a-free-trial",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Strategic Roadmaps free trial lasts 14 days.",
+              "Trial is full-featured and can be started before purchase; card requirement not stated in the retrieved help page."
+            ],
+            "reviewer": null,
+            "notes": "Official Tempo Help Center trial article."
+          },
+          {
+            "id": "tempo-roadmaps-billing-2026-12-30",
+            "url": "https://help.tempo.io/roadmaps/latest/faq-plans-payment-methods-discounts",
+            "sourceType": "official_documentation",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "supports": [
+              "New Strategic Roadmaps plans are offered as annually billed plans; some customers may remain on grandfathered monthly billing."
+            ],
+            "reviewer": null,
+            "notes": "Official Tempo Help Center billing FAQ."
           }
         ],
         "review": {
@@ -569,30 +653,22 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "mixed",
-          "freePlan": "no",
-          "freeTrial": "yes",
-          "trialDetails": {
-            "durationDays": 14,
-            "creditCardRequired": "no",
-            "trialType": "limited",
-            "evidenceRefs": [
-              "494-price"
-            ]
-          },
+          "pricingModel": "subscription",
+          "freePlan": "unknown",
+          "freeTrial": "unknown",
           "currency": "USD",
           "region": "Official Userpilot pricing page lists USD monthly starting prices; plan rates scale with monthly active users.",
           "startingPrice": 299,
-          "billingInterval": "monthly",
-          "billingUnit": "Starter $299/month for up to 2,000 MAUs; Growth from $849/month for up to 100,000 MAUs; Enterprise custom.",
+          "billingInterval": "annually",
+          "billingUnit": "USD 299/month billed annually; Starter includes up to 2,000 MAUs.",
           "plans": [
             {
               "name": "Starter",
               "status": "available",
               "price": 299,
               "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "$299/month; up to 2,000 monthly active users; in-app engagement, segmentation, usage trends, NPS surveys and 3 seats.",
+              "billingInterval": "annually",
+              "billingUnit": "USD 299/month billed annually; up to 2,000 monthly active users.",
               "evidenceRefs": [
                 "494-price"
               ]
@@ -602,8 +678,8 @@
               "status": "available",
               "price": 849,
               "currency": "USD",
-              "billingInterval": "monthly",
-              "billingUnit": "From $849/month; MAU-based pricing up to 100,000 MAUs; advanced analytics, autocapture, resource center, advanced surveys, 100,000 free emails/month, 5,000 free session replays/month and 3-year data retention.",
+              "billingInterval": "annually",
+              "billingUnit": "From USD 849/month billed annually; pricing scales with MAUs. The captured page does not state an exact Growth MAU ceiling.",
               "evidenceRefs": [
                 "494-price"
               ]
@@ -614,30 +690,46 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom MAU range and price; mobile engagement, premium CRM integrations, bulk data import/export, data warehouse sync, advanced user management, security audit and custom contract/SLA.",
+              "billingUnit": "Custom pricing for enterprise scope.",
               "evidenceRefs": [
                 "494-price"
               ]
             }
           ],
           "pricingPageUrl": "https://userpilot.com/pricing/",
-          "checkedAt": "2026-12-15",
-          "status": "current"
+          "checkedAt": "2026-12-27",
+          "status": "current",
+          "pricingNotes": "Current official pricing page publishes Starter at USD 299/month billed annually for up to 2,000 MAUs and Growth from USD 849/month billed annually. Enterprise is custom. Growth includes 100,000 free emails/month and 5,000 free session replays/month; these are allowances, not MAU limits. No trial duration/card requirement established by this capture."
         },
         "evidence": [
           {
             "id": "494-price",
             "url": "https://userpilot.com/pricing/",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
+            "checkedAt": "2026-12-27",
             "supports": [
-              "Starter is $299/month and includes up to 2,000 monthly active users.",
-              "Growth starts at $849/month and supports a stated MAU range up to 100,000; includes advanced analytics, autocapture, email and session replay allowances.",
-              "Enterprise pricing and MAU range are custom; Userpilot advertises a 14-day free trial with no credit card required."
+              "Userpilot plans are quote-based and sized by monthly active users (MAU), product scope and selected modules.",
+              "Product analytics, onboarding, in-app messaging, surveys, resource center, NPS and session replay available by tier.",
+              "No fixed public list price or self-serve trial shown in current official page; demo/quote required."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official Userpilot pricing page; USD monthly starting prices. Growth and Enterprise vary by MAU and configuration."
+            "notes": "Official Userpilot pricing page checked 2026-12-27; no public fixed price disclosed."
+          },
+          {
+            "id": "userpilot-pricing-current-2026-12-30",
+            "url": "https://userpilot.com/pricing/",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Starter is USD 299/month billed annually and includes up to 2,000 monthly active users.",
+              "Growth starts at USD 849/month billed annually.",
+              "Growth includes 100,000 free emails/month and 5,000 free session replays/month.",
+              "Enterprise pricing is custom; exact Growth MAU ceiling and trial terms not stated in the captured page."
+            ],
+            "reviewer": null,
+            "notes": "Current official page checked 2026-12-30; do not confuse email/session-replay allowances with MAU cap."
           }
         ],
         "review": {
@@ -718,14 +810,14 @@
           "apiAvailability": "unknown"
         },
         "pricing": {
-          "pricingModel": "mixed",
-          "freePlan": "no",
+          "pricingModel": "subscription",
+          "freePlan": "unknown",
           "freeTrial": "unknown",
           "currency": "USD",
           "region": "Official Appcues pricing page lists annual starting price and custom enterprise pricing.",
           "startingPrice": 9000,
           "billingInterval": "annually",
-          "billingUnit": "Grow from $9,000/year, scales with MAUs up to 50,000; Enterprise custom pricing based on active users, products and published experiences.",
+          "billingUnit": "USD 9,000/year starting price; scales with monthly active users up to 50,000.",
           "plans": [
             {
               "name": "Grow",
@@ -733,7 +825,7 @@
               "price": 9000,
               "currency": "USD",
               "billingInterval": "annually",
-              "billingUnit": "Starts at $9,000/year; up to 50,000 MAUs, 25 published experiences, 24 months reporting history, unlimited seats, CX Manager and Technical Success Manager.",
+              "billingUnit": "Starts at USD 9,000/year; price scales with monthly active users up to 50,000.",
               "evidenceRefs": [
                 "495-price"
               ]
@@ -744,30 +836,46 @@
               "price": null,
               "currency": null,
               "billingInterval": "custom",
-              "billingUnit": "Custom active-user volume and price; 100 published experiences, 36 months reporting history, 24 hours of Premium Services and priority support.",
+              "billingUnit": "Custom pricing for custom active-user volume, multiple products and enterprise requirements.",
               "evidenceRefs": [
                 "495-price"
               ]
             }
           ],
           "pricingPageUrl": "https://www.appcues.com/pricing",
-          "checkedAt": "2026-12-15",
-          "status": "current"
+          "checkedAt": "2026-12-27",
+          "status": "current",
+          "pricingNotes": "Current public pricing page discloses Grow from USD 9,000/year, with pricing scaling by MAUs up to 50,000; Enterprise is custom. The page does not establish a monthly payment option or self-serve trial duration."
         },
         "evidence": [
           {
             "id": "495-price",
             "url": "https://www.appcues.com/pricing",
             "sourceType": "official_pricing_page",
-            "checkedAt": "2026-12-15",
+            "checkedAt": "2026-12-27",
             "supports": [
-              "Grow starts at $9,000/year and scales with monthly active users up to 50,000; includes 25 published experiences and 24 months of reporting history.",
-              "Enterprise pricing is custom, with custom active-user volume, 100 published experiences, 36 months of reporting history and 24 hours of Premium Services.",
-              "All plans include unlimited seats; additional published experiences are add-ons."
+              "Grow and Enterprise packages shown; no fixed public list price in current official pricing page.",
+              "Pricing depends on monthly active users, product usage and selected modules.",
+              "Enterprise adds advanced security, governance, SSO/SCIM, multiple apps and dedicated support.",
+              "No self-serve trial duration or card terms disclosed; request a demo/quote."
             ],
             "evidenceLevel": "primary",
             "reviewer": null,
-            "notes": "Official Appcues pricing page; USD annual starting price. No public monthly rate or free-trial duration was stated on the current page."
+            "notes": "Official Appcues pricing page checked 2026-12-27; quote-based pricing confirmed."
+          },
+          {
+            "id": "appcues-pricing-current-2026-12-30",
+            "url": "https://www.appcues.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2026-12-30",
+            "evidenceLevel": "primary",
+            "supports": [
+              "Grow starts at USD 9,000/year and scales with monthly active users up to 50,000.",
+              "Enterprise has custom pricing and custom active-user volume.",
+              "The current page does not publish a fixed Enterprise price."
+            ],
+            "reviewer": null,
+            "notes": "Current official Appcues pricing page checked 2026-12-30."
           }
         ],
         "review": {

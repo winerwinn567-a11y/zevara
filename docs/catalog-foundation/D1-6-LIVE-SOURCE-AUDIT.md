@@ -155,3 +155,81 @@ All 5,369 signals remain `candidate_needs_review` with `verified: false`. These 
 ## Batch 024 live source audit trigger
 
 - Trigger a fresh full-catalog scan after adding Paddle, Chargebee, Recurly, Zuora and Lemon Squeezy draft profiles. Audit/report/queue artifacts remain unverified internal review data.
+
+## Full-catalog source audit rerun — 2026-12-29
+
+- Triggered from the latest D1.6 reconciliation branch after the 1,250-profile schema and evidence regression suite passed. This run refreshes reachability and candidate signals for all catalog IDs and rebuilds the one-row-per-tool evidence review queue.
+- Report persistence is restricted to `d1-6-audit-reports`; this is not claim-level verification and does not modify Main, Supabase, Vercel Production, or public product data.
+
+## Full-catalog source audit rerun — 2026-12-29
+
+- Trigger a fresh full-catalog scan after the latest official pricing-page rechecks for catalog IDs 351, 354, 360, 369, 383, 456 and 459.
+- Rebuild the one-row-per-tool pricing evidence review queue and pricing-gap report for all 1,250 catalog IDs.
+- This is source-discovery and queue-refresh work only. Reachability and extracted candidate signals remain unverified; no profile is promoted to verified and no public catalog, Supabase or Production data is changed.
+
+## Full-catalog source audit rerun after claim-level rechecks — 2026-12-29
+
+- Re-run the 1,250-ID official-source scan and evidence review queue after rechecking vendor-owned pricing pages for IDs 351, 360, 369, 383, 456, 459, 477, 479, 481, 482 and 484. ID 354's canonical URL was aligned, but its annual promotion remains held for confirmation.
+- The recheck commit uses the project timezone (Asia/Jakarta) for evidence freshness. The pricing-audit tests also use the project-local date instead of a stale fixed test date.
+- The audit is a source discovery and reconciliation aid, not independent verification. No profile is marked verified, and no Main, Supabase, Production or public product data is changed.
+
+## Full-catalog source audit rerun after enterprise/redirect reconciliation — 2026-12-29
+
+- Refresh all 1,250 review-queue items after updating iCIMS (455), Collibra (468), Atlan (469), Datafold (472) and Soda (471) using their current official sales/pricing routes. Quote-only records remain amount-unknown; Soda remains requires_confirmation because its /pricing route redirects to the homepage.
+- Rebuild the source reachability report and one-row-per-tool review queue. Do not count source reachability or candidate extraction as claim verification.
+- No profile is promoted to verified; no Main, Supabase, Production or public catalog data is changed.
+
+## Full-catalog source audit rerun after top-catalog pricing refresh — 2026-12-29
+
+- Refresh all 1,250 profiles after official pricing-page rechecks for ActiveCampaign (1), Mailchimp (2), Kit/ConvertKit (4), Notion (9), monday.com (10), Canva (14), QuickBooks (15), Xero US (16) and Wave (17).
+- The audit should preserve configuration-specific prices (contact counts, seats, region, annual/monthly billing), separate list prices from introductory offers, and keep incomplete checkout/eligibility terms explicit.
+- The current pricing audit test inventory includes 624 price options after the additional plan-level options were added; no profile is promoted to verified by this source refresh.
+
+
+## 2026-12-29 profile recheck batch
+- Official pricing-page rechecks were added for catalog IDs 1, 2, 6, 8, 9, 12, 16, 17, 20, 21, 22, 32, 38, 41, 42 and 43.
+- Numeric claims were updated only where the current vendor page exposed them. Localized AUD/INR/JPY captures were kept separate from US USD claims; dynamic price cards that did not render remain `requires_confirmation`.
+- Typeform's current page does not state a fixed-duration free trial; its trial status is now `unknown`, while current response limits and plan prices are recorded.
+- Audit test baselines now use stable full-catalog bounds while exact metrics remain in the generated audit report; this prevents legitimate enrichment batches from failing tests solely because counts changed.
+- Full-catalog source scan must be refreshed after this batch; independent verification is still separate and no profile is promoted to `verified` by extraction alone.
+
+## Full-catalog source audit rerun after 2026-12-29 profile batch
+
+- Refresh the 1,250-ID source audit and pricing evidence review queue after the latest official-source recheck batch covering catalog IDs 1, 2, 6, 8, 9, 12, 16, 17, 20, 21, 22, 32, 38, 41, 42 and 43.
+- Preserve region-specific prices and mark dynamic or non-rendering pricing cards as requires_confirmation; Typeform's fixed-duration trial remains unknown where the current page does not state a duration.
+- This refresh does not independently verify claims and must not promote profiles to verified. No Main, Supabase, Production or public catalog write is authorized.
+
+- Catalog workflow now cancels superseded runs on the same branch so only the newest full-catalog audit continues; this avoids duplicate 1,250-ID scans during rapid enrichment batches.
+
+## Authoritative PR #208 source audit snapshot — 2026-12-29
+
+- Run this full-catalog scan from the primary D1.6 branch `work/d1-6-missing-profiles-160-170-20261219` after the parallel PR #209 audit wrote to the shared `d1-6-audit-reports` branch.
+- The report-only branch is shared and last-writer-wins; record this run as the authoritative PR #208 snapshot. PR #209 is diverged and its audit snapshot must not be treated as the PR #208 branch state.
+- Preserve the 1,250-ID review queue. Extracted candidate signals remain unverified and no profile is promoted to `verified` by this scan.
+
+## Full-catalog source audit rerun after latest pricing reconciliations — 2026-12-29
+
+- Refresh all 1,250 profile queue items after the Mailchimp (ID 2) offer/trial reconciliation, Systeme.io (ID 51) US locale and annual-price confirmation, and Microsoft 365 Copilot Business (ID 60) current annual/monthly pricing and trial recheck.
+- Preserve explicit locale separation: Systeme.io US English monthly/annual rates are confirmed; Microsoft Copilot's USD 18 annual offer remains requires_confirmation until duration/eligibility is stated; Mailchimp Essentials/Standard 10,000+ contact offer values remain held because the default 500-contact selector conflicts with the eligibility text.
+- No profile is promoted to verified by this source refresh; candidate extraction remains unverified and no Main, Supabase or Production write is authorized.
+
+
+## Full-catalog audit trigger after live source review batch 002 — 2026-12-29
+
+- Batch 002 completed 100 distinct vendor-owned pricing/plans pages with 100 HTTP 200 responses and no failed, cancelled, or HTTP-error requests.
+- Trigger a fresh 1,250-ID official-source audit and rebuild the one-item-per-tool evidence review queue against the latest branch data, including batch 002 and subsequent profile refreshes.
+- Persist only to `d1-6-audit-reports`. Treat candidate extraction and same-URL matching as review assistance, not independent claim verification. Do not promote any profile to `verified`, merge Main, write Supabase, or deploy Production.
+
+
+## Full-catalog source audit trigger — 2026-12-30
+
+- Request a fresh full-catalog scan from the current D1.6 reconciliation branch after reconciling existing evidence batches and correcting the exact-head record.
+- This trigger refreshes the official-source reachability report and the per-tool evidence review queue for all 1,250 catalog IDs. It does not independently verify pricing claims or promote any profile to verified.
+- Persist generated reports only on `d1-6-audit-reports`; do not modify Main, Supabase, Vercel Production, or public catalog data.
+
+
+## Source audit retry after branch concurrency — 2026-12-30
+
+- The previous source-audit run was cancelled when a newer D1.6 commit arrived on this branch; its catalog test stage had passed, but the live scan and queue persistence did not finish.
+- Retry the full 1,250-ID official-source scan and rebuild the per-tool evidence review queue from the current branch head. Persist reports only to `d1-6-audit-reports`.
+- This is discovery/queue refresh only. Do not mark claims verified or change Main, Supabase, Vercel Production, or public catalog data.
