@@ -127,7 +127,7 @@
           "billingUnit": "per account at 1,000 contacts; monthly equivalent billed annually",
           "minimumSeats": 1,
           "pricingPageUrl": "https://www.activecampaign.com/pricing",
-          "checkedAt": "2026-12-29",
+          "checkedAt": "2027-01-01",
           "status": "requires_confirmation",
           "plans": [
             {
@@ -143,7 +143,9 @@
                 "ac-faq",
                 "ac-pricing",
                 "ac-pricing-current-2026-12-28",
-                "ac-pricing-current-2026-12-29"
+                "ac-pricing-current-2026-12-29",
+                "ac-pricing-current-2027-01-01",
+                "ac-faq-current-2027-01-01"
               ],
               "priceOptions": [
                 {
@@ -191,7 +193,9 @@
               "evidenceRefs": [
                 "ac-pricing",
                 "ac-pricing-current-2026-12-28",
-                "ac-pricing-current-2026-12-29"
+                "ac-pricing-current-2026-12-29",
+                "ac-pricing-current-2027-01-01",
+                "ac-faq-current-2027-01-01"
               ],
               "priceFormula": "Contact-count based pricing; monthly amount scales with the selected contact list and billing term; exact amount not exposed in the current page fetch.",
               "priceNotes": "Do not publish a numeric amount until the vendor calculator/checkout is checked.",
@@ -240,7 +244,9 @@
               "evidenceRefs": [
                 "ac-pricing",
                 "ac-pricing-current-2026-12-28",
-                "ac-pricing-current-2026-12-29"
+                "ac-pricing-current-2026-12-29",
+                "ac-pricing-current-2027-01-01",
+                "ac-faq-current-2027-01-01"
               ],
               "priceFormula": "Contact-count based pricing; monthly amount scales with the selected contact list and billing term; exact amount not exposed in the current page fetch.",
               "priceNotes": "Do not publish a numeric amount until the vendor calculator/checkout is checked.",
@@ -289,7 +295,9 @@
               "evidenceRefs": [
                 "ac-pricing",
                 "ac-pricing-current-2026-12-28",
-                "ac-pricing-current-2026-12-29"
+                "ac-pricing-current-2026-12-29",
+                "ac-pricing-current-2027-01-01",
+                "ac-faq-current-2027-01-01"
               ],
               "priceFormula": "Contact-count based pricing; monthly amount scales with the selected contact list and billing term; exact amount not exposed in the current page fetch.",
               "priceNotes": "Do not publish a numeric amount until the vendor calculator/checkout is checked.",
@@ -328,7 +336,9 @@
             }
           ],
           "freeTrialEvidenceRefs": [
-            "ac-faq"
+            "ac-faq",
+            "ac-pricing-current-2027-01-01",
+            "ac-faq-current-2027-01-01"
           ],
           "trialDetails": {
             "durationDays": 14,
@@ -340,7 +350,7 @@
               "ac-pricing-current-2026-12-29"
             ]
           },
-          "pricingNotes": "Official FAQ publishes fixed US prices for 1,000 contacts: Starter $15/month equivalent annually or $19 monthly; Plus $49/$59; Pro $79/$99; Enterprise $145/$179. Price scales with contact count and add-ons; do not extrapolate these amounts beyond the 1,000-contact configuration. Current page confirms plan tiers and 14-day no-card trial, but numeric price is not rendered; Starter amount remains unconfirmed.",
+          "pricingNotes": "Official FAQ publishes fixed US prices for 1,000 contacts: Starter $15/month equivalent annually or $19 monthly; Plus $49/$59; Pro $79/$99; Enterprise $145/$179. Price scales with contact count and add-ons; do not extrapolate these amounts beyond the 1,000-contact configuration. Current page confirms plan tiers and 14-day no-card trial, but numeric price is not rendered; Starter amount remains unconfirmed. Jan 1 2027 recheck: pricing page still does not render stable numeric amounts; official FAQ confirms $15/$19 Starter, $49/$59 Plus, $79/$99 Pro and $145/$179 Enterprise at exactly 1,000 US contacts (annual-effective/monthly). 14-day no-card trial. Keep numeric prices scoped to 1,000 contacts and status requires_confirmation.",
           "freePlanEvidenceRefs": [
             "ac-pricing"
           ]
@@ -434,6 +444,34 @@
             "evidenceLevel": "primary",
             "reviewer": null,
             "notes": "Pricing page was rechecked; no stable numeric starting price was exposed. Do not carry forward the older $15 Starter figure as a current price without checkout confirmation."
+          },
+          {
+            "id": "ac-pricing-current-2027-01-01",
+            "url": "https://www.activecampaign.com/pricing",
+            "sourceType": "official_pricing_page",
+            "checkedAt": "2027-01-01",
+            "supports": [
+              "Current official plan families Starter, Plus, Pro and Enterprise",
+              "Pricing page currently does not render stable numeric amounts in this capture",
+              "14-day trial; no credit card required in current signup flow"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Jan 1 current pricing page review; numeric prices separately supported by official FAQ at a 1,000-contact US configuration."
+          },
+          {
+            "id": "ac-faq-current-2027-01-01",
+            "url": "https://www.activecampaign.com/about/faq",
+            "sourceType": "official_documentation",
+            "checkedAt": "2027-01-01",
+            "supports": [
+              "At 1,000 contacts: Starter $15/month equivalent billed annually or $19 monthly; Plus $49/$59; Pro $79/$99; Enterprise $145/$179",
+              "14-day trial with up to 100 contacts and 100 email sends",
+              "Pricing scales with contact count and add-ons"
+            ],
+            "evidenceLevel": "primary",
+            "reviewer": null,
+            "notes": "Exact prices are specific to 1,000 contacts and must not be generalized to other contact counts."
           }
         ],
         "review": {
@@ -441,7 +479,7 @@
           "reviewer": null,
           "nextReviewAt": null,
           "method": "official_source_review",
-          "notes": "Official ActiveCampaign pricing FAQ rechecked 2026-12-28. Prices normalized for the explicit 1,000-contact US configuration; other contact tiers and add-ons remain variable. Profile remains in_progress pending independent review. Official pricing page and trial flow rechecked 2026-12-29; independent review remains pending."
+          "notes": "Official ActiveCampaign pricing FAQ rechecked 2026-12-28. Prices normalized for the explicit 1,000-contact US configuration; other contact tiers and add-ons remain variable. Profile remains in_progress pending independent review. Official pricing page and trial flow rechecked 2026-12-29; independent review remains pending. Jan 1 2027 official pricing page and FAQ rechecked; exact 1,000-contact rates and trial terms captured, but starting price remains requires_confirmation pending fixed contact tier and checkout normalization."
         }
       }
     },
